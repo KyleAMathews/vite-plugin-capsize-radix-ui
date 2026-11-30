@@ -1,0 +1,20 @@
+{
+  "stylesheet": {
+    "candidateSha256": "8b50928ffaf5f4bd48960ef59d2e308dc4ba00d9ea07e0520b166b915255fc20",
+    "canonicalSha256": "1cb81d621b38528ae6cda28f5ad880582e0e1db954b4f706d73b8393c4051e79",
+    "compiledSha256": "6babad02319481ef5a131e943f8fe1c77f1bc1ae8ea754c301bdd80538f2540f",
+    "equal": true
+  },
+  "typography": {
+    "candidateSha256": "2738c0eba12f3149f73a83b584eb714b4ff0e7a5e9acd1dd4555455acda4f9e4",
+    "canonicalSha256": "255bbe8594c05d376698ee53b8f510f3b5c6359ec8b47081c9ba19ccfdd203fa",
+    "compiledSha256": "878a5d93a78c67e326c13ee187153a2816e7063cd4031333edddf85033efad2c",
+    "equal": true
+  },
+  "responsive-invariants": {
+    "candidateSha256": "f919e7a61fc57cac646081c1fe087627821d9abb357267aceb1a88048124d58c",
+    "canonicalSha256": "8f81daf8303eb9bfc2f7975d288c24a0957309be4f88c7d5f951ead4e845ec5f",
+    "compiledSha256": "f236277e3be2f125735dd6c3cbb01f2546c2be6eeedb2b107fa4f0408f3d321d",
+    "equal": true
+  }
+}

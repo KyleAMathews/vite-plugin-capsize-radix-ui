@@ -1,0 +1,890 @@
+{
+  "scope": "Independent pure asset/receipt/PNG audit; no browser or production call",
+  "corpusCharacters": 238,
+  "rows": [
+    {
+      "file": "josefin-sans-success.json",
+      "sourceHashes": [
+        {
+          "file": "src/typography/typography.ts",
+          "recorded": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+          "current": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+          "matches": true
+        },
+        {
+          "file": "src/typography/font-normalization.ts",
+          "recorded": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+          "current": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+          "matches": true
+        },
+        {
+          "file": "src/typography/paragraphs.ts",
+          "recorded": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61",
+          "current": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61",
+          "matches": true
+        },
+        {
+          "file": "src/typography/integration-spacing.ts",
+          "recorded": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3",
+          "current": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3",
+          "matches": true
+        }
+      ],
+      "assets": {
+        "main": {
+          "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+          "resourceMatches": true,
+          "postscript": "Inter-Regular",
+          "postscriptMatches": true,
+          "weight": 400,
+          "axes": {},
+          "anchorsMatch": true,
+          "independentScale": 1,
+          "recordedScale": 1,
+          "scaleDifference": 0
+        },
+        "fallback": {
+          "resource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+          "resourceMatches": true,
+          "postscript": "JosefinSansThin-Regular",
+          "postscriptMatches": true,
+          "weight": 400,
+          "axes": {},
+          "anchorsMatch": true,
+          "independentScale": 1.2302956800506293,
+          "recordedScale": 1.2302956800506288,
+          "scaleDifference": 4.440892098500626e-16
+        }
+      },
+      "bytesScan": {
+        "dataFontMarkers": false,
+        "base64Markers": false,
+        "mainFullBase64": false,
+        "fallbackFullBase64": false,
+        "mainBase64Prefix": false,
+        "fallbackBase64Prefix": false
+      },
+      "ratioDifference": -4.440892098500626e-16,
+      "scoreBias": -0.18718726220444193,
+      "physicalEquivalent": 19.68473088081007,
+      "heldPremise": {
+        "mainPending": true,
+        "mainLoading": true,
+        "singleHeldGET": true,
+        "ordinarySelected": true,
+        "enhancedSelected": true,
+        "independentReference": true
+      },
+      "settled": {
+        "promise": "fulfilled",
+        "faceStatus": "loaded",
+        "setStatus": "loaded",
+        "ordinaryExpectedFace": true,
+        "enhancedExpectedFace": true
+      },
+      "width": {
+        "prefix": "A desk by the window. A notebook",
+        "referenceAdvance": 261.203125,
+        "widths": [
+          260.703125,
+          261.703125
+        ],
+        "source": "independently preloaded exact Inter reference at own current normalization"
+      },
+      "primaryFirstLines": [
+        "A desk by the window. A",
+        "A desk by the window. A notebook"
+      ],
+      "paint": {
+        "ordinaryVsPhysical": {
+          "actual": 551,
+          "reference": 551,
+          "actualBounds": {
+            "width": 164,
+            "height": 16
+          },
+          "referenceBounds": {
+            "width": 164,
+            "height": 16
+          },
+          "unmatchedWithin1px": 0,
+          "unmatchedFraction": 0,
+          "exactNormalizedDarkPixelSet": true
+        },
+        "enhancedVsNormalized": {
+          "actual": 803,
+          "reference": 803,
+          "actualBounds": {
+            "width": 202,
+            "height": 19
+          },
+          "referenceBounds": {
+            "width": 202,
+            "height": 19
+          },
+          "unmatchedWithin1px": 0,
+          "unmatchedFraction": 0,
+          "exactNormalizedDarkPixelSet": true
+        }
+      },
+      "columns": [
+        {
+          "mode": "ordinary",
+          "widthIndex": 0,
+          "width": 260.703125,
+          "computedSize": "16px",
+          "witness": 166.75,
+          "heldLines": 10,
+          "settledLines": 10,
+          "heightDelta": 0,
+          "lineStringsChanged": 10,
+          "firstHeld": "A desk by the window. A notebook",
+          "firstSettled": "A desk by the window. A",
+          "lineStringsIdentical": false,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        },
+        {
+          "mode": "ordinary",
+          "widthIndex": 1,
+          "width": 261.703125,
+          "computedSize": "16px",
+          "witness": 166.75,
+          "heldLines": 10,
+          "settledLines": 10,
+          "heightDelta": 0,
+          "lineStringsChanged": 2,
+          "firstHeld": "A desk by the window. A notebook",
+          "firstSettled": "A desk by the window. A notebook",
+          "lineStringsIdentical": false,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        },
+        {
+          "mode": "enhanced",
+          "widthIndex": 0,
+          "width": 260.703125,
+          "computedSize": "16px",
+          "witness": 205.09375,
+          "heldLines": 12,
+          "settledLines": 10,
+          "heightDelta": -46.40625,
+          "lineStringsChanged": 9,
+          "firstHeld": "A desk by the window. A",
+          "firstSettled": "A desk by the window. A",
+          "lineStringsIdentical": false,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        },
+        {
+          "mode": "enhanced",
+          "widthIndex": 1,
+          "width": 261.703125,
+          "computedSize": "16px",
+          "witness": 205.09375,
+          "heldLines": 12,
+          "settledLines": 10,
+          "heightDelta": -46.40625,
+          "lineStringsChanged": 12,
+          "firstHeld": "A desk by the window. A",
+          "firstSettled": "A desk by the window. A notebook",
+          "lineStringsIdentical": false,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        }
+      ],
+      "errors": {
+        "page": [],
+        "cleanup": []
+      },
+      "tokens": {
+        "--type-reference-size": "16px",
+        "--type-font-scale": "calc(1 * (1 - 0) * (1 - 0) + 1 * 0 * (1 - 0) + 1 * (1 - 0) * 0 + 1 * 0 * 0)",
+        "--type-line-height-3": "23.2px",
+        "--type-heading-line-height-3": "17.6px",
+        "--type-rhythm": "16px",
+        "--type-block-gap": "16px",
+        "--type-paragraph-gap": "16px",
+        "--type-paragraph-indent": "0px",
+        "--type-profile-above": "1.5",
+        "--type-profile-below": "0.45",
+        "--type-profile-bleed": "2px"
+      }
+    },
+    {
+      "file": "josefin-sans-failure.json",
+      "sourceHashes": [
+        {
+          "file": "src/typography/typography.ts",
+          "recorded": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+          "current": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+          "matches": true
+        },
+        {
+          "file": "src/typography/font-normalization.ts",
+          "recorded": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+          "current": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+          "matches": true
+        },
+        {
+          "file": "src/typography/paragraphs.ts",
+          "recorded": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61",
+          "current": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61",
+          "matches": true
+        },
+        {
+          "file": "src/typography/integration-spacing.ts",
+          "recorded": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3",
+          "current": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3",
+          "matches": true
+        }
+      ],
+      "assets": {
+        "main": {
+          "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+          "resourceMatches": true,
+          "postscript": "Inter-Regular",
+          "postscriptMatches": true,
+          "weight": 400,
+          "axes": {},
+          "anchorsMatch": true,
+          "independentScale": 1,
+          "recordedScale": 1,
+          "scaleDifference": 0
+        },
+        "fallback": {
+          "resource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+          "resourceMatches": true,
+          "postscript": "JosefinSansThin-Regular",
+          "postscriptMatches": true,
+          "weight": 400,
+          "axes": {},
+          "anchorsMatch": true,
+          "independentScale": 1.2302956800506293,
+          "recordedScale": 1.2302956800506288,
+          "scaleDifference": 4.440892098500626e-16
+        }
+      },
+      "bytesScan": {
+        "dataFontMarkers": false,
+        "base64Markers": false,
+        "mainFullBase64": false,
+        "fallbackFullBase64": false,
+        "mainBase64Prefix": false,
+        "fallbackBase64Prefix": false
+      },
+      "ratioDifference": -4.440892098500626e-16,
+      "scoreBias": -0.18718726220444193,
+      "physicalEquivalent": 19.68473088081007,
+      "heldPremise": {
+        "mainPending": true,
+        "mainLoading": true,
+        "singleHeldGET": true,
+        "ordinarySelected": true,
+        "enhancedSelected": true,
+        "independentReference": true
+      },
+      "settled": {
+        "promise": "rejected",
+        "faceStatus": "error",
+        "setStatus": "loaded",
+        "ordinaryExpectedFace": true,
+        "enhancedExpectedFace": true
+      },
+      "width": {
+        "prefix": "A desk by the window. A notebook",
+        "referenceAdvance": 261.203125,
+        "widths": [
+          260.703125,
+          261.703125
+        ],
+        "source": "independently preloaded exact Inter reference at own current normalization"
+      },
+      "primaryFirstLines": [
+        "A desk by the window. A",
+        "A desk by the window. A notebook"
+      ],
+      "paint": {
+        "ordinaryVsPhysical": {
+          "actual": 551,
+          "reference": 551,
+          "actualBounds": {
+            "width": 164,
+            "height": 16
+          },
+          "referenceBounds": {
+            "width": 164,
+            "height": 16
+          },
+          "unmatchedWithin1px": 0,
+          "unmatchedFraction": 0,
+          "exactNormalizedDarkPixelSet": true
+        },
+        "enhancedVsNormalized": {
+          "actual": 803,
+          "reference": 803,
+          "actualBounds": {
+            "width": 202,
+            "height": 19
+          },
+          "referenceBounds": {
+            "width": 202,
+            "height": 19
+          },
+          "unmatchedWithin1px": 0,
+          "unmatchedFraction": 0,
+          "exactNormalizedDarkPixelSet": true
+        }
+      },
+      "columns": [
+        {
+          "mode": "ordinary",
+          "widthIndex": 0,
+          "width": 260.703125,
+          "computedSize": "16px",
+          "witness": 166.75,
+          "heldLines": 10,
+          "settledLines": 10,
+          "heightDelta": 0,
+          "lineStringsChanged": 0,
+          "firstHeld": "A desk by the window. A notebook",
+          "firstSettled": "A desk by the window. A notebook",
+          "lineStringsIdentical": true,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        },
+        {
+          "mode": "ordinary",
+          "widthIndex": 1,
+          "width": 261.703125,
+          "computedSize": "16px",
+          "witness": 166.75,
+          "heldLines": 10,
+          "settledLines": 10,
+          "heightDelta": 0,
+          "lineStringsChanged": 0,
+          "firstHeld": "A desk by the window. A notebook",
+          "firstSettled": "A desk by the window. A notebook",
+          "lineStringsIdentical": true,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        },
+        {
+          "mode": "enhanced",
+          "widthIndex": 0,
+          "width": 260.703125,
+          "computedSize": "16px",
+          "witness": 205.09375,
+          "heldLines": 12,
+          "settledLines": 12,
+          "heightDelta": 0,
+          "lineStringsChanged": 0,
+          "firstHeld": "A desk by the window. A",
+          "firstSettled": "A desk by the window. A",
+          "lineStringsIdentical": true,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        },
+        {
+          "mode": "enhanced",
+          "widthIndex": 1,
+          "width": 261.703125,
+          "computedSize": "16px",
+          "witness": 205.09375,
+          "heldLines": 12,
+          "settledLines": 12,
+          "heightDelta": 0,
+          "lineStringsChanged": 0,
+          "firstHeld": "A desk by the window. A",
+          "firstSettled": "A desk by the window. A",
+          "lineStringsIdentical": true,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        }
+      ],
+      "errors": {
+        "page": [],
+        "cleanup": []
+      },
+      "tokens": {
+        "--type-reference-size": "16px",
+        "--type-font-scale": "calc(1 * (1 - 0) * (1 - 0) + 1 * 0 * (1 - 0) + 1 * (1 - 0) * 0 + 1 * 0 * 0)",
+        "--type-line-height-3": "23.2px",
+        "--type-heading-line-height-3": "17.6px",
+        "--type-rhythm": "16px",
+        "--type-block-gap": "16px",
+        "--type-paragraph-gap": "16px",
+        "--type-paragraph-indent": "0px",
+        "--type-profile-above": "1.5",
+        "--type-profile-below": "0.45",
+        "--type-profile-bleed": "2px"
+      }
+    },
+    {
+      "file": "work-sans-success.json",
+      "sourceHashes": [
+        {
+          "file": "src/typography/typography.ts",
+          "recorded": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+          "current": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+          "matches": true
+        },
+        {
+          "file": "src/typography/font-normalization.ts",
+          "recorded": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+          "current": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+          "matches": true
+        },
+        {
+          "file": "src/typography/paragraphs.ts",
+          "recorded": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61",
+          "current": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61",
+          "matches": true
+        },
+        {
+          "file": "src/typography/integration-spacing.ts",
+          "recorded": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3",
+          "current": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3",
+          "matches": true
+        }
+      ],
+      "assets": {
+        "main": {
+          "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+          "resourceMatches": true,
+          "postscript": "Inter-Regular",
+          "postscriptMatches": true,
+          "weight": 400,
+          "axes": {},
+          "anchorsMatch": true,
+          "independentScale": 1,
+          "recordedScale": 1,
+          "scaleDifference": 0
+        },
+        "fallback": {
+          "resource": "sha256:418b06936717d2e9b6c7a1fb61acb7e2f40030be4b230452f96505230e7b6b41",
+          "resourceMatches": true,
+          "postscript": "WorkSans-Regular",
+          "postscriptMatches": true,
+          "weight": 400,
+          "axes": {},
+          "anchorsMatch": true,
+          "independentScale": 1.0496234251698193,
+          "recordedScale": 1.0496234251698193,
+          "scaleDifference": 0
+        }
+      },
+      "bytesScan": {
+        "dataFontMarkers": false,
+        "base64Markers": false,
+        "mainFullBase64": false,
+        "fallbackFullBase64": false,
+        "mainBase64Prefix": false,
+        "fallbackBase64Prefix": false
+      },
+      "ratioDifference": 0,
+      "scoreBias": -0.047277360603676266,
+      "physicalEquivalent": 16.79397480271711,
+      "heldPremise": {
+        "mainPending": true,
+        "mainLoading": true,
+        "singleHeldGET": true,
+        "ordinarySelected": true,
+        "enhancedSelected": true,
+        "independentReference": true
+      },
+      "settled": {
+        "promise": "fulfilled",
+        "faceStatus": "loaded",
+        "setStatus": "loaded",
+        "ordinaryExpectedFace": true,
+        "enhancedExpectedFace": true
+      },
+      "width": {
+        "prefix": "A desk by the window. A notebook",
+        "referenceAdvance": 261.203125,
+        "widths": [
+          260.703125,
+          261.703125
+        ],
+        "source": "independently preloaded exact Inter reference at own current normalization"
+      },
+      "primaryFirstLines": [
+        "A desk by the window. A",
+        "A desk by the window. A notebook"
+      ],
+      "paint": {
+        "ordinaryVsPhysical": {
+          "actual": 505,
+          "reference": 505,
+          "actualBounds": {
+            "width": 176,
+            "height": 15
+          },
+          "referenceBounds": {
+            "width": 176,
+            "height": 15
+          },
+          "unmatchedWithin1px": 0,
+          "unmatchedFraction": 0,
+          "exactNormalizedDarkPixelSet": true
+        },
+        "enhancedVsNormalized": {
+          "actual": 570,
+          "reference": 570,
+          "actualBounds": {
+            "width": 185,
+            "height": 15
+          },
+          "referenceBounds": {
+            "width": 185,
+            "height": 15
+          },
+          "unmatchedWithin1px": 0,
+          "unmatchedFraction": 0,
+          "exactNormalizedDarkPixelSet": true
+        }
+      },
+      "columns": [
+        {
+          "mode": "ordinary",
+          "widthIndex": 0,
+          "width": 260.703125,
+          "computedSize": "16px",
+          "witness": 179.640625,
+          "heldLines": 11,
+          "settledLines": 10,
+          "heightDelta": -23.203125,
+          "lineStringsChanged": 8,
+          "firstHeld": "A desk by the window. A",
+          "firstSettled": "A desk by the window. A",
+          "lineStringsIdentical": false,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        },
+        {
+          "mode": "ordinary",
+          "widthIndex": 1,
+          "width": 261.703125,
+          "computedSize": "16px",
+          "witness": 179.640625,
+          "heldLines": 11,
+          "settledLines": 10,
+          "heightDelta": -23.203125,
+          "lineStringsChanged": 11,
+          "firstHeld": "A desk by the window. A",
+          "firstSettled": "A desk by the window. A notebook",
+          "lineStringsIdentical": false,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        },
+        {
+          "mode": "enhanced",
+          "widthIndex": 0,
+          "width": 260.703125,
+          "computedSize": "16px",
+          "witness": 188.515625,
+          "heldLines": 11,
+          "settledLines": 10,
+          "heightDelta": -23.203125,
+          "lineStringsChanged": 8,
+          "firstHeld": "A desk by the window. A",
+          "firstSettled": "A desk by the window. A",
+          "lineStringsIdentical": false,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        },
+        {
+          "mode": "enhanced",
+          "widthIndex": 1,
+          "width": 261.703125,
+          "computedSize": "16px",
+          "witness": 188.515625,
+          "heldLines": 11,
+          "settledLines": 10,
+          "heightDelta": -23.203125,
+          "lineStringsChanged": 11,
+          "firstHeld": "A desk by the window. A",
+          "firstSettled": "A desk by the window. A notebook",
+          "lineStringsIdentical": false,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        }
+      ],
+      "errors": {
+        "page": [],
+        "cleanup": []
+      },
+      "tokens": {
+        "--type-reference-size": "16px",
+        "--type-font-scale": "calc(1 * (1 - 0) * (1 - 0) + 1 * 0 * (1 - 0) + 1 * (1 - 0) * 0 + 1 * 0 * 0)",
+        "--type-line-height-3": "23.2px",
+        "--type-heading-line-height-3": "17.6px",
+        "--type-rhythm": "16px",
+        "--type-block-gap": "16px",
+        "--type-paragraph-gap": "16px",
+        "--type-paragraph-indent": "0px",
+        "--type-profile-above": "1.5",
+        "--type-profile-below": "0.45",
+        "--type-profile-bleed": "2px"
+      }
+    },
+    {
+      "file": "work-sans-failure.json",
+      "sourceHashes": [
+        {
+          "file": "src/typography/typography.ts",
+          "recorded": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+          "current": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+          "matches": true
+        },
+        {
+          "file": "src/typography/font-normalization.ts",
+          "recorded": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+          "current": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+          "matches": true
+        },
+        {
+          "file": "src/typography/paragraphs.ts",
+          "recorded": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61",
+          "current": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61",
+          "matches": true
+        },
+        {
+          "file": "src/typography/integration-spacing.ts",
+          "recorded": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3",
+          "current": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3",
+          "matches": true
+        }
+      ],
+      "assets": {
+        "main": {
+          "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+          "resourceMatches": true,
+          "postscript": "Inter-Regular",
+          "postscriptMatches": true,
+          "weight": 400,
+          "axes": {},
+          "anchorsMatch": true,
+          "independentScale": 1,
+          "recordedScale": 1,
+          "scaleDifference": 0
+        },
+        "fallback": {
+          "resource": "sha256:418b06936717d2e9b6c7a1fb61acb7e2f40030be4b230452f96505230e7b6b41",
+          "resourceMatches": true,
+          "postscript": "WorkSans-Regular",
+          "postscriptMatches": true,
+          "weight": 400,
+          "axes": {},
+          "anchorsMatch": true,
+          "independentScale": 1.0496234251698193,
+          "recordedScale": 1.0496234251698193,
+          "scaleDifference": 0
+        }
+      },
+      "bytesScan": {
+        "dataFontMarkers": false,
+        "base64Markers": false,
+        "mainFullBase64": false,
+        "fallbackFullBase64": false,
+        "mainBase64Prefix": false,
+        "fallbackBase64Prefix": false
+      },
+      "ratioDifference": 0,
+      "scoreBias": -0.047277360603676266,
+      "physicalEquivalent": 16.79397480271711,
+      "heldPremise": {
+        "mainPending": true,
+        "mainLoading": true,
+        "singleHeldGET": true,
+        "ordinarySelected": true,
+        "enhancedSelected": true,
+        "independentReference": true
+      },
+      "settled": {
+        "promise": "rejected",
+        "faceStatus": "error",
+        "setStatus": "loaded",
+        "ordinaryExpectedFace": true,
+        "enhancedExpectedFace": true
+      },
+      "width": {
+        "prefix": "A desk by the window. A notebook",
+        "referenceAdvance": 261.203125,
+        "widths": [
+          260.703125,
+          261.703125
+        ],
+        "source": "independently preloaded exact Inter reference at own current normalization"
+      },
+      "primaryFirstLines": [
+        "A desk by the window. A",
+        "A desk by the window. A notebook"
+      ],
+      "paint": {
+        "ordinaryVsPhysical": {
+          "actual": 505,
+          "reference": 505,
+          "actualBounds": {
+            "width": 176,
+            "height": 15
+          },
+          "referenceBounds": {
+            "width": 176,
+            "height": 15
+          },
+          "unmatchedWithin1px": 0,
+          "unmatchedFraction": 0,
+          "exactNormalizedDarkPixelSet": true
+        },
+        "enhancedVsNormalized": {
+          "actual": 570,
+          "reference": 570,
+          "actualBounds": {
+            "width": 185,
+            "height": 15
+          },
+          "referenceBounds": {
+            "width": 185,
+            "height": 15
+          },
+          "unmatchedWithin1px": 0,
+          "unmatchedFraction": 0,
+          "exactNormalizedDarkPixelSet": true
+        }
+      },
+      "columns": [
+        {
+          "mode": "ordinary",
+          "widthIndex": 0,
+          "width": 260.703125,
+          "computedSize": "16px",
+          "witness": 179.640625,
+          "heldLines": 11,
+          "settledLines": 11,
+          "heightDelta": 0,
+          "lineStringsChanged": 0,
+          "firstHeld": "A desk by the window. A",
+          "firstSettled": "A desk by the window. A",
+          "lineStringsIdentical": true,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        },
+        {
+          "mode": "ordinary",
+          "widthIndex": 1,
+          "width": 261.703125,
+          "computedSize": "16px",
+          "witness": 179.640625,
+          "heldLines": 11,
+          "settledLines": 11,
+          "heightDelta": 0,
+          "lineStringsChanged": 0,
+          "firstHeld": "A desk by the window. A",
+          "firstSettled": "A desk by the window. A",
+          "lineStringsIdentical": true,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        },
+        {
+          "mode": "enhanced",
+          "widthIndex": 0,
+          "width": 260.703125,
+          "computedSize": "16px",
+          "witness": 188.515625,
+          "heldLines": 11,
+          "settledLines": 11,
+          "heightDelta": 0,
+          "lineStringsChanged": 0,
+          "firstHeld": "A desk by the window. A",
+          "firstSettled": "A desk by the window. A",
+          "lineStringsIdentical": true,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        },
+        {
+          "mode": "enhanced",
+          "widthIndex": 1,
+          "width": 261.703125,
+          "computedSize": "16px",
+          "witness": 188.515625,
+          "heldLines": 11,
+          "settledLines": 11,
+          "heightDelta": 0,
+          "lineStringsChanged": 0,
+          "firstHeld": "A desk by the window. A",
+          "firstSettled": "A desk by the window. A",
+          "lineStringsIdentical": true,
+          "tokensInvariant": true,
+          "lineHeightInvariant": true,
+          "lineHeight": "23.2px",
+          "gapHeld": 12.5,
+          "gapSettled": 12.5
+        }
+      ],
+      "errors": {
+        "page": [],
+        "cleanup": []
+      },
+      "tokens": {
+        "--type-reference-size": "16px",
+        "--type-font-scale": "calc(1 * (1 - 0) * (1 - 0) + 1 * 0 * (1 - 0) + 1 * (1 - 0) * 0 + 1 * 0 * 0)",
+        "--type-line-height-3": "23.2px",
+        "--type-heading-line-height-3": "17.6px",
+        "--type-rhythm": "16px",
+        "--type-block-gap": "16px",
+        "--type-paragraph-gap": "16px",
+        "--type-paragraph-indent": "0px",
+        "--type-profile-above": "1.5",
+        "--type-profile-below": "0.45",
+        "--type-profile-bleed": "2px"
+      }
+    }
+  ]
+}

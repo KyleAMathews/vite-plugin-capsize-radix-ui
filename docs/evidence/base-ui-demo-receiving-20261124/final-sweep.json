@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-24T08:55:54.292Z",
+  "rows": 468,
+  "paintPairs": 936,
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "158.0.8127.38"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "26.5"
+    }
+  ],
+  "interactions": [
+    {
+      "browser": "chromium",
+      "projectCreate": true,
+      "search": true,
+      "selection": true,
+      "cssExport": true,
+      "journal": true
+    },
+    {
+      "browser": "firefox",
+      "projectCreate": true,
+      "search": true,
+      "selection": true,
+      "cssExport": true,
+      "journal": true
+    },
+    {
+      "browser": "webkit",
+      "projectCreate": true,
+      "search": true,
+      "selection": true,
+      "cssExport": true,
+      "journal": true
+    }
+  ],
+  "limits": [
+    "Control paint compares outer-frame stress at extended profiles/DPR1. Native editor internal paint remains unverified because reference/candidate retain its inner viewport; no universal glyph guarantee.",
+    "Source cap and physical-em probes compare each selected face at the independently predicted apparent size; line height uses deterministic Inter-reference geometry."
+  ],
+  "rawReport": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/overnight-20261124/demo-base-ui-final.json"
+}

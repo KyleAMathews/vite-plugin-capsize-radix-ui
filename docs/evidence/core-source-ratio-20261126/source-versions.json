@@ -1,0 +1,114 @@
+{
+  "before": "989d58a25f0fb2dcdb88560d769f4639a5c4ac393db05e67dab8d32d78e5d24a",
+  "candidate": "0f0cfbc649598168d978a7f59885166e8d1a3263a5671ba549fcada75c9a5115",
+  "productionPairDifferences": [
+    "src/typography/code-styles.ts"
+  ],
+  "freeze": {
+    "kind": "Only coefficient producer changed; complete fresh1010inputfreeze with exact owns-only overrides",
+    "changes": [
+      {
+        "index": 7,
+        "name": "codeSourceStyle",
+        "kind": "FunctionDeclaration"
+      }
+    ],
+    "parameterAndReturnSignaturesUnchanged": true,
+    "beforeSha256": "989d58a25f0fb2dcdb88560d769f4639a5c4ac393db05e67dab8d32d78e5d24a",
+    "candidateSha256": "0f0cfbc649598168d978a7f59885166e8d1a3263a5671ba549fcada75c9a5115",
+    "requestedPhysicalAssignmentRetained": true,
+    "ownedSourceOverrides": {
+      "oracles/code-rendering.oracle.test.ts": "664776d4c9f398cff90d686dfff71446b46e6021705e0972ac5920baa22cd8eb",
+      "oracles/scalar-inline-code.oracle.test.ts": "27d70912e6d14fe621978819316239e21a4e213ce49aed72313e9e253ff33e13",
+      "oracles/responsive-code.oracle.test.ts": "200d3840e9a74615c1571caef8ab4b57e533f23df969de5393b1e0813a188321"
+    },
+    "ownershipCountCorrection": "ownership-delta/correction.json (original executed receipt remains immutable)",
+    "files": 1010,
+    "drift": []
+  },
+  "promotion": {
+    "kind": "Only staged source and owns-only routing. Parent must verify canonical preconditions before copying and handle build/package/demo checks. No canonical mutation performed here.",
+    "productionPreconditions": {
+      "src/typography/stylesheet.ts": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7",
+      "src/typography/stylesheet-groups.ts": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e",
+      "src/typography/mui.ts": "a870fd537476710a2b85ed67d82a93155de821ab5ab4a3d55920c0e30106f382"
+    },
+    "files": [
+      {
+        "file": "src/typography/code-styles.ts",
+        "beforeSha256": "989d58a25f0fb2dcdb88560d769f4639a5c4ac393db05e67dab8d32d78e5d24a",
+        "afterSha256": "0f0cfbc649598168d978a7f59885166e8d1a3263a5671ba549fcada75c9a5115",
+        "stagedSha256": "0f0cfbc649598168d978a7f59885166e8d1a3263a5671ba549fcada75c9a5115",
+        "meaning": "sole codeSourceStyle function change"
+      },
+      {
+        "file": "oracles/code-rendering.oracle.test.ts",
+        "beforeSha256": "abb768d1b90bb6c89c9a2c710d5af8fbbaa1cb7c508b0a09e0e9941c8cc996df",
+        "afterSha256": "664776d4c9f398cff90d686dfff71446b46e6021705e0972ac5920baa22cd8eb",
+        "stagedSha256": "664776d4c9f398cff90d686dfff71446b46e6021705e0972ac5920baa22cd8eb",
+        "meaning": "owns routing only; models, checks, histories, seeds, budgets, tolerances unchanged"
+      },
+      {
+        "file": "oracles/scalar-inline-code.oracle.test.ts",
+        "beforeSha256": "4031351522c31a3a31372eb0f1b3c4c39e9dead4e949b6a486c211a36bf17224",
+        "afterSha256": "27d70912e6d14fe621978819316239e21a4e213ce49aed72313e9e253ff33e13",
+        "stagedSha256": "27d70912e6d14fe621978819316239e21a4e213ce49aed72313e9e253ff33e13",
+        "meaning": "owns routing only; models, checks, histories, seeds, budgets, tolerances unchanged"
+      },
+      {
+        "file": "oracles/responsive-code.oracle.test.ts",
+        "beforeSha256": "a85b732fc9878c41db90a1579681e22823b697c6c166558bc34c27405c0209b7",
+        "afterSha256": "200d3840e9a74615c1571caef8ab4b57e533f23df969de5393b1e0813a188321",
+        "stagedSha256": "200d3840e9a74615c1571caef8ab4b57e533f23df969de5393b1e0813a188321",
+        "meaning": "owns routing only; models, checks, histories, seeds, budgets, tolerances unchanged"
+      }
+    ],
+    "frameworkOpen": "raw-evidence.tar.gz::key-reconciliation.json"
+  },
+  "authorHandoff": {
+    "kind": "D author and independent review handoff; conditional canonical adoption belongs to parent",
+    "verdict": "Independent review accepts bounded preservation adoption; no production defect found in delta. All28candidate entries remain explicitly open.",
+    "sourceSha256": "0f0cfbc649598168d978a7f59885166e8d1a3263a5671ba549fcada75c9a5115",
+    "authorIndex": {
+      "path": "raw-evidence.tar.gz::author-final-index.json",
+      "sha256": "8d0863408fb2dda62dbbcf3360123e35b35cb3d9088868c28243d7c140b69e99"
+    },
+    "independentReview": {
+      "path": "raw-evidence.tar.gz::review-d/bounded-independent-review.md",
+      "sha256": "b3cd3a7e283890a2143f313a13634e0821eddaecf8bea34d50fbea4dd846976c"
+    },
+    "reviewIndex": {
+      "path": "raw-evidence.tar.gz::review-d/review-index.json",
+      "sha256": "f9f4ad5428ae2d99beb2bfb0e67915056fe6f36cb86af522fd6df611b88738e4"
+    },
+    "allAuthorAndReviewerArtifactHashesVerified": true,
+    "promotion": "raw-evidence.tar.gz::promotion-manifest.json",
+    "passesPerArm": 1681,
+    "before626": "Actual prior B626 reused only after exact/semantic graph, dependency and102font-byte proof",
+    "mutationSummary": "Raw candidate26killed/29survived; existing native400 supplemental replay addsM22kill;27killed/28open final. All18shared keys preserved,37new/2removed reconciled;82untouched-function sites unexecuted.",
+    "openKinds": {
+      "returnOriginalQuotient": 7,
+      "unreceivedNumericalGuardCases": 20,
+      "sharedM17AbsentSourceRelativeSizing": 1
+    },
+    "parentStillResponsible": [
+      "Conditional4filecopy after exact canonical preconditions",
+      "Canonical build, package and demo receiving",
+      "Release decision",
+      "Browser, OS and fallback compatibility gates"
+    ],
+    "canonicalMutationByChild": false,
+    "dependencyInstallByChild": false
+  },
+  "forms": "raw-evidence.tar.gz::two-forms/manifest.json",
+  "canonicalPromotionBuildPending": false,
+  "finalSource": {
+    "src/typography/code-styles.ts": "0f0cfbc649598168d978a7f59885166e8d1a3263a5671ba549fcada75c9a5115",
+    "oracles/code-rendering.oracle.test.ts": "664776d4c9f398cff90d686dfff71446b46e6021705e0972ac5920baa22cd8eb",
+    "oracles/scalar-inline-code.oracle.test.ts": "27d70912e6d14fe621978819316239e21a4e213ce49aed72313e9e253ff33e13",
+    "oracles/responsive-code.oracle.test.ts": "200d3840e9a74615c1571caef8ab4b57e533f23df969de5393b1e0813a188321",
+    "src/typography/stylesheet.ts": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7",
+    "src/typography/stylesheet-groups.ts": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e",
+    "src/typography/mui.ts": "a870fd537476710a2b85ed67d82a93155de821ab5ab4a3d55920c0e30106f382"
+  }
+}

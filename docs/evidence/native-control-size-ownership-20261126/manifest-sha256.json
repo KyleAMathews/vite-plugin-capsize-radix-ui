@@ -1,0 +1,98 @@
+{
+  "README.md": {
+    "sha256": "78b679be36d34e21fa5951b4575538bfefae4d608b7dcb93e985ef0bde241971",
+    "bytes": 9175
+  },
+  "accepted-summary.json": {
+    "sha256": "86cb3c1e0b0735fed7ad1a68dde5fc5cbf1f08534921c1dd46b4b150c5261708",
+    "bytes": 14382
+  },
+  "all-1063-original-inputs.json": {
+    "sha256": "3494bbc11cd605862c8429449d7d7ca4e84d36deec5a3f28c599382524b7e478",
+    "bytes": 695966
+  },
+  "archive-native.py": {
+    "sha256": "0fde8635317d72afe6cbf3586ff6ce8c1f512f4e2015526fcff479e413449d05",
+    "bytes": 22230
+  },
+  "archive-verification.json": {
+    "sha256": "eb753e71f50779b5dc4d744ab952a60f9464fdcc246f4e1dad33f484d286dea9",
+    "bytes": 846
+  },
+  "exclusions.json": {
+    "sha256": "619513a2b95f42e23cf71de62adc07c805dd8013235c65fc934edc58a5e88711",
+    "bytes": 2373
+  },
+  "final-source/oracles/native-control-size-ownership-driver.mjs": {
+    "sha256": "4181b052218643e2aef83cc4d16d6488c7dac1330a21de356f54948fff4f3ffa",
+    "bytes": 11388
+  },
+  "final-source/oracles/native-control-size-ownership-font-inputs.json": {
+    "sha256": "c87c0cff23f4d5ba906cf1df2f7fe453c5e0d2241729bd1396b822800ffa9cc4",
+    "bytes": 90769
+  },
+  "final-source/oracles/native-control-size-ownership-histories.mjs": {
+    "sha256": "63541fe7df70f309373ab267dcf590cadd485b1717fb220fc67c8b9be3b1bb95",
+    "bytes": 1348
+  },
+  "final-source/oracles/native-control-size-ownership.oracle.test.mjs": {
+    "sha256": "5f2d53b28af474421e9f7c1463fbbf97accaebebf2e7ca6c6e8d27a49c351e9c",
+    "bytes": 8652
+  },
+  "final-source/src/typography/code-styles.ts": {
+    "sha256": "3e2688af1b8935a38f34b359ba6f3ba591388e226ca4daf94831bab8a1521bb6",
+    "bytes": 8586
+  },
+  "final-source/src/typography/font-normalization.ts": {
+    "sha256": "30716d90effd6920c8f741d9ff2b5e06b89df2589191cee6fbe01edd0f8d9186",
+    "bytes": 8878
+  },
+  "final-source/src/typography/mui.ts": {
+    "sha256": "e1f250a23b0c86f4077d23bf48dbb8959ed8596f5937740c9f23ec88353914e9",
+    "bytes": 14299
+  },
+  "final-source/src/typography/native-control-source.ts": {
+    "sha256": "a619b43babe4703d2863489de980a1a78d3dba37a576f265040c3fd76699ef42",
+    "bytes": 19226
+  },
+  "final-source/src/typography/stylesheet.ts": {
+    "sha256": "f995d28eabeab313e27b975968ccb5690c0e861ceae99ee1b062d69fdde2d963",
+    "bytes": 3774
+  },
+  "final-source/src/typography/typography.ts": {
+    "sha256": "a61c706a4963925852edbde0bd30ace4dc73894e04dbe5a55cce0c7055558346",
+    "bytes": 26912
+  },
+  "independent-review.md": {
+    "sha256": "30e9e7ab51aa5131568d6bba763c5873bc94ec063d25b419cd910968437c6356",
+    "bytes": 12782
+  },
+  "oracle-closure.json": {
+    "sha256": "77db71352d318d4fa546bb4640001620dec5c550b3755bdb1eb9bf59db6868e8",
+    "bytes": 12689
+  },
+  "raw-evidence.tar.gz": {
+    "sha256": "97007391099959b48d46e5b2d55fb475b704cd2c488e3110752e759205c4d2d4",
+    "bytes": 3379011
+  },
+  "records.json": {
+    "sha256": "fef3a0956078b1aae4c883e410ab276ef7aff49fc24ef4e82701d1713ccfd5f3",
+    "bytes": 736635
+  },
+  "review-author-bindings.json": {
+    "sha256": "e254e26534a07c197f5cf7ef1c4e322baf8cdaaa2feb14ca8e8cd3e74a96aee7",
+    "bytes": 8081
+  },
+  "source-graphs.json": {
+    "sha256": "a0b926a7242924e154772a698a01b95af247f74204d538013b5d77371ddc0943",
+    "bytes": 73634
+  },
+  "tar-members-sha256.json": {
+    "sha256": "37aa5e0405eaad48e9b5137cda7177d9ac804e98297f2ef83854bb8d9ce4270f",
+    "bytes": 76643
+  },
+  "verify.py": {
+    "sha256": "7807d465c5d93b075711636abf62a23b4c5c84f6ffbdbab915a9f460a4e00d52",
+    "bytes": 11735
+  }
+}

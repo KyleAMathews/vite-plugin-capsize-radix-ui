@@ -1,0 +1,925 @@
+{
+  "kind": "changed-walker-inventory-with-explicit-rename-correspondence",
+  "allSourceKeys": 310,
+  "old": [
+    {
+      "id": "typography/mui.ts:M26",
+      "key": "src/typography/mui.ts#marginRequests:if-true:if ( Array . isArray ( value ) ) return value . flatMap ( marginRequests )",
+      "operator": "if-true",
+      "line": 50
+    },
+    {
+      "id": "typography/mui.ts:M27",
+      "key": "src/typography/mui.ts#marginRequests:if-false:if ( Array . isArray ( value ) ) return value . flatMap ( marginRequests )",
+      "operator": "if-false",
+      "line": 50
+    },
+    {
+      "id": "typography/mui.ts:M28",
+      "key": "src/typography/mui.ts#marginRequests:value-undefined:if ( Array . isArray ( value ) ) return value . flatMap ( marginRequests )",
+      "operator": "value-undefined",
+      "line": 50
+    },
+    {
+      "id": "typography/mui.ts:M29",
+      "key": "src/typography/mui.ts#marginRequests:return-undefined:return value . flatMap ( marginRequests )",
+      "operator": "return-undefined",
+      "line": 50
+    },
+    {
+      "id": "typography/mui.ts:M30",
+      "key": "src/typography/mui.ts#marginRequests:value-undefined:return value . flatMap ( marginRequests )",
+      "operator": "value-undefined",
+      "line": 50
+    },
+    {
+      "id": "typography/mui.ts:M31",
+      "key": "src/typography/mui.ts#marginRequests:if-true:if ( ! value || typeof value !== `object` ) return [ ]",
+      "operator": "if-true",
+      "line": 51
+    },
+    {
+      "id": "typography/mui.ts:M32",
+      "key": "src/typography/mui.ts#marginRequests:if-false:if ( ! value || typeof value !== `object` ) return [ ]",
+      "operator": "if-false",
+      "line": 51
+    },
+    {
+      "id": "typography/mui.ts:M33",
+      "key": "src/typography/mui.ts#marginRequests:binary-swap:if ( ! value || typeof value !== `object` ) return [ ]",
+      "operator": "binary-swap",
+      "line": 51
+    },
+    {
+      "id": "typography/mui.ts:M34",
+      "key": "src/typography/mui.ts#marginRequests:drop-not:if ( ! value || typeof value !== `object` ) return [ ]",
+      "operator": "drop-not",
+      "line": 51
+    },
+    {
+      "id": "typography/mui.ts:M35",
+      "key": "src/typography/mui.ts#marginRequests:binary-swap:if ( ! value || typeof value !== `object` ) return [ ]~2",
+      "operator": "binary-swap",
+      "line": 51
+    },
+    {
+      "id": "typography/mui.ts:M36",
+      "key": "src/typography/mui.ts#marginRequests:return-undefined:return [ ]",
+      "operator": "return-undefined",
+      "line": 51
+    },
+    {
+      "id": "typography/mui.ts:M37",
+      "key": "src/typography/mui.ts#marginRequests:return-undefined:return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : MarginStyle [ ] => { if ( key . startsWith ( `@media` ) ) return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n    )\n    if (!terms.length) return []\n    switch (key) {\n      case ` margin `:\n        return [\n          {\n            \"--type-margin-start\": terms[0],\n            \"--type-margin-end\": terms[2] ?? terms[0],\n          },\n        ]\n      case ` marginBlock `:\n        return [\n          {\n            \"--type-margin-start\": terms[0],\n            \"--type-margin-end\": terms[1] ?? terms[0],\n          },\n        ]\n      case ` marginTop `:\n      case ` marginBlockStart `:\n        return [{ \"--type-margin-start\": terms[0] }]\n      case ` marginBottom `:\n      case ` marginBlockEnd `:\n        return [{ \"--type-margin-end\": terms[0] }]\n      default:\n        return []\n    }\n  })",
+      "operator": "return-undefined",
+      "line": 52
+    },
+    {
+      "id": "typography/mui.ts:M38",
+      "key": "src/typography/mui.ts#marginRequests:value-undefined:return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : MarginStyle [ ] => { if ( key . startsWith ( `@media` ) ) return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n    )\n    if (!terms.length) return []\n    switch (key) {\n      case ` margin `:\n        return [\n          {\n            \"--type-margin-start\": terms[0],\n            \"--type-margin-end\": terms[2] ?? terms[0],\n          },\n        ]\n      case ` marginBlock `:\n        return [\n          {\n            \"--type-margin-start\": terms[0],\n            \"--type-margin-end\": terms[1] ?? terms[0],\n          },\n        ]\n      case ` marginTop `:\n      case ` marginBlockStart `:\n        return [{ \"--type-margin-start\": terms[0] }]\n      case ` marginBottom `:\n      case ` marginBlockEnd `:\n        return [{ \"--type-margin-end\": terms[0] }]\n      default:\n        return []\n    }\n  })",
+      "operator": "value-undefined",
+      "line": 52
+    },
+    {
+      "id": "typography/mui.ts:M39",
+      "key": "src/typography/mui.ts#marginRequests:if-true:if ( key . startsWith ( `@media` ) ) return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "operator": "if-true",
+      "line": 53
+    },
+    {
+      "id": "typography/mui.ts:M40",
+      "key": "src/typography/mui.ts#marginRequests:if-false:if ( key . startsWith ( `@media` ) ) return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "operator": "if-false",
+      "line": 53
+    },
+    {
+      "id": "typography/mui.ts:M41",
+      "key": "src/typography/mui.ts#marginRequests:value-undefined:if ( key . startsWith ( `@media` ) ) return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "operator": "value-undefined",
+      "line": 53
+    },
+    {
+      "id": "typography/mui.ts:M42",
+      "key": "src/typography/mui.ts#marginRequests:return-undefined:return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "operator": "return-undefined",
+      "line": 54
+    },
+    {
+      "id": "typography/mui.ts:M43",
+      "key": "src/typography/mui.ts#marginRequests:value-undefined:return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "operator": "value-undefined",
+      "line": 54
+    },
+    {
+      "id": "typography/mui.ts:M44",
+      "key": "src/typography/mui.ts#marginRequests:field-drop:return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "operator": "field-drop",
+      "line": 54
+    },
+    {
+      "id": "typography/mui.ts:M45",
+      "key": "src/typography/mui.ts#marginRequests:if-true:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]",
+      "operator": "if-true",
+      "line": 55
+    },
+    {
+      "id": "typography/mui.ts:M46",
+      "key": "src/typography/mui.ts#marginRequests:if-false:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]",
+      "operator": "if-false",
+      "line": 55
+    },
+    {
+      "id": "typography/mui.ts:M47",
+      "key": "src/typography/mui.ts#marginRequests:binary-swap:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]",
+      "operator": "binary-swap",
+      "line": 55
+    },
+    {
+      "id": "typography/mui.ts:M48",
+      "key": "src/typography/mui.ts#marginRequests:binary-swap:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]~2",
+      "operator": "binary-swap",
+      "line": 55
+    },
+    {
+      "id": "typography/mui.ts:M49",
+      "key": "src/typography/mui.ts#marginRequests:binary-swap:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]~3",
+      "operator": "binary-swap",
+      "line": 55
+    },
+    {
+      "id": "typography/mui.ts:M50",
+      "key": "src/typography/mui.ts#marginRequests:return-undefined:return [ ]~2",
+      "operator": "return-undefined",
+      "line": 55
+    },
+    {
+      "id": "typography/mui.ts:M51",
+      "key": "src/typography/mui.ts#marginRequests:value-undefined:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n    )",
+      "operator": "value-undefined",
+      "line": 56
+    },
+    {
+      "id": "typography/mui.ts:M52",
+      "key": "src/typography/mui.ts#marginRequests:binary-swap:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n    )",
+      "operator": "binary-swap",
+      "line": 57
+    },
+    {
+      "id": "typography/mui.ts:M53",
+      "key": "src/typography/mui.ts#marginRequests:if-true:if ( ! terms . length ) return [ ]",
+      "operator": "if-true",
+      "line": 59
+    },
+    {
+      "id": "typography/mui.ts:M54",
+      "key": "src/typography/mui.ts#marginRequests:if-false:if ( ! terms . length ) return [ ]",
+      "operator": "if-false",
+      "line": 59
+    },
+    {
+      "id": "typography/mui.ts:M55",
+      "key": "src/typography/mui.ts#marginRequests:drop-not:if ( ! terms . length ) return [ ]",
+      "operator": "drop-not",
+      "line": 59
+    },
+    {
+      "id": "typography/mui.ts:M56",
+      "key": "src/typography/mui.ts#marginRequests:return-undefined:return [ ]~3",
+      "operator": "return-undefined",
+      "line": 59
+    },
+    {
+      "id": "typography/mui.ts:M57",
+      "key": "src/typography/mui.ts#marginRequests:return-undefined:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]",
+      "operator": "return-undefined",
+      "line": 62
+    },
+    {
+      "id": "typography/mui.ts:M58",
+      "key": "src/typography/mui.ts#marginRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]",
+      "operator": "field-drop",
+      "line": 64
+    },
+    {
+      "id": "typography/mui.ts:M59",
+      "key": "src/typography/mui.ts#marginRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]~2",
+      "operator": "field-drop",
+      "line": 65
+    },
+    {
+      "id": "typography/mui.ts:M60",
+      "key": "src/typography/mui.ts#marginRequests:binary-swap:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]",
+      "operator": "binary-swap",
+      "line": 65
+    },
+    {
+      "id": "typography/mui.ts:M61",
+      "key": "src/typography/mui.ts#marginRequests:return-undefined:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]",
+      "operator": "return-undefined",
+      "line": 69
+    },
+    {
+      "id": "typography/mui.ts:M62",
+      "key": "src/typography/mui.ts#marginRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]",
+      "operator": "field-drop",
+      "line": 71
+    },
+    {
+      "id": "typography/mui.ts:M63",
+      "key": "src/typography/mui.ts#marginRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]~2",
+      "operator": "field-drop",
+      "line": 72
+    },
+    {
+      "id": "typography/mui.ts:M64",
+      "key": "src/typography/mui.ts#marginRequests:binary-swap:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]",
+      "operator": "binary-swap",
+      "line": 72
+    },
+    {
+      "id": "typography/mui.ts:M65",
+      "key": "src/typography/mui.ts#marginRequests:return-undefined:return [ { \"--type-margin-start\" : terms [ 0 ] } ]",
+      "operator": "return-undefined",
+      "line": 77
+    },
+    {
+      "id": "typography/mui.ts:M66",
+      "key": "src/typography/mui.ts#marginRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] } ]",
+      "operator": "field-drop",
+      "line": 77
+    },
+    {
+      "id": "typography/mui.ts:M67",
+      "key": "src/typography/mui.ts#marginRequests:return-undefined:return [ { \"--type-margin-end\" : terms [ 0 ] } ]",
+      "operator": "return-undefined",
+      "line": 80
+    },
+    {
+      "id": "typography/mui.ts:M68",
+      "key": "src/typography/mui.ts#marginRequests:field-drop:return [ { \"--type-margin-end\" : terms [ 0 ] } ]",
+      "operator": "field-drop",
+      "line": 80
+    },
+    {
+      "id": "typography/mui.ts:M69",
+      "key": "src/typography/mui.ts#marginRequests:return-undefined:return [ ]~4",
+      "operator": "return-undefined",
+      "line": 82
+    }
+  ],
+  "current": [
+    {
+      "id": "typography/mui.ts:M26",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( Array . isArray ( value ) ) return value . flatMap ( nativeTypographyRequests )",
+      "operator": "if-true",
+      "line": 52
+    },
+    {
+      "id": "typography/mui.ts:M27",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( Array . isArray ( value ) ) return value . flatMap ( nativeTypographyRequests )",
+      "operator": "if-false",
+      "line": 52
+    },
+    {
+      "id": "typography/mui.ts:M28",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:if ( Array . isArray ( value ) ) return value . flatMap ( nativeTypographyRequests )",
+      "operator": "value-undefined",
+      "line": 52
+    },
+    {
+      "id": "typography/mui.ts:M29",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return value . flatMap ( nativeTypographyRequests )",
+      "operator": "return-undefined",
+      "line": 52
+    },
+    {
+      "id": "typography/mui.ts:M30",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:return value . flatMap ( nativeTypographyRequests )",
+      "operator": "value-undefined",
+      "line": 52
+    },
+    {
+      "id": "typography/mui.ts:M31",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( ! value || typeof value !== `object` ) return [ ]",
+      "operator": "if-true",
+      "line": 53
+    },
+    {
+      "id": "typography/mui.ts:M32",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( ! value || typeof value !== `object` ) return [ ]",
+      "operator": "if-false",
+      "line": 53
+    },
+    {
+      "id": "typography/mui.ts:M33",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:if ( ! value || typeof value !== `object` ) return [ ]",
+      "operator": "binary-swap",
+      "line": 53
+    },
+    {
+      "id": "typography/mui.ts:M34",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:drop-not:if ( ! value || typeof value !== `object` ) return [ ]",
+      "operator": "drop-not",
+      "line": 53
+    },
+    {
+      "id": "typography/mui.ts:M35",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:if ( ! value || typeof value !== `object` ) return [ ]~2",
+      "operator": "binary-swap",
+      "line": 53
+    },
+    {
+      "id": "typography/mui.ts:M36",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ ]",
+      "operator": "return-undefined",
+      "line": 53
+    },
+    {
+      "id": "typography/mui.ts:M37",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : NativeTypographyStyle [ ] => { if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )\n      if (!terms.length) return []\n      switch (key) {\n        case ` margin `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[2] ?? terms[0],\n            },\n          ]\n        case ` marginBlock `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[1] ?? terms[0],\n            },\n          ]\n        case ` marginTop `:\n        case ` marginBlockStart `:\n          return [{ \"--type-margin-start\": terms[0] }]\n        case ` marginBottom `:\n        case ` marginBlockEnd `:\n          return [{ \"--type-margin-end\": terms[0] }]\n        default:\n          return []\n      }\n    }\n  )",
+      "operator": "return-undefined",
+      "line": 54
+    },
+    {
+      "id": "typography/mui.ts:M38",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : NativeTypographyStyle [ ] => { if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )\n      if (!terms.length) return []\n      switch (key) {\n        case ` margin `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[2] ?? terms[0],\n            },\n          ]\n        case ` marginBlock `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[1] ?? terms[0],\n            },\n          ]\n        case ` marginTop `:\n        case ` marginBlockStart `:\n          return [{ \"--type-margin-start\": terms[0] }]\n        case ` marginBottom `:\n        case ` marginBlockEnd `:\n          return [{ \"--type-margin-end\": terms[0] }]\n        default:\n          return []\n      }\n    }\n  )",
+      "operator": "value-undefined",
+      "line": 54
+    },
+    {
+      "id": "typography/mui.ts:M39",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "operator": "if-true",
+      "line": 56
+    },
+    {
+      "id": "typography/mui.ts:M40",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "operator": "if-false",
+      "line": 56
+    },
+    {
+      "id": "typography/mui.ts:M41",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "operator": "value-undefined",
+      "line": 56
+    },
+    {
+      "id": "typography/mui.ts:M42",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "operator": "return-undefined",
+      "line": 57
+    },
+    {
+      "id": "typography/mui.ts:M43",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "operator": "value-undefined",
+      "line": 57
+    },
+    {
+      "id": "typography/mui.ts:M44",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "operator": "field-drop",
+      "line": 58
+    },
+    {
+      "id": "typography/mui.ts:M45",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]",
+      "operator": "if-true",
+      "line": 60
+    },
+    {
+      "id": "typography/mui.ts:M46",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]",
+      "operator": "if-false",
+      "line": 60
+    },
+    {
+      "id": "typography/mui.ts:M47",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]",
+      "operator": "binary-swap",
+      "line": 60
+    },
+    {
+      "id": "typography/mui.ts:M48",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]~2",
+      "operator": "binary-swap",
+      "line": 60
+    },
+    {
+      "id": "typography/mui.ts:M49",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]~3",
+      "operator": "binary-swap",
+      "line": 60
+    },
+    {
+      "id": "typography/mui.ts:M50",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ ]~2",
+      "operator": "return-undefined",
+      "line": 60
+    },
+    {
+      "id": "typography/mui.ts:M51",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "operator": "if-true",
+      "line": 61
+    },
+    {
+      "id": "typography/mui.ts:M52",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "operator": "if-false",
+      "line": 61
+    },
+    {
+      "id": "typography/mui.ts:M53",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "operator": "binary-swap",
+      "line": 61
+    },
+    {
+      "id": "typography/mui.ts:M54",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "operator": "return-undefined",
+      "line": 62
+    },
+    {
+      "id": "typography/mui.ts:M55",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "operator": "field-drop",
+      "line": 64
+    },
+    {
+      "id": "typography/mui.ts:M56",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"&&&\" : { fontSize : request , } , } , ]~2",
+      "operator": "field-drop",
+      "line": 65
+    },
+    {
+      "id": "typography/mui.ts:M57",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )",
+      "operator": "value-undefined",
+      "line": 69
+    },
+    {
+      "id": "typography/mui.ts:M58",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )",
+      "operator": "binary-swap",
+      "line": 70
+    },
+    {
+      "id": "typography/mui.ts:M59",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( ! terms . length ) return [ ]",
+      "operator": "if-true",
+      "line": 72
+    },
+    {
+      "id": "typography/mui.ts:M60",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( ! terms . length ) return [ ]",
+      "operator": "if-false",
+      "line": 72
+    },
+    {
+      "id": "typography/mui.ts:M61",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:drop-not:if ( ! terms . length ) return [ ]",
+      "operator": "drop-not",
+      "line": 72
+    },
+    {
+      "id": "typography/mui.ts:M62",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ ]~3",
+      "operator": "return-undefined",
+      "line": 72
+    },
+    {
+      "id": "typography/mui.ts:M63",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]",
+      "operator": "return-undefined",
+      "line": 75
+    },
+    {
+      "id": "typography/mui.ts:M64",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]",
+      "operator": "field-drop",
+      "line": 77
+    },
+    {
+      "id": "typography/mui.ts:M65",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]~2",
+      "operator": "field-drop",
+      "line": 78
+    },
+    {
+      "id": "typography/mui.ts:M66",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]",
+      "operator": "binary-swap",
+      "line": 78
+    },
+    {
+      "id": "typography/mui.ts:M67",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]",
+      "operator": "return-undefined",
+      "line": 82
+    },
+    {
+      "id": "typography/mui.ts:M68",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]",
+      "operator": "field-drop",
+      "line": 84
+    },
+    {
+      "id": "typography/mui.ts:M69",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]~2",
+      "operator": "field-drop",
+      "line": 85
+    },
+    {
+      "id": "typography/mui.ts:M70",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]",
+      "operator": "binary-swap",
+      "line": 85
+    },
+    {
+      "id": "typography/mui.ts:M71",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ { \"--type-margin-start\" : terms [ 0 ] } ]",
+      "operator": "return-undefined",
+      "line": 90
+    },
+    {
+      "id": "typography/mui.ts:M72",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] } ]",
+      "operator": "field-drop",
+      "line": 90
+    },
+    {
+      "id": "typography/mui.ts:M73",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ { \"--type-margin-end\" : terms [ 0 ] } ]",
+      "operator": "return-undefined",
+      "line": 93
+    },
+    {
+      "id": "typography/mui.ts:M74",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"--type-margin-end\" : terms [ 0 ] } ]",
+      "operator": "field-drop",
+      "line": 93
+    },
+    {
+      "id": "typography/mui.ts:M75",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ ]~4",
+      "operator": "return-undefined",
+      "line": 95
+    }
+  ],
+  "renameCorrespondence": [
+    {
+      "old": "src/typography/mui.ts#marginRequests:if-true:if ( Array . isArray ( value ) ) return value . flatMap ( marginRequests )",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( Array . isArray ( value ) ) return value . flatMap ( nativeTypographyRequests )",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:if-false:if ( Array . isArray ( value ) ) return value . flatMap ( marginRequests )",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( Array . isArray ( value ) ) return value . flatMap ( nativeTypographyRequests )",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:value-undefined:if ( Array . isArray ( value ) ) return value . flatMap ( marginRequests )",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:if ( Array . isArray ( value ) ) return value . flatMap ( nativeTypographyRequests )",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:return-undefined:return value . flatMap ( marginRequests )",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return value . flatMap ( nativeTypographyRequests )",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:value-undefined:return value . flatMap ( marginRequests )",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:return value . flatMap ( nativeTypographyRequests )",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:if-true:if ( ! value || typeof value !== `object` ) return [ ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( ! value || typeof value !== `object` ) return [ ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:if-false:if ( ! value || typeof value !== `object` ) return [ ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( ! value || typeof value !== `object` ) return [ ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:binary-swap:if ( ! value || typeof value !== `object` ) return [ ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:if ( ! value || typeof value !== `object` ) return [ ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:drop-not:if ( ! value || typeof value !== `object` ) return [ ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:drop-not:if ( ! value || typeof value !== `object` ) return [ ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:binary-swap:if ( ! value || typeof value !== `object` ) return [ ]~2",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:if ( ! value || typeof value !== `object` ) return [ ]~2",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:return-undefined:return [ ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:return-undefined:return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : MarginStyle [ ] => { if ( key . startsWith ( `@media` ) ) return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n    )\n    if (!terms.length) return []\n    switch (key) {\n      case ` margin `:\n        return [\n          {\n            \"--type-margin-start\": terms[0],\n            \"--type-margin-end\": terms[2] ?? terms[0],\n          },\n        ]\n      case ` marginBlock `:\n        return [\n          {\n            \"--type-margin-start\": terms[0],\n            \"--type-margin-end\": terms[1] ?? terms[0],\n          },\n        ]\n      case ` marginTop `:\n      case ` marginBlockStart `:\n        return [{ \"--type-margin-start\": terms[0] }]\n      case ` marginBottom `:\n      case ` marginBlockEnd `:\n        return [{ \"--type-margin-end\": terms[0] }]\n      default:\n        return []\n    }\n  })",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : NativeTypographyStyle [ ] => { if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n    )\n    if (!terms.length) return []\n    switch (key) {\n      case ` margin `:\n        return [\n          {\n            \"--type-margin-start\": terms[0],\n            \"--type-margin-end\": terms[2] ?? terms[0],\n          },\n        ]\n      case ` marginBlock `:\n        return [\n          {\n            \"--type-margin-start\": terms[0],\n            \"--type-margin-end\": terms[1] ?? terms[0],\n          },\n        ]\n      case ` marginTop `:\n      case ` marginBlockStart `:\n        return [{ \"--type-margin-start\": terms[0] }]\n      case ` marginBottom `:\n      case ` marginBlockEnd `:\n        return [{ \"--type-margin-end\": terms[0] }]\n      default:\n        return []\n    }\n  })",
+      "matched": false
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:value-undefined:return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : MarginStyle [ ] => { if ( key . startsWith ( `@media` ) ) return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n    )\n    if (!terms.length) return []\n    switch (key) {\n      case ` margin `:\n        return [\n          {\n            \"--type-margin-start\": terms[0],\n            \"--type-margin-end\": terms[2] ?? terms[0],\n          },\n        ]\n      case ` marginBlock `:\n        return [\n          {\n            \"--type-margin-start\": terms[0],\n            \"--type-margin-end\": terms[1] ?? terms[0],\n          },\n        ]\n      case ` marginTop `:\n      case ` marginBlockStart `:\n        return [{ \"--type-margin-start\": terms[0] }]\n      case ` marginBottom `:\n      case ` marginBlockEnd `:\n        return [{ \"--type-margin-end\": terms[0] }]\n      default:\n        return []\n    }\n  })",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : NativeTypographyStyle [ ] => { if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n    )\n    if (!terms.length) return []\n    switch (key) {\n      case ` margin `:\n        return [\n          {\n            \"--type-margin-start\": terms[0],\n            \"--type-margin-end\": terms[2] ?? terms[0],\n          },\n        ]\n      case ` marginBlock `:\n        return [\n          {\n            \"--type-margin-start\": terms[0],\n            \"--type-margin-end\": terms[1] ?? terms[0],\n          },\n        ]\n      case ` marginTop `:\n      case ` marginBlockStart `:\n        return [{ \"--type-margin-start\": terms[0] }]\n      case ` marginBottom `:\n      case ` marginBlockEnd `:\n        return [{ \"--type-margin-end\": terms[0] }]\n      default:\n        return []\n    }\n  })",
+      "matched": false
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:if-true:if ( key . startsWith ( `@media` ) ) return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "matched": false
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:if-false:if ( key . startsWith ( `@media` ) ) return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "matched": false
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:value-undefined:if ( key . startsWith ( `@media` ) ) return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "matched": false
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:return-undefined:return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "matched": false
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:value-undefined:return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "matched": false
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:field-drop:return marginRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style } ) )",
+      "matched": false
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:if-true:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:if-false:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:binary-swap:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:binary-swap:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]~2",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]~2",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:binary-swap:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]~3",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:if ( typeof request !== `number` && typeof request !== `string` ) return [ ]~3",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:return-undefined:return [ ]~2",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ ]~2",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:value-undefined:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n    )",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n    )",
+      "matched": false
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:binary-swap:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n    )",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n    )",
+      "matched": false
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:if-true:if ( ! terms . length ) return [ ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( ! terms . length ) return [ ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:if-false:if ( ! terms . length ) return [ ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( ! terms . length ) return [ ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:drop-not:if ( ! terms . length ) return [ ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:drop-not:if ( ! terms . length ) return [ ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:return-undefined:return [ ]~3",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ ]~3",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:return-undefined:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]~2",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]~2",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:binary-swap:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 2 ] ?? terms [ 0 ] , } , ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:return-undefined:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]~2",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]~2",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:binary-swap:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:return [ { \"--type-margin-start\" : terms [ 0 ] , \"--type-margin-end\" : terms [ 1 ] ?? terms [ 0 ] , } , ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:return-undefined:return [ { \"--type-margin-start\" : terms [ 0 ] } ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ { \"--type-margin-start\" : terms [ 0 ] } ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] } ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"--type-margin-start\" : terms [ 0 ] } ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:return-undefined:return [ { \"--type-margin-end\" : terms [ 0 ] } ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ { \"--type-margin-end\" : terms [ 0 ] } ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:field-drop:return [ { \"--type-margin-end\" : terms [ 0 ] } ]",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"--type-margin-end\" : terms [ 0 ] } ]",
+      "matched": true
+    },
+    {
+      "old": "src/typography/mui.ts#marginRequests:return-undefined:return [ ]~4",
+      "normalized": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ ]~4",
+      "matched": true
+    }
+  ],
+  "added": [
+    {
+      "id": "typography/mui.ts:M37",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : NativeTypographyStyle [ ] => { if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )\n      if (!terms.length) return []\n      switch (key) {\n        case ` margin `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[2] ?? terms[0],\n            },\n          ]\n        case ` marginBlock `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[1] ?? terms[0],\n            },\n          ]\n        case ` marginTop `:\n        case ` marginBlockStart `:\n          return [{ \"--type-margin-start\": terms[0] }]\n        case ` marginBottom `:\n        case ` marginBlockEnd `:\n          return [{ \"--type-margin-end\": terms[0] }]\n        default:\n          return []\n      }\n    }\n  )",
+      "operator": "return-undefined",
+      "line": 54,
+      "original": "Object.entries(value).flatMap(\n    ([key, request]): NativeTypographyStyle[] => {\n      if (key.startsWith(`@media`))\n        return nativeTypographyRequests(request).map((style) => ({\n          [key]: style,\n        }))\n      if (typeof request !== `number` && typeof request !== `string`) return []\n      if (key === `fontSize`)\n        return [\n          {\n            \"&&&\": {\n              fontSize: request,\n            },\n          },\n        ]\n      const terms = marginTerms(\n        typeof request === `number` ? `${request}px` : request\n      )\n      if (!terms.length) return []\n      switch (key) {\n        case `margin`:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[2] ?? terms[0],\n            },\n          ]\n        case `marginBlock`:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[1] ?? terms[0],\n            },\n          ]\n        case `marginTop`:\n        case `marginBlockStart`:\n          return [{ \"--type-margin-start\": terms[0] }]\n        case `marginBottom`:\n        case `marginBlockEnd`:\n          return [{ \"--type-margin-end\": terms[0] }]\n        default:\n          return []\n      }\n    }\n  )",
+      "replacement": "undefined"
+    },
+    {
+      "id": "typography/mui.ts:M38",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : NativeTypographyStyle [ ] => { if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )\n      if (!terms.length) return []\n      switch (key) {\n        case ` margin `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[2] ?? terms[0],\n            },\n          ]\n        case ` marginBlock `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[1] ?? terms[0],\n            },\n          ]\n        case ` marginTop `:\n        case ` marginBlockStart `:\n          return [{ \"--type-margin-start\": terms[0] }]\n        case ` marginBottom `:\n        case ` marginBlockEnd `:\n          return [{ \"--type-margin-end\": terms[0] }]\n        default:\n          return []\n      }\n    }\n  )",
+      "operator": "value-undefined",
+      "line": 54,
+      "original": "Object.entries(value).flatMap(\n    ([key, request]): NativeTypographyStyle[] => {\n      if (key.startsWith(`@media`))\n        return nativeTypographyRequests(request).map((style) => ({\n          [key]: style,\n        }))\n      if (typeof request !== `number` && typeof request !== `string`) return []\n      if (key === `fontSize`)\n        return [\n          {\n            \"&&&\": {\n              fontSize: request,\n            },\n          },\n        ]\n      const terms = marginTerms(\n        typeof request === `number` ? `${request}px` : request\n      )\n      if (!terms.length) return []\n      switch (key) {\n        case `margin`:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[2] ?? terms[0],\n            },\n          ]\n        case `marginBlock`:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[1] ?? terms[0],\n            },\n          ]\n        case `marginTop`:\n        case `marginBlockStart`:\n          return [{ \"--type-margin-start\": terms[0] }]\n        case `marginBottom`:\n        case `marginBlockEnd`:\n          return [{ \"--type-margin-end\": terms[0] }]\n        default:\n          return []\n      }\n    }\n  )",
+      "replacement": "undefined"
+    },
+    {
+      "id": "typography/mui.ts:M39",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "operator": "if-true",
+      "line": 56,
+      "original": "key.startsWith(`@media`)",
+      "replacement": "true"
+    },
+    {
+      "id": "typography/mui.ts:M40",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "operator": "if-false",
+      "line": 56,
+      "original": "key.startsWith(`@media`)",
+      "replacement": "false"
+    },
+    {
+      "id": "typography/mui.ts:M41",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "operator": "value-undefined",
+      "line": 56,
+      "original": "key.startsWith(`@media`)",
+      "replacement": "undefined"
+    },
+    {
+      "id": "typography/mui.ts:M42",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "operator": "return-undefined",
+      "line": 57,
+      "original": "nativeTypographyRequests(request).map((style) => ({\n          [key]: style,\n        }))",
+      "replacement": "undefined"
+    },
+    {
+      "id": "typography/mui.ts:M43",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "operator": "value-undefined",
+      "line": 57,
+      "original": "nativeTypographyRequests(request).map((style) => ({\n          [key]: style,\n        }))",
+      "replacement": "undefined"
+    },
+    {
+      "id": "typography/mui.ts:M44",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "operator": "field-drop",
+      "line": 58,
+      "original": "[key]: style",
+      "replacement": ""
+    },
+    {
+      "id": "typography/mui.ts:M51",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "operator": "if-true",
+      "line": 61,
+      "original": "key === `fontSize`",
+      "replacement": "true"
+    },
+    {
+      "id": "typography/mui.ts:M52",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "operator": "if-false",
+      "line": 61,
+      "original": "key === `fontSize`",
+      "replacement": "false"
+    },
+    {
+      "id": "typography/mui.ts:M53",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "operator": "binary-swap",
+      "line": 61,
+      "original": "===",
+      "replacement": "!=="
+    },
+    {
+      "id": "typography/mui.ts:M54",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "operator": "return-undefined",
+      "line": 62,
+      "original": "[\n          {\n            \"&&&\": {\n              fontSize: request,\n            },\n          },\n        ]",
+      "replacement": "undefined"
+    },
+    {
+      "id": "typography/mui.ts:M55",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "operator": "field-drop",
+      "line": 64,
+      "original": "\"&&&\": {\n              fontSize: request,\n            }",
+      "replacement": ""
+    },
+    {
+      "id": "typography/mui.ts:M56",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"&&&\" : { fontSize : request , } , } , ]~2",
+      "operator": "field-drop",
+      "line": 65,
+      "original": "fontSize: request",
+      "replacement": ""
+    },
+    {
+      "id": "typography/mui.ts:M57",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )",
+      "operator": "value-undefined",
+      "line": 69,
+      "original": "marginTerms(\n        typeof request === `number` ? `${request}px` : request\n      )",
+      "replacement": "undefined"
+    },
+    {
+      "id": "typography/mui.ts:M58",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )",
+      "operator": "binary-swap",
+      "line": 70,
+      "original": "===",
+      "replacement": "!=="
+    }
+  ],
+  "scope": "Only changed walker; caller remains behaviorally unchanged aside from renamed call. All exact framework keys retained. Correspondence is source accounting, not mutation-kill credit."
+}

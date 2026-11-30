@@ -1,0 +1,77 @@
+{
+  "browser": "157.0.8103.79",
+  "size": 17.142857142857142,
+  "style": {
+    "font-size": "19.02085148083624px",
+    "font-size-adjust": "none",
+    "line-height": "21.428571428571427px",
+    "text-box": "trim-both ex alphabetic",
+    "padding-block-start": "calc(23.449776785714285px - 1ex)",
+    "padding-block-end": "7.236049107142857px"
+  },
+  "source": {
+    "resource": "sha256:02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
+    "capHeight": 670,
+    "xHeight": 492,
+    "unitsPerEm": 1000,
+    "textAdvance": 11475
+  },
+  "expectedWidth": 218.2642707425958,
+  "rows": [
+    {
+      "parentAdjustment": "none",
+      "reset": true,
+      "fontSize": "19.0209px",
+      "adjustment": "none",
+      "width": 218.265625,
+      "loaded": true
+    },
+    {
+      "parentAdjustment": "none",
+      "reset": false,
+      "fontSize": "19.0209px",
+      "adjustment": "none",
+      "width": 218.265625,
+      "loaded": true
+    },
+    {
+      "parentAdjustment": "cap-height 0.8",
+      "reset": true,
+      "fontSize": "19.0209px",
+      "adjustment": "none",
+      "width": 218.265625,
+      "loaded": true
+    },
+    {
+      "parentAdjustment": "cap-height 0.8",
+      "reset": false,
+      "fontSize": "19.0209px",
+      "adjustment": "cap-height 0.8",
+      "width": 260.609375,
+      "loaded": true
+    },
+    {
+      "parentAdjustment": "ex-height 0.7",
+      "reset": true,
+      "fontSize": "19.0209px",
+      "adjustment": "none",
+      "width": 218.265625,
+      "loaded": true
+    },
+    {
+      "parentAdjustment": "ex-height 0.7",
+      "reset": false,
+      "fontSize": "19.0209px",
+      "adjustment": "0.7",
+      "width": 310.515625,
+      "loaded": true
+    }
+  ],
+  "hashes": {
+    "/Users/kyle.mathews/programs/typography-next/src/typography/font-normalization.ts": "5c12cc5706c90fa4a31fa3cf2812be5b6fd91e213b4548b11b640b6446079a61",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/text-style.ts": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe",
+    "/Users/kyle.mathews/programs/typography-next/oracles/font-rendering-inputs.ts": "63b61f7f4e72d290d5346ccfa6f75fc171d6e251dc4df3a39f09b87176e7ed8c",
+    "/Users/kyle.mathews/programs/typography-next/oracles/code-font-inputs.ts": "9eb4baaf676cb985cffff1ba50d941750262b7efd1badb2cdc8f2c6475674ad7",
+    "/Users/kyle.mathews/programs/typography-next/oracles/normalization-premise.oracle.test.ts": "8fa340324bb82b942dd180847de5005b35ba341311f69e9f9c0fe2708cd9a2d2"
+  }
+}

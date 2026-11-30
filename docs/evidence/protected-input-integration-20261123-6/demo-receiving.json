@@ -1,0 +1,438 @@
+{
+  "rows": [
+    {
+      "host": "radix",
+      "id": "inter",
+      "nativeProtection": "selected",
+      "inputs": [
+        {
+          "family": "type-input-family-211e4e8e2a5f0b021fe1ad178b65954a7cdc687b127758dcd26fe9480f80edb8",
+          "size": "13.4543px",
+          "height": 30,
+          "width": 152,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter"
+      ]
+    },
+    {
+      "host": "radix",
+      "id": "josefin-sans",
+      "nativeProtection": "selected",
+      "inputs": [
+        {
+          "family": "type-input-family-61a5e004001394451d91522c2d3cdc58078516b889b69555d45326e6e811ccc0",
+          "size": "17.7408px",
+          "height": 30,
+          "width": 152,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\""
+      ]
+    },
+    {
+      "host": "radix",
+      "id": "epilogue",
+      "nativeProtection": "selected",
+      "inputs": [
+        {
+          "family": "type-input-family-8084737d4376f1ce4533fb6fd699deaf20c8e1a986378f4e9295d3d1b95a79c6",
+          "size": "13.8318px",
+          "height": 30,
+          "width": 152,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue"
+      ]
+    },
+    {
+      "host": "radix",
+      "id": "source-serif-4",
+      "nativeProtection": "selected",
+      "inputs": [
+        {
+          "family": "type-input-family-20aab37a135c55f5a6a32577a869c5f624766414da4a9b27b7feb7565f3c8eb2",
+          "size": "14.9283px",
+          "height": 30,
+          "width": 152,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\""
+      ]
+    },
+    {
+      "host": "mui",
+      "id": "inter",
+      "nativeProtection": "selected",
+      "inputs": [
+        {
+          "family": "type-input-family-211e4e8e2a5f0b021fe1ad178b65954a7cdc687b127758dcd26fe9480f80edb8",
+          "size": "13.4543px",
+          "height": 40,
+          "width": 147,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter"
+      ]
+    },
+    {
+      "host": "mui",
+      "id": "josefin-sans",
+      "nativeProtection": "selected",
+      "inputs": [
+        {
+          "family": "type-input-family-61a5e004001394451d91522c2d3cdc58078516b889b69555d45326e6e811ccc0",
+          "size": "17.7408px",
+          "height": 40,
+          "width": 147,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\""
+      ]
+    },
+    {
+      "host": "mui",
+      "id": "epilogue",
+      "nativeProtection": "selected",
+      "inputs": [
+        {
+          "family": "type-input-family-8084737d4376f1ce4533fb6fd699deaf20c8e1a986378f4e9295d3d1b95a79c6",
+          "size": "13.8318px",
+          "height": 40,
+          "width": 147,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue"
+      ]
+    },
+    {
+      "host": "mui",
+      "id": "source-serif-4",
+      "nativeProtection": "selected",
+      "inputs": [
+        {
+          "family": "type-input-family-20aab37a135c55f5a6a32577a869c5f624766414da4a9b27b7feb7565f3c8eb2",
+          "size": "14.9283px",
+          "height": 40,
+          "width": 147,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\""
+      ]
+    },
+    {
+      "host": "base-ui",
+      "id": "inter",
+      "nativeProtection": "selected",
+      "inputs": [
+        {
+          "family": "type-input-family-211e4e8e2a5f0b021fe1ad178b65954a7cdc687b127758dcd26fe9480f80edb8",
+          "size": "16px",
+          "height": 23.1875,
+          "width": 145.671875,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter"
+      ]
+    },
+    {
+      "host": "base-ui",
+      "id": "josefin-sans",
+      "nativeProtection": "selected",
+      "inputs": [
+        {
+          "family": "type-input-family-61a5e004001394451d91522c2d3cdc58078516b889b69555d45326e6e811ccc0",
+          "size": "21.0975px",
+          "height": 23.1875,
+          "width": 145.671875,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\""
+      ]
+    },
+    {
+      "host": "base-ui",
+      "id": "epilogue",
+      "nativeProtection": "selected",
+      "inputs": [
+        {
+          "family": "type-input-family-8084737d4376f1ce4533fb6fd699deaf20c8e1a986378f4e9295d3d1b95a79c6",
+          "size": "16.4489px",
+          "height": 23.1875,
+          "width": 145.671875,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue"
+      ]
+    },
+    {
+      "host": "base-ui",
+      "id": "source-serif-4",
+      "nativeProtection": "selected",
+      "inputs": [
+        {
+          "family": "type-input-family-20aab37a135c55f5a6a32577a869c5f624766414da4a9b27b7feb7565f3c8eb2",
+          "size": "17.7528px",
+          "height": 23.1875,
+          "width": 145.671875,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\""
+      ]
+    },
+    {
+      "host": "shadcn",
+      "id": "inter",
+      "nativeProtection": "unverified-decorated-editor",
+      "inputs": [
+        {
+          "family": "Inter",
+          "size": "14px",
+          "height": 36,
+          "width": 185,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter",
+        "Inter"
+      ]
+    },
+    {
+      "host": "shadcn",
+      "id": "josefin-sans",
+      "nativeProtection": "unverified-decorated-editor",
+      "inputs": [
+        {
+          "family": "Josefin Sans",
+          "size": "18.4603px",
+          "height": 36,
+          "width": 185,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\"",
+        "\"Josefin Sans\""
+      ]
+    },
+    {
+      "host": "shadcn",
+      "id": "epilogue",
+      "nativeProtection": "unverified-decorated-editor",
+      "inputs": [
+        {
+          "family": "Epilogue",
+          "size": "14.3928px",
+          "height": 36,
+          "width": 185,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue",
+        "Epilogue"
+      ]
+    },
+    {
+      "host": "shadcn",
+      "id": "source-serif-4",
+      "nativeProtection": "unverified-decorated-editor",
+      "inputs": [
+        {
+          "family": "Source Serif 4",
+          "size": "15.5337px",
+          "height": 36,
+          "width": 185,
+          "loaded": true
+        }
+      ],
+      "ordinary": [
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\"",
+        "\"Source Serif 4\""
+      ]
+    }
+  ],
+  "errors": [],
+  "exports": {
+    "engine": 19,
+    "browser": 4
+  },
+  "limit": "Loaded family selection/ordinary text isolation and visible frames in the actual four-host demo; this is not a full paint or cross-OS certificate."
+}

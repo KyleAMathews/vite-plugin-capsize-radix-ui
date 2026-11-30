@@ -1,0 +1,59 @@
+{
+  "head": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "uncommitted working tree; reviewed files identified by content hashes",
+  "sources": {
+    "src/typography/mui.ts": "8b1a5464c7e45da9fb5bfaf8fdfb1735426d0d28d2e1932615b7eba5fe3cb1a8",
+    "src/typography/mui-role-invariants.ts": "f9c5cf44279a1fba66cd27fbba2d4465753528202cff31c3bc122cae690808ed",
+    "oracles/recipe-receiving.oracle.test.tsx": "274268d032b4cf3bc8f045bdb466b3e2b1b417669e74524b59fff6affcc2af3d",
+    "oracles/code-font-inputs.ts": "d602310665ac01781604f7ad75287f5bf6f2fe00eaca6d59df116b837dc7187d",
+    "oracles/apparent-size-model.ts": "c1ac98a90dc23da76b01982c1424e74c90baa3844d5471430708f8d7eb7587b0",
+    "oracles/recipe-receiving.vitest.config.ts": "2378a63d2521f71b7d7a71a3f8a71f80d27b11e234c55bbef46c4ff8d68cd8d6",
+    "oracles/mui-responsive-invariants-gaps.vitest.config.ts": "d33966f99a4000d6329976411d3f7565bfcc4a978c3087b3dcb5ea170766da54",
+    "oracles/mutants/mui-responsive-invariants/faults.json": "ff4f5ca1d8b19353c5ec61b081548a274462fc8baec4eddc04d96eba9a0090ef",
+    "scripts/measure-typography-css.mjs": "fce56a476090d097722d144a2755d4ac8248d6dc058030a61aa2bab883f36951"
+  },
+  "results": {
+    "before-recipes": {
+      "numTotalTests": 198,
+      "numPassedTests": 198,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "before-native": {
+      "numTotalTests": 1185,
+      "numPassedTests": 1185,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "before-recipes-extended": {
+      "numTotalTests": 225,
+      "numPassedTests": 225,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "before-recipes-final": {
+      "numTotalTests": 227,
+      "numPassedTests": 227,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "after-recipes": {
+      "numTotalTests": 227,
+      "numPassedTests": 227,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "final-pair-before": {
+      "numTotalTests": 227,
+      "numPassedTests": 227,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "final-pair-after": {
+      "numTotalTests": 227,
+      "numPassedTests": 227,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    }
+  }
+}

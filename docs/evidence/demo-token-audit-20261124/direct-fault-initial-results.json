@@ -1,0 +1,106 @@
+[
+  {
+    "id": "comparison-double-normalized",
+    "status": 1,
+    "rejected": true,
+    "hashRestored": true,
+    "law": "reference consumer"
+  },
+  {
+    "id": "comparison-mobile-raw14",
+    "status": 1,
+    "rejected": true,
+    "hashRestored": true,
+    "law": "reference consumer"
+  },
+  {
+    "id": "comparison-wrong-weight",
+    "status": 1,
+    "rejected": true,
+    "hashRestored": true,
+    "law": "reference consumer"
+  },
+  {
+    "id": "comparison-raw-normal-leading",
+    "status": 1,
+    "rejected": true,
+    "hashRestored": true,
+    "law": "reference consumer"
+  },
+  {
+    "id": "spacing-fixed-card",
+    "status": 1,
+    "rejected": true,
+    "hashRestored": true,
+    "law": "spacing"
+  },
+  {
+    "id": "native-action-wrong-weight",
+    "status": 1,
+    "rejected": true,
+    "hashRestored": true,
+    "law": "roles"
+  },
+  {
+    "id": "base-badge-raw-size",
+    "status": 1,
+    "rejected": true,
+    "hashRestored": true,
+    "law": "roles"
+  },
+  {
+    "id": "base-table-raw-size",
+    "status": 1,
+    "rejected": true,
+    "hashRestored": true,
+    "law": "roles"
+  },
+  {
+    "id": "project-unmanaged-margin",
+    "status": 1,
+    "rejected": true,
+    "hashRestored": true,
+    "law": "composition"
+  },
+  {
+    "id": "table-missing-body-source",
+    "status": 1,
+    "rejected": true,
+    "hashRestored": true,
+    "law": "vanilla"
+  },
+  {
+    "id": "plain-abbr-omitted",
+    "status": 1,
+    "rejected": true,
+    "hashRestored": true,
+    "law": "vanilla"
+  },
+  {
+    "id": "wrapped-terminal-gap",
+    "status": 1,
+    "rejected": true,
+    "hashRestored": true,
+    "law": "vanilla"
+  },
+  {
+    "id": "th-code-wrong-family",
+    "status": 1,
+    "rejected": true,
+    "hashRestored": true,
+    "law": "vanilla"
+  },
+  {
+    "id": "dt-code-wrong-weight",
+    "status": 1,
+    "rejected": true,
+    "hashRestored": true,
+    "law": "vanilla"
+  },
+  {
+    "id": "mui-explicit-italic-code",
+    "status": 0,
+    "rejected": false,
+    "hashRestored": true
+  }
+]

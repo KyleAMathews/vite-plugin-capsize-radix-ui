@@ -1,0 +1,130 @@
+[
+  {
+    "adapter": "radix",
+    "snapshots": 1,
+    "before": {
+      "rawBytes": 193696,
+      "minifiedBytes": 182906,
+      "gzipBytes": 12247,
+      "brotliBytes": 7103
+    },
+    "after": {
+      "rawBytes": 191093,
+      "minifiedBytes": 180400,
+      "gzipBytes": 12225,
+      "brotliBytes": 7076
+    }
+  },
+  {
+    "adapter": "base-ui",
+    "snapshots": 1,
+    "before": {
+      "rawBytes": 101211,
+      "minifiedBytes": 95266,
+      "gzipBytes": 6599,
+      "brotliBytes": 4586
+    },
+    "after": {
+      "rawBytes": 94256,
+      "minifiedBytes": 88528,
+      "gzipBytes": 6539,
+      "brotliBytes": 4575
+    }
+  },
+  {
+    "adapter": "shadcn",
+    "snapshots": 1,
+    "before": {
+      "rawBytes": 194575,
+      "minifiedBytes": 184488,
+      "gzipBytes": 9753,
+      "brotliBytes": 5756
+    },
+    "after": {
+      "rawBytes": 187620,
+      "minifiedBytes": 177750,
+      "gzipBytes": 9659,
+      "brotliBytes": 5701
+    }
+  },
+  {
+    "adapter": "mui",
+    "snapshots": 1,
+    "before": {
+      "rawBytes": 1747622,
+      "minifiedBytes": 1717910,
+      "gzipBytes": 74638,
+      "brotliBytes": 14272
+    },
+    "after": {
+      "rawBytes": 993286,
+      "minifiedBytes": 963671,
+      "gzipBytes": 32874,
+      "brotliBytes": 14569
+    }
+  },
+  {
+    "adapter": "radix",
+    "snapshots": 3,
+    "before": {
+      "rawBytes": 580592,
+      "minifiedBytes": 548200,
+      "gzipBytes": 35708,
+      "brotliBytes": 14141
+    },
+    "after": {
+      "rawBytes": 572783,
+      "minifiedBytes": 540682,
+      "gzipBytes": 35616,
+      "brotliBytes": 14042
+    }
+  },
+  {
+    "adapter": "base-ui",
+    "snapshots": 3,
+    "before": {
+      "rawBytes": 301879,
+      "minifiedBytes": 284348,
+      "gzipBytes": 17845,
+      "brotliBytes": 7487
+    },
+    "after": {
+      "rawBytes": 281014,
+      "minifiedBytes": 264134,
+      "gzipBytes": 17525,
+      "brotliBytes": 7486
+    }
+  },
+  {
+    "adapter": "shadcn",
+    "snapshots": 3,
+    "before": {
+      "rawBytes": 585422,
+      "minifiedBytes": 555147,
+      "gzipBytes": 28010,
+      "brotliBytes": 9963
+    },
+    "after": {
+      "rawBytes": 564557,
+      "minifiedBytes": 534933,
+      "gzipBytes": 27718,
+      "brotliBytes": 9996
+    }
+  },
+  {
+    "adapter": "mui",
+    "snapshots": 3,
+    "before": {
+      "rawBytes": 3516383,
+      "minifiedBytes": 3471191,
+      "gzipBytes": 135395,
+      "brotliBytes": 23524
+    },
+    "after": {
+      "rawBytes": 2321683,
+      "minifiedBytes": 2276782,
+      "gzipBytes": 101892,
+      "brotliBytes": 22948
+    }
+  }
+]

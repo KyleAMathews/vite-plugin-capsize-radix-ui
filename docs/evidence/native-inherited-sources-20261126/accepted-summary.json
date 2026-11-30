@@ -1,0 +1,384 @@
+{
+  "scope": "Standalone combined frozen 1f072895 inherited native source/context successor; bounded evidence and recorded adoption, not a platform or release certificate.",
+  "pins": {
+    "flatSource": "1f072895b3b0e32ae52b551b6fce6739de5a1b437a2d4062c7d48ca82ac0518e",
+    "wrappedSource": "b7ec77b4f2e454fa867afffc2fa6a815911fea55d07ca8d0213b95103f6ec093",
+    "helper": "372d1c4d035ef2d35a8292f13369d3e0cb18827a53cec174a30546b459b14ad8",
+    "codeStyles": "9bd8c2281833389adcf73d3f32dbe6c0ac9e7789714e5de2a4691f4683a35062",
+    "review": "48fdbb42d31102db216a0881744c1a0e382be48569612ae332c9a4e59ef0a15e",
+    "reviewIndex": "cf71564381320b3436ee2d117195fd9946299da4efb79dbaf081a3e39dc2beca",
+    "artifactManifest": "fb80743c8992be634523209a3a5b0616cec6649076fa21a302efc18e8a548c08",
+    "verification": "3a3eaf225fa2d2a52cc14a8218aae06c10c8bba3b3bea6c030b26f04ac9bfc22",
+    "size": "8c15f5d50814d6143a9c54c38e57a406fa8bb8283fecfb5198b19522370ab5fd",
+    "authorReadme": "f021bee2966dcf7d2d9a5546e902a1952d070c13c9d760562fbda3582eb2be97",
+    "comparison": "4568262bbc3a7e81c07733815cea87bc7c9ac55479e704db5a416179c862616d",
+    "promotion": "e97e22c54fc5a280e8dc2b219a1f0a8ac1f88ea42c55a2bbc2646ad0dad42b34"
+  },
+  "originalInputHashes": 834,
+  "allOriginalBytesBundled": false,
+  "sourceFiles": 42,
+  "productChangesVs85fd": 2,
+  "maintainedFiles": 6,
+  "registeredFullGreen": 179,
+  "oldNativeGreen": 730,
+  "codeGreen": 626,
+  "focusedGreen85With94Skips": true,
+  "errorChronology": "chronology.json; filename green does not override raw failed status",
+  "originalA619Fault": {
+    "pass": 2,
+    "semanticFail": 5,
+    "skipped": 172
+  },
+  "runtimeAuthoredContextKills": 2,
+  "runtimeCrashes": 0,
+  "runtimeGaps": 0,
+  "canonical179": true,
+  "package35": true,
+  "rootChecks": {
+    "status": "passed-applicable-checks-with-documented-compatibility-red",
+    "checks": [
+      {
+        "label": "root-types",
+        "command": [
+          "pnpm",
+          "exec",
+          "tsc"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 1.318,
+        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/root-types.log"
+      },
+      {
+        "label": "targeted-lint",
+        "command": [
+          "pnpm",
+          "exec",
+          "eslint",
+          "--no-ignore",
+          "src/typography/code-styles.ts",
+          "src/typography/font-normalization.ts",
+          "src/typography/mui.ts",
+          "src/typography/stylesheet.ts",
+          "src/typography/typography.ts",
+          "src/typography/native-control-source.ts",
+          "oracles/native-control-size-ownership.oracle.test.mjs",
+          "oracles/native-control-size-ownership-driver.mjs",
+          "oracles/native-control-size-ownership-histories.mjs",
+          "oracles/native-control-size-options.ts",
+          "oracles/native-control-query-boundary.oracle.test.mjs"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 1.073,
+        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/targeted-lint.log"
+      },
+      {
+        "label": "lifecycle-types",
+        "command": [
+          "pnpm",
+          "exec",
+          "tsc",
+          "--project",
+          "tsconfig.lifecycle.json"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 1.104,
+        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/lifecycle-types.log"
+      },
+      {
+        "label": "package-build",
+        "command": [
+          "pnpm",
+          "run",
+          "build"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 4.092,
+        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/package-build.log"
+      },
+      {
+        "label": "demo-types",
+        "command": [
+          "pnpm",
+          "run",
+          "demo:check"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 2.521,
+        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/demo-types.log"
+      },
+      {
+        "label": "demo-build",
+        "command": [
+          "pnpm",
+          "run",
+          "demo:build"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 2.914,
+        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/demo-build.log"
+      },
+      {
+        "label": "canonical-native179",
+        "command": [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "oracles/reference-all.vitest.config.ts",
+          "oracles/native-control-size-ownership.oracle.test.mjs",
+          "oracles/native-control-query-boundary.oracle.test.mjs",
+          "--reporter=json",
+          "--outputFile",
+          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/canonical-native179.json"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 79.691,
+        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/canonical-native179.log",
+        "passedTests": 179
+      },
+      {
+        "label": "package35",
+        "command": [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "oracles/adapter-package.vitest.config.ts",
+          "--reporter=json",
+          "--outputFile",
+          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/package35.json"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.823,
+        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/package35.log",
+        "passedTests": 35
+      },
+      {
+        "label": "fixed-eight-css",
+        "command": [
+          "node",
+          "scripts/measure-typography-css.mjs",
+          "--out",
+          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/css-size"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 4.469,
+        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/fixed-eight-css.log"
+      },
+      {
+        "label": "compatibility-floor",
+        "command": [
+          "node",
+          "scripts/check-css-compat.mjs",
+          "--out",
+          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/css-compatibility"
+        ],
+        "exitCode": 1,
+        "elapsedSeconds": 1.496,
+        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/compatibility-floor.log",
+        "knownCompatibilityStatus": {
+          "sheets": 23,
+          "findings": 1206
+        }
+      }
+    ],
+    "sourceFilesUnchanged": 42,
+    "frozenStudyFilesUnchanged": 63
+  },
+  "allEightCssRowsMatchParent": true,
+  "sizeRows": [
+    {
+      "adapter": "radix",
+      "snapshots": 1,
+      "core": {
+        "rawBytes": 374866,
+        "minifiedBytes": 354904,
+        "gzipBytes": 16771,
+        "brotliBytes": 9537,
+        "sha256": "d2d6cfe021b08f8fea6fce1bcd01a69e06d34ed6baa2e73fa6fa63ad394157ad"
+      },
+      "rawBytes": 374866,
+      "minifiedBytes": 354904,
+      "gzipBytes": 16771,
+      "brotliBytes": 9537,
+      "sha256": "d2d6cfe021b08f8fea6fce1bcd01a69e06d34ed6baa2e73fa6fa63ad394157ad",
+      "file": "radix-1.css"
+    },
+    {
+      "adapter": "base-ui",
+      "snapshots": 1,
+      "core": {
+        "rawBytes": 62235,
+        "minifiedBytes": 58229,
+        "gzipBytes": 5492,
+        "brotliBytes": 4361,
+        "sha256": "e752559ca83cb554278d735e87b9b32dace856a9f618e7cba86fec2935b3625b"
+      },
+      "rawBytes": 62235,
+      "minifiedBytes": 58229,
+      "gzipBytes": 5492,
+      "brotliBytes": 4361,
+      "sha256": "e752559ca83cb554278d735e87b9b32dace856a9f618e7cba86fec2935b3625b",
+      "file": "base-ui-1.css"
+    },
+    {
+      "adapter": "shadcn",
+      "snapshots": 1,
+      "core": {
+        "rawBytes": 104150,
+        "minifiedBytes": 97777,
+        "gzipBytes": 7387,
+        "brotliBytes": 5428,
+        "sha256": "ae02de7515f22d539acff219b4e4cb4e2e064bc69c49422b1f5142e2135ca3b7"
+      },
+      "rawBytes": 104150,
+      "minifiedBytes": 97777,
+      "gzipBytes": 7387,
+      "brotliBytes": 5428,
+      "sha256": "ae02de7515f22d539acff219b4e4cb4e2e064bc69c49422b1f5142e2135ca3b7",
+      "file": "shadcn-1.css"
+    },
+    {
+      "adapter": "mui",
+      "snapshots": 1,
+      "core": {
+        "rawBytes": 61107,
+        "minifiedBytes": 57288,
+        "gzipBytes": 5198,
+        "brotliBytes": 4139,
+        "sha256": "af49d91aaf60c187374d2e19a6a6460b7f309c45d1f702edfea11bad1c124f6d"
+      },
+      "nativeRoles": {
+        "rawBytes": 982924,
+        "minifiedBytes": 957660,
+        "gzipBytes": 34103,
+        "brotliBytes": 12078,
+        "sha256": "0ecd87879cd04210a3bb4e8f3d1a741b710b7e0b76797066e7ad6a5987c4ff14",
+        "styleTags": 68
+      },
+      "nativeBaselineRawBytes": 73683,
+      "incrementalTypographyRawBytes": 970349,
+      "rawBytes": 1044032,
+      "minifiedBytes": 1014947,
+      "gzipBytes": 38811,
+      "brotliBytes": 15098,
+      "sha256": "559e4dac1cce964428d164c052f2f81cf801c772b32ce0b5c739d08a9b5c4ace",
+      "file": "mui-1.css"
+    },
+    {
+      "adapter": "radix",
+      "snapshots": 3,
+      "core": {
+        "rawBytes": 864979,
+        "minifiedBytes": 817993,
+        "gzipBytes": 40757,
+        "brotliBytes": 16796,
+        "sha256": "c7c6b7a550b9a175351379b9dd88d068c06722161a9d1ccd56b41be563e9929a"
+      },
+      "rawBytes": 864979,
+      "minifiedBytes": 817993,
+      "gzipBytes": 40757,
+      "brotliBytes": 16796,
+      "sha256": "c7c6b7a550b9a175351379b9dd88d068c06722161a9d1ccd56b41be563e9929a",
+      "file": "radix-3.css",
+      "originalRawBytes": 925412,
+      "rawTargetFor50x": 18508,
+      "rawReductionFactor": 1.0698664360637657
+    },
+    {
+      "adapter": "base-ui",
+      "snapshots": 3,
+      "core": {
+        "rawBytes": 117066,
+        "minifiedBytes": 108128,
+        "gzipBytes": 9506,
+        "brotliBytes": 6275,
+        "sha256": "ad6953dcc7a3934f83701fc84cb4f77e26649560ffc71ea73d051b3212a2cd0a"
+      },
+      "rawBytes": 117066,
+      "minifiedBytes": 108128,
+      "gzipBytes": 9506,
+      "brotliBytes": 6275,
+      "sha256": "ad6953dcc7a3934f83701fc84cb4f77e26649560ffc71ea73d051b3212a2cd0a",
+      "file": "base-ui-3.css",
+      "originalRawBytes": 479056,
+      "rawTargetFor50x": 9581,
+      "rawReductionFactor": 4.092187313139596
+    },
+    {
+      "adapter": "shadcn",
+      "snapshots": 3,
+      "core": {
+        "rawBytes": 313260,
+        "minifiedBytes": 294101,
+        "gzipBytes": 20792,
+        "brotliBytes": 8277,
+        "sha256": "77cb9a18c05411f989fd6c3da2c61e8dea95d202983d8a3a0018f3b42f2fff13"
+      },
+      "rawBytes": 313260,
+      "minifiedBytes": 294101,
+      "gzipBytes": 20792,
+      "brotliBytes": 8277,
+      "sha256": "77cb9a18c05411f989fd6c3da2c61e8dea95d202983d8a3a0018f3b42f2fff13",
+      "file": "shadcn-3.css",
+      "originalRawBytes": 1081268,
+      "rawTargetFor50x": 21625,
+      "rawReductionFactor": 3.4516631552065378
+    },
+    {
+      "adapter": "mui",
+      "snapshots": 3,
+      "core": {
+        "rawBytes": 115595,
+        "minifiedBytes": 106898,
+        "gzipBytes": 9208,
+        "brotliBytes": 5994,
+        "sha256": "5037fd9493eefddf1043d8393c1462c8929e648ddb0e4d439c0c66064e6c1f01"
+      },
+      "nativeRoles": {
+        "rawBytes": 2015590,
+        "minifiedBytes": 1986018,
+        "gzipBytes": 81836,
+        "brotliBytes": 18230,
+        "sha256": "53ff15b997271ab041203f64586a9ecf7d268a351d4e272f873fde6ccdc49ff6",
+        "styleTags": 68
+      },
+      "nativeBaselineRawBytes": 73683,
+      "incrementalTypographyRawBytes": 2057503,
+      "incrementalRawTargetFor50x": 109730,
+      "rawBytes": 2131186,
+      "minifiedBytes": 2092915,
+      "gzipBytes": 90372,
+      "brotliBytes": 22751,
+      "sha256": "7ad03c1933b1b2f1060fad5f02e37dc55b8cf4c44b19b4b05177a2992b8c0826",
+      "file": "mui-3.css",
+      "originalRawBytes": 5560204,
+      "rawTargetFor50x": 111204,
+      "rawReductionFactor": 2.608971718094995
+    }
+  ],
+  "fixedOriginalTargets": {
+    "recorded": "2026-11-24",
+    "rawBytes": {
+      "radix": 925412,
+      "base-ui": 479056,
+      "shadcn": 1081268,
+      "mui": 5560204
+    },
+    "muiNativeRawBytes": 73683,
+    "note": "Fixed original three-snapshot fixture; current measurements do not reset the 50x goal"
+  },
+  "compatibility": {
+    "status": "RED",
+    "stylesheets": 23,
+    "findings": 1206,
+    "expectedExit": 1
+  },
+  "numericProbe": "Six actual-public contexts; real font assets stay loaded when metadata is absent. No network fallback test or all-number claim. Synthetic extreme metrics and browser clamping remain separately labeled.",
+  "HELP009": "Open; proposed native unitless leading policy not adopted.",
+  "lifecycleCurrent1f": "Independently accepted current1f271 via maintained33 path; cross-reference only in lifecycle-cross-reference.json. Full raw data belongs to behavioral-css-handoff-20261126, separate from old85fd evidence.",
+  "sourceOrCompilerProductExecutionByArchive": 0,
+  "releaseReady": false
+}

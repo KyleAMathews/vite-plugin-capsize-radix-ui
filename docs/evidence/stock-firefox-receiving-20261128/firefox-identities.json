@@ -1,0 +1,151 @@
+{
+  "started": "2026-11-29T04:59:11.787Z",
+  "node": "v24.19.0",
+  "playwright": "1.62.1",
+  "platform": {
+    "os": "darwin",
+    "release": "25.6.0",
+    "arch": "arm64"
+  },
+  "cases": [
+    {
+      "name": "stock-exact-bidi",
+      "env": {
+        "ORACLE_BROWSER_CHANNEL": "moz-firefox",
+        "FIREFOX_PATH": "/Applications/Firefox.app/Contents/MacOS/firefox"
+      },
+      "executable": {
+        "requested": "/Applications/Firefox.app/Contents/MacOS/firefox",
+        "realpath": "/Applications/Firefox.app/Contents/MacOS/firefox",
+        "sha256": "25c76eab2a47c589ef8baaf83539a3f958004490be0d424ffe5bad2617b24109"
+      },
+      "choice": {
+        "engine": "firefox",
+        "options": {
+          "headless": true,
+          "executablePath": "/Applications/Firefox.app/Contents/MacOS/firefox",
+          "channel": "moz-firefox",
+          "firefoxUserPrefs": {
+            "ui.caretBlinkTime": 0
+          }
+        }
+      },
+      "version": "161.0",
+      "browserType": "firefox",
+      "runtime": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "textBox": true,
+        "textBoxTrim": true,
+        "textBoxEdge": true,
+        "dpr": 1
+      },
+      "status": "received"
+    },
+    {
+      "name": "stock-registry-bidi",
+      "env": {
+        "ORACLE_BROWSER_CHANNEL": "moz-firefox"
+      },
+      "executable": {
+        "requested": "/Applications/Firefox.app/Contents/MacOS/firefox",
+        "realpath": "/Applications/Firefox.app/Contents/MacOS/firefox",
+        "sha256": "25c76eab2a47c589ef8baaf83539a3f958004490be0d424ffe5bad2617b24109"
+      },
+      "pathAuthority": "Playwright 1.62.1 registry darwin moz-firefox entry",
+      "choice": {
+        "engine": "firefox",
+        "options": {
+          "headless": true,
+          "channel": "moz-firefox",
+          "firefoxUserPrefs": {
+            "ui.caretBlinkTime": 0
+          }
+        }
+      },
+      "version": "161.0",
+      "browserType": "firefox",
+      "runtime": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "textBox": true,
+        "textBoxTrim": true,
+        "textBoxEdge": true,
+        "dpr": 1
+      },
+      "status": "received"
+    },
+    {
+      "name": "pinned-omission",
+      "env": {},
+      "executable": {
+        "requested": "/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox",
+        "realpath": "/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox",
+        "sha256": "65ecab21ee6aa479836eb27aec213e15295f07ca21b5aa995d45bcaff4d09d7d"
+      },
+      "choice": {
+        "engine": "firefox",
+        "options": {
+          "headless": true,
+          "firefoxUserPrefs": {
+            "ui.caretBlinkTime": 0
+          }
+        }
+      },
+      "version": "153.0",
+      "browserType": "firefox",
+      "runtime": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) Gecko/20100101 Firefox/153.0",
+        "textBox": false,
+        "textBoxTrim": false,
+        "textBoxEdge": false,
+        "dpr": 1
+      },
+      "status": "received"
+    },
+    {
+      "name": "missing-exact-path",
+      "env": {
+        "ORACLE_BROWSER_CHANNEL": "moz-firefox",
+        "FIREFOX_PATH": "/nonexistent/oracle-receiving-firefox"
+      },
+      "executable": "/nonexistent/oracle-receiving-firefox",
+      "expectedFailure": true,
+      "choice": {
+        "engine": "firefox",
+        "options": {
+          "headless": true,
+          "executablePath": "/nonexistent/oracle-receiving-firefox",
+          "channel": "moz-firefox",
+          "firefoxUserPrefs": {
+            "ui.caretBlinkTime": 0
+          }
+        }
+      },
+      "status": "expected-failure",
+      "error": "Error: browserType.launch: Failed to launch firefox because executable doesn't exist at /nonexistent/oracle-receiving-firefox"
+    },
+    {
+      "name": "stock-without-bidi-fault",
+      "env": {
+        "FIREFOX_PATH": "/Applications/Firefox.app/Contents/MacOS/firefox"
+      },
+      "executable": {
+        "requested": "/Applications/Firefox.app/Contents/MacOS/firefox",
+        "realpath": "/Applications/Firefox.app/Contents/MacOS/firefox",
+        "sha256": "25c76eab2a47c589ef8baaf83539a3f958004490be0d424ffe5bad2617b24109"
+      },
+      "expectedFailure": true,
+      "choice": {
+        "engine": "firefox",
+        "options": {
+          "headless": true,
+          "executablePath": "/Applications/Firefox.app/Contents/MacOS/firefox",
+          "firefoxUserPrefs": {
+            "ui.caretBlinkTime": 0
+          }
+        }
+      },
+      "status": "expected-failure",
+      "error": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Applications/Firefox.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/zy/zxh2j5n97vq2tt8d8q7_1t5r0000gp/T/playwright_firefoxdev_profile-YbDwRG -juggler-pipe -silent\n<launched> pid=10327\n[pid=10327][err] *** You are running in headless mode.\n[pid=10327][err] [WARN  glean_core] Shutdown called before Glean is initialized. Waiting.\n[pid=10327] <process did exit: exitCode=0, signal=null>\n[pid=10327] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Applications/Firefox.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/zy/zxh2j5n97vq2tt8d8q7_1t5r0000gp/T/playwright_firefoxdev_profile-YbDwRG -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=10327\u001b[22m\n\u001b[2m  - [pid=10327][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=10327][err] [WARN  glean_core] Shutdown called before Glean is initialized. Waiting.\u001b[22m\n\u001b[2m  - [pid=10327] <process did exit: exitCode=0, signal=null>\u001b[22m\n\u001b[2m  - [pid=10327] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=10327] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=10327] <kill>\u001b[22m\n\u001b[2m  - [pid=10327] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=10327] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=10327] <gracefully close end>\u001b[22m\n"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "workingTreeSnapshot": [
+    {
+      "file": "src/typography/native-inputs.ts",
+      "sha256": "c041516b7f9c7f2e63559f2767241e844b203458153a196a4a000e70fc7028d7"
+    },
+    {
+      "file": "src/typography/control-layout.ts",
+      "sha256": "055754031adceaeed82b038ba259525036fe0dec507508d0478a52ae48ae8495"
+    },
+    {
+      "file": "src/typography/font-normalization.ts",
+      "sha256": "5c23f3c57d7571a4e69d8d02762152182ec1f7ee9fb41b3bef5317b810bc4ee1"
+    },
+    {
+      "file": "oracles/native-input-reference.oracle.test.ts",
+      "sha256": "e746209f1ec702c7b4e751af4d74e994c644b56603b90b6f29f9ee0d6fcc3ea2"
+    },
+    {
+      "file": "oracles/native-input-reference.vitest.config.ts",
+      "sha256": "1c1533b820125fe2e583f102d141ede799bde4871ff8e16276c891e20f58eb68"
+    },
+    {
+      "file": "oracles/native-input-role-gaps.vitest.config.ts",
+      "sha256": "1ffa751aa4cb7f08f5afc1e75862592e18854cbbc239344749f4d2e1a50984a6"
+    },
+    {
+      "file": "oracles/native-input-fixture.tsx",
+      "sha256": "04dc525f34cc05ed61e90ab506afdb898b2a5754fd17a9d2707d06f2c6a55797"
+    },
+    {
+      "file": "oracles/native-input-driver.ts",
+      "sha256": "65cbd8b5ffbfef4ced43e2052e441f83873de17bd240c592d74f09d4741e5bb9"
+    },
+    {
+      "file": "oracles/headless-integration.oracle.test.ts",
+      "sha256": "5c92eaf2cd9056fd1a1fbe22a496a766fe080a1b5c7e017cac03b910e20fcd09"
+    },
+    {
+      "file": "oracles/headless-integration-fixture.tsx",
+      "sha256": "aea607292b4020e5099457f7e30c35d793acd8d2ef416ed64000ae196cbac2cb"
+    },
+    {
+      "file": "oracles/headless-integration-driver.ts",
+      "sha256": "b62677e4e33ab0f6bc45aef15d892438ff41a74300c02d431f2f7cd907adfb84"
+    },
+    {
+      "file": "oracles/reference-size-integration-design.md",
+      "sha256": "0f0f3f6b6306361efe275cba923ea58e4079f66beb4619ad815c1e38d4079939"
+    },
+    {
+      "file": "oracles/mutants/reference-inputs/placement.json",
+      "sha256": "4ef8a6d9bc28c14c63420d19563b1cfcd7c45e814e08df92263319a683fcf32c"
+    }
+  ]
+}

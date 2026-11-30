@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-21T22:20:35.799Z",
+  "rows": [
+    {
+      "browser": "chromium",
+      "cases": [
+        {
+          "profile": "compact",
+          "baselineToByline": 16.171875,
+          "expected": 16.1796875
+        },
+        {
+          "profile": "regular",
+          "baselineToByline": 16.171875,
+          "expected": 16.1796875
+        },
+        {
+          "profile": "extended",
+          "baselineToByline": 16.171875,
+          "expected": 16.1796875
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "cases": [
+        {
+          "profile": "compact",
+          "baselineToByline": 16.183349609375,
+          "expected": 16.1796875
+        },
+        {
+          "profile": "regular",
+          "baselineToByline": 16.16668701171875,
+          "expected": 16.1796875
+        },
+        {
+          "profile": "extended",
+          "baselineToByline": 16.183349609375,
+          "expected": 16.1796875
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "cases": [
+        {
+          "profile": "compact",
+          "baselineToByline": 16.1796875,
+          "expected": 16.1796875
+        },
+        {
+          "profile": "regular",
+          "baselineToByline": 16.1796875,
+          "expected": 16.1796875
+        },
+        {
+          "profile": "extended",
+          "baselineToByline": 16.1796875,
+          "expected": 16.1796875
+        }
+      ]
+    }
+  ]
+}

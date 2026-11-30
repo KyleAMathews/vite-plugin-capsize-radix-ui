@@ -1,0 +1,82 @@
+{
+  "acceptedWithinRecordedBounds": true,
+  "closingReviewSHA256": "de99069932b7ce448731c763dbc24efc5befd33bfd92e5dd6f17ddce2812cf2a",
+  "closingHashesSHA256": "46d306c21f5c629299a1b7f1276c8a319223e4a71a7a980ad03336c492cc9f5f",
+  "closingArtifactBindings": 75,
+  "closingArtifactsBundled": 73,
+  "closingFontBearingArtifactsExcludedIntact": 2,
+  "trustedExternalRecordBindings": 10,
+  "canonicalFiles": {
+    "src/typography/shadcn.ts": "9f866f2fdfeaa624ec3e6ee6fd46448d7c11b3c8048295152bc0a8ee79ee0f98",
+    "oracles/utility-code.vitest.config.mjs": "4ba1b51d6679d6022db4791d2bcc04e2731937201616113920b7f99249cd8772",
+    "oracles/utility-leading.vitest.config.mjs": "695ac8c19ac138b9e4d291ffbbd8d651d906bb0406f85ad5eeb74187f2639379",
+    "oracles/utility-code-pilot-model.mjs": "4863478094d8ff4e100bd79e05f6dd38ae5f47657cf7f6536174b413b79835dd",
+    "oracles/utility-code.oracle.test.mjs": "24148e21beaa895d6280987c73230e1333cb1aa024fbc0e0cfe561a467f0fd9c",
+    "oracles/utility-code-model.mjs": "bb5101a21f5fae599a01b7c1b81e06a8fc0d3e8fa6e96ba5d5694077e25d83fc",
+    "oracles/utility-code-plan.mjs": "dc504cf48b781c80327f282ddbe748e481430a3957a8d2821b5ea4f89785cdcb",
+    "oracles/utility-code-receiver.mjs": "9cf1124285a33863b5ce13c8ca2e8181a0d3ce3d41d70ffa15c005dcf2ae05ec",
+    "oracles/utility-final.vitest.config.mjs": "63624a7c392353b37221249957bff82e5c3ce213db4a878b413a8adbd2e6b721",
+    "oracles/utility-leading.oracle.test.mjs": "709cde4ffea80e0176beee499d068a6a051e42250891363121e7a798599f049f",
+    "oracles/reference-all.vitest.config.ts": "50aabaeeee4dd6f1963fdb66ca4e04dd642461240498b7a68ae26e64963e0624"
+  },
+  "productionGraphFiles": 41,
+  "reviewedLeadingOracleSHA256": "9d3019d3c75fc76a3d0caf4190f72531650408cae48193ed79f45f9952e9ae1e",
+  "canonicalFormattedLeadingOracleSHA256": "709cde4ffea80e0176beee499d068a6a051e42250891363121e7a798599f049f",
+  "compiledIdenticalMjsModules": 9,
+  "quoteOnlyConfigurationFiles": 2,
+  "quoteOnlyFixes": 5,
+  "ordinaryDiscoveryAdded": true,
+  "freshCanonicalChecks": 58,
+  "sameSelected58IdentitiesAsSealed": true,
+  "packageEntryChecks": 35,
+  "explicitEarlierLegacyReuse": 753,
+  "distinctBoundedChecks": 811,
+  "earlier49NotAddedAgain": true,
+  "legacyInputs": {
+    "total": 1010,
+    "byteIdentical": 1006,
+    "differences": [
+      {
+        "file": "oracles/reference-all.vitest.config.ts",
+        "legacySha256": "5d152ff1e70e230eea4c2d08b629266820bb3a407d3c1ca0912794cfe81f9274",
+        "currentSha256": "50aabaeeee4dd6f1963fdb66ca4e04dd642461240498b7a68ae26e64963e0624"
+      },
+      {
+        "file": "prototype/dist/demo/assets/index-1YOarmlk.js",
+        "legacySha256": "5ed708610e56f9082f275fecd42fa8689eb52d7b841f336aef23e66c6d441fe2",
+        "currentSha256": null
+      },
+      {
+        "file": "prototype/dist/demo/index.html",
+        "legacySha256": "ff6d767110ba08d20ca531de154a057f97473fd1815cce551f69189ea2de6120",
+        "currentSha256": "7c2fb0bb5a45b4ad8e5dc9b8e48dc68523f6b5796a623c497d0cd128dac166e2"
+      },
+      {
+        "file": "src/typography/shadcn.ts",
+        "legacySha256": "78c565a126297b1046a41060f4696663c1f01f06b50942158bffc0a789730b4a",
+        "currentSha256": "9f866f2fdfeaa624ec3e6ee6fd46448d7c11b3c8048295152bc0a8ee79ee0f98"
+      }
+    ],
+    "unchangedExistingOracleFiles": 482
+  },
+  "actualFontResourceInventory": {
+    "count": 102,
+    "metadataFingerprintSHA256": "c541e9eb3d614d2d9841ec40d997927dd87a27bf860c2f5f8e50b0bf18d0620f",
+    "allEqualLegacyAndHistorical": true,
+    "rawFontBytesBundled": false
+  },
+  "historicalDependencyEntries": 7,
+  "allEightCurrentCssHashesMatchCandidate": true,
+  "frozenStudyFilesUnchanged": 63,
+  "compatibility": {
+    "status": "red",
+    "exitCode": 1,
+    "stylesheets": 23,
+    "findings": 1206,
+    "browserFloorsUnchanged": true
+  },
+  "nativeControlPatchAdopted": false,
+  "releaseReady": false,
+  "archiveBuilderProductExecutionOrCanonicalWrites": 0,
+  "priorPendingArchiveManifestSHA256": "d1d785e6943c04b94ccc3151eb262781998482445bfe9d5f94a69bd334955789"
+}

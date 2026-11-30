@@ -1,0 +1,78 @@
+{
+  "scope": "One bounded unchanged-structure v3 follow-up. Five exact Inter cases, all at DPR2. Stop at first real candidate failure; no structural variants or negative-margin changes.",
+  "frozenAt": "2026-11-25T05:22:11.454505+00:00",
+  "script": "portable-baseline-wrapper-v3-dpr2-edges.cjs",
+  "scriptSha256": "c894994872dd86872628d79fd1c4e8c5079e557bd8a83498083f846baed9d761",
+  "sameWrapperCssAsV3": true,
+  "profile": {
+    "above": 1.5,
+    "below": 0.45,
+    "bleed": 2
+  },
+  "fontSha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+  "deviceScaleFactor": 2,
+  "endpointTolerancePx": 0.05,
+  "sensorTolerancePx": 0.02,
+  "negativeMarginPx": 1000,
+  "cases": [
+    {
+      "R": 9,
+      "H": 4.5,
+      "explicitLines": 3,
+      "width": 600
+    },
+    {
+      "R": 72,
+      "H": 180,
+      "explicitLines": 3,
+      "width": 600
+    },
+    {
+      "R": 16,
+      "H": 23.2,
+      "explicitLines": 128,
+      "width": 600
+    },
+    {
+      "R": 16,
+      "H": 23.2,
+      "case": "original-native-inline-size8",
+      "width": 600
+    },
+    {
+      "R": 16,
+      "H": 23.2,
+      "case": "original-soft-wrap",
+      "width": 140
+    }
+  ],
+  "runOrder": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "preservedPriorFileSha256": {
+    "portable-baseline-wrapper-probe.cjs": "39e03834f4fee0133eb8975668ec2bf85e3e646f8ad7f77330fa12e751f5b5eb",
+    "portable-baseline-wrapper-probe.json": "1a12b7c24d3899eee8edbcb57d10cd8f64c4db4938681b105125b543bc74a498",
+    "portable-baseline-wrapper-probe.md": "19ff47725e4a0be2d08965ebb951a031b3412a2edd5eca4724442201ba1758b6",
+    "portable-baseline-wrapper-receipt.json": "9b2038e3cff7eab2ddbecc3086ee43d4e3eed55aef0573f6184f531b4addc222",
+    "portable-baseline-wrapper-v2.cjs": "1667583ec7a68310c41d927f4e35453c57b257657359da9542a5944282c0bbae",
+    "portable-baseline-wrapper-v2-chromium.json": "3f1dab0953e36f76e73abb6af1f4545e4482edc2c1b7aae516abe8d40e6bd72c",
+    "portable-baseline-wrapper-v2-firefox.json": "dae3c3601da590b1ca569fe70cbc648706b972353f916a40f8437e58fb8a4a40",
+    "portable-baseline-wrapper-v2-webkit.json": "3d076759c9d18456cc2f89c6c4e4306b7b5c87a6f869d31a8c74f72615f3a4a2",
+    "baseline-export-research.md": "9b8a0e3cda36c69f15918ea8f6f294e7e275ae593fb43d4d1085be47fd287ae7",
+    "portable-baseline-wrapper-v2-receipt.json": "564b281be754babd7ac2c316b751312e66744901ebe0eba06aad577c8e21b936",
+    "gecko-baseline-export-research.md": "2ed20a4dee0881f769f0cb13adcda1357fa1185383e82bca5bbadbb183cbb7ff",
+    "gecko-baseline-sources/playwright-v1.62.1-firefox-UPSTREAM_CONFIG.sh": "e5008bedc327907c9ff55fe275bcef25cdee4cd6e6b100175cf7fae68a014a8b",
+    "gecko-baseline-sources/nsGridContainerFrame-playwright-upstream-f1b6c0f86b96.cpp": "c1aa844b4aad50560a4b256733ab420436088bd722791aa833a7f85a9949c9f6",
+    "gecko-baseline-sources/nsGridContainerFrame-8eaa24877d2d.cpp": "93f0ead5248754f8c4742bd15b9ce3bdf0d963f411e23e8f89c17aabd18cad2d",
+    "gecko-baseline-sources/nsFlexContainerFrame-8eaa24877d2d.cpp": "28c6f71019aa4f563ab01b2f720b7688b00e00f7ec4bfc9322a80c1fba3c97b2",
+    "gecko-baseline-export-source-receipt.json": "7fd224f6e65d48d99fa90ca7e5b4f8c9420f5a50c5e7dcef45dfb8a7cdab76c5",
+    "portable-baseline-wrapper-v3.cjs": "ecd989914a7d3b28ea1519734d3a41098c57f5096c4e363fefce89d05723d0f5",
+    "portable-baseline-wrapper-v3.md": "e24f1ff38c9c7e0444472e970a4bf11ef2992046d85f73d490ba88f605842aae",
+    "portable-baseline-wrapper-v3-chromium.json": "f1211a64de4ff1ccd596c541a53be56e9b6182c03b2ebd4788737886a9402cce",
+    "portable-baseline-wrapper-v3-firefox.json": "c982d0216ff375652960e6ee04ebf88b8aff10aa0040cf8546aae2ac4460f582",
+    "portable-baseline-wrapper-v3-webkit.json": "eda3b50f8d4a11f365064ffecc008c4da825b130c329ecc592ddbbaadb558199",
+    "portable-baseline-wrapper-v3-receipt.json": "25400fb112b2c8550c887024957983fc813fb0f3bedcd9f64f13213be3b00199"
+  }
+}

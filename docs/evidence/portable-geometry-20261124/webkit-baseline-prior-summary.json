@@ -1,0 +1,250 @@
+{
+  "scope": "reanalysis of retained existing data, not new browser observations",
+  "input": "portable-leaf-v2-webkit.json",
+  "inputSha256": "15f2810a818b8c780ca9358efe6590d391a4c1ba402cd9a2d3f29b3d3d7ee1cb",
+  "browser": "26.5",
+  "engine": "webkit",
+  "threshold": 0.05,
+  "summaries": [
+    {
+      "kind": "raw",
+      "rows": 4896,
+      "failures": 0,
+      "maxBaselineError": 0.015319824218751776,
+      "maxHeightError": 0.015625,
+      "maxAdvanceError": 0.013750000000001705,
+      "examples": [
+        {
+          "family": "crimson-pro",
+          "weight": 400,
+          "style": "normal",
+          "size": 19.4375,
+          "lineHeight": 17.493750000000002,
+          "lines": 1,
+          "translate": 0,
+          "kind": "raw",
+          "height": 17.484375,
+          "baselines": [
+            15.356250000000001
+          ],
+          "markerHeightEffect": 0,
+          "markerWidthEffect": 0,
+          "rounded": 15,
+          "continuous": 15.371569824218753,
+          "targetFirst": 15,
+          "targetHeight": 17.493750000000002,
+          "baselineError": 0.015319824218751776,
+          "heightError": 0.009375000000002132,
+          "advanceError": 0
+        },
+        {
+          "family": "crimson-pro",
+          "weight": 400,
+          "style": "normal",
+          "size": 19.4375,
+          "lineHeight": 17.493750000000002,
+          "lines": 1,
+          "translate": 0.375,
+          "kind": "raw",
+          "height": 17.484375,
+          "baselines": [
+            15.356250000000001
+          ],
+          "markerHeightEffect": 0,
+          "markerWidthEffect": 0,
+          "rounded": 15,
+          "continuous": 15.371569824218753,
+          "targetFirst": 15,
+          "targetHeight": 17.493750000000002,
+          "baselineError": 0.015319824218751776,
+          "heightError": 0.009375000000002132,
+          "advanceError": 0
+        },
+        {
+          "family": "crimson-pro",
+          "weight": 400,
+          "style": "normal",
+          "size": 19.4375,
+          "lineHeight": 17.493750000000002,
+          "lines": 2,
+          "translate": 0,
+          "kind": "raw",
+          "height": 34.984375,
+          "baselines": [
+            15.356250000000001,
+            32.85625
+          ],
+          "markerHeightEffect": 0,
+          "markerWidthEffect": 0,
+          "rounded": 15,
+          "continuous": 15.371569824218753,
+          "targetFirst": 15,
+          "targetHeight": 34.987500000000004,
+          "baselineError": 0.015319824218751776,
+          "heightError": 0.0031250000000042633,
+          "advanceError": 0.006249999999997868
+        }
+      ]
+    },
+    {
+      "kind": "portable-continuous",
+      "rows": 4896,
+      "failures": 0,
+      "maxBaselineError": 0.016396484375000853,
+      "maxHeightError": 0.03347167968750142,
+      "maxAdvanceError": 0.013750000000001705,
+      "examples": [
+        {
+          "family": "crimson-pro",
+          "weight": 400,
+          "style": "normal",
+          "size": 19.4375,
+          "lineHeight": 23.908125,
+          "lines": 1,
+          "translate": 0,
+          "kind": "portable-continuous",
+          "height": 30.234375,
+          "baselines": [
+            22.1728125
+          ],
+          "markerHeightEffect": 0,
+          "markerWidthEffect": 0,
+          "rounded": 18,
+          "continuous": 18.57875732421875,
+          "targetFirst": 22.189208984375,
+          "targetHeight": 30.2459716796875,
+          "baselineError": 0.016396484375000853,
+          "heightError": 0.0115966796875,
+          "advanceError": 0
+        },
+        {
+          "family": "crimson-pro",
+          "weight": 400,
+          "style": "normal",
+          "size": 19.4375,
+          "lineHeight": 23.908125,
+          "lines": 1,
+          "translate": 0.375,
+          "kind": "portable-continuous",
+          "height": 30.234375,
+          "baselines": [
+            22.1728125
+          ],
+          "markerHeightEffect": 0,
+          "markerWidthEffect": 0,
+          "rounded": 18,
+          "continuous": 18.57875732421875,
+          "targetFirst": 22.189208984375,
+          "targetHeight": 30.2459716796875,
+          "baselineError": 0.016396484375000853,
+          "heightError": 0.0115966796875,
+          "advanceError": 0
+        },
+        {
+          "family": "crimson-pro",
+          "weight": 400,
+          "style": "normal",
+          "size": 19.4375,
+          "lineHeight": 23.908125,
+          "lines": 2,
+          "translate": 0,
+          "kind": "portable-continuous",
+          "height": 54.140625,
+          "baselines": [
+            22.1728125,
+            46.0946875
+          ],
+          "markerHeightEffect": 0,
+          "markerWidthEffect": 0,
+          "rounded": 18,
+          "continuous": 18.57875732421875,
+          "targetFirst": 22.189208984375,
+          "targetHeight": 54.1540966796875,
+          "baselineError": 0.016396484375000853,
+          "heightError": 0.013471679687498295,
+          "advanceError": 0.013750000000001705
+        }
+      ]
+    },
+    {
+      "kind": "portable-rounded",
+      "rows": 4896,
+      "failures": 4596,
+      "maxBaselineError": 1.3764160156250007,
+      "maxHeightError": 0.0194091796875,
+      "maxAdvanceError": 0.013750000000001705,
+      "examples": [
+        {
+          "family": "playfair-display",
+          "weight": 400,
+          "style": "normal",
+          "size": 14.3125,
+          "lineHeight": 12.88125,
+          "lines": 1,
+          "translate": 0,
+          "kind": "portable-rounded",
+          "height": 30.234375,
+          "baselines": [
+            23.565625
+          ],
+          "markerHeightEffect": 0,
+          "markerWidthEffect": 0,
+          "rounded": 11,
+          "continuous": 12.38746875,
+          "targetFirst": 22.189208984375,
+          "targetHeight": 30.2459716796875,
+          "baselineError": 1.3764160156250007,
+          "heightError": 0.0115966796875,
+          "advanceError": 0
+        },
+        {
+          "family": "playfair-display",
+          "weight": 400,
+          "style": "normal",
+          "size": 14.3125,
+          "lineHeight": 12.88125,
+          "lines": 1,
+          "translate": 0.375,
+          "kind": "portable-rounded",
+          "height": 30.234375,
+          "baselines": [
+            23.565625
+          ],
+          "markerHeightEffect": 0,
+          "markerWidthEffect": 0,
+          "rounded": 11,
+          "continuous": 12.38746875,
+          "targetFirst": 22.189208984375,
+          "targetHeight": 30.2459716796875,
+          "baselineError": 1.3764160156250007,
+          "heightError": 0.0115966796875,
+          "advanceError": 0
+        },
+        {
+          "family": "playfair-display",
+          "weight": 400,
+          "style": "normal",
+          "size": 14.3125,
+          "lineHeight": 12.88125,
+          "lines": 2,
+          "translate": 0,
+          "kind": "portable-rounded",
+          "height": 43.109375,
+          "baselines": [
+            23.565625,
+            36.440625
+          ],
+          "markerHeightEffect": 0,
+          "markerWidthEffect": 0,
+          "rounded": 11,
+          "continuous": 12.38746875,
+          "targetFirst": 22.189208984375,
+          "targetHeight": 43.1272216796875,
+          "baselineError": 1.3764160156250007,
+          "heightError": 0.01784667968750142,
+          "advanceError": 0.0062500000000031974
+        }
+      ]
+    }
+  ]
+}

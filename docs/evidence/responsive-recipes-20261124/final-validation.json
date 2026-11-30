@@ -1,0 +1,38 @@
+{
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "browser": "installed macOS engines / DPR1",
+  "focus": {
+    "chromium": 75,
+    "firefox": 75,
+    "webkit": 75
+  },
+  "decoratedLifecycle": {
+    "chromium": 97,
+    "firefox": 97,
+    "webkit": 97
+  },
+  "inputFrames": {
+    "chromium": 42,
+    "firefox": 42,
+    "webkit": 42
+  },
+  "shadcnApp": {
+    "chromium": 216,
+    "firefox": 197,
+    "webkit": 216
+  },
+  "firefoxCaret": "unverified; native positive control fails sensor",
+  "responsiveParagraph": {
+    "chromium": 198,
+    "firefox": 198,
+    "webkit": 198
+  },
+  "devtoolsEvents": 27,
+  "oldNeighbors": 1597,
+  "responsiveSupplement": 100,
+  "MCPInspection": 153,
+  "MCPTransportAndSchema": 330,
+  "frozenStudyChanged": [],
+  "stableCompatibility": "RED:1206 findings /23stylesheets",
+  "webKitRetry": "Initial broad navigation timeout classified acquisition; same full histories pass with browser rotation every32visits; no production or paint-tolerance change."
+}

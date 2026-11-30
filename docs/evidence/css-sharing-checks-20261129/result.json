@@ -1,0 +1,23 @@
+{
+  "scope": "New behavioral receivers adopted; CSS optimizer candidate not adopted",
+  "canonical": {
+    "nativeGeometryAndLeading": 18,
+    "responsiveSourceEvidenceAndNestedEmission": 21
+  },
+  "typesAndLint": "pass",
+  "retainedCandidateAudit": {
+    "keys": 241,
+    "killed": 133,
+    "survived": 108,
+    "allowedAlternatives": 39,
+    "unappliedRemovalProposals": 2,
+    "unresolvedEnforcementGaps": 67,
+    "sharedOldKillsRetained": 47,
+    "freshFullCampaign": false
+  },
+  "limits": [
+    "M226/M232 inline/flow distinctions remain open.",
+    "No CSS reduction shipped in this slice.",
+    "Candidate three-snapshot reductions58%Radix41%BaseUI; scalar output unchanged;50xgoal unmet."
+  ]
+}

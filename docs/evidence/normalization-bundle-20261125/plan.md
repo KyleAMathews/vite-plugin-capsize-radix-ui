@@ -1,0 +1,9 @@
+# Local normalization bundle grouping
+
+Reuse the existing source/face normalization, native role/weight, leading, profile, spacing, control geometry, source availability and code capture guarantees. No law or input model changes. The eight fontNormalizationRules selectors each carry the same native token formulas; group them as ordinary selector lists within that exact producer/Emotion style unit. Body and control selector feature sets remain separate. Keep all foreign alias tokens so same-scope mixed consumers retain local values. No ancestor hoisting or cross-component/cache movement.
+
+Source-specific face flags remain on their original individual selectors; identical font-size/adjust declarations can share the body group. Compare expanded per-selector declarations as a diagnostic only. Real browser/native/source/code receiving is the correctness boundary. The legacy declaration-map shape checks must not be allowed to prescribe the production representation.
+
+Before production adoption, freeze sources and run the same original native/responsive integration, code and SSR source histories with seed20261125. A virtual projection first measures the fixed fixture. Challenge wrong local scale, lost source weight and code-exclusion behavior at actual registered behavioral laws. Preserve budgets, tolerances, study files and browser floors. Receive same-scope consumers if an existing oracle does not cover the alias boundary. No new product choice is needed.
+
+Design grammar: no model/state/law change. Alternatives are keeping repeated declarations, source-local grouping, or cross-style-unit hoisting. Source-local grouping keeps the smallest cascade/capture assumption surface. The considered per-MUI-static-slot extension is held aside in favor of this broader producer factoring; no slot change was adopted.

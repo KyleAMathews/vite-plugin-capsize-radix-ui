@@ -1,0 +1,21 @@
+{
+  "base": "/private/tmp/typography-linux-shadcn-3YrIVL",
+  "snapshot": "/private/tmp/typography-final-source-evADZD/export",
+  "root": "/private/tmp/typography-linux-shadcn-3YrIVL/repo",
+  "evidence": "/private/tmp/typography-linux-shadcn-3YrIVL/transport",
+  "archive": "/private/tmp/typography-final-source-evADZD/snapshot.tar",
+  "packed": {
+    "schema": 1,
+    "format": "typography-regular-ustar-v1",
+    "archive": "/private/tmp/typography-final-source-evADZD/snapshot.tar",
+    "bytes": 9029632,
+    "archiveSha256": "7e04c856b1371cd3a21ab46f6d811a2635ecfbe3033059c34f020b6e74807001",
+    "manifestSha256": "51e9fbc0e79d1edb4fb8a0d47af2641cfc100142ca90562de749c6c5e442e74c",
+    "expectedFonts": 102,
+    "files": 707,
+    "sourceHead": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+    "dirty": true
+  },
+  "dependencies": "/private/tmp/typography-linux-receiving-20261124",
+  "image": "sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f"
+}

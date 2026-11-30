@@ -1,0 +1,126 @@
+{
+  "kind": "Bexact-parent-review-promotion-staging; no canonical writes",
+  "createdAt": "2026-11-26T07:29:25.728Z",
+  "files": {
+    "src/typography/stylesheet.ts": {
+      "sha256": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7",
+      "bytes": 3478,
+      "candidateSource": "raw-evidence.tar.gz::source-snapshots/sha256/d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7/stylesheet.ts",
+      "canonicalBeforeSha256": "1cb81d621b38528ae6cda28f5ad880582e0e1db954b4f706d73b8393c4051e79"
+    },
+    "oracles/code-rendering.oracle.test.ts": {
+      "sha256": "abb768d1b90bb6c89c9a2c710d5af8fbbaa1cb7c508b0a09e0e9941c8cc996df",
+      "bytes": 44164,
+      "candidateSource": "raw-evidence.tar.gz::source-snapshots/sha256/abb768d1b90bb6c89c9a2c710d5af8fbbaa1cb7c508b0a09e0e9941c8cc996df/code-rendering.oracle.test.ts",
+      "canonicalBeforeSha256": "b8049ea2d6b6be54803dd68ae5300e0e5082a2181ec0e3df68e234f092adbb25"
+    },
+    "oracles/source-token-consumers.oracle.test.ts": {
+      "sha256": "a03be4651339711abf0850ad6513c7acbd6a7fa3050bf000da9be9a1eab16b9f",
+      "bytes": 10606,
+      "candidateSource": "raw-evidence.tar.gz::source-snapshots/sha256/a03be4651339711abf0850ad6513c7acbd6a7fa3050bf000da9be9a1eab16b9f/source-token-consumers.oracle.test.ts",
+      "canonicalBeforeSha256": "732e31aade1520c8f5d769e0a0f13dd6f43ec9bd5550fbd9ab396c2542e27cdf"
+    },
+    "oracles/typography.oracle.test.ts": {
+      "sha256": "6b835ef12b00224d55c9bbd1fa1147ea250b2c4e0c33f659bf9b7bea0cbc4a83",
+      "bytes": 29765,
+      "candidateSource": "raw-evidence.tar.gz::source-snapshots/sha256/6b835ef12b00224d55c9bbd1fa1147ea250b2c4e0c33f659bf9b7bea0cbc4a83/typography.oracle.test.ts",
+      "canonicalBeforeSha256": "89e86262dab39623426decd3ebf5b5814067ae0bd790304d9702cd64b572321f"
+    },
+    "oracles/isolated-source-model.ts": {
+      "sha256": "db25d9e62192e0534caf534c4898f4d3bd21c71cb60e9e39fabc32f1831cb941",
+      "bytes": 3955,
+      "candidateSource": "raw-evidence.tar.gz::source-snapshots/sha256/db25d9e62192e0534caf534c4898f4d3bd21c71cb60e9e39fabc32f1831cb941/isolated-source-model.ts",
+      "canonicalBeforeSha256": "074ca40f0ff84e06e82fc253f153c777b3e9bce321d28558f4f45a2fed8e2693"
+    },
+    "oracles/isolated-source-receiver.ts": {
+      "sha256": "7f8d6772e73b436aaaf7bc9a1faa75bdea21492c2f3333147a1d2c48673e01bc",
+      "bytes": 14015,
+      "candidateSource": "raw-evidence.tar.gz::source-snapshots/sha256/7f8d6772e73b436aaaf7bc9a1faa75bdea21492c2f3333147a1d2c48673e01bc/isolated-source-receiver.ts",
+      "canonicalBeforeSha256": "8751298e6262169dd2efbc52c791ced13e1d2e05839c485e7c8ff58d5769c402"
+    },
+    "oracles/isolated-source-consumers.oracle.test.ts": {
+      "sha256": "8e9f6050022c6b5a71cb54d0193b127c591b5193aac25993e669691c596c36a7",
+      "bytes": 9347,
+      "candidateSource": "raw-evidence.tar.gz::source-snapshots/sha256/8e9f6050022c6b5a71cb54d0193b127c591b5193aac25993e669691c596c36a7/isolated-source-consumers.oracle.test.ts",
+      "canonicalBeforeSha256": "ca1afab8362274e7cee6ad1810df99cd5a8d31c25bd3fc7e2b45fbfc16261aa8"
+    },
+    "oracles/isolated-source.vitest.config.ts": {
+      "sha256": "c2dfdd29bb0e3c3accd47aeabdfb1778d17515d7d506dd18d7837f5b1377480d",
+      "bytes": 396,
+      "candidateSource": "raw-evidence.tar.gz::source-snapshots/sha256/c2dfdd29bb0e3c3accd47aeabdfb1778d17515d7d506dd18d7837f5b1377480d/isolated-source.vitest.config.ts",
+      "canonicalBeforeSha256": "c2dfdd29bb0e3c3accd47aeabdfb1778d17515d7d506dd18d7837f5b1377480d"
+    },
+    "oracles/isolated-source-consumers.tsconfig.json": {
+      "sha256": "46c6bd5e8d12c6a77acf6e531c49f4af6557253ba794391c51ec12c1783aa9aa",
+      "bytes": 158,
+      "candidateSource": "raw-evidence.tar.gz::source-snapshots/sha256/46c6bd5e8d12c6a77acf6e531c49f4af6557253ba794391c51ec12c1783aa9aa/isolated-source-consumers.tsconfig.json",
+      "canonicalBeforeSha256": "46c6bd5e8d12c6a77acf6e531c49f4af6557253ba794391c51ec12c1783aa9aa"
+    },
+    "oracles/scalar-inline-code-model.ts": {
+      "sha256": "e5361956f659617d64ab7968ee771a0d662fcbf9f67cf07ebc304369dd360b58",
+      "bytes": 3203,
+      "candidateSource": "raw-evidence.tar.gz::source-snapshots/sha256/e5361956f659617d64ab7968ee771a0d662fcbf9f67cf07ebc304369dd360b58/scalar-inline-code-model.ts",
+      "canonicalBeforeSha256": null
+    },
+    "oracles/scalar-inline-code-receiver.ts": {
+      "sha256": "a6cc16e2cd1d79a8085cddfbf71b6d0a15a817b7e108ed28a4cd52b393c515bc",
+      "bytes": 13193,
+      "candidateSource": "raw-evidence.tar.gz::source-snapshots/sha256/a6cc16e2cd1d79a8085cddfbf71b6d0a15a817b7e108ed28a4cd52b393c515bc/scalar-inline-code-receiver.ts",
+      "canonicalBeforeSha256": null
+    },
+    "oracles/scalar-inline-code.oracle.test.ts": {
+      "sha256": "4031351522c31a3a31372eb0f1b3c4c39e9dead4e949b6a486c211a36bf17224",
+      "bytes": 13086,
+      "candidateSource": "raw-evidence.tar.gz::source-snapshots/sha256/4031351522c31a3a31372eb0f1b3c4c39e9dead4e949b6a486c211a36bf17224/scalar-inline-code.oracle.test.ts",
+      "canonicalBeforeSha256": null
+    },
+    "oracles/scalar-inline-code.vitest.config.ts": {
+      "sha256": "897a835b14be598ea2d089a55dd92de5e7c496ad4946c9d740c0046c649495eb",
+      "bytes": 319,
+      "candidateSource": "raw-evidence.tar.gz::source-snapshots/sha256/897a835b14be598ea2d089a55dd92de5e7c496ad4946c9d740c0046c649495eb/scalar-inline-code.vitest.config.ts",
+      "canonicalBeforeSha256": null
+    },
+    "oracles/scalar-inline-code.tsconfig.json": {
+      "sha256": "8a1e99a51cab5823fb11008f7adabeb673a0bcfd07c5036761de8791b4ce5571",
+      "bytes": 120,
+      "candidateSource": "raw-evidence.tar.gz::source-snapshots/sha256/8a1e99a51cab5823fb11008f7adabeb673a0bcfd07c5036761de8791b4ce5571/scalar-inline-code.tsconfig.json",
+      "canonicalBeforeSha256": null
+    }
+  },
+  "productionChanges": [
+    "src/typography/stylesheet.ts"
+  ],
+  "canonicalA1Prerequisite": "Keep canonical formatted A1 stylesheet-groups.ts7f02ee9c; raw paired A1622fbdec has identical normalized emitted JS per code-graph-proof.json",
+  "sourceFreeze": {
+    "manifest": "../manifest.json",
+    "sha256": "ca62d07240855cdaccb1b1c9efcda6bbdc3b9690a7500aa15c9d1989b7874ccf",
+    "approvedInputDeltas": "../approved-input-deltas.json",
+    "sha256Approved": "72b9b5412b0d75e0e3274682ba916eb616b8e6de7e6dc1cc968ba2c7b9f086db"
+  },
+  "receiving": {
+    "summary": "../final-receiving-summary.json",
+    "sha256": "ddd9d4d633eb530962044c44d65f05bb05609cfd4e7b06299fc06452d0abb9fa",
+    "distinctPassedPerArm": 728
+  },
+  "operators": {
+    "union": "../union-operator-accounting.json",
+    "sha256": "05fc17e35830602a61e980abf5068fc557e4b3db2441fb7cbe1d1e60f342272d",
+    "candidate": {
+      "killed": 35,
+      "frameworkOpen": 26,
+      "unownedSymbol": 1
+    }
+  },
+  "independentReview": {
+    "path": "../review-b/bounded-independent-review.md",
+    "sha256": "3edddf93811384682fad028d36f9682d95168aacd3b021e6b0500c5b19b1d5b9",
+    "status": "Exact d194 candidate and receiving delta accepted within recorded bounds; parent owns canonical adoption and combined checks"
+  },
+  "staticChecks": {
+    "path": "../static-controls/results.json",
+    "sha256": "81f6a60f520ec3032a1e1fc5d8069dca2978ba1cd0ed481b9fbd0d8683601d31"
+  },
+  "fontAndAPIChanges": "None; public JSON/flat helpers preserved, font/source/model coefficients and study inputs unchanged",
+  "browserScope": "Installed Google Chrome only, no platform compatibility claim",
+  "installs": []
+}

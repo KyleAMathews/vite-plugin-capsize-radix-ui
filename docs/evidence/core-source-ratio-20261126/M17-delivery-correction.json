@@ -1,0 +1,36 @@
+{
+  "kind": "Append-only CSSOM helper-delivery correction; raw earlier runs retained",
+  "inputSha256": {
+    "probe-m17-public.cjs": "7ff8afcb6d854c8bd0ba9cd797cd211b647c7a54a76ee6d322de83e2f852d6f4",
+    "probe-m17-public.json": "0108fea1d8f090a1e8b5f65dfc4bce434ae95864e0b94a305b6f2b67fe858794",
+    "probe-m17-engine-relative.cjs": "f3fcea08e6b245f05a250eb086e9674127b1576724fd28c9306a3d69b246f275",
+    "probe-m17-engine-relative.json": "5fbb506c08442fba03975e6c244acf0b01a12bf56c0914f4032369a8c1efe9f6",
+    "probe-m17-helper-corrected.cjs": "2f5c5826caa2682f20195908d3fbb7c442ae1c612f768ca807a050250a5d7d23",
+    "probe-m17-helper-corrected.json": "3b6ebcf7f43b817dfb0f732fb26bde2e4882ca569a9e6bd0585e7795969f7025"
+  },
+  "firstTwoProbes": {
+    "fullSheetValidity": "Main sub>code and code>sub>code measurements are unaffected by helper delivery.",
+    "helperValidity": "Original helper samples applied fontSize but did not correctly deliver --custom props; do not claim those numbers prove helper-only public delivery."
+  },
+  "correctedProbe": {
+    "path": "raw-evidence.tar.gz::probe-m17-helper-corrected.json",
+    "captures": 16,
+    "mechanism": "CSSStyleDeclaration.setProperty for each --custom key; conventional camel-case CSS assignment for other keys",
+    "actualInlineReference": "22.627416997969522px",
+    "sameBeforeAndCandidate": true,
+    "none": {
+      "healthyHelperSubCode": 15.6129,
+      "m17HelperSubCode": 20.8172,
+      "healthyFullSheetSubCode": 11.04,
+      "m17FullSheetSubCode": 14.72
+    },
+    "codeOnly": {
+      "healthyHelperSubCode": 16.5603,
+      "m17HelperSubCode": 22.0805,
+      "healthyFullSheetSubCode": 11.7099,
+      "m17FullSheetSubCode": 15.6132
+    }
+  },
+  "productionOrLawChanges": false,
+  "conclusion": "Shared M17 remains an actual absent-source relative-sizing contract/receiving gap, not an observed healthy D defect or declaration-presence law."
+}

@@ -1,0 +1,38 @@
+{
+  "beforeAndAfterDefaultsIdentical": true,
+  "options": {
+    "title": "Untitled",
+    "baseFontSize": "16px",
+    "baseLineHeight": 1.45,
+    "headerLineHeight": 1.1,
+    "scaleRatio": 2,
+    "bodyFontFamily": [
+      "Inter"
+    ],
+    "headerFontFamily": [
+      "Inter"
+    ],
+    "codeFontFamily": [
+      "monospace"
+    ],
+    "codeBlockFontSize": "13.6px",
+    "codeBlockLineHeight": "body",
+    "bodyWeight": "normal",
+    "headerWeight": "bold",
+    "boldWeight": "bold",
+    "bodyColor": "inherit",
+    "headerColor": "inherit",
+    "blockMarginBottom": 1,
+    "profile": {
+      "above": 1.5,
+      "below": 0.45,
+      "bleed": 2
+    },
+    "coverage": {
+      "sets": [
+        "basic-latin"
+      ],
+      "samples": []
+    }
+  }
+}

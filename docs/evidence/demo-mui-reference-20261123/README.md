@@ -1,0 +1,15 @@
+# Demo MUI reference-size receiving repair —2026-11-23
+
+The demo bridge's numeric Text/Heading size props now resolve complete text, reference-layout and inline-code packets from the active Typography context. A raw reference token no longer overwrites physical normalization. The block packet uses the same nested MUI selector as variant defaults, preventing stale body1/h1 offsets from winning specificity. The existing numeric code-size helper is unchanged; an intermediate string overload was removed completely.
+
+Authority: the existing normalized reference-role,92%inline-code and reference-composition laws under Kyle Mathews'2026-11-23 raw-CSS/normalized-library sizing decision. No theme API or font-study algorithm changed. Design grammar fired because the receiving model changed: authored reference size/leading predict physical em, code and four managed analytic baselines plus total height; profile adds protection without choosing those positions. Adjacent forms were CSS-variable formula packets or complete numeric packets from the existing Typography context/helpers; the latter reuses the existing geometry implementation.
+
+RED on unchanged production is retained separately for physical sizing, inline-code sizing and composition. GREEN:37registered checks, four exact400/700families, nine steps, body14..20px, three profiles and independent step/nextStep updates. Constructed3→7/9→1and same-step updates remain. Two-line real Text(as=p)/Heading blocks expose actual inline hosting lines. Four absolute analytic baselines and total height retain.15px tolerance; no adopted normalized observation was removed.
+
+The ordinary raw Inter reference is independently styled from authored inputs. It checks occupied line-box height and within-block line height. It does not choose the managed baseline target: raw browser fractional baselines can differ by>1px from ideal unrounded cap-center arithmetic. This premise correction retained old-production RED before restored production GREEN, plus a separate raw-line corruption calibration.
+
+Both independent review agents report no remaining findings in this stated domain. Their original three-block size1/3/7/9witnesses now have at most.01875px discrepancy;3→7/9→1/6→6updates at most.044px. Explicit weight props, arbitrary CSS, full control geometry and all MUI variants are not certified by this new default-role boundary.
+
+Four direct source mutants reject at registered law comparisons: raw physical em, stale body code size, retained variant offsets and ignored size step. Exact source bytes were restored after each. Automatic authored run:4mutants,0kills,4browser-bundle gaps,0unowned. This is the known separate-Vite-bundle transport limitation; the automatic and direct reports stay separate.
+
+Final types/lint/build pass. Rebuilt demo smoke passes Chromium/Firefox/WebKit, each with both integration modes×39fonts plus projects/search/tabs/overrides/mobile. Its independent ordinary-source physical-size control preserves the original.01px tolerance; explicit app CSS weight overrides are outside normalized sizing. Snapshot hashes identify this reviewed working tree, not a new source commit.

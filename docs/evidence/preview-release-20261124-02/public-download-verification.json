@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://github.com/KyleAMathews/vite-plugin-capsize-radix-ui/releases/download/typography-next-preview-20261124-02/vite-plugin-capsize-radix-0.3.0-preview.20261124.2.tgz",
+    "sha256": "968097c4fa6e461562fce496f76c8869a5b652fdf88f4fa489ae1bc355c6a398",
+    "expected": "968097c4fa6e461562fce496f76c8869a5b652fdf88f4fa489ae1bc355c6a398",
+    "matches": true
+  },
+  {
+    "url": "https://github.com/KyleAMathews/vite-plugin-capsize-radix-ui/releases/download/typography-next-preview-20261124-02/typography-next-devtools-0.3.0-preview.20261124.2.tgz",
+    "sha256": "d17f79dd6b29e48363450797b952c36c0cea651746051284d76414dfa6c1a569",
+    "expected": "d17f79dd6b29e48363450797b952c36c0cea651746051284d76414dfa6c1a569",
+    "matches": true
+  },
+  {
+    "url": "https://github.com/KyleAMathews/vite-plugin-capsize-radix-ui/releases/download/typography-next-preview-20261124-02/typography-next-audit-20261124-02.tgz",
+    "sha256": "df2228b2dd6b4dad735fa38d2898e20cf50943903cb35c2a92676a4177afe342",
+    "expected": "df2228b2dd6b4dad735fa38d2898e20cf50943903cb35c2a92676a4177afe342",
+    "matches": true
+  }
+]

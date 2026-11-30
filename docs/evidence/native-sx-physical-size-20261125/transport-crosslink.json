@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "directory": "../browser-bridge-capacity-20261125",
+  "direct": {
+    "README.md": {
+      "relativePath": "../browser-bridge-capacity-20261125/README.md",
+      "sha256": "4f4db2898bb19ccd2661994a5042996720d917937a0eb4b03e9960ca0f4c61f4",
+      "bytes": 2367
+    },
+    "manifest-sha256.json": {
+      "relativePath": "../browser-bridge-capacity-20261125/manifest-sha256.json",
+      "sha256": "74a300bcab35ab2cc36d390c3ed314d587790a75a4f04d1bafa16d3e28d8c702",
+      "bytes": 12980
+    },
+    "raw-evidence.tar.gz": {
+      "relativePath": "../browser-bridge-capacity-20261125/raw-evidence.tar.gz",
+      "sha256": "d552c2259484c28914ca4852305d27c4e460ba32a33447bc67b4e6fdd2b12938",
+      "bytes": 13900233
+    },
+    "final-summary.json": {
+      "relativePath": "../browser-bridge-capacity-20261125/final-summary.json",
+      "sha256": "d0374df0dbaf3ad00bafd16267915b870b6487b080075e9e376c17607d7a6aa0",
+      "bytes": 4610
+    },
+    "open-browser-codec-gap.json": {
+      "relativePath": "../browser-bridge-capacity-20261125/open-browser-codec-gap.json",
+      "sha256": "75579857da556df0bf3a25544a63cf0d2e0aea705036cc5a58f97c33f5748836",
+      "bytes": 809
+    }
+  },
+  "rawMembers": {
+    "cached-final-receipt.json": "b2d4252b07ca2d963de25db371eb94c42972e0b2e8714bc07872338eefb36e3a",
+    "cached-final-receipt.json.bridge.json": "6dd34d0d5a27d19ca97969ba258085b187609a88e6b39e63d64b6f7263dd0891",
+    "cached-final-gaps/results.json": "b6b6dd243989a6289aad23ebdb1723aa0859d52508f2ed743ef2b6eada3d86a8",
+    "cached-low-receipt.json": "777cac56297d8d5dacd73188166c44eb390c1a205b6914945f5bde622bd11882",
+    "final-summary.json": "d0374df0dbaf3ad00bafd16267915b870b6487b080075e9e376c17607d7a6aa0",
+    "open-browser-codec-gap.json": "75579857da556df0bf3a25544a63cf0d2e0aea705036cc5a58f97c33f5748836"
+  },
+  "note": "The transport checkpoint precedes the first-checkpoint addition and production sx repair. Its browser-bootstrap encode(undefined) key stays open."
+}

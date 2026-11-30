@@ -1,0 +1,53 @@
+{
+  "verifiedAt": "2026-11-26T17:20:12.488440+00:00",
+  "release": "https://github.com/KyleAMathews/vite-plugin-capsize-radix-ui/releases/tag/typography-next-preview-20261126-01",
+  "allFivePublicAssetsVerified": true,
+  "checksumFileVerified": true,
+  "assets": [
+    {
+      "name": "PREVIEW.md",
+      "url": "https://github.com/KyleAMathews/vite-plugin-capsize-radix-ui/releases/download/typography-next-preview-20261126-01/PREVIEW.md",
+      "status": 200,
+      "bytes": 14519,
+      "sha256": "62e4d076adc5b01477ae819228ea5f23632001d14e3b1e3cdc8898ce7e13d659",
+      "matchesLocal": true,
+      "authentication": "none"
+    },
+    {
+      "name": "SHA256SUMS",
+      "url": "https://github.com/KyleAMathews/vite-plugin-capsize-radix-ui/releases/download/typography-next-preview-20261126-01/SHA256SUMS",
+      "status": 200,
+      "bytes": 422,
+      "sha256": "c030c8cd8849dc9e0db36c23a0984e4ce301abe5266d01bb296041e4482c2d65",
+      "matchesLocal": true,
+      "authentication": "none"
+    },
+    {
+      "name": "typography-next-audit-20261126-01.tgz",
+      "url": "https://github.com/KyleAMathews/vite-plugin-capsize-radix-ui/releases/download/typography-next-preview-20261126-01/typography-next-audit-20261126-01.tgz",
+      "status": 200,
+      "bytes": 13100268,
+      "sha256": "e83647f25e55658d878ebc716384b83667130b166d1629e5346068ff22f054fc",
+      "matchesLocal": true,
+      "authentication": "none"
+    },
+    {
+      "name": "typography-next-devtools-0.3.0-preview.20261126.1.tgz",
+      "url": "https://github.com/KyleAMathews/vite-plugin-capsize-radix-ui/releases/download/typography-next-preview-20261126-01/typography-next-devtools-0.3.0-preview.20261126.1.tgz",
+      "status": 200,
+      "bytes": 248935,
+      "sha256": "0b1a57fbe4c15a9a0eed86a6659c879ddfcd6d53e42a63a77a833687198493e3",
+      "matchesLocal": true,
+      "authentication": "none"
+    },
+    {
+      "name": "vite-plugin-capsize-radix-0.3.0-preview.20261126.1.tgz",
+      "url": "https://github.com/KyleAMathews/vite-plugin-capsize-radix-ui/releases/download/typography-next-preview-20261126-01/vite-plugin-capsize-radix-0.3.0-preview.20261126.1.tgz",
+      "status": 200,
+      "bytes": 608481,
+      "sha256": "db038b335df28e8417a5c4a7da6ce603239b0b7dd40b9498818c01a6dfcf168a",
+      "matchesLocal": true,
+      "authentication": "none"
+    }
+  ]
+}

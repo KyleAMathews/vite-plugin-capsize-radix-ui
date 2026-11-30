@@ -1,0 +1,313 @@
+{
+  "date": "2026-11-24T08:39:06.742Z",
+  "integration": "base-ui",
+  "url": "http://127.0.0.1:4175/demo/index.html",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "158.0.8127.38",
+      "support": {
+        "capHeight": true,
+        "textBox": true
+      },
+      "handoff": {
+        "reference": {
+          "status": "ready",
+          "reference": {
+            "family": "Inter",
+            "context": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36; dpr=1; regular 400; line-height:normal",
+            "lineHeights": {
+              "16": 20,
+              "31": 37,
+              "32": 39,
+              "18.5": 22
+            }
+          },
+          "missingSizes": []
+        },
+        "receiving": {
+          "boldTextWeight": "700",
+          "strongWeight": "700",
+          "headingColor": "rgb(34, 68, 51)"
+        },
+        "missing": {
+          "status": "unverified",
+          "reference": {
+            "family": "Unavailable-Inter-Reference",
+            "context": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36; dpr=1; regular 400; line-height:normal",
+            "lineHeights": {}
+          },
+          "missingSizes": [
+            16,
+            31
+          ],
+          "reason": "The reference font did not load"
+        },
+        "widths": [
+          178.203125,
+          178.203125
+        ],
+        "styleNodes": 1
+      }
+    }
+  ],
+  "rows": [
+    {
+      "browser": "chromium",
+      "family": "Inter",
+      "headingFamily": "Inter",
+      "loaded": [
+        {
+          "family": "Inter",
+          "weight": "400",
+          "style": "normal"
+        },
+        {
+          "family": "Inter",
+          "weight": "700",
+          "style": "normal"
+        },
+        {
+          "family": "Instrument Serif",
+          "weight": "400",
+          "style": "normal"
+        },
+        {
+          "family": "type-input-family-211e4e8e2a5f0b021fe1ad178b65954a7cdc687b127758dcd26fe9480f80edb8",
+          "weight": "400",
+          "style": "normal"
+        }
+      ],
+      "size": 16,
+      "leading": "normal",
+      "headingLeading": "normal",
+      "profile": {
+        "above": 2.4,
+        "below": 0.7,
+        "bleed": 2
+      },
+      "headingRows": [
+        {
+          "size": 11.313708498984761,
+          "cap": 7.90625,
+          "physical": 10.8862,
+          "lineHeight": 19.359375,
+          "computedLineHeight": 13.6891,
+          "above": 18,
+          "below": 1.359375,
+          "family": "Inter",
+          "weight": "700",
+          "native": {
+            "cap": 7.90625,
+            "physical": 10.8862,
+            "idealPhysical": 10.886181244892805,
+            "normalization": "ready",
+            "resource": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+            "lineHeight": 13.6875
+          }
+        },
+        {
+          "size": 13.454342644059432,
+          "cap": 9.40625,
+          "physical": 12.9459,
+          "lineHeight": 19.359375,
+          "computedLineHeight": 16.2792,
+          "above": 18,
+          "below": 1.359375,
+          "family": "Inter",
+          "weight": "700",
+          "native": {
+            "cap": 9.40625,
+            "physical": 12.9459,
+            "idealPhysical": 12.9459241916357,
+            "normalization": "ready",
+            "resource": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+            "lineHeight": 16.28125
+          }
+        },
+        {
+          "size": 16,
+          "cap": 11.1875,
+          "physical": 15.3954,
+          "lineHeight": 19.359375,
+          "computedLineHeight": 19.3594,
+          "above": 18,
+          "below": 1.359375,
+          "family": "Inter",
+          "weight": "700",
+          "native": {
+            "cap": 11.1875,
+            "physical": 15.3954,
+            "idealPhysical": 15.395385158979028,
+            "normalization": "ready",
+            "resource": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+            "lineHeight": 19.359375
+          }
+        },
+        {
+          "size": 19.027313840043536,
+          "cap": 13.3125,
+          "physical": 18.3083,
+          "lineHeight": 19.359375,
+          "computedLineHeight": 23.0223,
+          "above": 18,
+          "below": 1.359375,
+          "family": "Inter",
+          "weight": "700",
+          "native": {
+            "cap": 13.3125,
+            "physical": 18.3083,
+            "idealPhysical": 18.308301569265154,
+            "normalization": "ready",
+            "resource": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+            "lineHeight": 23.015625
+          }
+        },
+        {
+          "size": 22.627416997969522,
+          "cap": 15.828125,
+          "physical": 21.7724,
+          "lineHeight": 19.359375,
+          "computedLineHeight": 27.3783,
+          "above": 18,
+          "below": 1.359375,
+          "family": "Inter",
+          "weight": "700",
+          "native": {
+            "cap": 15.828125,
+            "physical": 21.7724,
+            "idealPhysical": 21.77236248978561,
+            "normalization": "ready",
+            "resource": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+            "lineHeight": 27.375
+          }
+        },
+        {
+          "size": 26.908685288118864,
+          "cap": 18.828125,
+          "physical": 25.8918,
+          "lineHeight": 19.359375,
+          "computedLineHeight": 32.5585,
+          "above": 18,
+          "below": 1.359375,
+          "family": "Inter",
+          "weight": "700",
+          "native": {
+            "cap": 18.828125,
+            "physical": 25.8918,
+            "idealPhysical": 25.8918483832714,
+            "normalization": "ready",
+            "resource": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+            "lineHeight": 32.5625
+          }
+        },
+        {
+          "size": 32,
+          "cap": 22.390625,
+          "physical": 30.7908,
+          "lineHeight": 19.359375,
+          "computedLineHeight": 38.7188,
+          "above": 18,
+          "below": 1.359375,
+          "family": "Inter",
+          "weight": "700",
+          "native": {
+            "cap": 22.390625,
+            "physical": 30.7908,
+            "idealPhysical": 30.790770317958057,
+            "normalization": "ready",
+            "resource": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+            "lineHeight": 38.71875
+          }
+        },
+        {
+          "size": 45.254833995939045,
+          "cap": 31.671875,
+          "physical": 43.5447,
+          "lineHeight": 19.359375,
+          "computedLineHeight": 54.7566,
+          "above": 18,
+          "below": 1.359375,
+          "family": "Inter",
+          "weight": "700",
+          "native": {
+            "cap": 31.671875,
+            "physical": 43.5447,
+            "idealPhysical": 43.54472497957122,
+            "normalization": "ready",
+            "resource": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+            "lineHeight": 54.75
+          }
+        },
+        {
+          "size": 64,
+          "cap": 44.796875,
+          "physical": 61.5815,
+          "lineHeight": 19.359375,
+          "computedLineHeight": 77.4375,
+          "above": 18,
+          "below": 1.359375,
+          "family": "Inter",
+          "weight": "700",
+          "native": {
+            "cap": 44.796875,
+            "physical": 61.5815,
+            "idealPhysical": 61.58154063591611,
+            "normalization": "ready",
+            "resource": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+            "lineHeight": 77.4375
+          }
+        }
+      ],
+      "body": {
+        "family": "Inter",
+        "cap": 11.640625,
+        "physical": 16,
+        "lineHeight": 19.359375,
+        "above": 29.9375,
+        "below": 10.140625,
+        "native": {
+          "cap": 11.640625,
+          "physical": 16,
+          "idealPhysical": 16,
+          "normalization": "ready",
+          "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+          "lineHeight": 19.359375
+        }
+      },
+      "overflow": false,
+      "preparedInput": {
+        "status": "ready",
+        "family": "type-input-family-211e4e8e2a5f0b021fe1ad178b65954a7cdc687b127758dcd26fe9480f80edb8",
+        "sourceFamily": "inter"
+      },
+      "inputBinding": {
+        "family": "type-input-family-211e4e8e2a5f0b021fe1ad178b65954a7cdc687b127758dcd26fe9480f80edb8",
+        "weight": "400",
+        "style": "normal",
+        "fontSize": "16px"
+      }
+    }
+  ],
+  "paint": [],
+  "interactions": [
+    {
+      "browser": "chromium",
+      "projectCreate": true,
+      "search": true,
+      "selection": true,
+      "cssExport": true,
+      "journal": true
+    }
+  ],
+  "errors": [],
+  "sourceMetricDeviations": [],
+  "limits": [
+    "Control paint compares outer-frame stress at extended profiles/DPR1. Native editor internal paint remains unverified because reference/candidate retain its inner viewport; no universal glyph guarantee.",
+    "Source cap and physical-em probes compare each selected face at the independently predicted apparent size; line height uses deterministic Inter-reference geometry."
+  ],
+  "failure": {
+    "message": "chromium/Inter/16/normal heading1 line height: 19.359375 vs 13.6875",
+    "stack": "AssertionError [ERR_ASSERTION]: chromium/Inter/16/normal heading1 line height: 19.359375 vs 13.6875\n    at near (/Users/kyle.mathews/programs/typography-next/demo/test-demo.cjs:40:10)\n    at judge (/Users/kyle.mathews/programs/typography-next/demo/test-demo.cjs:266:5)\n    at main (/Users/kyle.mathews/programs/typography-next/demo/test-demo.cjs:692:13)"
+  }
+}

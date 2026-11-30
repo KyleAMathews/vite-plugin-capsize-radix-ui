@@ -1,0 +1,52 @@
+{
+  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-utility-independent-review/final-independent-review.md": {
+    "member": "raw-evidence.tar.gz::independent-review/final-independent-review.md",
+    "sha256": "08f9750443bc8f5ee595a156af8adee3bc5105dfff876fa69a86c41b50023ce5",
+    "bytes": 15847
+  },
+  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-utility-independent-review/review-index.json": {
+    "member": "raw-evidence.tar.gz::independent-review/review-index.json",
+    "sha256": "f08bba9a00c3e8cd1680a918c6d46143416cdaf4e2eef076f971b1f452c2a206",
+    "bytes": 4223
+  },
+  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-utility-capture-sharing/receiving-study/FINAL-INDEX.json": {
+    "member": "raw-evidence.tar.gz::author/receiving-study/FINAL-INDEX.json",
+    "sha256": "3b85c0a2c232849d9fa50e1bb87fe947322234f84f4efb4e2574daa1fbe88919",
+    "bytes": 43629
+  },
+  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-utility-capture-sharing/receiving-study/FINAL-INPUTS.json": {
+    "member": "raw-evidence.tar.gz::author/receiving-study/FINAL-INPUTS.json",
+    "sha256": "899e4efd3af83c127dc5bad594f1245da7a370df3c90a040331aaaaf98b9b593",
+    "bytes": 34877
+  },
+  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-utility-capture-sharing/receiving-study/FINAL-KEYS.json": {
+    "member": "raw-evidence.tar.gz::author/receiving-study/FINAL-KEYS.json",
+    "sha256": "c4a77b348d988980a3d40158e1dc8deda7c5ea20adb364d4deb8067aaa71230e",
+    "bytes": 314699
+  },
+  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-utility-capture-sharing/receiving-study/affected-receiving/manifest.json": {
+    "member": "raw-evidence.tar.gz::author/receiving-study/affected-receiving/manifest.json",
+    "sha256": "c7783d5cea5c757ec67e7d396644ab88b796fa280831bcb28142fdc53d9c9d23",
+    "bytes": 185370
+  },
+  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/baseline-reuse-proof.json": {
+    "member": "raw-evidence.tar.gz::final-current-trusted-external/baseline-reuse-proof.json",
+    "sha256": "b9cf9a4779b4f765339ba12d4cb4f8a1c6c12255cbf66efecb19cf180fc27162",
+    "bytes": 1392526
+  },
+  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/closing-source-controls.json": {
+    "member": "raw-evidence.tar.gz::final-current-trusted-external/closing-source-controls.json",
+    "sha256": "7f3d8d7e8ba43591d05f74fe8f2080ab9977a76d13e7eeb5f42ba39b126ccec9",
+    "bytes": 3301
+  },
+  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-utility-independent-review/native-order-facts.json": {
+    "member": "raw-evidence.tar.gz::independent-review/native-order-facts.json",
+    "sha256": "60d2db23d662839b923ae311bb24e6f9f3025a719cf3572c173bd0c50905e1e2",
+    "bytes": 8133
+  },
+  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/apparent-size-20261123/frozen-study-hashes.json": {
+    "member": "raw-evidence.tar.gz::final-current-trusted-external/frozen-study-hashes.json",
+    "sha256": "12d7cfb1210d4011cd930f07c1babc8887239f4d9adccebd2de58669919a4da2",
+    "bytes": 7651
+  }
+}

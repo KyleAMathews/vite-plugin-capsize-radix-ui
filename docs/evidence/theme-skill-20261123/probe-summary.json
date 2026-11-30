@@ -1,0 +1,134 @@
+{
+  "passed": true,
+  "currentUnchanged": true,
+  "currentWarnings": [
+    {
+      "context": null,
+      "code": "reference-unverified"
+    },
+    {
+      "context": null,
+      "code": "normalization-unverified",
+      "role": "body"
+    },
+    {
+      "context": null,
+      "code": "normalization-unverified",
+      "role": "heading"
+    },
+    {
+      "context": null,
+      "code": "code-unverified"
+    },
+    {
+      "context": null,
+      "code": "glyph-envelope-unverified"
+    },
+    {
+      "context": "ui",
+      "code": "reference-unverified"
+    },
+    {
+      "context": "ui",
+      "code": "normalization-unverified",
+      "role": "body"
+    },
+    {
+      "context": "ui",
+      "code": "normalization-unverified",
+      "role": "heading"
+    },
+    {
+      "context": "ui",
+      "code": "code-unverified"
+    },
+    {
+      "context": "ui",
+      "code": "glyph-envelope-unverified"
+    },
+    {
+      "context": "article",
+      "code": "normalization-unverified",
+      "role": "body"
+    },
+    {
+      "context": "article",
+      "code": "normalization-unverified",
+      "role": "heading"
+    },
+    {
+      "context": "article",
+      "code": "code-unverified"
+    },
+    {
+      "context": "article",
+      "code": "glyph-envelope-unverified"
+    }
+  ],
+  "proposedWarnings": [
+    {
+      "context": null,
+      "code": "normalization-unverified",
+      "role": "body"
+    },
+    {
+      "context": null,
+      "code": "normalization-unverified",
+      "role": "heading"
+    },
+    {
+      "context": null,
+      "code": "code-unverified"
+    },
+    {
+      "context": null,
+      "code": "glyph-envelope-unverified"
+    },
+    {
+      "context": "ui",
+      "code": "normalization-unverified",
+      "role": "body"
+    },
+    {
+      "context": "ui",
+      "code": "normalization-unverified",
+      "role": "heading"
+    },
+    {
+      "context": "ui",
+      "code": "code-unverified"
+    },
+    {
+      "context": "ui",
+      "code": "glyph-envelope-unverified"
+    },
+    {
+      "context": "article",
+      "code": "normalization-unverified",
+      "role": "body"
+    },
+    {
+      "context": "article",
+      "code": "normalization-unverified",
+      "role": "heading"
+    },
+    {
+      "context": "article",
+      "code": "code-unverified"
+    },
+    {
+      "context": "article",
+      "code": "glyph-envelope-unverified"
+    }
+  ],
+  "shadcn": {
+    "uiStatus": "ready",
+    "articleStatus": "ready",
+    "input": {
+      "status": "unverified",
+      "reason": "decorated-editor"
+    }
+  },
+  "articleParagraphGap": 18,
+  "outputScope": "supplied-project-snapshot"
+}

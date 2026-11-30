@@ -1,0 +1,50 @@
+[
+  {
+    "adapter": "radix",
+    "snapshots": 1,
+    "sha256": "6da514c72d2f8f4888aaed5e9ea0f177069b287846b064bcc3261d19f5fe6841",
+    "matchesFrozenResearch": true
+  },
+  {
+    "adapter": "base-ui",
+    "snapshots": 1,
+    "sha256": "19c125c821f01c1628411e68fa136d2da8d90059d6395e4eb4deb71741461dc3",
+    "matchesFrozenResearch": true
+  },
+  {
+    "adapter": "shadcn",
+    "snapshots": 1,
+    "sha256": "1582e8a912c6e355b4e90a62554dc345164d739151ca8672ad7779a208653458",
+    "matchesFrozenResearch": true
+  },
+  {
+    "adapter": "mui",
+    "snapshots": 1,
+    "sha256": "9c4b112e2a25d0dda146215819ad3e38a6a728fab8f3007e5615f4dd79360795",
+    "matchesFrozenResearch": true
+  },
+  {
+    "adapter": "radix",
+    "snapshots": 3,
+    "sha256": "110c632d0ce009b7b6702a331ec1ef296f73e0c92e9ca0d04f81da63a655835d",
+    "matchesFrozenResearch": true
+  },
+  {
+    "adapter": "base-ui",
+    "snapshots": 3,
+    "sha256": "7874ea9022bd8bccd9949762c615ae7d38881b4c2a12d4a869ed0882338bce8b",
+    "matchesFrozenResearch": true
+  },
+  {
+    "adapter": "shadcn",
+    "snapshots": 3,
+    "sha256": "00eefc6f8831f6d38b481b45d72dc00c733875c3431e76fbefbb39d7e693c4de",
+    "matchesFrozenResearch": true
+  },
+  {
+    "adapter": "mui",
+    "snapshots": 3,
+    "sha256": "fddbbc8c39d799bff5c3650a3c1c3f47945685efb58549d42e82f9d3e31f9898",
+    "matchesFrozenResearch": true
+  }
+]

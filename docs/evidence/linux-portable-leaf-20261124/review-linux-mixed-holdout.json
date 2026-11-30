@@ -1,0 +1,221 @@
+{
+  "scope": "pure independent rational and saved-artifact review; no Docker/browser run",
+  "manifestFiles": {
+    "input/firefox-mixed-dispatch.cjs": {
+      "expected": "22a84206880e5f58b70c050facd3b00b820cfc7fad71349fa012b1f7bd839e25",
+      "actual": "22a84206880e5f58b70c050facd3b00b820cfc7fad71349fa012b1f7bd839e25",
+      "matches": true
+    },
+    "input/firefox-mixed-holdout-freeze.json": {
+      "expected": "929e763ac91841b6ff942177f0c4339ef36fb70080edde047985fc6cb3d406c8",
+      "actual": "929e763ac91841b6ff942177f0c4339ef36fb70080edde047985fc6cb3d406c8",
+      "matches": true
+    },
+    "input/payload.json": {
+      "expected": "5f3722e3c53b0383d7cee6f4ddefe0fd29f2a593a71a251f900d2bd26e1acbeb",
+      "actual": "5f3722e3c53b0383d7cee6f4ddefe0fd29f2a593a71a251f900d2bd26e1acbeb",
+      "matches": true
+    },
+    "run-container.cjs": {
+      "expected": "d11300c9b41bdf987294c65b859a47578efecf1994e097260c0b7fc351faaf37",
+      "actual": "d11300c9b41bdf987294c65b859a47578efecf1994e097260c0b7fc351faaf37",
+      "matches": true
+    },
+    "offline.cjs": {
+      "expected": "e3c1b770bd24f858f4b31c05451d8c8e8da93df219f770077787720050cdb71c",
+      "actual": "e3c1b770bd24f858f4b31c05451d8c8e8da93df219f770077787720050cdb71c",
+      "matches": true
+    },
+    "offline.json": {
+      "expected": "604e3e04b3b23cfcd16a2ee8c804fa29855215a56976f1fca1078e8e0287e0e2",
+      "actual": "604e3e04b3b23cfcd16a2ee8c804fa29855215a56976f1fca1078e8e0287e0e2",
+      "matches": true
+    }
+  },
+  "retainedEvidence": {
+    "results/firefox-full.json": {
+      "expected": "56d5767e0e300a2ee587948462eadf7c711791eb25d6634baac5a7dbba3b080e",
+      "actual": "56d5767e0e300a2ee587948462eadf7c711791eb25d6634baac5a7dbba3b080e",
+      "matches": true
+    },
+    "firefox-nearest-rival-offline.json": {
+      "expected": "5642f59ca817d8a89ca08fbb71c3119e4993d447a4022bd3d3837c8636b649aa",
+      "actual": "5642f59ca817d8a89ca08fbb71c3119e4993d447a4022bd3d3837c8636b649aa",
+      "matches": true
+    },
+    "mixed-path/offline.json": {
+      "expected": "604e3e04b3b23cfcd16a2ee8c804fa29855215a56976f1fca1078e8e0287e0e2",
+      "actual": "604e3e04b3b23cfcd16a2ee8c804fa29855215a56976f1fca1078e8e0287e0e2",
+      "matches": true
+    }
+  },
+  "prelaunch": {
+    "offlineGate": "2026-11-25T05:15:28.806Z",
+    "freeze": "2026-11-25T05:16:13.123783+00:00",
+    "manifest": "2026-11-25T05:16:13.125753+00:00",
+    "containerStart": "2026-11-25T05:16:30.359Z",
+    "runnerStart": "2026-11-25T05:16:31.864Z",
+    "ordered": true
+  },
+  "formulaPacketMatches": true,
+  "assumptionsPacketMatches": true,
+  "offlineInputHashMatches": true,
+  "payloadFreezeMatches": true,
+  "faceMetadataUnchanged": true,
+  "fontResources": [
+    {
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "actual": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "sourceMatches": true,
+      "allFrozenMetadataMatches": true
+    },
+    {
+      "resource": "sha256:ec7b5fad608d36d16f65939bd09e70b4bb81446fa7ee32b345d0c2e4fcd174b7",
+      "actual": "sha256:ec7b5fad608d36d16f65939bd09e70b4bb81446fa7ee32b345d0c2e4fcd174b7",
+      "sourceMatches": true,
+      "allFrozenMetadataMatches": true
+    },
+    {
+      "resource": "sha256:b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521",
+      "actual": "sha256:b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521",
+      "sourceMatches": true,
+      "allFrozenMetadataMatches": true
+    },
+    {
+      "resource": "sha256:efc0ba5184e11b9496b0263a1051f778bb1a77c74705a604b9fbd9d58dcffcbb",
+      "actual": "sha256:efc0ba5184e11b9496b0263a1051f778bb1a77c74705a604b9fbd9d58dcffcbb",
+      "sourceMatches": true,
+      "allFrozenMetadataMatches": true
+    },
+    {
+      "resource": "sha256:c447dd7677b419db7b21dbdfc6277c7816a913ffda76fd2e52702df538de0e49",
+      "actual": "sha256:c447dd7677b419db7b21dbdfc6277c7816a913ffda76fd2e52702df538de0e49",
+      "sourceMatches": true,
+      "allFrozenMetadataMatches": true
+    },
+    {
+      "resource": "sha256:d2a3a146387d91b8d476d508849dd1d93a3cbde85d1e0d303e3d5c970726a703",
+      "actual": "sha256:d2a3a146387d91b8d476d508849dd1d93a3cbde85d1e0d303e3d5c970726a703",
+      "sourceMatches": true,
+      "allFrozenMetadataMatches": true
+    },
+    {
+      "resource": "sha256:a5fb49042e7305918585561ab5fbd587d708ce74b0f54b56751e2b1151922d19",
+      "actual": "sha256:a5fb49042e7305918585561ab5fbd587d708ce74b0f54b56751e2b1151922d19",
+      "sourceMatches": true,
+      "allFrozenMetadataMatches": true
+    },
+    {
+      "resource": "sha256:8a42dbed45f1855e2dcad9709173019013991c32aa71356e80a1e0ee9bb76763",
+      "actual": "sha256:8a42dbed45f1855e2dcad9709173019013991c32aa71356e80a1e0ee9bb76763",
+      "sourceMatches": true,
+      "allFrozenMetadataMatches": true
+    }
+  ],
+  "counts": {
+    "expectedTotal": 864,
+    "actualTotal": 864,
+    "uniqueTotal": 864,
+    "exactSet": true,
+    "perRepresentation": {
+      "raw": 288,
+      "portable-css": 288,
+      "rival": 288
+    }
+  },
+  "newGridDisjoint": {
+    "sizes": true,
+    "ratios": true,
+    "translations": true
+  },
+  "newTupleGridDisjoint": true,
+  "holdoutGeometry": {
+    "raw": {
+      "rows": 288,
+      "baselineFailures": 0,
+      "heightFailures": 0,
+      "advanceFailures": 0,
+      "maxBaselineError": 0.01666259765625,
+      "maxHeightError": 0.01624694824218409,
+      "maxAdvanceError": 0.008131103515623295
+    },
+    "portable-css": {
+      "rows": 288,
+      "baselineFailures": 0,
+      "heightFailures": 0,
+      "advanceFailures": 0,
+      "maxBaselineError": 0.0273895263671875,
+      "maxHeightError": 0.0319366455078125,
+      "maxAdvanceError": 0.008131103515623295
+    },
+    "rival": {
+      "rows": 288,
+      "baselineFailures": 268,
+      "heightFailures": 0,
+      "advanceFailures": 0,
+      "maxBaselineError": 0.9541137695312507,
+      "maxHeightError": 0.015592651367185795,
+      "maxAdvanceError": 0.010206298828125071
+    }
+  },
+  "offlineGateRecomputed": {
+    "rows": 192,
+    "baselineFailures": 0,
+    "heightFailures": 0,
+    "advanceFailures": 0,
+    "maxBaselineError": 0.016662597656251776,
+    "maxHeightError": 0.025012207031245737,
+    "maxAdvanceError": 0.008337402343748579
+  },
+  "offlineGateAllDetailsMatch": true,
+  "oldFailuresRemain": {
+    "originalFirefoxRaw": 80,
+    "originalFirefoxPortable": 80,
+    "nearestOffline": 32
+  },
+  "identity": {
+    "beforeAfterEqual": true,
+    "runnerHashMatches": true,
+    "freezeHashMatches": true,
+    "payloadHashMatches": true,
+    "browserMatchesFreeze": true,
+    "imageMatchesFreeze": true,
+    "fontsMatch": true,
+    "browser": "157.0",
+    "status": "bounded-candidate-received",
+    "client": "1.62.1"
+  },
+  "contexts": {
+    "dpr": 1,
+    "visualScale": 1,
+    "viewport": {
+      "width": 900,
+      "height": 700
+    },
+    "capabilities": {
+      "mozAppearance": true,
+      "appleBodyFont": false,
+      "webkitTouchCallout": false,
+      "textBox": true
+    }
+  },
+  "controls": {
+    "errors": [],
+    "sensorChanged": 0,
+    "wrongSelection": 0,
+    "rowsFinite": true,
+    "sensorRecomputed": 0
+  },
+  "cleanup": {
+    "exit": 0,
+    "resultCopiedHashMatches": true,
+    "lifecycleHashMatches": true,
+    "recordedContainerAbsent": true,
+    "auditByNameAbsent": true,
+    "auditByIdAbsent": true,
+    "auditIdentityMatches": true,
+    "stageRemoved": true,
+    "stageNowAbsent": true,
+    "ownedRunsInResults": 1
+  }
+}

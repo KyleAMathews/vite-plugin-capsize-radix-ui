@@ -1,0 +1,352 @@
+[
+  {
+    "delta": 0,
+    "status": "ready",
+    "changedOS2": [
+      8,
+      9,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 2,
+    "status": "ready",
+    "changedOS2": [
+      10,
+      11,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 4,
+    "status": "ready",
+    "changedOS2": [
+      12,
+      13,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 6,
+    "status": "ready",
+    "changedOS2": [
+      14,
+      15,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 8,
+    "status": "ready",
+    "changedOS2": [
+      16,
+      17,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 10,
+    "status": "ready",
+    "changedOS2": [
+      18,
+      19,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 12,
+    "status": "ready",
+    "changedOS2": [
+      20,
+      21,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 14,
+    "status": "ready",
+    "changedOS2": [
+      22,
+      23,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 16,
+    "status": "ready",
+    "changedOS2": [
+      24,
+      25,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 18,
+    "status": "ready",
+    "changedOS2": [
+      26,
+      27,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 20,
+    "status": "ready",
+    "changedOS2": [
+      28,
+      29,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 22,
+    "status": "ready",
+    "changedOS2": [
+      30,
+      31,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 24,
+    "status": "ready",
+    "changedOS2": [
+      32,
+      33,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 26,
+    "status": "ready",
+    "changedOS2": [
+      34,
+      35,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 28,
+    "status": "ready",
+    "changedOS2": [
+      36,
+      37,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 30,
+    "status": "ready",
+    "changedOS2": [
+      38,
+      39,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 32,
+    "status": "ready",
+    "changedOS2": [
+      40,
+      41,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 34,
+    "status": "ready",
+    "changedOS2": [
+      42,
+      43,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 36,
+    "status": "ready",
+    "changedOS2": [
+      44,
+      45,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 38,
+    "status": "unverified",
+    "reason": "The measured line reserve cannot be represented",
+    "changedOS2": []
+  },
+  {
+    "delta": 40,
+    "status": "ready",
+    "changedOS2": [
+      48,
+      49,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 42,
+    "status": "ready",
+    "changedOS2": [
+      50,
+      51,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 44,
+    "status": "ready",
+    "changedOS2": [
+      52,
+      53,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 46,
+    "status": "ready",
+    "changedOS2": [
+      54,
+      55,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 48,
+    "status": "ready",
+    "changedOS2": [
+      56,
+      57,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 50,
+    "status": "ready",
+    "changedOS2": [
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 52,
+    "status": "unverified",
+    "reason": "The measured line reserve cannot be represented",
+    "changedOS2": []
+  },
+  {
+    "delta": 54,
+    "status": "unverified",
+    "reason": "The measured line reserve cannot be represented",
+    "changedOS2": []
+  },
+  {
+    "delta": 56,
+    "status": "ready",
+    "changedOS2": [
+      64,
+      65,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 58,
+    "status": "ready",
+    "changedOS2": [
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 60,
+    "status": "ready",
+    "changedOS2": [
+      68,
+      69
+    ]
+  },
+  {
+    "delta": 62,
+    "status": "ready",
+    "changedOS2": [
+      70,
+      71,
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 64,
+    "status": "ready",
+    "changedOS2": [
+      72,
+      73
+    ]
+  },
+  {
+    "delta": 66,
+    "status": "ready",
+    "changedOS2": [
+      72,
+      73,
+      74,
+      75
+    ]
+  },
+  {
+    "delta": 68,
+    "status": "ready",
+    "changedOS2": [
+      72,
+      73,
+      76,
+      77
+    ]
+  },
+  {
+    "delta": 70,
+    "status": "ready",
+    "changedOS2": [
+      72,
+      73,
+      78,
+      79
+    ]
+  },
+  {
+    "delta": 72,
+    "status": "ready",
+    "changedOS2": [
+      72,
+      73,
+      80,
+      81
+    ]
+  }
+]

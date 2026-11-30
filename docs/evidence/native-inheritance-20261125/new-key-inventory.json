@@ -1,0 +1,632 @@
+{
+  "scope": "Generated inventory for changed exported factory only; unchanged callee/source units remain separately owned and are not claimed audited by this slice",
+  "oldKeys": [
+    {
+      "id": "typography/mui.ts:M254",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:const result = createMuiScalarThemeOptions ( typography , options )",
+      "operator": "value-undefined",
+      "line": 322
+    },
+    {
+      "id": "typography/mui.ts:M255",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-true:if ( result . status !== `ready` ) return result",
+      "operator": "if-true",
+      "line": 323
+    },
+    {
+      "id": "typography/mui.ts:M256",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-false:if ( result . status !== `ready` ) return result",
+      "operator": "if-false",
+      "line": 323
+    },
+    {
+      "id": "typography/mui.ts:M257",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( result . status !== `ready` ) return result",
+      "operator": "binary-swap",
+      "line": 323
+    },
+    {
+      "id": "typography/mui.ts:M258",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:return-undefined:return result",
+      "operator": "return-undefined",
+      "line": 323
+    },
+    {
+      "id": "typography/mui.ts:M259",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-true:if ( ! variants . length ) return result",
+      "operator": "if-true",
+      "line": 325
+    },
+    {
+      "id": "typography/mui.ts:M260",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-false:if ( ! variants . length ) return result",
+      "operator": "if-false",
+      "line": 325
+    },
+    {
+      "id": "typography/mui.ts:M261",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:drop-not:if ( ! variants . length ) return result",
+      "operator": "drop-not",
+      "line": 325
+    },
+    {
+      "id": "typography/mui.ts:M262",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:return-undefined:return result~2",
+      "operator": "return-undefined",
+      "line": 325
+    },
+    {
+      "id": "typography/mui.ts:M263",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:result . options . spacing = ( factor : number | string = 1 ) => typeof factor === `string` ? factor : `calc(${ factor * 2 } * var ( -- type - space - 1 ) ) `",
+      "operator": "binary-swap",
+      "line": 327
+    },
+    {
+      "id": "typography/mui.ts:M264",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:const next = createMuiScalarThemeOptions ( theme , options )",
+      "operator": "value-undefined",
+      "line": 337
+    },
+    {
+      "id": "typography/mui.ts:M265",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-true:if ( next . status !== `ready` ) return next",
+      "operator": "if-true",
+      "line": 338
+    },
+    {
+      "id": "typography/mui.ts:M266",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-false:if ( next . status !== `ready` ) return next",
+      "operator": "if-false",
+      "line": 338
+    },
+    {
+      "id": "typography/mui.ts:M267",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( next . status !== `ready` ) return next",
+      "operator": "binary-swap",
+      "line": 338
+    },
+    {
+      "id": "typography/mui.ts:M268",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:return-undefined:return next",
+      "operator": "return-undefined",
+      "line": 338
+    },
+    {
+      "id": "typography/mui.ts:M269",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:delete-call:snapshots . push ( next . options as unknown as typeof output )",
+      "operator": "delete-call",
+      "line": 339
+    },
+    {
+      "id": "typography/mui.ts:M270",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:const prune = createMuiRolePruner ( [ baseRoles , ... snapshots . map ( ( snapshot ) => snapshot . typography ) , ] )",
+      "operator": "value-undefined",
+      "line": 345
+    },
+    {
+      "id": "typography/mui.ts:M271",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:const prune = createMuiRolePruner ( [ baseRoles , ... snapshots . map ( ( snapshot ) => snapshot . typography ) , ] )~2",
+      "operator": "value-undefined",
+      "line": 347
+    },
+    {
+      "id": "typography/mui.ts:M272",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:for ( const [ index , { query } ] of variants . entries ( ) ) { const input = snapshots [ index ] for ( const [ name , style ] of Object . entries ( input . typography ) ) if ( style && typeof style === `object` ) output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , } for ( const [ component , value ] of Object . entries ( input . components ) ) { const overrides = output . components [ component ] ?. styleOverrides if ( ! overrides || ! value . styleOverrides ) continue for ( const [ slot , patch ] of Object . entries ( value . styleOverrides ) ) { const previous = overrides [ slot ] if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch } } } }",
+      "operator": "value-undefined",
+      "line": 349
+    },
+    {
+      "id": "typography/mui.ts:M273",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:for ( const [ name , style ] of Object . entries ( input . typography ) ) if ( style && typeof style === `object` ) output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , }",
+      "operator": "value-undefined",
+      "line": 351
+    },
+    {
+      "id": "typography/mui.ts:M274",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-true:if ( style && typeof style === `object` ) output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , }",
+      "operator": "if-true",
+      "line": 352
+    },
+    {
+      "id": "typography/mui.ts:M275",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-false:if ( style && typeof style === `object` ) output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , }",
+      "operator": "if-false",
+      "line": 352
+    },
+    {
+      "id": "typography/mui.ts:M276",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( style && typeof style === `object` ) output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , }",
+      "operator": "binary-swap",
+      "line": 352
+    },
+    {
+      "id": "typography/mui.ts:M277",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( style && typeof style === `object` ) output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , }~2",
+      "operator": "binary-swap",
+      "line": 352
+    },
+    {
+      "id": "typography/mui.ts:M278",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:field-drop:output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , }",
+      "operator": "field-drop",
+      "line": 355
+    },
+    {
+      "id": "typography/mui.ts:M279",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , }",
+      "operator": "value-undefined",
+      "line": 355
+    },
+    {
+      "id": "typography/mui.ts:M280",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:for ( const [ component , value ] of Object . entries ( input . components ) ) { const overrides = output . components [ component ] ?. styleOverrides if ( ! overrides || ! value . styleOverrides ) continue for ( const [ slot , patch ] of Object . entries ( value . styleOverrides ) ) { const previous = overrides [ slot ] if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch } } }",
+      "operator": "value-undefined",
+      "line": 357
+    },
+    {
+      "id": "typography/mui.ts:M281",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:optional-chain:const overrides = output . components [ component ] ?. styleOverrides",
+      "operator": "optional-chain",
+      "line": 358
+    },
+    {
+      "id": "typography/mui.ts:M282",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-true:if ( ! overrides || ! value . styleOverrides ) continue",
+      "operator": "if-true",
+      "line": 359
+    },
+    {
+      "id": "typography/mui.ts:M283",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-false:if ( ! overrides || ! value . styleOverrides ) continue",
+      "operator": "if-false",
+      "line": 359
+    },
+    {
+      "id": "typography/mui.ts:M284",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( ! overrides || ! value . styleOverrides ) continue",
+      "operator": "binary-swap",
+      "line": 359
+    },
+    {
+      "id": "typography/mui.ts:M285",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:drop-not:if ( ! overrides || ! value . styleOverrides ) continue",
+      "operator": "drop-not",
+      "line": 359
+    },
+    {
+      "id": "typography/mui.ts:M286",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:drop-not:if ( ! overrides || ! value . styleOverrides ) continue~2",
+      "operator": "drop-not",
+      "line": 359
+    },
+    {
+      "id": "typography/mui.ts:M287",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:for ( const [ slot , patch ] of Object . entries ( value . styleOverrides ) ) { const previous = overrides [ slot ] if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch } }",
+      "operator": "value-undefined",
+      "line": 360
+    },
+    {
+      "id": "typography/mui.ts:M288",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-true:if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch }",
+      "operator": "if-true",
+      "line": 362
+    },
+    {
+      "id": "typography/mui.ts:M289",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-false:if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch }",
+      "operator": "if-false",
+      "line": 362
+    },
+    {
+      "id": "typography/mui.ts:M290",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch }",
+      "operator": "binary-swap",
+      "line": 362
+    },
+    {
+      "id": "typography/mui.ts:M291",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch }~2",
+      "operator": "binary-swap",
+      "line": 362
+    },
+    {
+      "id": "typography/mui.ts:M292",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch }~3",
+      "operator": "binary-swap",
+      "line": 362
+    },
+    {
+      "id": "typography/mui.ts:M293",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ]",
+      "operator": "binary-swap",
+      "line": 364
+    },
+    {
+      "id": "typography/mui.ts:M294",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ]",
+      "operator": "value-undefined",
+      "line": 364
+    },
+    {
+      "id": "typography/mui.ts:M295",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:field-drop:overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ]",
+      "operator": "field-drop",
+      "line": 365
+    },
+    {
+      "id": "typography/mui.ts:M296",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ]~2",
+      "operator": "binary-swap",
+      "line": 365
+    },
+    {
+      "id": "typography/mui.ts:M297",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ]~2",
+      "operator": "value-undefined",
+      "line": 365
+    },
+    {
+      "id": "typography/mui.ts:M298",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:field-drop:overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch }",
+      "operator": "field-drop",
+      "line": 367
+    },
+    {
+      "id": "typography/mui.ts:M299",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:return-undefined:return result~3",
+      "operator": "return-undefined",
+      "line": 371
+    }
+  ],
+  "currentKeys": [
+    {
+      "id": "typography/mui.ts:M254",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:const result = createMuiScalarThemeOptions ( typography , options )",
+      "operator": "value-undefined",
+      "line": 322
+    },
+    {
+      "id": "typography/mui.ts:M255",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-true:if ( result . status !== `ready` ) return result",
+      "operator": "if-true",
+      "line": 323
+    },
+    {
+      "id": "typography/mui.ts:M256",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-false:if ( result . status !== `ready` ) return result",
+      "operator": "if-false",
+      "line": 323
+    },
+    {
+      "id": "typography/mui.ts:M257",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( result . status !== `ready` ) return result",
+      "operator": "binary-swap",
+      "line": 323
+    },
+    {
+      "id": "typography/mui.ts:M258",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:return-undefined:return result",
+      "operator": "return-undefined",
+      "line": 323
+    },
+    {
+      "id": "typography/mui.ts:M259",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:delete-call:Object . assign ( result . options . components . MuiTypography . styleOverrides , { inherit : { \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\" : { \"--type-font-is-italic\" : `inherit` , \"--type-code-is-italic\" : `inherit` , } , } , } )",
+      "operator": "delete-call",
+      "line": 326
+    },
+    {
+      "id": "typography/mui.ts:M260",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:field-drop:Object . assign ( result . options . components . MuiTypography . styleOverrides , { inherit : { \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\" : { \"--type-font-is-italic\" : `inherit` , \"--type-code-is-italic\" : `inherit` , } , } , } )",
+      "operator": "field-drop",
+      "line": 327
+    },
+    {
+      "id": "typography/mui.ts:M261",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:field-drop:Object . assign ( result . options . components . MuiTypography . styleOverrides , { inherit : { \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\" : { \"--type-font-is-italic\" : `inherit` , \"--type-code-is-italic\" : `inherit` , } , } , } )~2",
+      "operator": "field-drop",
+      "line": 328
+    },
+    {
+      "id": "typography/mui.ts:M262",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:field-drop:Object . assign ( result . options . components . MuiTypography . styleOverrides , { inherit : { \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\" : { \"--type-font-is-italic\" : `inherit` , \"--type-code-is-italic\" : `inherit` , } , } , } )~3",
+      "operator": "field-drop",
+      "line": 329
+    },
+    {
+      "id": "typography/mui.ts:M263",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:field-drop:Object . assign ( result . options . components . MuiTypography . styleOverrides , { inherit : { \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\" : { \"--type-font-is-italic\" : `inherit` , \"--type-code-is-italic\" : `inherit` , } , } , } )~4",
+      "operator": "field-drop",
+      "line": 330
+    },
+    {
+      "id": "typography/mui.ts:M264",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-true:if ( ! variants . length ) return result",
+      "operator": "if-true",
+      "line": 335
+    },
+    {
+      "id": "typography/mui.ts:M265",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-false:if ( ! variants . length ) return result",
+      "operator": "if-false",
+      "line": 335
+    },
+    {
+      "id": "typography/mui.ts:M266",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:drop-not:if ( ! variants . length ) return result",
+      "operator": "drop-not",
+      "line": 335
+    },
+    {
+      "id": "typography/mui.ts:M267",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:return-undefined:return result~2",
+      "operator": "return-undefined",
+      "line": 335
+    },
+    {
+      "id": "typography/mui.ts:M268",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:result . options . spacing = ( factor : number | string = 1 ) => typeof factor === `string` ? factor : `calc(${ factor * 2 } * var ( -- type - space - 1 ) ) `",
+      "operator": "binary-swap",
+      "line": 337
+    },
+    {
+      "id": "typography/mui.ts:M269",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:const next = createMuiScalarThemeOptions ( theme , options )",
+      "operator": "value-undefined",
+      "line": 347
+    },
+    {
+      "id": "typography/mui.ts:M270",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-true:if ( next . status !== `ready` ) return next",
+      "operator": "if-true",
+      "line": 348
+    },
+    {
+      "id": "typography/mui.ts:M271",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-false:if ( next . status !== `ready` ) return next",
+      "operator": "if-false",
+      "line": 348
+    },
+    {
+      "id": "typography/mui.ts:M272",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( next . status !== `ready` ) return next",
+      "operator": "binary-swap",
+      "line": 348
+    },
+    {
+      "id": "typography/mui.ts:M273",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:return-undefined:return next",
+      "operator": "return-undefined",
+      "line": 348
+    },
+    {
+      "id": "typography/mui.ts:M274",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:delete-call:snapshots . push ( next . options as unknown as typeof output )",
+      "operator": "delete-call",
+      "line": 349
+    },
+    {
+      "id": "typography/mui.ts:M275",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:const prune = createMuiRolePruner ( [ baseRoles , ... snapshots . map ( ( snapshot ) => snapshot . typography ) , ] )",
+      "operator": "value-undefined",
+      "line": 355
+    },
+    {
+      "id": "typography/mui.ts:M276",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:const prune = createMuiRolePruner ( [ baseRoles , ... snapshots . map ( ( snapshot ) => snapshot . typography ) , ] )~2",
+      "operator": "value-undefined",
+      "line": 357
+    },
+    {
+      "id": "typography/mui.ts:M277",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:for ( const [ index , { query } ] of variants . entries ( ) ) { const input = snapshots [ index ] for ( const [ name , style ] of Object . entries ( input . typography ) ) if ( style && typeof style === `object` ) output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , } for ( const [ component , value ] of Object . entries ( input . components ) ) { const overrides = output . components [ component ] ?. styleOverrides if ( ! overrides || ! value . styleOverrides ) continue for ( const [ slot , patch ] of Object . entries ( value . styleOverrides ) ) { const previous = overrides [ slot ] if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch } } } }",
+      "operator": "value-undefined",
+      "line": 359
+    },
+    {
+      "id": "typography/mui.ts:M278",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:for ( const [ name , style ] of Object . entries ( input . typography ) ) if ( style && typeof style === `object` ) output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , }",
+      "operator": "value-undefined",
+      "line": 361
+    },
+    {
+      "id": "typography/mui.ts:M279",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-true:if ( style && typeof style === `object` ) output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , }",
+      "operator": "if-true",
+      "line": 362
+    },
+    {
+      "id": "typography/mui.ts:M280",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-false:if ( style && typeof style === `object` ) output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , }",
+      "operator": "if-false",
+      "line": 362
+    },
+    {
+      "id": "typography/mui.ts:M281",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( style && typeof style === `object` ) output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , }",
+      "operator": "binary-swap",
+      "line": 362
+    },
+    {
+      "id": "typography/mui.ts:M282",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( style && typeof style === `object` ) output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , }~2",
+      "operator": "binary-swap",
+      "line": 362
+    },
+    {
+      "id": "typography/mui.ts:M283",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:field-drop:output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , }",
+      "operator": "field-drop",
+      "line": 365
+    },
+    {
+      "id": "typography/mui.ts:M284",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:output . typography [ name ] = { ... ( output . typography [ name ] as Styles ) , [ query ] : prune ( baseRoles [ name ] , style as Styles ) , }",
+      "operator": "value-undefined",
+      "line": 365
+    },
+    {
+      "id": "typography/mui.ts:M285",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:for ( const [ component , value ] of Object . entries ( input . components ) ) { const overrides = output . components [ component ] ?. styleOverrides if ( ! overrides || ! value . styleOverrides ) continue for ( const [ slot , patch ] of Object . entries ( value . styleOverrides ) ) { const previous = overrides [ slot ] if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch } } }",
+      "operator": "value-undefined",
+      "line": 367
+    },
+    {
+      "id": "typography/mui.ts:M286",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:optional-chain:const overrides = output . components [ component ] ?. styleOverrides",
+      "operator": "optional-chain",
+      "line": 368
+    },
+    {
+      "id": "typography/mui.ts:M287",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-true:if ( ! overrides || ! value . styleOverrides ) continue",
+      "operator": "if-true",
+      "line": 369
+    },
+    {
+      "id": "typography/mui.ts:M288",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-false:if ( ! overrides || ! value . styleOverrides ) continue",
+      "operator": "if-false",
+      "line": 369
+    },
+    {
+      "id": "typography/mui.ts:M289",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( ! overrides || ! value . styleOverrides ) continue",
+      "operator": "binary-swap",
+      "line": 369
+    },
+    {
+      "id": "typography/mui.ts:M290",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:drop-not:if ( ! overrides || ! value . styleOverrides ) continue",
+      "operator": "drop-not",
+      "line": 369
+    },
+    {
+      "id": "typography/mui.ts:M291",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:drop-not:if ( ! overrides || ! value . styleOverrides ) continue~2",
+      "operator": "drop-not",
+      "line": 369
+    },
+    {
+      "id": "typography/mui.ts:M292",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:for ( const [ slot , patch ] of Object . entries ( value . styleOverrides ) ) { const previous = overrides [ slot ] if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch } }",
+      "operator": "value-undefined",
+      "line": 370
+    },
+    {
+      "id": "typography/mui.ts:M293",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-true:if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch }",
+      "operator": "if-true",
+      "line": 372
+    },
+    {
+      "id": "typography/mui.ts:M294",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:if-false:if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch }",
+      "operator": "if-false",
+      "line": 372
+    },
+    {
+      "id": "typography/mui.ts:M295",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch }",
+      "operator": "binary-swap",
+      "line": 372
+    },
+    {
+      "id": "typography/mui.ts:M296",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch }~2",
+      "operator": "binary-swap",
+      "line": 372
+    },
+    {
+      "id": "typography/mui.ts:M297",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:if ( typeof previous === `function` || typeof patch === `function` ) overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ] else overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch }~3",
+      "operator": "binary-swap",
+      "line": 372
+    },
+    {
+      "id": "typography/mui.ts:M298",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ]",
+      "operator": "binary-swap",
+      "line": 374
+    },
+    {
+      "id": "typography/mui.ts:M299",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ]",
+      "operator": "value-undefined",
+      "line": 374
+    },
+    {
+      "id": "typography/mui.ts:M300",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:field-drop:overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ]",
+      "operator": "field-drop",
+      "line": 375
+    },
+    {
+      "id": "typography/mui.ts:M301",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:binary-swap:overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ]~2",
+      "operator": "binary-swap",
+      "line": 375
+    },
+    {
+      "id": "typography/mui.ts:M302",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:value-undefined:overrides [ slot ] = ( arg : unknown ) => [ typeof previous === `function` ? previous ( arg ) : previous , { [ query ] : typeof patch === `function` ? patch ( arg ) : patch } , ]~2",
+      "operator": "value-undefined",
+      "line": 375
+    },
+    {
+      "id": "typography/mui.ts:M303",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:field-drop:overrides [ slot ] = { ... ( previous as Styles ) , [ query ] : patch }",
+      "operator": "field-drop",
+      "line": 377
+    },
+    {
+      "id": "typography/mui.ts:M304",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:return-undefined:return result~3",
+      "operator": "return-undefined",
+      "line": 381
+    }
+  ],
+  "newKeys": [
+    {
+      "id": "typography/mui.ts:M259",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:delete-call:Object . assign ( result . options . components . MuiTypography . styleOverrides , { inherit : { \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\" : { \"--type-font-is-italic\" : `inherit` , \"--type-code-is-italic\" : `inherit` , } , } , } )",
+      "operator": "delete-call",
+      "line": 326,
+      "original": "Object.assign(result.options.components.MuiTypography.styleOverrides, {\n    inherit: {\n      \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\": {\n        \"--type-font-is-italic\": `inherit`,\n        \"--type-code-is-italic\": `inherit`,\n      },\n    },\n  })",
+      "replacement": ";"
+    },
+    {
+      "id": "typography/mui.ts:M260",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:field-drop:Object . assign ( result . options . components . MuiTypography . styleOverrides , { inherit : { \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\" : { \"--type-font-is-italic\" : `inherit` , \"--type-code-is-italic\" : `inherit` , } , } , } )",
+      "operator": "field-drop",
+      "line": 327,
+      "original": "inherit: {\n      \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\": {\n        \"--type-font-is-italic\": `inherit`,\n        \"--type-code-is-italic\": `inherit`,\n      },\n    }",
+      "replacement": ""
+    },
+    {
+      "id": "typography/mui.ts:M261",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:field-drop:Object . assign ( result . options . components . MuiTypography . styleOverrides , { inherit : { \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\" : { \"--type-font-is-italic\" : `inherit` , \"--type-code-is-italic\" : `inherit` , } , } , } )~2",
+      "operator": "field-drop",
+      "line": 328,
+      "original": "\"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\": {\n        \"--type-font-is-italic\": `inherit`,\n        \"--type-code-is-italic\": `inherit`,\n      }",
+      "replacement": ""
+    },
+    {
+      "id": "typography/mui.ts:M262",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:field-drop:Object . assign ( result . options . components . MuiTypography . styleOverrides , { inherit : { \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\" : { \"--type-font-is-italic\" : `inherit` , \"--type-code-is-italic\" : `inherit` , } , } , } )~3",
+      "operator": "field-drop",
+      "line": 329,
+      "original": "\"--type-font-is-italic\": `inherit`",
+      "replacement": ""
+    },
+    {
+      "id": "typography/mui.ts:M263",
+      "key": "src/typography/mui.ts#createMuiThemeOptions:field-drop:Object . assign ( result . options . components . MuiTypography . styleOverrides , { inherit : { \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\" : { \"--type-font-is-italic\" : `inherit` , \"--type-code-is-italic\" : `inherit` , } , } , } )~4",
+      "operator": "field-drop",
+      "line": 330,
+      "original": "\"--type-code-is-italic\": `inherit`",
+      "replacement": ""
+    }
+  ],
+  "totalSourceKeys": 304
+}

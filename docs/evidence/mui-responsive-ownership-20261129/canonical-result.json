@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-29",
+  "receiver": {
+    "passed": 33,
+    "failed": 0
+  },
+  "types": "pass",
+  "targetedLint": "pass",
+  "packageBuild": "pass",
+  "standaloneDevtoolsBuild": "pass",
+  "demoBuild": "pass",
+  "initialSandboxAttempt": {
+    "passed": 2,
+    "failed": 31,
+    "classification": "setup failure; local server listen EPERM; not semantic RED"
+  },
+  "cleanConsumer": "Fresh dependency installation incomplete: store misses cached tarballs; npm public connectivity returned503. No dependency403, downgrade or override.",
+  "packedConsumer": {
+    "result": "pass",
+    "receiving": "new tar extracted with copied previous installed dependency tree",
+    "formats": [
+      "ESM",
+      "CommonJS"
+    ],
+    "publicRuntimeEntries": 9,
+    "adapters": 4,
+    "strictTypes": "pass",
+    "fontSourceMeasurement": "pass",
+    "originalCompileBytes": "retained",
+    "optionalReactRadixPeers": "absent",
+    "tarSHA256": "aa0ea17366bf4ae5e9f70715a60058cef232495e15f91fb2c06592eb90750dfd"
+  }
+}

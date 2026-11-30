@@ -1,0 +1,12 @@
+{
+  "oracles/responsive-edges.oracle.test.ts": "e4d1c5b95acda1cd3b94957dfee7e18c0c2edd97f6f456a2afb72125a4fab869",
+  "oracles/responsive-edges.vitest.config.ts": "135c5e81ca62555c265c000be48ec3685eb808f16339888b840622d2fc7c168f",
+  "oracles/responsive-edges.tsconfig.json": "60c5f0ee804189333a9cd76b88835a383586094c940a4cc0fc3873d96e66acfe",
+  "src/typography/responsive.ts": "19fbe9d33dd0baa95e0c0927b3eb6e7b628dd810db025183eeecce051ffb91d1",
+  "src/typography/typography.ts": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+  "src/typography/theme-context.ts": "b3e4dac7ad1518d0550615e84e9dc697747fb552b9eeb3b3ef6824c59b027560",
+  "src/typography/mui.ts": "7fcb1f7be24e49bac0abb0a02418337460681063211051474b0264fbb6c27853",
+  "src/typography/shadcn.ts": "89ae4f91939efaf50b14be48e8325ec0fefc26f4fcb3f87fa3bfe79ee7d0f42e",
+  "src/typography/radix.ts": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde",
+  "src/typography/base-ui.ts": "44c6d94dd6ab1737abe8dcd2462ae4a49983c1061a2e82b8064851d0bbfa609d"
+}

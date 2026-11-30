@@ -1,0 +1,561 @@
+{
+  "schema": 1,
+  "reviewer": "/root/platform_runner_review",
+  "initialRun": {
+    "id": "1004f8a89dc5",
+    "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 2 authored mutants, seed 20261125, pool threads"
+  },
+  "widenedRun": {
+    "id": "78ad3059ca4b",
+    "inputs": "1 source files, 2 oracle files, 0 ordinary test files, 2 authored mutants, seed 20261125, pool threads"
+  },
+  "baseline": [
+    {
+      "file": "oracles/recipe-receiving.oracle.test.tsx",
+      "ordinary": false,
+      "passed": 275,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "oracles/responsive.oracle.test.ts",
+      "ordinary": false,
+      "passed": 60,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "keys": 41,
+  "killed": 25,
+  "frameworkOpen": 16,
+  "zeroGapClaim": false,
+  "originalSeventeen": [
+    {
+      "id": "typography/responsive-invariants.ts:M3",
+      "key": "src/typography/responsive-invariants.ts#footprints:if-true:if ( ! property . startsWith ( `--` ) ) continue",
+      "line": 7,
+      "operator": "if-true",
+      "original": "!property.startsWith(`--`)",
+      "replacement": "true",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-observed"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-observed",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-full-snapshots-framework-open",
+      "proof": "direct-expression-and-public-caller-source",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M3",
+        "key": "src/typography/responsive-invariants.ts#footprints:if-true:if ( ! property . startsWith ( `--` ) ) continue",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 45,
+        "exactOldSnapshots": 75
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M6",
+      "key": "src/typography/responsive-invariants.ts#footprints:value-undefined:if ( ! property . startsWith ( `--` ) ) continue",
+      "line": 7,
+      "operator": "value-undefined",
+      "original": "property.startsWith(`--`)",
+      "replacement": "undefined",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-distinguished"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-distinguished",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-full-snapshots-framework-open",
+      "proof": "direct-expression-and-public-caller-source",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M6",
+        "key": "src/typography/responsive-invariants.ts#footprints:value-undefined:if ( ! property . startsWith ( `--` ) ) continue",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 45,
+        "exactOldSnapshots": 75
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M10",
+      "key": "src/typography/responsive-invariants.ts#footprints:delete-call:result . set ( property , entries )",
+      "line": 10,
+      "operator": "delete-call",
+      "original": "result.set(property, entries)",
+      "replacement": ";",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-distinguished"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-distinguished",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-full-snapshots-framework-open",
+      "proof": "direct-expression-and-public-caller-source",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M10",
+        "key": "src/typography/responsive-invariants.ts#footprints:delete-call:result . set ( property , entries )",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 45,
+        "exactOldSnapshots": 75
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M12",
+      "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:if-true:if ( snapshots . length < 2 ) return [ ... snapshots ]",
+      "line": 18,
+      "operator": "if-true",
+      "original": "snapshots.length < 2",
+      "replacement": "true",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-observed"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-observed",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-full-snapshots-framework-open",
+      "proof": "direct-expression-and-public-caller-source",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M12",
+        "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:if-true:if ( snapshots . length < 2 ) return [ ... snapshots ]",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 45,
+        "exactOldSnapshots": 75
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M13",
+      "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:if-false:if ( snapshots . length < 2 ) return [ ... snapshots ]",
+      "line": 18,
+      "operator": "if-false",
+      "original": "snapshots.length < 2",
+      "replacement": "false",
+      "initial": {
+        "outcome": "survived",
+        "class": "branch-never-taken"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "extra-work",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-scalar-work-choice-framework-open",
+      "proof": "direct-expression-and-public-caller-source",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M13",
+        "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:if-false:if ( snapshots . length < 2 ) return [ ... snapshots ]",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 0,
+        "exactOldSnapshots": 30
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M14",
+      "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:binary-swap:if ( snapshots . length < 2 ) return [ ... snapshots ]",
+      "line": 18,
+      "operator": "binary-swap",
+      "original": "<",
+      "replacement": "<=",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-infected"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-observed",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-one-patch-full-snapshots-framework-open",
+      "proof": "direct-expression-and-public-caller-source",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M14",
+        "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:binary-swap:if ( snapshots . length < 2 ) return [ ... snapshots ]",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 18,
+        "exactOldSnapshots": 48
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M15",
+      "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:return-undefined:return [ ... snapshots ]",
+      "line": 18,
+      "operator": "return-undefined",
+      "original": "[...snapshots]",
+      "replacement": "undefined",
+      "initial": {
+        "outcome": "unreached",
+        "class": null
+      },
+      "widened": {
+        "outcome": "killed",
+        "class": null,
+        "by": [
+          "recipes-native-responsive-relationships > {\"host\":\"mui\",\"container\":false,\"indent\":false,\"override\":\"omitted\",\"extended\":false}"
+        ],
+        "laws": [
+          "native responsive relationships"
+        ]
+      },
+      "classification": "real-scalar-obligation-now-killed",
+      "proof": "direct-expression-and-public-caller-source",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M15",
+        "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:return-undefined:return [ ... snapshots ]",
+        "undefinedReturns": 18,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 0,
+        "exactOldSnapshots": 12
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M17",
+      "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:value-undefined:const invariant = new Set ( [ ... collected [ 0 ] ] . filter ( ( [ property , base ] ) => collected . slice ( 1 ) . every ( ( properties ) => { const patch = properties . get ( property ) return ( patch ?. length === base . length && base . every ( ( [ selector , value ] , index ) => patch [ index ] [ 0 ] === selector && patch [ index ] [ 1 ] === value ) ) } ) ) . map ( ( [ property ] ) => property ) )",
+      "line": 21,
+      "operator": "value-undefined",
+      "original": "[...collected[0]]\n      .filter(([property, base]) =>\n        collected.slice(1).every((properties) => {\n          const patch = properties.get(property)\n          return (\n            patch?.length === base.length &&\n            base.every(\n              ([selector, value], index) =>\n                patch[index][0] === selector && patch[index][1] === value\n            )\n          )\n        })\n      )\n      .map(([property]) => property)",
+      "replacement": "undefined",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-distinguished"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-distinguished",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-full-snapshots-framework-open",
+      "proof": "direct-expression-and-public-caller-source",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M17",
+        "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:value-undefined:const invariant = new Set ( [ ... collected [ 0 ] ] . filter ( ( [ property , base ] ) => collected . slice ( 1 ) . every ( ( properties ) => { const patch = properties . get ( property ) return ( patch ?. length === base . length && base . every ( ( [ selector , value ] , index ) => patch [ index ] [ 0 ] === selector && patch [ index ] [ 1 ] === value ) ) } ) ) . map ( ( [ property ] ) => property ) )",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 45,
+        "exactOldSnapshots": 75
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M18",
+      "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:value-undefined:const invariant = new Set ( [ ... collected [ 0 ] ] . filter ( ( [ property , base ] ) => collected . slice ( 1 ) . every ( ( properties ) => { const patch = properties . get ( property ) return ( patch ?. length === base . length && base . every ( ( [ selector , value ] , index ) => patch [ index ] [ 0 ] === selector && patch [ index ] [ 1 ] === value ) ) } ) ) . map ( ( [ property ] ) => property ) )~2",
+      "line": 23,
+      "operator": "value-undefined",
+      "original": "collected.slice(1).every((properties) => {\n          const patch = properties.get(property)\n          return (\n            patch?.length === base.length &&\n            base.every(\n              ([selector, value], index) =>\n                patch[index][0] === selector && patch[index][1] === value\n            )\n          )\n        })",
+      "replacement": "undefined",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-distinguished"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-distinguished",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-full-snapshots-framework-open",
+      "proof": "direct-expression-and-public-caller-source",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M18",
+        "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:value-undefined:const invariant = new Set ( [ ... collected [ 0 ] ] . filter ( ( [ property , base ] ) => collected . slice ( 1 ) . every ( ( properties ) => { const patch = properties . get ( property ) return ( patch ?. length === base . length && base . every ( ( [ selector , value ] , index ) => patch [ index ] [ 0 ] === selector && patch [ index ] [ 1 ] === value ) ) } ) ) . map ( ( [ property ] ) => property ) )~2",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 45,
+        "exactOldSnapshots": 75
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M19",
+      "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:value-undefined:const patch = properties . get ( property )",
+      "line": 24,
+      "operator": "value-undefined",
+      "original": "properties.get(property)",
+      "replacement": "undefined",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-distinguished"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-distinguished",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-full-snapshots-framework-open",
+      "proof": "direct-expression-and-public-caller-source",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M19",
+        "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:value-undefined:const patch = properties . get ( property )",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 45,
+        "exactOldSnapshots": 75
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M20",
+      "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:return-undefined:return ( patch ?. length === base . length && base . every ( ( [ selector , value ] , index ) => patch [ index ] [ 0 ] === selector && patch [ index ] [ 1 ] === value ) )",
+      "line": 25,
+      "operator": "return-undefined",
+      "original": "(\n            patch?.length === base.length &&\n            base.every(\n              ([selector, value], index) =>\n                patch[index][0] === selector && patch[index][1] === value\n            )\n          )",
+      "replacement": "undefined",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-distinguished"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-distinguished",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-full-snapshots-framework-open",
+      "proof": "direct-expression-and-public-caller-source",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M20",
+        "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:return-undefined:return ( patch ?. length === base . length && base . every ( ( [ selector , value ] , index ) => patch [ index ] [ 0 ] === selector && patch [ index ] [ 1 ] === value ) )",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 45,
+        "exactOldSnapshots": 75
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M22",
+      "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:binary-swap:return ( patch ?. length === base . length && base . every ( ( [ selector , value ] , index ) => patch [ index ] [ 0 ] === selector && patch [ index ] [ 1 ] === value ) )~2",
+      "line": 26,
+      "operator": "binary-swap",
+      "original": "===",
+      "replacement": "!==",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-observed"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-observed",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-full-snapshots-framework-open",
+      "proof": "stable-global-names-unique-last-anchor-and-reference-aggregation",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M22",
+        "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:binary-swap:return ( patch ?. length === base . length && base . every ( ( [ selector , value ] , index ) => patch [ index ] [ 0 ] === selector && patch [ index ] [ 1 ] === value ) )~2",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 45,
+        "exactOldSnapshots": 75
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M23",
+      "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:optional-chain:return ( patch ?. length === base . length && base . every ( ( [ selector , value ] , index ) => patch [ index ] [ 0 ] === selector && patch [ index ] [ 1 ] === value ) )",
+      "line": 26,
+      "operator": "optional-chain",
+      "original": "?.",
+      "replacement": ".",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-distinguished"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-distinguished",
+        "by": [],
+        "laws": []
+      },
+      "classification": "same-public-map-result-under-verified-producer-framework-open",
+      "proof": "stable-global-names-unique-last-anchor-and-reference-aggregation",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M23",
+        "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:optional-chain:return ( patch ?. length === base . length && base . every ( ( [ selector , value ] , index ) => patch [ index ] [ 0 ] === selector && patch [ index ] [ 1 ] === value ) )",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 0,
+        "exactOldSnapshots": 30
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M24",
+      "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:value-undefined:return ( patch ?. length === base . length && base . every ( ( [ selector , value ] , index ) => patch [ index ] [ 0 ] === selector && patch [ index ] [ 1 ] === value ) )",
+      "line": 27,
+      "operator": "value-undefined",
+      "original": "base.every(\n              ([selector, value], index) =>\n                patch[index][0] === selector && patch[index][1] === value\n            )",
+      "replacement": "undefined",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-distinguished"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-distinguished",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-full-snapshots-framework-open",
+      "proof": "direct-expression-and-public-caller-source",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M24",
+        "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:value-undefined:return ( patch ?. length === base . length && base . every ( ( [ selector , value ] , index ) => patch [ index ] [ 0 ] === selector && patch [ index ] [ 1 ] === value ) )",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 45,
+        "exactOldSnapshots": 75
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M26",
+      "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:binary-swap:return ( patch ?. length === base . length && base . every ( ( [ selector , value ] , index ) => patch [ index ] [ 0 ] === selector && patch [ index ] [ 1 ] === value ) )~4",
+      "line": 29,
+      "operator": "binary-swap",
+      "original": "===",
+      "replacement": "!==",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-observed"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-observed",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-full-snapshots-framework-open",
+      "proof": "stable-global-names-unique-last-anchor-and-reference-aggregation",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M26",
+        "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:binary-swap:return ( patch ?. length === base . length && base . every ( ( [ selector , value ] , index ) => patch [ index ] [ 0 ] === selector && patch [ index ] [ 1 ] === value ) )~4",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 45,
+        "exactOldSnapshots": 75
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M36",
+      "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:value-undefined:const remaining = Object . fromEntries ( Object . entries ( style ) . filter ( ( [ property ] ) => ! invariant . has ( property ) ) )~3",
+      "line": 43,
+      "operator": "value-undefined",
+      "original": "invariant.has(property)",
+      "replacement": "undefined",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-distinguished"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-distinguished",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-full-snapshots-framework-open",
+      "proof": "direct-expression-and-public-caller-source",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M36",
+        "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:value-undefined:const remaining = Object . fromEntries ( Object . entries ( style ) . filter ( ( [ property ] ) => ! invariant . has ( property ) ) )~3",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 45,
+        "exactOldSnapshots": 75
+      }
+    },
+    {
+      "id": "typography/responsive-invariants.ts:M39",
+      "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:drop-not:return Object . keys ( remaining ) . length || ! Object . keys ( style ) . length ? [ [ selector , remaining ] ] : [ ]",
+      "line": 46,
+      "operator": "drop-not",
+      "original": "!",
+      "replacement": "",
+      "initial": {
+        "outcome": "survived",
+        "class": "not-observed"
+      },
+      "widened": {
+        "outcome": "survived",
+        "class": "not-observed",
+        "by": [],
+        "laws": []
+      },
+      "classification": "allowed-empty-rule-formatting-framework-open",
+      "proof": "direct-expression-and-public-caller-source",
+      "probe": {
+        "id": "typography/responsive-invariants.ts:M39",
+        "key": "src/typography/responsive-invariants.ts#omitRepeatedCustomProperties:drop-not:return Object . keys ( remaining ) . length || ! Object . keys ( style ) . length ? [ [ selector , remaining ] ] : [ ]",
+        "undefinedReturns": 0,
+        "throwCount": 0,
+        "throws": [],
+        "rootWinnerDifferences": [],
+        "fullMapChanges": 45,
+        "exactOldSnapshots": 30
+      }
+    }
+  ],
+  "sourceSha256": "8f81daf8303eb9bfc2f7975d288c24a0957309be4f88c7d5f951ead4e845ec5f",
+  "controls": {
+    "schedules": 75,
+    "scalarMaps": 171,
+    "nonemptyMaps": 147,
+    "changedEarlyFootprints": 1512,
+    "stableLastAnchors": true
+  },
+  "inputs": {
+    "initialResults": "3e3e556f752dcf69323975974799ea9108d7a7b4ab89e53d07c7c24af15107df",
+    "widenedResults": "d3cfb054b4976b1343fc62cf86a98abe2265dca21b38725c04dfe815fe9d4d05",
+    "controls": "9132c2021ad41146f94c10b227b32cd54bb9b21466431ad3bc0bfb4f2fe0023a"
+  }
+}

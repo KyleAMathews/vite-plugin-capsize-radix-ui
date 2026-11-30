@@ -1,0 +1,61 @@
+{
+  "kind": "independent-final-B-closing-review-identities",
+  "reviewer": "/root/research_fallback_lifecycle",
+  "date": "2026-11-26",
+  "canonicalSources": {
+    "src/typography/stylesheet.ts": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7",
+    "oracles/code-rendering.oracle.test.ts": "abb768d1b90bb6c89c9a2c710d5af8fbbaa1cb7c508b0a09e0e9941c8cc996df",
+    "oracles/source-token-consumers.oracle.test.ts": "a03be4651339711abf0850ad6513c7acbd6a7fa3050bf000da9be9a1eab16b9f",
+    "oracles/typography.oracle.test.ts": "6b835ef12b00224d55c9bbd1fa1147ea250b2c4e0c33f659bf9b7bea0cbc4a83",
+    "oracles/isolated-source-model.ts": "db25d9e62192e0534caf534c4898f4d3bd21c71cb60e9e39fabc32f1831cb941",
+    "oracles/isolated-source-receiver.ts": "7f8d6772e73b436aaaf7bc9a1faa75bdea21492c2f3333147a1d2c48673e01bc",
+    "oracles/isolated-source-consumers.oracle.test.ts": "8e9f6050022c6b5a71cb54d0193b127c591b5193aac25993e669691c596c36a7",
+    "oracles/isolated-source.vitest.config.ts": "c2dfdd29bb0e3c3accd47aeabdfb1778d17515d7d506dd18d7837f5b1377480d",
+    "oracles/isolated-source-consumers.tsconfig.json": "46c6bd5e8d12c6a77acf6e531c49f4af6557253ba794391c51ec12c1783aa9aa",
+    "oracles/scalar-inline-code-model.ts": "e5361956f659617d64ab7968ee771a0d662fcbf9f67cf07ebc304369dd360b58",
+    "oracles/scalar-inline-code-receiver.ts": "a6cc16e2cd1d79a8085cddfbf71b6d0a15a817b7e108ed28a4cd52b393c515bc",
+    "oracles/scalar-inline-code.oracle.test.ts": "4031351522c31a3a31372eb0f1b3c4c39e9dead4e949b6a486c211a36bf17224",
+    "oracles/scalar-inline-code.vitest.config.ts": "897a835b14be598ea2d089a55dd92de5e7c496ad4946c9d740c0046c649495eb",
+    "oracles/scalar-inline-code.tsconfig.json": "8a1e99a51cab5823fb11008f7adabeb673a0bcfd07c5036761de8791b4ce5571"
+  },
+  "unchangedPrerequisites": {
+    "A1": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e",
+    "mui": "a870fd537476710a2b85ed67d82a93155de821ab5ab4a3d55920c0e30106f382"
+  },
+  "reviewArtifacts": {
+    "closing-review.md": "69197c76d01eb0f89b5db217ec3273db899c1d354d1e7568be302df249474b8d",
+    "closing-findings.json": "aefc002a06c967511b1019829dcbfe662a90d7ab022792a1e78a59b4e60ad578",
+    "closing-controls.cjs": "5b9fbc1b3598ca44943478a8fa8c8e17f7b17104acda66b8784ea25cf3297194",
+    "closing-controls.json": "797566abe7e279c5155604992d2a894f77b906182302107c70eb100b462c95fa"
+  },
+  "inputArtifacts": {
+    "final-current/promotion.json": "1cb11d6673f449a50e0c75d103ebbc67c89222015e3c7facd4fc7e71c8b00c1a",
+    "final-current/commands.json": "4b20a819ef45dbf56bdd8509828a0e9dd624a0cd4f7006cca8548ddad13d073a",
+    "final-current/receiving.json": "26c56a7481c4c54c123d6c9fbc54dac8973fc1b6fa1c818f1825ed88aca7ace8",
+    "final-current/package-entry.json": "79215229954d277bbb520047f35a99ff20ed03cdfe21ab845fdcaead475ad8ff",
+    "final-current/size/results.json": "7ee9400513781e0c3166c117d7d59f86992d8b9bc7937c37c843bf41744d33c7",
+    "final-current/size-comparison.json": "e24a35c3f335e180f216a0c037096061555665fce1e8e0d3b619aa260db7320d",
+    "final-current/frozen-study-check.json": "10d395183f1488df140c6370858652ef404c3ca00edd663b054f3bbb071f9bab",
+    "final-current/final-source-sha256.json": "b2e5c950c781d0147c3a31884efae9e3de1dcd9b58a575a5643062b3e102dfe5",
+    "review-b/bounded-independent-review.md": "3edddf93811384682fad028d36f9682d95168aacd3b021e6b0500c5b19b1d5b9",
+    "review-b/evidence-audit.json": "b78cfa198bbb89e57ccce2a5f583cdc5525822b5d27267153fc4b9020008825f",
+    "review-b/default-delta-verification.json": "44a7d2633da87842b6c818cbe85ed2078265f2d52442e2a18046454c7ff20e0e",
+    "review-b/final-format-verification.json": "0b7755eff9656a1b5ad8d2dad6bbfc37e547ae94c74ec76a908c097306d16d82",
+    "formatting-proof.json": "0b4978284fd9e306754809158174b3c83ca15f08333ebb11129a42f2ee009919",
+    "code-graph-proof.json": "3cbe1465b30b9d8d9680f0460c9f838ced957b7b186d31d08294dcccdc9931ba",
+    "union-operator-accounting.json": "05fc17e35830602a61e980abf5068fc557e4b3db2441fb7cbe1d1e60f342272d",
+    "final-current/root-types.log": "5ac71a99decf5b92dbfe798066cbe8ea317395f8f764f5a8879fd3511ca99454",
+    "final-current/targeted-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "final-current/isolated-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "final-current/scalar-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "final-current/receiving.log": "284601038b1eb002449ffa1a6fa5da5c347740cdf8f6af83d7c663a5ad972db7",
+    "final-current/package-build.log": "39c67762f2e48ae83087e3f133d2dea7e3fd09c380e49042067c865384379eae",
+    "final-current/package-entry.log": "22e90ac09e1970d5b12a7868f7cd6760053e19d49b6e702ac32f062503e3d089",
+    "final-current/demo-build.log": "e49be44bc530324a13352cba4238b049168b52121a891630ccb1f744c66e75a8",
+    "final-current/size.log": "450bc0a3a80db78c587d116edade98de93da89356fb66770cd71f83573c3e287",
+    "final-current/compatibility.log": "91a08921b799aa75c43c7941878445d698d680d435cf5d749edf4b621055ffdc"
+  },
+  "studyManifestSha256": "12d7cfb1210d4011cd930f07c1babc8887239f4d9adccebd2de58669919a4da2",
+  "findings": 0,
+  "verdict": "bounded final canonical B adoption accepted; open operators and red compatibility retained"
+}

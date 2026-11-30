@@ -1,0 +1,194 @@
+[
+  {
+    "adapter": "radix",
+    "snapshots": 1,
+    "rawBytes": {
+      "before": 191093,
+      "after": 146228,
+      "saved": 44865
+    },
+    "minifiedBytes": {
+      "before": 180400,
+      "after": 136219,
+      "saved": 44181
+    },
+    "gzipBytes": {
+      "before": 12225,
+      "after": 11446,
+      "saved": 779
+    },
+    "brotliBytes": {
+      "before": 7076,
+      "after": 7018,
+      "saved": 58
+    }
+  },
+  {
+    "adapter": "base-ui",
+    "snapshots": 1,
+    "rawBytes": {
+      "before": 94256,
+      "after": 74893,
+      "saved": 19363
+    },
+    "minifiedBytes": {
+      "before": 88528,
+      "after": 69699,
+      "saved": 18829
+    },
+    "gzipBytes": {
+      "before": 6539,
+      "after": 6361,
+      "saved": 178
+    },
+    "brotliBytes": {
+      "before": 4575,
+      "after": 4541,
+      "saved": 34
+    }
+  },
+  {
+    "adapter": "shadcn",
+    "snapshots": 1,
+    "rawBytes": {
+      "before": 187620,
+      "after": 168257,
+      "saved": 19363
+    },
+    "minifiedBytes": {
+      "before": 177750,
+      "after": 158921,
+      "saved": 18829
+    },
+    "gzipBytes": {
+      "before": 9659,
+      "after": 9488,
+      "saved": 171
+    },
+    "brotliBytes": {
+      "before": 5701,
+      "after": 5667,
+      "saved": 34
+    }
+  },
+  {
+    "adapter": "mui",
+    "snapshots": 1,
+    "rawBytes": {
+      "before": 993286,
+      "after": 973923,
+      "saved": 19363
+    },
+    "minifiedBytes": {
+      "before": 963671,
+      "after": 944842,
+      "saved": 18829
+    },
+    "gzipBytes": {
+      "before": 32874,
+      "after": 32712,
+      "saved": 162
+    },
+    "brotliBytes": {
+      "before": 14569,
+      "after": 14547,
+      "saved": 22
+    }
+  },
+  {
+    "adapter": "radix",
+    "snapshots": 3,
+    "rawBytes": {
+      "before": 572783,
+      "after": 438188,
+      "saved": 134595
+    },
+    "minifiedBytes": {
+      "before": 540682,
+      "after": 408139,
+      "saved": 132543
+    },
+    "gzipBytes": {
+      "before": 35616,
+      "after": 33168,
+      "saved": 2448
+    },
+    "brotliBytes": {
+      "before": 14042,
+      "after": 13947,
+      "saved": 95
+    }
+  },
+  {
+    "adapter": "base-ui",
+    "snapshots": 3,
+    "rawBytes": {
+      "before": 281014,
+      "after": 222925,
+      "saved": 58089
+    },
+    "minifiedBytes": {
+      "before": 264134,
+      "after": 207647,
+      "saved": 56487
+    },
+    "gzipBytes": {
+      "before": 17525,
+      "after": 17006,
+      "saved": 519
+    },
+    "brotliBytes": {
+      "before": 7486,
+      "after": 7397,
+      "saved": 89
+    }
+  },
+  {
+    "adapter": "shadcn",
+    "snapshots": 3,
+    "rawBytes": {
+      "before": 564557,
+      "after": 506468,
+      "saved": 58089
+    },
+    "minifiedBytes": {
+      "before": 534933,
+      "after": 478446,
+      "saved": 56487
+    },
+    "gzipBytes": {
+      "before": 27718,
+      "after": 27188,
+      "saved": 530
+    },
+    "brotliBytes": {
+      "before": 9996,
+      "after": 9941,
+      "saved": 55
+    }
+  },
+  {
+    "adapter": "mui",
+    "snapshots": 3,
+    "rawBytes": {
+      "before": 2321683,
+      "after": 2263594,
+      "saved": 58089
+    },
+    "minifiedBytes": {
+      "before": 2276782,
+      "after": 2220295,
+      "saved": 56487
+    },
+    "gzipBytes": {
+      "before": 101892,
+      "after": 101463,
+      "saved": 429
+    },
+    "brotliBytes": {
+      "before": 22948,
+      "after": 22939,
+      "saved": 9
+    }
+  }
+]

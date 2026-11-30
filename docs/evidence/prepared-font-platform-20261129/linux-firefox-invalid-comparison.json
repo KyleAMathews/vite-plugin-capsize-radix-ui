@@ -1,0 +1,2173 @@
+{
+  "scope": "Bounded real core helper rendering with exact original and prepared static400normal fonts; raw-font controls and fitting protected samples, not native-editor/full-OS/floor certification",
+  "platform": "linux",
+  "arch": "arm64",
+  "release": "7.0.14-linuxkit",
+  "node": "v26.13.0",
+  "playwright": "1.62.1",
+  "engine": "firefox",
+  "options": {
+    "headless": true,
+    "executablePath": "/ms-playwright/firefox-1555/firefox/firefox"
+  },
+  "version": "157.0",
+  "engineSHA256": "912ffacb75cb9d69b7a1342edeb37566bd7b120310f4562e0a0cc381c3b7700a",
+  "fonts": [
+    {
+      "family": "inter",
+      "mode": "css",
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "file": "fonts/css-inter.experimental-upm-v1.woff2"
+    },
+    {
+      "family": "inter",
+      "mode": "asset",
+      "resource": "sha256:0ee55bd8ad4cfe48a50407939136c31dddf4c4f7f110c5344c46b336d7aaad16",
+      "file": "fonts/asset-inter.experimental-upm-v1.woff2"
+    },
+    {
+      "family": "josefin-sans",
+      "mode": "css",
+      "resource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+      "file": "fonts/css-josefin-sans.experimental-upm-v1.woff2"
+    },
+    {
+      "family": "josefin-sans",
+      "mode": "asset",
+      "resource": "sha256:3d33028832ee203ac79d3c1330fbef1068985f619a96319bc2f4a274af342e7d",
+      "file": "fonts/asset-josefin-sans.experimental-upm-v1.woff2"
+    },
+    {
+      "family": "source-serif-4",
+      "mode": "css",
+      "resource": "sha256:02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
+      "file": "fonts/css-source-serif-4.experimental-upm-v1.woff2"
+    },
+    {
+      "family": "source-serif-4",
+      "mode": "asset",
+      "resource": "sha256:10288cd41c6d7489140769349be57140a01a6114283a9ee5b66bab3d3c3a6e4b",
+      "file": "fonts/asset-source-serif-4.experimental-upm-v1.woff2"
+    }
+  ],
+  "rows": [
+    {
+      "id": 0,
+      "family": "inter",
+      "mode": "css",
+      "alias": "Lab_css_inter",
+      "size": 16,
+      "leading": 1.1,
+      "profileName": "compact",
+      "A": 17.1328125,
+      "D": 5.4921875,
+      "L": 17.6,
+      "physical": 16,
+      "expectedAdvance": 53.3125,
+      "certified": true,
+      "observed": {
+        "height": 57.83332824707031,
+        "above": 17.133331298828125,
+        "below": 5.5,
+        "baselines": [
+          17.133331298828125,
+          34.73333740234375,
+          52.33332824707031
+        ],
+        "runWidth": 53.33332824707031,
+        "controlWidth": 53.33332824707031,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "17.6px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.000518798828125,
+        "below": 0.0078125,
+        "height": 0.008328247070309658,
+        "advance": 0.000009155273438921085,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.0208282470703125
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 1,
+      "family": "inter",
+      "mode": "css",
+      "alias": "Lab_css_inter",
+      "size": 16,
+      "leading": 1.1,
+      "profileName": "extended",
+      "A": 29.9375,
+      "D": 10.1484375,
+      "L": 17.6,
+      "physical": 16,
+      "expectedAdvance": 53.3125,
+      "certified": true,
+      "observed": {
+        "height": 75.28334045410156,
+        "above": 29.933334350585938,
+        "below": 10.150009155273438,
+        "baselines": [
+          29.933334350585938,
+          47.53334045410156,
+          65.13333129882812
+        ],
+        "runWidth": 53.33332824707031,
+        "controlWidth": 53.33332824707031,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "17.6px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.0041656494140625,
+        "below": 0.0015716552734375,
+        "height": -0.002597045898440342,
+        "advance": 0.000009155273438921085,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.0208282470703125
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 2,
+      "family": "inter",
+      "mode": "css",
+      "alias": "Lab_css_inter",
+      "size": 16,
+      "leading": 1.45,
+      "profileName": "compact",
+      "A": 17.1328125,
+      "D": 5.4921875,
+      "L": 23.2,
+      "physical": 16,
+      "expectedAdvance": 53.3125,
+      "certified": true,
+      "observed": {
+        "height": 69.03334045410156,
+        "above": 17.133331298828125,
+        "below": 5.5,
+        "baselines": [
+          17.133331298828125,
+          40.33332824707031,
+          63.53334045410156
+        ],
+        "runWidth": 53.33332824707031,
+        "controlWidth": 53.33332824707031,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "23.2px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.000518798828125,
+        "below": 0.0078125,
+        "height": 0.008340454101556816,
+        "advance": 0.000012207031250710543,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.0208282470703125
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 3,
+      "family": "inter",
+      "mode": "css",
+      "alias": "Lab_css_inter",
+      "size": 16,
+      "leading": 1.45,
+      "profileName": "extended",
+      "A": 29.9375,
+      "D": 10.1484375,
+      "L": 23.2,
+      "physical": 16,
+      "expectedAdvance": 53.3125,
+      "certified": true,
+      "observed": {
+        "height": 86.48333740234375,
+        "above": 29.933334350585938,
+        "below": 10.150009155273438,
+        "baselines": [
+          29.933334350585938,
+          53.133331298828125,
+          76.33332824707031
+        ],
+        "runWidth": 53.33332824707031,
+        "controlWidth": 53.33332824707031,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "23.2px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.0041656494140625,
+        "below": 0.0015716552734375,
+        "height": -0.0026000976562556843,
+        "advance": 0.0000030517578117894573,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.0208282470703125
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 4,
+      "family": "inter",
+      "mode": "css",
+      "alias": "Lab_css_inter",
+      "size": 17.3,
+      "leading": 1.1,
+      "profileName": "compact",
+      "A": 18.362353515625003,
+      "D": 5.775927734375,
+      "L": 19.03,
+      "physical": 17.3,
+      "expectedAdvance": 57.644140625000006,
+      "certified": true,
+      "observed": {
+        "height": 62.21665954589844,
+        "above": 18.366668701171875,
+        "below": 5.7833251953125,
+        "baselines": [
+          18.366668701171875,
+          37.399993896484375,
+          56.43333435058594
+        ],
+        "runWidth": 57.69999694824219,
+        "controlWidth": 57.69999694824219,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "19.0333px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.004315185546872158,
+        "below": 0.007397460937499822,
+        "height": 0.018378295898429542,
+        "advance": 0.003340454101561363,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.055856323242181816
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 5,
+      "family": "inter",
+      "mode": "css",
+      "alias": "Lab_css_inter",
+      "size": 17.3,
+      "leading": 1.1,
+      "profileName": "extended",
+      "A": 32.207421875,
+      "D": 10.810498046874999,
+      "L": 19.03,
+      "physical": 17.3,
+      "expectedAdvance": 57.644140625000006,
+      "certified": true,
+      "observed": {
+        "height": 81.08332824707031,
+        "above": 32.19999694824219,
+        "below": 10.816665649414062,
+        "baselines": [
+          32.19999694824219,
+          51.23333740234375,
+          70.26666259765625
+        ],
+        "runWidth": 57.69999694824219,
+        "controlWidth": 57.69999694824219,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "19.0333px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.007424926757813921,
+        "below": 0.006167602539063566,
+        "height": 0.005408325195318753,
+        "advance": 0.003340454101561363,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.055856323242181816
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 6,
+      "family": "inter",
+      "mode": "css",
+      "alias": "Lab_css_inter",
+      "size": 17.3,
+      "leading": 1.45,
+      "profileName": "compact",
+      "A": 18.362353515625003,
+      "D": 5.775927734375,
+      "L": 25.085,
+      "physical": 17.3,
+      "expectedAdvance": 57.644140625000006,
+      "certified": true,
+      "observed": {
+        "height": 74.31666564941406,
+        "above": 18.366668701171875,
+        "below": 5.7833251953125,
+        "baselines": [
+          18.366668701171875,
+          43.44999694824219,
+          68.53334045410156
+        ],
+        "runWidth": 57.69999694824219,
+        "controlWidth": 57.69999694824219,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "25.0833px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.004315185546872158,
+        "below": 0.007397460937499822,
+        "height": 0.00838439941405511,
+        "advance": 0.0016717529296883527,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.055856323242181816
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 7,
+      "family": "inter",
+      "mode": "css",
+      "alias": "Lab_css_inter",
+      "size": 17.3,
+      "leading": 1.45,
+      "profileName": "extended",
+      "A": 32.207421875,
+      "D": 10.810498046874999,
+      "L": 25.085,
+      "physical": 17.3,
+      "expectedAdvance": 57.644140625000006,
+      "certified": true,
+      "observed": {
+        "height": 93.18333435058594,
+        "above": 32.19999694824219,
+        "below": 10.816665649414062,
+        "baselines": [
+          32.19999694824219,
+          57.28334045410156,
+          82.36666870117188
+        ],
+        "runWidth": 57.69999694824219,
+        "controlWidth": 57.69999694824219,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "25.0833px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.007424926757813921,
+        "below": 0.006167602539063566,
+        "height": -0.00458557128906989,
+        "advance": 0.0016717529296883527,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.055856323242181816
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 8,
+      "family": "inter",
+      "mode": "asset",
+      "alias": "Lab_asset_inter",
+      "size": 16,
+      "leading": 1.1,
+      "profileName": "compact",
+      "A": 17.1328125,
+      "D": 5.4921875,
+      "L": 17.6,
+      "physical": 16,
+      "expectedAdvance": 53.3125,
+      "certified": true,
+      "observed": {
+        "height": 57.83332824707031,
+        "above": 17.133331298828125,
+        "below": 5.5,
+        "baselines": [
+          17.133331298828125,
+          34.73333740234375,
+          52.33332824707031
+        ],
+        "runWidth": 53.33332824707031,
+        "controlWidth": 53.33332824707031,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "17.6px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.000518798828125,
+        "below": 0.0078125,
+        "height": 0.008328247070309658,
+        "advance": 0.000009155273438921085,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.0208282470703125
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 9,
+      "family": "inter",
+      "mode": "asset",
+      "alias": "Lab_asset_inter",
+      "size": 16,
+      "leading": 1.1,
+      "profileName": "extended",
+      "A": 29.9375,
+      "D": 10.1484375,
+      "L": 17.6,
+      "physical": 16,
+      "expectedAdvance": 53.3125,
+      "certified": true,
+      "observed": {
+        "height": 75.28334045410156,
+        "above": 29.933334350585938,
+        "below": 10.150009155273438,
+        "baselines": [
+          29.933334350585938,
+          47.53334045410156,
+          65.13333129882812
+        ],
+        "runWidth": 53.33332824707031,
+        "controlWidth": 53.33332824707031,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "17.6px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.0041656494140625,
+        "below": 0.0015716552734375,
+        "height": -0.002597045898440342,
+        "advance": 0.000009155273438921085,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.0208282470703125
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 10,
+      "family": "inter",
+      "mode": "asset",
+      "alias": "Lab_asset_inter",
+      "size": 16,
+      "leading": 1.45,
+      "profileName": "compact",
+      "A": 17.1328125,
+      "D": 5.4921875,
+      "L": 23.2,
+      "physical": 16,
+      "expectedAdvance": 53.3125,
+      "certified": true,
+      "observed": {
+        "height": 69.03334045410156,
+        "above": 17.133331298828125,
+        "below": 5.5,
+        "baselines": [
+          17.133331298828125,
+          40.33332824707031,
+          63.53334045410156
+        ],
+        "runWidth": 53.33332824707031,
+        "controlWidth": 53.33332824707031,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "23.2px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.000518798828125,
+        "below": 0.0078125,
+        "height": 0.008340454101556816,
+        "advance": 0.000012207031250710543,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.0208282470703125
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 11,
+      "family": "inter",
+      "mode": "asset",
+      "alias": "Lab_asset_inter",
+      "size": 16,
+      "leading": 1.45,
+      "profileName": "extended",
+      "A": 29.9375,
+      "D": 10.1484375,
+      "L": 23.2,
+      "physical": 16,
+      "expectedAdvance": 53.3125,
+      "certified": true,
+      "observed": {
+        "height": 86.48333740234375,
+        "above": 29.933334350585938,
+        "below": 10.150009155273438,
+        "baselines": [
+          29.933334350585938,
+          53.133331298828125,
+          76.33332824707031
+        ],
+        "runWidth": 53.33332824707031,
+        "controlWidth": 53.33332824707031,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "23.2px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.0041656494140625,
+        "below": 0.0015716552734375,
+        "height": -0.0026000976562556843,
+        "advance": 0.0000030517578117894573,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.0208282470703125
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 12,
+      "family": "inter",
+      "mode": "asset",
+      "alias": "Lab_asset_inter",
+      "size": 17.3,
+      "leading": 1.1,
+      "profileName": "compact",
+      "A": 18.362353515625003,
+      "D": 5.775927734375,
+      "L": 19.03,
+      "physical": 17.3,
+      "expectedAdvance": 57.644140625000006,
+      "certified": true,
+      "observed": {
+        "height": 62.21665954589844,
+        "above": 18.366668701171875,
+        "below": 5.7833251953125,
+        "baselines": [
+          18.366668701171875,
+          37.399993896484375,
+          56.43333435058594
+        ],
+        "runWidth": 57.69999694824219,
+        "controlWidth": 57.69999694824219,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "19.0333px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.004315185546872158,
+        "below": 0.007397460937499822,
+        "height": 0.018378295898429542,
+        "advance": 0.003340454101561363,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.055856323242181816
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 13,
+      "family": "inter",
+      "mode": "asset",
+      "alias": "Lab_asset_inter",
+      "size": 17.3,
+      "leading": 1.1,
+      "profileName": "extended",
+      "A": 32.207421875,
+      "D": 10.810498046874999,
+      "L": 19.03,
+      "physical": 17.3,
+      "expectedAdvance": 57.644140625000006,
+      "certified": true,
+      "observed": {
+        "height": 81.08332824707031,
+        "above": 32.19999694824219,
+        "below": 10.816665649414062,
+        "baselines": [
+          32.19999694824219,
+          51.23333740234375,
+          70.26666259765625
+        ],
+        "runWidth": 57.69999694824219,
+        "controlWidth": 57.69999694824219,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "19.0333px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.007424926757813921,
+        "below": 0.006167602539063566,
+        "height": 0.005408325195318753,
+        "advance": 0.003340454101561363,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.055856323242181816
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 14,
+      "family": "inter",
+      "mode": "asset",
+      "alias": "Lab_asset_inter",
+      "size": 17.3,
+      "leading": 1.45,
+      "profileName": "compact",
+      "A": 18.362353515625003,
+      "D": 5.775927734375,
+      "L": 25.085,
+      "physical": 17.3,
+      "expectedAdvance": 57.644140625000006,
+      "certified": true,
+      "observed": {
+        "height": 74.31666564941406,
+        "above": 18.366668701171875,
+        "below": 5.7833251953125,
+        "baselines": [
+          18.366668701171875,
+          43.44999694824219,
+          68.53334045410156
+        ],
+        "runWidth": 57.69999694824219,
+        "controlWidth": 57.69999694824219,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "25.0833px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.004315185546872158,
+        "below": 0.007397460937499822,
+        "height": 0.00838439941405511,
+        "advance": 0.0016717529296883527,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.055856323242181816
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 15,
+      "family": "inter",
+      "mode": "asset",
+      "alias": "Lab_asset_inter",
+      "size": 17.3,
+      "leading": 1.45,
+      "profileName": "extended",
+      "A": 32.207421875,
+      "D": 10.810498046874999,
+      "L": 25.085,
+      "physical": 17.3,
+      "expectedAdvance": 57.644140625000006,
+      "certified": true,
+      "observed": {
+        "height": 93.18333435058594,
+        "above": 32.19999694824219,
+        "below": 10.816665649414062,
+        "baselines": [
+          32.19999694824219,
+          57.28334045410156,
+          82.36666870117188
+        ],
+        "runWidth": 57.69999694824219,
+        "controlWidth": 57.69999694824219,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "25.0833px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.007424926757813921,
+        "below": 0.006167602539063566,
+        "height": -0.00458557128906989,
+        "advance": 0.0016717529296883527,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.055856323242181816
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 16,
+      "family": "josefin-sans",
+      "mode": "css",
+      "alias": "Lab_css_josefin_sans",
+      "size": 16,
+      "leading": 1.1,
+      "profileName": "compact",
+      "A": 17.1328125,
+      "D": 5.4921875,
+      "L": 17.6,
+      "physical": 19.68473088081007,
+      "expectedAdvance": 63.542311283254904,
+      "certified": false,
+      "observed": {
+        "height": 57.83332824707031,
+        "above": 17.133331298828125,
+        "below": 5.5,
+        "baselines": [
+          17.133331298828125,
+          34.73333740234375,
+          52.33332824707031
+        ],
+        "runWidth": 63.53334045410156,
+        "controlWidth": 63.53334045410156,
+        "sensorHeightDelta": 0,
+        "fontSize": "19.6875px",
+        "lineHeight": "17.6px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.000518798828125,
+        "below": 0.0078125,
+        "height": 0.008328247070309658,
+        "advance": 0.000009155273438921085,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.008970829153341242
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 17,
+      "family": "josefin-sans",
+      "mode": "css",
+      "alias": "Lab_css_josefin_sans",
+      "size": 16,
+      "leading": 1.1,
+      "profileName": "extended",
+      "A": 29.9375,
+      "D": 10.1484375,
+      "L": 17.6,
+      "physical": 19.68473088081007,
+      "expectedAdvance": 63.542311283254904,
+      "certified": true,
+      "observed": {
+        "height": 75.28334045410156,
+        "above": 29.933334350585938,
+        "below": 10.150009155273438,
+        "baselines": [
+          29.933334350585938,
+          47.53334045410156,
+          65.13333129882812
+        ],
+        "runWidth": 63.53334045410156,
+        "controlWidth": 63.53334045410156,
+        "sensorHeightDelta": 0,
+        "fontSize": "19.6875px",
+        "lineHeight": "17.6px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.0041656494140625,
+        "below": 0.0015716552734375,
+        "height": -0.002597045898440342,
+        "advance": 0.000009155273438921085,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.008970829153341242
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 18,
+      "family": "josefin-sans",
+      "mode": "css",
+      "alias": "Lab_css_josefin_sans",
+      "size": 16,
+      "leading": 1.45,
+      "profileName": "compact",
+      "A": 17.1328125,
+      "D": 5.4921875,
+      "L": 23.2,
+      "physical": 19.68473088081007,
+      "expectedAdvance": 63.542311283254904,
+      "certified": false,
+      "observed": {
+        "height": 69.03334045410156,
+        "above": 17.133331298828125,
+        "below": 5.5,
+        "baselines": [
+          17.133331298828125,
+          40.33332824707031,
+          63.53334045410156
+        ],
+        "runWidth": 63.53334045410156,
+        "controlWidth": 63.53334045410156,
+        "sensorHeightDelta": 0,
+        "fontSize": "19.6875px",
+        "lineHeight": "23.2px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.000518798828125,
+        "below": 0.0078125,
+        "height": 0.008340454101556816,
+        "advance": 0.000012207031250710543,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.008970829153341242
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 19,
+      "family": "josefin-sans",
+      "mode": "css",
+      "alias": "Lab_css_josefin_sans",
+      "size": 16,
+      "leading": 1.45,
+      "profileName": "extended",
+      "A": 29.9375,
+      "D": 10.1484375,
+      "L": 23.2,
+      "physical": 19.68473088081007,
+      "expectedAdvance": 63.542311283254904,
+      "certified": true,
+      "observed": {
+        "height": 86.48333740234375,
+        "above": 29.933334350585938,
+        "below": 10.150009155273438,
+        "baselines": [
+          29.933334350585938,
+          53.133331298828125,
+          76.33332824707031
+        ],
+        "runWidth": 63.53334045410156,
+        "controlWidth": 63.53334045410156,
+        "sensorHeightDelta": 0,
+        "fontSize": "19.6875px",
+        "lineHeight": "23.2px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.0041656494140625,
+        "below": 0.0015716552734375,
+        "height": -0.0026000976562556843,
+        "advance": 0.0000030517578117894573,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.008970829153341242
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 20,
+      "family": "josefin-sans",
+      "mode": "css",
+      "alias": "Lab_css_josefin_sans",
+      "size": 17.3,
+      "leading": 1.1,
+      "profileName": "compact",
+      "A": 18.362353515625003,
+      "D": 5.775927734375,
+      "L": 19.03,
+      "physical": 21.284115264875886,
+      "expectedAdvance": 68.70512407501937,
+      "certified": false,
+      "observed": {
+        "height": 62.21665954589844,
+        "above": 18.366668701171875,
+        "below": 5.7833251953125,
+        "baselines": [
+          18.366668701171875,
+          37.399993896484375,
+          56.43333435058594
+        ],
+        "runWidth": 68.69999694824219,
+        "controlWidth": 68.69999694824219,
+        "sensorHeightDelta": 0,
+        "fontSize": "21.2813px",
+        "lineHeight": "19.0333px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.004315185546872158,
+        "below": 0.007397460937499822,
+        "height": 0.018378295898429542,
+        "advance": 0.003340454101561363,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.005127126777182411
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 21,
+      "family": "josefin-sans",
+      "mode": "css",
+      "alias": "Lab_css_josefin_sans",
+      "size": 17.3,
+      "leading": 1.1,
+      "profileName": "extended",
+      "A": 32.207421875,
+      "D": 10.810498046874999,
+      "L": 19.03,
+      "physical": 21.284115264875886,
+      "expectedAdvance": 68.70512407501937,
+      "certified": true,
+      "observed": {
+        "height": 81.08332824707031,
+        "above": 32.19999694824219,
+        "below": 10.816665649414062,
+        "baselines": [
+          32.19999694824219,
+          51.23333740234375,
+          70.26666259765625
+        ],
+        "runWidth": 68.69999694824219,
+        "controlWidth": 68.69999694824219,
+        "sensorHeightDelta": 0,
+        "fontSize": "21.2813px",
+        "lineHeight": "19.0333px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.007424926757813921,
+        "below": 0.006167602539063566,
+        "height": 0.005408325195318753,
+        "advance": 0.003340454101561363,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.005127126777182411
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 22,
+      "family": "josefin-sans",
+      "mode": "css",
+      "alias": "Lab_css_josefin_sans",
+      "size": 17.3,
+      "leading": 1.45,
+      "profileName": "compact",
+      "A": 18.362353515625003,
+      "D": 5.775927734375,
+      "L": 25.085,
+      "physical": 21.284115264875886,
+      "expectedAdvance": 68.70512407501937,
+      "certified": false,
+      "observed": {
+        "height": 74.31666564941406,
+        "above": 18.366668701171875,
+        "below": 5.7833251953125,
+        "baselines": [
+          18.366668701171875,
+          43.44999694824219,
+          68.53334045410156
+        ],
+        "runWidth": 68.69999694824219,
+        "controlWidth": 68.69999694824219,
+        "sensorHeightDelta": 0,
+        "fontSize": "21.2813px",
+        "lineHeight": "25.0833px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.004315185546872158,
+        "below": 0.007397460937499822,
+        "height": 0.00838439941405511,
+        "advance": 0.0016717529296883527,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.005127126777182411
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 23,
+      "family": "josefin-sans",
+      "mode": "css",
+      "alias": "Lab_css_josefin_sans",
+      "size": 17.3,
+      "leading": 1.45,
+      "profileName": "extended",
+      "A": 32.207421875,
+      "D": 10.810498046874999,
+      "L": 25.085,
+      "physical": 21.284115264875886,
+      "expectedAdvance": 68.70512407501937,
+      "certified": true,
+      "observed": {
+        "height": 93.18333435058594,
+        "above": 32.19999694824219,
+        "below": 10.816665649414062,
+        "baselines": [
+          32.19999694824219,
+          57.28334045410156,
+          82.36666870117188
+        ],
+        "runWidth": 68.69999694824219,
+        "controlWidth": 68.69999694824219,
+        "sensorHeightDelta": 0,
+        "fontSize": "21.2813px",
+        "lineHeight": "25.0833px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.007424926757813921,
+        "below": 0.006167602539063566,
+        "height": -0.00458557128906989,
+        "advance": 0.0016717529296883527,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.005127126777182411
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 24,
+      "family": "josefin-sans",
+      "mode": "asset",
+      "alias": "Lab_asset_josefin_sans",
+      "size": 16,
+      "leading": 1.1,
+      "profileName": "compact",
+      "A": 17.1328125,
+      "D": 5.4921875,
+      "L": 17.6,
+      "physical": 16.003686206098585,
+      "expectedAdvance": 63.542311283254904,
+      "certified": false,
+      "observed": {
+        "height": 57.83332824707031,
+        "above": 17.133331298828125,
+        "below": 5.5,
+        "baselines": [
+          17.133331298828125,
+          34.73333740234375,
+          52.33332824707031
+        ],
+        "runWidth": 63.51666259765625,
+        "controlWidth": 63.51666259765625,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "17.6px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.000518798828125,
+        "below": 0.0078125,
+        "height": 0.008328247070309658,
+        "advance": 0.000009155273438921085,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.025648685598653742
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 25,
+      "family": "josefin-sans",
+      "mode": "asset",
+      "alias": "Lab_asset_josefin_sans",
+      "size": 16,
+      "leading": 1.1,
+      "profileName": "extended",
+      "A": 29.9375,
+      "D": 10.1484375,
+      "L": 17.6,
+      "physical": 16.003686206098585,
+      "expectedAdvance": 63.542311283254904,
+      "certified": true,
+      "observed": {
+        "height": 75.28334045410156,
+        "above": 29.933334350585938,
+        "below": 10.150009155273438,
+        "baselines": [
+          29.933334350585938,
+          47.53334045410156,
+          65.13333129882812
+        ],
+        "runWidth": 63.51666259765625,
+        "controlWidth": 63.51666259765625,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "17.6px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.0041656494140625,
+        "below": 0.0015716552734375,
+        "height": -0.002597045898440342,
+        "advance": 0.000009155273438921085,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.025648685598653742
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 26,
+      "family": "josefin-sans",
+      "mode": "asset",
+      "alias": "Lab_asset_josefin_sans",
+      "size": 16,
+      "leading": 1.45,
+      "profileName": "compact",
+      "A": 17.1328125,
+      "D": 5.4921875,
+      "L": 23.2,
+      "physical": 16.003686206098585,
+      "expectedAdvance": 63.542311283254904,
+      "certified": false,
+      "observed": {
+        "height": 69.03334045410156,
+        "above": 17.133331298828125,
+        "below": 5.5,
+        "baselines": [
+          17.133331298828125,
+          40.33332824707031,
+          63.53334045410156
+        ],
+        "runWidth": 63.51666259765625,
+        "controlWidth": 63.51666259765625,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "23.2px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.000518798828125,
+        "below": 0.0078125,
+        "height": 0.008340454101556816,
+        "advance": 0.000012207031250710543,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.025648685598653742
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 27,
+      "family": "josefin-sans",
+      "mode": "asset",
+      "alias": "Lab_asset_josefin_sans",
+      "size": 16,
+      "leading": 1.45,
+      "profileName": "extended",
+      "A": 29.9375,
+      "D": 10.1484375,
+      "L": 23.2,
+      "physical": 16.003686206098585,
+      "expectedAdvance": 63.542311283254904,
+      "certified": true,
+      "observed": {
+        "height": 86.48333740234375,
+        "above": 29.933334350585938,
+        "below": 10.150009155273438,
+        "baselines": [
+          29.933334350585938,
+          53.133331298828125,
+          76.33332824707031
+        ],
+        "runWidth": 63.51666259765625,
+        "controlWidth": 63.51666259765625,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "23.2px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.0041656494140625,
+        "below": 0.0015716552734375,
+        "height": -0.0026000976562556843,
+        "advance": 0.0000030517578117894573,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.025648685598653742
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 28,
+      "family": "josefin-sans",
+      "mode": "asset",
+      "alias": "Lab_asset_josefin_sans",
+      "size": 17.3,
+      "leading": 1.1,
+      "profileName": "compact",
+      "A": 18.362353515625003,
+      "D": 5.775927734375,
+      "L": 19.03,
+      "physical": 17.303985710344097,
+      "expectedAdvance": 68.70512407501937,
+      "certified": false,
+      "observed": {
+        "height": 62.21665954589844,
+        "above": 18.366668701171875,
+        "below": 5.7833251953125,
+        "baselines": [
+          18.366668701171875,
+          37.399993896484375,
+          56.43333435058594
+        ],
+        "runWidth": 68.75,
+        "controlWidth": 68.75,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "19.0333px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.004315185546872158,
+        "below": 0.007397460937499822,
+        "height": 0.018378295898429542,
+        "advance": 0.003340454101561363,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.04487592498063009
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 29,
+      "family": "josefin-sans",
+      "mode": "asset",
+      "alias": "Lab_asset_josefin_sans",
+      "size": 17.3,
+      "leading": 1.1,
+      "profileName": "extended",
+      "A": 32.207421875,
+      "D": 10.810498046874999,
+      "L": 19.03,
+      "physical": 17.303985710344097,
+      "expectedAdvance": 68.70512407501937,
+      "certified": true,
+      "observed": {
+        "height": 81.08332824707031,
+        "above": 32.19999694824219,
+        "below": 10.816665649414062,
+        "baselines": [
+          32.19999694824219,
+          51.23333740234375,
+          70.26666259765625
+        ],
+        "runWidth": 68.75,
+        "controlWidth": 68.75,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "19.0333px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.007424926757813921,
+        "below": 0.006167602539063566,
+        "height": 0.005408325195318753,
+        "advance": 0.003340454101561363,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.04487592498063009
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 30,
+      "family": "josefin-sans",
+      "mode": "asset",
+      "alias": "Lab_asset_josefin_sans",
+      "size": 17.3,
+      "leading": 1.45,
+      "profileName": "compact",
+      "A": 18.362353515625003,
+      "D": 5.775927734375,
+      "L": 25.085,
+      "physical": 17.303985710344097,
+      "expectedAdvance": 68.70512407501937,
+      "certified": false,
+      "observed": {
+        "height": 74.31666564941406,
+        "above": 18.366668701171875,
+        "below": 5.7833251953125,
+        "baselines": [
+          18.366668701171875,
+          43.44999694824219,
+          68.53334045410156
+        ],
+        "runWidth": 68.75,
+        "controlWidth": 68.75,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "25.0833px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.004315185546872158,
+        "below": 0.007397460937499822,
+        "height": 0.00838439941405511,
+        "advance": 0.0016717529296883527,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.04487592498063009
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 31,
+      "family": "josefin-sans",
+      "mode": "asset",
+      "alias": "Lab_asset_josefin_sans",
+      "size": 17.3,
+      "leading": 1.45,
+      "profileName": "extended",
+      "A": 32.207421875,
+      "D": 10.810498046874999,
+      "L": 25.085,
+      "physical": 17.303985710344097,
+      "expectedAdvance": 68.70512407501937,
+      "certified": true,
+      "observed": {
+        "height": 93.18333435058594,
+        "above": 32.19999694824219,
+        "below": 10.816665649414062,
+        "baselines": [
+          32.19999694824219,
+          57.28334045410156,
+          82.36666870117188
+        ],
+        "runWidth": 68.75,
+        "controlWidth": 68.75,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "25.0833px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.007424926757813921,
+        "below": 0.006167602539063566,
+        "height": -0.00458557128906989,
+        "advance": 0.0016717529296883527,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.04487592498063009
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 32,
+      "family": "source-serif-4",
+      "mode": "css",
+      "alias": "Lab_css_source_serif_4",
+      "size": 16,
+      "leading": 1.1,
+      "profileName": "compact",
+      "A": 17.1328125,
+      "D": 5.4921875,
+      "L": 17.6,
+      "physical": 16.479997999666434,
+      "expectedAdvance": 56.57583313285487,
+      "certified": false,
+      "observed": {
+        "height": 57.83332824707031,
+        "above": 17.133331298828125,
+        "below": 5.5,
+        "baselines": [
+          17.133331298828125,
+          34.73333740234375,
+          52.33332824707031
+        ],
+        "runWidth": 56.53334045410156,
+        "controlWidth": 56.53334045410156,
+        "sensorHeightDelta": 0,
+        "fontSize": "16.4688px",
+        "lineHeight": "17.6px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.000518798828125,
+        "below": 0.0078125,
+        "height": 0.008328247070309658,
+        "advance": 0.000009155273438921085,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.04249267875330531
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 33,
+      "family": "source-serif-4",
+      "mode": "css",
+      "alias": "Lab_css_source_serif_4",
+      "size": 16,
+      "leading": 1.1,
+      "profileName": "extended",
+      "A": 29.9375,
+      "D": 10.1484375,
+      "L": 17.6,
+      "physical": 16.479997999666434,
+      "expectedAdvance": 56.57583313285487,
+      "certified": true,
+      "observed": {
+        "height": 75.28334045410156,
+        "above": 29.933334350585938,
+        "below": 10.150009155273438,
+        "baselines": [
+          29.933334350585938,
+          47.53334045410156,
+          65.13333129882812
+        ],
+        "runWidth": 56.53334045410156,
+        "controlWidth": 56.53334045410156,
+        "sensorHeightDelta": 0,
+        "fontSize": "16.4688px",
+        "lineHeight": "17.6px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.0041656494140625,
+        "below": 0.0015716552734375,
+        "height": -0.002597045898440342,
+        "advance": 0.000009155273438921085,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.04249267875330531
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 34,
+      "family": "source-serif-4",
+      "mode": "css",
+      "alias": "Lab_css_source_serif_4",
+      "size": 16,
+      "leading": 1.45,
+      "profileName": "compact",
+      "A": 17.1328125,
+      "D": 5.4921875,
+      "L": 23.2,
+      "physical": 16.479997999666434,
+      "expectedAdvance": 56.57583313285487,
+      "certified": false,
+      "observed": {
+        "height": 69.03334045410156,
+        "above": 17.133331298828125,
+        "below": 5.5,
+        "baselines": [
+          17.133331298828125,
+          40.33332824707031,
+          63.53334045410156
+        ],
+        "runWidth": 56.53334045410156,
+        "controlWidth": 56.53334045410156,
+        "sensorHeightDelta": 0,
+        "fontSize": "16.4688px",
+        "lineHeight": "23.2px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.000518798828125,
+        "below": 0.0078125,
+        "height": 0.008340454101556816,
+        "advance": 0.000012207031250710543,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.04249267875330531
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 35,
+      "family": "source-serif-4",
+      "mode": "css",
+      "alias": "Lab_css_source_serif_4",
+      "size": 16,
+      "leading": 1.45,
+      "profileName": "extended",
+      "A": 29.9375,
+      "D": 10.1484375,
+      "L": 23.2,
+      "physical": 16.479997999666434,
+      "expectedAdvance": 56.57583313285487,
+      "certified": true,
+      "observed": {
+        "height": 86.48333740234375,
+        "above": 29.933334350585938,
+        "below": 10.150009155273438,
+        "baselines": [
+          29.933334350585938,
+          53.133331298828125,
+          76.33332824707031
+        ],
+        "runWidth": 56.53334045410156,
+        "controlWidth": 56.53334045410156,
+        "sensorHeightDelta": 0,
+        "fontSize": "16.4688px",
+        "lineHeight": "23.2px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.0041656494140625,
+        "below": 0.0015716552734375,
+        "height": -0.0026000976562556843,
+        "advance": 0.0000030517578117894573,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.04249267875330531
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 36,
+      "family": "source-serif-4",
+      "mode": "css",
+      "alias": "Lab_css_source_serif_4",
+      "size": 17.3,
+      "leading": 1.1,
+      "profileName": "compact",
+      "A": 18.362353515625003,
+      "D": 5.775927734375,
+      "L": 19.03,
+      "physical": 17.81899783713933,
+      "expectedAdvance": 61.17261957489933,
+      "certified": false,
+      "observed": {
+        "height": 62.21665954589844,
+        "above": 18.366668701171875,
+        "below": 5.7833251953125,
+        "baselines": [
+          18.366668701171875,
+          37.399993896484375,
+          56.43333435058594
+        ],
+        "runWidth": 61.149993896484375,
+        "controlWidth": 61.149993896484375,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.8125px",
+        "lineHeight": "19.0333px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.004315185546872158,
+        "below": 0.007397460937499822,
+        "height": 0.018378295898429542,
+        "advance": 0.003340454101561363,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.02262567841495411
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 37,
+      "family": "source-serif-4",
+      "mode": "css",
+      "alias": "Lab_css_source_serif_4",
+      "size": 17.3,
+      "leading": 1.1,
+      "profileName": "extended",
+      "A": 32.207421875,
+      "D": 10.810498046874999,
+      "L": 19.03,
+      "physical": 17.81899783713933,
+      "expectedAdvance": 61.17261957489933,
+      "certified": true,
+      "observed": {
+        "height": 81.08332824707031,
+        "above": 32.19999694824219,
+        "below": 10.816665649414062,
+        "baselines": [
+          32.19999694824219,
+          51.23333740234375,
+          70.26666259765625
+        ],
+        "runWidth": 61.149993896484375,
+        "controlWidth": 61.149993896484375,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.8125px",
+        "lineHeight": "19.0333px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.007424926757813921,
+        "below": 0.006167602539063566,
+        "height": 0.005408325195318753,
+        "advance": 0.003340454101561363,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.02262567841495411
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 38,
+      "family": "source-serif-4",
+      "mode": "css",
+      "alias": "Lab_css_source_serif_4",
+      "size": 17.3,
+      "leading": 1.45,
+      "profileName": "compact",
+      "A": 18.362353515625003,
+      "D": 5.775927734375,
+      "L": 25.085,
+      "physical": 17.81899783713933,
+      "expectedAdvance": 61.17261957489933,
+      "certified": false,
+      "observed": {
+        "height": 74.31666564941406,
+        "above": 18.366668701171875,
+        "below": 5.7833251953125,
+        "baselines": [
+          18.366668701171875,
+          43.44999694824219,
+          68.53334045410156
+        ],
+        "runWidth": 61.149993896484375,
+        "controlWidth": 61.149993896484375,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.8125px",
+        "lineHeight": "25.0833px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.004315185546872158,
+        "below": 0.007397460937499822,
+        "height": 0.00838439941405511,
+        "advance": 0.0016717529296883527,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.02262567841495411
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 39,
+      "family": "source-serif-4",
+      "mode": "css",
+      "alias": "Lab_css_source_serif_4",
+      "size": 17.3,
+      "leading": 1.45,
+      "profileName": "extended",
+      "A": 32.207421875,
+      "D": 10.810498046874999,
+      "L": 25.085,
+      "physical": 17.81899783713933,
+      "expectedAdvance": 61.17261957489933,
+      "certified": true,
+      "observed": {
+        "height": 93.18333435058594,
+        "above": 32.19999694824219,
+        "below": 10.816665649414062,
+        "baselines": [
+          32.19999694824219,
+          57.28334045410156,
+          82.36666870117188
+        ],
+        "runWidth": 61.149993896484375,
+        "controlWidth": 61.149993896484375,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.8125px",
+        "lineHeight": "25.0833px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.007424926757813921,
+        "below": 0.006167602539063566,
+        "height": -0.00458557128906989,
+        "advance": 0.0016717529296883527,
+        "rawControl": 0,
+        "idealSourceAdvance": -0.02262567841495411
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 40,
+      "family": "source-serif-4",
+      "mode": "asset",
+      "alias": "Lab_asset_source_serif_4",
+      "size": 16,
+      "leading": 1.1,
+      "profileName": "compact",
+      "A": 17.1328125,
+      "D": 5.4921875,
+      "L": 17.6,
+      "physical": 16.00207805767611,
+      "expectedAdvance": 56.57583313285487,
+      "certified": false,
+      "observed": {
+        "height": 57.83332824707031,
+        "above": 17.133331298828125,
+        "below": 5.5,
+        "baselines": [
+          17.133331298828125,
+          34.73333740234375,
+          52.33332824707031
+        ],
+        "runWidth": 56.58332824707031,
+        "controlWidth": 56.58332824707031,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "17.6px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.000518798828125,
+        "below": 0.0078125,
+        "height": 0.008328247070309658,
+        "advance": 0.000009155273438921085,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.007495114215444687
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 41,
+      "family": "source-serif-4",
+      "mode": "asset",
+      "alias": "Lab_asset_source_serif_4",
+      "size": 16,
+      "leading": 1.1,
+      "profileName": "extended",
+      "A": 29.9375,
+      "D": 10.1484375,
+      "L": 17.6,
+      "physical": 16.00207805767611,
+      "expectedAdvance": 56.57583313285487,
+      "certified": true,
+      "observed": {
+        "height": 75.28334045410156,
+        "above": 29.933334350585938,
+        "below": 10.150009155273438,
+        "baselines": [
+          29.933334350585938,
+          47.53334045410156,
+          65.13333129882812
+        ],
+        "runWidth": 56.58332824707031,
+        "controlWidth": 56.58332824707031,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "17.6px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.0041656494140625,
+        "below": 0.0015716552734375,
+        "height": -0.002597045898440342,
+        "advance": 0.000009155273438921085,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.007495114215444687
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 42,
+      "family": "source-serif-4",
+      "mode": "asset",
+      "alias": "Lab_asset_source_serif_4",
+      "size": 16,
+      "leading": 1.45,
+      "profileName": "compact",
+      "A": 17.1328125,
+      "D": 5.4921875,
+      "L": 23.2,
+      "physical": 16.00207805767611,
+      "expectedAdvance": 56.57583313285487,
+      "certified": false,
+      "observed": {
+        "height": 69.03334045410156,
+        "above": 17.133331298828125,
+        "below": 5.5,
+        "baselines": [
+          17.133331298828125,
+          40.33332824707031,
+          63.53334045410156
+        ],
+        "runWidth": 56.58332824707031,
+        "controlWidth": 56.58332824707031,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "23.2px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.000518798828125,
+        "below": 0.0078125,
+        "height": 0.008340454101556816,
+        "advance": 0.000012207031250710543,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.007495114215444687
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 43,
+      "family": "source-serif-4",
+      "mode": "asset",
+      "alias": "Lab_asset_source_serif_4",
+      "size": 16,
+      "leading": 1.45,
+      "profileName": "extended",
+      "A": 29.9375,
+      "D": 10.1484375,
+      "L": 23.2,
+      "physical": 16.00207805767611,
+      "expectedAdvance": 56.57583313285487,
+      "certified": true,
+      "observed": {
+        "height": 86.48333740234375,
+        "above": 29.933334350585938,
+        "below": 10.150009155273438,
+        "baselines": [
+          29.933334350585938,
+          53.133331298828125,
+          76.33332824707031
+        ],
+        "runWidth": 56.58332824707031,
+        "controlWidth": 56.58332824707031,
+        "sensorHeightDelta": 0,
+        "fontSize": "16px",
+        "lineHeight": "23.2px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.0041656494140625,
+        "below": 0.0015716552734375,
+        "height": -0.0026000976562556843,
+        "advance": 0.0000030517578117894573,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.007495114215444687
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 44,
+      "family": "source-serif-4",
+      "mode": "asset",
+      "alias": "Lab_asset_source_serif_4",
+      "size": 17.3,
+      "leading": 1.1,
+      "profileName": "compact",
+      "A": 18.362353515625003,
+      "D": 5.775927734375,
+      "L": 19.03,
+      "physical": 17.302246899862293,
+      "expectedAdvance": 61.172619574899336,
+      "certified": false,
+      "observed": {
+        "height": 62.21665954589844,
+        "above": 18.366668701171875,
+        "below": 5.7833251953125,
+        "baselines": [
+          18.366668701171875,
+          37.399993896484375,
+          56.43333435058594
+        ],
+        "runWidth": 61.21665954589844,
+        "controlWidth": 61.21665954589844,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "19.0333px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.004315185546872158,
+        "below": 0.007397460937499822,
+        "height": 0.018378295898429542,
+        "advance": 0.003340454101561363,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.044039970999101286
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 45,
+      "family": "source-serif-4",
+      "mode": "asset",
+      "alias": "Lab_asset_source_serif_4",
+      "size": 17.3,
+      "leading": 1.1,
+      "profileName": "extended",
+      "A": 32.207421875,
+      "D": 10.810498046874999,
+      "L": 19.03,
+      "physical": 17.302246899862293,
+      "expectedAdvance": 61.172619574899336,
+      "certified": true,
+      "observed": {
+        "height": 81.08332824707031,
+        "above": 32.19999694824219,
+        "below": 10.816665649414062,
+        "baselines": [
+          32.19999694824219,
+          51.23333740234375,
+          70.26666259765625
+        ],
+        "runWidth": 61.21665954589844,
+        "controlWidth": 61.21665954589844,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "19.0333px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.007424926757813921,
+        "below": 0.006167602539063566,
+        "height": 0.005408325195318753,
+        "advance": 0.003340454101561363,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.044039970999101286
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 46,
+      "family": "source-serif-4",
+      "mode": "asset",
+      "alias": "Lab_asset_source_serif_4",
+      "size": 17.3,
+      "leading": 1.45,
+      "profileName": "compact",
+      "A": 18.362353515625003,
+      "D": 5.775927734375,
+      "L": 25.085,
+      "physical": 17.302246899862293,
+      "expectedAdvance": 61.172619574899336,
+      "certified": false,
+      "observed": {
+        "height": 74.31666564941406,
+        "above": 18.366668701171875,
+        "below": 5.7833251953125,
+        "baselines": [
+          18.366668701171875,
+          43.44999694824219,
+          68.53334045410156
+        ],
+        "runWidth": 61.21665954589844,
+        "controlWidth": 61.21665954589844,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "25.0833px",
+        "loaded": true
+      },
+      "errors": {
+        "above": 0.004315185546872158,
+        "below": 0.007397460937499822,
+        "height": 0.00838439941405511,
+        "advance": 0.0016717529296883527,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.044039970999101286
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    },
+    {
+      "id": 47,
+      "family": "source-serif-4",
+      "mode": "asset",
+      "alias": "Lab_asset_source_serif_4",
+      "size": 17.3,
+      "leading": 1.45,
+      "profileName": "extended",
+      "A": 32.207421875,
+      "D": 10.810498046874999,
+      "L": 25.085,
+      "physical": 17.302246899862293,
+      "expectedAdvance": 61.172619574899336,
+      "certified": true,
+      "observed": {
+        "height": 93.18333435058594,
+        "above": 32.19999694824219,
+        "below": 10.816665649414062,
+        "baselines": [
+          32.19999694824219,
+          57.28334045410156,
+          82.36666870117188
+        ],
+        "runWidth": 61.21665954589844,
+        "controlWidth": 61.21665954589844,
+        "sensorHeightDelta": 0,
+        "fontSize": "17.3125px",
+        "lineHeight": "25.0833px",
+        "loaded": true
+      },
+      "errors": {
+        "above": -0.007424926757813921,
+        "below": 0.006167602539063566,
+        "height": -0.00458557128906989,
+        "advance": 0.0016717529296883527,
+        "rawControl": 0,
+        "idealSourceAdvance": 0.044039970999101286
+      },
+      "geometryPass": true,
+      "sourceControlPass": true
+    }
+  ],
+  "paint": [
+    {
+      "family": "inter",
+      "mode": "css",
+      "profile": "compact",
+      "certified": true,
+      "lostPixels": 1039,
+      "originalInkPixels": 1209,
+      "geometryUnchanged": false
+    },
+    {
+      "family": "inter",
+      "mode": "css",
+      "profile": "extended",
+      "certified": true,
+      "lostPixels": 1065,
+      "originalInkPixels": 1209,
+      "geometryUnchanged": false
+    },
+    {
+      "family": "inter",
+      "mode": "asset",
+      "profile": "compact",
+      "certified": true,
+      "lostPixels": 1039,
+      "originalInkPixels": 1209,
+      "geometryUnchanged": false
+    },
+    {
+      "family": "inter",
+      "mode": "asset",
+      "profile": "extended",
+      "certified": true,
+      "lostPixels": 1065,
+      "originalInkPixels": 1209,
+      "geometryUnchanged": false
+    },
+    {
+      "family": "josefin-sans",
+      "mode": "css",
+      "profile": "compact",
+      "certified": false,
+      "lostPixels": 1211,
+      "originalInkPixels": 1329,
+      "geometryUnchanged": false
+    },
+    {
+      "family": "josefin-sans",
+      "mode": "css",
+      "profile": "extended",
+      "certified": true,
+      "lostPixels": 1210,
+      "originalInkPixels": 1329,
+      "geometryUnchanged": false
+    },
+    {
+      "family": "josefin-sans",
+      "mode": "asset",
+      "profile": "compact",
+      "certified": false,
+      "lostPixels": 1239,
+      "originalInkPixels": 1323,
+      "geometryUnchanged": false
+    },
+    {
+      "family": "josefin-sans",
+      "mode": "asset",
+      "profile": "extended",
+      "certified": true,
+      "lostPixels": 1238,
+      "originalInkPixels": 1323,
+      "geometryUnchanged": false
+    },
+    {
+      "family": "source-serif-4",
+      "mode": "css",
+      "profile": "compact",
+      "certified": false,
+      "lostPixels": 1018,
+      "originalInkPixels": 1104,
+      "geometryUnchanged": false
+    },
+    {
+      "family": "source-serif-4",
+      "mode": "css",
+      "profile": "extended",
+      "certified": true,
+      "lostPixels": 1016,
+      "originalInkPixels": 1104,
+      "geometryUnchanged": false
+    },
+    {
+      "family": "source-serif-4",
+      "mode": "asset",
+      "profile": "compact",
+      "certified": false,
+      "lostPixels": 1020,
+      "originalInkPixels": 1104,
+      "geometryUnchanged": false
+    },
+    {
+      "family": "source-serif-4",
+      "mode": "asset",
+      "profile": "extended",
+      "certified": true,
+      "lostPixels": 1023,
+      "originalInkPixels": 1104,
+      "geometryUnchanged": false
+    }
+  ],
+  "fontsLoaded": [
+    {
+      "alias": "Lab_css_inter",
+      "status": "loaded"
+    },
+    {
+      "alias": "Lab_asset_inter",
+      "status": "loaded"
+    },
+    {
+      "alias": "Lab_css_josefin_sans",
+      "status": "loaded"
+    },
+    {
+      "alias": "Lab_asset_josefin_sans",
+      "status": "loaded"
+    },
+    {
+      "alias": "Lab_css_source_serif_4",
+      "status": "loaded"
+    },
+    {
+      "alias": "Lab_asset_source_serif_4",
+      "status": "loaded"
+    }
+  ],
+  "capabilities": {
+    "textBox": true,
+    "textBoxTrim": true
+  },
+  "pageErrors": [],
+  "summary": {
+    "geometryCases": 48,
+    "geometryPasses": 48,
+    "sourceControlPasses": 48,
+    "maxIdealAdvanceError": 0.055856323242181816,
+    "paintCases": 12,
+    "certifiedPaintCases": 8,
+    "certifiedLosses": 8
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": "outside-cwd-repaired-and-payloads-preserved",
+  "actualInvocation": {
+    "cwd": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo",
+    "exitCode": 0,
+    "session": 92844,
+    "out": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261124/css-size-reviewed",
+    "exitAuthority": "Parent tool process completion message, independently verified completed result and payloads"
+  },
+  "scriptSha256": "e8505a420f59e12f6041d3fb32b9f4764b99d93d38a6fc7d3082a139bb3c4962",
+  "changedSourceFingerprints": [
+    "scripts/measure-typography-css.mjs"
+  ],
+  "previousReportSha256": "db4f66cde2131e241a4412317826b76a1bd5346380a6d6163e6c0c94855f7428",
+  "reviewedReportSha256": "4e578cc70048ca6fafc3140e79f83494a168b4f4e19266b90489ce60c66ee69f",
+  "verificationSha256": "ef837881c6312de9bc809c21d56c3197c69518a096759cc227ce7401837e450f",
+  "originalFailureSha256": "8300c4d6a515a459b549baad1345aa075efce28b36169dae5eaa23de06e79cf2"
+}

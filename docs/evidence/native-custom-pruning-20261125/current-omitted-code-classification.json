@@ -1,0 +1,8 @@
+{
+  "name": "current-omitted-code",
+  "exit": 1,
+  "passed": 0,
+  "failed": 1,
+  "kind": "receiving-error",
+  "diagnostic": "Error: Responsive code receiving failed: Error: Responsive code authored path was not delivered\n    at /Users/kyle.mathews/programs/typography-next/oracles/responsive-code-receiver.ts:526:13\n    at withHistoryCleanup (/Users/kyle.mathews/programs/typography-next/oracles/browser-history.ts:230:24)\n    at Object.run (/Users/kyle.mathews/programs/typography-next/oracles/browser-history.ts:143:21)\n    at driver (/Users/kyle.mathews/programs/typography-next/oracles/responsive-code.oracle.test.ts:170:26)\n    at recordGuarded (file:///Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/@tanstack+oracles@https+++pkg.pr.new+TanStack+oracles+@tanstack+oracles@6d05f05_fast-ch_a40075c6779d520397589d3765345d8b/node_modules/@tanstack/oracles/dist/esm/oracle-property.js:670:5)\n    at runOne (file:///Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/@tanstack+oracles@https+++pkg.pr.new+TanStack+oracles+@tanstack+oracles@6d05f05_fast-ch_a40075c6779d520397589d3765345d8b/node_modules/@tanstack/oracles/dist/esm/oracle-property.js:609:55)\n    at Object.run (file:///Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/@tanstack+oracles@https+++pkg.pr.new+TanStack+oracles+@tanstack+oracles@6d05f05_fast-ch_a40075c6779d520397589d3765345d8b/node_modules/@tanstack/oracles/dist/esm/oracle-property.js:227:36)\n    at file:///Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+}

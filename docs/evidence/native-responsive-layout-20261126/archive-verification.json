@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "directFiles": 25,
+  "uniqueObjects": 234,
+  "logicalRecords": 882,
+  "originalHashesRetained": 731,
+  "sourceGraphs": 9,
+  "frozenC7fAndOneHelperDeltaFrom1fVerified": true,
+  "reviewAndWithdrawnClaimChronologyBound": true,
+  "root117_Maintained117_Neighbor179_Canonical296_Package35Bound": true,
+  "correctedRenderedCheckpointRed3With114UnselectedBound": true,
+  "fourActualSourceFaultsOneSemanticFailureEachWith116UnselectedBound": true,
+  "all62SavedBatchesAnalyticallyRechecked": true,
+  "largestSavedDataErrorPx": 0.06110109329942759,
+  "tolerancePx": 0.12,
+  "mixedFacePeriodsNotJudged": true,
+  "allEightSizeRowsAndCompatibilityRED23_1566Bound": true,
+  "HELP009OpenPolicyExcerptBound": true,
+  "acceptedCurrentC7f271LifecycleExternalHashCrossReferenceBound": true,
+  "noProductExecutionOrReleaseClaim": true
+}

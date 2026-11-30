@@ -1,0 +1,19 @@
+{
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "uncommitted working-tree review",
+  "sha256": {
+    "mcp/src/schema.ts": "ba6f468fb0d986480b02ed25eb2bd7a692fb9a91a4a48977af30189d1fc16059",
+    "mcp/src/server.ts": "bba8846cfc1934359a16955f7d2754c1859d7bb2ef593803410ee5edbc073769",
+    "src/typography/project-inspection.ts": "7a5484cbad02efe266c5f7bef9edae9ba12426c0944f9575192b246f938507b1",
+    "oracles/recipe-schema.oracle.test.ts": "18969426b22c74357070dec6d6fbdc32d1ad77d745809f05fc425a65a1dbc264",
+    "oracles/recipe-inspection.oracle.test.ts": "6c416b92d3cb76de1afb8432bc71470e7f35b06b6214f9b974768bb6adefe5aa",
+    "oracles/recipe-inspection.vitest.config.ts": "8b05496d214848280bedbb6cc0180404acc5c411211d00249c353eedcd3c1b01",
+    "oracles/recipe-inspection.tsconfig.json": "22b9c1104099727cef005f549763285f271c3f33bcb1b444e2bde7b51789f607",
+    "oracles/mcp-server.oracle.test.ts": "23cbcd6ddc463ac278bd6664a28d5f9faf9478bbe68eca9d906317c90afe13da",
+    "docs/mcp.md": "20946b6c888e44b2c4c622e53756d4384d2eb4e6a8991a8b02a5fa4d783ca645",
+    "docs/responsive-recipes.md": "91b31c6f5a468b9ef9101919f3f9be1173302df4aec6d2ddf87b548ddc50e61f",
+    "docs/devtools.md": "b2df3bafec16c9f125ad5ac44e32ae54c4032c6043143a51f3de7ff9cd290c53",
+    "skills/typography-theme/SKILL.md": "528eead32dbfeba08500db8c6fe3dd9afa6416f089ad25528c11b8210f95df70",
+    "package.json": "a259ce75be185eac109c8849ca73f93189a4b3dd25b55bf5f1df870b935a5fc3"
+  }
+}

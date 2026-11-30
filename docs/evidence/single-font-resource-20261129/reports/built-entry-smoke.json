@@ -1,0 +1,34 @@
+[
+  {
+    "format": "cjs",
+    "strategy": "experimental-upm-v1",
+    "resource": "sha256:7413a69236c705d35ff3baf62544176e593697a384b34b810a31ccf33dfa3088",
+    "blockShared": true,
+    "inputShared": true,
+    "ssr": true
+  },
+  {
+    "format": "cjs",
+    "strategy": "css-normalization-v1",
+    "resource": "sha256:c646af2b5c77697d39a606dbad26a30ea614928584851b4717045ab6914d0f0a",
+    "blockShared": true,
+    "inputShared": true,
+    "ssr": true
+  },
+  {
+    "format": "esm",
+    "strategy": "experimental-upm-v1",
+    "resource": "sha256:7413a69236c705d35ff3baf62544176e593697a384b34b810a31ccf33dfa3088",
+    "blockShared": true,
+    "inputShared": true,
+    "ssr": true
+  },
+  {
+    "format": "esm",
+    "strategy": "css-normalization-v1",
+    "resource": "sha256:c646af2b5c77697d39a606dbad26a30ea614928584851b4717045ab6914d0f0a",
+    "blockShared": true,
+    "inputShared": true,
+    "ssr": true
+  }
+]

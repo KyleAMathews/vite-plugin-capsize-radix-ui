@@ -1,0 +1,118 @@
+{
+  "before": {
+    "sha256": "108c4405bf7970dbb275b1f6630e94a683f3be78d5f38bf2e89efafb3f62d5f1",
+    "copy": "raw-evidence.tar.gz::source-snapshots/sha256/108c4405bf7970dbb275b1f6630e94a683f3be78d5f38bf2e89efafb3f62d5f1/stylesheet-groups.ts"
+  },
+  "executedA1": {
+    "sha256": "622fbdecda8bcc636da0c91193877c3f3a69e6d94d026305589ffd46fe75892b",
+    "copy": "raw-evidence.tar.gz::source-snapshots/sha256/622fbdecda8bcc636da0c91193877c3f3a69e6d94d026305589ffd46fe75892b/stylesheet-groups.ts"
+  },
+  "formattedPromotion": {
+    "kind": "final-formatted-bounded-A1-promotion-delta",
+    "frozenAt": "2026-11-26T06:05:56.990Z",
+    "executedSourceFreeze": "raw-evidence.tar.gz::adoption/isolated-source-receiving/manifest.json",
+    "productionBeforeSha256": "108c4405bf7970dbb275b1f6630e94a683f3be78d5f38bf2e89efafb3f62d5f1",
+    "files": [
+      {
+        "path": "src/typography/stylesheet-groups.ts",
+        "promotionPath": "raw-evidence.tar.gz::adoption/formatted-promotion/package/src/typography/stylesheet-groups.ts",
+        "sha256": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e",
+        "executedSha256": "622fbdecda8bcc636da0c91193877c3f3a69e6d94d026305589ffd46fe75892b",
+        "semanticAstEqual": true,
+        "documentationOnlyAddition": false
+      },
+      {
+        "path": "oracles/isolated-source-model.ts",
+        "promotionPath": "raw-evidence.tar.gz::adoption/formatted-promotion/package/oracles/isolated-source-model.ts",
+        "sha256": "074ca40f0ff84e06e82fc253f153c777b3e9bce321d28558f4f45a2fed8e2693",
+        "executedSha256": "0b0677cbf50fcff65fa501b749de2802b334efae63edbd5745f5fe1373384394",
+        "semanticAstEqual": true,
+        "documentationOnlyAddition": false
+      },
+      {
+        "path": "oracles/isolated-source-receiver.ts",
+        "promotionPath": "raw-evidence.tar.gz::adoption/formatted-promotion/package/oracles/isolated-source-receiver.ts",
+        "sha256": "8751298e6262169dd2efbc52c791ced13e1d2e05839c485e7c8ff58d5769c402",
+        "executedSha256": "ad7ac06b5b80ca3580340c498ca427b04599beb94da83a605d292a1dec1d5fe6",
+        "semanticAstEqual": true,
+        "documentationOnlyAddition": false
+      },
+      {
+        "path": "oracles/isolated-source-consumers.oracle.test.ts",
+        "promotionPath": "raw-evidence.tar.gz::adoption/formatted-promotion/package/oracles/isolated-source-consumers.oracle.test.ts",
+        "sha256": "ca1afab8362274e7cee6ad1810df99cd5a8d31c25bd3fc7e2b45fbfc16261aa8",
+        "executedSha256": "eb96863fca3fcadea5ef84c8b532adfc8a2233f7c27aa36bdb9158d098fdc68e",
+        "semanticAstEqual": true,
+        "documentationOnlyAddition": true
+      },
+      {
+        "path": "oracles/isolated-source.vitest.config.ts",
+        "promotionPath": "raw-evidence.tar.gz::adoption/formatted-promotion/package/oracles/isolated-source.vitest.config.ts",
+        "sha256": "c2dfdd29bb0e3c3accd47aeabdfb1778d17515d7d506dd18d7837f5b1377480d",
+        "executedSha256": "a70887ceeacafc64cd232ed163710f80a5e897264f3517f616ccc78ff610c1ba",
+        "semanticAstEqual": true,
+        "documentationOnlyAddition": false
+      },
+      {
+        "path": "oracles/isolated-source-consumers.tsconfig.json",
+        "promotionPath": "raw-evidence.tar.gz::adoption/formatted-promotion/package/oracles/isolated-source-consumers.tsconfig.json",
+        "sha256": "46c6bd5e8d12c6a77acf6e531c49f4af6557253ba794391c51ec12c1783aa9aa",
+        "executedSha256": "7fd7478674b975c8da159d23398d1af4cfb51ece8e42aa7fffe643d1b731a72d",
+        "semanticAstEqual": true,
+        "documentationOnlyAddition": false
+      }
+    ],
+    "patches": {
+      "candidate.patch": {
+        "path": "raw-evidence.tar.gz::adoption/formatted-promotion/candidate.patch",
+        "sha256": "68f1c1988c0dc0a6b870bb00dabe0ef509996a2f68382275247d75564fbbfaf1"
+      },
+      "oracle-only.patch": {
+        "path": "raw-evidence.tar.gz::adoption/formatted-promotion/oracle-only.patch",
+        "sha256": "b0c267cf03c86aa177acb928b75f62d9eb864fc6b7e7af9c007cee331dc2a338"
+      },
+      "oracle-routing.patch": {
+        "path": "raw-evidence.tar.gz::adoption/formatted-promotion/oracle-routing.patch",
+        "sha256": "0b62a8555570953c65bd6961652ae3c1d3918d61180a413cd8ae56a4ac4afda5"
+      }
+    },
+    "lint": {
+      "files": 5,
+      "errors": 0,
+      "warnings": 0,
+      "fatal": 0
+    },
+    "lintReceipt": "raw-evidence.tar.gz::adoption/formatted-promotion/lint.json",
+    "astProof": "raw-evidence.tar.gz::adoption/formatted-promotion/preparation.json",
+    "oldFrozenArtifactsOverwritten": false,
+    "browserRerunForFormatting": false,
+    "reason": "All five TypeScript semantic ASTs are equal; JSON value identical. Only repository formatting and expanded opening law documentation changed. Parent will receive final combined source."
+  },
+  "actualArmSourceDifferences": [
+    "src/typography/stylesheet-groups.ts"
+  ],
+  "commonRebindings": {
+    "kind": "common-adopted-mixed-scope-receiving-rebind",
+    "createdAt": "2026-11-26T03:50:36.407Z",
+    "reason": "Parent requested adopted behavioral oracle/model correction as common receiving input; original frozen versions remain intact.",
+    "files": {
+      "oracles/mixed-scope.oracle.test.ts": {
+        "originalPresent": true,
+        "originalSha256": "7dbc8f048b1f4b68a1b08514d077cdb542741763f0876fe52409135e5fee7fc3",
+        "sha256": "1ed1eb5fcb97b7ced6c522574a79b362205172a3fcbe2e733df73d936300c1eb",
+        "bytes": 12652,
+        "path": "raw-evidence.tar.gz::adoption/receiving-inputs/common/oracles/mixed-scope.oracle.test.ts"
+      },
+      "oracles/mixed-scope-model.ts": {
+        "originalPresent": true,
+        "originalSha256": "9d13c02f52698aa503d62184d6a995d23f483c4de0e5c724188c8714fae8990e",
+        "sha256": "9d13c02f52698aa503d62184d6a995d23f483c4de0e5c724188c8714fae8990e",
+        "bytes": 3373,
+        "path": "raw-evidence.tar.gz::adoption/receiving-inputs/common/oracles/mixed-scope-model.ts"
+      }
+    }
+  },
+  "pairedSourceScope": "Frozen pre-MUI-repair pair; current combined source is a separate evidence stage.",
+  "sourceInputIndex": "source-input-index.json",
+  "finalCurrentReady": true
+}

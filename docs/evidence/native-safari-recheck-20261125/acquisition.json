@@ -1,0 +1,22 @@
+{
+  "purpose": "Recheck approved native Safari route for actual control receiving",
+  "steps": [
+    {
+      "call": "cua.getApp(Safari)",
+      "result": "kernel reset; not executed"
+    },
+    {
+      "call": "cua.getApp(Safari)",
+      "result": "cgWindowNotFound -10005"
+    },
+    {
+      "call": "cua.getState()",
+      "result": "Safari listed isRunning:true; no Safari browser transport exposed"
+    },
+    {
+      "call": "cua.computer.launch_app({app:com.apple.Safari})",
+      "result": "not a function; optional API unavailable"
+    }
+  ],
+  "outcome": "Native app acquisition unavailable before any fixture navigation, control observation or typography verdict. No settings changed or existing tab manipulated."
+}

@@ -1,0 +1,736 @@
+{
+  "browser": "157.0.8103.79",
+  "platform": "darwin",
+  "labels": {
+    "duplicates": [],
+    "labels": [
+      {
+        "text": "Start with a theme",
+        "for": ":r0:theme-preset",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Body & interface",
+        "for": ":r0:body-family",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Headings",
+        "for": ":r0:heading-family",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Font size16px",
+        "for": ":r0:base-size",
+        "target": "INPUT"
+      },
+      {
+        "text": "Type scale2×",
+        "for": ":r0:scale-ratio",
+        "target": "INPUT"
+      },
+      {
+        "text": "Line height",
+        "for": ":r0:body-leading",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Body line height1.25×",
+        "for": ":r0:body-leading-ratio",
+        "target": "INPUT"
+      },
+      {
+        "text": "Heading line height",
+        "for": ":r0:heading-leading",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Heading ratio1.3×",
+        "for": ":r0:heading-leading-ratio",
+        "target": "INPUT"
+      },
+      {
+        "text": "Vertical profile",
+        "for": ":r0:vertical-profile",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Character coverage",
+        "for": ":r0:font-coverage",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Additional text samples",
+        "for": ":r0:custom-samples",
+        "target": "TEXTAREA"
+      },
+      {
+        "text": "Start with a theme",
+        "for": ":r8:theme-preset",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Body & interface",
+        "for": ":r8:body-family",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Headings",
+        "for": ":r8:heading-family",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Font size16px",
+        "for": ":r8:base-size",
+        "target": "INPUT"
+      },
+      {
+        "text": "Type scale2×",
+        "for": ":r8:scale-ratio",
+        "target": "INPUT"
+      },
+      {
+        "text": "Line height",
+        "for": ":r8:body-leading",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Body line height—",
+        "for": ":r8:body-leading-ratio",
+        "target": "INPUT"
+      },
+      {
+        "text": "Heading line height",
+        "for": ":r8:heading-leading",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Heading ratio1.3×",
+        "for": ":r8:heading-leading-ratio",
+        "target": "INPUT"
+      },
+      {
+        "text": "Vertical profile",
+        "for": ":r8:vertical-profile",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Character coverage",
+        "for": ":r8:font-coverage",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Additional text samples",
+        "for": ":r8:custom-samples",
+        "target": "TEXTAREA"
+      },
+      {
+        "text": "Start with a theme",
+        "for": ":rg:theme-preset",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Body & interface",
+        "for": ":rg:body-family",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Headings",
+        "for": ":rg:heading-family",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Font size16px",
+        "for": ":rg:base-size",
+        "target": "INPUT"
+      },
+      {
+        "text": "Type scale2×",
+        "for": ":rg:scale-ratio",
+        "target": "INPUT"
+      },
+      {
+        "text": "Line height",
+        "for": ":rg:body-leading",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Body line height—",
+        "for": ":rg:body-leading-ratio",
+        "target": "INPUT"
+      },
+      {
+        "text": "Heading line height",
+        "for": ":rg:heading-leading",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Heading ratio—",
+        "for": ":rg:heading-leading-ratio",
+        "target": "INPUT"
+      },
+      {
+        "text": "Vertical profile",
+        "for": ":rg:vertical-profile",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Character coverage",
+        "for": ":rg:font-coverage",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Additional text samples",
+        "for": ":rg:custom-samples",
+        "target": "TEXTAREA"
+      },
+      {
+        "text": "Start with a theme",
+        "for": ":ro:theme-preset",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Body & interface",
+        "for": ":ro:body-family",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Headings",
+        "for": ":ro:heading-family",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Font size16px",
+        "for": ":ro:base-size",
+        "target": "INPUT"
+      },
+      {
+        "text": "Type scale2×",
+        "for": ":ro:scale-ratio",
+        "target": "INPUT"
+      },
+      {
+        "text": "Line height",
+        "for": ":ro:body-leading",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Body line height—",
+        "for": ":ro:body-leading-ratio",
+        "target": "INPUT"
+      },
+      {
+        "text": "Heading line height",
+        "for": ":ro:heading-leading",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Heading ratio—",
+        "for": ":ro:heading-leading-ratio",
+        "target": "INPUT"
+      },
+      {
+        "text": "Vertical profile",
+        "for": ":ro:vertical-profile",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Character coverage",
+        "for": ":ro:font-coverage",
+        "target": "BUTTON"
+      },
+      {
+        "text": "Additional text samples",
+        "for": ":ro:custom-samples",
+        "target": "TEXTAREA"
+      }
+    ],
+    "outside": {
+      "font": "serif",
+      "size": "37px"
+    }
+  },
+  "headingOptionBefore": "Theme default · 1.3×",
+  "portal": {
+    "className": "radix-themes light rt-PopperContent rt-SelectContent rt-r-size-2 rt-variant-solid rt-high-contrast typography-devtools-theme",
+    "font": "Inter, system-ui, sans-serif",
+    "size": "12px",
+    "box": {
+      "x": 31,
+      "y": 695,
+      "width": 304,
+      "height": 80,
+      "top": 695,
+      "right": 335,
+      "bottom": 775,
+      "left": 31
+    }
+  },
+  "referenceSwitch": {
+    "preset": {
+      "id": "one",
+      "title": "One",
+      "body": "Inter",
+      "heading": "Inter"
+    },
+    "body": "Inter",
+    "heading": "Inter",
+    "size": 16,
+    "ratio": 2,
+    "leading": 1.25,
+    "headingLeading": 1.3,
+    "profile": "regular",
+    "coverage": "basic-latin",
+    "customSamples": ""
+  },
+  "keyboard": {
+    "preset": {
+      "id": "two",
+      "title": "Two",
+      "body": "Work Sans",
+      "heading": "Josefin Sans"
+    },
+    "body": "Work Sans",
+    "heading": "Josefin Sans",
+    "size": 16,
+    "ratio": 2,
+    "leading": 1.25,
+    "headingLeading": 1.3,
+    "profile": "regular",
+    "coverage": "basic-latin",
+    "customSamples": ""
+  },
+  "reset": {
+    "values": [
+      {
+        "preset": {
+          "id": "one",
+          "title": "One",
+          "body": "Inter",
+          "heading": "Inter"
+        },
+        "body": "Inter",
+        "heading": "Inter",
+        "size": 16,
+        "ratio": 2,
+        "leading": "normal",
+        "headingLeading": 1.3,
+        "profile": "regular",
+        "coverage": "basic-latin",
+        "customSamples": ""
+      },
+      {
+        "preset": {
+          "id": "one",
+          "title": "One",
+          "body": "Inter",
+          "heading": "Inter"
+        },
+        "body": "Inter",
+        "heading": "Inter",
+        "size": 16,
+        "ratio": 2,
+        "leading": "normal",
+        "headingLeading": 1.3,
+        "profile": "regular",
+        "coverage": "basic-latin",
+        "customSamples": ""
+      },
+      {
+        "preset": {
+          "id": "one",
+          "title": "One",
+          "body": "Inter",
+          "heading": "Inter"
+        },
+        "body": "Inter",
+        "heading": "Inter",
+        "size": 16,
+        "ratio": 2,
+        "leading": "normal",
+        "headingLeading": "normal",
+        "profile": "regular",
+        "coverage": "basic-latin",
+        "customSamples": ""
+      },
+      {
+        "preset": {
+          "id": "one",
+          "title": "One",
+          "body": "Inter",
+          "heading": "Inter"
+        },
+        "body": "Inter",
+        "heading": "Inter",
+        "size": 16,
+        "ratio": 2,
+        "leading": "normal",
+        "headingLeading": "normal",
+        "profile": "regular",
+        "coverage": "basic-latin",
+        "customSamples": ""
+      }
+    ],
+    "submits": 0,
+    "changes": [
+      {
+        "index": 0,
+        "next": {
+          "preset": {
+            "id": "one",
+            "title": "One",
+            "body": "Inter",
+            "heading": "Inter"
+          },
+          "body": "Inter",
+          "heading": "Inter",
+          "size": 16,
+          "ratio": 2,
+          "leading": 1.25,
+          "headingLeading": 1.3,
+          "profile": "regular",
+          "coverage": "basic-latin",
+          "customSamples": ""
+        }
+      },
+      {
+        "index": 0,
+        "next": {
+          "preset": {
+            "id": "two",
+            "title": "Two",
+            "body": "Work Sans",
+            "heading": "Josefin Sans"
+          },
+          "body": "Work Sans",
+          "heading": "Josefin Sans",
+          "size": 16,
+          "ratio": 2,
+          "leading": 1.25,
+          "headingLeading": 1.3,
+          "profile": "regular",
+          "coverage": "basic-latin",
+          "customSamples": ""
+        }
+      },
+      {
+        "index": 0,
+        "next": {
+          "preset": {
+            "id": "one",
+            "title": "One",
+            "body": "Inter",
+            "heading": "Inter"
+          },
+          "body": "Inter",
+          "heading": "Inter",
+          "size": 16,
+          "ratio": 2,
+          "leading": "normal",
+          "headingLeading": 1.3,
+          "profile": "regular",
+          "coverage": "basic-latin",
+          "customSamples": ""
+        }
+      }
+    ]
+  },
+  "noThemeDisabled": true,
+  "noThemeSwitch": {
+    "preset": {
+      "id": "one",
+      "title": "One",
+      "body": "Inter",
+      "heading": "Inter"
+    },
+    "body": "Inter",
+    "heading": "Inter",
+    "size": 16,
+    "ratio": 2,
+    "leading": "normal",
+    "headingLeading": 1.3,
+    "profile": "regular",
+    "coverage": "basic-latin",
+    "customSamples": ""
+  },
+  "pending": "Make it yours\nReset\n\nOne set of controls. Every corner of the app.\n\nStart with a theme\nOne\nOne\nTwo\n\n01\nFont pairing\nBody & interface\nInter\nInter\nWork Sans\nJosefin Sans\nHeadings\nInter\nInter\nWork Sans\nJosefin Sans\n\nAll 3 families share the Inter size reference.\n\n02\nSize & rhythm\nFont size\n16px\nType scale\n2×\nLine height\nMatch Inter (measured)\nMatch Inter (measured)\nCustom ratio\n\nWaiting for compiled reference measurements.\n\nBody line height\n—\nHeading line height\nMatch Inter (measured)\nTheme default · 1.3×\nMatch Inter (measured)\nCustom ratio\n\nDefault: 1.3×. Match Inter uses measured normal spacing.\n\nHeading ratio\n—\n03\nExterior room\nVertical profile\nRegular\nCompact\nRegular\nExtended\n\nProtects ascenders and descenders. Font size and line height stay yours.\n\nCharacter coverage\nBasic Latin · no accents\nBasic Latin · no accents\nLatin-1 · includes accents\nAll delivered Latin characters\nSelected combining sequences\n\nChoose the text the profile should protect. Coverage changes diagnostics; size and spacing stay the same.\n\nAdditional text samples\nÅgyp\n\nShaded box: reserved room · Dotted line: baseline",
+  "unverifiedError": null,
+  "carets": [
+    {
+      "id": ":r0:theme-preset",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":r0:body-family",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":r0:heading-family",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":r0:body-leading",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":r0:heading-leading",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":r0:vertical-profile",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":r0:font-coverage",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":r8:theme-preset",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":r8:body-family",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":r8:heading-family",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":r8:body-leading",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":r8:heading-leading",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":r8:vertical-profile",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":r8:font-coverage",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":rg:theme-preset",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":rg:body-family",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":rg:heading-family",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":rg:body-leading",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":rg:heading-leading",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":rg:vertical-profile",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":rg:font-coverage",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":ro:theme-preset",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":ro:body-family",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":ro:heading-family",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":ro:body-leading",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":ro:heading-leading",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":ro:vertical-profile",
+      "rightRoom": 12,
+      "height": 32
+    },
+    {
+      "id": ":ro:font-coverage",
+      "rightRoom": 12,
+      "height": 32
+    }
+  ],
+  "availability": [
+    {
+      "id": "panel-0",
+      "selectors": [
+        {
+          "id": ":r0:body-leading",
+          "disabled": false,
+          "text": "Match Inter (measured)"
+        },
+        {
+          "id": ":r0:heading-leading",
+          "disabled": false,
+          "text": "Theme default · 1.3×"
+        }
+      ],
+      "outputs": [
+        {
+          "id": ":r0:body-leading-ratio",
+          "text": "1.25×"
+        },
+        {
+          "id": ":r0:heading-leading-ratio",
+          "text": "1.3×"
+        }
+      ],
+      "diagram": [
+        {
+          "inlineMetric": "ex-height",
+          "computedMetric": "ex-height",
+          "normalRatio": "0.5458984375",
+          "fontSizeAdjust": "0.545898"
+        }
+      ]
+    },
+    {
+      "id": "panel-1",
+      "selectors": [
+        {
+          "id": ":r8:body-leading",
+          "disabled": true,
+          "text": "Match Inter (measured)"
+        },
+        {
+          "id": ":r8:heading-leading",
+          "disabled": true,
+          "text": "Theme default · 1.3×"
+        }
+      ],
+      "outputs": [
+        {
+          "id": ":r8:body-leading-ratio",
+          "text": "—"
+        },
+        {
+          "id": ":r8:heading-leading-ratio",
+          "text": "1.3×"
+        }
+      ],
+      "diagram": [
+        {
+          "inlineMetric": "",
+          "computedMetric": "",
+          "normalRatio": "",
+          "fontSizeAdjust": "0.545898"
+        }
+      ]
+    },
+    {
+      "id": "panel-2",
+      "selectors": [
+        {
+          "id": ":rg:body-leading",
+          "disabled": true,
+          "text": "Match Inter (measured)"
+        },
+        {
+          "id": ":rg:heading-leading",
+          "disabled": true,
+          "text": "Match Inter (measured)"
+        }
+      ],
+      "outputs": [
+        {
+          "id": ":rg:body-leading-ratio",
+          "text": "—"
+        },
+        {
+          "id": ":rg:heading-leading-ratio",
+          "text": "—"
+        }
+      ],
+      "diagram": [
+        {
+          "inlineMetric": "ex-height",
+          "computedMetric": "ex-height",
+          "normalRatio": "0.5458984375",
+          "fontSizeAdjust": "0.545898"
+        }
+      ]
+    },
+    {
+      "id": "panel-3",
+      "selectors": [
+        {
+          "id": ":ro:body-leading",
+          "disabled": true,
+          "text": "Match Inter (measured)"
+        },
+        {
+          "id": ":ro:heading-leading",
+          "disabled": true,
+          "text": "Match Inter (measured)"
+        }
+      ],
+      "outputs": [
+        {
+          "id": ":ro:body-leading-ratio",
+          "text": "—"
+        },
+        {
+          "id": ":ro:heading-leading-ratio",
+          "text": "—"
+        }
+      ],
+      "diagram": [
+        {
+          "inlineMetric": "ex-height",
+          "computedMetric": "ex-height",
+          "normalRatio": "0.5458984375",
+          "fontSizeAdjust": "0.545898"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "assertions": "passed"
+}

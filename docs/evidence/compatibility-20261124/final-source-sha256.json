@@ -1,0 +1,8 @@
+{
+  "scripts/receiving-snapshot.cjs": "040ea3de4e7631f8b76fabce2d840c3aeee00e08b85e2acc73dadacf7f502188",
+  "oracles/portable-platform.cjs": "a2ffc38043d441419bb82f237db0c2d510724ccdc2b79dbcffb08a5dcf28ff32",
+  "oracles/browser-launch.ts": "e5465b1692c609eb9abd08a6ce5079ed248660bf60b025b7e0106942861f2930",
+  "oracles/browser-launch.oracle.test.ts": "8a6bad003f4439ac16575bcfdfd47ebf4a53d3204bc83c8ba40c88dcc7718c96",
+  "oracles/caret-capture.ts": "0e1ec89c59a43f725de95d61f8e99af5b237d55a2a007270034a4270d0c52b05",
+  "oracles/demo-editor-paint.oracle.test.ts": "b1d9f4af0c38b9f9d0004160a18391c997f553bfb71372d440093d0d6b29dafb"
+}

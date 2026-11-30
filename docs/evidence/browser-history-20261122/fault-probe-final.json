@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "schedule": {
+        "primary": 0,
+        "cleanup": 0
+      },
+      "passed": true,
+      "pageClose": 1,
+      "browserClose": 1,
+      "launch": 1
+    },
+    {
+      "schedule": {
+        "primary": 0,
+        "cleanup": 1
+      },
+      "passed": true,
+      "message": "cleanup",
+      "pageClose": 1,
+      "browserClose": 1,
+      "launch": 1
+    },
+    {
+      "schedule": {
+        "primary": 1,
+        "cleanup": 0
+      },
+      "passed": true,
+      "message": "primary",
+      "pageClose": 1,
+      "browserClose": 1,
+      "launch": 1
+    },
+    {
+      "schedule": {
+        "primary": 1,
+        "cleanup": 1
+      },
+      "passed": true,
+      "message": "Rendering and cleanup failed",
+      "cause": "primary",
+      "errors": [
+        "primary",
+        "cleanup"
+      ],
+      "pageClose": 1,
+      "browserClose": 1,
+      "launch": 1
+    },
+    {
+      "schedule": {
+        "screenshot": 1,
+        "cleanup": 1
+      },
+      "passed": true,
+      "message": "Rendering and cleanup failed",
+      "cause": "screenshot",
+      "errors": [
+        "screenshot",
+        "cleanup"
+      ],
+      "pageClose": 1,
+      "browserClose": 1,
+      "launch": 1
+    },
+    {
+      "schedule": "setup-launch",
+      "passed": true,
+      "preserved": true,
+      "retried": true,
+      "pageClose": 1,
+      "browserClose": 1,
+      "launch": 2
+    },
+    {
+      "schedule": "setup-content",
+      "passed": true,
+      "preserved": true,
+      "retried": true,
+      "pageClose": 2,
+      "browserClose": 1,
+      "launch": 1
+    },
+    {
+      "schedule": "setup-fonts",
+      "passed": true,
+      "preserved": true,
+      "retried": true,
+      "pageClose": 2,
+      "browserClose": 1,
+      "launch": 1
+    },
+    {
+      "schedule": "setup-fonts-cleanup-fails",
+      "passed": true,
+      "preserved": true,
+      "retried": true,
+      "pageClose": 2,
+      "browserClose": 1,
+      "launch": 1
+    },
+    {
+      "schedule": "geometry.oracle.test.ts-host",
+      "passed": true,
+      "caught": "HOST_FAILURE",
+      "observed": []
+    },
+    {
+      "schedule": "geometry.oracle.test.ts-product",
+      "passed": true,
+      "observed": [
+        {
+          "checkpoint": "layout",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "schedule": "geometry.oracle.test.ts-product",
+      "passed": true,
+      "observed": [
+        {
+          "checkpoint": "layout",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "schedule": "theme-style.oracle.test.ts-host",
+      "passed": true,
+      "caught": "HOST_FAILURE",
+      "observed": []
+    },
+    {
+      "schedule": "theme-style.oracle.test.ts-product",
+      "passed": true,
+      "observed": [
+        {
+          "checkpoint": "rendered",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "schedule": "theme-style.oracle.test.ts-product",
+      "passed": true,
+      "observed": [
+        {
+          "checkpoint": "rendered",
+          "ok": false
+        }
+      ]
+    }
+  ]
+}

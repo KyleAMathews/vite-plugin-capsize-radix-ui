@@ -1,0 +1,58 @@
+{
+  "difference": {
+    "ink": 1631,
+    "missing": 3,
+    "changed": 3
+  },
+  "original": 29.921875,
+  "positive": false,
+  "state": {
+    "preset": {
+      "id": "workday",
+      "title": "Workday",
+      "description": "A familiar place to start.",
+      "body": "Inter",
+      "heading": "Inter",
+      "color": "tomato"
+    },
+    "body": "Josefin Sans",
+    "heading": "Josefin Sans",
+    "size": 18.5,
+    "ratio": 2,
+    "leading": "normal",
+    "headingLeading": "normal",
+    "profile": "extended",
+    "coverage": "basic-latin",
+    "customSamples": ""
+  },
+  "geometry": {
+    "outer": {
+      "x": 57,
+      "y": 145.03125,
+      "width": 610,
+      "height": 29.921875,
+      "top": 145.03125,
+      "right": 667,
+      "bottom": 174.953125,
+      "left": 57
+    },
+    "children": [
+      {
+        "tag": "SPAN",
+        "className": "type-control-label",
+        "rect": {
+          "x": 232.90625,
+          "y": 132.875,
+          "width": 258.1875,
+          "height": 44.8125,
+          "top": 132.875,
+          "right": 491.09375,
+          "bottom": 177.6875,
+          "left": 232.90625
+        },
+        "lineHeight": "18.822859px",
+        "fontSize": "22.760469px"
+      }
+    ]
+  }
+}

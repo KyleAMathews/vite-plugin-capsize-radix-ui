@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-23",
+  "oraclesPin": "6d05f05",
+  "typecheck": {
+    "command": "pnpm --config.verify-deps-before-run=false exec tsc --project oracles/font-rendering.tsconfig.json",
+    "exitCode": 0
+  },
+  "lint": {
+    "command": "pnpm --config.verify-deps-before-run=false exec eslint oracles/font-rendering*.ts oracles/normalization-premise.oracle.test.ts",
+    "exitCode": 0
+  },
+  "currentSourceMatchesReviewedSnapshot": true,
+  "productionEdited": false,
+  "assetOrStudyEdited": false,
+  "scope": "Oracle repair only; original product rendering remains RED."
+}

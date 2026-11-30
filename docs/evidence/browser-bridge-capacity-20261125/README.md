@@ -1,0 +1,11 @@
+# Browser mutation transport capacity — November 25, 2026
+
+The internal browser-to-Node oracle transport now accepts an explicitly configured bounded request capacity. Its default remains64KiB; the native sx receiver selects1MiB, within a validated16MiBmaximum. The exact167,278byte CSS request exceeds the default and fits the configured receiver. Accepted UTF-8 is decoded losslessly across observed split chunks; overflow drains and returns a structured413transport RangeError without dispatching the Node runtime.
+
+The original registered HTTP option/admission tests reject the old helper; final43/43 pass in plain receiving and with the actual framework runtime. An authored string-corruption fault rejects at the registered HTTP comparison. The actual instrumented native sx baseline completes19live frames with no acquisition/product/sensing/cleanup errors and reaches the intended physical-size violation (15.427px versus requested11px). A separate low-cap control records the original cause, sticky server/client errors and zero dispatch. No production typography or sizing law changed in this harness slice.
+
+Native receiving compiles actual packet/theme inputs at two authored recipe revisions per fresh history and retains all19renders, widths, requests and removals. Diagnostic calls/requests are summarized in registered traces; exact RPC values are unchanged and a separate raw audit remains. Original oversized diagnostics and serialization failures are preserved without false typography credit. Callback execution counts and CSS byte/format choices are not product promises.
+
+Independent review accepts this bounded repair. The separate browser-bootstrap encode(undefined)generated key remains open; Node wire tests do not claim to close a browser encoder gap. No whole-bridge audit, native source-fault kill, broader platform certificate or release follows. See the readable review, summary and hash manifest. The reviewed source snapshots intentionally precede later first-checkpoint histories and native sx production edits; their exact hashes identify this receiving checkpoint.
+
+All raw reports, unsuccessful attempts, commands, controls and exact audits are in raw-evidence.tar.gz. Local review ledgers are excluded. Source is uncommitted atop f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856; source/record hashes bind the actual dirty checkpoint.

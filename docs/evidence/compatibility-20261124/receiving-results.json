@@ -1,0 +1,735 @@
+{
+  "macos-caret": {
+    "passed": 32,
+    "failed": 0,
+    "success": true,
+    "reportSha256": "448416aaf85d7499cc3f265f5d792581b9d1e0336c9a214d2b5d2ff9e4bbd82e",
+    "checks": [
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility reach",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility calibration: native caret deliberately hidden in browser",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility calibration: caret absent",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility determinism",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility reach",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility calibration: native caret deliberately hidden in browser",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility calibration: caret absent",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility determinism",
+        "status": "passed"
+      }
+    ]
+  },
+  "linux-caret": {
+    "passed": 32,
+    "failed": 0,
+    "success": true,
+    "reportSha256": "714eaae927dd1c67a5a6afaca378b4690e1c4cec97e40ba777d1b2f12b7b65f1",
+    "checks": [
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility reach",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility calibration: native caret deliberately hidden in browser",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility calibration: caret absent",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-caret-visibility determinism",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility reach",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility calibration: native caret deliberately hidden in browser",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility calibration: caret absent",
+        "status": "passed"
+      },
+      {
+        "name": "demo-shadcn-editor-caret-visibility determinism",
+        "status": "passed"
+      }
+    ]
+  },
+  "linux-base-ui-paint": {
+    "passed": 92,
+    "failed": 0,
+    "success": true,
+    "reportSha256": "489ab4abae3cfe314692e577027646bf90f04ffef0efcc821e0a755ddb3118a5",
+    "checks": [
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"source-serif-4\",\"family\":\"Source Serif 4\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"source-serif-4\",\"family\":\"Source Serif 4\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"source-sans-3\",\"family\":\"Source Sans 3\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"source-sans-3\",\"family\":\"Source Sans 3\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"rosario\",\"family\":\"Rosario\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"rosario\",\"family\":\"Rosario\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"crimson-text\",\"family\":\"Crimson Text\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"crimson-text\",\"family\":\"Crimson Text\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"crimson-pro\",\"family\":\"Crimson Pro\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"crimson-pro\",\"family\":\"Crimson Pro\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"montserrat\",\"family\":\"Montserrat\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"montserrat\",\"family\":\"Montserrat\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"arvo\",\"family\":\"Arvo\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"arvo\",\"family\":\"Arvo\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"alegreya\",\"family\":\"Alegreya\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"alegreya\",\"family\":\"Alegreya\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"alegreya-sans\",\"family\":\"Alegreya Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"alegreya-sans\",\"family\":\"Alegreya Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"playfair-display\",\"family\":\"Playfair Display\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"playfair-display\",\"family\":\"Playfair Display\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"fira-sans\",\"family\":\"Fira Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"fira-sans\",\"family\":\"Fira Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"quattrocento-sans\",\"family\":\"Quattrocento Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"quattrocento-sans\",\"family\":\"Quattrocento Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"libre-baskerville\",\"family\":\"Libre Baskerville\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"libre-baskerville\",\"family\":\"Libre Baskerville\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"raleway\",\"family\":\"Raleway\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"raleway\",\"family\":\"Raleway\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"lato\",\"family\":\"Lato\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"lato\",\"family\":\"Lato\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"pt-sans\",\"family\":\"PT Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"pt-sans\",\"family\":\"PT Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"oswald\",\"family\":\"Oswald\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"oswald\",\"family\":\"Oswald\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"merriweather\",\"family\":\"Merriweather\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"merriweather\",\"family\":\"Merriweather\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"merriweather-sans\",\"family\":\"Merriweather Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"merriweather-sans\",\"family\":\"Merriweather Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"source-code-pro\",\"family\":\"Source Code Pro\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"source-code-pro\",\"family\":\"Source Code Pro\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"instrument-serif\",\"family\":\"Instrument Serif\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"instrument-serif\",\"family\":\"Instrument Serif\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"instrument-sans\",\"family\":\"Instrument Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"instrument-sans\",\"family\":\"Instrument Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"dm-serif-display\",\"family\":\"DM Serif Display\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"dm-serif-display\",\"family\":\"DM Serif Display\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"dm-sans\",\"family\":\"DM Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"dm-sans\",\"family\":\"DM Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"fraunces\",\"family\":\"Fraunces\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"fraunces\",\"family\":\"Fraunces\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"plus-jakarta-sans\",\"family\":\"Plus Jakarta Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"plus-jakarta-sans\",\"family\":\"Plus Jakarta Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"space-grotesk\",\"family\":\"Space Grotesk\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"space-grotesk\",\"family\":\"Space Grotesk\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"space-mono\",\"family\":\"Space Mono\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"space-mono\",\"family\":\"Space Mono\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"newsreader\",\"family\":\"Newsreader\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"newsreader\",\"family\":\"Newsreader\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"figtree\",\"family\":\"Figtree\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"figtree\",\"family\":\"Figtree\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"bodoni-moda\",\"family\":\"Bodoni Moda\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"bodoni-moda\",\"family\":\"Bodoni Moda\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"outfit\",\"family\":\"Outfit\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"outfit\",\"family\":\"Outfit\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"manrope\",\"family\":\"Manrope\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"manrope\",\"family\":\"Manrope\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"atkinson-hyperlegible\",\"family\":\"Atkinson Hyperlegible\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"atkinson-hyperlegible\",\"family\":\"Atkinson Hyperlegible\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"literata\",\"family\":\"Literata\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"literata\",\"family\":\"Literata\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint {\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint reach",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint calibration: context corrupted",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint calibration: viewport corrupted",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint calibration: remote-ink corrupted",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint calibration: internal ink missing",
+        "status": "passed"
+      },
+      {
+        "name": "demo-base-ui-editor-paint determinism",
+        "status": "passed"
+      }
+    ]
+  },
+  "linux-platform": {
+    "os": {
+      "platform": "linux",
+      "architecture": "arm64",
+      "release": "7.0.14-linuxkit",
+      "version": "#1 SMP PREEMPT Tue Nov 10 17:08:40 UTC 2026",
+      "node": "v26.13.0",
+      "runner": {
+        "RUNNER_OS": null,
+        "RUNNER_ARCH": null,
+        "ImageOS": null,
+        "ImageVersion": null
+      },
+      "displayScaling": null
+    },
+    "browser": {
+      "engine": "firefox",
+      "executableSha256": "d075ee9793db4ae00fe5969a04229f830aea76f6d96eeaaddf5ee5b42cad197c",
+      "playwright": "1.62.1",
+      "oraclePin": "https://pkg.pr.new/TanStack/oracles/@tanstack/oracles@6d05f05",
+      "version": "157.0"
+    },
+    "fontInventory": {
+      "sha256": "adb4c14b0fc6ccb91d99926f0f42e13d5aa309c761b75ab0171ad4a31bc963d8",
+      "expectedFaces": 102,
+      "actualFaces": 102,
+      "exactMatch": true
+    },
+    "probe": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0",
+      "viewport": {
+        "width": 1000,
+        "height": 1200
+      },
+      "dpr": 1,
+      "visualViewportScale": 1,
+      "capabilities": {
+        "scope": true,
+        "capAdjustment": true,
+        "textBox": true
+      },
+      "fontLoading": {
+        "context": "empty capability probe; receiving fixture loads supplied faces separately",
+        "status": "loaded"
+      }
+    },
+    "fixtureManifest": {
+      "sha256": "8468fddd5f71d389d9bba4a6c0f01b742bd42b5289e0226f9da2e685d812795c"
+    },
+    "status": "premises-recorded"
+  },
+  "actual-source-fault": {
+    "failed": 1,
+    "failures": [
+      {
+        "name": "demo-base-ui-editor-caret-visibility {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+        "message": "OracleViolation: demo-base-ui-editor-caret-visibility violated at checkpoint \"caret\" (law: caret visibility).\nLaw: For every tested focused empty base-ui editor, its native caret remains visibly painted both with and without placeholder text.\nDifference: {\"carets\":[{\"placeholder\":false,\"visible\":false,\"premises\":true},{\"placeholder\":true,\"visible\":false,\"premises\":true}],\"errors\":[]}\nHistory: {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}\nAuthority: Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-22/24: retain native editing and caret while protecting controls.\nKnown limits: Four400normal static families at18.5px/normal/compact; actual specimen/search paths,DPR1. No custom caret height or shape promise. A screenshot instrument must pass the ordinary-native-input positive control before a failed capture is attributed to production.\nRerun: -t '^demo-base-ui-editor-caret-visibility(?: | > )\\{.font.:.josefin-sans.,.family.:.Josefin Sans.,.field.:.specimen.,.size.:18\\.5,.leading.:.normal.,.profile.:.compact.\\}$'"
+      }
+    ],
+    "automaticMutationTransport": "not-observed; remains an open external-build framework/harness gap"
+  },
+  "launcher-gap-audit": {
+    "mutants": 36,
+    "killed": 33,
+    "open": [
+      {
+        "key": "oracles/browser-launch.ts#receivingBrowserChoice:value-undefined:throw Error ( `Unsupported receiving engine: ${ requested } `)",
+        "outcome": "survived",
+        "original": "Error(`Unsupported receiving engine: ${requested}`)",
+        "replacement": "undefined"
+      },
+      {
+        "key": "oracles/browser-launch.ts#receivingBrowserChoice:value-undefined:throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)",
+        "outcome": "survived",
+        "original": "Error(`Unsupported receiving product ${channel} for ${engine}`)",
+        "replacement": "undefined"
+      },
+      {
+        "key": "oracles/browser-launch.ts#receivingBrowserChoice:value-undefined:throw Error ( `Choose a receiving executable or product channel, not both` )",
+        "outcome": "survived",
+        "original": "Error(`Choose a receiving executable or product channel, not both`)",
+        "replacement": "undefined"
+      }
+    ]
+  }
+}

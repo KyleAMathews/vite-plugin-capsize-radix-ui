@@ -1,0 +1,1488 @@
+{
+  "schema": 1,
+  "archive": "records.tar.gz",
+  "archiveSHA256": "fc0fbb52c353a91293aff86d009c04656534547f8cab1467109068b63ef5e29b",
+  "archiveBytes": 165757,
+  "source": {
+    "oracles/partial-font-refresh-driver.ts": "76da302a58e57ed0c297ad91c6104abaa7aa90bd0dcb1abcbf7754f3c162fd25",
+    "oracles/partial-font-driver-fidelity.oracle.test.ts": "c30616ec9779361862cb189bff817e025415dd4b60f1d11717d3eb16bbc93c75",
+    "oracles/partial-font-refresh-model.ts": "aa85e79c62923d6f7956ad4f83f158e3c981f0dd8aa5806bbdb4e579e7214ae3",
+    "src/typography/native-inputs.ts": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50",
+    "oracles/mutants/partial-font-driver-fidelity/bridge-filename-collision.json": "b7f3c7ac3e6fce06c74a70b7442499c6e0bdc1cc671aa96f0b04ed4b78280748",
+    "oracles/mutants/partial-font-driver-fidelity/context-without-entry-snapshot.json": "cc961ea0b259a534df8d23d1d0f21571e4c0ef224af4a811b2aee013cd90163d",
+    "oracles/mutants/partial-font-driver-fidelity/font-filename-collision.json": "94e18f83d7c8ac85aebb8fe66c8e3eb7e7c9cbb2eb869c0123b6bed0e62aa618",
+    "oracles/mutants/partial-font-driver-fidelity/history-without-entry-snapshot.json": "d2462976119865523c7f90eb4a8ac007c2260cce821e5fc0ca46a59cc12de9ce",
+    "oracles/mutants/partial-font-driver-fidelity/malformed-error-value.json": "6de551f2f33be7680525e9032b36ec7284d091c634c5f0b24d25d99551ae812e",
+    "oracles/mutants/partial-font-driver-fidelity/malformed-font-record.json": "0c7fde83022d3ca6385cfec3f5efaab48f23e92802accb96a593ffc94bbc8ce2",
+    "oracles/mutants/partial-font-driver-fidelity/original-receipt-masking.json": "61c6af2294a0fc20eddb1497ad903c5ea6dcbac9632571b4e78ed900c48f5f78",
+    "oracles/mutants/partial-font-driver-fidelity/shared-context-provenance.json": "9d2402d72f5c64747b627b5e1cf459c70196896b40c0990fa7fb88973ff416e6",
+    "oracles/mutants/partial-font-driver-fidelity/wrong-source-fingerprint.json": "b568b835b59983e7eb884e818062ec10f917c3ff60394b4297fd1aef5516dee0"
+  },
+  "members": [
+    {
+      "file": "records/active-gaps/results.json",
+      "bytes": 2682,
+      "sha256": "17c3ee7f495d1d56d195bf3387df295c65b2a49837f76afe83b5f8bc31577ec4"
+    },
+    {
+      "file": "records/active-gaps/results.jsonl",
+      "bytes": 1217,
+      "sha256": "bc19f6458d74947764fd8d7ee4a35b68a881d120a336c3d78ebc89ab4577fd6a"
+    },
+    {
+      "file": "records/active-gaps/state.json",
+      "bytes": 968,
+      "sha256": "490095decf2eb94cdf78c38bf7eefb52125999bb92aeea5fd1e167c4a759a1dc"
+    },
+    {
+      "file": "records/active-gaps/stream.log",
+      "bytes": 650,
+      "sha256": "0864aaaf0d54c7882251decdebcbf8c55487fd4c1dbc50da673de33654b8526f"
+    },
+    {
+      "file": "records/active-gaps/summary.md",
+      "bytes": 1388,
+      "sha256": "0f7659c4f6471a765026dd20e24aae6527daf8ee187378472948cc519ce57847"
+    },
+    {
+      "file": "records/active-receipts/04d55dd6-d241-4855-83bb-9133149d19aa-bridge.json",
+      "bytes": 121362,
+      "sha256": "bf120d1a04ad7524270bc403da6de5ea0af04613310d9d0f7e7038a8fd9900f6"
+    },
+    {
+      "file": "records/active-receipts/04d55dd6-d241-4855-83bb-9133149d19aa-font.json",
+      "bytes": 8395,
+      "sha256": "06a6d19bc1a59bc0c20c278d133ae19fa0b9d20cb0fc5aaee73fe7c65348f1e6"
+    },
+    {
+      "file": "records/active-receipts/2fe29283-44a8-4ceb-81f8-37b11f18c2d7-bridge.json",
+      "bytes": 148805,
+      "sha256": "67f17e1515ba4a38888baf4fb5bee0788a94c48201030ff1ffff2ae60a450daf"
+    },
+    {
+      "file": "records/active-receipts/2fe29283-44a8-4ceb-81f8-37b11f18c2d7-font.json",
+      "bytes": 8930,
+      "sha256": "e782eaba615f5ae5d1ca017d01f2cb90a42943e85348744ecc5211a421f44227"
+    },
+    {
+      "file": "records/active-receipts/41fc2817-41cc-4d99-9bc6-e0f105062892-bridge.json",
+      "bytes": 162268,
+      "sha256": "87246cf027ef50a2e6d11d972345e20961052ef3f4bdb7f4ce480602f1e1dd30"
+    },
+    {
+      "file": "records/active-receipts/41fc2817-41cc-4d99-9bc6-e0f105062892-font.json",
+      "bytes": 8549,
+      "sha256": "889a9dd02194730239545642fbdc23062bfe25f2832ad76dec3056b1e0001491"
+    },
+    {
+      "file": "records/active-receipts/9702d77d-dfa9-4176-848f-c1546f3f822c-bridge.json",
+      "bytes": 133219,
+      "sha256": "29dca861012b6f5d56aebdff20abf3400db4b87c7400fbf0c3974f1c8ede1865"
+    },
+    {
+      "file": "records/active-receipts/9702d77d-dfa9-4176-848f-c1546f3f822c-font.json",
+      "bytes": 8395,
+      "sha256": "3a729b5d5f697d13f96d7be30442fa97729214a16b6e5581cf4fbd352960223c"
+    },
+    {
+      "file": "records/active-receipts/a5bef874-7391-40f0-8b3e-532eb72697c5-bridge.json",
+      "bytes": 118886,
+      "sha256": "92a3e024b7312085349a9f7976d08c63ee3c1dfc122bb9e1894c56f345e6fa48"
+    },
+    {
+      "file": "records/active-receipts/a5bef874-7391-40f0-8b3e-532eb72697c5-font.json",
+      "bytes": 8826,
+      "sha256": "b4c53ea4cc9b953b70a0b1918c0b60aa02038703e3341b209a98d810186fb433"
+    },
+    {
+      "file": "records/active-receipts/c6bb4ae7-1636-4538-b004-65c34f700e18-bridge.json",
+      "bytes": 151478,
+      "sha256": "c352001d9faece311900d371939dcb9ac32d5d554014aa2094009a920a17a336"
+    },
+    {
+      "file": "records/active-receipts/c6bb4ae7-1636-4538-b004-65c34f700e18-font.json",
+      "bytes": 8930,
+      "sha256": "253e655c9e1cb9d0d7498a1df2645f205945ff147fa54e536f969159a8bd3230"
+    },
+    {
+      "file": "records/active-receipts/ec668fbd-fa71-466d-b082-1a9bcc2bf53a-bridge.json",
+      "bytes": 118886,
+      "sha256": "66c62d62db33df4e0786b12f1bb7ce8b9e07cf20d7b2bb54431ca299a63ec4d8"
+    },
+    {
+      "file": "records/active-receipts/ec668fbd-fa71-466d-b082-1a9bcc2bf53a-font.json",
+      "bytes": 8826,
+      "sha256": "cf2364aeb25c8cac40c922e2d58678d8c4a7de595a20a91e08cb5df56047029d"
+    },
+    {
+      "file": "records/active-receipts/fd20355d-7c3e-45ee-a296-720ec38971db-bridge.json",
+      "bytes": 162268,
+      "sha256": "1340b4f87ee2b7fd64609cf351d8191d6b33e0b8aeee12357c2403f3a117366a"
+    },
+    {
+      "file": "records/active-receipts/fd20355d-7c3e-45ee-a296-720ec38971db-font.json",
+      "bytes": 8549,
+      "sha256": "2534de6d54b5e718d3c4d53e82696d29738441f3b1d292c40aa64c31bb8bd48e"
+    },
+    {
+      "file": "records/before-fidelity.json",
+      "bytes": 25458,
+      "sha256": "a7a423f04a56ef39539b36b561f53e06afcbfbe831398d202f1549362a137394"
+    },
+    {
+      "file": "records/before-review-fix/oracles/partial-font-driver-fidelity.oracle.test.ts",
+      "bytes": 21680,
+      "sha256": "d130c7cf791cd0262337b22cd7740b34728fb086847594ac338f51331b69d61b"
+    },
+    {
+      "file": "records/before-review-fix/oracles/partial-font-refresh-driver.ts",
+      "bytes": 20476,
+      "sha256": "76da302a58e57ed0c297ad91c6104abaa7aa90bd0dcb1abcbf7754f3c162fd25"
+    },
+    {
+      "file": "records/before-sha256.json",
+      "bytes": 745,
+      "sha256": "dc6f1960156455e672503774443cc5788d38cb7af7e7e27113aba93e171e3f85"
+    },
+    {
+      "file": "records/before/oracles/mutants/partial-font-driver-fidelity/original-receipt-masking.json",
+      "bytes": 33986,
+      "sha256": "9baea92c1c19c4260e8d27b3438d040c85696f53a023455329c78968a3552061"
+    },
+    {
+      "file": "records/before/oracles/partial-font-driver-fidelity.oracle.test.ts",
+      "bytes": 9515,
+      "sha256": "39b987da0852bec05fcfa94cac19c9fb472c6161dd8821dcd88c1639bcf0380f"
+    },
+    {
+      "file": "records/before/oracles/partial-font-driver-fidelity.vitest.config.ts",
+      "bytes": 310,
+      "sha256": "cfeb0eb981fc35cfbb139fde401cb0dca79035c4f3d75139404505c3d43035af"
+    },
+    {
+      "file": "records/before/oracles/partial-font-refresh-driver.ts",
+      "bytes": 20055,
+      "sha256": "0e03f53e269bd4db7456be7382981cf11951312c8c3506c5ae91625543dac364"
+    },
+    {
+      "file": "records/before/oracles/partial-font-refresh-model.ts",
+      "bytes": 905,
+      "sha256": "aa85e79c62923d6f7956ad4f83f158e3c981f0dd8aa5806bbdb4e579e7214ae3"
+    },
+    {
+      "file": "records/before/oracles/partial-font-refresh.vitest.config.ts",
+      "bytes": 372,
+      "sha256": "885f73eedbf2d1171b22b3f448413be3d8725e06dcc3c4274723e711b93fbb98"
+    },
+    {
+      "file": "records/browser-all.json",
+      "bytes": 20080,
+      "sha256": "2a9c2a6819efdfdb09cd62036036d8d73edd7abc33149d6b312c7e6bde223ad8"
+    },
+    {
+      "file": "records/browser-all.log",
+      "bytes": 9721,
+      "sha256": "1f32523c460e9530e2848ed917f4f8d6323f3532acd1e4c41880f92c0ef6cd81"
+    },
+    {
+      "file": "records/browser-all/01e4d53e-0876-43d8-813d-453e49cd4dc3-bridge.json",
+      "bytes": 713,
+      "sha256": "ab2242e1dff3dea037d3e3ae98bd650f55eea3f5c9a78963dbe3629f4a740779"
+    },
+    {
+      "file": "records/browser-all/01e4d53e-0876-43d8-813d-453e49cd4dc3-font.json",
+      "bytes": 9834,
+      "sha256": "28009d896c270ebe020f5d852e4377fbc17d0f895bdfb92dcdf50668c248d5ac"
+    },
+    {
+      "file": "records/browser-all/02a65cb2-db8c-4523-82a0-aeb7ca7d1bda-bridge.json",
+      "bytes": 713,
+      "sha256": "50c7a95c9d4d17f19850531d58cf98f32fa426f489ce5b05ea4b87c7e42b8dcb"
+    },
+    {
+      "file": "records/browser-all/02a65cb2-db8c-4523-82a0-aeb7ca7d1bda-font.json",
+      "bytes": 9834,
+      "sha256": "a3cea0ce45222bb9945a42a89e47b360d59b54a364a6876418e4d933c4c74dfa"
+    },
+    {
+      "file": "records/browser-all/05fe464d-ef96-4052-bfbd-c8e358aa19c4-bridge.json",
+      "bytes": 751,
+      "sha256": "1ec9a8e2452f3fc4c80da875a3583d89f22736cbcbf0b836ac4042fb5a1eb0e4"
+    },
+    {
+      "file": "records/browser-all/05fe464d-ef96-4052-bfbd-c8e358aa19c4-font.json",
+      "bytes": 9948,
+      "sha256": "1890f065b78aae2d187b3010a38f8c8701495ea9ebd50cefeb20c3fcbe4ca1b6"
+    },
+    {
+      "file": "records/browser-all/0678d7eb-daf4-4a0e-bdd5-6daa03c8aa62-bridge.json",
+      "bytes": 755,
+      "sha256": "2c03d6316e47bdf6c8b3fcb1f5978a4d1e44f437d42d84dd1d7f834c0b05661f"
+    },
+    {
+      "file": "records/browser-all/0678d7eb-daf4-4a0e-bdd5-6daa03c8aa62-font.json",
+      "bytes": 9952,
+      "sha256": "37fc1a73d6a63a5583b0c68312f5bf260a561cf77009f19a86509bcf3b760697"
+    },
+    {
+      "file": "records/browser-all/06dec49e-c8be-4337-8bfe-6838969f210f-bridge.json",
+      "bytes": 748,
+      "sha256": "389c12de13b967a571324d3e8964b01f7734b0f6241338b52c6e28410a572288"
+    },
+    {
+      "file": "records/browser-all/06dec49e-c8be-4337-8bfe-6838969f210f-font.json",
+      "bytes": 9945,
+      "sha256": "96603736b412ca0258c94b39f521e3eb9d38c6d62445246368ac445721a55619"
+    },
+    {
+      "file": "records/browser-all/07a7ab9a-4d84-4a12-b5b9-e72d2cca56de-bridge.json",
+      "bytes": 751,
+      "sha256": "f11c2d2f670e6e6d1928dc7b9086e23ddb116585e3af07cd8b46992c8adc22d2"
+    },
+    {
+      "file": "records/browser-all/07a7ab9a-4d84-4a12-b5b9-e72d2cca56de-font.json",
+      "bytes": 8133,
+      "sha256": "020ef832f057a41127ebb3e24b9ed5f1a752e79f6d8200d93019c26cf3f0f629"
+    },
+    {
+      "file": "records/browser-all/090f65a5-3fee-4962-a1ee-bf3f49847459-bridge.json",
+      "bytes": 742,
+      "sha256": "14d62f8a2b79880b25f17eeaae8857dff0e7e88663efeff9d61a92cce94d9395"
+    },
+    {
+      "file": "records/browser-all/090f65a5-3fee-4962-a1ee-bf3f49847459-font.json",
+      "bytes": 8124,
+      "sha256": "2c3c551dbe677091795d422565b5d47b1d51344ae75e5ea32cd7ced5da9a7e94"
+    },
+    {
+      "file": "records/browser-all/0c2b607f-21e7-4ea0-be3d-9eda5ae2b781-bridge.json",
+      "bytes": 734,
+      "sha256": "21629b18e3a97828fce7db669a2c0d5708890625a545a9e43c710376ea248ac2"
+    },
+    {
+      "file": "records/browser-all/0c2b607f-21e7-4ea0-be3d-9eda5ae2b781-font.json",
+      "bytes": 8377,
+      "sha256": "344952b82886d472ea22d2d60bb8c3c8a855f86c73d4618d7c6acb4f7c087e23"
+    },
+    {
+      "file": "records/browser-all/0d68ee04-75b3-428c-9f22-f9aa44553978-bridge.json",
+      "bytes": 742,
+      "sha256": "e99f2965b4c080fd44752ffd0142f3194978e86c40bfddd525aeaf8eece5fc4c"
+    },
+    {
+      "file": "records/browser-all/0d68ee04-75b3-428c-9f22-f9aa44553978-font.json",
+      "bytes": 9939,
+      "sha256": "ffd0a00686ceb3c1a1c190a590cc178531e892a26e5a1f9dbb3566b6ae61c3a1"
+    },
+    {
+      "file": "records/browser-all/1dcfa79d-b84b-4167-95bc-f4605fbfe3a2-bridge.json",
+      "bytes": 748,
+      "sha256": "d81a06c4bb2299eeba666fed375c7ba90c56bee593a754b5b7d90771d3dc75cc"
+    },
+    {
+      "file": "records/browser-all/1dcfa79d-b84b-4167-95bc-f4605fbfe3a2-font.json",
+      "bytes": 8130,
+      "sha256": "8588f1ff59bfcfd5739d7700a7dedc52ebaa56c561e204484ad84f1f86167954"
+    },
+    {
+      "file": "records/browser-all/264c7849-446f-48d0-a43f-391c5c4e764d-bridge.json",
+      "bytes": 720,
+      "sha256": "fedbb760b8826cf2820814aa281e8611eac0dc1d2c942ca93b7e847b42610ab7"
+    },
+    {
+      "file": "records/browser-all/264c7849-446f-48d0-a43f-391c5c4e764d-font.json",
+      "bytes": 8102,
+      "sha256": "a836bfc290edcfaa79551a1023b797a4e94c68d821bcbcbc9d8746577c10d7c3"
+    },
+    {
+      "file": "records/browser-all/28803ff5-509a-48bc-a828-57e80c5f69ca-bridge.json",
+      "bytes": 755,
+      "sha256": "08c9708c3ea8a55639bf155df8046b6d25eaef3abf493e4dd7f29eb58cd96266"
+    },
+    {
+      "file": "records/browser-all/28803ff5-509a-48bc-a828-57e80c5f69ca-font.json",
+      "bytes": 8137,
+      "sha256": "b42ddd8a6bace05475407836961beb45010ab3584632ce9f40e71290a5a86752"
+    },
+    {
+      "file": "records/browser-all/2be93764-5662-4c5c-8009-646f9250062f-bridge.json",
+      "bytes": 746,
+      "sha256": "bb8e12df7418e71bce88ae0718ac1711416647ac5fb752485aa5b138aceefa19"
+    },
+    {
+      "file": "records/browser-all/2be93764-5662-4c5c-8009-646f9250062f-font.json",
+      "bytes": 8128,
+      "sha256": "9aaca6d4dbfd537231131130874151ec62ca0e8def55743ee7ba559365c0024e"
+    },
+    {
+      "file": "records/browser-all/2bf8b4cd-06ee-4fd9-b6f6-3fd65312227d-bridge.json",
+      "bytes": 734,
+      "sha256": "5ebf68d4252aabe98cb1cf5016d582d6ba2f3385b2629fb5fc952742ee2d0f4b"
+    },
+    {
+      "file": "records/browser-all/2bf8b4cd-06ee-4fd9-b6f6-3fd65312227d-font.json",
+      "bytes": 8377,
+      "sha256": "e3f0deca26beaab287e819588efd2999684d931ff7e64e9fad3ba19b82f2ecb0"
+    },
+    {
+      "file": "records/browser-all/2e798a70-c37b-449d-a918-8145c7f85adb-bridge.json",
+      "bytes": 755,
+      "sha256": "b74b1a35dd922762e4bb341bdfe9c91337c67a34a217f5c43db04810ebd24d28"
+    },
+    {
+      "file": "records/browser-all/2e798a70-c37b-449d-a918-8145c7f85adb-font.json",
+      "bytes": 9952,
+      "sha256": "673a7702d5f4eb5ff6b358abf04ec035cf06597ed2e7414ab0455a24bf77faa7"
+    },
+    {
+      "file": "records/browser-all/3060ebe2-4dcd-4727-987f-4b3fd5b197cf-bridge.json",
+      "bytes": 740,
+      "sha256": "e59cb79ce52565d020446f1a27a99375ab367115cd52e4cf79a5d3559e43617f"
+    },
+    {
+      "file": "records/browser-all/3060ebe2-4dcd-4727-987f-4b3fd5b197cf-font.json",
+      "bytes": 8122,
+      "sha256": "f89bd9ff2b67185c90d0d12b2c8f3b8895c492975588d90db0c1a997ac1a3ea8"
+    },
+    {
+      "file": "records/browser-all/30d8ecb5-226c-4e37-84a4-4ada5d072d79-bridge.json",
+      "bytes": 721,
+      "sha256": "2201c6c1dbd3c2788e4da7408504a9bece4419172bbdb452b1ec1c0b83a26560"
+    },
+    {
+      "file": "records/browser-all/30d8ecb5-226c-4e37-84a4-4ada5d072d79-font.json",
+      "bytes": 8141,
+      "sha256": "39a876b772d73c447299cddbc3a79c2d86aa11083ca2cd5288fcfb79664a5418"
+    },
+    {
+      "file": "records/browser-all/33294353-ef05-45c7-af23-b232c7d3259a-bridge.json",
+      "bytes": 749,
+      "sha256": "89b099708692b1caadca391c17ba39e07a0925741ec1560abce892a5feabd3ed"
+    },
+    {
+      "file": "records/browser-all/33294353-ef05-45c7-af23-b232c7d3259a-font.json",
+      "bytes": 9946,
+      "sha256": "272900aea9aed6c520b1a5f231f4399846c99c16750b82da29e8f111471c598e"
+    },
+    {
+      "file": "records/browser-all/3390ab00-4565-4d99-8fe4-bade74f24d05-bridge.json",
+      "bytes": 747,
+      "sha256": "49523dbde72850fe81d22c233104bb768a17014701a2d5af90f296ae03b3f937"
+    },
+    {
+      "file": "records/browser-all/3390ab00-4565-4d99-8fe4-bade74f24d05-font.json",
+      "bytes": 8129,
+      "sha256": "01d7dd5fecf5d17c7e182d85b0f0c2d09317144ed3976ff95c4cb27269599859"
+    },
+    {
+      "file": "records/browser-all/350cc4e6-de21-4e4b-9ba5-1daf64f53fd7-bridge.json",
+      "bytes": 761,
+      "sha256": "cba47db6fda7f304d7448cda6da1d1d04d30a0a28a4828775a793550de3c62db"
+    },
+    {
+      "file": "records/browser-all/350cc4e6-de21-4e4b-9ba5-1daf64f53fd7-font.json",
+      "bytes": 9958,
+      "sha256": "d99fc82488598b2d6478638a839a2e4302a6dc955e714ddd140d68e6b5bd5316"
+    },
+    {
+      "file": "records/browser-all/37254ef6-e508-432c-803c-28866b60b4c5-bridge.json",
+      "bytes": 762,
+      "sha256": "efd64cfe335309bcbbc166213b1a3f80084006cafc25754989cc2986a7e87d20"
+    },
+    {
+      "file": "records/browser-all/37254ef6-e508-432c-803c-28866b60b4c5-font.json",
+      "bytes": 8144,
+      "sha256": "389ef0e53616c9c4fa5c9fb3200984be500424c890a49da9bac74301cb9151bc"
+    },
+    {
+      "file": "records/browser-all/3ce4e544-7c80-4509-a51c-82d1aba47315-bridge.json",
+      "bytes": 774,
+      "sha256": "a3ace4f753a4e0955e07f23ab3cd9efaf25f77084820866145918d5e013224c9"
+    },
+    {
+      "file": "records/browser-all/3ce4e544-7c80-4509-a51c-82d1aba47315-font.json",
+      "bytes": 8297,
+      "sha256": "f2169ea44654a7f57eb681e01e9437fa759cf3c408fed613ab5409e565f200d8"
+    },
+    {
+      "file": "records/browser-all/3eae0714-52ea-43de-9a52-cc59564e3621-bridge.json",
+      "bytes": 756,
+      "sha256": "05450193c1016c7d8d03851648388b1cd4978a67666fb27e3d8b278684d664cf"
+    },
+    {
+      "file": "records/browser-all/3eae0714-52ea-43de-9a52-cc59564e3621-font.json",
+      "bytes": 9953,
+      "sha256": "80507a478f82536564448ac2bf689db305cb84a8ed14b4357b72ad4ded471c4f"
+    },
+    {
+      "file": "records/browser-all/403ae703-c802-47bc-9606-c60a9268bc31-bridge.json",
+      "bytes": 772,
+      "sha256": "53e15f959b26a8e01970ff1d07028aa23e6e98e9e9585402026aea38f6d2fbdb"
+    },
+    {
+      "file": "records/browser-all/403ae703-c802-47bc-9606-c60a9268bc31-font.json",
+      "bytes": 8503,
+      "sha256": "642c4f25862f9c6456b862de9b50034907cbe1703c41afbbf6c8dcd1edf20ea7"
+    },
+    {
+      "file": "records/browser-all/438adba9-8fc5-4cf6-8098-ffd674767c03-bridge.json",
+      "bytes": 747,
+      "sha256": "9213cea7a4c4f844f487c2791b1de7e925c2ee13a9fdac1ea5c9d97bd6515db7"
+    },
+    {
+      "file": "records/browser-all/438adba9-8fc5-4cf6-8098-ffd674767c03-font.json",
+      "bytes": 8129,
+      "sha256": "412ccef4b8283e216bd74f9567e22ca75afb4ccc37ac7fbf33057021b421665e"
+    },
+    {
+      "file": "records/browser-all/4b236ad5-0850-45e6-9755-e8587234598e-bridge.json",
+      "bytes": 758,
+      "sha256": "9c13829ecfd4e5008cf168461e41e65f78917734c0015b31c091eae955874d6d"
+    },
+    {
+      "file": "records/browser-all/4b236ad5-0850-45e6-9755-e8587234598e-font.json",
+      "bytes": 8401,
+      "sha256": "118c6fe0cd73ad4261a57cdd951d243ca561e8af9433fa0265db4bed64ad46d3"
+    },
+    {
+      "file": "records/browser-all/4bdc7d0e-4671-4b5f-8c96-ce9b351160bc-bridge.json",
+      "bytes": 751,
+      "sha256": "223cd4d40afacd5fa88559f82757b42eb8254b2271e540219ce698290ecc2a64"
+    },
+    {
+      "file": "records/browser-all/4bdc7d0e-4671-4b5f-8c96-ce9b351160bc-font.json",
+      "bytes": 8133,
+      "sha256": "3bb1c4c1062e7440f4012519e572c26c958751bdbcebdd95205f80c11076358d"
+    },
+    {
+      "file": "records/browser-all/4c7d030e-6c72-4753-a1a8-0319ef3e6ece-bridge.json",
+      "bytes": 743,
+      "sha256": "f06eb7e11e95bbb0d5b94b69123c96d9ebaa42acdf065fc79b6f7176bf0b9041"
+    },
+    {
+      "file": "records/browser-all/4c7d030e-6c72-4753-a1a8-0319ef3e6ece-font.json",
+      "bytes": 9940,
+      "sha256": "a871739bbabe8c63127d7cafcd0ba5fdc16e0b04c1668e5baa7d3f8a4c4f6f88"
+    },
+    {
+      "file": "records/browser-all/4e7ebd77-5d49-42b4-a625-81305e309cd5-bridge.json",
+      "bytes": 769,
+      "sha256": "83e8f89de775c7c4f12b8a78779fb961a44f85abc0962fa0f61994819dc541b7"
+    },
+    {
+      "file": "records/browser-all/4e7ebd77-5d49-42b4-a625-81305e309cd5-font.json",
+      "bytes": 9966,
+      "sha256": "7869c98e37cd2d6a8cf73ef2bb67efbfc4edc27e8d086aa31c4652a1ccd7af55"
+    },
+    {
+      "file": "records/browser-all/4e8ce680-1d14-44ae-949f-f429026921bb-bridge.json",
+      "bytes": 748,
+      "sha256": "30e83bf272a0034c4bf691dead2d9c00a88468e9562e21ea48a073858c485059"
+    },
+    {
+      "file": "records/browser-all/4e8ce680-1d14-44ae-949f-f429026921bb-font.json",
+      "bytes": 9945,
+      "sha256": "eba8d1dc91c5bf0a8afccc50d1d14dc08db6a0b7093baf02b6d7687db7227222"
+    },
+    {
+      "file": "records/browser-all/4f0b603c-f93b-480d-a7cc-cb8eb28dbcde-bridge.json",
+      "bytes": 764,
+      "sha256": "329d8ae87595c0ed806f4b5d7c2e8d6010133bae90b96aae3480af0e8501eb40"
+    },
+    {
+      "file": "records/browser-all/4f0b603c-f93b-480d-a7cc-cb8eb28dbcde-font.json",
+      "bytes": 8146,
+      "sha256": "523881d5815037fb015a8fbeed7c7cf8bf42d029ed5ae667c25546414d13aeea"
+    },
+    {
+      "file": "records/browser-all/5a067387-3c02-4e0c-b128-6ce1179c17cd-bridge.json",
+      "bytes": 728,
+      "sha256": "45cc94615818a56f0d6fea1ea5f0929a6ec3089dc7c96d055113268f2a871d86"
+    },
+    {
+      "file": "records/browser-all/5a067387-3c02-4e0c-b128-6ce1179c17cd-font.json",
+      "bytes": 7964,
+      "sha256": "f5c28c75296f86d828bf48ffbd2049650165af2c2fda5b55aeda5cfb2b415098"
+    },
+    {
+      "file": "records/browser-all/5a7a8244-8404-476c-917a-3112df7c584b-bridge.json",
+      "bytes": 728,
+      "sha256": "fb417c3fe9753aaf34755f775765a10f6d5fe280794ab9f0694abc5793481f9b"
+    },
+    {
+      "file": "records/browser-all/5a7a8244-8404-476c-917a-3112df7c584b-font.json",
+      "bytes": 8060,
+      "sha256": "25e9c692fb5b06c1004c6906a9949c98e51be456131aae535230c08bd3185547"
+    },
+    {
+      "file": "records/browser-all/5b7cf0ac-1c89-48a1-a07c-ebf49d99d523-bridge.json",
+      "bytes": 742,
+      "sha256": "dc7d515ecf96502ce3e07c86c56fa9770733077bef85c5bee0aa96fb7747beb4"
+    },
+    {
+      "file": "records/browser-all/5b7cf0ac-1c89-48a1-a07c-ebf49d99d523-font.json",
+      "bytes": 9939,
+      "sha256": "54c5695b7abced56b75e42942b7c7a908bc8199a4766dd6c0d6aec265f706d50"
+    },
+    {
+      "file": "records/browser-all/5d054153-ccde-4f29-97b6-41be82d1180e-bridge.json",
+      "bytes": 756,
+      "sha256": "cab84499c28e23dc746b8da2e0c1ee6616948c1220794952575cd5e7be6a2c7a"
+    },
+    {
+      "file": "records/browser-all/5d054153-ccde-4f29-97b6-41be82d1180e-font.json",
+      "bytes": 9953,
+      "sha256": "12897da1a07586243f1e050843daa891b93bdac6c65802bc6af3e85b04a367ea"
+    },
+    {
+      "file": "records/browser-all/62860530-bfae-487f-a5b8-d1b41cf275e5-bridge.json",
+      "bytes": 756,
+      "sha256": "81d975285d9fa70c674743c09e19c44f53c0d784a682e7e8abfc2ef5ec69b53e"
+    },
+    {
+      "file": "records/browser-all/62860530-bfae-487f-a5b8-d1b41cf275e5-font.json",
+      "bytes": 8138,
+      "sha256": "39c83f09777add464638e1d30e0979a39a9668d5638a54238c8a6b1b31fe53e8"
+    },
+    {
+      "file": "records/browser-all/64329890-e5f7-4dfa-b004-51677500a557-bridge.json",
+      "bytes": 751,
+      "sha256": "aa48eb3e9ebc838466b85f18ae70a28ecb8cd3af3be162ea3ea43c7cba6cfeb4"
+    },
+    {
+      "file": "records/browser-all/64329890-e5f7-4dfa-b004-51677500a557-font.json",
+      "bytes": 9948,
+      "sha256": "abbac50a693d6a8e96ec3ae3e03eff2b7a3ab4abbf0f0eb51afd89ad940e9a54"
+    },
+    {
+      "file": "records/browser-all/6448cad2-5131-4045-a240-904423fb7776-bridge.json",
+      "bytes": 747,
+      "sha256": "c0bc18d81b819ec52f92c01c6895b150b13e88015c1cec62c7f4d58ba24ca547"
+    },
+    {
+      "file": "records/browser-all/6448cad2-5131-4045-a240-904423fb7776-font.json",
+      "bytes": 9944,
+      "sha256": "fe482501e9bb323edd61f02a7d0a6a5f486cc516eea3c2d3ad989fb8d71c19ba"
+    },
+    {
+      "file": "records/browser-all/695471b7-9c34-4c80-a23a-f93a69cc7808-bridge.json",
+      "bytes": 720,
+      "sha256": "a4090f63ab0c5f6c766761301ec4d2125142fe355b05c6d8b4d0b9c40d2b2822"
+    },
+    {
+      "file": "records/browser-all/695471b7-9c34-4c80-a23a-f93a69cc7808-font.json",
+      "bytes": 9917,
+      "sha256": "a871d4820626265244df3935c611ba420a3656e9a2242763aaa3a4edce7d4187"
+    },
+    {
+      "file": "records/browser-all/6c89f962-a3eb-4a75-940d-1e39a1adbe49-bridge.json",
+      "bytes": 747,
+      "sha256": "17d6613a511515cc087ab956311c5a7f0f2f7ea5eaa3e55e14fd0ffb3f85305a"
+    },
+    {
+      "file": "records/browser-all/6c89f962-a3eb-4a75-940d-1e39a1adbe49-font.json",
+      "bytes": 9944,
+      "sha256": "5b063413e4cab59656d62c3c9cdaa3fca89bae88278499a365e26c46768176f1"
+    },
+    {
+      "file": "records/browser-all/6e039f84-df8f-4887-92da-d62e1bf195c9-bridge.json",
+      "bytes": 764,
+      "sha256": "da039bd22558304a2cca8179ad3049b559ce08e18cdcd3f3daab180bc990bce2"
+    },
+    {
+      "file": "records/browser-all/6e039f84-df8f-4887-92da-d62e1bf195c9-font.json",
+      "bytes": 8146,
+      "sha256": "b39f952bbd737e143d44afe56dc518b0d67a549a8756e788e6df51080da61816"
+    },
+    {
+      "file": "records/browser-all/6e419782-711f-4d45-9b77-03dc3566a614-bridge.json",
+      "bytes": 755,
+      "sha256": "80f312bec09a935996ec8f0ebd5b6c412ff07454141f49e0b0b90d2543c06b5b"
+    },
+    {
+      "file": "records/browser-all/6e419782-711f-4d45-9b77-03dc3566a614-font.json",
+      "bytes": 9952,
+      "sha256": "d934af4f5b9d4a80eb805f8471af3761ec6186f5efba4731f550c3dd90012adf"
+    },
+    {
+      "file": "records/browser-all/6e4a9d84-0cdd-4edd-8f19-326df1c540e3-bridge.json",
+      "bytes": 751,
+      "sha256": "f25f5fde21112b497d1e16d5aad1de0c8539c7007b1ae0d8f2193dca7587f779"
+    },
+    {
+      "file": "records/browser-all/6e4a9d84-0cdd-4edd-8f19-326df1c540e3-font.json",
+      "bytes": 9948,
+      "sha256": "d90687485ffd399213f485e0b103697e2f5184417e5d65177d4729861c7bf78e"
+    },
+    {
+      "file": "records/browser-all/6fb7c02f-8db8-4aa3-951d-7c86096894c0-bridge.json",
+      "bytes": 742,
+      "sha256": "9ac8f44e05f2401decf33052da515888415abc011451003352a1ec77890de385"
+    },
+    {
+      "file": "records/browser-all/6fb7c02f-8db8-4aa3-951d-7c86096894c0-font.json",
+      "bytes": 8066,
+      "sha256": "1d3d83bedb66ab1a9c130711cdadad97cdfedce3a33beaac48fc899ac15d1fe0"
+    },
+    {
+      "file": "records/browser-all/74d9c870-ba34-4a7b-abcf-f9f4671a5670-bridge.json",
+      "bytes": 742,
+      "sha256": "aee55b42994c9edd4c424d81cd63a5415eec7cab6dc48fc7835ac7b48307dfcb"
+    },
+    {
+      "file": "records/browser-all/74d9c870-ba34-4a7b-abcf-f9f4671a5670-font.json",
+      "bytes": 8162,
+      "sha256": "72dfd1cc2848e06b55e0ca1a3e39009f44fb6a72d003ecf67cf13a18f10b577f"
+    },
+    {
+      "file": "records/browser-all/75687551-2def-4ae4-9a99-9f0eae6b25c7-bridge.json",
+      "bytes": 756,
+      "sha256": "24f29629b1a425f72ecd5f5d7be27510065ef03ccde0cd8b50fc625dd232d868"
+    },
+    {
+      "file": "records/browser-all/75687551-2def-4ae4-9a99-9f0eae6b25c7-font.json",
+      "bytes": 8138,
+      "sha256": "cb1460a945fb652c6b5afd9f5ff97a94df6f88e343cdd68e7bfac83b7c07e211"
+    },
+    {
+      "file": "records/browser-all/76dce4ee-e96e-4003-be47-7405f74af0fb-bridge.json",
+      "bytes": 751,
+      "sha256": "f1f55ee664ffca96918c66f3ca2cbfd2082af6f58a903e934557e405b95bf0c1"
+    },
+    {
+      "file": "records/browser-all/76dce4ee-e96e-4003-be47-7405f74af0fb-font.json",
+      "bytes": 9948,
+      "sha256": "22c764d591b4508ad2ccd2c09366b22bb2edefd817850097f1dd42662ab76094"
+    },
+    {
+      "file": "records/browser-all/7761289d-2712-41d4-909c-28b1eb42b374-bridge.json",
+      "bytes": 759,
+      "sha256": "0d011ba52ba3ae564a80de0e9d7d6ea1fb4f03897fc9f3567762f26c7880f76a"
+    },
+    {
+      "file": "records/browser-all/7761289d-2712-41d4-909c-28b1eb42b374-font.json",
+      "bytes": 9956,
+      "sha256": "660ab1ac8355b6bc8f1d06b6c8904c4107d954a4aad6978f513d2924b08969a0"
+    },
+    {
+      "file": "records/browser-all/780f4b8a-4677-434f-89dd-22fd8d44cc16-bridge.json",
+      "bytes": 743,
+      "sha256": "8afc54fb3a7f69ea09e6501835f230f6eec486537516f36e5c0799507564b6d3"
+    },
+    {
+      "file": "records/browser-all/780f4b8a-4677-434f-89dd-22fd8d44cc16-font.json",
+      "bytes": 9940,
+      "sha256": "04efb6915041169bdc229fd091c8ec715b1413cd7bd91c66ac34d1476fc8505d"
+    },
+    {
+      "file": "records/browser-all/788f663e-53a4-43ec-b456-e837ac67af1f-bridge.json",
+      "bytes": 747,
+      "sha256": "23b0588a804ff6327f79545f5d7a3f63e7cc1c279e409f256d1fbcccc8f4943b"
+    },
+    {
+      "file": "records/browser-all/788f663e-53a4-43ec-b456-e837ac67af1f-font.json",
+      "bytes": 9944,
+      "sha256": "d9e28d10406402c93f5bd314a347a38da9ecf2463eeba07ed9019ed79ead9bed"
+    },
+    {
+      "file": "records/browser-all/7d2ac60f-4160-414c-a43c-f22e6e9fc8f0-bridge.json",
+      "bytes": 721,
+      "sha256": "b818de9ecbb0e3977eae5a7f114b65d8517b1c2a233f485efa1d1840db6803e0"
+    },
+    {
+      "file": "records/browser-all/7d2ac60f-4160-414c-a43c-f22e6e9fc8f0-font.json",
+      "bytes": 8141,
+      "sha256": "b5bac098a8c9e8ff1c0e11b4ade1ba14471d4f598bd0711a8abbc1d7e0ab71fd"
+    },
+    {
+      "file": "records/browser-all/813e5a4a-c60d-4dd9-8f26-f192f41de40d-bridge.json",
+      "bytes": 747,
+      "sha256": "a7d7f442b2d82d4c75fe53e4c04bf606b2ccabf539425c61ba3ab540767d89f2"
+    },
+    {
+      "file": "records/browser-all/813e5a4a-c60d-4dd9-8f26-f192f41de40d-font.json",
+      "bytes": 8129,
+      "sha256": "150d0a5698f5ef4546171839214e4ab7ba5268f8ae86b4e83dc4e08556b45fdf"
+    },
+    {
+      "file": "records/browser-all/82ef95a9-8023-4680-9bbe-a15b5810d312-bridge.json",
+      "bytes": 742,
+      "sha256": "f0bee51832cb9bac3d7743ebdc20f5361925d5279cc429f2946f6f1333d37fed"
+    },
+    {
+      "file": "records/browser-all/82ef95a9-8023-4680-9bbe-a15b5810d312-font.json",
+      "bytes": 8124,
+      "sha256": "164cad3f685e0a7e3658c25f21527e69b17851289ab9e0d75dfbfe50d2814ef9"
+    },
+    {
+      "file": "records/browser-all/87dd3398-fe1d-4bcf-8272-7b6694f8b9f5-bridge.json",
+      "bytes": 756,
+      "sha256": "d0bfbb507d55f4e575e11feedcf4dfb7079f5b37b93817afb8deca0462520b7a"
+    },
+    {
+      "file": "records/browser-all/87dd3398-fe1d-4bcf-8272-7b6694f8b9f5-font.json",
+      "bytes": 8080,
+      "sha256": "8c3408a7c63036f21f5a069f6cb0a66bf7739a6e685f025aba0a75279c785d44"
+    },
+    {
+      "file": "records/browser-all/8ae75fef-4c79-45c1-b963-7afa239f125c-bridge.json",
+      "bytes": 756,
+      "sha256": "1db46d72a73a8eefd2d30473ec2fe8e96846f824e2ea8164a3e6df0f8121c0ad"
+    },
+    {
+      "file": "records/browser-all/8ae75fef-4c79-45c1-b963-7afa239f125c-font.json",
+      "bytes": 9953,
+      "sha256": "da7b2dcd4eca005971b5f90c4bf33b97522393ed45a787480ef6ece48ba630d4"
+    },
+    {
+      "file": "records/browser-all/91b10ea8-3c98-409d-908b-d712b108126d-bridge.json",
+      "bytes": 770,
+      "sha256": "ab7359e47115582f1a57134d5e82cc4a96b1ec8a1c49ed40646e69db71d3e52e"
+    },
+    {
+      "file": "records/browser-all/91b10ea8-3c98-409d-908b-d712b108126d-font.json",
+      "bytes": 9967,
+      "sha256": "c38c353da7ddc8ecccf06d1d2523ef2b5c54e4868a43742d386becc3ea49aa48"
+    },
+    {
+      "file": "records/browser-all/93824a5e-ae80-4ae5-ae80-78a334747109-bridge.json",
+      "bytes": 720,
+      "sha256": "b275227fe58265f2ce5aea80564cfae8d36a66852989a0c34cdd003b7cec6861"
+    },
+    {
+      "file": "records/browser-all/93824a5e-ae80-4ae5-ae80-78a334747109-font.json",
+      "bytes": 8102,
+      "sha256": "5ef202e144d4b1a3df7c6b03019a30df86eea274704e60351e196a86a5058bc6"
+    },
+    {
+      "file": "records/browser-all/9778431b-4ecb-415f-8f01-a8f1db105c75-bridge.json",
+      "bytes": 743,
+      "sha256": "d45cc482b496ba91e3c4bee61889eb3f8de11bfd2798080453b9b5a4a4b261cc"
+    },
+    {
+      "file": "records/browser-all/9778431b-4ecb-415f-8f01-a8f1db105c75-font.json",
+      "bytes": 8125,
+      "sha256": "4b08c34b92d1a9203b21e9b17671622860d1d6abae5417cb6c552ef07491279b"
+    },
+    {
+      "file": "records/browser-all/a593ff91-a4c7-4344-a821-aebd5e4d8247-bridge.json",
+      "bytes": 714,
+      "sha256": "6e76fb654c7e68b05e18cf5fddccbb8ffee74a0ed77addb233dd43a973b405a8"
+    },
+    {
+      "file": "records/browser-all/a593ff91-a4c7-4344-a821-aebd5e4d8247-font.json",
+      "bytes": 7950,
+      "sha256": "b836caa43417996aa504a7490032372f625861c840d0d308c8eba3b6d1d8aef1"
+    },
+    {
+      "file": "records/browser-all/a7fbc1c2-b27e-4c6f-992b-e1a27c67b016-bridge.json",
+      "bytes": 788,
+      "sha256": "004da73c9a1590f11179079f4b15e43263aa03adfc3203c5977ec675013a1c8b"
+    },
+    {
+      "file": "records/browser-all/a7fbc1c2-b27e-4c6f-992b-e1a27c67b016-font.json",
+      "bytes": 8399,
+      "sha256": "9179328900f3b030ad8dbfc05479b819cddd5261ea9385ffa54f32f362f88416"
+    },
+    {
+      "file": "records/browser-all/a9031e6d-7a1a-4536-aa9b-9deade3e0678-bridge.json",
+      "bytes": 751,
+      "sha256": "318469ea55d816b08a84fc7154ff6a38b0956fa30ba90eda26a0b4606b73e0d1"
+    },
+    {
+      "file": "records/browser-all/a9031e6d-7a1a-4536-aa9b-9deade3e0678-font.json",
+      "bytes": 8133,
+      "sha256": "c22e6e77d40995c2da867d638ed26783e145cdca01c6ee7b7ee4be7bd5a20d8b"
+    },
+    {
+      "file": "records/browser-all/aac8f0dc-980b-4e83-adee-4d18c1bd7b5b-bridge.json",
+      "bytes": 742,
+      "sha256": "2dd4753997115ed1671f53491df4c242487d90955b828129ae5b5eb4e1042b40"
+    },
+    {
+      "file": "records/browser-all/aac8f0dc-980b-4e83-adee-4d18c1bd7b5b-font.json",
+      "bytes": 9939,
+      "sha256": "8b9290269683a537943d4e42bf08dae81375091b54a903dba357884f0867f75c"
+    },
+    {
+      "file": "records/browser-all/acf9d239-54da-4dee-bcf0-6c029a9d479c-bridge.json",
+      "bytes": 788,
+      "sha256": "9e0b81589e3cec00968d61377aa07dc2bb6dc5738710ef5a355e52444a3d271a"
+    },
+    {
+      "file": "records/browser-all/acf9d239-54da-4dee-bcf0-6c029a9d479c-font.json",
+      "bytes": 8399,
+      "sha256": "e7f0d9d8b6445d814e78d046f3891da41d5885325b92771203e513c8e2f01d61"
+    },
+    {
+      "file": "records/browser-all/ad0c03a7-7736-41f0-8e70-03f0b2f803c0-bridge.json",
+      "bytes": 741,
+      "sha256": "973711a36fa681eae96263887e000ad7de4948cad9f43ba7d68898454ca5df9e"
+    },
+    {
+      "file": "records/browser-all/ad0c03a7-7736-41f0-8e70-03f0b2f803c0-font.json",
+      "bytes": 8472,
+      "sha256": "7adffe115977995885ea970b29e65ac9f174303de052e02c0a82fe49c69d18b6"
+    },
+    {
+      "file": "records/browser-all/af5f888a-6ca8-42a3-8485-7065f858a3e8-bridge.json",
+      "bytes": 746,
+      "sha256": "bd43620a07443982d69558dc70e802b8898e42b40694da0aef9902c605b9aa3c"
+    },
+    {
+      "file": "records/browser-all/af5f888a-6ca8-42a3-8485-7065f858a3e8-font.json",
+      "bytes": 9943,
+      "sha256": "dcd4b20df3b0949df7d9c0cb1634fe5b800ad39ca76d20ede09154468ec311a7"
+    },
+    {
+      "file": "records/browser-all/b0a7d6c8-ca9a-4b06-9418-573836fcd2b6-bridge.json",
+      "bytes": 747,
+      "sha256": "25c3a1257f464c6fd0c11f6e21f4b89b7a107fce361ed1a8caafc13444aa937a"
+    },
+    {
+      "file": "records/browser-all/b0a7d6c8-ca9a-4b06-9418-573836fcd2b6-font.json",
+      "bytes": 9944,
+      "sha256": "58d18af795936e46ff77c3f07656f1cf237db337ec4d0414cdf160e269bde150"
+    },
+    {
+      "file": "records/browser-all/ba46d5e0-ec59-461d-acf1-974f1e49d682-bridge.json",
+      "bytes": 747,
+      "sha256": "a4fb18cc76cdf84434520e2a2af13f0898fee5d58443bf110bdfb168f9ac08b7"
+    },
+    {
+      "file": "records/browser-all/ba46d5e0-ec59-461d-acf1-974f1e49d682-font.json",
+      "bytes": 9944,
+      "sha256": "a0e1d58955aa796aae97299264a916942f026496fd9e21368e4d3fb3e9431d41"
+    },
+    {
+      "file": "records/browser-all/bbc3fffe-7c40-4b07-8b9e-8c6f6e413c6b-bridge.json",
+      "bytes": 746,
+      "sha256": "4942991f2338f59e3ecd47787eac7ca261a9d0c9e9297a5b8a3eb5ed8bc7ece1"
+    },
+    {
+      "file": "records/browser-all/bbc3fffe-7c40-4b07-8b9e-8c6f6e413c6b-font.json",
+      "bytes": 8128,
+      "sha256": "d1866ed1cf134feb7850b329c171f38446242aa83bc5d883f39160175cdef1e0"
+    },
+    {
+      "file": "records/browser-all/c20dade9-58cb-4a9c-976f-4f233f709207-bridge.json",
+      "bytes": 764,
+      "sha256": "a1221f8ee267a094bf0265f81bdd4d9b25f41f30655f46883904a56514913663"
+    },
+    {
+      "file": "records/browser-all/c20dade9-58cb-4a9c-976f-4f233f709207-font.json",
+      "bytes": 9961,
+      "sha256": "a6cf30edbe4330cf8241dc0f75a485ede6d9a950a2a7888698e0a04ad46bfd1e"
+    },
+    {
+      "file": "records/browser-all/c58e4ad9-e08d-4ae1-b9e3-1caa19fd22e9-bridge.json",
+      "bytes": 747,
+      "sha256": "9b16d0e1e8defaf5af09cd0e14d83a22a638b3384a5e010511e75eedd7321d80"
+    },
+    {
+      "file": "records/browser-all/c58e4ad9-e08d-4ae1-b9e3-1caa19fd22e9-font.json",
+      "bytes": 8129,
+      "sha256": "12ca5c7f7564e0fb9a2173863c48b6a66518f3c894e3f127596520f6b778d985"
+    },
+    {
+      "file": "records/browser-all/cc4b2955-055c-4563-8cff-9fab72a75616-bridge.json",
+      "bytes": 759,
+      "sha256": "13f76e585a6f6751aeba60595da30701f3448b98016f225bbb9e561111436284"
+    },
+    {
+      "file": "records/browser-all/cc4b2955-055c-4563-8cff-9fab72a75616-font.json",
+      "bytes": 8141,
+      "sha256": "8d22d2e43807761a55358a635db518926cb468387540adea60e3686663cd306a"
+    },
+    {
+      "file": "records/browser-all/cc90ed33-09e2-48e4-b05e-8ce365623fcc-bridge.json",
+      "bytes": 777,
+      "sha256": "8077bce72dce24b9cccadb1721db29bbc425aad27783f26f76f2392167455b10"
+    },
+    {
+      "file": "records/browser-all/cc90ed33-09e2-48e4-b05e-8ce365623fcc-font.json",
+      "bytes": 8508,
+      "sha256": "69b7d0b24b682e2adc162435371e2718f117d50b6e6efea43dc2fe4b1e2b5b69"
+    },
+    {
+      "file": "records/browser-all/d712a0da-f167-4fb8-b11d-7cd40286eea5-bridge.json",
+      "bytes": 746,
+      "sha256": "c21c5a3bac29b7b653626968165aff5267d8e03076c5093f9c499b9ac8609589"
+    },
+    {
+      "file": "records/browser-all/d712a0da-f167-4fb8-b11d-7cd40286eea5-font.json",
+      "bytes": 8128,
+      "sha256": "c6df957527d3d2d5a566482c90627ce500541990b818d2cd84f14db9d7598cd9"
+    },
+    {
+      "file": "records/browser-all/d946afd2-9e79-413e-9559-e25ead8de78b-bridge.json",
+      "bytes": 756,
+      "sha256": "361e774742da55f8fd38bdfb4aaff063667979408a9f917cbc953ffb191157bb"
+    },
+    {
+      "file": "records/browser-all/d946afd2-9e79-413e-9559-e25ead8de78b-font.json",
+      "bytes": 8138,
+      "sha256": "a1b1384024c2a570d58fef7d3d7e41cd767d11eadc8825165aebd38ffae48bd4"
+    },
+    {
+      "file": "records/browser-all/db469f58-fdfb-49f1-a1fd-50657de2c118-bridge.json",
+      "bytes": 746,
+      "sha256": "24e31361b47ca123032fc147d23a1750ba566436e458614ef8f965af8320bebb"
+    },
+    {
+      "file": "records/browser-all/db469f58-fdfb-49f1-a1fd-50657de2c118-font.json",
+      "bytes": 9943,
+      "sha256": "5be5941462b8c03ecaaac9a5ec39eeced8f982405f2cafb197b8c7d73abe4dc7"
+    },
+    {
+      "file": "records/browser-all/dda2574f-a800-4d45-9e73-a80f001a3b61-bridge.json",
+      "bytes": 764,
+      "sha256": "6ecc0e319574d010b848c1a0522328898248a807caea01524f763886f1b2765b"
+    },
+    {
+      "file": "records/browser-all/dda2574f-a800-4d45-9e73-a80f001a3b61-font.json",
+      "bytes": 9961,
+      "sha256": "b3ac7ac8b4f4086bfe526a65377f26a9120a2ed07a8ccb879e65e0466ff297e9"
+    },
+    {
+      "file": "records/browser-all/dfbf7fe9-04cf-4202-bc38-3cfe46f2b72d-bridge.json",
+      "bytes": 741,
+      "sha256": "f8555f470dfc05c1af84732fd3fb4fbd9d7e346614d78bc8b3aad11732f9da75"
+    },
+    {
+      "file": "records/browser-all/dfbf7fe9-04cf-4202-bc38-3cfe46f2b72d-font.json",
+      "bytes": 8472,
+      "sha256": "e553a14d62f087a442629f62e94be5373c87c32416380ec79c48852f762a7bc5"
+    },
+    {
+      "file": "records/browser-all/dfe14358-45c1-4c7a-9ca2-e2f10283a486-bridge.json",
+      "bytes": 714,
+      "sha256": "b68d945016ab9593e63d002740fe5962bfe34e2bdcc34c1f2a68e4f6481dbb3a"
+    },
+    {
+      "file": "records/browser-all/dfe14358-45c1-4c7a-9ca2-e2f10283a486-font.json",
+      "bytes": 7950,
+      "sha256": "ec74b7f8999596ed55854c9d4b89c3cac807cbd2dbb35b8056bf7a772e7e8854"
+    },
+    {
+      "file": "records/browser-all/e281810f-3498-4c92-8d47-c84bac052b8b-bridge.json",
+      "bytes": 755,
+      "sha256": "ff4a5ebc695628fbd8c634d0c9e1035368e1b4da428de1048e052604bab8da78"
+    },
+    {
+      "file": "records/browser-all/e281810f-3498-4c92-8d47-c84bac052b8b-font.json",
+      "bytes": 8137,
+      "sha256": "4f286c2771c1e3f96c01ff43b2cbe3e5fbf5e4ba481059ebc346f9788584fa1f"
+    },
+    {
+      "file": "records/browser-all/e8fabbaa-2321-438d-ac9d-6bf8c58bed47-bridge.json",
+      "bytes": 742,
+      "sha256": "994a93df7a2060dece6a9b7006db57605d12e0922baa125aacee2f92f9191537"
+    },
+    {
+      "file": "records/browser-all/e8fabbaa-2321-438d-ac9d-6bf8c58bed47-font.json",
+      "bytes": 8124,
+      "sha256": "fa8f97c7ee79c0184c859b81b761f3294b7d49cb8c1e2ca7321dcac707c1145f"
+    },
+    {
+      "file": "records/browser-all/ee783c31-dd2b-438f-8777-70657b7d9e53-bridge.json",
+      "bytes": 746,
+      "sha256": "6ac38d925e9165a8363ded75db7415e6cab853cec6d03ccf700ff9a97a1fea48"
+    },
+    {
+      "file": "records/browser-all/ee783c31-dd2b-438f-8777-70657b7d9e53-font.json",
+      "bytes": 9943,
+      "sha256": "b5dece83eb36d366480b2c80d80bb9e2e55442b16766e7236d52d928a1798f88"
+    },
+    {
+      "file": "records/browser-all/ef4c78f6-8943-4777-b00b-e78b36ac7265-bridge.json",
+      "bytes": 735,
+      "sha256": "9db76600c6dafdde56d65d9a9f4222eb0cd91cd53a435792d6e242e0bb70ea5f"
+    },
+    {
+      "file": "records/browser-all/ef4c78f6-8943-4777-b00b-e78b36ac7265-font.json",
+      "bytes": 9856,
+      "sha256": "b8e68f800b5577bc3060d1c0effa52ac6fd44f173d64c4ef93b1bfaf46212253"
+    },
+    {
+      "file": "records/browser-all/f170350b-5a09-4d27-971d-6c1f9bd21996-bridge.json",
+      "bytes": 755,
+      "sha256": "32d54d8753aca120f94d2f458628284ac194a6f6e8e49bb6e2aa1b243627bbb3"
+    },
+    {
+      "file": "records/browser-all/f170350b-5a09-4d27-971d-6c1f9bd21996-font.json",
+      "bytes": 8137,
+      "sha256": "84425e584eef457194b5aab4ba1c04a1b0e4f051d154a3cf40675e9b3972611a"
+    },
+    {
+      "file": "records/browser-all/fc95a976-6bb7-414e-88c2-9f64d96be678-bridge.json",
+      "bytes": 726,
+      "sha256": "ed9b39a33b2d229a35a8a346a06f89f7e372ad7e4e6a2e15a8fba8b6a9306db8"
+    },
+    {
+      "file": "records/browser-all/fc95a976-6bb7-414e-88c2-9f64d96be678-font.json",
+      "bytes": 8020,
+      "sha256": "60876500f546f80081cdbda5ff055a4d84a70d5ea7f6188cb3269d7212c62bb8"
+    },
+    {
+      "file": "records/browser-all/ffb3ea25-dcf4-4a72-a43b-f9606eed3961-bridge.json",
+      "bytes": 720,
+      "sha256": "b3c17411fbe5bdcc715dcd53b440bfecddc777849323f1c0af7392e87bab6cc1"
+    },
+    {
+      "file": "records/browser-all/ffb3ea25-dcf4-4a72-a43b-f9606eed3961-font.json",
+      "bytes": 9917,
+      "sha256": "b7277b9494a843ed27226800db95291b49a947dfb07248001e2f8d6fce66d4f8"
+    },
+    {
+      "file": "records/collision-before/results.json",
+      "bytes": 3411,
+      "sha256": "4917fc01ae9987d3d0c4187e40b4bba33a48171c281ce3a878170151e5cc7d69"
+    },
+    {
+      "file": "records/collision-before/state.json",
+      "bytes": 646,
+      "sha256": "5dc8a60e68e811045f0d8dff2766fcd5c8897ddb905fb3b30247bd5cc4e3f193"
+    },
+    {
+      "file": "records/collision-before/stream.log",
+      "bytes": 1131,
+      "sha256": "a1b65f4c9fd3aa090fe7adf343ac37ce7fbd6cb426d06998ac4fecc799739531"
+    },
+    {
+      "file": "records/collision-before/summary.md",
+      "bytes": 2803,
+      "sha256": "77ff7c5d7d97ac1a05fa5432c714e392462024e3a180c9ca1bd7fbf10514ee7a"
+    },
+    {
+      "file": "records/collision-before/test-output.log",
+      "bytes": 806,
+      "sha256": "b75e225b29d5491e3c8e91ea816a55a9adb5a3e462aad14ebeba9ab0d84be674"
+    },
+    {
+      "file": "records/design-review.md",
+      "bytes": 10262,
+      "sha256": "5f41492b9917e2bec16629d015747580b707278260f3f2bf7fae4961f336f9a4"
+    },
+    {
+      "file": "records/design.md",
+      "bytes": 3783,
+      "sha256": "7afce6f22d7650c84fcadf8366a621dc9e63d0eeba2e309dbad91f711004764b"
+    },
+    {
+      "file": "records/final-gaps/results.json",
+      "bytes": 8870,
+      "sha256": "01734e5b7a8c58698c337a291466c64fddcca8fd2c9b8725aff782d08aa973e7"
+    },
+    {
+      "file": "records/final-gaps/state.json",
+      "bytes": 641,
+      "sha256": "2827f5db02d42a30324a9f72930547a34be0523416ba0c478c14306f9ffc3532"
+    },
+    {
+      "file": "records/final-gaps/stream.log",
+      "bytes": 815,
+      "sha256": "00f9352cf1d6c4686e48290bd5224b3693ca634ef80a62d5d32a3f53b281d57a"
+    },
+    {
+      "file": "records/final-gaps/summary.md",
+      "bytes": 1410,
+      "sha256": "aa66276e856c7de1e4a959acc8d0b20ef3fa69832a21216672cb850a501db78e"
+    },
+    {
+      "file": "records/final-gaps/test-output.log",
+      "bytes": 1401,
+      "sha256": "b69c9b9e259ef5be8b133cfb45763fe2df13eff9d7193c77b36014a496621f78"
+    },
+    {
+      "file": "records/final-green.json",
+      "bytes": 27575,
+      "sha256": "5bc2f8ed68771ef3593027f089f0f1f88d2f3e44e85a9e5e5560596b715f5fbd"
+    },
+    {
+      "file": "records/final2-gaps/results.json",
+      "bytes": 9697,
+      "sha256": "db19e33557446df4df660e5825cf8661165478b21292dde976f534f274032b6c"
+    },
+    {
+      "file": "records/final2-gaps/state.json",
+      "bytes": 642,
+      "sha256": "6a220c488196b4a73e64a94bfafdee905c25e80f520915640444e00d78fc9c0d"
+    },
+    {
+      "file": "records/final2-gaps/stream.log",
+      "bytes": 818,
+      "sha256": "1ae3ac7e4651cb771aa123445a6cd6e25058590aff6cfbd0deeb10cba980540b"
+    },
+    {
+      "file": "records/final2-gaps/summary.md",
+      "bytes": 1410,
+      "sha256": "ddb9ee532a009248e8ebccfc3fae24e887ac0ba7f0b46d389ea138427e66d5cf"
+    },
+    {
+      "file": "records/final2-gaps/test-output.log",
+      "bytes": 1520,
+      "sha256": "193475be38782723f47ce481be16315adc20e3833075bfdaa838200f7c2a89fe"
+    },
+    {
+      "file": "records/final2-green.json",
+      "bytes": 27877,
+      "sha256": "6c2d04a323922365428a30085e6c6eb8818ca0ddada4c5653edfde4e0df97132"
+    },
+    {
+      "file": "records/identity-green.json",
+      "bytes": 27326,
+      "sha256": "093f178d365de9a41f30f87fbc61f717c85ff2b9dba4fc32fd2830134d3e05a4"
+    },
+    {
+      "file": "records/identity-property.ts",
+      "bytes": 10012,
+      "sha256": "7f67339f09034c8c7f3e55fd9611cf9ce0ada60738886ec995920da6d6cd03cb"
+    },
+    {
+      "file": "records/identity-red.json",
+      "bytes": 42100,
+      "sha256": "b0b0776b0b816f0233562c6f6ec9324f72676c969dcd9331b0e0329689cdf707"
+    },
+    {
+      "file": "records/make-mutants.cjs",
+      "bytes": 3168,
+      "sha256": "82f8e48e31cb08c20782713c5e9ccaa15a02914fbb519eba2f48558f80ad592f"
+    },
+    {
+      "file": "records/malformed-before/results.json",
+      "bytes": 2292,
+      "sha256": "36de9afafb4b7e45bf148ec04c964dd632868334ad8b74ae643c2cd5e0b59028"
+    },
+    {
+      "file": "records/malformed-before/state.json",
+      "bytes": 646,
+      "sha256": "92dd82c53fbeae2cb363af5e9de64793741312acf1a03444a202dee2dcddc617"
+    },
+    {
+      "file": "records/malformed-before/stream.log",
+      "bytes": 978,
+      "sha256": "11af6dc85171be539b5b451f1b580adfa0fd6279497d02c78b70d1c66cb93a7d"
+    },
+    {
+      "file": "records/malformed-before/summary.md",
+      "bytes": 1960,
+      "sha256": "f61031af856481aa6834013d7796721368e9c4c2cc6bb9e30c532b1aba5f9629"
+    },
+    {
+      "file": "records/malformed-before/test-output.log",
+      "bytes": 687,
+      "sha256": "4efce4e037ab50e8a181951c768ac11f3e258094953435f8141286125f8f2f50"
+    },
+    {
+      "file": "records/protected-source.json",
+      "bytes": 42,
+      "sha256": "271be6cf21e8b8d73c18e941b0424380d24b8618d01f987c73ad2c91467a693a"
+    },
+    {
+      "file": "records/repair.py",
+      "bytes": 2974,
+      "sha256": "17e192c38c61f6787cef9a8098d39b872c79601485b0b57780738e1bb538edc2"
+    },
+    {
+      "file": "records/review-after-first-correction.md",
+      "bytes": 3978,
+      "sha256": "52a8148a6ee7b58b641fe561ceee4dcc645498f18bb5143cbbb993db655ed874"
+    },
+    {
+      "file": "records/review-challenge-after-results.json",
+      "bytes": 7909,
+      "sha256": "fe78d820bbaa9db49d271b89561419379aedd57979a4ab5e572f12886551fad1"
+    },
+    {
+      "file": "records/review-challenge-after.cjs",
+      "bytes": 3800,
+      "sha256": "53fd67d16275f925dca222592c48ddc8faa727a8347d507547b0cdc7551c53cc"
+    },
+    {
+      "file": "records/review-challenge-final-results.json",
+      "bytes": 8421,
+      "sha256": "94d741d880a8f11cc5eaf8c974f849855550656c903eae7c207ab5a28c6da4ec"
+    },
+    {
+      "file": "records/review-challenge-final.cjs",
+      "bytes": 3800,
+      "sha256": "13ca3abd0d3ac5e2506d6c3a50671afeae5763d351e0c98063f8aa0cac3641e7"
+    },
+    {
+      "file": "records/review-challenge-results.json",
+      "bytes": 3366,
+      "sha256": "6c6c11d9a0130bae6e8808e60267aa184a44a3a04498a237f078dc3fcef26ad4"
+    },
+    {
+      "file": "records/review-challenge.cjs",
+      "bytes": 3168,
+      "sha256": "07240e4bf1e41b0d4f4fe6e06421fd4df900635b0c99ef443cf49202368dc4cb"
+    },
+    {
+      "file": "records/review-evidence-after-first.correction.cjs",
+      "bytes": 3960,
+      "sha256": "124329662ad24be33ed810482932296c118e29d4ba332a732e9bf06d3c6338a5"
+    },
+    {
+      "file": "records/review-evidence-after-first.correction.json",
+      "bytes": 10306,
+      "sha256": "509642a84b423da001e2859d3f8ff477ffee6645bd3c89dc81d67d72dbdb3a47"
+    },
+    {
+      "file": "records/review-evidence-final.cjs",
+      "bytes": 3972,
+      "sha256": "4fd6683c94eae8f3866aff7464653cdbf6c040c0487393eae4f950cd0bb8d242"
+    },
+    {
+      "file": "records/review-evidence-final.json",
+      "bytes": 13896,
+      "sha256": "cfec9d35c2451593c0131613d01451432396476a95dd69357dcf899b2052bab6"
+    },
+    {
+      "file": "records/review-evidence.cjs",
+      "bytes": 3886,
+      "sha256": "945f6a89885165d89b871daffd2d3a21abffe73ac2451d6e9af45634e9b1086e"
+    },
+    {
+      "file": "records/review-evidence.json",
+      "bytes": 5718,
+      "sha256": "2f341b99831aabacf89c425575978d299b6fb6a384f4ea3f1df171fe3e9d8af0"
+    },
+    {
+      "file": "records/review-final-sha256.json",
+      "bytes": 1795,
+      "sha256": "557b791a28373dc05ee5f1e6d70c20a51fc4ba43911652d51c09541a7df1b2db"
+    },
+    {
+      "file": "records/review-final-source/oracles/mutants/partial-font-driver-fidelity/bridge-filename-collision.json",
+      "bytes": 341,
+      "sha256": "b7f3c7ac3e6fce06c74a70b7442499c6e0bdc1cc671aa96f0b04ed4b78280748"
+    },
+    {
+      "file": "records/review-final-source/oracles/mutants/partial-font-driver-fidelity/context-without-entry-snapshot.json",
+      "bytes": 299,
+      "sha256": "cc961ea0b259a534df8d23d1d0f21571e4c0ef224af4a811b2aee013cd90163d"
+    },
+    {
+      "file": "records/review-final-source/oracles/mutants/partial-font-driver-fidelity/font-filename-collision.json",
+      "bytes": 315,
+      "sha256": "94e18f83d7c8ac85aebb8fe66c8e3eb7e7c9cbb2eb869c0123b6bed0e62aa618"
+    },
+    {
+      "file": "records/review-final-source/oracles/mutants/partial-font-driver-fidelity/history-without-entry-snapshot.json",
+      "bytes": 300,
+      "sha256": "d2462976119865523c7f90eb4a8ac007c2260cce821e5fc0ca46a59cc12de9ce"
+    },
+    {
+      "file": "records/review-final-source/oracles/mutants/partial-font-driver-fidelity/malformed-error-value.json",
+      "bytes": 343,
+      "sha256": "6de551f2f33be7680525e9032b36ec7284d091c634c5f0b24d25d99551ae812e"
+    },
+    {
+      "file": "records/review-final-source/oracles/mutants/partial-font-driver-fidelity/malformed-font-record.json",
+      "bytes": 355,
+      "sha256": "0c7fde83022d3ca6385cfec3f5efaab48f23e92802accb96a593ffc94bbc8ce2"
+    },
+    {
+      "file": "records/review-final-source/oracles/mutants/partial-font-driver-fidelity/original-receipt-masking.json",
+      "bytes": 1246,
+      "sha256": "61c6af2294a0fc20eddb1497ad903c5ea6dcbac9632571b4e78ed900c48f5f78"
+    },
+    {
+      "file": "records/review-final-source/oracles/mutants/partial-font-driver-fidelity/shared-context-provenance.json",
+      "bytes": 372,
+      "sha256": "9d2402d72f5c64747b627b5e1cf459c70196896b40c0990fa7fb88973ff416e6"
+    },
+    {
+      "file": "records/review-final-source/oracles/mutants/partial-font-driver-fidelity/wrong-source-fingerprint.json",
+      "bytes": 336,
+      "sha256": "b568b835b59983e7eb884e818062ec10f917c3ff60394b4297fd1aef5516dee0"
+    },
+    {
+      "file": "records/review-final-source/oracles/partial-font-driver-fidelity.oracle.test.ts",
+      "bytes": 23988,
+      "sha256": "c30616ec9779361862cb189bff817e025415dd4b60f1d11717d3eb16bbc93c75"
+    },
+    {
+      "file": "records/review-final-source/oracles/partial-font-refresh-driver.ts",
+      "bytes": 20476,
+      "sha256": "76da302a58e57ed0c297ad91c6104abaa7aa90bd0dcb1abcbf7754f3c162fd25"
+    },
+    {
+      "file": "records/review-final-source/oracles/partial-font-refresh-model.ts",
+      "bytes": 905,
+      "sha256": "aa85e79c62923d6f7956ad4f83f158e3c981f0dd8aa5806bbdb4e579e7214ae3"
+    },
+    {
+      "file": "records/review-final-source/src/typography/native-inputs.ts",
+      "bytes": 15073,
+      "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+    },
+    {
+      "file": "records/review-final.md",
+      "bytes": 8860,
+      "sha256": "71c3df787b85f6ec1477199416be93de92c4ef100886da4cd4342b817c1fb3ef"
+    },
+    {
+      "file": "records/review-gaps/results.json",
+      "bytes": 8031,
+      "sha256": "944211c9dbc0e2bcba573279630da60e4eff156c912b0c0da02c07686c3c193d"
+    },
+    {
+      "file": "records/review-gaps/state.json",
+      "bytes": 641,
+      "sha256": "d201d91fcaa60213ae985ac9c68ed418551a92fd4b9264fa9752aa15ba13950c"
+    },
+    {
+      "file": "records/review-gaps/stream.log",
+      "bytes": 818,
+      "sha256": "54612ffdf42a68149f755eea4cf601cfeeb219e779047cf2685b3ded957a152c"
+    },
+    {
+      "file": "records/review-gaps/summary.md",
+      "bytes": 1410,
+      "sha256": "2de2bfd49aae8e73588446118ecccb3943c8376d7f07017a4cc2c214bd6875f6"
+    },
+    {
+      "file": "records/review-gaps/test-output.log",
+      "bytes": 1282,
+      "sha256": "7072592208a62d73381f8a36a17650e11ee709700d065662262e90bb9ba58f7e"
+    },
+    {
+      "file": "records/review-green.json",
+      "bytes": 27329,
+      "sha256": "c10706cd4ebc715114c747b4cf248638c3fb4ab20a2b677dfd0d023b2480bf11"
+    },
+    {
+      "file": "records/review-loss-audit.json",
+      "bytes": 405,
+      "sha256": "8984aadbb3e711b0f72792921da0c8c4df0b70acb6b2401e1c559ac38b64f88a"
+    },
+    {
+      "file": "records/review-raw-initial.md",
+      "bytes": 10612,
+      "sha256": "dacfff680d6452006aa4167c036148f4c58ec7404813e4563ee557575a3006b5"
+    },
+    {
+      "file": "records/review.md",
+      "bytes": 10612,
+      "sha256": "dacfff680d6452006aa4167c036148f4c58ec7404813e4563ee557575a3006b5"
+    },
+    {
+      "file": "records/targeted-gaps/results.json",
+      "bytes": 6391,
+      "sha256": "5a116a23bec4bcaa8e3d881945642cb4e26cb2dd1d8b5f4f5e780ae71c181170"
+    },
+    {
+      "file": "records/targeted-gaps/state.json",
+      "bytes": 643,
+      "sha256": "55bda4ef666cdc781f7d7dace0be34ce5ba3f8555119f6030621a5ce78004d4f"
+    },
+    {
+      "file": "records/targeted-gaps/stream.log",
+      "bytes": 824,
+      "sha256": "ea956db40713ce8866bf087a0043d900567a8e7dfe83e2ed8d7a51718f44ac28"
+    },
+    {
+      "file": "records/targeted-gaps/summary.md",
+      "bytes": 1410,
+      "sha256": "c975376f9039ef1e4028d345154f076d702556b8b0bd5d3ff594ce1eed8034bb"
+    },
+    {
+      "file": "records/targeted-gaps/test-output.log",
+      "bytes": 1044,
+      "sha256": "0b8de98dd1d371bdd5c717d63a45d5258f241110e8af68010d8f697b1514d167"
+    },
+    {
+      "file": "records/value-before/results.json",
+      "bytes": 2261,
+      "sha256": "4c16b20153ea49af29c73beb9c255482431b1cfd3bfd07ecc15961992d08c0b3"
+    },
+    {
+      "file": "records/value-before/state.json",
+      "bytes": 642,
+      "sha256": "dc2f266273e38ad9b61abbd536dc63fe28687004436a46b186beaeead95adfea"
+    },
+    {
+      "file": "records/value-before/stream.log",
+      "bytes": 966,
+      "sha256": "29444e137965a755437b9fc4c4296935b3e91a829d46c2871831a972be216251"
+    },
+    {
+      "file": "records/value-before/summary.md",
+      "bytes": 1952,
+      "sha256": "cbab99b8f769ccca97e59eea8494e76adf37d4c5292ce8126c3dd3f2a28d0e18"
+    },
+    {
+      "file": "records/value-before/test-output.log",
+      "bytes": 687,
+      "sha256": "4efce4e037ab50e8a181951c768ac11f3e258094953435f8141286125f8f2f50"
+    },
+    {
+      "file": "source/oracles/mutants/partial-font-driver-fidelity/bridge-filename-collision.json",
+      "bytes": 341,
+      "sha256": "b7f3c7ac3e6fce06c74a70b7442499c6e0bdc1cc671aa96f0b04ed4b78280748"
+    },
+    {
+      "file": "source/oracles/mutants/partial-font-driver-fidelity/context-without-entry-snapshot.json",
+      "bytes": 299,
+      "sha256": "cc961ea0b259a534df8d23d1d0f21571e4c0ef224af4a811b2aee013cd90163d"
+    },
+    {
+      "file": "source/oracles/mutants/partial-font-driver-fidelity/font-filename-collision.json",
+      "bytes": 315,
+      "sha256": "94e18f83d7c8ac85aebb8fe66c8e3eb7e7c9cbb2eb869c0123b6bed0e62aa618"
+    },
+    {
+      "file": "source/oracles/mutants/partial-font-driver-fidelity/history-without-entry-snapshot.json",
+      "bytes": 300,
+      "sha256": "d2462976119865523c7f90eb4a8ac007c2260cce821e5fc0ca46a59cc12de9ce"
+    },
+    {
+      "file": "source/oracles/mutants/partial-font-driver-fidelity/malformed-error-value.json",
+      "bytes": 343,
+      "sha256": "6de551f2f33be7680525e9032b36ec7284d091c634c5f0b24d25d99551ae812e"
+    },
+    {
+      "file": "source/oracles/mutants/partial-font-driver-fidelity/malformed-font-record.json",
+      "bytes": 355,
+      "sha256": "0c7fde83022d3ca6385cfec3f5efaab48f23e92802accb96a593ffc94bbc8ce2"
+    },
+    {
+      "file": "source/oracles/mutants/partial-font-driver-fidelity/original-receipt-masking.json",
+      "bytes": 1246,
+      "sha256": "61c6af2294a0fc20eddb1497ad903c5ea6dcbac9632571b4e78ed900c48f5f78"
+    },
+    {
+      "file": "source/oracles/mutants/partial-font-driver-fidelity/shared-context-provenance.json",
+      "bytes": 372,
+      "sha256": "9d2402d72f5c64747b627b5e1cf459c70196896b40c0990fa7fb88973ff416e6"
+    },
+    {
+      "file": "source/oracles/mutants/partial-font-driver-fidelity/wrong-source-fingerprint.json",
+      "bytes": 336,
+      "sha256": "b568b835b59983e7eb884e818062ec10f917c3ff60394b4297fd1aef5516dee0"
+    },
+    {
+      "file": "source/oracles/partial-font-driver-fidelity.oracle.test.ts",
+      "bytes": 23988,
+      "sha256": "c30616ec9779361862cb189bff817e025415dd4b60f1d11717d3eb16bbc93c75"
+    },
+    {
+      "file": "source/oracles/partial-font-refresh-driver.ts",
+      "bytes": 20476,
+      "sha256": "76da302a58e57ed0c297ad91c6104abaa7aa90bd0dcb1abcbf7754f3c162fd25"
+    },
+    {
+      "file": "source/oracles/partial-font-refresh-model.ts",
+      "bytes": 905,
+      "sha256": "aa85e79c62923d6f7956ad4f83f158e3c981f0dd8aa5806bbdb4e579e7214ae3"
+    },
+    {
+      "file": "source/src/typography/native-inputs.ts",
+      "bytes": 15073,
+      "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+    }
+  ]
+}

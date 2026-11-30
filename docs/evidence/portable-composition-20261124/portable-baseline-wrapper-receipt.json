@@ -1,0 +1,8 @@
+{
+  "scope": "one Chrome-only eight-row wrapper representation experiment; no production/oracle/API change",
+  "files": {
+    "portable-baseline-wrapper-probe.cjs": "39e03834f4fee0133eb8975668ec2bf85e3e646f8ad7f77330fa12e751f5b5eb",
+    "portable-baseline-wrapper-probe.json": "1a12b7c24d3899eee8edbcb57d10cd8f64c4db4938681b105125b543bc74a498",
+    "portable-baseline-wrapper-probe.md": "19ff47725e4a0be2d08965ebb951a031b3412a2edd5eca4724442201ba1758b6"
+  }
+}

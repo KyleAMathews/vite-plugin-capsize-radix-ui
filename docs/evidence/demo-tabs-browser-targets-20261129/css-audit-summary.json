@@ -1,0 +1,283 @@
+{
+  "sheets": 23,
+  "findings": 1486,
+  "groups": [
+    {
+      "message": "core: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-marker-pseudo\" is only partially supported by Safari 27,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "core: plugin/no-unsupported-browser-features: Unexpected browser feature \"text-decoration\" is only partially supported by Edge 125-156, Firefox 126-160, Chrome 125-157, Safari 27,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27, Chrome for Android 157, Firefox for Android 160 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "core: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-text-indent\" is only partially supported by Edge 125-145, Chrome 125-145 (plugin/no-unsupported-browser-features)",
+      "count": 8
+    },
+    {
+      "message": "core: at-rule-disallowed-list: Unexpected at-rule \"@scope\" (at-rule-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "core: at-rule-disallowed-list: Unexpected at-rule \"@property\" (at-rule-disallowed-list)",
+      "count": 40
+    },
+    {
+      "message": "core: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"padding-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "core: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "core: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "core: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-end\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "core: declaration-property-value-disallowed-list: Unexpected value \"trim-both ex alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 64
+    },
+    {
+      "message": "core: declaration-property-value-disallowed-list: Unexpected value \"ex alphabetic\" for property \"text-box-edge\" (declaration-property-value-disallowed-list)",
+      "count": 8
+    },
+    {
+      "message": "core: declaration-property-value-disallowed-list: Unexpected value \"trim-both cap alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-marker-pseudo\" is only partially supported by Safari 27,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "radix: plugin/no-unsupported-browser-features: Unexpected browser feature \"text-decoration\" is only partially supported by Edge 125-156, Firefox 126-160, Chrome 125-157, Safari 27,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27, Chrome for Android 157, Firefox for Android 160 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "radix: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-text-indent\" is only partially supported by Edge 125-145, Chrome 125-145 (plugin/no-unsupported-browser-features)",
+      "count": 8
+    },
+    {
+      "message": "radix: at-rule-disallowed-list: Unexpected at-rule \"@scope\" (at-rule-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: at-rule-disallowed-list: Unexpected at-rule \"@property\" (at-rule-disallowed-list)",
+      "count": 40
+    },
+    {
+      "message": "radix: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"padding-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-end\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"--type-before-offset\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"--type-after-offset\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: declaration-property-value-disallowed-list: Unexpected value \"trim-both ex alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 500
+    },
+    {
+      "message": "radix: declaration-property-value-disallowed-list: Unexpected value \"ex alphabetic\" for property \"text-box-edge\" (declaration-property-value-disallowed-list)",
+      "count": 8
+    },
+    {
+      "message": "radix: declaration-property-value-disallowed-list: Unexpected value \"trim-both cap alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "base-ui: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-marker-pseudo\" is only partially supported by Safari 27,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "base-ui: plugin/no-unsupported-browser-features: Unexpected browser feature \"text-decoration\" is only partially supported by Edge 125-156, Firefox 126-160, Chrome 125-157, Safari 27,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27, Chrome for Android 157, Firefox for Android 160 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "base-ui: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-text-indent\" is only partially supported by Edge 125-145, Chrome 125-145 (plugin/no-unsupported-browser-features)",
+      "count": 8
+    },
+    {
+      "message": "base-ui: at-rule-disallowed-list: Unexpected at-rule \"@scope\" (at-rule-disallowed-list)",
+      "count": 8
+    },
+    {
+      "message": "base-ui: at-rule-disallowed-list: Unexpected at-rule \"@property\" (at-rule-disallowed-list)",
+      "count": 40
+    },
+    {
+      "message": "base-ui: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"padding-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "base-ui: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "base-ui: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "base-ui: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-end\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "base-ui: declaration-property-value-disallowed-list: Unexpected value \"trim-both ex alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 64
+    },
+    {
+      "message": "base-ui: declaration-property-value-disallowed-list: Unexpected value \"ex alphabetic\" for property \"text-box-edge\" (declaration-property-value-disallowed-list)",
+      "count": 8
+    },
+    {
+      "message": "base-ui: declaration-property-value-disallowed-list: Unexpected value \"trim-both cap alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "shadcn: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-marker-pseudo\" is only partially supported by Safari 27,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "shadcn: plugin/no-unsupported-browser-features: Unexpected browser feature \"text-decoration\" is only partially supported by Edge 125-156, Firefox 128-160, Chrome 125-157, Safari 27,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27, Chrome for Android 157, Firefox for Android 160 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "shadcn: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-text-indent\" is only partially supported by Edge 125-145, Chrome 125-145 (plugin/no-unsupported-browser-features)",
+      "count": 8
+    },
+    {
+      "message": "shadcn: at-rule-disallowed-list: Unexpected at-rule \"@scope\" (at-rule-disallowed-list)",
+      "count": 12
+    },
+    {
+      "message": "shadcn: at-rule-disallowed-list: Unexpected at-rule \"@property\" (at-rule-disallowed-list)",
+      "count": 40
+    },
+    {
+      "message": "shadcn: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"padding-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "shadcn: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "shadcn: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "shadcn: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-end\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "shadcn: declaration-property-value-disallowed-list: Unexpected value \"trim-both ex alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 64
+    },
+    {
+      "message": "shadcn: declaration-property-value-disallowed-list: Unexpected value \"ex alphabetic\" for property \"text-box-edge\" (declaration-property-value-disallowed-list)",
+      "count": 8
+    },
+    {
+      "message": "shadcn: declaration-property-value-disallowed-list: Unexpected value \"trim-both cap alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "mui: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-marker-pseudo\" is only partially supported by Safari 27,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "mui: plugin/no-unsupported-browser-features: Unexpected browser feature \"text-decoration\" is only partially supported by Edge 125-156, Firefox 126-160, Chrome 125-157, Safari 27,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27, Chrome for Android 157, Firefox for Android 160 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "mui: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-text-indent\" is only partially supported by Edge 125-145, Chrome 125-145 (plugin/no-unsupported-browser-features)",
+      "count": 8
+    },
+    {
+      "message": "mui: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-color-adjust\" is not supported by Chrome for Android 157 (plugin/no-unsupported-browser-features)",
+      "count": 8
+    },
+    {
+      "message": "mui: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-autofill\" is not supported by Firefox 126-160, Firefox for Android 160 (plugin/no-unsupported-browser-features)",
+      "count": 20
+    },
+    {
+      "message": "mui: at-rule-disallowed-list: Unexpected at-rule \"@scope\" (at-rule-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "mui: at-rule-disallowed-list: Unexpected at-rule \"@property\" (at-rule-disallowed-list)",
+      "count": 40
+    },
+    {
+      "message": "mui: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"padding-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 36
+    },
+    {
+      "message": "mui: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 36
+    },
+    {
+      "message": "mui: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 36
+    },
+    {
+      "message": "mui: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-end\" (declaration-property-unit-disallowed-list)",
+      "count": 36
+    },
+    {
+      "message": "mui: declaration-property-value-disallowed-list: Unexpected value \"trim-both ex alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 140
+    },
+    {
+      "message": "mui: declaration-property-value-disallowed-list: Unexpected value \"ex alphabetic\" for property \"text-box-edge\" (declaration-property-value-disallowed-list)",
+      "count": 8
+    },
+    {
+      "message": "mui: declaration-property-value-disallowed-list: Unexpected value \"trim-both cap alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 36
+    },
+    {
+      "message": "core: property-disallowed-list: Unexpected property \"size-adjust\" (property-disallowed-list)",
+      "count": 2
+    },
+    {
+      "message": "core: property-disallowed-list: Unexpected property \"ascent-override\" (property-disallowed-list)",
+      "count": 1
+    },
+    {
+      "message": "core: property-disallowed-list: Unexpected property \"descent-override\" (property-disallowed-list)",
+      "count": 1
+    },
+    {
+      "message": "core: property-disallowed-list: Unexpected property \"line-gap-override\" (property-disallowed-list)",
+      "count": 1
+    },
+    {
+      "message": "radix: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-resize\" is not supported by Safari on iOS 17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 1
+    }
+  ],
+  "note": "Audit remains RED. Findings include conservative portable-core guardrails and partial-support warnings, not 1486 independently established rendering bugs."
+}

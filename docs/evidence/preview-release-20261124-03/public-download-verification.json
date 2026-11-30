@@ -1,0 +1,27 @@
+[
+  {
+    "asset": "vite-plugin-capsize-radix-0.3.0-preview.20261124.3.tgz",
+    "sha256": "43c6557dc8485cc3978ff8ec6bac50837b6a37e710e119ec6d6a326877f8762d",
+    "anonymousDownloadMatches": true
+  },
+  {
+    "asset": "typography-next-devtools-0.3.0-preview.20261124.3.tgz",
+    "sha256": "c36dbc60fc22fe2aa9a564b59d84604cc6e386bedd48e81993ec1ac461f20e01",
+    "anonymousDownloadMatches": true
+  },
+  {
+    "asset": "typography-next-audit-20261124-03.tgz",
+    "sha256": "e9be161dc424d2ed83a8b9f32e68420b106538ab3578e40d57891adcc8529611",
+    "anonymousDownloadMatches": true
+  },
+  {
+    "asset": "SHA256SUMS",
+    "sha256": "1a11078b24966b05402443397145e12ad5fe8a71c41dbc68c1fb607cbe1b9a8b",
+    "anonymousDownloadMatches": true
+  },
+  {
+    "asset": "PREVIEW.md",
+    "sha256": "973b84ea7034d7d0080a0339d2242a2cbb1e58702010ffaf9cd588eff7d99c19",
+    "anonymousDownloadMatches": true
+  }
+]

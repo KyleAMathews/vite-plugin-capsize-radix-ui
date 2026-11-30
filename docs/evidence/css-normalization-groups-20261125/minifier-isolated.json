@@ -1,0 +1,30 @@
+{
+  "esbuild": "0.27.2",
+  "scope": "isolated diagnostic; observed scalar value changed by minifier, no production adoption",
+  "rows": [
+    {
+      "value": "1.0000000000000002e-10px",
+      "input": "p{padding-bottom:1.0000000000000002e-10px}",
+      "output": "p{padding-bottom:1.0000000000000002e-1px}\n",
+      "whitespace": "p{padding-bottom:1.0000000000000002e-10px}\n"
+    },
+    {
+      "value": "1e-10px",
+      "input": "p{padding-bottom:1e-10px}",
+      "output": "p{padding-bottom:1e-10px}\n",
+      "whitespace": "p{padding-bottom:1e-10px}\n"
+    },
+    {
+      "value": "1.2e-10px",
+      "input": "p{padding-bottom:1.2e-10px}",
+      "output": "p{padding-bottom:1.2e-1px}\n",
+      "whitespace": "p{padding-bottom:1.2e-10px}\n"
+    },
+    {
+      "value": "1.0000000000000002e-20px",
+      "input": "p{padding-bottom:1.0000000000000002e-20px}",
+      "output": "p{padding-bottom:1.0000000000000002e-2px}\n",
+      "whitespace": "p{padding-bottom:1.0000000000000002e-20px}\n"
+    }
+  ]
+}

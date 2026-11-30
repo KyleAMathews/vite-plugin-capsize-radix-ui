@@ -1,0 +1,181 @@
+{
+  "scope": "Two independently accepted bounded source slices plus separately accepted canonical/current-source/package stage. Archive refresh is read-only evidence preparation.",
+  "finalSourceSHA256": "9f866f2fdfeaa624ec3e6ee6fd46448d7c11b3c8048295152bc0a8ee79ee0f98",
+  "reviewedLeadingOracleSHA256": "9d3019d3c75fc76a3d0caf4190f72531650408cae48193ed79f45f9952e9ae1e",
+  "canonicalLeadingOracleSHA256": "709cde4ffea80e0176beee499d068a6a051e42250891363121e7a798599f049f",
+  "independentReviewSHA256": "08f9750443bc8f5ee595a156af8adee3bc5105dfff876fa69a86c41b50023ce5",
+  "reviewIndexSHA256": "f08bba9a00c3e8cd1680a918c6d46143416cdaf4e2eef076f971b1f452c2a206",
+  "sealedActualChecksPerArm": 58,
+  "freshCanonicalChecks": 58,
+  "explicitEarlierLegacyChecksPerArm": 753,
+  "distinctPassingIdentitiesPerArm": 811,
+  "notOneFreshFinalSource811Invocation": true,
+  "canonical58NotAdditionalDistinctIdentities": true,
+  "generated": {
+    "before": 20,
+    "candidate": 31,
+    "newHelperKeys": 18,
+    "removedHelperKeys": 7,
+    "sharedNativeKeys": 13,
+    "unexecutedOtherSitesEachArm": 72
+  },
+  "allEightSizes": [
+    {
+      "adapter": "radix",
+      "snapshots": 1,
+      "before": 103854,
+      "after": 103854,
+      "gzip": [
+        7792,
+        7792
+      ],
+      "brotli": [
+        5629,
+        5629
+      ],
+      "same": true
+    },
+    {
+      "adapter": "base-ui",
+      "snapshots": 1,
+      "before": 55919,
+      "after": 55919,
+      "gzip": [
+        5182,
+        5182
+      ],
+      "brotli": [
+        4163,
+        4163
+      ],
+      "same": true
+    },
+    {
+      "adapter": "shadcn",
+      "snapshots": 1,
+      "before": 149283,
+      "after": 96795,
+      "gzip": [
+        8315,
+        7020
+      ],
+      "brotli": [
+        5292,
+        5194
+      ],
+      "same": false
+    },
+    {
+      "adapter": "mui",
+      "snapshots": 1,
+      "before": 955037,
+      "after": 955037,
+      "gzip": [
+        31373,
+        31373
+      ],
+      "brotli": [
+        14535,
+        14535
+      ],
+      "same": true
+    },
+    {
+      "adapter": "radix",
+      "snapshots": 3,
+      "before": 201793,
+      "after": 201793,
+      "gzip": [
+        16421,
+        16421
+      ],
+      "brotli": [
+        9125,
+        9125
+      ],
+      "same": true
+    },
+    {
+      "adapter": "base-ui",
+      "snapshots": 3,
+      "before": 109108,
+      "after": 109108,
+      "gzip": [
+        9031,
+        9031
+      ],
+      "brotli": [
+        6059,
+        6059
+      ],
+      "same": true
+    },
+    {
+      "adapter": "shadcn",
+      "snapshots": 3,
+      "before": 450047,
+      "after": 291233,
+      "gzip": [
+        23482,
+        19673
+      ],
+      "brotli": [
+        8511,
+        7947
+      ],
+      "same": false
+    },
+    {
+      "adapter": "mui",
+      "snapshots": 3,
+      "before": 1875654,
+      "after": 1875654,
+      "gzip": [
+        78776,
+        78776
+      ],
+      "brotli": [
+        21722,
+        21722
+      ],
+      "same": true
+    }
+  ],
+  "fixedOriginalTargets": {
+    "recorded": "2026-11-24",
+    "rawBytes": {
+      "radix": 925412,
+      "base-ui": 479056,
+      "shadcn": 1081268,
+      "mui": 5560204
+    },
+    "muiNativeRawBytes": 73683,
+    "note": "Fixed original three-snapshot fixture; current measurements do not reset the 50x goal"
+  },
+  "sourceFormattingCompiledJavaScriptSHA256": "742dd3837f6b89f3bb2fe59cdaccb929bf3dea0d09d7eb71fc3e349923a34cd4",
+  "finiteLeadingWitness": {
+    "nominalPx": 14,
+    "authoredLeading": 2.5,
+    "healthyPeriodPx": 35,
+    "faultInheritedPeriodPx": 40
+  },
+  "knownOpenGenericDIVCounterexamples": [
+    {
+      "nominalPx": 12,
+      "authoredLeading": 2.5,
+      "actualPeriodPx": 31,
+      "authoredPeriodPx": 30
+    },
+    {
+      "nominalPx": 72,
+      "authoredLeading": 2.5,
+      "actualPeriodPx": 182,
+      "authoredPeriodPx": 180
+    }
+  ],
+  "parentCurrentSource58AndBuildEvidence": "ACCEPTED within the recorded final-current closing bounds; raw reports/logs and closing review are bundled.",
+  "defaultDiscoveryAndCurrentSourceAdoption": "ACCEPTED; current source, formatted modules and additive ordinary reference-all discovery are bound separately from historical handoff copies.",
+  "finalCurrentStatus": "final-current-status.json",
+  "releaseReady": false,
+  "newTestsBrowserBuildDependenciesInstallCanonicalForgeOrReleasePerformed": false
+}

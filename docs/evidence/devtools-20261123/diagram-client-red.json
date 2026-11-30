@@ -1,0 +1,12 @@
+{
+  "browser": "157.0.8103.79",
+  "platform": "darwin",
+  "checks": [
+    "two instances have unique ids"
+  ],
+  "errors": [],
+  "failure": {
+    "message": "Expected values to be strictly equal:\n\n'' !== 'cap-height'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'' !== 'cap-height'\n\n    at /Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/devtools-20261123/receiving.cjs:25:189\n    at check (/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/devtools-20261123/receiving.cjs:15:27)\n    at /Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/devtools-20261123/receiving.cjs:25:125"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-24",
+  "pin": "6d05f05",
+  "state": "Uncommitted working tree; source-hashes bind this evidence, no release/publish performed.",
+  "registered": {
+    "actualApp": 174,
+    "sharedBridge": 73,
+    "decoration": 114,
+    "explicitWeightClientServer": 98,
+    "bodySizeRhythmAndProse": 1225
+  },
+  "proseBrowserRows": {
+    "chromium": 576,
+    "firefox": 576,
+    "webkit": 576
+  },
+  "directFaults": {
+    "rejected": 17,
+    "total": 17,
+    "initialItalicSurvivor": "retained separately, rejected after real-italic coverage"
+  },
+  "automaticGapCheck": {
+    "baselineFiles": 1,
+    "mutants": 3,
+    "kills": 0,
+    "gaps": 3,
+    "limit": "External Vite-built bundle mutation transport; no exhaustive closure claim."
+  },
+  "reviewDispositions": {
+    "fixed-now": 25,
+    "accepted-design": 1
+  },
+  "frozenStudyFiles": {
+    "checked": 63,
+    "changed": 0
+  }
+}

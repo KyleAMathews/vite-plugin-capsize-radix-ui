@@ -1,0 +1,129 @@
+{
+  "rows": [
+    {
+      "integration": "radix",
+      "wide": {
+        "size": 18,
+        "gap": 0,
+        "indent": 27,
+        "actualIndent": 27,
+        "controls": 9
+      },
+      "narrow": {
+        "size": 16,
+        "gap": 0,
+        "indent": 24,
+        "actualIndent": 24,
+        "controls": 9
+      },
+      "smallContainer": {
+        "size": 16,
+        "gap": 0,
+        "indent": 24,
+        "actualIndent": 24,
+        "controls": 9
+      },
+      "largeContainer": {
+        "size": 18,
+        "gap": 0,
+        "indent": 27,
+        "actualIndent": 27,
+        "controls": 9
+      }
+    },
+    {
+      "integration": "mui",
+      "wide": {
+        "size": 18,
+        "gap": 0,
+        "indent": 27,
+        "actualIndent": 27,
+        "controls": 9
+      },
+      "narrow": {
+        "size": 16,
+        "gap": 0,
+        "indent": 24,
+        "actualIndent": 24,
+        "controls": 9
+      },
+      "smallContainer": {
+        "size": 16,
+        "gap": 0,
+        "indent": 24,
+        "actualIndent": 24,
+        "controls": 9
+      },
+      "largeContainer": {
+        "size": 18,
+        "gap": 0,
+        "indent": 27,
+        "actualIndent": 27,
+        "controls": 9
+      }
+    },
+    {
+      "integration": "base-ui",
+      "wide": {
+        "size": 18,
+        "gap": 0,
+        "indent": 27,
+        "actualIndent": 27,
+        "controls": 9
+      },
+      "narrow": {
+        "size": 16,
+        "gap": 0,
+        "indent": 24,
+        "actualIndent": 24,
+        "controls": 9
+      },
+      "smallContainer": {
+        "size": 16,
+        "gap": 0,
+        "indent": 24,
+        "actualIndent": 24,
+        "controls": 9
+      },
+      "largeContainer": {
+        "size": 18,
+        "gap": 0,
+        "indent": 27,
+        "actualIndent": 27,
+        "controls": 9
+      }
+    },
+    {
+      "integration": "shadcn",
+      "wide": {
+        "size": 18,
+        "gap": 0,
+        "indent": 27,
+        "actualIndent": 27,
+        "controls": 9
+      },
+      "narrow": {
+        "size": 16,
+        "gap": 0,
+        "indent": 24,
+        "actualIndent": 24,
+        "controls": 9
+      },
+      "smallContainer": {
+        "size": 16,
+        "gap": 0,
+        "indent": 24,
+        "actualIndent": 24,
+        "controls": 9
+      },
+      "largeContainer": {
+        "size": 18,
+        "gap": 0,
+        "indent": 27,
+        "actualIndent": 27,
+        "controls": 9
+      }
+    }
+  ],
+  "errors": []
+}

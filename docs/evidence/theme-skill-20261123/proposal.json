@@ -1,0 +1,33 @@
+{
+  "title": "Quiet editorial",
+  "baseFontSize": "16px",
+  "baseLineHeight": 1.3,
+  "headerLineHeight": 1.08,
+  "scaleRatio": 1.65,
+  "bodyFontFamily": [
+    "Source Serif 4",
+    "serif"
+  ],
+  "headerFontFamily": [
+    "Inter",
+    "sans-serif"
+  ],
+  "codeFontFamily": [
+    "Source Code Pro",
+    "monospace"
+  ],
+  "bodyWeight": 400,
+  "headerWeight": 700,
+  "boldWeight": 700,
+  "blockMarginBottom": 0.8,
+  "contexts": {
+    "ui": {},
+    "article": {
+      "baseFontSize": "18px",
+      "baseLineHeight": 1.45,
+      "scaleRatio": 1.85,
+      "headerLineHeight": 1.08,
+      "blockMarginBottom": 0.6896551724137931
+    }
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "label": "outer first",
+    "size": "14px",
+    "line": "21px",
+    "headingSize": "28px",
+    "headingLine": "30.8px"
+  },
+  {
+    "label": "inner first",
+    "size": "14px",
+    "line": "21px",
+    "headingSize": "28px",
+    "headingLine": "30.8px"
+  }
+]

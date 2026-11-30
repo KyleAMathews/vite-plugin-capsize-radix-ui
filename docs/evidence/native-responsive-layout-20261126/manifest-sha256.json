@@ -1,0 +1,102 @@
+{
+  "archive-verification.json": {
+    "sha256": "6bcb7c2ec64833a12d7e3f2766db9edb10833024ecbc09ed7d507a2ace1cd1da",
+    "bytes": 842
+  },
+  "tar-members-sha256.json": {
+    "sha256": "74478207f62b38b3d3aa437330c79e849786534f40c4ebaf614cdf1f288c0b47",
+    "bytes": 45012
+  },
+  "independent-review.md": {
+    "sha256": "8e5b1eb24eb0cd243944ae99abb4be033f6b5b16de18a2f41dc2a4e327a72765",
+    "bytes": 11139
+  },
+  "oracle-closure.json": {
+    "sha256": "c908419b7981863945616210b7471152500c913fef706cdba760cd5ac1500d95",
+    "bytes": 18919
+  },
+  "decision-binding.json": {
+    "sha256": "55b5c3914052759141f78b1e216c71186f61b448ef59c3039cd2d9770af1dfb2",
+    "bytes": 413
+  },
+  "chronology.json": {
+    "sha256": "1b4b8e0a28f26434af4621ae243518a08f2722f5206557035480a97ba7e0875f",
+    "bytes": 7098
+  },
+  "original-input-inventory.json": {
+    "sha256": "c097500df1c26c2bf8505d5251e1df4849ab167834c1e8568b83ef6166ab5483",
+    "bytes": 450195
+  },
+  "exclusions.json": {
+    "sha256": "4c87c1bd9a57706b5ecb26f3f2421880e963364c16c4fd00dc1f55aa3eee4b00",
+    "bytes": 1914
+  },
+  "capsule_tools.py": {
+    "sha256": "7e4a93b748ab7f045a7777d129890d8be27500f57aa2de15688e848770cb13c9",
+    "bytes": 6924
+  },
+  "README.md": {
+    "sha256": "51cca0a715cb66b5c9c45e31ea824e905c9dabeb65bdc9b8c914b7af04365729",
+    "bytes": 6040
+  },
+  "archive-responsive.py": {
+    "sha256": "bd5391fe661d64743949d2f6bf41aece876ab501e6b1bed9e56a0cc01d368f25",
+    "bytes": 16468
+  },
+  "accepted-summary.json": {
+    "sha256": "1e1f57d87a3df73b9019eb7594843b9605c7c853d45384cdbdd6dbdadc773c4c",
+    "bytes": 15834
+  },
+  "records.json": {
+    "sha256": "85e3dd8eec4cf6b80c788eb95067085f9af3a791d147c25e4bdac263ca8551a2",
+    "bytes": 680506
+  },
+  "source-graphs.json": {
+    "sha256": "4ec5a48bdf501f8fba167968cf28e3bf1978c05e47296db8e4d9ec3f15ff4c3f",
+    "bytes": 84850
+  },
+  "raw-evidence.tar.gz": {
+    "sha256": "5cd7c83c1960baa4a14dc41e6bd11777e05930b3faf614ed17cb3d498ecb2cb6",
+    "bytes": 1413383
+  },
+  "verify.py": {
+    "sha256": "7638efb9513c44dd50c64c466dbe8fcdca5d9d6df20c82c793c930dff1ba13fe",
+    "bytes": 17290
+  },
+  "pins.json": {
+    "sha256": "5ceba510304b870e7e6561cf866bc86f92cc2cc5dba9b7e771ce365d0e5b8006",
+    "bytes": 1843
+  },
+  "lifecycle-cross-reference.json": {
+    "sha256": "f85b69ce222b7b13d8344b372d805052852b58db4f000009ae71934c56113dd5",
+    "bytes": 3249
+  },
+  "review-author-bindings.json": {
+    "sha256": "d1097cba2212f328d1c634b963caa64692c852699b9a1c1dcae9cb2b5d393b1e",
+    "bytes": 1603
+  },
+  "decisions/HELP-009.md": {
+    "sha256": "c9cac847bba6315bf68e2ba4c30df5a3df6879cec70e44e0316b52856854dd9a",
+    "bytes": 1797
+  },
+  "final-source/oracles/native-role-responsive-layout.oracle.test.mjs": {
+    "sha256": "eb15cec24972506faf406dcb7ebdc0b0c4e8a26cd4ae6b0a3858b3c6d6f2612f",
+    "bytes": 8947
+  },
+  "final-source/oracles/native-role-responsive-layout-driver.mjs": {
+    "sha256": "1eea98321c3db9dea0e2b6f9a70873fdc68ba71a7e2e3c6117e9796053fdf208",
+    "bytes": 12740
+  },
+  "final-source/oracles/native-role-responsive-layout-options.ts": {
+    "sha256": "f2b6b574bbab34d43e5c89bac2034918eeb6ea92744a90b83bd545322038cb48",
+    "bytes": 339
+  },
+  "final-source/oracles/native-role-responsive-layout-histories.mjs": {
+    "sha256": "2e2903d59149bd1855c0f8778249c4f42c7406c594e493c6042360c2836fae96",
+    "bytes": 700
+  },
+  "final-source/src/typography/native-control-source.ts": {
+    "sha256": "eeea230b455129739540a87be7cdc78f3abc735834a61c1b93b4bf6b7a5d7b0d",
+    "bytes": 24385
+  }
+}

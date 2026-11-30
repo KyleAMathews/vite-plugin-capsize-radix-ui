@@ -1,0 +1,20 @@
+{
+  "head": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "uncommitted working tree; exact content hashes identify reviewed files",
+  "sources": {
+    "src/typography/font-normalization.ts": "a982ff23fd91bfe87156d5911c3d9983ed4bcd868f210ffce9e12860c6da9ef7",
+    "scripts/measure-typography-css.mjs": "98ecf25f87297e507d4f1a81e8fe3458b60c76ed13a43f9fa1200efa5686afc0",
+    "oracles/source-token-consumers.oracle.test.ts": "1a4c95c99552bc95d8a5244eb4d153acdb36b3890beebdf062478fa0107d743d",
+    "oracles/source-token-model.ts": "4a4d5669213614b9645aa10a7331b47592e442f7b557fa56159ee736ddb7cc39",
+    "oracles/source-token-receiver.ts": "33374e452db61418b7a6435ffdadd14e128b8b78822a4a66d933cd0aa9bb093c",
+    "oracles/source-token-consumers.vitest.config.ts": "a0b0a9bc68efb18983a8ef756c22900cfd13b59845a3d8a88649e2a2906f4901",
+    "oracles/source-token-consumers.tsconfig.json": "ab25dc4b2761cfeef8f317992d75ba79c8b2ea741fa12f3709829ccfcd9cf887",
+    "oracles/normalization-evidence-check.ts": "f301b8ba37c635f00ea7d61a9d228a43f3b025afb8431f485ec27f485e68f731",
+    "oracles/source-token-receiver-fidelity.oracle.test.ts": "12a2dca8fd1842ded5a53c4571544bf6275c0814d98444933ece202db856e516",
+    "oracles/source-token-receiver-fidelity.vitest.config.ts": "84a4e642c7976804f97d29956b60e0a9ec6fc6603c0a1056c42ead1146230341",
+    "oracles/normalization-bundle-gaps.vitest.config.ts": "1f144bef97ed7ab83a38a13961c150468e011e38acd1b3e6f220f530bbbea99e",
+    "oracles/recipe-receiving.oracle.test.tsx": "4f37a3d10b38400e7e10231f64a84ca0fbb0cf384f002eb9d4d0b2bb69785333",
+    "oracles/mutants/normalization-bundle/faults.json": "fe6add2340388ad34364d1180c31a0d696da675a49faae517fa2a65e227934f5",
+    "oracles/mutants/source-token-receiver-fidelity/faults.json": "e69aa18de10cf228a27d2a2dfc0340bbaddadec6d7a58dae3228ea8bd663ce11"
+  }
+}

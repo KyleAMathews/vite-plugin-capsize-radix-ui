@@ -1,0 +1,92 @@
+{
+  "referenceMass": 927831,
+  "candidateMass": 926247,
+  "matchedMass": 926247,
+  "missingMass": 1584,
+  "extraMass": 0,
+  "referenceOpaquePixels": 1212.8509803921568,
+  "candidateOpaquePixels": 1210.7803921568627,
+  "missingRatio": 0.001707207454805886,
+  "extraRatio": 0,
+  "referenceExtent": [
+    112,
+    134
+  ],
+  "candidateExtent": [
+    113,
+    134
+  ],
+  "diffs": [
+    {
+      "x": 206,
+      "y": 112,
+      "reference": [
+        248,
+        248,
+        248
+      ],
+      "candidate": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "x": 207,
+      "y": 112,
+      "reference": [
+        111,
+        111,
+        111
+      ],
+      "candidate": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "x": 208,
+      "y": 112,
+      "reference": [
+        38,
+        38,
+        38
+      ],
+      "candidate": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "x": 209,
+      "y": 112,
+      "reference": [
+        106,
+        106,
+        106
+      ],
+      "candidate": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "x": 210,
+      "y": 112,
+      "reference": [
+        244,
+        244,
+        244
+      ],
+      "candidate": [
+        255,
+        255,
+        255
+      ]
+    }
+  ],
+  "classification": "Real ink loss at forced-hidden top boundary; no displacement or replacement ink. Canonical ratio is diagnostic and does not clear the strict smoke failure."
+}

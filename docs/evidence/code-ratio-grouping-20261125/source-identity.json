@@ -1,0 +1,18 @@
+{
+  "head": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "uncommitted working tree; exact content hashes identify reviewed files",
+  "sources": {
+    "src/typography/stylesheet-groups.ts": "108c4405bf7970dbb275b1f6630e94a683f3be78d5f38bf2e89efafb3f62d5f1",
+    "src/typography/stylesheet.ts": "2b093c7f70c7de8bbfcc24817fb4e5093d1336c2f3d4c8443c112e2b7369d3b8",
+    "src/typography/code-styles.ts": "989d58a25f0fb2dcdb88560d769f4639a5c4ac393db05e67dab8d32d78e5d24a",
+    "src/typography/font-normalization.ts": "a982ff23fd91bfe87156d5911c3d9983ed4bcd868f210ffce9e12860c6da9ef7",
+    "src/typography/typography.ts": "eac36b6281cffeaefb91e605a54111dabe93688ec307d1f54e0517e7a2b5660a",
+    "oracles/code-rendering.oracle.test.ts": "b8049ea2d6b6be54803dd68ae5300e0e5082a2181ec0e3df68e234f092adbb25",
+    "oracles/code-browser-driver.ts": "14b08c4992af1e9c7b8d7bff814ac04803884c636d7f653d1fbfef2668da8ebc",
+    "oracles/code-fixture.tsx": "a1df73d3113327734501d7c7f2128579a344768b65b92fd7a291cc3daa02f41f",
+    "oracles/code-font-inputs.ts": "d602310665ac01781604f7ad75287f5bf6f2fe00eaca6d59df116b837dc7187d",
+    "oracles/apparent-size-model.ts": "c1ac98a90dc23da76b01982c1424e74c90baa3844d5471430708f8d7eb7587b0",
+    "oracles/code-ratio-grouping-gaps.vitest.config.ts": "3377995f94d7c30884cc940bb9491377aa7a32be188b1451c0500b26e4e182b3",
+    "oracles/mutants/code-ratio-grouping/faults.json": "47ea2c9a9f4475040f43059a8258fbf299e412c7ea3f82f1334bacba955e0d8d"
+  }
+}

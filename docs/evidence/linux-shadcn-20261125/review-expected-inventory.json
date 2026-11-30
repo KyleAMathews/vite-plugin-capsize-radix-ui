@@ -1,0 +1,1662 @@
+[
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"source-serif-4\",\"family\":\"Source Serif 4\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"source-serif-4\",\"family\":\"Source Serif 4\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"source-sans-3\",\"family\":\"Source Sans 3\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"source-sans-3\",\"family\":\"Source Sans 3\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"rosario\",\"family\":\"Rosario\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"rosario\",\"family\":\"Rosario\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"crimson-text\",\"family\":\"Crimson Text\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"crimson-text\",\"family\":\"Crimson Text\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"crimson-pro\",\"family\":\"Crimson Pro\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"crimson-pro\",\"family\":\"Crimson Pro\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"montserrat\",\"family\":\"Montserrat\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"montserrat\",\"family\":\"Montserrat\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"arvo\",\"family\":\"Arvo\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"arvo\",\"family\":\"Arvo\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"alegreya\",\"family\":\"Alegreya\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"alegreya\",\"family\":\"Alegreya\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"alegreya-sans\",\"family\":\"Alegreya Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"alegreya-sans\",\"family\":\"Alegreya Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"playfair-display\",\"family\":\"Playfair Display\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"playfair-display\",\"family\":\"Playfair Display\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"fira-sans\",\"family\":\"Fira Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"fira-sans\",\"family\":\"Fira Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"quattrocento-sans\",\"family\":\"Quattrocento Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"quattrocento-sans\",\"family\":\"Quattrocento Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"libre-baskerville\",\"family\":\"Libre Baskerville\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"libre-baskerville\",\"family\":\"Libre Baskerville\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"raleway\",\"family\":\"Raleway\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"raleway\",\"family\":\"Raleway\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"lato\",\"family\":\"Lato\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"lato\",\"family\":\"Lato\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"pt-sans\",\"family\":\"PT Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"pt-sans\",\"family\":\"PT Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"oswald\",\"family\":\"Oswald\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"oswald\",\"family\":\"Oswald\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"merriweather\",\"family\":\"Merriweather\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"merriweather\",\"family\":\"Merriweather\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"merriweather-sans\",\"family\":\"Merriweather Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"merriweather-sans\",\"family\":\"Merriweather Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"source-code-pro\",\"family\":\"Source Code Pro\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"source-code-pro\",\"family\":\"Source Code Pro\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"instrument-serif\",\"family\":\"Instrument Serif\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"instrument-serif\",\"family\":\"Instrument Serif\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"instrument-sans\",\"family\":\"Instrument Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"instrument-sans\",\"family\":\"Instrument Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"dm-serif-display\",\"family\":\"DM Serif Display\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"dm-serif-display\",\"family\":\"DM Serif Display\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"dm-sans\",\"family\":\"DM Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"dm-sans\",\"family\":\"DM Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"fraunces\",\"family\":\"Fraunces\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"fraunces\",\"family\":\"Fraunces\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"plus-jakarta-sans\",\"family\":\"Plus Jakarta Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"plus-jakarta-sans\",\"family\":\"Plus Jakarta Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"space-grotesk\",\"family\":\"Space Grotesk\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"space-grotesk\",\"family\":\"Space Grotesk\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"space-mono\",\"family\":\"Space Mono\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"space-mono\",\"family\":\"Space Mono\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"newsreader\",\"family\":\"Newsreader\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"newsreader\",\"family\":\"Newsreader\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"figtree\",\"family\":\"Figtree\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"figtree\",\"family\":\"Figtree\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"bodoni-moda\",\"family\":\"Bodoni Moda\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"bodoni-moda\",\"family\":\"Bodoni Moda\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"outfit\",\"family\":\"Outfit\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"outfit\",\"family\":\"Outfit\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"manrope\",\"family\":\"Manrope\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"manrope\",\"family\":\"Manrope\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"atkinson-hyperlegible\",\"family\":\"Atkinson Hyperlegible\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"atkinson-hyperlegible\",\"family\":\"Atkinson Hyperlegible\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"literata\",\"family\":\"Literata\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"literata\",\"family\":\"Literata\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "reach",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "calibration: context corrupted",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "calibration: viewport corrupted",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "calibration: remote-ink corrupted",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "calibration: internal ink missing",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-paint",
+    "name": "determinism",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-native-behavior",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-native-behavior",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-native-behavior",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-native-behavior",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-native-behavior",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-native-behavior",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-native-behavior",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-native-behavior",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-native-behavior",
+    "name": "reach",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-native-behavior",
+    "name": "calibration: restoration missing",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-native-behavior",
+    "name": "determinism",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-caret-visibility",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-caret-visibility",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-caret-visibility",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-caret-visibility",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-caret-visibility",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-caret-visibility",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-caret-visibility",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-caret-visibility",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-caret-visibility",
+    "name": "reach",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-caret-visibility",
+    "name": "calibration: native caret deliberately hidden in browser",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-caret-visibility",
+    "name": "calibration: caret absent",
+    "selected": false
+  },
+  {
+    "id": "demo-base-ui-editor-caret-visibility",
+    "name": "determinism",
+    "selected": false
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"source-serif-4\",\"family\":\"Source Serif 4\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"source-serif-4\",\"family\":\"Source Serif 4\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"source-sans-3\",\"family\":\"Source Sans 3\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"source-sans-3\",\"family\":\"Source Sans 3\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"rosario\",\"family\":\"Rosario\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"rosario\",\"family\":\"Rosario\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"crimson-text\",\"family\":\"Crimson Text\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"crimson-text\",\"family\":\"Crimson Text\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"crimson-pro\",\"family\":\"Crimson Pro\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"crimson-pro\",\"family\":\"Crimson Pro\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"montserrat\",\"family\":\"Montserrat\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"montserrat\",\"family\":\"Montserrat\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"arvo\",\"family\":\"Arvo\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"arvo\",\"family\":\"Arvo\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"alegreya\",\"family\":\"Alegreya\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"alegreya\",\"family\":\"Alegreya\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"alegreya-sans\",\"family\":\"Alegreya Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"alegreya-sans\",\"family\":\"Alegreya Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"playfair-display\",\"family\":\"Playfair Display\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"playfair-display\",\"family\":\"Playfair Display\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"fira-sans\",\"family\":\"Fira Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"fira-sans\",\"family\":\"Fira Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"quattrocento-sans\",\"family\":\"Quattrocento Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"quattrocento-sans\",\"family\":\"Quattrocento Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"libre-baskerville\",\"family\":\"Libre Baskerville\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"libre-baskerville\",\"family\":\"Libre Baskerville\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"raleway\",\"family\":\"Raleway\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"raleway\",\"family\":\"Raleway\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"lato\",\"family\":\"Lato\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"lato\",\"family\":\"Lato\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"pt-sans\",\"family\":\"PT Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"pt-sans\",\"family\":\"PT Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"oswald\",\"family\":\"Oswald\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"oswald\",\"family\":\"Oswald\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"merriweather\",\"family\":\"Merriweather\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"merriweather\",\"family\":\"Merriweather\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"merriweather-sans\",\"family\":\"Merriweather Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"merriweather-sans\",\"family\":\"Merriweather Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"source-code-pro\",\"family\":\"Source Code Pro\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"source-code-pro\",\"family\":\"Source Code Pro\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"instrument-serif\",\"family\":\"Instrument Serif\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"instrument-serif\",\"family\":\"Instrument Serif\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"instrument-sans\",\"family\":\"Instrument Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"instrument-sans\",\"family\":\"Instrument Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"dm-serif-display\",\"family\":\"DM Serif Display\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"dm-serif-display\",\"family\":\"DM Serif Display\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"dm-sans\",\"family\":\"DM Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"dm-sans\",\"family\":\"DM Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"fraunces\",\"family\":\"Fraunces\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"fraunces\",\"family\":\"Fraunces\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"plus-jakarta-sans\",\"family\":\"Plus Jakarta Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"plus-jakarta-sans\",\"family\":\"Plus Jakarta Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"space-grotesk\",\"family\":\"Space Grotesk\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"space-grotesk\",\"family\":\"Space Grotesk\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"space-mono\",\"family\":\"Space Mono\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"space-mono\",\"family\":\"Space Mono\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"newsreader\",\"family\":\"Newsreader\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"newsreader\",\"family\":\"Newsreader\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"figtree\",\"family\":\"Figtree\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"figtree\",\"family\":\"Figtree\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"bodoni-moda\",\"family\":\"Bodoni Moda\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"bodoni-moda\",\"family\":\"Bodoni Moda\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"outfit\",\"family\":\"Outfit\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"outfit\",\"family\":\"Outfit\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"manrope\",\"family\":\"Manrope\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"manrope\",\"family\":\"Manrope\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"atkinson-hyperlegible\",\"family\":\"Atkinson Hyperlegible\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"atkinson-hyperlegible\",\"family\":\"Atkinson Hyperlegible\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"literata\",\"family\":\"Literata\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"literata\",\"family\":\"Literata\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"source-serif-4\",\"family\":\"Source Serif 4\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"source-serif-4\",\"family\":\"Source Serif 4\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"source-sans-3\",\"family\":\"Source Sans 3\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"source-sans-3\",\"family\":\"Source Sans 3\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"rosario\",\"family\":\"Rosario\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"rosario\",\"family\":\"Rosario\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"crimson-text\",\"family\":\"Crimson Text\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"crimson-text\",\"family\":\"Crimson Text\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"crimson-pro\",\"family\":\"Crimson Pro\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"crimson-pro\",\"family\":\"Crimson Pro\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"montserrat\",\"family\":\"Montserrat\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"montserrat\",\"family\":\"Montserrat\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"arvo\",\"family\":\"Arvo\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"arvo\",\"family\":\"Arvo\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"alegreya\",\"family\":\"Alegreya\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"alegreya\",\"family\":\"Alegreya\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"alegreya-sans\",\"family\":\"Alegreya Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"alegreya-sans\",\"family\":\"Alegreya Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"playfair-display\",\"family\":\"Playfair Display\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"playfair-display\",\"family\":\"Playfair Display\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"fira-sans\",\"family\":\"Fira Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"fira-sans\",\"family\":\"Fira Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"quattrocento-sans\",\"family\":\"Quattrocento Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"quattrocento-sans\",\"family\":\"Quattrocento Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"libre-baskerville\",\"family\":\"Libre Baskerville\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"libre-baskerville\",\"family\":\"Libre Baskerville\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"raleway\",\"family\":\"Raleway\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"raleway\",\"family\":\"Raleway\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"lato\",\"family\":\"Lato\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"lato\",\"family\":\"Lato\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"pt-sans\",\"family\":\"PT Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"pt-sans\",\"family\":\"PT Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"oswald\",\"family\":\"Oswald\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"oswald\",\"family\":\"Oswald\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"merriweather\",\"family\":\"Merriweather\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"merriweather\",\"family\":\"Merriweather\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"merriweather-sans\",\"family\":\"Merriweather Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"merriweather-sans\",\"family\":\"Merriweather Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"source-code-pro\",\"family\":\"Source Code Pro\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"source-code-pro\",\"family\":\"Source Code Pro\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"instrument-serif\",\"family\":\"Instrument Serif\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"instrument-serif\",\"family\":\"Instrument Serif\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"instrument-sans\",\"family\":\"Instrument Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"instrument-sans\",\"family\":\"Instrument Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"dm-serif-display\",\"family\":\"DM Serif Display\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"dm-serif-display\",\"family\":\"DM Serif Display\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"dm-sans\",\"family\":\"DM Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"dm-sans\",\"family\":\"DM Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"fraunces\",\"family\":\"Fraunces\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"fraunces\",\"family\":\"Fraunces\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"plus-jakarta-sans\",\"family\":\"Plus Jakarta Sans\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"plus-jakarta-sans\",\"family\":\"Plus Jakarta Sans\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"space-grotesk\",\"family\":\"Space Grotesk\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"space-grotesk\",\"family\":\"Space Grotesk\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"space-mono\",\"family\":\"Space Mono\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"space-mono\",\"family\":\"Space Mono\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"newsreader\",\"family\":\"Newsreader\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"newsreader\",\"family\":\"Newsreader\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"figtree\",\"family\":\"Figtree\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"figtree\",\"family\":\"Figtree\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"bodoni-moda\",\"family\":\"Bodoni Moda\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"bodoni-moda\",\"family\":\"Bodoni Moda\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"outfit\",\"family\":\"Outfit\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"outfit\",\"family\":\"Outfit\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"manrope\",\"family\":\"Manrope\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"manrope\",\"family\":\"Manrope\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"atkinson-hyperlegible\",\"family\":\"Atkinson Hyperlegible\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"atkinson-hyperlegible\",\"family\":\"Atkinson Hyperlegible\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"literata\",\"family\":\"Literata\",\"field\":\"specimen\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"literata\",\"family\":\"Literata\",\"field\":\"search\",\"size\":16,\"leading\":1.37,\"profile\":\"extended\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "reach",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "calibration: context corrupted",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "calibration: viewport corrupted",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "calibration: remote-ink corrupted",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "calibration: internal ink missing",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-paint",
+    "name": "determinism",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "reach",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "calibration: restoration missing",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-native-behavior",
+    "name": "determinism",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"epilogue\",\"family\":\"Epilogue\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"work-sans\",\"family\":\"Work Sans\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "{\"font\":\"inter\",\"family\":\"Inter\",\"field\":\"search\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\",\"host\":\"shadcn\",\"nativeRole\":\"body\"}",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "reach",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "calibration: native caret deliberately hidden in browser",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "calibration: caret absent",
+    "selected": true
+  },
+  {
+    "id": "demo-shadcn-editor-caret-visibility",
+    "name": "determinism",
+    "selected": true
+  }
+]

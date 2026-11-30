@@ -1,0 +1,276 @@
+{
+ "run": {
+  "id": "963494861d4c",
+  "inputs": "3 source files, 2 oracle files, 0 ordinary test files, 9 authored mutants, seed 20261129, pool threads; a partial run (--only or --sample)"
+ },
+ "options": {
+  "pkg": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/family",
+  "envPrefix": "ORACLE",
+  "daemon": false,
+  "ordinary": false,
+  "contexts": 1,
+  "sources": [
+   "src/typography/woff2-owned.ts",
+   "src/typography/static-font-asset.ts",
+   "src/typography/native-input-source.ts"
+  ],
+  "seed": "20261129",
+  "out": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/family/codec-isolation-20261129/selected-faults",
+  "only": [
+   "authored:codec-no-owned-copy",
+   "authored:codec-no-queue",
+   "authored:codec-wrong-owner",
+   "authored:codec-private-key",
+   "authored:codec-poisoned-tail",
+   "authored:codec-static-source-decode-bypass",
+   "authored:codec-static-compress-bypass",
+   "authored:codec-static-final-decode-bypass",
+   "authored:codec-native-decode-bypass"
+  ],
+  "testTimeout": 120000,
+  "hangLimit": 10000,
+  "firstLimit": 2000,
+  "mutantLimit": 30000,
+  "pool": "threads",
+  "mutants": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/family/codec-isolation-20261129/mutants",
+  "config": "oracles/woff2-isolation-faults.vitest.config.ts"
+ },
+ "provisional": false,
+ "baseline": [
+  {
+   "file": "oracles/woff2-concurrency.oracle.test.ts",
+   "ordinary": false,
+   "passed": 12,
+   "failed": 0,
+   "skipped": 0
+  },
+  {
+   "file": "oracles/woff2-owned.oracle.test.ts",
+   "ordinary": false,
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0
+  }
+ ],
+ "excluded": [],
+ "nondeterministic": [],
+ "mutantSeconds": 74.092,
+ "evidence": {
+  "reused": 0,
+  "computed": 18,
+  "cut": 0,
+  "idle": 0,
+  "spin": 0,
+  "rerun": 0,
+  "unchanged": 0,
+  "budget": 0
+ },
+ "results": [
+  {
+   "id": "authored:codec-native-decode-bypass",
+   "authored": true,
+   "authoredId": "codec-native-decode-bypass",
+   "source": "src/typography/native-input-source.ts",
+   "key": "src/typography/native-input-source.ts#authored:codec-native-decode-bypass",
+   "operator": "authored",
+   "function": "prepareNativeInputSource",
+   "intent": "Bypass the shared lease on native input decoding.",
+   "author": "family codec repair (self-generated)",
+   "original": "await ownedWoff2(decompress, decompress, source)",
+   "replacement": "Buffer.from(await decompress(source))",
+   "line": 185,
+   "outcome": "killed",
+   "by": [
+    "woff2-valid-request-isolation > different source mixed helpers"
+   ],
+   "laws": [
+    "concurrent isolation"
+   ],
+   "randomAlso": false,
+   "seconds": 4.618060834000003
+  },
+  {
+   "id": "authored:codec-no-owned-copy",
+   "authored": true,
+   "authoredId": "codec-no-owned-copy",
+   "source": "src/typography/woff2-owned.ts",
+   "key": "src/typography/woff2-owned.ts#authored:codec-no-owned-copy",
+   "operator": "authored",
+   "function": "ownedWoff2",
+   "intent": "Return a pooled view instead of owned bytes.",
+   "author": "family codec repair (self-generated)",
+   "original": "Buffer.from(await operation(bytes))",
+   "replacement": "(await operation(bytes)) as Buffer",
+   "line": 21,
+   "outcome": "killed",
+   "by": [
+    "woff2-valid-request-isolation > same resource",
+    "woff2-owned-output-and-release > fresh-success"
+   ],
+   "laws": [
+    "concurrent isolation",
+    "owned operation"
+   ],
+   "randomAlso": false,
+   "seconds": 0.060466707999992646
+  },
+  {
+   "id": "authored:codec-no-queue",
+   "authored": true,
+   "authoredId": "codec-no-queue",
+   "source": "src/typography/woff2-owned.ts",
+   "key": "src/typography/woff2-owned.ts#authored:codec-no-queue",
+   "operator": "authored",
+   "function": "ownedWoff2",
+   "intent": "Start codec operations without the shared owner tail.",
+   "author": "family codec repair (self-generated)",
+   "original": "(queues.get(decoder) ?? Promise.resolve())",
+   "replacement": "Promise.resolve()",
+   "line": 20,
+   "outcome": "killed",
+   "by": [
+    "woff2-valid-request-isolation > same family faces",
+    "woff2-owned-output-and-release > fresh-success"
+   ],
+   "laws": [
+    "concurrent isolation",
+    "owned operation"
+   ],
+   "randomAlso": false,
+   "seconds": 1.050455084000001
+  },
+  {
+   "id": "authored:codec-poisoned-tail",
+   "authored": true,
+   "authoredId": "codec-poisoned-tail",
+   "source": "src/typography/woff2-owned.ts",
+   "key": "src/typography/woff2-owned.ts#authored:codec-poisoned-tail",
+   "operator": "authored",
+   "function": "ownedWoff2",
+   "intent": "Leave a rejected owner tail after provider failure.",
+   "author": "family codec repair (self-generated)",
+   "original": "      () => undefined\n    )",
+   "replacement": "      (error) => { throw error }\n    )",
+   "line": 27,
+   "outcome": "killed",
+   "by": [
+    "woff2-owned-output-and-release > fresh-failure"
+   ],
+   "laws": [
+    "owned operation"
+   ],
+   "randomAlso": false,
+   "seconds": 16.165479374999993
+  },
+  {
+   "id": "authored:codec-private-key",
+   "authored": true,
+   "authoredId": "codec-private-key",
+   "source": "src/typography/woff2-owned.ts",
+   "key": "src/typography/woff2-owned.ts#authored:codec-private-key",
+   "operator": "authored",
+   "function": "decoderQueueKey",
+   "intent": "Stop cooperating with existing module copies and native queues.",
+   "author": "family codec repair (self-generated)",
+   "original": "Symbol.for(",
+   "replacement": "Symbol(",
+   "line": 2,
+   "outcome": "killed",
+   "by": [
+    "woff2-owned-output-and-release > legacy-success"
+   ],
+   "laws": [
+    "owned operation"
+   ],
+   "randomAlso": false,
+   "seconds": 16.37225945799999
+  },
+  {
+   "id": "authored:codec-static-compress-bypass",
+   "authored": true,
+   "authoredId": "codec-static-compress-bypass",
+   "source": "src/typography/static-font-asset.ts",
+   "key": "src/typography/static-font-asset.ts#authored:codec-static-compress-bypass",
+   "operator": "authored",
+   "function": "prepareStaticFontAsset",
+   "intent": "Bypass the shared lease on compression.",
+   "author": "family codec repair (self-generated)",
+   "original": "await ownedWoff2(\n      codec.decompress,\n      codec.compress,\n      assemble(tables)\n    )",
+   "replacement": "Buffer.from(await codec.compress(assemble(tables)))",
+   "line": 393,
+   "outcome": "killed",
+   "by": [
+    "woff2-valid-request-isolation > same family faces"
+   ],
+   "laws": [
+    "concurrent isolation"
+   ],
+   "randomAlso": false,
+   "seconds": 1.4084828750000016
+  },
+  {
+   "id": "authored:codec-static-final-decode-bypass",
+   "authored": true,
+   "authoredId": "codec-static-final-decode-bypass",
+   "source": "src/typography/static-font-asset.ts",
+   "key": "src/typography/static-font-asset.ts#authored:codec-static-final-decode-bypass",
+   "operator": "authored",
+   "function": "prepareStaticFontAsset",
+   "intent": "Bypass the shared lease on final decoding.",
+   "author": "family codec repair (self-generated)",
+   "original": "await ownedWoff2(codec.decompress, codec.decompress, finalBytes)",
+   "replacement": "Buffer.from(await codec.decompress(finalBytes))",
+   "line": 401,
+   "outcome": "survived",
+   "seconds": 15.791147124999988,
+   "changedTests": [],
+   "class": "not-observed"
+  },
+  {
+   "id": "authored:codec-static-source-decode-bypass",
+   "authored": true,
+   "authoredId": "codec-static-source-decode-bypass",
+   "source": "src/typography/static-font-asset.ts",
+   "key": "src/typography/static-font-asset.ts#authored:codec-static-source-decode-bypass",
+   "operator": "authored",
+   "function": "prepareStaticFontAsset",
+   "intent": "Bypass the shared lease on static source decoding.",
+   "author": "family codec repair (self-generated)",
+   "original": "await ownedWoff2(codec.decompress, codec.decompress, bytes)",
+   "replacement": "Buffer.from(await codec.decompress(bytes))",
+   "line": 346,
+   "outcome": "killed",
+   "by": [
+    "woff2-valid-request-isolation > same family faces"
+   ],
+   "laws": [
+    "concurrent isolation"
+   ],
+   "randomAlso": false,
+   "seconds": 0.9881603340000001
+  },
+  {
+   "id": "authored:codec-wrong-owner",
+   "authored": true,
+   "authoredId": "codec-wrong-owner",
+   "source": "src/typography/woff2-owned.ts",
+   "key": "src/typography/woff2-owned.ts#authored:codec-wrong-owner",
+   "operator": "authored",
+   "function": "ownedWoff2",
+   "intent": "Give compression and decompression different owners.",
+   "author": "family codec repair (self-generated)",
+   "original": "  const scope = globalThis",
+   "replacement": "  decoder = operation\n  const scope = globalThis",
+   "line": 16,
+   "outcome": "killed",
+   "by": [
+    "woff2-owned-output-and-release > fresh-success"
+   ],
+   "laws": [
+    "owned operation"
+   ],
+   "randomAlso": false,
+   "seconds": 15.883055374999996
+  }
+ ]
+}

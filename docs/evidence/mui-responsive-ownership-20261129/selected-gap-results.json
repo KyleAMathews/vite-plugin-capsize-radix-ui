@@ -1,0 +1,147 @@
+{
+ "run": {
+  "id": "ec91633154a8",
+  "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 4 authored mutants, seed (none), pool threads; a partial run (--only or --sample)"
+ },
+ "options": {
+  "pkg": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/composition",
+  "envPrefix": "ORACLE",
+  "daemon": false,
+  "ordinary": false,
+  "contexts": 16,
+  "sources": [
+   "src/typography/mui.ts"
+  ],
+  "out": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/composition/.scratch-vite/mui-ownership-mui-only-gaps",
+  "only": [
+   "authored:original-flat-role-color",
+   "authored:original-query-color-order",
+   "authored:original-query-leading-order",
+   "authored:stale-responsive-role-color"
+  ],
+  "testTimeout": 15000,
+  "hangLimit": 10000,
+  "firstLimit": 2000,
+  "mutantLimit": 30000,
+  "pool": "threads",
+  "mutants": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/composition/oracles/mutants/mui-responsive-ownership",
+  "config": "oracles/mui-responsive-ownership.vitest.config.ts"
+ },
+ "provisional": false,
+ "baseline": [
+  {
+   "file": "oracles/mui-responsive-ownership.oracle.test.ts",
+   "ordinary": false,
+   "passed": 2,
+   "failed": 0,
+   "skipped": 31
+  }
+ ],
+ "excluded": [],
+ "nondeterministic": [],
+ "mutantSeconds": 11.362,
+ "evidence": {
+  "reused": 0,
+  "computed": 6,
+  "cut": 0,
+  "idle": 0,
+  "spin": 0,
+  "rerun": 0,
+  "unchanged": 0,
+  "budget": 0
+ },
+ "results": [
+  {
+   "id": "authored:original-flat-role-color",
+   "authored": true,
+   "authoredId": "original-flat-role-color",
+   "source": "src/typography/mui.ts",
+   "key": "src/typography/mui.ts#authored:original-flat-role-color",
+   "operator": "authored",
+   "function": "role",
+   "intent": "Restore original flat role color; FormLabel body1 overrides native palette before the first breakpoint.",
+   "author": "self-generated from original source and native declaration-order probe",
+   "original": "\"@layer type-mui-role\": { color: heading ? o.headerColor : o.bodyColor },",
+   "replacement": "color: heading ? o.headerColor : o.bodyColor,",
+   "line": 153,
+   "outcome": "killed",
+   "by": [
+    "mui-responsive-native-ownership > options-changing-light"
+   ],
+   "laws": [
+    "native contrast"
+   ],
+   "randomAlso": false,
+   "seconds": 5.67499762499996
+  },
+  {
+   "id": "authored:original-query-color-order",
+   "authored": true,
+   "authoredId": "original-query-color-order",
+   "source": "src/typography/mui.ts",
+   "key": "src/typography/mui.ts#authored:original-query-color-order",
+   "operator": "authored",
+   "function": "createMuiThemeOptions",
+   "intent": "Restore original unlayered responsive role color after native controls and sx declarations.",
+   "author": "self-generated from original source responsive Emotion witness",
+   "original": "            ...patch,\n            ...(lineHeight === undefined",
+   "replacement": "            ...patch,\n            color: ((style as Styles)[`@layer type-mui-role`] as Styles).color,\n            ...(lineHeight === undefined",
+   "line": 401,
+   "outcome": "killed",
+   "by": [
+    "mui-responsive-native-ownership > options-changing-light"
+   ],
+   "laws": [
+    "native contrast"
+   ],
+   "randomAlso": false,
+   "seconds": 5.940364791000029
+  },
+  {
+   "id": "authored:original-query-leading-order",
+   "authored": true,
+   "authoredId": "original-query-leading-order",
+   "source": "src/typography/mui.ts",
+   "key": "src/typography/mui.ts#authored:original-query-leading-order",
+   "operator": "authored",
+   "function": "createMuiThemeOptions",
+   "intent": "Restore original ordinary responsive role leading after native InputLabel and explicit sx leading.",
+   "author": "self-generated from original source responsive Emotion witness",
+   "original": "            ...patch,\n            ...(lineHeight === undefined",
+   "replacement": "            ...patch,\n            lineHeight,\n            ...(lineHeight === undefined",
+   "line": 401,
+   "outcome": "killed",
+   "by": [
+    "mui-responsive-native-ownership > options-changing-light"
+   ],
+   "laws": [
+    "native leading"
+   ],
+   "randomAlso": false,
+   "seconds": 5.957735333000019
+  },
+  {
+   "id": "authored:stale-responsive-role-color",
+   "authored": true,
+   "authoredId": "stale-responsive-role-color",
+   "source": "src/typography/mui.ts",
+   "key": "src/typography/mui.ts#authored:stale-responsive-role-color",
+   "operator": "authored",
+   "function": "createMuiThemeOptions",
+   "intent": "Keep initial role color at all responsive breakpoints while native control contrast remains correct.",
+   "author": "self-generated adjacent wrong repair dropping changing authored role colors",
+   "original": "            ...patch,\n            ...(lineHeight === undefined",
+   "replacement": "            ...patch,\n            \"@layer type-mui-role\": (baseRoles[name] as Styles)[`@layer type-mui-role`],\n            ...(lineHeight === undefined",
+   "line": 401,
+   "outcome": "killed",
+   "by": [
+    "mui-responsive-authored-ownership > options-changing-light"
+   ],
+   "laws": [
+    "authored typography"
+   ],
+   "randomAlso": false,
+   "seconds": 9.546477790999983
+  }
+ ]
+}

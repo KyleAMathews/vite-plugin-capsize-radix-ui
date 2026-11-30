@@ -1,0 +1,46 @@
+[
+  {
+    "file": "src/typography/stylesheet.ts",
+    "sha256": "be302427535a52f7a528d74bf7bfb7c3921313a92d28dc9952ed0d6bca977cf8"
+  },
+  {
+    "file": "src/typography/typography.ts",
+    "sha256": "eac36b6281cffeaefb91e605a54111dabe93688ec307d1f54e0517e7a2b5660a"
+  },
+  {
+    "file": "src/typography/font-normalization.ts",
+    "sha256": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c"
+  },
+  {
+    "file": "src/typography/base-ui-packet.ts",
+    "sha256": "d30f3de7f66016109feb9cf107b4452c3d6e20b68666f0bf2eb191d92ac1c916"
+  },
+  {
+    "file": "src/typography/shadcn.ts",
+    "sha256": "8f3f58c7cb1180ad435c4ce163687c2825b629e0d65666b982c9c5be1907c819"
+  },
+  {
+    "file": "src/typography/mui.ts",
+    "sha256": "b11727b150444f335f4e34548ab1b3f5d1ae530afa71263511795cb7c66480d7"
+  },
+  {
+    "file": "oracles/utility-integration.oracle.test.ts",
+    "sha256": "58b5e7815a3465d7fefab96c851337f0877ea0ce231c94365b5b29731eb19fc3"
+  },
+  {
+    "file": "oracles/headless-integration.oracle.test.ts",
+    "sha256": "9e50f9819053a92716ee55ed01940b3547a5779a6e7ea2406518fcaacc6705af"
+  },
+  {
+    "file": "oracles/responsive.oracle.test.ts",
+    "sha256": "eb62c3c680ff74a1d45cab5496a169e44251e4985fa70ef01d4d19ecc09c36fe"
+  },
+  {
+    "file": "oracles/responsive-edges.oracle.test.ts",
+    "sha256": "e4d1c5b95acda1cd3b94957dfee7e18c0c2edd97f6f456a2afb72125a4fab869"
+  },
+  {
+    "file": "oracles/recipe-receiving.oracle.test.tsx",
+    "sha256": "da88fccf0b5f7142192c2558dd2efd4cd0612f51740982f8d58f7032f741c89e"
+  }
+]

@@ -1,0 +1,93 @@
+{
+  "scope": "Offline consistency validation of historical native UI receipt; not a second live Safari run",
+  "receiptSha256": "e7ed6898792cf6c75f661e333e8246a63bce0541f8af0a746f7498e69c979a5e",
+  "expectedFromNativeUIObservation": {
+    "runId": "369606db-026d-4f3a-8d3e-bcbbde08b1a6",
+    "safariVersion": "27.0",
+    "dpr": 2,
+    "visualScale": 1,
+    "width": 1324,
+    "height": 850
+  },
+  "clean": {
+    "status": "client-metadata-consistent",
+    "limit": "Actual Safari attribution requires the separately recorded native UI navigation and run observation; metadata is not browser authentication"
+  },
+  "faults": [
+    {
+      "name": "non-Safari client",
+      "rejected": true,
+      "error": "Error: Unexpected Safari user agent"
+    },
+    {
+      "name": "duplicate user agent mismatch",
+      "rejected": true,
+      "error": "Error: Client user agents missing or inconsistent"
+    },
+    {
+      "name": "wrong Safari version",
+      "rejected": true,
+      "error": "Error: Unexpected Safari user agent"
+    },
+    {
+      "name": "wrong DPR",
+      "rejected": true,
+      "error": "Error: Display premises missing or inconsistent"
+    },
+    {
+      "name": "duplicate DPR mismatch",
+      "rejected": true,
+      "error": "Error: Display premises missing or inconsistent"
+    },
+    {
+      "name": "wrong visual scale",
+      "rejected": true,
+      "error": "Error: Display premises missing or inconsistent"
+    },
+    {
+      "name": "missing viewport",
+      "rejected": true,
+      "error": "Error: Display premises missing or inconsistent"
+    },
+    {
+      "name": "wrong viewport",
+      "rejected": true,
+      "error": "Error: Display premises missing or inconsistent"
+    },
+    {
+      "name": "missing capabilities",
+      "rejected": true,
+      "error": "Error: Incomplete capability packet"
+    },
+    {
+      "name": "missing capability member",
+      "rejected": true,
+      "error": "Error: Incomplete capability packet"
+    },
+    {
+      "name": "wrong engine capabilities",
+      "rejected": true,
+      "error": "Error: Capability identity inconsistent"
+    },
+    {
+      "name": "duplicate capability mismatch",
+      "rejected": true,
+      "error": "Error: Capability identity inconsistent"
+    },
+    {
+      "name": "changed app identity",
+      "rejected": true,
+      "error": "Error: Host identity changed"
+    },
+    {
+      "name": "unasserted identity stability",
+      "rejected": true,
+      "error": "Error: Host identity changed"
+    },
+    {
+      "name": "unexpected UI run",
+      "rejected": true,
+      "error": "Error: Unexpected native UI run"
+    }
+  ]
+}

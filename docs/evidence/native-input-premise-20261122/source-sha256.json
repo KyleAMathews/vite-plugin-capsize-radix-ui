@@ -1,0 +1,11 @@
+{
+  "oracles/native-input.oracle.test.ts": "3d1d9d62d312b054f022a3877e0939ce0089bd310dbec99110960331e9f32a0c",
+  "oracles/native-input-fixture.tsx": "162e87e77df9208e90c25216d157f20b8accf19df526d7c26e43a34151a8416d",
+  "oracles/native-input-driver.ts": "f70ee46af03a34ab6e558951af78e3411e21ea0a917bf0e22899b07ac75238e6",
+  "oracles/native-input.vitest.config.ts": "704b8d1dcae664f943e3ddf2f825a389165bdf577c079d3bd7d4856995d92ebf",
+  "oracles/native-input.tsconfig.json": "4f0aa33c546e3e392bb738422e34b8c9beb8a3363b1d3420c2df7a00b605e2e8",
+  "oracles/code-font-inputs.ts": "9eb4baaf676cb985cffff1ba50d941750262b7efd1badb2cdc8f2c6475674ad7",
+  "oracles/font-fixtures.ts": "8b1293200aca78bc51f27e483469ade8ec921c3c67a027ad097b33a9d275619a",
+  "src/typography/control-layout.ts": "7b2895f781755aaef87351dae3ec820232ef708638db6c637e12dbde6f1c9d44",
+  "src/typography/native-inputs.ts": "588fb193c44106a61b5e6568abdec9fc924f2845b12474e441d6752d8d1fdcba"
+}

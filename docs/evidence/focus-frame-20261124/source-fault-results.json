@@ -1,0 +1,22 @@
+[
+  {
+    "name": "frame-outline",
+    "exitCode": 1,
+    "semanticRejection": true
+  },
+  {
+    "name": "inner-outline",
+    "exitCode": 1,
+    "semanticRejection": true
+  },
+  {
+    "name": "owner-guard",
+    "exitCode": 1,
+    "semanticRejection": true
+  },
+  {
+    "name": "unframed-fallback",
+    "exitCode": 1,
+    "semanticRejection": true
+  }
+]

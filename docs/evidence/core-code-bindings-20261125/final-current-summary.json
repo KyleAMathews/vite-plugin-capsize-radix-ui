@@ -1,0 +1,283 @@
+{
+  "acceptedWithinBounds": true,
+  "actualSelectedRootChecks": 102,
+  "unrelatedSkippedArithmeticRegistrations": 144,
+  "pairedCodeChecksCarriedByVerifiedGraph": 626,
+  "full626CanonicallyRerun": false,
+  "distinctBoundedBehavioralChecks": 728,
+  "packageEntryChecks": 35,
+  "commands": [
+    {
+      "name": "root-types",
+      "command": [
+        "pnpm",
+        "run",
+        "check"
+      ],
+      "exit": 0,
+      "seconds": 1.0793061256408691
+    },
+    {
+      "name": "targeted-lint",
+      "command": [
+        "pnpm",
+        "exec",
+        "eslint",
+        "src/typography/stylesheet.ts",
+        "oracles/code-rendering.oracle.test.ts",
+        "oracles/source-token-consumers.oracle.test.ts",
+        "oracles/typography.oracle.test.ts",
+        "oracles/isolated-source-model.ts",
+        "oracles/isolated-source-receiver.ts",
+        "oracles/isolated-source-consumers.oracle.test.ts",
+        "oracles/isolated-source.vitest.config.ts",
+        "oracles/scalar-inline-code-model.ts",
+        "oracles/scalar-inline-code-receiver.ts",
+        "oracles/scalar-inline-code.oracle.test.ts",
+        "oracles/scalar-inline-code.vitest.config.ts"
+      ],
+      "exit": 0,
+      "seconds": 0.9177851676940918
+    },
+    {
+      "name": "isolated-types",
+      "command": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "--project",
+        "oracles/isolated-source-consumers.tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": 0,
+      "seconds": 0.8097751140594482
+    },
+    {
+      "name": "scalar-types",
+      "command": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "--project",
+        "oracles/scalar-inline-code.tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": 0,
+      "seconds": 0.7622799873352051
+    },
+    {
+      "name": "receiving",
+      "command": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "raw-evidence.tar.gz::final-current/receiving.vitest.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile.json=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/final-current/receiving.json"
+      ],
+      "exit": 0,
+      "seconds": 27.99125385284424
+    },
+    {
+      "name": "package-build",
+      "command": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.1041371822357178
+    },
+    {
+      "name": "package-entry",
+      "command": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "oracles/adapter-package.vitest.config.ts",
+        "--reporter=json",
+        "--outputFile=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/final-current/package-entry.json"
+      ],
+      "exit": 0,
+      "seconds": 0.8078289031982422
+    },
+    {
+      "name": "demo-build",
+      "command": [
+        "pnpm",
+        "run",
+        "demo:build"
+      ],
+      "exit": 0,
+      "seconds": 2.3240280151367188
+    },
+    {
+      "name": "size",
+      "command": [
+        "node",
+        "scripts/measure-typography-css.mjs",
+        "--out",
+        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/final-current/size"
+      ],
+      "exit": 0,
+      "seconds": 3.8115789890289307
+    },
+    {
+      "name": "compatibility",
+      "command": [
+        "node",
+        "scripts/check-css-compat.mjs",
+        "--out",
+        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/final-current/compatibility"
+      ],
+      "exit": 1,
+      "seconds": 1.3654367923736572
+    }
+  ],
+  "canonicalSources": {
+    "src/typography/stylesheet.ts": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7",
+    "oracles/code-rendering.oracle.test.ts": "abb768d1b90bb6c89c9a2c710d5af8fbbaa1cb7c508b0a09e0e9941c8cc996df",
+    "oracles/source-token-consumers.oracle.test.ts": "a03be4651339711abf0850ad6513c7acbd6a7fa3050bf000da9be9a1eab16b9f",
+    "oracles/typography.oracle.test.ts": "6b835ef12b00224d55c9bbd1fa1147ea250b2c4e0c33f659bf9b7bea0cbc4a83",
+    "oracles/isolated-source-model.ts": "db25d9e62192e0534caf534c4898f4d3bd21c71cb60e9e39fabc32f1831cb941",
+    "oracles/isolated-source-receiver.ts": "7f8d6772e73b436aaaf7bc9a1faa75bdea21492c2f3333147a1d2c48673e01bc",
+    "oracles/isolated-source-consumers.oracle.test.ts": "8e9f6050022c6b5a71cb54d0193b127c591b5193aac25993e669691c596c36a7",
+    "oracles/isolated-source.vitest.config.ts": "c2dfdd29bb0e3c3accd47aeabdfb1778d17515d7d506dd18d7837f5b1377480d",
+    "oracles/isolated-source-consumers.tsconfig.json": "46c6bd5e8d12c6a77acf6e531c49f4af6557253ba794391c51ec12c1783aa9aa",
+    "oracles/scalar-inline-code-model.ts": "e5361956f659617d64ab7968ee771a0d662fcbf9f67cf07ebc304369dd360b58",
+    "oracles/scalar-inline-code-receiver.ts": "a6cc16e2cd1d79a8085cddfbf71b6d0a15a817b7e108ed28a4cd52b393c515bc",
+    "oracles/scalar-inline-code.oracle.test.ts": "4031351522c31a3a31372eb0f1b3c4c39e9dead4e949b6a486c211a36bf17224",
+    "oracles/scalar-inline-code.vitest.config.ts": "897a835b14be598ea2d089a55dd92de5e7c496ad4946c9d740c0046c649495eb",
+    "oracles/scalar-inline-code.tsconfig.json": "8a1e99a51cab5823fb11008f7adabeb673a0bcfd07c5036761de8791b4ce5571"
+  },
+  "prerequisites": {
+    "A1": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e",
+    "mui": "a870fd537476710a2b85ed67d82a93155de821ab5ab4a3d55920c0e30106f382"
+  },
+  "codeGraph": {
+    "nodeInputs": 38,
+    "hostInputs": 145,
+    "sourceComparisons": 183,
+    "normalizedExecutableDifferences": 0,
+    "actualProof": "raw-evidence.tar.gz::final-current/closing-controls.json"
+  },
+  "size": {
+    "rows": [
+      {
+        "adapter": "radix",
+        "snapshots": 1,
+        "before": 133581,
+        "after": 107570,
+        "gzipBefore": 11558,
+        "gzipAfter": 8051,
+        "brotliBefore": 7326,
+        "brotliAfter": 5768,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "base-ui",
+        "snapshots": 1,
+        "before": 63232,
+        "after": 59653,
+        "gzipBefore": 6287,
+        "gzipAfter": 5614,
+        "brotliBefore": 4652,
+        "brotliAfter": 4239,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "shadcn",
+        "snapshots": 1,
+        "before": 156596,
+        "after": 153017,
+        "gzipBefore": 9422,
+        "gzipAfter": 8728,
+        "brotliBefore": 5798,
+        "brotliAfter": 5389,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "mui",
+        "snapshots": 1,
+        "before": 962262,
+        "after": 958683,
+        "gzipBefore": 32652,
+        "gzipAfter": 32051,
+        "brotliBefore": 14742,
+        "brotliAfter": 14531,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "radix",
+        "snapshots": 3,
+        "before": 321418,
+        "after": 229267,
+        "gzipBefore": 28841,
+        "gzipAfter": 17897,
+        "brotliBefore": 14325,
+        "brotliAfter": 9646,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "base-ui",
+        "snapshots": 3,
+        "before": 142265,
+        "after": 123135,
+        "gzipBefore": 14161,
+        "gzipAfter": 10013,
+        "brotliBefore": 7597,
+        "brotliAfter": 6251,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "shadcn",
+        "snapshots": 3,
+        "before": 472074,
+        "after": 461338,
+        "gzipBefore": 26846,
+        "gzipAfter": 24782,
+        "brotliBefore": 10087,
+        "brotliAfter": 8752,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "mui",
+        "snapshots": 3,
+        "before": 1908812,
+        "after": 1889682,
+        "gzipBefore": 87271,
+        "gzipAfter": 83293,
+        "brotliBefore": 23088,
+        "brotliAfter": 22357,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": true
+      }
+    ],
+    "allCandidateHashesMatch": true,
+    "targetsUnchanged": true
+  },
+  "all8ReceivedCandidateCssHashesMatch": true,
+  "all8RawGzipBrotliRowsImprove": true,
+  "frozenStudyFiles": 63,
+  "frozenStudiesChanged": [],
+  "compatibility": {
+    "status": "RED",
+    "exit": 1,
+    "generatedSheets": 23,
+    "findings": 1206,
+    "browserFloorPassing": false
+  },
+  "zeroGapsOrFullOperatorCoverageOrFiftyTimesOrReleaseReadyClaim": false
+}

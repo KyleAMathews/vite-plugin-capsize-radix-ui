@@ -1,0 +1,113 @@
+{
+  "kind": "frozen-supplemental-source-role-token-receiving",
+  "updatedAt": "2026-11-26T06:00:47.109Z",
+  "arms": {
+    "before": {
+      "fullNewProperty": {
+        "passed": 12,
+        "total": 12,
+        "collectionMatched": true,
+        "result": "raw-evidence.tar.gz::adoption/isolated-source-receiving/before.json"
+      },
+      "portableConfig": {
+        "result": "raw-evidence.tar.gz::adoption/mutation-receiving/before/stylesheet-groups/isolated-source-portable/results.json",
+        "healthyBaselineTwice": 12,
+        "nondeterministic": 0,
+        "provisional": false,
+        "outcomes": [
+          {
+            "key": "src/typography/stylesheet-groups.ts#authored:over-delete-source-weight-flags",
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > core/all"
+            ]
+          }
+        ]
+      },
+      "distinctOriginalChecks": 3310,
+      "distinctSupplementalChecks": 12,
+      "distinctCombinedChecks": 3322
+    },
+    "custom-runs": {
+      "fullNewProperty": {
+        "passed": 12,
+        "total": 12,
+        "collectionMatched": true,
+        "result": "raw-evidence.tar.gz::adoption/isolated-source-receiving/custom-runs.json"
+      },
+      "portableConfig": {
+        "result": "raw-evidence.tar.gz::adoption/mutation-receiving/custom-runs/stylesheet-groups/isolated-source-portable/results.json",
+        "healthyBaselineTwice": 12,
+        "nondeterministic": 0,
+        "provisional": false,
+        "outcomes": [
+          {
+            "key": "src/typography/stylesheet-groups.ts#authored:over-delete-source-weight-flags",
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > core/all"
+            ]
+          }
+        ]
+      },
+      "distinctOriginalChecks": 3310,
+      "distinctSupplementalChecks": 12,
+      "distinctCombinedChecks": 3322
+    }
+  },
+  "authoredSemanticProofs": [
+    {
+      "arm": "before",
+      "key": "src/typography/stylesheet-groups.ts#authored:over-delete-source-weight-flags",
+      "sourceProof": {
+        "source": "src/typography/stylesheet-groups.ts",
+        "originalSha256": "108c4405bf7970dbb275b1f6630e94a683f3be78d5f38bf2e89efafb3f62d5f1",
+        "mutatedSha256": "210389188cd1991fbafdcd51c5dbd38bcf33f44c8e30aa123743f92a1f2f53b7",
+        "mutate": true,
+        "hits": 1
+      },
+      "log": "raw-evidence.tar.gz::adoption/isolated-source-receiving/witnesses/before/over-delete-source-weight-flags/console.log",
+      "difference": "{\"phase\":0,\"expected\":{\"id\":\"body-bare\",\"family\":\"josefin-sans\",\"weight\":400,\"style\":\"normal\",\"expectedEm\":19.68473088081007,\"line\":24,\"advance\":3228,\"unitsPerEm\":1000},\"sample\":{\"id\":\"body-bare\",\"width\":51.65625,\"line\":24,\"family\":\"josefin-sans\",\"weight\":400,\"style\":\"normal\",\"context\":{\"tracking\":\"normal\",\"kerning\":\"normal\",\"features\":\"normal\",\"ligatures\":\"normal\",\"variations\":\"normal\",\"stretch\":\"100%\",\"wordSpacing\":\"0px\",\"rendering\":\"auto\"}},\"inferredEm\":16.002555762081784,\"faceLoaded\":true,\"supported\":true}"
+    },
+    {
+      "arm": "custom-runs",
+      "key": "src/typography/stylesheet-groups.ts#authored:over-delete-source-weight-flags",
+      "sourceProof": {
+        "source": "src/typography/stylesheet-groups.ts",
+        "originalSha256": "622fbdecda8bcc636da0c91193877c3f3a69e6d94d026305589ffd46fe75892b",
+        "mutatedSha256": "5def7b763faec714b920d2a5e008815cefe385a178249999eb7268d153c5e6eb",
+        "mutate": true,
+        "hits": 1
+      },
+      "log": "raw-evidence.tar.gz::adoption/isolated-source-receiving/witnesses/custom-runs/over-delete-source-weight-flags/console.log",
+      "difference": "{\"phase\":0,\"expected\":{\"id\":\"dt-bare\",\"family\":\"josefin-sans\",\"weight\":700,\"style\":\"normal\",\"expectedEm\":18.28603939575424,\"line\":24,\"advance\":3391,\"unitsPerEm\":1000},\"sample\":{\"id\":\"dt-bare\",\"width\":66.75,\"line\":24,\"family\":\"josefin-sans\",\"weight\":700,\"style\":\"normal\",\"context\":{\"tracking\":\"normal\",\"kerning\":\"normal\",\"features\":\"normal\",\"ligatures\":\"normal\",\"variations\":\"normal\",\"stretch\":\"100%\",\"wordSpacing\":\"0px\",\"rendering\":\"auto\"}},\"inferredEm\":19.684458861692715,\"faceLoaded\":true,\"supported\":true}"
+    },
+    {
+      "arm": "custom-runs",
+      "key": "src/typography/stylesheet-groups.ts#authored:custom-runs-drop-local-native-aliases",
+      "sourceProof": {
+        "source": "src/typography/stylesheet-groups.ts",
+        "originalSha256": "622fbdecda8bcc636da0c91193877c3f3a69e6d94d026305589ffd46fe75892b",
+        "mutatedSha256": "78877e6bd1a5045dcea727a6877ba698cda723db0ea807e586a3b95aa5f3413d",
+        "mutate": true,
+        "hits": 1
+      },
+      "log": "raw-evidence.tar.gz::adoption/isolated-source-receiving/witnesses/custom-runs/custom-runs-drop-local-native-aliases/console.log",
+      "difference": "{\"phase\":0,\"expected\":{\"id\":\"body-alias\",\"family\":\"josefin-sans\",\"weight\":400,\"style\":\"normal\",\"expectedEm\":39.36946176162014,\"line\":52,\"advance\":3228,\"unitsPerEm\":1000},\"sample\":{\"id\":\"body-alias\",\"width\":63.53125,\"line\":31.984375,\"family\":\"josefin-sans\",\"weight\":400,\"style\":\"normal\",\"context\":{\"tracking\":\"normal\",\"kerning\":\"normal\",\"features\":\"normal\",\"ligatures\":\"normal\",\"variations\":\"normal\",\"stretch\":\"100%\",\"wordSpacing\":\"0px\",\"rendering\":\"auto\"}},\"inferredEm\":19.681304213135068,\"faceLoaded\":true,\"supported\":true}"
+    }
+  ],
+  "confidencePolicy": "Retains original exact-only leading; missing compiler evidence remains unverified with finite positive glyph/line receiving. No missing-evidence theme policy changed.",
+  "typecheck": {
+    "passed": true,
+    "command": "node typescript/bin/tsc -p packages/custom-runs/oracles/isolated-source-consumers.tsconfig.json --noEmit",
+    "log": "raw-evidence.tar.gz::adoption/isolated-source-receiving/typecheck.log"
+  },
+  "generated": {
+    "added": 9,
+    "killed": 1,
+    "frameworkOpen": 8,
+    "sharedReturnOriginal": "framework-open and representation allowed",
+    "unexecutedSharedKeys": 54
+  },
+  "limits": "Bounded frozen pre-MUI-repair A1 pair; no canonical adoption, complete operator coverage, full-repo or zero-gap claim."
+}

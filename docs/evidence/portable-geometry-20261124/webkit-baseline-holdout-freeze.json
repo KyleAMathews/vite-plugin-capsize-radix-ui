@@ -1,0 +1,274 @@
+{
+  "date": "2026-11-25T01:15:56.063Z",
+  "candidate": "A=hheaAscent*physicalSize/UPM; D=abs(hheaDescent)*physicalSize/UPM; B=(explicitLineHeight+A-D)/2; no whole-pixel ascent/descent or half-leading rounding",
+  "scope": "CoreText macOS downloaded static faces without MATH/local-family hacks; frozen before new receiver launch",
+  "sizes": [
+    9.1875,
+    13.333333333333334,
+    17.78125
+  ],
+  "ratios": [
+    0.8,
+    1.37
+  ],
+  "lineCounts": [
+    1,
+    3
+  ],
+  "translations": [
+    0.21875,
+    0.4375
+  ],
+  "threshold": 0.05,
+  "sourceCommit": "3d3cd6fd009507fb530e5422db3aea040f5186c8",
+  "faces": [
+    {
+      "family": "inter",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "unitsPerEm": 2048,
+      "capHeight": 1490,
+      "tableXHeight": 1118,
+      "actualXHeight": 1118,
+      "useTypoMetrics": true,
+      "hhea": [
+        1984,
+        494,
+        0
+      ],
+      "typo": [
+        1984,
+        494,
+        0
+      ],
+      "win": [
+        2269,
+        660,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.46484375,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0,
+      "alias": "webkit-holdout-0",
+      "hasMath": false
+    },
+    {
+      "family": "inter",
+      "weight": 500,
+      "style": "italic",
+      "resource": "sha256:ec7b5fad608d36d16f65939bd09e70b4bb81446fa7ee32b345d0c2e4fcd174b7",
+      "unitsPerEm": 2048,
+      "capHeight": 1490,
+      "tableXHeight": 1118,
+      "actualXHeight": 1118,
+      "useTypoMetrics": true,
+      "hhea": [
+        1984,
+        494,
+        0
+      ],
+      "typo": [
+        1984,
+        494,
+        0
+      ],
+      "win": [
+        2269,
+        660,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.46484375,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0,
+      "alias": "webkit-holdout-1",
+      "hasMath": false
+    },
+    {
+      "family": "arvo",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521",
+      "unitsPerEm": 2048,
+      "capHeight": 1516,
+      "tableXHeight": 1036,
+      "actualXHeight": 1036,
+      "useTypoMetrics": false,
+      "hhea": [
+        1968,
+        506,
+        55
+      ],
+      "typo": [
+        1556,
+        471,
+        110
+      ],
+      "win": [
+        1968,
+        506,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 1.47265625,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0,
+      "alias": "webkit-holdout-2",
+      "hasMath": false
+    },
+    {
+      "family": "alegreya-sans",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:efc0ba5184e11b9496b0263a1051f778bb1a77c74705a604b9fbd9d58dcffcbb",
+      "unitsPerEm": 1000,
+      "capHeight": 641,
+      "tableXHeight": 458,
+      "actualXHeight": 465,
+      "useTypoMetrics": true,
+      "hhea": [
+        900,
+        300,
+        0
+      ],
+      "typo": [
+        800,
+        200,
+        200
+      ],
+      "win": [
+        1126,
+        312,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.712,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0,
+      "alias": "webkit-holdout-3",
+      "hasMath": false
+    },
+    {
+      "family": "lato",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:c447dd7677b419db7b21dbdfc6277c7816a913ffda76fd2e52702df538de0e49",
+      "unitsPerEm": 2000,
+      "capHeight": 1446,
+      "tableXHeight": 1026,
+      "actualXHeight": 1026,
+      "useTypoMetrics": false,
+      "hhea": [
+        1974,
+        426,
+        0
+      ],
+      "typo": [
+        1610,
+        390,
+        400
+      ],
+      "win": [
+        1974,
+        426,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 1.312,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0,
+      "alias": "webkit-holdout-4",
+      "hasMath": false
+    },
+    {
+      "family": "crimson-pro",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:d2a3a146387d91b8d476d508849dd1d93a3cbde85d1e0d303e3d5c970726a703",
+      "unitsPerEm": 1024,
+      "capHeight": 587,
+      "tableXHeight": 430,
+      "actualXHeight": 430,
+      "useTypoMetrics": true,
+      "hhea": [
+        918,
+        220,
+        0
+      ],
+      "typo": [
+        918,
+        220,
+        0
+      ],
+      "win": [
+        1006,
+        295,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.1015625,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0,
+      "alias": "webkit-holdout-5",
+      "hasMath": false
+    },
+    {
+      "family": "space-mono",
+      "weight": 400,
+      "style": "italic",
+      "resource": "sha256:a5fb49042e7305918585561ab5fbd587d708ce74b0f54b56751e2b1151922d19",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 496,
+      "actualXHeight": 524,
+      "useTypoMetrics": true,
+      "hhea": [
+        1120,
+        361,
+        0
+      ],
+      "typo": [
+        1120,
+        361,
+        0
+      ],
+      "win": [
+        1120,
+        361,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0,
+      "alias": "webkit-holdout-6",
+      "hasMath": false
+    },
+    {
+      "family": "literata",
+      "weight": 700,
+      "style": "italic",
+      "resource": "sha256:8a42dbed45f1855e2dcad9709173019013991c32aa71356e80a1e0ee9bb76763",
+      "unitsPerEm": 1000,
+      "capHeight": 701,
+      "tableXHeight": 512,
+      "actualXHeight": 541,
+      "useTypoMetrics": true,
+      "hhea": [
+        1177,
+        308,
+        0
+      ],
+      "typo": [
+        1177,
+        308,
+        0
+      ],
+      "win": [
+        1177,
+        308,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0,
+      "alias": "webkit-holdout-7",
+      "hasMath": false
+    }
+  ]
+}

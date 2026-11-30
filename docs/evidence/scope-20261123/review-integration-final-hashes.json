@@ -1,0 +1,18 @@
+{
+  "HEAD": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "files": {
+    "src/typography/scope-styles.ts": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960",
+    "src/typography/typography.ts": "39f1515c5b0d1ad1b5dc11c734e2c936f486c45d6c1d6c3d580720dd2e217623",
+    "src/typography/base-ui.ts": "ce49ea6cd2ee8be6f522406e9aa99d027bec975d976309f398dfcfecb51292b3",
+    "src/typography/radix.ts": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde",
+    "src/typography/mui.ts": "4c170a004474bd1c1229a83ab677d9489f6b3def61e171b1d11a00f76406f946",
+    "src/typography/shadcn.ts": "8cd5aa28d85c15b5fa228564d60a63f8de2bf2bdf3dd6fc22de76c034c3fc6cd",
+    "oracles/mixed-scope.oracle.test.ts": "43dc304d332b64d024edf2719a2592945bc0047f1397fcf7900e7e966f4951ae",
+    "oracles/mixed-scope-plan.ts": "2993480d19c0c1739c273b7bb7e3ef158915a2b4346cb97a5e194f293d375448",
+    "oracles/mixed-scope-fixture.tsx": "cc153415e14002bb12e765cfcfc266abb10c26b3d09032165fc73403dd6002cd",
+    "oracles/mixed-scope-driver.ts": "85479650ba4652f8f6cb5bd19216bab8230e455b809f02e7038fd02af525783e",
+    "oracles/integration-config.oracle.test.ts": "5bcf203f966e30d082876f1b1102947c31bc836a213fb81d5ea53b40800e5b36",
+    "oracles/mui-native-construction.ts": "06058a31c44f8f73eed3f9da2ba797a053bae9be92efc48379db3f7f93cb3cb3",
+    "oracles/mui-callback-preflight.ts": "3b142465611fd3d4ece3c9e29b09f1f799936b5587b2d5a19c5c0e766b62f22e"
+  }
+}

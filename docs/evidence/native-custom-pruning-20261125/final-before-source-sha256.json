@@ -1,0 +1,9 @@
+{
+  "src/typography/mui-role-invariants.ts": "f9c5cf44279a1fba66cd27fbba2d4465753528202cff31c3bc122cae690808ed",
+  "src/typography/responsive.ts": "19fbe9d33dd0baa95e0c0927b3eb6e7b628dd810db025183eeecce051ffb91d1",
+  "oracles/responsive-code-model.ts": "add0a7800d5c1c23c13ae560bcde961c4ad50b9cbece94133fea5b80d0eb3da1",
+  "oracles/responsive-code-receiver.ts": "d29c22a73c63adca48ccd012075545d21c9d28e32cfdd61b580dcef05bc4b2fc",
+  "oracles/responsive-code.oracle.test.ts": "c36bf8e78a2236dad8d0419c9d4c1ba02ef3345c8ed13e4085355fc7fc1d632a",
+  "oracles/responsive-code.tsconfig.json": "2d1bfc94d1810b2f5e27a47075200f336c98fce35ad25245974855e337e35115",
+  "oracles/responsive-code.vitest.config.ts": "5b47ce8d84b569770098680e9b0f6c68e30411b664ff3fb635e7ad492b2e5622"
+}

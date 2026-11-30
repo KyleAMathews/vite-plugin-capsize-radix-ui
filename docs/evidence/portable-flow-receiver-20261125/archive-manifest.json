@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "recordScope": "Bounded local evidence, not a release or full OS/browser certification. Local append-only review ledgers are excluded; original full reviews are included.",
+  "archive": {
+    "file": "records.tar.gz",
+    "bytes": 291831,
+    "sha256": "a8222d9a5c2c172198e8dea13472fad2556e0e16a876f6cfef79457f80dc2f4f"
+  },
+  "files": [
+    {
+      "path": "frozen-study-check.json",
+      "bytes": 62,
+      "sha256": "f29b498dc7d46fe69c32c98551e5967ce22a5ae91a19e00c90cce7b91f111e58"
+    },
+    {
+      "path": "records/portable-scope-code/direct-flow-chromium.json",
+      "bytes": 2501056,
+      "sha256": "b0a57fb81fa9f9e4d68ba71dcb87f63346a751df353cd8c07d1b163c7f9d5678"
+    },
+    {
+      "path": "records/portable-scope-code/direct-flow-emission.json",
+      "bytes": 4755653,
+      "sha256": "7a4a4d71233359cf432cea7ac7cd6283ecbfd96ef0432fdac8bd09a5c69dd631"
+    },
+    {
+      "path": "records/portable-scope-code/direct-flow-probe.cjs",
+      "bytes": 13220,
+      "sha256": "0826123d0d386b5355a074c52715f739956217d1e6b7b03c033e3b2e02de0ae7"
+    },
+    {
+      "path": "records/portable-scope-code/direct-flow-probe.preflight.cjs",
+      "bytes": 13184,
+      "sha256": "15ba4e4680e3286406e49ddf7241ffe7529e086544664aeb8c6d826856dcb740"
+    },
+    {
+      "path": "records/portable-scope-code/portable-scope-code-receipt.json",
+      "bytes": 15013,
+      "sha256": "9275372a1173e9469140591f9bc9762bda3d5e865e76aa95f68fe42d2fe6e83f"
+    },
+    {
+      "path": "records/portable-scope-code/portable-scope-code.md",
+      "bytes": 10962,
+      "sha256": "b127f82f4c0e9769c8dc2fd0407b8b472e9e047ad56244f28e3b363c83ed8e33"
+    },
+    {
+      "path": "records/portable-scope-code/review-platform-verification.json",
+      "bytes": 18572,
+      "sha256": "733ead542456ca0509d1e3c2b3e1c082df1ab917308b835768413c94b9bacef9"
+    },
+    {
+      "path": "records/portable-scope-code/review-platform-verify.cjs",
+      "bytes": 11008,
+      "sha256": "16afa9fe433ef5ab8fe7cc6ecd22760c8f272e15a44c14952a7ba06068c431f8"
+    },
+    {
+      "path": "records/portable-scope-code/review-platform.md",
+      "bytes": 9282,
+      "sha256": "cd46aaed8718bb23e7150472229669549be8234707af14b2ee07a02b8ee4b807"
+    },
+    {
+      "path": "reviewed-source/src/typography/code-roles.ts",
+      "bytes": 3156,
+      "sha256": "c22505a8d9dbdd1ff190d11aab0ee3fa421bab7ebde4115e6926835d421ae5b8"
+    },
+    {
+      "path": "reviewed-source/src/typography/code-styles.ts",
+      "bytes": 7619,
+      "sha256": "6f70a513739ee595c3a897d9fe66b8a9b2fae1838edcb13f19e10dd1e9aee431"
+    },
+    {
+      "path": "reviewed-source/src/typography/font-normalization.ts",
+      "bytes": 8201,
+      "sha256": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c"
+    },
+    {
+      "path": "reviewed-source/src/typography/integration-spacing.ts",
+      "bytes": 1215,
+      "sha256": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3"
+    },
+    {
+      "path": "reviewed-source/src/typography/radix.ts",
+      "bytes": 984,
+      "sha256": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde"
+    },
+    {
+      "path": "reviewed-source/src/typography/scope-styles.ts",
+      "bytes": 242,
+      "sha256": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960"
+    },
+    {
+      "path": "reviewed-source/src/typography/typography.ts",
+      "bytes": 26390,
+      "sha256": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963"
+    }
+  ],
+  "reviewedSourceSHA256": {
+    "src/typography/typography.ts": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+    "src/typography/scope-styles.ts": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960",
+    "src/typography/radix.ts": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde",
+    "src/typography/code-styles.ts": "6f70a513739ee595c3a897d9fe66b8a9b2fae1838edcb13f19e10dd1e9aee431",
+    "src/typography/code-roles.ts": "c22505a8d9dbdd1ff190d11aab0ee3fa421bab7ebde4115e6926835d421ae5b8",
+    "src/typography/font-normalization.ts": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+    "src/typography/integration-spacing.ts": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3"
+  }
+}

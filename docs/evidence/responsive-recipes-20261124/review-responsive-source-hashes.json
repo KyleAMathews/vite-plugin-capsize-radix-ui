@@ -1,0 +1,11 @@
+{
+  "src/typography/responsive.ts": "88a200e1439c7f01cf11d3d8d077452455293b2e86bbb3b945b85faff555a269",
+  "src/typography/theme-context.ts": "b3e4dac7ad1518d0550615e84e9dc697747fb552b9eeb3b3ef6824c59b027560",
+  "src/typography/typography.ts": "5709b13332a83f43dec3374228b59ba6e01a4e5ee6dcfe37367ce9a898e06482",
+  "src/typography/mui.ts": "7fcb1f7be24e49bac0abb0a02418337460681063211051474b0264fbb6c27853",
+  "src/typography/shadcn.ts": "89ae4f91939efaf50b14be48e8325ec0fefc26f4fcb3f87fa3bfe79ee7d0f42e",
+  "src/typography/radix.ts": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde",
+  "src/typography/base-ui.ts": "44c6d94dd6ab1737abe8dcd2462ae4a49983c1061a2e82b8064851d0bbfa609d",
+  "oracles/responsive.oracle.test.ts": "169b25644f1ec7dd8db99436bdc86145638cd820c33f65f71f1bee48114d2540",
+  "oracles/recipe-receiving.oracle.test.tsx": "2f00aa7a101a915197889f97d2808636a3931b9bfc2c02a1eca662877b79b910"
+}

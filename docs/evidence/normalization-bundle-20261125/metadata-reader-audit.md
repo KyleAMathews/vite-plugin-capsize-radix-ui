@@ -1,0 +1,5 @@
+# Metadata representation audit
+
+NB-1 also applies to the existing recipe receiver: it reads normalization role evidence by array index and compares faces with JSON.stringify. No authority promises object key order or role/face ordering for this evidence. Preserve every required family/status/weight/style/resource observation, permit added diagnostic fields and consistent reordered records, and reject missing or contradictory required records. The native pixel leading, spacing, geometry, source matching and all existing history/budget bounds remain.
+
+Factor only this test-side semantic evidence check; production predictions are unchanged. Reuse it in the two relationship receivers so one cannot continue rejecting an allowed data representation. The positive key-order/diagnostic-extension projection must pass both, while status/provenance corruptions still fail. The frozen pre-review recipe source and prior245pair remain historical; run a fresh final pair with the shared check before archiving.

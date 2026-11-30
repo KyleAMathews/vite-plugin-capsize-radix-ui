@@ -1,0 +1,8 @@
+{
+  "oracles/prepared-input-refresh.oracle.test.ts": "f7d7c28fbb21c67bb72bc2dcbcbf28e0fbc954e6b3614d4ff9b6309a176b0589",
+  "oracles/partial-font-refresh.oracle.test.ts": "62c831895b98d6a3e14f822fa8b87bcab7a2040fdeee2d4b14c3ccf182f327b5",
+  "oracles/partial-font-refresh-driver.ts": "bfdbc1b17218dc464da037a360ab8ea7e6142343233bff2ecc8da431390ae322",
+  "oracles/partial-font-refresh-check.ts": "921bb9d5da381db1d8fe3f0415678513dcdb91ca1e96716cf25ae2c9dadd947a",
+  "oracles/partial-font-refresh-model.ts": "aa85e79c62923d6f7956ad4f83f158e3c981f0dd8aa5806bbdb4e579e7214ae3",
+  "src/typography/native-inputs.ts": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+}

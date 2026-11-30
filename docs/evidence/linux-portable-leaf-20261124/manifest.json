@@ -1,0 +1,260 @@
+{
+  "scope": "Bounded research evidence inventory; not production/binary authentication",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 2754,
+      "sha256": "dd0e0ee22216dd39e0311ff25d96393d3cb0541e79815403149e0a5c566ab49e"
+    },
+    {
+      "file": "licenses/alegreya-sans.txt",
+      "bytes": 6088,
+      "sha256": "88e1533e966154efb4a5279bbbc919d94e85d2a0d864849ecd6e1506b74a38c2"
+    },
+    {
+      "file": "licenses/arvo.txt",
+      "bytes": 4508,
+      "sha256": "f4f2cb57f7050c4e615863a39bf04811eada567d76d99b10b0f33d1e10e6cccd"
+    },
+    {
+      "file": "licenses/crimson-pro.txt",
+      "bytes": 4511,
+      "sha256": "a36998c273ee904e6303921fce9da2fe49c96b42cfb0bc1b70de9c3b58546a41"
+    },
+    {
+      "file": "licenses/inter.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "file": "licenses/lato.txt",
+      "bytes": 6074,
+      "sha256": "9648253641ec1d1f8ba2fbe8997909f7bfc48cc38537946f6272321788465b84"
+    },
+    {
+      "file": "licenses/literata.txt",
+      "bytes": 4506,
+      "sha256": "9895ebc015226accf416b758ac1ca02a2fb4f83a89d316791ef697c3dc0852aa"
+    },
+    {
+      "file": "licenses/space-mono.txt",
+      "bytes": 4726,
+      "sha256": "761663b7fb7667764f42243f9b1b2bcfccf41b158a7ab508bed4961dcf377eab"
+    },
+    {
+      "file": "linux-portable-leaf/adapter-provenance.json",
+      "bytes": 427,
+      "sha256": "eda548382987180a1964ca928321fe56900c3190011fde5255ad8b1aa7d0ad0b"
+    },
+    {
+      "file": "linux-portable-leaf/cleanup-audit.json",
+      "bytes": 1135,
+      "sha256": "1efe28a7dca0e4646c5501e8f4296ae17219c70bd58932f6ca86c22cb6ebd111"
+    },
+    {
+      "file": "linux-portable-leaf/firefox-failure-diagnostics.json",
+      "bytes": 8259,
+      "sha256": "2aea01197c77bf5df6c4be8bd5043d86328721eb51e1810e494fe9511d398fff"
+    },
+    {
+      "file": "linux-portable-leaf/firefox-nearest-rival-offline.json",
+      "bytes": 92300,
+      "sha256": "5642f59ca817d8a89ca08fbb71c3119e4993d447a4022bd3d3837c8636b649aa"
+    },
+    {
+      "file": "linux-portable-leaf/input/linux-portable-css-dispatch.cjs",
+      "bytes": 13040,
+      "sha256": "7270993db76e0ffd759a2a4a83dd5233b81820ba1722d021d6e900b85e2657dc"
+    },
+    {
+      "file": "linux-portable-leaf/input/payload.json",
+      "bytes": 238955,
+      "sha256": "7d6e0b50175d381311e7edfdd7e0d973abe534761854dc9bbab5fa4cfd531fd5"
+    },
+    {
+      "file": "linux-portable-leaf/input/webkit-baseline-holdout-freeze.json",
+      "bytes": 6449,
+      "sha256": "6d3935f644334fa647261dbc2df291f51a0898bb727ac06a73108a0d76f4daa7"
+    },
+    {
+      "file": "linux-portable-leaf/mixed-path/audit-cleanup.cjs",
+      "bytes": 1276,
+      "sha256": "16f147bdb0ab27c2876acf8d4b732dba9018ef887719b0c5b067e2845dc08e41"
+    },
+    {
+      "file": "linux-portable-leaf/mixed-path/cleanup-audit.json",
+      "bytes": 343,
+      "sha256": "718e21c121f497c9296f342dbc8eb24f8fdeb6881a6f44c47de7cd8b067d73b7"
+    },
+    {
+      "file": "linux-portable-leaf/mixed-path/freeze-manifest.json",
+      "bytes": 3252,
+      "sha256": "347969f3f904d92449872077baf1c29609cc061e34cf6454540d35dd6303f7dc"
+    },
+    {
+      "file": "linux-portable-leaf/mixed-path/input/firefox-mixed-dispatch.cjs",
+      "bytes": 13863,
+      "sha256": "22a84206880e5f58b70c050facd3b00b820cfc7fad71349fa012b1f7bd839e25"
+    },
+    {
+      "file": "linux-portable-leaf/mixed-path/input/firefox-mixed-holdout-freeze.json",
+      "bytes": 10604,
+      "sha256": "929e763ac91841b6ff942177f0c4339ef36fb70080edde047985fc6cb3d406c8"
+    },
+    {
+      "file": "linux-portable-leaf/mixed-path/input/payload.json",
+      "bytes": 247958,
+      "sha256": "5f3722e3c53b0383d7cee6f4ddefe0fd29f2a593a71a251f900d2bd26e1acbeb"
+    },
+    {
+      "file": "linux-portable-leaf/mixed-path/offline.cjs",
+      "bytes": 4182,
+      "sha256": "e3c1b770bd24f858f4b31c05451d8c8e8da93df219f770077787720050cdb71c"
+    },
+    {
+      "file": "linux-portable-leaf/mixed-path/offline.json",
+      "bytes": 112891,
+      "sha256": "604e3e04b3b23cfcd16a2ee8c804fa29855215a56976f1fca1078e8e0287e0e2"
+    },
+    {
+      "file": "linux-portable-leaf/mixed-path/receiving-summary.json",
+      "bytes": 5480,
+      "sha256": "587cb9895dfa6230d7682217ed115e2ecce3d95ac10d6e7eea759e0d3f761e77"
+    },
+    {
+      "file": "linux-portable-leaf/mixed-path/results/firefox-full-mixed-holdout.cid",
+      "bytes": 64,
+      "sha256": "df60f6d05ae3ded172c6ac455b65f2b2587006384b3e17b81161dbd0fe7d5440"
+    },
+    {
+      "file": "linux-portable-leaf/mixed-path/results/firefox-full-mixed-holdout.json",
+      "bytes": 516548,
+      "sha256": "5f793e82cacb57ca355184ed4037f26aa3d16f242235e741e05e13b25a0dd2f1"
+    },
+    {
+      "file": "linux-portable-leaf/mixed-path/results/firefox-full-mixed-holdout.lifecycle.json",
+      "bytes": 1998,
+      "sha256": "5e2cb0576f3e31bdf4044246fb07ffa632555d7d9bf7899aff27375f1af7fa83"
+    },
+    {
+      "file": "linux-portable-leaf/mixed-path/results/firefox-full-mixed-holdout.log",
+      "bytes": 972,
+      "sha256": "7a376831106d161acf0e82cba5265eeed4661387ec073b936490582f0927c498"
+    },
+    {
+      "file": "linux-portable-leaf/mixed-path/run-container.cjs",
+      "bytes": 4462,
+      "sha256": "d11300c9b41bdf987294c65b859a47578efecf1994e097260c0b7fc351faaf37"
+    },
+    {
+      "file": "linux-portable-leaf/receiving-summary.json",
+      "bytes": 11244,
+      "sha256": "9d58633eb92a9d0f6d4a6a65d9cd016cdd7155172f1f8e8a03f4e6217646a726"
+    },
+    {
+      "file": "linux-portable-leaf/results/chromium-full.cid",
+      "bytes": 64,
+      "sha256": "a4bed9df74d9b75ad6ab78e0227f42d52d9a1593cea05867706fa78c169e012d"
+    },
+    {
+      "file": "linux-portable-leaf/results/chromium-full.json",
+      "bytes": 355446,
+      "sha256": "3819d164bdc20b5f0f8658120e6a224dabeb89a44d324756205eb0cd03831872"
+    },
+    {
+      "file": "linux-portable-leaf/results/chromium-full.lifecycle.json",
+      "bytes": 1941,
+      "sha256": "85576b72314178babe572014ce168f887c49cf8dcfb8204053acd3372633fbeb"
+    },
+    {
+      "file": "linux-portable-leaf/results/chromium-full.log",
+      "bytes": 989,
+      "sha256": "5b071b1899eedd8b1c17c56c64b89d64f272c016fcd729997dc11ef117340721"
+    },
+    {
+      "file": "linux-portable-leaf/results/chromium-smoke-staged.cid",
+      "bytes": 64,
+      "sha256": "4c4bcb33e0be81b45092cb4be9b166f7ba031ae83f0988fd42a009e0ef437160"
+    },
+    {
+      "file": "linux-portable-leaf/results/chromium-smoke-staged.json",
+      "bytes": 20588,
+      "sha256": "fe248056a5d608b6a4231b42bba680e98084a6228985a64cb85315f8829bbef4"
+    },
+    {
+      "file": "linux-portable-leaf/results/chromium-smoke-staged.lifecycle.json",
+      "bytes": 1960,
+      "sha256": "6c5e1fd6af9db4e7de6de9087322e34a8e313024e541177e810dc668b2acefff"
+    },
+    {
+      "file": "linux-portable-leaf/results/chromium-smoke-staged.log",
+      "bytes": 917,
+      "sha256": "7282a2041e29d783292d7ae15fb951f7b1142781dca6e374cb5c7bb18ef936ec"
+    },
+    {
+      "file": "linux-portable-leaf/results/chromium-smoke.lifecycle.json",
+      "bytes": 1809,
+      "sha256": "a98ba3a1362cf78c91e60b9f5288ebaa2e048d9359aa03230b1d0eef29a3e8b2"
+    },
+    {
+      "file": "linux-portable-leaf/results/chromium-smoke.log",
+      "bytes": 264,
+      "sha256": "c1885584a12808a21eab51627b5cfe134e960498d1e9d94df3b9924cc8a6cc46"
+    },
+    {
+      "file": "linux-portable-leaf/results/firefox-full.cid",
+      "bytes": 64,
+      "sha256": "de6e049af068fd9aadabb73f0ebfc753da0b1257abb9a5b7b85a666a84455455"
+    },
+    {
+      "file": "linux-portable-leaf/results/firefox-full.json",
+      "bytes": 363847,
+      "sha256": "56d5767e0e300a2ee587948462eadf7c711791eb25d6634baac5a7dbba3b080e"
+    },
+    {
+      "file": "linux-portable-leaf/results/firefox-full.lifecycle.json",
+      "bytes": 1936,
+      "sha256": "14db1a7f97cd54122d4e7da16918fdde9accdeb1bcddb148dc687d062cd7eb45"
+    },
+    {
+      "file": "linux-portable-leaf/results/firefox-full.log",
+      "bytes": 969,
+      "sha256": "ce2ce2580971e94479cecc624db593dc7936d88cbf26054ff4d84dbae56cd0f8"
+    },
+    {
+      "file": "linux-portable-leaf/run-container.cjs",
+      "bytes": 4391,
+      "sha256": "89fec5cf716ebb0fc4b8d39ca5b7fd09596d9bc82369d26972ac19a7d245a288"
+    },
+    {
+      "file": "linux-portable-leaf/source/manifest.json",
+      "bytes": 1071,
+      "sha256": "7eae0dd5b66b71ea57a4b658328925132ee6ece75f71ede8f6eed13992fc53ac"
+    },
+    {
+      "file": "linux-portable-leaf.md",
+      "bytes": 13119,
+      "sha256": "40f7c1b299881e018468b3075d2c27432c4c6f0a87298168be4253c11369d28f"
+    },
+    {
+      "file": "review-linux-mixed-holdout.json",
+      "bytes": 7462,
+      "sha256": "5a660270addb7efd3e24528b201721d6addcf07bba59ed62f76abe66ca5fea27"
+    },
+    {
+      "file": "review-linux-mixed-holdout.md",
+      "bytes": 11264,
+      "sha256": "746b8d7dd3616b375bd1d36ebf1a468168d42eb90a15461a7e1ae57397ddef3a"
+    },
+    {
+      "file": "review-linux-portable-leaf-verification.json",
+      "bytes": 18877,
+      "sha256": "d0f62f5b9fc829425779a668465323cdce24107058b19d6741b73e0ecfb96e51"
+    },
+    {
+      "file": "review-linux-portable-leaf.md",
+      "bytes": 11111,
+      "sha256": "6d74339bab45c78f4e216afc514a9efde918a29d4d22ff967f8d26c1c5d30e9a"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+[
+  {
+    "name": "format",
+    "command": [
+      "pnpm",
+      "exec",
+      "prettier",
+      "--write",
+      "src/typography/stylesheet-groups.ts",
+      "oracles/code-rendering.oracle.test.ts",
+      "oracles/code-ratio-grouping-gaps.vitest.config.ts",
+      "oracles/mutants/code-ratio-grouping/faults.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "size",
+    "command": [
+      "node",
+      "scripts/measure-typography-css.mjs",
+      "--out",
+      "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/ordered-ratio-adoption/after-size"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "build",
+    "command": [
+      "pnpm",
+      "run",
+      "build"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "package",
+    "command": [
+      "pnpm",
+      "exec",
+      "vitest",
+      "run",
+      "--config",
+      "oracles/adapter-package.vitest.config.ts",
+      "--reporter=json",
+      "--outputFile",
+      "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/ordered-ratio-adoption/built-package.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "demo-build",
+    "command": [
+      "pnpm",
+      "run",
+      "demo:build"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "types",
+    "command": [
+      "pnpm",
+      "exec",
+      "tsc",
+      "--noEmit"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "lint",
+    "command": [
+      "pnpm",
+      "exec",
+      "eslint",
+      "src/typography/stylesheet-groups.ts",
+      "oracles/code-rendering.oracle.test.ts",
+      "oracles/code-ratio-grouping-gaps.vitest.config.ts"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "css-compat",
+    "command": [
+      "node",
+      "scripts/check-css-compat.mjs"
+    ],
+    "exit": 1
+  }
+]

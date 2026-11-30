@@ -1,0 +1,647 @@
+{
+ "run": {
+  "id": "16a7dd70ec72",
+  "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed 20261124, pool threads"
+ },
+ "options": {
+  "pkg": "/Users/kyle.mathews/programs/typography-next",
+  "envPrefix": "ORACLE",
+  "daemon": false,
+  "ordinary": false,
+  "contexts": 16,
+  "sources": [
+   "src/typography/input-padding.ts"
+  ],
+  "seed": "20261124",
+  "out": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/shadcn-editor-20261124/padding-gaps",
+  "testTimeout": 15000,
+  "hangLimit": 10000,
+  "firstLimit": 2000,
+  "mutantLimit": 30000,
+  "pool": "threads",
+  "config": "oracles/input-padding.vitest.config.ts"
+ },
+ "provisional": false,
+ "baseline": [
+  {
+   "file": "oracles/input-padding.oracle.test.ts",
+   "ordinary": false,
+   "passed": 48,
+   "failed": 0,
+   "skipped": 0
+  }
+ ],
+ "excluded": [],
+ "nondeterministic": [],
+ "mutantSeconds": 0.266,
+ "evidence": {
+  "reused": 0,
+  "computed": 27,
+  "cut": 0,
+  "idle": 0,
+  "spin": 0,
+  "rerun": 0,
+  "unchanged": 0,
+  "budget": 0
+ },
+ "results": [
+  {
+   "id": "typography/input-padding.ts:M1",
+   "number": 1,
+   "source": "src/typography/input-padding.ts",
+   "line": 19,
+   "position": 412,
+   "operator": "if-true",
+   "original": "![top, bottom, offset, top + bottom].every(Number.isFinite) ||\n    top < 0 ||\n    bottom < 0",
+   "replacement": "true",
+   "anchor": "if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:if-true:if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 0"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.018883874999999987
+  },
+  {
+   "id": "typography/input-padding.ts:M2",
+   "number": 2,
+   "source": "src/typography/input-padding.ts",
+   "line": 19,
+   "position": 412,
+   "operator": "if-false",
+   "original": "![top, bottom, offset, top + bottom].every(Number.isFinite) ||\n    top < 0 ||\n    bottom < 0",
+   "replacement": "false",
+   "anchor": "if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:if-false:if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 6"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.018412000000000036
+  },
+  {
+   "id": "typography/input-padding.ts:M3",
+   "number": 3,
+   "source": "src/typography/input-padding.ts",
+   "line": 20,
+   "position": 487,
+   "operator": "binary-swap",
+   "original": "||",
+   "replacement": "&&",
+   "anchor": "if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:binary-swap:if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 6"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.02108612500000004
+  },
+  {
+   "id": "typography/input-padding.ts:M4",
+   "number": 4,
+   "source": "src/typography/input-padding.ts",
+   "line": 19,
+   "position": 472,
+   "operator": "binary-swap",
+   "original": "||",
+   "replacement": "&&",
+   "anchor": "if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:binary-swap:if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }~2",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 6"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.017630416999999853
+  },
+  {
+   "id": "typography/input-padding.ts:M5",
+   "number": 5,
+   "source": "src/typography/input-padding.ts",
+   "line": 19,
+   "position": 412,
+   "operator": "drop-not",
+   "original": "!",
+   "replacement": "",
+   "anchor": "if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:drop-not:if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 0"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.016961999999999988
+  },
+  {
+   "id": "typography/input-padding.ts:M6",
+   "number": 6,
+   "source": "src/typography/input-padding.ts",
+   "line": 19,
+   "position": 413,
+   "operator": "value-undefined",
+   "original": "[top, bottom, offset, top + bottom].every(Number.isFinite)",
+   "replacement": "undefined",
+   "anchor": "if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:value-undefined:if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 0"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.007496667000000116
+  },
+  {
+   "id": "typography/input-padding.ts:M7",
+   "number": 7,
+   "source": "src/typography/input-padding.ts",
+   "line": 20,
+   "position": 483,
+   "operator": "binary-swap",
+   "original": "<",
+   "replacement": "<=",
+   "anchor": "if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:binary-swap:if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }~3",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 3"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.013761625000000095
+  },
+  {
+   "id": "typography/input-padding.ts:M8",
+   "number": 8,
+   "source": "src/typography/input-padding.ts",
+   "line": 21,
+   "position": 501,
+   "operator": "binary-swap",
+   "original": "<",
+   "replacement": "<=",
+   "anchor": "if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:binary-swap:if ( ! [ top , bottom , offset , top + bottom ] . every ( Number . isFinite ) || top < 0 || bottom < 0 ) return { status : `unverified` , reason : `invalid-measurement` }~4",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 3"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.010327166000000033
+  },
+  {
+   "id": "typography/input-padding.ts:M9",
+   "number": 9,
+   "source": "src/typography/input-padding.ts",
+   "line": 23,
+   "position": 520,
+   "operator": "return-undefined",
+   "original": "{ status: `unverified`, reason: `invalid-measurement` }",
+   "replacement": "undefined",
+   "anchor": "return { status : `unverified` , reason : `invalid-measurement` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:return-undefined:return { status : `unverified` , reason : `invalid-measurement` }",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 6"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.02441554199999996
+  },
+  {
+   "id": "typography/input-padding.ts:M10",
+   "number": 10,
+   "source": "src/typography/input-padding.ts",
+   "line": 23,
+   "position": 522,
+   "operator": "field-drop",
+   "original": "status: `unverified`",
+   "replacement": "",
+   "anchor": "return { status : `unverified` , reason : `invalid-measurement` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:field-drop:return { status : `unverified` , reason : `invalid-measurement` }",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 6"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.014196374999999989
+  },
+  {
+   "id": "typography/input-padding.ts:M11",
+   "number": 11,
+   "source": "src/typography/input-padding.ts",
+   "line": 23,
+   "position": 544,
+   "operator": "field-drop",
+   "original": "reason: `invalid-measurement`",
+   "replacement": "",
+   "anchor": "return { status : `unverified` , reason : `invalid-measurement` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:field-drop:return { status : `unverified` , reason : `invalid-measurement` }~2",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 6"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.014170583999999962
+  },
+  {
+   "id": "typography/input-padding.ts:M12",
+   "number": 12,
+   "source": "src/typography/input-padding.ts",
+   "line": 26,
+   "position": 647,
+   "operator": "if-true",
+   "original": "nextTop < 0 || nextBottom < 0",
+   "replacement": "true",
+   "anchor": "if ( nextTop < 0 || nextBottom < 0 ) return { status : `unverified` , reason : `insufficient-padding` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:if-true:if ( nextTop < 0 || nextBottom < 0 ) return { status : `unverified` , reason : `insufficient-padding` }",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 0"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.015235416999999871
+  },
+  {
+   "id": "typography/input-padding.ts:M13",
+   "number": 13,
+   "source": "src/typography/input-padding.ts",
+   "line": 26,
+   "position": 647,
+   "operator": "if-false",
+   "original": "nextTop < 0 || nextBottom < 0",
+   "replacement": "false",
+   "anchor": "if ( nextTop < 0 || nextBottom < 0 ) return { status : `unverified` , reason : `insufficient-padding` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:if-false:if ( nextTop < 0 || nextBottom < 0 ) return { status : `unverified` , reason : `insufficient-padding` }",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 4"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.028129208999999947
+  },
+  {
+   "id": "typography/input-padding.ts:M14",
+   "number": 14,
+   "source": "src/typography/input-padding.ts",
+   "line": 26,
+   "position": 659,
+   "operator": "binary-swap",
+   "original": "||",
+   "replacement": "&&",
+   "anchor": "if ( nextTop < 0 || nextBottom < 0 ) return { status : `unverified` , reason : `insufficient-padding` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:binary-swap:if ( nextTop < 0 || nextBottom < 0 ) return { status : `unverified` , reason : `insufficient-padding` }",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 4"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.02397679199999993
+  },
+  {
+   "id": "typography/input-padding.ts:M15",
+   "number": 15,
+   "source": "src/typography/input-padding.ts",
+   "line": 26,
+   "position": 655,
+   "operator": "binary-swap",
+   "original": "<",
+   "replacement": "<=",
+   "anchor": "if ( nextTop < 0 || nextBottom < 0 ) return { status : `unverified` , reason : `insufficient-padding` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:binary-swap:if ( nextTop < 0 || nextBottom < 0 ) return { status : `unverified` , reason : `insufficient-padding` }~2",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 2"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.021648292000000083
+  },
+  {
+   "id": "typography/input-padding.ts:M16",
+   "number": 16,
+   "source": "src/typography/input-padding.ts",
+   "line": 26,
+   "position": 673,
+   "operator": "binary-swap",
+   "original": "<",
+   "replacement": "<=",
+   "anchor": "if ( nextTop < 0 || nextBottom < 0 ) return { status : `unverified` , reason : `insufficient-padding` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:binary-swap:if ( nextTop < 0 || nextBottom < 0 ) return { status : `unverified` , reason : `insufficient-padding` }~3",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 1"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.015026082999999971
+  },
+  {
+   "id": "typography/input-padding.ts:M17",
+   "number": 17,
+   "source": "src/typography/input-padding.ts",
+   "line": 27,
+   "position": 689,
+   "operator": "return-undefined",
+   "original": "{ status: `unverified`, reason: `insufficient-padding` }",
+   "replacement": "undefined",
+   "anchor": "return { status : `unverified` , reason : `insufficient-padding` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:return-undefined:return { status : `unverified` , reason : `insufficient-padding` }",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 4"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.02640716700000007
+  },
+  {
+   "id": "typography/input-padding.ts:M18",
+   "number": 18,
+   "source": "src/typography/input-padding.ts",
+   "line": 27,
+   "position": 691,
+   "operator": "field-drop",
+   "original": "status: `unverified`",
+   "replacement": "",
+   "anchor": "return { status : `unverified` , reason : `insufficient-padding` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:field-drop:return { status : `unverified` , reason : `insufficient-padding` }",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 4"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.016210124999999836
+  },
+  {
+   "id": "typography/input-padding.ts:M19",
+   "number": 19,
+   "source": "src/typography/input-padding.ts",
+   "line": 27,
+   "position": 713,
+   "operator": "field-drop",
+   "original": "reason: `insufficient-padding`",
+   "replacement": "",
+   "anchor": "return { status : `unverified` , reason : `insufficient-padding` }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:field-drop:return { status : `unverified` , reason : `insufficient-padding` }~2",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 4"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.014542625000000043
+  },
+  {
+   "id": "typography/input-padding.ts:M20",
+   "number": 20,
+   "source": "src/typography/input-padding.ts",
+   "line": 28,
+   "position": 755,
+   "operator": "return-undefined",
+   "original": "{ status: `ready`, top: nextTop, bottom: nextBottom }",
+   "replacement": "undefined",
+   "anchor": "return { status : `ready` , top : nextTop , bottom : nextBottom }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:return-undefined:return { status : `ready` , top : nextTop , bottom : nextBottom }",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 0"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.016399875000000067
+  },
+  {
+   "id": "typography/input-padding.ts:M21",
+   "number": 21,
+   "source": "src/typography/input-padding.ts",
+   "line": 28,
+   "position": 757,
+   "operator": "field-drop",
+   "original": "status: `ready`",
+   "replacement": "",
+   "anchor": "return { status : `ready` , top : nextTop , bottom : nextBottom }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:field-drop:return { status : `ready` , top : nextTop , bottom : nextBottom }",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 0"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.02560612500000002
+  },
+  {
+   "id": "typography/input-padding.ts:M22",
+   "number": 22,
+   "source": "src/typography/input-padding.ts",
+   "line": 28,
+   "position": 774,
+   "operator": "field-drop",
+   "original": "top: nextTop",
+   "replacement": "",
+   "anchor": "return { status : `ready` , top : nextTop , bottom : nextBottom }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:field-drop:return { status : `ready` , top : nextTop , bottom : nextBottom }~2",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 0"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.019727292000000035
+  },
+  {
+   "id": "typography/input-padding.ts:M23",
+   "number": 23,
+   "source": "src/typography/input-padding.ts",
+   "line": 28,
+   "position": 788,
+   "operator": "field-drop",
+   "original": "bottom: nextBottom",
+   "replacement": "",
+   "anchor": "return { status : `ready` , top : nextTop , bottom : nextBottom }",
+   "function": "fitInputPadding",
+   "key": "src/typography/input-padding.ts#fitInputPadding:field-drop:return { status : `ready` , top : nextTop , bottom : nextBottom }~3",
+   "oracleFiles": [
+    "/Users/kyle.mathews/programs/typography-next/oracles/input-padding.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "native-input-existing-padding-budget > fixed seed 20261124: padding boundary 0"
+   ],
+   "laws": [
+    "padding budget"
+   ],
+   "randomAlso": false,
+   "seconds": 0.01416599999999994
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "original": {
+    "id": "oracles/browser-source-bridge.mjs:M311",
+    "number": 311,
+    "source": "oracles/browser-source-bridge.mjs",
+    "line": 295,
+    "position": 9639,
+    "operator": "return-undefined",
+    "original": "[`undefined`]",
+    "replacement": "undefined",
+    "anchor": "return [ `undefined` ]",
+    "function": "encode",
+    "key": "oracles/browser-source-bridge.mjs#encode:return-undefined:return [ `undefined` ]~2",
+    "oracleFiles": [],
+    "ordinaryFiles": [],
+    "outcome": "unreached"
+  },
+  "status": "open; no targeted browser-source rerun was made",
+  "route": "Existing browser-gap-transport/probe-package/oracles/abi-receiving.oracle.test.ts actual browser .v(undefined) path is the intended next receiving control; direct HTTP undefined validates Node encoding only."
+}

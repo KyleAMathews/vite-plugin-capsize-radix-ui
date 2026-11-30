@@ -1,0 +1,20 @@
+{
+  "README.md": "04ec960ee82b8a32358db6143332b7c0978b857544b4be3ce73024b0cdf03be4",
+  "author-report.md": "471801918cce37e02eb66f4f8822e2e5bdfc1ee8010cc2a00df8c0a306de4cb5",
+  "authored-faults.json": "8ba5ab3ed9af2ffb99abf25114cc5c642d635cb876d55d617049c447c717ebf8",
+  "authored-gap-summary.md": "215f6a6dc791857c4499a01175eff0aa7d4703b494f4c31bf44d207278f6d685",
+  "automatic-before.md": "bce1504854140e3e34e372d25ad96658366bb72a89bf9d1d18c53acbc507bb99",
+  "automatic-current.md": "26a18e7a01ee705b325aea28f58d54d9254dca1f44f82e70731f501a5aef9fa1",
+  "automatic-key-comparison.json": "f19f14e5e2945ee70a48428e48fbb62cfd616e9fb02a38e7c8ecccae14221f0e",
+  "automatic-survivor-witnesses.json": "c28df6a8cc93ae032c35a61fff82ff170db578c9f70a8979054e5c9895c3170e",
+  "evidence-baseline.json.gz": "fa289236318a105ff6fd86764a6869bd3ede9b4d25874557d2904fd0f07ad300",
+  "evidence-green-final.json.gz": "9f72e6b30ab9ce4d5642f809fd86dd4f4bec5afe37daef08c84c851f0ee63abb",
+  "evidence-red.json.gz": "18c7afc4c47343055d8554a3f99f1d7ab21696a2be797e462aa0fed5a32f0419",
+  "firefox-identities.json": "b13888dc2630d5edb86c6e44490770cdc5d0043641e5de3039a833f45ed39200",
+  "playwright-semantics.json": "0cc117a1f133d7193dd37b6f23f732f233c7bb56c0bca3192aa7dc2b532d9115",
+  "review.md": "15a18af442acfdcdc534c1b1c3c7af3ab65c17519e3daa0afd607e91fef3b0af",
+  "reviews-focused-test.json.gz": "cef05cafa0b4d1995b67de2ffd9a199a4d4623de7b6ab22628e4398488bfeb11",
+  "source/oracles/browser-launch.oracle.test.ts": "0ba7d0542522aaf25784b01fd0a446c2b0170d2a80d200e7ffca7fcd4bd6b0c0",
+  "source/oracles/browser-launch.ts": "d7b1a516802474a0996f69cd83e329f4f48c589aa3930c1c98c628c3698bc4b8",
+  "canonical-green.json.gz": "a6aa23409fe924b6240858e0bcafea1674538783d7d8bf92f5586ae95186b985"
+}

@@ -1,0 +1,140 @@
+[
+  {
+    "file": "src/typography/prepared-font-family.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "5b25a14ab92689ca0758e690b50c6e720bd5cfddc5fc54cf250cca12118517e9",
+    "canonical": null
+  },
+  {
+    "file": "src/typography/project-inspection.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "0351ea4878258d8a7d0ed6040ae4e23eeb7ee62c99447dd01a404306a3d466cc",
+    "canonical": "7a5484cbad02efe266c5f7bef9edae9ba12426c0944f9575192b246f938507b1"
+  },
+  {
+    "file": "src/typography/index.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "dba6a532e53e6b5081d76c56aef23ffa0a976f039d815677c8483f4664c65c92",
+    "canonical": "904ecf22c2afe31606f97fed82d40405aaba02bb2f304bd282d2f00ac623c612"
+  },
+  {
+    "file": "src/typography/typography.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "25d0c19701813db21fba8b7963b076dbf705ec3f1f84c88a306bfadc3f60ca24",
+    "canonical": "a61c706a4963925852edbde0bd30ace4dc73894e04dbe5a55cce0c7055558346"
+  },
+  {
+    "file": "src/typography/static-font-family.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "db5e8ce291e112035707667fc18da098ebf11e7c2e17c6e9a3d4e9f035a4fe81",
+    "canonical": "8a5b95a37662b2b60ad2480a992d2433963deca993530bc439ace186be1b720d"
+  },
+  {
+    "file": "demo/main.tsx",
+    "canonicalChangedSinceStart": false,
+    "staging": "73b9a14eb109ff04d1c3e9b5b02341847f8262a54bb32dbca86aef7a2500b740",
+    "canonical": "ddf2da40b215752d7630268cf725eea81dedb4aa544ad807b7c9f9b2653db2e4"
+  },
+  {
+    "file": "demo/index.html",
+    "canonicalChangedSinceStart": false,
+    "staging": "06139decd8712fdaf7005b462afa71ac22a87038ae9a4885a9e653c91a458a32",
+    "canonical": "0ae663af5d3a3e65e44c14f99066345d4c8ee0c1e9bfc3f8c9b6f9b31b38142f"
+  },
+  {
+    "file": "demo/protected-input-fonts.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "8918879036a72999c9a9c90ab5d53a44bb5031c8ea96e9450e49185c40b46426",
+    "canonical": "87c17a3bfa815622e9cf66eb26b946333f7d22386abc15e6d29c3a30d3b45843"
+  },
+  {
+    "file": "demo/font-evidence.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "e60515acffbf9e8b04ef54be416c1ce281427238105f9b23478e21de0021bde1",
+    "canonical": "5f83de91c77ffc062113056118cf5ebf0bad62628e426a9520ee72d7ce555317"
+  },
+  {
+    "file": "oracles/prepared-font-provenance.oracle.test.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "4883526598671b4647aa158ebad4c4823e312105b9bef87607d2bbd48ef53fa8",
+    "canonical": null
+  },
+  {
+    "file": "oracles/demo-app-session-fidelity.oracle.test.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "2de1a75704d1dd45597438a016cf6b501d55d6c1a088c6ebc36d13ca144311ef",
+    "canonical": "c28e1d3b5775b21e6f1c98deb73dffb065f6ec82f4073d43986c789a3fd6889f"
+  },
+  {
+    "file": "oracles/prepared-font-app.oracle.test.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "331fa7f3e2ae14df3121a968c88b74488fd187defe96a9f4b1eec92806e8fd54",
+    "canonical": null
+  },
+  {
+    "file": "oracles/project-inspection.oracle.test.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "51811ec092ed779087b5eff110625debfd7b3b8c5386ab4d0ed4c431565265a3",
+    "canonical": "fe67bcec153dbbb3b117e7d40b871dc953212c7c078643f637e222ac9333a708"
+  },
+  {
+    "file": "oracles/prepared-font-binding.tsconfig.json",
+    "canonicalChangedSinceStart": false,
+    "staging": "5c90bf03d27954e05982262fbff70d057f95884cc75202eca5d70d914acc5dc6",
+    "canonical": null
+  },
+  {
+    "file": "oracles/prepared-font-binding.vitest.config.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "59d9e0d2b9ab886f8a671d044000fc4be8ccf2804e720d929ef48cfdd94c76bf",
+    "canonical": null
+  },
+  {
+    "file": "oracles/prepared-font-output.oracle.test.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "82e1363f6a1e385ef7d9234299240fca919232f4a1d1b1953f5c632811f07a4b",
+    "canonical": null
+  },
+  {
+    "file": "oracles/prepared-font-app.vitest.config.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "42366c331becdf8f155cf30fdd3f8faaa1acb93a7f8db000e1c7d83d19769cfa",
+    "canonical": null
+  },
+  {
+    "file": "oracles/prepared-font-binding-model.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "c67f875e74fc481038943df377d8dfacbf70ebc305cd0ea8c386421ee0d3b51c",
+    "canonical": null
+  },
+  {
+    "file": "oracles/prepared-font-binding.oracle.test.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "a047a83367170f75e4b136a2eb4cb960bb80c9a287ab83b44b8a75af6868470c",
+    "canonical": null
+  },
+  {
+    "file": "oracles/demo-app-source.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "fc19ea65954aca76b7dc0db5d6c8528ecb43b6ffd43d16fdd2a378369aeb834e",
+    "canonical": "02b0c00a49f9d0d975b602760407a2f81f3b4a3dc68168b2e61f637f24ae3de3"
+  },
+  {
+    "file": "oracles/mutants/prepared-app/selected.json",
+    "canonicalChangedSinceStart": false,
+    "staging": "ed6e0f13632ed3738d7c8a4b49d86128a5d66e99c3390fdf541606c4eb375328",
+    "canonical": null
+  },
+  {
+    "file": "oracles/mutants/prepared-binding/selected.json",
+    "canonicalChangedSinceStart": false,
+    "staging": "e5e029a009b5ddedb8a12a11850da1c935fca85f4a72ac8aba38959f33d4ca12",
+    "canonical": null
+  },
+  {
+    "file": "mcp/src/schema.ts",
+    "canonicalChangedSinceStart": false,
+    "staging": "455ab1656f3d9a77548e4b457771e4d7f3ac713efd1616d37f0ce5810b7bcbd3",
+    "canonical": "ba6f468fb0d986480b02ed25eb2bd7a692fb9a91a4a48977af30189d1fc16059"
+  }
+]

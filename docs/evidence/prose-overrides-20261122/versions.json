@@ -1,0 +1,16 @@
+{
+  "gitHeadContext": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "node": "v24.19.0",
+  "pnpm": "11.1.0",
+  "chromeFromProbe": "157.0.8103.79",
+  "oraclePin": "6d05f05",
+  "@tanstack/oracles": "0.0.0",
+  "vitest": "4.1.12",
+  "playwright": "1.62.1",
+  "vite": "6.4.1",
+  "@capsizecss/metrics": "3.6.2",
+  "@mui/material": "9.5.0",
+  "@radix-ui/themes": "3.2.1",
+  "react": "18.3.1",
+  "react-dom": "18.3.1"
+}

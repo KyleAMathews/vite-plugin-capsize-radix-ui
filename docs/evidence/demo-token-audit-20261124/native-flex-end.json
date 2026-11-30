@@ -1,0 +1,14 @@
+{
+  "authored": "flex-end",
+  "computed": "flow-end",
+  "children": [
+    {
+      "top": 44,
+      "bottom": 48
+    },
+    {
+      "top": 28,
+      "bottom": 48
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ssr-final-browser-results.json": {
+    "numPassedTests": 1405,
+    "numFailedTests": 268,
+    "numPendingTests": 0,
+    "success": false
+  },
+  "repair-full-browser-results.json": {
+    "numPassedTests": 1713,
+    "numFailedTests": 2,
+    "numPendingTests": 0,
+    "success": false
+  },
+  "shaping-full-browser-results.json": {
+    "numPassedTests": 1735,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "success": true
+  },
+  "utility-full-browser-results.json": {
+    "numPassedTests": 666,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "success": true
+  }
+}

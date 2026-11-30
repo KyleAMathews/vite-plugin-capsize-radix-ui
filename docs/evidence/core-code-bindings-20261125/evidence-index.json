@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "archiveName": "core-code-bindings-20261125",
+  "chronology": [
+    {
+      "stage": "freeze and candidate formatting",
+      "records": [
+        "raw-evidence.tar.gz::manifest.json",
+        "raw-evidence.tar.gz::candidate-identity.json",
+        "raw-evidence.tar.gz::formatting-proof.json",
+        "raw-evidence.tar.gz::candidate-pre-format.ts"
+      ],
+      "before": "1cb81d621b38528ae6cda28f5ad880582e0e1db954b4f706d73b8393c4051e79",
+      "candidate": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7"
+    },
+    {
+      "stage": "original complete code/token gates",
+      "records": [
+        "raw-evidence.tar.gz::receiving/",
+        "raw-evidence.tar.gz::executed-before-ownership/",
+        "raw-evidence.tar.gz::code-graph-proof.json"
+      ],
+      "note": "Later ownership metadata is distinct from old executed source."
+    },
+    {
+      "stage": "default and sole-producer receiving refinements",
+      "records": [
+        "raw-evidence.tar.gz::ownership-delta/",
+        "raw-evidence.tar.gz::default-options-delta/",
+        "raw-evidence.tar.gz::sole-shadcn-delta/",
+        "raw-evidence.tar.gz::semantic-model-delta/",
+        "raw-evidence.tar.gz::approved-input-deltas.json"
+      ],
+      "note": "Original49facade and6isolated histories preserved; default and semantic roles strengthened."
+    },
+    {
+      "stage": "four authored source faults",
+      "records": [
+        "raw-evidence.tar.gz::fault-receiving-json-only/",
+        "raw-evidence.tar.gz::fault-receiving/"
+      ],
+      "primaryFaults": 4,
+      "primaryRejections": 16,
+      "wrapperOnlyFailuresCredited": false
+    },
+    {
+      "stage": "selective scalar first survivor",
+      "records": [
+        "raw-evidence.tar.gz::scalar-code-fault/initial/"
+      ],
+      "existingChecksPassingDespiteFault": 91,
+      "killClaimed": false
+    },
+    {
+      "stage": "new scalar-code and leading owner",
+      "records": [
+        "raw-evidence.tar.gz::scalar-inline-delta/",
+        "raw-evidence.tar.gz::scalar-code-fault/registered/",
+        "raw-evidence.tar.gz::scalar-code-fault/heading-registered/"
+      ],
+      "newChecksPerArm": 15,
+      "bodyPrimaryRejections": 2,
+      "headingPrimaryRejections": 2,
+      "derivativeCalibrationFailuresCredited": false
+    },
+    {
+      "stage": "distinct paired728",
+      "records": [
+        "receiving-summary.json"
+      ],
+      "checksPerArm": 728,
+      "one728InvocationClaimed": false
+    },
+    {
+      "stage": "initial, strengthened91 and lightweight15 operators",
+      "records": [
+        "raw-evidence.tar.gz::gaps-before/",
+        "raw-evidence.tar.gz::gaps-candidate/",
+        "main-operator-accounting.json",
+        "lightweight-operator-summary.json",
+        "union-operator-accounting.json"
+      ],
+      "zeroGapClaimed": false,
+      "allPathCoverageClaimed": false
+    },
+    {
+      "stage": "final canonical/build boundary",
+      "records": [
+        "final-current-status.json",
+        "final-current-summary.json",
+        "final-closing-review.md",
+        "raw-evidence.tar.gz::final-current/closing-controls.json"
+      ],
+      "ready": true
+    }
+  ],
+  "pathNotation": "raw-evidence.tar.gz::<member> names a bundled member; trailing slash names a bundled subtree. Original provenance paths can name excluded assets, dependencies or expired runtime captures.",
+  "sourceCopies": "source-input-index.json",
+  "exclusions": "excluded-provenance.json",
+  "canonicalBuildReady": true,
+  "zeroGapOrAllPathCoverageOrFiftyTimesClaim": false
+}

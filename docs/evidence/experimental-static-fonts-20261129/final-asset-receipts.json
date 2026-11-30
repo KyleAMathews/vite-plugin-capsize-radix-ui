@@ -1,0 +1,23 @@
+[
+  {
+    "family": "inter",
+    "resource": "sha256:0ee55bd8ad4cfe48a50407939136c31dddf4c4f7f110c5344c46b336d7aaad16",
+    "bytes": 23928,
+    "residual": 1,
+    "previousPlatformArtifactUnchanged": true
+  },
+  {
+    "family": "josefin-sans",
+    "resource": "sha256:3d33028832ee203ac79d3c1330fbef1068985f619a96319bc2f4a274af342e7d",
+    "bytes": 12464,
+    "residual": 1.0002303878811607,
+    "previousPlatformArtifactUnchanged": true
+  },
+  {
+    "family": "source-serif-4",
+    "resource": "sha256:10288cd41c6d7489140769349be57140a01a6114283a9ee5b66bab3d3c3a6e4b",
+    "bytes": 20168,
+    "residual": 1.0001298786047566,
+    "previousPlatformArtifactUnchanged": true
+  }
+]

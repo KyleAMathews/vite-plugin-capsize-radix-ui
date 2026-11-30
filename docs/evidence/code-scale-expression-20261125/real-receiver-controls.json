@@ -1,0 +1,21 @@
+{
+  "kind": "real-browser-fixture-error-channel-controls-not-css-mutant-kills",
+  "driverSha256": "14b08c4992af1e9c7b8d7bff814ac04803884c636d7f653d1fbfef2668da8ebc",
+  "fixtureSha256": "a1df73d3113327734501d7c7f2128579a344768b65b92fd7a291cc3daa02f41f",
+  "rows": [
+    {
+      "mode": "mount",
+      "fixtureProjectionSha256": "fa4fba971ef8c5bf5ddd321f0236cafa70c03334858f1511da0a2da69f3f8551",
+      "channel": "product-data",
+      "message": "Error: CONTROLLED_PRODUCT_MOUNT",
+      "cause": null
+    },
+    {
+      "mode": "sensor",
+      "fixtureProjectionSha256": "0fabd6bc2ed79320cf89391e510c4043bca1f1c6c15a8a9732b2f9592c9919bb",
+      "channel": "receiving-rejection",
+      "message": "Error: Code receiving/setup failed",
+      "cause": "Error: page.evaluate: Error: CONTROLLED_SENSOR_FAILURE\n    at read (<anonymous>:17455:13)\n    at <anonymous>:17485:11\n    at Array.map (<anonymous>)\n    at Object.render (<anonymous>:17483:54)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:31)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    }
+  ]
+}

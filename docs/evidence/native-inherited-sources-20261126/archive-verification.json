@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "directFiles": 28,
+  "uniqueObjects": 409,
+  "logicalRecords": 944,
+  "originalHashesRetained": 834,
+  "sourceGraphs": 5,
+  "frozen1fAndTwoFileProductDeltaVerified": true,
+  "reviewAndProseChronologyBound": true,
+  "registered179_Native730_Code626_Canonical179_Package35Bound": true,
+  "originalFault2Pass5SemanticFail172SkipsBound": true,
+  "twoActualContextRuntimeKillsZeroCrashOrGap": true,
+  "nineteenBatchesDeduplicateWith1091Source1092Code364AncestorComparisons": true,
+  "sixContextActualLoadedAssetProbeNotNetworkFallback": true,
+  "allEightSizeRowsAndCompatibilityRED23_1206Bound": true,
+  "HELP009OpenPolicyExcerptBound": true,
+  "acceptedCurrent1f271LifecycleExternalHashCrossReferenceBound": true,
+  "noProductExecutionOrReleaseClaim": true
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "fallback": "josefin-sans",
+    "mode": "ordinary",
+    "appearanceScoreBiasAtEm": -0.1871872622044416,
+    "witnessAdvance": 166.75,
+    "witnessAdvanceBias": -0.06130706306623279,
+    "heldLines": 10,
+    "loadedLines": 10,
+    "blockHeightDelta": 0.0
+  },
+  {
+    "fallback": "josefin-sans",
+    "mode": "enhanced",
+    "appearanceScoreBiasAtEm": 0,
+    "witnessAdvance": 205.09375,
+    "witnessAdvanceBias": 0.1545430556777201,
+    "heldLines": 12,
+    "loadedLines": 10,
+    "blockHeightDelta": -46.40625
+  },
+  {
+    "fallback": "work-sans",
+    "mode": "ordinary",
+    "appearanceScoreBiasAtEm": -0.047277360603676266,
+    "witnessAdvance": 179.640625,
+    "witnessAdvanceBias": 0.011258685900255028,
+    "heldLines": 11,
+    "loadedLines": 10,
+    "blockHeightDelta": -23.203125
+  },
+  {
+    "fallback": "work-sans",
+    "mode": "enhanced",
+    "appearanceScoreBiasAtEm": 0,
+    "witnessAdvance": 188.515625,
+    "witnessAdvanceBias": 0.06121910458263691,
+    "heldLines": 11,
+    "loadedLines": 10,
+    "blockHeightDelta": -23.203125
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "valid": true,
+  "name": "typography-theme",
+  "officialValidator": "unavailable: PyYAML missing",
+  "parser": "installed eslint js-yaml",
+  "links": [
+    {
+      "link": "../../docs/mcp.md",
+      "exists": true
+    },
+    {
+      "link": "../../docs/spacing-tokens.md",
+      "exists": true
+    },
+    {
+      "link": "../../docs/base-ui-spacing.md",
+      "exists": true
+    },
+    {
+      "link": "../../docs/font-sources.md",
+      "exists": true
+    },
+    {
+      "link": "../../docs/devtools.md",
+      "exists": true
+    },
+    {
+      "link": "../../docs/responsive-recipes.md",
+      "exists": true
+    },
+    {
+      "link": "../../docs/devtools.md",
+      "exists": true
+    },
+    {
+      "link": "../../docs/font-sources.md",
+      "exists": true
+    }
+  ]
+}

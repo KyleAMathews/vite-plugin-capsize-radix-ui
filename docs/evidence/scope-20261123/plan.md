@@ -1,0 +1,13 @@
+# Shared scope repair — frozen before oracle/production edits
+
+Reuse the adopted scope independence law (Kyle Mathews, KyleAMathews,2026-11-21/22): neighboring/nested themes, roots and portals retain their own authored typography, regardless of stylesheet order or live updates. The shared integration decision covers each first-class host. No sizing/model promise changes.
+
+Named laws preservation at browser receiving checkpoints after initial mount, parent-only update, child-only update and reset. All five hosts (raw CSS, Radix, MUI, Base UI, shadcn) supply distinct marked roots; arbitrary external CSS remains outside the contract. Existing flat toJSON keys and native component overrides must remain usable. Human sizing-study files and font anchors frozen.
+
+Parts: authored size/leading/family/weight/color/profile per theme predicts text; parent/child adapter pair controls receiving path; stylesheet order exposes leaking selector priority; portal target inside/outside foreign prose exposes ownership across DOM placement; update phase distinguishes stale parent/child configuration. Observations: native role text, semantic prose/emphasis, rhythm, root/portal marker and nested flow geometry. Native portal lifecycle already has separate integration oracles; this slice uses React portals and native component providers inside them.
+
+Pure model: each area uses its own current authored theme. No runtime production imports. Complete finite adapter-pair/order/portal matrix, four update phases. Contrasting size/font/color/leading/profile inputs distinguish leaks. Invalid host identifiers excluded by finite grammar; no generated input filters.
+
+Design grammar: one existing law; no model branches per adapter, no existing model replaced, no >5-law or >1-branch trigger. Ownership itself merits applying the card: no temporal state necessary, phase is an authored input; root and portal share one area expectation. Adjacent production forms: (1) shared @scope boundary with markers, (2) suffix :not()/nested-root exclusion on every selector. Both keep law; @scope already used by two hosts, much less selector rewriting and fewer specificity hazards. Keep flat toJSON and serialize/scoped output separately. This is an implementation choice within adopted scope law, no new contract proposed.
+
+First run unchanged production with oracle-gaps, retain RED; repair after RED; retain original-defect mutants and GREEN; run neighbors and independent review agents. Unverified domains: old browsers without @scope, arbitrary external selectors, native portal lifecycle beyond existing oracles, cross-OS.

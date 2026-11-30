@@ -1,0 +1,14 @@
+{
+  "oracles/integration-hosts.ts": "6c6834a0648167d3acfee47aa719251b61a2366d79d495c6a816ccbf3fea7c50",
+  "oracles/integration-plan.ts": "318eda4d47bdf20e7d284b72357ae85bb1291811384e2d56e817f573ebbf0fb9",
+  "oracles/integration-compiler-registry.ts": "ed3486b86dfd91d271116abddb17b469630ac2068b21e8f034553f5d08189790",
+  "oracles/integration-compiler.ts": "5a524020c558b718ca14904b373861de0d2d341b913fbdf868e67f1446d1b48b",
+  "oracles/integration-fixture.tsx": "00d6291bbbdae52c8c18ea4368ce34659b0a4e589bcb162baa8036e7ef3956d3",
+  "oracles/integration-native-fixtures.tsx": "70914451a0090edd4a027a0b44726c408cf2ba7f1d1a7ffbb6aa82d7c50d49a8",
+  "oracles/integration-browser-driver.ts": "22d57ea668c7954fc80dcd3083b878c993d5760a66a6b8054f2293db9ceea177",
+  "oracles/integration.oracle.test.ts": "d5f62a8a27312002064bd44b7bca8791d7a4c47bbad2206b56d91aa97df3f2b6",
+  "oracles/integration-model.ts": "4dab9fcce95ceeb85873c8dcc498f448c2d617f90b95472b011479c31cd5b2b9",
+  "oracles/integration-registration.vitest.config.ts": "2299a7833cb61eb1be68a36db4133999063d53b7136a46934d92ef64f29208ed",
+  "oracles/integration-control-evidence.vitest.config.ts": "7ec6eabd3493d6eb1968920ceb8be39b26d703cca87492dd6c5ce59bcd0d7e73",
+  "oracles/integration-kit-neighbors.vitest.config.ts": "6d13dca4ed060d432917436728a3e05f02e126901c823ff2af895ee6e56e2f3e"
+}

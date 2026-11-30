@@ -1,0 +1,708 @@
+{
+  "schema": 1,
+  "reviewer": "/root/platform_runner_review",
+  "kind": "independent-core-responsive-closing-receipt-audit",
+  "checks": {
+    "paired": {
+      "perSide": 2469,
+      "oracleFiles": 9,
+      "uniqueIdentities": 2469,
+      "allReportsPassed": true,
+      "exactSameNames": true,
+      "reports": [
+        {
+          "before": {
+            "file": "before-code.json",
+            "sha256": "9971ac5e185f78e9bc1ff24f5a9b02083ffca4ee2958e446626eb32d7289001d",
+            "assertions": 626,
+            "files": [
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/code-rendering.oracle.test.ts",
+                "assertions": 626
+              }
+            ],
+            "startTime": 1795656798612
+          },
+          "after": {
+            "file": "candidate-code.json",
+            "sha256": "260c047306e6343a95be3fedd5f3072f2041f03e15c81b910524ca79f2624958",
+            "assertions": 626,
+            "files": [
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/code-rendering.oracle.test.ts",
+                "assertions": 626
+              }
+            ],
+            "startTime": 1795657794986
+          },
+          "helperBoundary": "guarded candidate; final guard removal supported by source/producer proof",
+          "exactNamedSet": true
+        },
+        {
+          "before": {
+            "file": "before-native.json",
+            "sha256": "6069aaa783a0da98c1f00a573c581e02f44ed91912121fb12d2c12c5fdc18d1c",
+            "assertions": 1185,
+            "files": [
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/integration.oracle.test.ts",
+                "assertions": 1085
+              },
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts",
+                "assertions": 100
+              }
+            ],
+            "startTime": 1795657279414
+          },
+          "after": {
+            "file": "candidate-native.json",
+            "sha256": "3ec7a76cecbf6c0bb7a69a8c7568e97da89a81786e4182cee4241948dea17f5f",
+            "assertions": 1185,
+            "files": [
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/integration.oracle.test.ts",
+                "assertions": 1085
+              },
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts",
+                "assertions": 100
+              }
+            ],
+            "startTime": 1795658278874
+          },
+          "helperBoundary": "guarded candidate; final guard removal supported by source/producer proof",
+          "exactNamedSet": true
+        },
+        {
+          "before": {
+            "file": "before-responsive.json",
+            "sha256": "ceece4aa8eaa631a742747d99218108a9582927a5e9a705a45b7daa545eb76e5",
+            "assertions": 38,
+            "files": [
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/responsive-code.oracle.test.ts",
+                "assertions": 38
+              }
+            ],
+            "startTime": 1795657713734
+          },
+          "after": {
+            "file": "candidate-responsive.json",
+            "sha256": "3c81d2d9544ad360ecc36295dd2c060ac0342907062b14fd062c915e8a19a52a",
+            "assertions": 38,
+            "files": [
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/responsive-code.oracle.test.ts",
+                "assertions": 38
+              }
+            ],
+            "startTime": 1795658701625
+          },
+          "helperBoundary": "simplified helper receiving",
+          "exactNamedSet": true
+        },
+        {
+          "before": {
+            "file": "final-before-consumers.json",
+            "sha256": "0ea52faea5343f80299e9e89fecb36b5aa521ba448fef54c6ff6a6085f3a45e0",
+            "assertions": 293,
+            "files": [
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/recipe-receiving.oracle.test.tsx",
+                "assertions": 275
+              },
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/source-token-consumers.oracle.test.ts",
+                "assertions": 18
+              }
+            ],
+            "startTime": 1795658098920
+          },
+          "after": {
+            "file": "candidate-consumers.json",
+            "sha256": "035b4701f2422c4d215e935dcf66f387c9774d54c08a4745f0c439e600849ca1",
+            "assertions": 293,
+            "files": [
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/recipe-receiving.oracle.test.tsx",
+                "assertions": 275
+              },
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/source-token-consumers.oracle.test.ts",
+                "assertions": 18
+              }
+            ],
+            "startTime": 1795658710513
+          },
+          "helperBoundary": "simplified helper; final strengthened harness on both sides",
+          "exactNamedSet": true
+        },
+        {
+          "before": {
+            "file": "before-facade.json",
+            "sha256": "8e2fe6cc28802563a64a25d5fc66532416008860f9e2a9b61ecf9f2642cc55a2",
+            "assertions": 267,
+            "files": [
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/typography-surface.oracle.test.ts",
+                "assertions": 83
+              },
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/typography.oracle.test.ts",
+                "assertions": 184
+              }
+            ],
+            "startTime": 1795657773747
+          },
+          "after": {
+            "file": "candidate-facade.json",
+            "sha256": "486845de32b2f98ebde6e4bb86073581e408f679f5da9bd7e9c90682e92c468f",
+            "assertions": 267,
+            "files": [
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/typography-surface.oracle.test.ts",
+                "assertions": 83
+              },
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/typography.oracle.test.ts",
+                "assertions": 184
+              }
+            ],
+            "startTime": 1795658778904
+          },
+          "helperBoundary": "simplified helper receiving",
+          "exactNamedSet": true
+        },
+        {
+          "before": {
+            "file": "before-pure.json",
+            "sha256": "179b5b4ff91aa41d4679b475e535f5d5694075d177bf349a7f3a586be261eab3",
+            "assertions": 60,
+            "files": [
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/responsive.oracle.test.ts",
+                "assertions": 60
+              }
+            ],
+            "startTime": 1795656797502
+          },
+          "after": {
+            "file": "final-pure.json",
+            "sha256": "69d0bc1cf6f5d50693cdaac38eda956aa7c11d53261eeb31435822237d972a63",
+            "assertions": 60,
+            "files": [
+              {
+                "file": "/Users/kyle.mathews/programs/typography-next/oracles/responsive.oracle.test.ts",
+                "assertions": 60
+              }
+            ],
+            "startTime": 1795659868582
+          },
+          "helperBoundary": "final canonical helper; same existing generated public API owner",
+          "exactNamedSet": true
+        }
+      ],
+      "notOneUninterruptedSuite": true
+    },
+    "finalBuiltPackage": {
+      "file": "final-built-package.json",
+      "sha256": "a07132d6e77891a53ce8eaae0e883d9bb252e9bffea2d46febe9d5f5717dfe45",
+      "assertions": 35,
+      "files": [
+        {
+          "file": "/Users/kyle.mathews/programs/typography-next/oracles/adapter-package.oracle.test.ts",
+          "assertions": 35
+        }
+      ],
+      "startTime": 1795659292982
+    },
+    "source": {
+      "candidateCanonical": {
+        "stylesheet": {
+          "candidate": "8b50928ffaf5f4bd48960ef59d2e308dc4ba00d9ea07e0520b166b915255fc20",
+          "canonical": "1cb81d621b38528ae6cda28f5ad880582e0e1db954b4f706d73b8393c4051e79",
+          "compiled": "6babad02319481ef5a131e943f8fe1c77f1bc1ae8ea754c301bdd80538f2540f"
+        },
+        "typography": {
+          "candidate": "2738c0eba12f3149f73a83b584eb714b4ff0e7a5e9acd1dd4555455acda4f9e4",
+          "canonical": "255bbe8594c05d376698ee53b8f510f3b5c6359ec8b47081c9ba19ccfdd203fa",
+          "compiled": "878a5d93a78c67e326c13ee187153a2816e7063cd4031333edddf85033efad2c"
+        },
+        "responsive-invariants": {
+          "candidate": "f919e7a61fc57cac646081c1fe087627821d9abb357267aceb1a88048124d58c",
+          "canonical": "8f81daf8303eb9bfc2f7975d288c24a0957309be4f88c7d5f951ead4e845ec5f",
+          "compiled": "f236277e3be2f125735dd6c3cbb01f2546c2be6eeedb2b107fa4f0408f3d321d"
+        }
+      },
+      "scalarToJSONAstUnchanged": true,
+      "concreteSnapshotsAstUnchanged": true,
+      "modelOriginal108Preserved": true,
+      "newHistories": 24,
+      "builtEntrySha256": "ed0f63bc0c1e945d5aa7ce1b9861ef5ff056a79c3615c311f25342f1174ba86e",
+      "earlierGuardedSourceRetained": true
+    },
+    "retainedFaults": {
+      "sameKeys": 3,
+      "allKilledBeforeAndFinal": true,
+      "keys": [
+        {
+          "key": "src/typography/mui-role-invariants.ts#authored:native-drop-dynamic-customs",
+          "by": [
+            "responsive-code-sizing > viewport/source-code-pro/forward/1"
+          ],
+          "laws": [
+            "responsive code sizing"
+          ]
+        },
+        {
+          "key": "src/typography/mui-role-invariants.ts#authored:native-corrupt-query-code-capture",
+          "by": [
+            "responsive-code-sizing > viewport/source-code-pro/forward/1"
+          ],
+          "laws": [
+            "responsive code sizing"
+          ]
+        },
+        {
+          "key": "src/typography/responsive.ts#authored:native-ignore-container-name",
+          "by": [
+            "responsive-code-sizing > container/source-code-pro/forward/1"
+          ],
+          "laws": [
+            "responsive code sizing"
+          ]
+        }
+      ],
+      "partial": true
+    },
+    "inventory": {
+      "run": "78ad3059ca4b",
+      "keys": 41,
+      "killed": 25,
+      "frameworkOpen": 16,
+      "noKnownKeyOmitted": true,
+      "full335Baseline": true,
+      "zeroGapsClaim": false,
+      "scalarFaultRecordedBy": [
+        "recipes-native-responsive-relationships > {\"host\":\"mui\",\"container\":false,\"indent\":false,\"override\":\"omitted\",\"extended\":false}"
+      ],
+      "accounting": "gap-accounting.md/.json"
+    },
+    "sizeHandoff": {
+      "allEightActualFilesHashMatch": true,
+      "projectionMatchesCanonical": true,
+      "allScalarAndShadcnBytesUnchanged": true,
+      "nativeMuiBaselineUnchanged": true,
+      "fixedOriginalReductionBaseline": {
+        "recorded": "2026-11-24",
+        "rawBytes": {
+          "radix": 925412,
+          "base-ui": 479056,
+          "shadcn": 1081268,
+          "mui": 5560204
+        },
+        "muiNativeRawBytes": 73683,
+        "note": "Fixed original three-snapshot fixture; current measurements do not reset the 50x goal"
+      },
+      "outputs": [
+        {
+          "adapter": "radix",
+          "snapshots": 1,
+          "before": {
+            "rawBytes": 146228,
+            "gzipBytes": 11446,
+            "brotliBytes": 7018
+          },
+          "after": {
+            "rawBytes": 146228,
+            "gzipBytes": 11446,
+            "brotliBytes": 7018
+          },
+          "sha256": "6da514c72d2f8f4888aaed5e9ea0f177069b287846b064bcc3261d19f5fe6841"
+        },
+        {
+          "adapter": "base-ui",
+          "snapshots": 1,
+          "before": {
+            "rawBytes": 74893,
+            "gzipBytes": 6361,
+            "brotliBytes": 4541
+          },
+          "after": {
+            "rawBytes": 74893,
+            "gzipBytes": 6361,
+            "brotliBytes": 4541
+          },
+          "sha256": "19c125c821f01c1628411e68fa136d2da8d90059d6395e4eb4deb71741461dc3"
+        },
+        {
+          "adapter": "shadcn",
+          "snapshots": 1,
+          "before": {
+            "rawBytes": 168257,
+            "gzipBytes": 9488,
+            "brotliBytes": 5667
+          },
+          "after": {
+            "rawBytes": 168257,
+            "gzipBytes": 9488,
+            "brotliBytes": 5667
+          },
+          "sha256": "1582e8a912c6e355b4e90a62554dc345164d739151ca8672ad7779a208653458"
+        },
+        {
+          "adapter": "mui",
+          "snapshots": 1,
+          "before": {
+            "rawBytes": 973923,
+            "gzipBytes": 32712,
+            "brotliBytes": 14547
+          },
+          "after": {
+            "rawBytes": 973923,
+            "gzipBytes": 32712,
+            "brotliBytes": 14547
+          },
+          "sha256": "9c4b112e2a25d0dda146215819ad3e38a6a728fab8f3007e5615f4dd79360795"
+        },
+        {
+          "adapter": "radix",
+          "snapshots": 3,
+          "before": {
+            "rawBytes": 438188,
+            "gzipBytes": 33168,
+            "brotliBytes": 13947
+          },
+          "after": {
+            "rawBytes": 339130,
+            "gzipBytes": 28390,
+            "brotliBytes": 13788
+          },
+          "sha256": "fb7598dc58525cc288329116604d189c10d244c96c89582b07578299b7bdbf45"
+        },
+        {
+          "adapter": "base-ui",
+          "snapshots": 3,
+          "before": {
+            "rawBytes": 222925,
+            "gzipBytes": 17006,
+            "brotliBytes": 7397
+          },
+          "after": {
+            "rawBytes": 160143,
+            "gzipBytes": 14059,
+            "brotliBytes": 7406
+          },
+          "sha256": "7ca3f62745fed6296b3f3c2d0c3eb55b5ada1a1f336552cf9dfdb3b89f466914"
+        },
+        {
+          "adapter": "shadcn",
+          "snapshots": 3,
+          "before": {
+            "rawBytes": 506468,
+            "gzipBytes": 27188,
+            "brotliBytes": 9941
+          },
+          "after": {
+            "rawBytes": 506468,
+            "gzipBytes": 27188,
+            "brotliBytes": 9941
+          },
+          "sha256": "00eefc6f8831f6d38b481b45d72dc00c733875c3431e76fbefbb39d7e693c4de"
+        },
+        {
+          "adapter": "mui",
+          "snapshots": 3,
+          "before": {
+            "rawBytes": 1989472,
+            "gzipBytes": 89929,
+            "brotliBytes": 22769
+          },
+          "after": {
+            "rawBytes": 1926690,
+            "gzipBytes": 87154,
+            "brotliBytes": 22715
+          },
+          "sha256": "cbe6bea7c2e638a9265401edd8c79394e35850070f77061c8d2c337727adb7fb"
+        }
+      ],
+      "notRenderingVerdict": true,
+      "targetsNotReset": true
+    },
+    "frozenStudy": {
+      "files": 63,
+      "unchanged": true,
+      "baselineSha256": "12d7cfb1210d4011cd930f07c1babc8887239f4d9adccebd2de58669919a4da2",
+      "identities": [
+        {
+          "file": "outputs/font-size-followup/README.md",
+          "sha256": "8d74c7aece5c3f40245267e1fd4d77302602999bf04a81061a6845f388278448"
+        },
+        {
+          "file": "outputs/font-size-followup/app.mjs",
+          "sha256": "dff10ccc9a6fcb0eb71d9cefbafec5edc660f9bf86ef25de685dad1037d132d5"
+        },
+        {
+          "file": "outputs/font-size-followup/comparison.png",
+          "sha256": "4fb7f4e4374a1f65bc68470808ffe9fe52030ca23fe9112a99ee21d3e75c4bf1"
+        },
+        {
+          "file": "outputs/font-size-followup/completed.png",
+          "sha256": "33f49bf6927874b20fb02fd4c395510966dba549af6dbd7852bfcf3bf863469c"
+        },
+        {
+          "file": "outputs/font-size-followup/design-freeze.json",
+          "sha256": "7afd40398f172f74f992c975a777e5de97923a09bd1e79fd2c07157eac054660"
+        },
+        {
+          "file": "outputs/font-size-followup/fonts/crimson-text-LICENSE.txt",
+          "sha256": "b00e2c48903dfe35fed22f2049285c36c22cf5e6e8727f17968af3dbb5c4f966"
+        },
+        {
+          "file": "outputs/font-size-followup/fonts/crimson-text.woff2",
+          "sha256": "538c7067580f457dd3dd98ebaabeb19405c12bdd01674d3db8fd9948ee73c862"
+        },
+        {
+          "file": "outputs/font-size-followup/fonts/inter-LICENSE.txt",
+          "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+        },
+        {
+          "file": "outputs/font-size-followup/fonts/inter.woff2",
+          "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+        },
+        {
+          "file": "outputs/font-size-followup/fonts/oswald-LICENSE.txt",
+          "sha256": "23916cdee678823c3c517c699cb2e043088de0d46c959eeaa168b54bb84534df"
+        },
+        {
+          "file": "outputs/font-size-followup/fonts/oswald.woff2",
+          "sha256": "e902b779e43944c300cf8ae5e4a1affa68cb8a823fd263dd2f479c4cdfbd213c"
+        },
+        {
+          "file": "outputs/font-size-followup/fonts/source-code-pro-LICENSE.txt",
+          "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+        },
+        {
+          "file": "outputs/font-size-followup/fonts/source-code-pro.woff2",
+          "sha256": "75aa8cacfd459d58d7c093f3ff0ab8745cc878dfc93c5d4cda052791aeace878"
+        },
+        {
+          "file": "outputs/font-size-followup/index.html",
+          "sha256": "4743c9c442012f9daf28259518141b96436e6bea602ce08a75c0f0b5abaf8717"
+        },
+        {
+          "file": "outputs/font-size-followup/landing.png",
+          "sha256": "9cdc077573ce036b811269b620af58dc613c66ccb8c8638ebf014883b0eef023"
+        },
+        {
+          "file": "outputs/font-size-followup/manifest.json",
+          "sha256": "0b371a38dfe6832a868388a018fd9bd848a85be8fb909bf16b32aa4cd27a74ed"
+        },
+        {
+          "file": "outputs/font-size-followup/measurement-source.json",
+          "sha256": "01e3fe402a5b6eb5f130923133cd8313270cd54398a338bb5636a0eed142aed0"
+        },
+        {
+          "file": "outputs/font-size-followup/protocol.mjs",
+          "sha256": "cf55b2a707a363c503f3ac6dd4664f7f9f48ecf89da2a07e78070935ab54bcd8"
+        },
+        {
+          "file": "outputs/font-size-followup/release-manifest.json",
+          "sha256": "479981e682fc1f7677596ab6865d5e6e7484c933c57529d26d2f5f656ea5caec"
+        },
+        {
+          "file": "outputs/font-size-followup/styles.css",
+          "sha256": "02259f2644946c5b37dc512940a1eceadfc698eaf31fd44fa8dd0d79e7b491b3"
+        },
+        {
+          "file": "outputs/font-size-followup-share/README.md",
+          "sha256": "f0b2726e5bf94e829c4b91723b617feddfdde14e7adefe1bf22e36e59fc9603b"
+        },
+        {
+          "file": "outputs/font-size-followup-share/build-manifest.json",
+          "sha256": "6cd062181217c7efa7f6f2316ad49d3dea12e0848225c0093df40c276fb57b43"
+        },
+        {
+          "file": "outputs/font-size-followup-share/index.html",
+          "sha256": "d97ea62cb93735dca02674bdd5c72a05fe5fb2fdb899335c9d7ea4899482742a"
+        },
+        {
+          "file": "outputs/font-size-validation/README.md",
+          "sha256": "08f5c62257265ac809da08b4809562f20749ccea3f67f54a8cb64d631453ee7c"
+        },
+        {
+          "file": "outputs/font-size-validation/app.mjs",
+          "sha256": "4c74487f0e0b0f76354ec89c538c995b9abdc017414e26fd10cf09b792a42717"
+        },
+        {
+          "file": "outputs/font-size-validation/comparison.png",
+          "sha256": "47260f7483ca8af16ecacb233236f6d8db9f1c43d08c4633d5a03e00ef3b2d84"
+        },
+        {
+          "file": "outputs/font-size-validation/completed.png",
+          "sha256": "6cf841b67b7781869caeeba6485eb3e79a434459580fd4e3fadb022ead19fb54"
+        },
+        {
+          "file": "outputs/font-size-validation/context-chrome.png",
+          "sha256": "c0b34b8334a7a928a022f9027985089d1848ed7e3d6f4889c86530d98acedd88"
+        },
+        {
+          "file": "outputs/font-size-validation/context-webkit.png",
+          "sha256": "bd334a4ccc37712e71bb1a37ef9d9fd2f6b843da75abf4bc281960b9b11a0d4e"
+        },
+        {
+          "file": "outputs/font-size-validation/context.html",
+          "sha256": "bb54a4d7f0cce9c95f622c47c03e4c7a1ff4c8f0efcb6d7b906013cd331b23d9"
+        },
+        {
+          "file": "outputs/font-size-validation/context.mjs",
+          "sha256": "126f1ffd91937e2374bbdd307cc1613b5868ba765ad25ef77c18ea748d55ab2c"
+        },
+        {
+          "file": "outputs/font-size-validation/design-freeze.json",
+          "sha256": "29a54b3ab0d5a5dba98a3ea1468e4d55b8bf7c0956e89370b4fa059a9920de1d"
+        },
+        {
+          "file": "outputs/font-size-validation/development-analysis-summary.json",
+          "sha256": "36872c4b224157fa761bedc0aa5bc9ead26777aac3a58b63e219ce7255527b0a"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/alegreya-LICENSE.txt",
+          "sha256": "a616403914fd16d254244f482b348af457a54f7e79a7919daec24129c1bd3571"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/alegreya.woff2",
+          "sha256": "fe33a80f1e2f7200d22980bb3838c168f1e7a36262a3e51ff73f47242e79c21f"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/arvo-LICENSE.txt",
+          "sha256": "f4f2cb57f7050c4e615863a39bf04811eada567d76d99b10b0f33d1e10e6cccd"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/arvo.woff2",
+          "sha256": "b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/dm-sans-LICENSE.txt",
+          "sha256": "6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/dm-sans.woff2",
+          "sha256": "4ab51eb2cd7305d177187908d6397474d4520663f6c6e572feb0a64f4fa80006"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/ibm-plex-mono-LICENSE.txt",
+          "sha256": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/ibm-plex-mono.woff2",
+          "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/inter-LICENSE.txt",
+          "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/inter.woff2",
+          "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/playfair-display-LICENSE.txt",
+          "sha256": "c052aafd2a71e90bcee6e69f475029d430a10d548c08ffcae350171f0e9668b1"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/playfair-display.woff2",
+          "sha256": "1fe9ad5d8b2ebd8ecb8fbd05bed1e3fdfa52dae3f1a04e1c219918442fe9394d"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/pt-sans-LICENSE.txt",
+          "sha256": "7891a86f2a41025e4ee327e3542e2499d9ac71f9adaf3411731480c03ef8ed58"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/pt-sans.woff2",
+          "sha256": "2dea6190c113af617923c6b71f7f10ffbdf72074556f79963610254fe40e49be"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/roboto-condensed-LICENSE.txt",
+          "sha256": "82baba1bc6be17e47b138e90ab99ad134168f931282b68bc560102ab1db743c1"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/roboto-condensed.woff2",
+          "sha256": "543c03fff71d1b39590af102e0852c2dbce46f4dbe4faaebafbef6edc82e78f5"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/space-mono-LICENSE.txt",
+          "sha256": "761663b7fb7667764f42243f9b1b2bcfccf41b158a7ab508bed4961dcf377eab"
+        },
+        {
+          "file": "outputs/font-size-validation/fonts/space-mono.woff2",
+          "sha256": "fb4a81a2d0a893e5c38c394a7e716a1cef0b24610a0af49c96f6d529bd66bf2b"
+        },
+        {
+          "file": "outputs/font-size-validation/index.html",
+          "sha256": "62a711cbba8a929736f4563fb2638a8e7545c7c647d1e33d5bc35f7c0e930d2f"
+        },
+        {
+          "file": "outputs/font-size-validation/landing.png",
+          "sha256": "08f3d9c5c298b78e29ddc13a3b09a49b3b69948571edd6cd745b9ab725164898"
+        },
+        {
+          "file": "outputs/font-size-validation/manifest.json",
+          "sha256": "9c4841ec8f958c47417302b821602d807f81b5268f19c7761ea89194f3818bf7"
+        },
+        {
+          "file": "outputs/font-size-validation/measurement-source.json",
+          "sha256": "64e82afab61fc6738541a64d429ec1f298ce63f988a2069d3db369b5003221ea"
+        },
+        {
+          "file": "outputs/font-size-validation/protocol.mjs",
+          "sha256": "e8c825a5c6ad5fd0ff4018796a7db8a25c38abb3e3cfd2424eaeca962ffdea72"
+        },
+        {
+          "file": "outputs/font-size-validation/scoring.mjs",
+          "sha256": "4224aa3a8be1451206a9ee1193055a13a65c45578ccedf180a08c5fff625d79c"
+        },
+        {
+          "file": "outputs/font-size-validation/styles.css",
+          "sha256": "02259f2644946c5b37dc512940a1eceadfc698eaf31fd44fa8dd0d79e7b491b3"
+        },
+        {
+          "file": "outputs/font-size-validation-share/README.md",
+          "sha256": "7f528cf74ae98070a94c13b701815925ece37b4a2b03985bcf738725941d569c"
+        },
+        {
+          "file": "outputs/font-size-validation-share/build-manifest.json",
+          "sha256": "effe518c1561e999c12979d44a86850afc2ee9b00a5b03701252e1efb6a4e36f"
+        },
+        {
+          "file": "outputs/font-size-validation-share/context-standalone.html",
+          "sha256": "35409285e57cce2133b04987752c39cfaf4a67834aba2be2449c92a1361ea8cb"
+        },
+        {
+          "file": "outputs/font-size-validation-share/index.html",
+          "sha256": "4c446e000a81945badaa75968b5a733612baf8f438d668e67f08460e59339a56"
+        },
+        {
+          "file": "outputs/font-size-validation-share/publication.json",
+          "sha256": "8f33cb6059a45a6203f41a91f3ecb9f497717e3f8c730fab826e3ff2df824c76"
+        }
+      ]
+    },
+    "anchorProof": {
+      "schedules": 75,
+      "maps": 171,
+      "nonempty": 147,
+      "earlierFootprintsDiffer": 1512,
+      "sourceProofNotGenericStyleArrayLaw": true
+    }
+  },
+  "noBrowserOrRegisteredCampaignLaunched": true,
+  "verdict": "bounded-refactor-receiving-and-source-handoff-supported;16-framework-keys-open",
+  "limits": [
+    "Earlier code/native broad passes executed the guarded implementation; final guard removal is supported by the deterministic closed-producer source proof, compiled handoff, focused same-output controls and fresh final-helper receiving/inventory/build evidence, not a relabeling of old processes.",
+    "The 16 allowed-alternative/work-choice keys remain framework-open; no zero-gap or complete bug-class closure claim.",
+    "Final type/lint/build/demo command success is evidenced separately by supplied logs/author-observed exits; this audit does not infer a process exit from an empty log.",
+    "Finite Chromium/macOS integration evidence; broader compatibility, fallback/native paint and existing native override/code-scope issues remain separate."
+  ]
+}

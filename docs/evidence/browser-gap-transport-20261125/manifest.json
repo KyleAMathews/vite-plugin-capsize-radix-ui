@@ -1,0 +1,690 @@
+{
+  "description": "Canonical source and bounded receiving evidence; no font assets, dependencies, feedback log or local review ledger.",
+  "files": [
+    {
+      "path": "canonical/oracles/browser-launch.ts",
+      "bytes": 1680,
+      "sha256": "e5465b1692c609eb9abd08a6ce5079ed248660bf60b025b7e0106942861f2930"
+    },
+    {
+      "path": "canonical/oracles/browser-source-bridge.d.mts",
+      "bytes": 490,
+      "sha256": "a3026b2612bafefc7d48b4e2b73f27727183461f291b1d8712519c572ed1dbf6"
+    },
+    {
+      "path": "canonical/oracles/browser-source-bridge.mjs",
+      "bytes": 13394,
+      "sha256": "3843f4b21f30ec1508951904d789c915bf7f882e2aa961eaf2fb2556dc40eab8"
+    },
+    {
+      "path": "canonical/oracles/browser-source-plugin.ts",
+      "bytes": 315,
+      "sha256": "200745fe32323a4eea865447b44824e08d132e094e25e621afe5441526b5b5fa"
+    },
+    {
+      "path": "canonical/oracles/mutants/partial-font-driver-fidelity/original-receipt-masking.json",
+      "bytes": 33986,
+      "sha256": "9baea92c1c19c4260e8d27b3438d040c85696f53a023455329c78968a3552061"
+    },
+    {
+      "path": "canonical/oracles/partial-font-driver-fidelity.oracle.test.ts",
+      "bytes": 9515,
+      "sha256": "39b987da0852bec05fcfa94cac19c9fb472c6161dd8821dcd88c1639bcf0380f"
+    },
+    {
+      "path": "canonical/oracles/partial-font-driver-fidelity.vitest.config.ts",
+      "bytes": 310,
+      "sha256": "cfeb0eb981fc35cfbb139fde401cb0dca79035c4f3d75139404505c3d43035af"
+    },
+    {
+      "path": "canonical/oracles/partial-font-refresh-driver.ts",
+      "bytes": 20055,
+      "sha256": "0e03f53e269bd4db7456be7382981cf11951312c8c3506c5ae91625543dac364"
+    },
+    {
+      "path": "canonical/oracles/partial-font-refresh-model.ts",
+      "bytes": 905,
+      "sha256": "aa85e79c62923d6f7956ad4f83f158e3c981f0dd8aa5806bbdb4e579e7214ae3"
+    },
+    {
+      "path": "canonical/oracles/partial-font-refresh.oracle.test.ts",
+      "bytes": 23791,
+      "sha256": "a6fe6393a9c5de8ed07ef353efed25f058587bd8173214d56a201e5babaac3ae"
+    },
+    {
+      "path": "canonical/oracles/partial-font-refresh.tsconfig.json",
+      "bytes": 174,
+      "sha256": "65bc2d6f6ff0765d8b649b51f8ab09284e2476d9ef672cc73e7768ae6bd8832a"
+    },
+    {
+      "path": "canonical/oracles/partial-font-refresh.vitest.config.ts",
+      "bytes": 372,
+      "sha256": "885f73eedbf2d1171b22b3f448413be3d8725e06dcc3c4274723e711b93fbb98"
+    },
+    {
+      "path": "canonical/oracles/reference-all.vitest.config.ts",
+      "bytes": 552,
+      "sha256": "bdba4411c68e4bc4e4942cb89f14faf5f62be92c38459221ee5e9566a53ef1ea"
+    },
+    {
+      "path": "canonical/src/typography/native-inputs.ts",
+      "bytes": 15073,
+      "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+    },
+    {
+      "path": "scratch/campaign-summary.json",
+      "bytes": 5224,
+      "sha256": "8626c37139756b2e90d4b382adaee4e093464047e59cc85829e8e012073ef6b5"
+    },
+    {
+      "path": "scratch/fidelity-name-gaps/results.json",
+      "bytes": 20274,
+      "sha256": "36d0aedb24fcc6b9fd8bb31cad96497d286083c0c2686f455b0d96751b3f417c"
+    },
+    {
+      "path": "scratch/fidelity-name-gaps/state.json",
+      "bytes": 756,
+      "sha256": "58746c4971c8dc696558f74269525f8c48e3ad240c1b86e27a68fd79baa59466"
+    },
+    {
+      "path": "scratch/fidelity-name-gaps/stream.log",
+      "bytes": 793,
+      "sha256": "edfd94bd7696c2351c56e76da53e01e47ce6018bc384e4d0e6d4ae2b0446138d"
+    },
+    {
+      "path": "scratch/fidelity-name-gaps/summary.md",
+      "bytes": 1371,
+      "sha256": "7153e1f2db4916b96b42614da7e51b90329618980abc7176d3e7395819c50f94"
+    },
+    {
+      "path": "scratch/fidelity-name-gaps/test-output.log",
+      "bytes": 292,
+      "sha256": "1e5654014e7f7929c0fb3c9fc11a93a04db93aac0e5305e79b029303d8f5b23b"
+    },
+    {
+      "path": "scratch/fidelity-name-green.log",
+      "bytes": 448,
+      "sha256": "ae3db3d0d70e779893f4355201851f39ed35ca2503c7e3e2448d74b74e0f8fe2"
+    },
+    {
+      "path": "scratch/fidelity-name-red.log",
+      "bytes": 303398,
+      "sha256": "92c0ee47e3d8007c3f7260fa09ccce41374d41779a9d4479f498af09e9653340"
+    },
+    {
+      "path": "scratch/font-fidelity-gaps-v2/results.json",
+      "bytes": 65509,
+      "sha256": "4e4e048f3bc331b6cab696f64f69e95de0089176926c5c680a909a1ebc35d4ec"
+    },
+    {
+      "path": "scratch/font-fidelity-gaps-v2/state.json",
+      "bytes": 769,
+      "sha256": "12c2b4069b6dc1a3f6d2fc8a1f81a4dcf752f1649f8db8aa26701ec51d5c0403"
+    },
+    {
+      "path": "scratch/font-fidelity-gaps-v2/stream.log",
+      "bytes": 810,
+      "sha256": "84cd46889c6b360570ae8c3afbc2e2710b7b4a64c1654c6661c7c0f455112c64"
+    },
+    {
+      "path": "scratch/font-fidelity-gaps-v2/summary.md",
+      "bytes": 1375,
+      "sha256": "7df88f344e2da25263cbe56064680b9a31b0fb894ba11fdac29982daddc7a248"
+    },
+    {
+      "path": "scratch/font-fidelity-gaps-v2/test-output.log",
+      "bytes": 252,
+      "sha256": "0539a9ed0e3be9123f771597292ae2b2399c94e806d4faba55208fede6801b0f"
+    },
+    {
+      "path": "scratch/font-fidelity-green.log",
+      "bytes": 426,
+      "sha256": "58ad2ed1e52f3ac4595e3a55ae602bf9e67f4bcbaa763e26dfaa1858a08cbf3d"
+    },
+    {
+      "path": "scratch/font-fidelity-red.log",
+      "bytes": 149801,
+      "sha256": "09707b36b43da70d7083eeb08f197830efefcd0d8a24fddd78c5f940feba6a83"
+    },
+    {
+      "path": "scratch/font-final-bridge/baseline-6f5c4d24f037-playfair-display-selected-first-false.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/font-final-bridge/baseline-6f5c4d24f037-playfair-display-selected-first-true.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/font-final-bridge/baseline-6f5c4d24f037-playfair-display-unrelated-fails-false.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/font-final-bridge/baseline-6f5c4d24f037-playfair-display-unrelated-first-false.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/font-final-bridge/baseline-6f5c4d24f037-work-sans-selected-first-false.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/font-final-bridge/baseline-6f5c4d24f037-work-sans-selected-first-true.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/font-final-bridge/baseline-6f5c4d24f037-work-sans-unrelated-fails-false.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/font-final-bridge/baseline-6f5c4d24f037-work-sans-unrelated-first-false.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/font-final-gap-bridge-v2/-1-e629f3b37aa8-playfair-display-selected-first-false.json",
+      "bytes": 370,
+      "sha256": "212e2cbf944292c0d38da183201d64a2f62ba04a2096f8688915f42188f56b03"
+    },
+    {
+      "path": "scratch/font-final-gap-bridge-v2/baseline-92c1e5db8ab0-playfair-display-selected-first-false.json",
+      "bytes": 227186,
+      "sha256": "7ded241accaeb2d60cb11e62718c8665ca7fa57842fe271ff5635ae32c424ee5"
+    },
+    {
+      "path": "scratch/font-final-gap-bridge-v2/baseline-92c1e5db8ab0-playfair-display-selected-first-true.json",
+      "bytes": 141359,
+      "sha256": "3f421f51c9f07e8a88767311e47642558996776fa4b4ea5633a6d8a001c8e1c0"
+    },
+    {
+      "path": "scratch/font-final-gap-bridge-v2/baseline-92c1e5db8ab0-playfair-display-unrelated-fails-false.json",
+      "bytes": 223434,
+      "sha256": "135a37847c9146f4a821ac455f98e8d1acbb2d889be78442aaacc021afae006b"
+    },
+    {
+      "path": "scratch/font-final-gap-bridge-v2/baseline-92c1e5db8ab0-playfair-display-unrelated-first-false.json",
+      "bytes": 231556,
+      "sha256": "00e2aa0b4b3309823478dcfbdb3d3fc639f13c894fbe7dd255115fa0e3d6c7d1"
+    },
+    {
+      "path": "scratch/font-final-gap-bridge-v2/baseline-92c1e5db8ab0-work-sans-selected-first-false.json",
+      "bytes": 227057,
+      "sha256": "7b293756066d7360fc4c6ef05e2730030885574af81cd5f11300050e719e442f"
+    },
+    {
+      "path": "scratch/font-final-gap-bridge-v2/baseline-92c1e5db8ab0-work-sans-selected-first-true.json",
+      "bytes": 141359,
+      "sha256": "3f421f51c9f07e8a88767311e47642558996776fa4b4ea5633a6d8a001c8e1c0"
+    },
+    {
+      "path": "scratch/font-final-gap-bridge-v2/baseline-92c1e5db8ab0-work-sans-unrelated-fails-false.json",
+      "bytes": 229428,
+      "sha256": "de162edf1001a1a19d80745540b2effff0e8b95cd5ae94a9b33be15cdd697982"
+    },
+    {
+      "path": "scratch/font-final-gap-bridge-v2/baseline-92c1e5db8ab0-work-sans-unrelated-first-false.json",
+      "bytes": 231426,
+      "sha256": "7ff3c1d3a36cf478d7150a0d30cc6c8af8df17b3f72b74d48a260db553a94e49"
+    },
+    {
+      "path": "scratch/font-final-green-receiving.log",
+      "bytes": 566,
+      "sha256": "80bf554e908358cada9d6fe46510511ecb7f608ee987c06464f2d9e7da1494f1"
+    },
+    {
+      "path": "scratch/font-generated-bridge/214-92c1e5db8ab0-playfair-display-selected-first-false.json",
+      "bytes": 206165,
+      "sha256": "2af5b8ea242045b6a403aacb524b9ef838b3385826aaad5735c88c412078da6a"
+    },
+    {
+      "path": "scratch/font-generated-bridge/218-92c1e5db8ab0-playfair-display-selected-first-false.json",
+      "bytes": 206184,
+      "sha256": "cddb0b65f7039d5befeec4743ea3f946f8c9e299e12eafd61bc84eac8309cb3f"
+    },
+    {
+      "path": "scratch/font-generated-bridge/baseline-92c1e5db8ab0-playfair-display-selected-first-false.json",
+      "bytes": 228822,
+      "sha256": "87d788a32aaa0040f12e3ca2978cbc483b820a6f8efd3749e0fe657411b6eb0a"
+    },
+    {
+      "path": "scratch/gaps-font-final-v2/results.json",
+      "bytes": 9590,
+      "sha256": "03c73f50ee662f6e6ddda7d3c4d8e3c61a160b07591185613a72f2e8f59dea41"
+    },
+    {
+      "path": "scratch/gaps-font-final-v2/state.json",
+      "bytes": 764,
+      "sha256": "9c09453885d86f8cd935b22793a0c9a0473d6df3ee9c30257b945f9d81d32b57"
+    },
+    {
+      "path": "scratch/gaps-font-final-v2/stream.log",
+      "bytes": 1124,
+      "sha256": "1429942db54dfd3252b88b91d601284649a7611a29a8ef0ffcb77eab683d4b0d"
+    },
+    {
+      "path": "scratch/gaps-font-final-v2/summary.md",
+      "bytes": 1375,
+      "sha256": "dc32088f0cc680699f77416d82b66b21778e748e2aaedee2a0a99924b4fe74b8"
+    },
+    {
+      "path": "scratch/gaps-font-final-v2/test-output.log",
+      "bytes": 530,
+      "sha256": "02b3807ec10279aa85d8a841552748ecc657a5aafb19ad1d933673b43e796dc9"
+    },
+    {
+      "path": "scratch/gaps-font-generated/results.json",
+      "bytes": 2813,
+      "sha256": "9714f46ffb0c33bd098ba3076f19bc2915f2db490eca00624334fd4cec07c7f6"
+    },
+    {
+      "path": "scratch/gaps-font-generated/results.jsonl",
+      "bytes": 1355,
+      "sha256": "303d018a6e84bad7f605a79a2046aca6bcdd22d18a318913fec9dbc7dcb06d21"
+    },
+    {
+      "path": "scratch/gaps-font-generated/state.json",
+      "bytes": 1246,
+      "sha256": "5a10577d4c8c3c3e2e68890ed63be3299a85cc9756c85ddaa8d475a8b123d37a"
+    },
+    {
+      "path": "scratch/gaps-font-generated/stream.log",
+      "bytes": 636,
+      "sha256": "3dddbd96377c507c815fbe948aa229919e36aa938d6822e314120d413e7cda40"
+    },
+    {
+      "path": "scratch/gaps-font-generated/summary.md",
+      "bytes": 1385,
+      "sha256": "e7e5d76d48584c764b0e53852bdc39254309ecaf52cb3ee3acc827e846e5ffb1"
+    },
+    {
+      "path": "scratch/gaps-promoted-fidelity.log",
+      "bytes": 1708,
+      "sha256": "d956a416667a4945e8171e19da011729aa299d0f650cfc16175784ba550f1d9c"
+    },
+    {
+      "path": "scratch/gaps-promoted-fidelity/results.json",
+      "bytes": 35793,
+      "sha256": "fde44901b0157383dfb79430e186900401f9e8c3d9dcc8dba05bfdd10c49c3ad"
+    },
+    {
+      "path": "scratch/gaps-promoted-fidelity/state.json",
+      "bytes": 646,
+      "sha256": "313af3fa47945d3a7355344aaab94bee1958b4ec31ff7f4e109bb36981a1550d"
+    },
+    {
+      "path": "scratch/gaps-promoted-fidelity/stream.log",
+      "bytes": 851,
+      "sha256": "49249ed57a6ed73247f42332151463c6e2b759c14c21384d27f1577bcdc98b5e"
+    },
+    {
+      "path": "scratch/gaps-promoted-fidelity/summary.md",
+      "bytes": 1383,
+      "sha256": "f82fbef99f46eae98c869bf7c1b53d6784e1f7f486b204d007ca59acd53fb6ff"
+    },
+    {
+      "path": "scratch/gaps-promoted-fidelity/test-output.log",
+      "bytes": 238,
+      "sha256": "1001e3240e036ef86194f3f9fc7109b506715f31750b81de5f9fce4c8c55fcc1"
+    },
+    {
+      "path": "scratch/gaps-promoted-generated.log",
+      "bytes": 1535,
+      "sha256": "bb48cf91e83998ea7e4f04c944110bd3afe7526145453498379921a5a7c9df06"
+    },
+    {
+      "path": "scratch/gaps-promoted-generated/results.json",
+      "bytes": 11060,
+      "sha256": "90c8f6ca625f314b00451755f29724b7b60995fbc847f5348fe49108d1c907e5"
+    },
+    {
+      "path": "scratch/gaps-promoted-generated/results.jsonl",
+      "bytes": 1217,
+      "sha256": "6377f5765aff965367e16202bc4c7aa3e1765f16a68fd6c725f398bcda3cb6eb"
+    },
+    {
+      "path": "scratch/gaps-promoted-generated/state.json",
+      "bytes": 631,
+      "sha256": "a5a97506f17fc025c76fad5ba14d0c76ba37374f4386c11e7287bc12a0bf2af3"
+    },
+    {
+      "path": "scratch/gaps-promoted-generated/stream.log",
+      "bytes": 673,
+      "sha256": "b46e1aaca192ed811bc43bbb7fcf70875b8af15088b7ecf2e11146edbe52dbad"
+    },
+    {
+      "path": "scratch/gaps-promoted-generated/summary.md",
+      "bytes": 1385,
+      "sha256": "9e0eb3b88c27d10ce5dc85768639ca5afdc572c21a033aa6fa2e72eb00e1a5e8"
+    },
+    {
+      "path": "scratch/generated-font-inventory.json",
+      "bytes": 131329,
+      "sha256": "28af5c6dabdc83c4039a60841e509e6d6deb2201896c4a55c3cfd0ff416400b4"
+    },
+    {
+      "path": "scratch/probe-package/oracles/driver-fidelity.oracle.test.ts",
+      "bytes": 11475,
+      "sha256": "aa99b13a66d1eafce0ada2e08bc49c030d277c2581b67fc65a8d22d3ebb12e0c"
+    },
+    {
+      "path": "scratch/probe-package/oracles/font-driver-fidelity.oracle.test.ts",
+      "bytes": 9819,
+      "sha256": "a2afc5577ded1262abcbdfb13cf50cd9eb8fb39a86a9ed9d7e0a4e5b8bcb6dc1"
+    },
+    {
+      "path": "scratch/promoted-canonical-bridge/baseline-6f5c4d24f037-playfair-display-selected-first-false.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/promoted-canonical-bridge/baseline-6f5c4d24f037-playfair-display-selected-first-true.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/promoted-canonical-bridge/baseline-6f5c4d24f037-playfair-display-unrelated-fails-false.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/promoted-canonical-bridge/baseline-6f5c4d24f037-playfair-display-unrelated-first-false.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/promoted-canonical-bridge/baseline-6f5c4d24f037-work-sans-selected-first-false.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/promoted-canonical-bridge/baseline-6f5c4d24f037-work-sans-selected-first-true.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/promoted-canonical-bridge/baseline-6f5c4d24f037-work-sans-unrelated-fails-false.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/promoted-canonical-bridge/baseline-6f5c4d24f037-work-sans-unrelated-first-false.json",
+      "bytes": 358,
+      "sha256": "5612541be80ceb730936906e1f81dc9b428d24cbcc171d97be9f020c67c4ccc3"
+    },
+    {
+      "path": "scratch/promoted-canonical-green.log",
+      "bytes": 497,
+      "sha256": "91cb8c3e37ffea3c4335caf0e9ce0667325785c6a33ea7052646b258df9c8b24"
+    },
+    {
+      "path": "scratch/promoted-canonical-receiving/playfair-display-selected-first-false-attach-during.json",
+      "bytes": 6977,
+      "sha256": "65b1c78f535db96718b493e3e7330a551b22ab13fae145d22e9952ee5da13c8f"
+    },
+    {
+      "path": "scratch/promoted-canonical-receiving/playfair-display-selected-first-false-late-added.json",
+      "bytes": 7091,
+      "sha256": "7ab9287925553bc1aa19b65e9ded68a3bbadb897b1c986f9e58fa8f56d63932c"
+    },
+    {
+      "path": "scratch/promoted-canonical-receiving/playfair-display-selected-first-false.json",
+      "bytes": 6768,
+      "sha256": "554bc7366016b97431c9345855342153514a2e3df5540deea43c16531e596409"
+    },
+    {
+      "path": "scratch/promoted-canonical-receiving/playfair-display-selected-first-true.json",
+      "bytes": 8423,
+      "sha256": "b4e09ddb3f807616f1c231186e144a6224205f8b8fbfc922dee00b0ac22ca938"
+    },
+    {
+      "path": "scratch/promoted-canonical-receiving/playfair-display-unrelated-fails-false.json",
+      "bytes": 6806,
+      "sha256": "ad16f42884869567299da12d43b82b6507c22c35f878190a401f4bc1e7861f04"
+    },
+    {
+      "path": "scratch/promoted-canonical-receiving/playfair-display-unrelated-first-false.json",
+      "bytes": 6714,
+      "sha256": "8ce06d112a15363291a731427ee982a61d3b5d57c4ab3fbbe7f27eaa59748614"
+    },
+    {
+      "path": "scratch/promoted-canonical-receiving/work-sans-selected-first-false-attach-during.json",
+      "bytes": 6889,
+      "sha256": "83f57616400d3fd18b68b11ae523590dc1ad9d9608a1e6dc976fbdc0b4dfbd05"
+    },
+    {
+      "path": "scratch/promoted-canonical-receiving/work-sans-selected-first-false-late-added.json",
+      "bytes": 7003,
+      "sha256": "392586786c3f969e091653a371ffc8d4221f5a0ec5743154a9e5610169593659"
+    },
+    {
+      "path": "scratch/promoted-canonical-receiving/work-sans-selected-first-false.json",
+      "bytes": 6680,
+      "sha256": "f1cef4ebac81f066ac8cba282776ee77e22f9e827e981baefef0ed7a33242e15"
+    },
+    {
+      "path": "scratch/promoted-canonical-receiving/work-sans-selected-first-true.json",
+      "bytes": 8347,
+      "sha256": "fd5454ccd79c29b1a1e84b46ef865db0ce8d0e04eebab4ea368d1d2ad05d13d5"
+    },
+    {
+      "path": "scratch/promoted-canonical-receiving/work-sans-unrelated-fails-false.json",
+      "bytes": 6718,
+      "sha256": "5dd93ee3c78babda3a8708765de68526d5cb12d88f54013f88b693f93aa1f1e1"
+    },
+    {
+      "path": "scratch/promoted-canonical-receiving/work-sans-unrelated-first-false.json",
+      "bytes": 6626,
+      "sha256": "456e07996c817f7efa42a637609f13105822b4249c97141f5b781a779cb02260"
+    },
+    {
+      "path": "scratch/promoted-fidelity-green.log",
+      "bytes": 349,
+      "sha256": "dffa8166f577dca264e1f91d094ca4f9c40987502fc1f930b543916e5232133e"
+    },
+    {
+      "path": "scratch/promoted-generated-bridge/-1-e629f3b37aa8-playfair-display-selected-first-false.json",
+      "bytes": 370,
+      "sha256": "2fa354fe72dfe53d3b8febf21090378cdbedda51e120bfecd4532e2ffbe547ab"
+    },
+    {
+      "path": "scratch/promoted-generated-bridge/214-92c1e5db8ab0-playfair-display-selected-first-false.json",
+      "bytes": 206311,
+      "sha256": "9673d6ec6b01b70e912fa6ed1fa4dfa7d6d52fec549c8f2fd6db0044644e6f8d"
+    },
+    {
+      "path": "scratch/promoted-generated-bridge/218-92c1e5db8ab0-playfair-display-selected-first-false.json",
+      "bytes": 203122,
+      "sha256": "a9803691945ce3fb72f60a41cfb9e39bc5a97917a04f0811bf197068aab94f0e"
+    },
+    {
+      "path": "scratch/promoted-generated-bridge/baseline-92c1e5db8ab0-playfair-display-selected-first-false.json",
+      "bytes": 228690,
+      "sha256": "2ef034db99d35e8bb7983b7d2f633b674f36d537d94cdd2cd762614b4a50df4d"
+    },
+    {
+      "path": "scratch/promoted-generated-receiving/playfair-display-selected-first-false.json",
+      "bytes": 6756,
+      "sha256": "72c69748101c31b3b1cac1615387da755aa49130b4dad313aead8c68c1f5c251"
+    },
+    {
+      "path": "scratch/promoted-root-discovery.log",
+      "bytes": 350,
+      "sha256": "a9ef4834bd5d587955ebbd51503c9b374c5131e00a3313598390c75f44618c82"
+    },
+    {
+      "path": "scratch/raw-font-final-v2/retained.jsonl",
+      "bytes": 811,
+      "sha256": "f20e9ac5d8f8497b38e44a9bc04a70ba0cfb1a8c91d7484b8170c85cd6967a01"
+    },
+    {
+      "path": "scratch/raw-font-final-v2/run-65461-1.jsonl",
+      "bytes": 207323,
+      "sha256": "99a36ea188f3f2d9948a80b7bd83bebca6df4b24bb9aa060011dfdc549157c29"
+    },
+    {
+      "path": "scratch/raw-font-final-v2/run-65461-2.jsonl",
+      "bytes": 207323,
+      "sha256": "4f750f6a68efe66aeaa750ed54d12d38ad406be09bf86181b9c0b765596627f8"
+    },
+    {
+      "path": "scratch/raw-font-final-v2/run-65461-3.jsonl",
+      "bytes": 4826,
+      "sha256": "71fb661a2ec8e66ffda416cf2ee59ece9dab83151328ed1b189742b2e0ddcd64"
+    },
+    {
+      "path": "scratch/raw-font-generated/retained.jsonl",
+      "bytes": 811,
+      "sha256": "dd088bc161253aa34abb4bbdc08fd939990f48d994993356f3020509d1e7880a"
+    },
+    {
+      "path": "scratch/raw-font-generated/run-70301-1.jsonl",
+      "bytes": 5593,
+      "sha256": "6c1c689e0f1a8d6d9d9c908572babec49b68be43c782675329ab31e988218233"
+    },
+    {
+      "path": "scratch/raw-font-generated/run-70301-2.jsonl",
+      "bytes": 5593,
+      "sha256": "2bdbe56edaa65187c541fc122a69dbdfc2aa16628b67967646f994ae13670984"
+    },
+    {
+      "path": "scratch/raw-font-generated/run-70301-3.jsonl",
+      "bytes": 12853,
+      "sha256": "1a1cd25796ccf3bbc838f928aa906be58bcb00e547c5a433dbb1cd8a8d7fad65"
+    },
+    {
+      "path": "scratch/raw-promoted-generated/retained.jsonl",
+      "bytes": 1097,
+      "sha256": "88f5c90ea3a3c0d611732dc7d95116122d661cc290b15bec39dfdbf033c2b302"
+    },
+    {
+      "path": "scratch/raw-promoted-generated/run-74073-1.jsonl",
+      "bytes": 5120,
+      "sha256": "e5978106367282e9df53c6512d6b90b7c94436117fce6f2432d11feed6b05cbf"
+    },
+    {
+      "path": "scratch/raw-promoted-generated/run-74073-2.jsonl",
+      "bytes": 5120,
+      "sha256": "76b76858218e1e86a68c2cfec463c6fb55b59b660eb97129886732510c347003"
+    },
+    {
+      "path": "scratch/raw-promoted-generated/run-74073-3.jsonl",
+      "bytes": 12070,
+      "sha256": "dbe93576acb7f4f2e41b1d189334b344063ba140e7bd1c9bc3b7eb480e7b7213"
+    },
+    {
+      "path": "scratch/raw-promoted-generated/run-74073-4.jsonl",
+      "bytes": 4433,
+      "sha256": "6d8db08401d093a95230e817ca17c45333f2cf580bf119358aad8777e6cb8a9d"
+    },
+    {
+      "path": "scratch/retain-capture.mjs",
+      "bytes": 1185,
+      "sha256": "39e8c88d6adab0c2504a95337d1e2ea5444dcb2ccb2dd0dad509afe306a03665"
+    },
+    {
+      "path": "scratch/review-before/canonical-before-bridge-promotion.ts.txt",
+      "bytes": 17298,
+      "sha256": "5cef015ab62215034a39842032bf26b869825044b1889eeea3f60b563481108e"
+    },
+    {
+      "path": "scratch/review-before/font-bridge-before-evidence.ts.txt",
+      "bytes": 20047,
+      "sha256": "c1caf19d82c52c52c143d28fe18f6533e56b19b497a6a91f2a8ec49e4d51b0e1"
+    },
+    {
+      "path": "scratch/review-before/font-canonical-before-evidence.ts.txt",
+      "bytes": 17190,
+      "sha256": "52424374947e9a9edd344c4bf60e5ec056fcb56d12b2a34b9ae9c348f5692241"
+    },
+    {
+      "path": "scratch/review-font-fidelity-checks.json",
+      "bytes": 55494,
+      "sha256": "ec28dd9faf7e01f7a7a8b33ae2ff6cbee9426fe87258f017392dd55cd57fedb7"
+    },
+    {
+      "path": "scratch/review-font-fidelity-checks.mjs",
+      "bytes": 9735,
+      "sha256": "61d559712b20135eddb591fee7e57b1c1e68ca083472bcbbdccb083620cd1c00"
+    },
+    {
+      "path": "scratch/review-font-fidelity-run.json",
+      "bytes": 28212,
+      "sha256": "c57d3ff9721308ce7edf68676d53aaebb69a74876b7330cc85f9426444c87de6"
+    },
+    {
+      "path": "scratch/review-font-fidelity-sha256.json",
+      "bytes": 4291,
+      "sha256": "40110293f22196c8871741bbb7d76ae74d38ff4857e4b59090367cc21dfc2e9a"
+    },
+    {
+      "path": "scratch/review-font-fidelity.md",
+      "bytes": 11161,
+      "sha256": "8d1b8e4054cd79a3fd8de9c313746e04930c56bf2794df69f5f2f34efe99d7ff"
+    },
+    {
+      "path": "scratch/review-font-promotion-checks.cjs",
+      "bytes": 4617,
+      "sha256": "71e82803e2edd9ed59af133f38d7c510fa99c983a41ac6ab41f17d0f066bfd40"
+    },
+    {
+      "path": "scratch/review-font-promotion-checks.json",
+      "bytes": 4050,
+      "sha256": "24ab3e444963501a124698e9f0eef7c3e84222ffe71d7973e59b253642318864"
+    },
+    {
+      "path": "scratch/review-font-promotion-checks.log",
+      "bytes": 4051,
+      "sha256": "ca9c674808a538f76ee3580b2959537c63fe902a00392ced3cc3a50b58b03e5c"
+    },
+    {
+      "path": "scratch/review-font-transport-final-checks.cjs",
+      "bytes": 9231,
+      "sha256": "86a4fd90f0dc2b334b644036a5eba25dfff6fa65915e6b0540a980861a6774ca"
+    },
+    {
+      "path": "scratch/review-font-transport-final-checks.json",
+      "bytes": 555885,
+      "sha256": "b9d9f8942fbe16a25506a98488c30e24bd32c82cf8a81a738f946c986eb91733"
+    },
+    {
+      "path": "scratch/review-font-transport-final-checks.log",
+      "bytes": 4279,
+      "sha256": "cff31b163750dc8a668e631b118a37c31c9b307e2a18c9b7230823df9cccacf1"
+    },
+    {
+      "path": "scratch/review-font-transport-final.md",
+      "bytes": 12347,
+      "sha256": "d510cffbf7b9e655e724c90b9d6fad1a6d653904f25a125c9ef783e31da3cd1f"
+    },
+    {
+      "path": "scratch/review-font-transport-final.sha256",
+      "bytes": 815,
+      "sha256": "5eca62da8efac663a3c522de4c777bb4963b17a3c3c965815c568741cd057407"
+    },
+    {
+      "path": "scratch/review-promoted-fidelity-checks.json",
+      "bytes": 1164,
+      "sha256": "62e6a57495bd1f2a86bdb7a2589b6fdb6977849cde57a0e5313765837673cfac"
+    },
+    {
+      "path": "scratch/review-promoted-fidelity-run.json",
+      "bytes": 25468,
+      "sha256": "35020ebeceb6ca5aeddbc7be053f5e028faabacd7711e65f502ab32a5f7d3c1d"
+    },
+    {
+      "path": "scratch/review-promoted-fidelity-sha256.json",
+      "bytes": 1339,
+      "sha256": "0d942e7350acfe48cc92b4f205f2968295afbf3301c8533d6c30e82fe8478cff"
+    }
+  ],
+  "archive": {
+    "file": "records.tar.gz",
+    "bytes": 192307,
+    "sha256": "5fc91d5640ad8a3f76b015fde3841bdeedfafc9b4173b0a7173eaea4d2305105"
+  }
+}

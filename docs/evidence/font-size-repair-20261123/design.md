@@ -1,0 +1,13 @@
+# Physical font-size repair, 2026-11-23
+
+This enforces the adopted Inter-reference lowercase and authored geometry laws. Original-size rendering RED is retained in docs/evidence/font-rendering-oracle-20261123 (335432b115fb). The five histories, 102 actual faces, raster/advance/leading checks and tolerances stay fixed.
+
+Preservation relation: named laws, at each loaded original-size rendering and public style handoff. Exact source/face identity, outline target, reference line height, profile reserves, semantic gaps, native frames and once-only code/emphasis normalization remain owed. Physical CSS font-size is a representation freedom. Missing metrics remain finite and visibly unverified. Study and appearance formula stay frozen.
+
+Parts: reference size is the public nominal size (Source Serif A=17.142857142857142); physical size scales actual source outlines (A=19.02085148083624); line height and exterior profile use reference pixels. Exact measured scale is Inter x/em divided by source outline x/em. Each part has a different witness: direct physical size fixes B→A; reference line height retains 21.428571428571427px; reference profile padding does not grow with Source Serif's physical em. The browser's actual ex/cap may still be used to cancel actual ink-box edges, never as the nominal size.
+
+First slice changes only the standalone createTextStyle path. A measured scale helper validates finite positive input and result, with a neutral physical scale for missing/unusable measurements. That fallback is an unverified heuristic rather than borrowed face evidence. Integration publication remains on its prior mechanism until reference sizes are threaded through the cascade in a subsequent slice; no mixed integration closure is claimed.
+
+Adjacent forms considered: (1) direct per-size literals for standalone styles plus reference-length CSS variables and face factors for inherited theme roles; (2) generate every size/weight/style combination as literals, duplicating the role cross-product; (3) rewritten font assets as a mandatory mechanism, excluding CSS-only consumers. Form 1 preserves the approved CSS-only use and keeps one source of reference geometry. The oracle still accepts other mechanisms that satisfy its observations. No model rules or history legality change; design grammar trigger is representation work across related geometry boundaries, with prior oracle model unchanged.
+
+Evidence required: full registered GREEN, original mechanism as authored mutant, pure invalid/finite premise neighbors, lint/typecheck, independent oracle review, then integration receiving work. Selected mutation results are not whole-library closure.

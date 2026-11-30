@@ -1,0 +1,93 @@
+{
+  "outputs": [
+    {
+      "name": "base-ui-1.css",
+      "beforeBytes": 74893,
+      "afterBytes": 74893,
+      "before": "19c125c821f01c1628411e68fa136d2da8d90059d6395e4eb4deb71741461dc3",
+      "after": "19c125c821f01c1628411e68fa136d2da8d90059d6395e4eb4deb71741461dc3",
+      "unchanged": true
+    },
+    {
+      "name": "base-ui-3.css",
+      "beforeBytes": 160143,
+      "afterBytes": 160143,
+      "before": "7ca3f62745fed6296b3f3c2d0c3eb55b5ada1a1f336552cf9dfdb3b89f466914",
+      "after": "7ca3f62745fed6296b3f3c2d0c3eb55b5ada1a1f336552cf9dfdb3b89f466914",
+      "unchanged": true
+    },
+    {
+      "name": "mui-1-native-roles.css",
+      "beforeBytes": 900157,
+      "afterBytes": 900157,
+      "before": "01821b19a67f525b3f6d7990ba1e18447e24f1c171863225c3edb91255ba2fae",
+      "after": "01821b19a67f525b3f6d7990ba1e18447e24f1c171863225c3edb91255ba2fae",
+      "unchanged": true
+    },
+    {
+      "name": "mui-1.css",
+      "beforeBytes": 973923,
+      "afterBytes": 973923,
+      "before": "9c4b112e2a25d0dda146215819ad3e38a6a728fab8f3007e5615f4dd79360795",
+      "after": "9c4b112e2a25d0dda146215819ad3e38a6a728fab8f3007e5615f4dd79360795",
+      "unchanged": true
+    },
+    {
+      "name": "mui-3-native-roles.css",
+      "beforeBytes": 1768017,
+      "afterBytes": 1768017,
+      "before": "c5ff2e31571466bca00c655c09f50fcf7fc8884e74958ee7ca5ddfd4ee3fd9e9",
+      "after": "c5ff2e31571466bca00c655c09f50fcf7fc8884e74958ee7ca5ddfd4ee3fd9e9",
+      "unchanged": true
+    },
+    {
+      "name": "mui-3.css",
+      "beforeBytes": 1926690,
+      "afterBytes": 1926690,
+      "before": "cbe6bea7c2e638a9265401edd8c79394e35850070f77061c8d2c337727adb7fb",
+      "after": "cbe6bea7c2e638a9265401edd8c79394e35850070f77061c8d2c337727adb7fb",
+      "unchanged": true
+    },
+    {
+      "name": "mui-native.css",
+      "beforeBytes": 73683,
+      "afterBytes": 73683,
+      "before": "9aded5a8aa3253d7e59820b0b7b0c9044ddd91639a7b68ad0e1b5a5f626c862e",
+      "after": "9aded5a8aa3253d7e59820b0b7b0c9044ddd91639a7b68ad0e1b5a5f626c862e",
+      "unchanged": true
+    },
+    {
+      "name": "radix-1.css",
+      "beforeBytes": 146228,
+      "afterBytes": 146228,
+      "before": "6da514c72d2f8f4888aaed5e9ea0f177069b287846b064bcc3261d19f5fe6841",
+      "after": "6da514c72d2f8f4888aaed5e9ea0f177069b287846b064bcc3261d19f5fe6841",
+      "unchanged": true
+    },
+    {
+      "name": "radix-3.css",
+      "beforeBytes": 339130,
+      "afterBytes": 339130,
+      "before": "fb7598dc58525cc288329116604d189c10d244c96c89582b07578299b7bdbf45",
+      "after": "fb7598dc58525cc288329116604d189c10d244c96c89582b07578299b7bdbf45",
+      "unchanged": true
+    },
+    {
+      "name": "shadcn-1.css",
+      "beforeBytes": 168257,
+      "afterBytes": 168257,
+      "before": "1582e8a912c6e355b4e90a62554dc345164d739151ca8672ad7779a208653458",
+      "after": "1582e8a912c6e355b4e90a62554dc345164d739151ca8672ad7779a208653458",
+      "unchanged": true
+    },
+    {
+      "name": "shadcn-3.css",
+      "beforeBytes": 506468,
+      "afterBytes": 506468,
+      "before": "00eefc6f8831f6d38b481b45d72dc00c733875c3431e76fbefbb39d7e693c4de",
+      "after": "00eefc6f8831f6d38b481b45d72dc00c733875c3431e76fbefbb39d7e693c4de",
+      "unchanged": true
+    }
+  ],
+  "allCssOutputsUnchanged": true
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "property": "native-input-source-source-preservation",
+    "control": {
+      "kind": "pass"
+    }
+  },
+  {
+    "mutation": "wrong-weight",
+    "verdict": {
+      "kind": "violation",
+      "args": [
+        "artifact",
+        "emitted face descriptors differ from source",
+        "source preservation"
+      ]
+    }
+  },
+  {
+    "mutation": "wrong-style",
+    "verdict": {
+      "kind": "violation",
+      "args": [
+        "artifact",
+        "emitted face descriptors differ from source",
+        "source preservation"
+      ]
+    }
+  },
+  {
+    "mutation": "wrong-format",
+    "verdict": {
+      "kind": "violation",
+      "args": [
+        "artifact",
+        "emitted face descriptors differ from source",
+        "source preservation"
+      ]
+    }
+  },
+  {
+    "mutation": "invalid-fontface-prelude",
+    "verdict": {
+      "kind": "violation",
+      "args": [
+        "artifact",
+        "unexpected stylesheet content",
+        "source preservation"
+      ]
+    }
+  },
+  {
+    "mutation": "important-descriptor",
+    "verdict": {
+      "kind": "violation",
+      "args": [
+        "artifact",
+        "invalid face descriptor",
+        "source preservation"
+      ]
+    }
+  },
+  {
+    "mutation": "equivalent-family-quotes",
+    "verdict": {
+      "kind": "pass"
+    }
+  },
+  {
+    "property": "native-input-source-visible-evidence",
+    "control": {
+      "kind": "pass"
+    }
+  },
+  {
+    "mutation": "lost-requested-identity",
+    "verdict": {
+      "kind": "violation",
+      "args": [
+        "artifact",
+        "missing or misleading unsupported-source evidence",
+        "visible evidence"
+      ]
+    }
+  }
+]

@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "status": "transport-verified",
+  "stage": "synthetic-git",
+  "started": "2026-11-25T12:39:44.064Z",
+  "execution": "native",
+  "requested": {
+    "mode": "transport",
+    "product": "msedge"
+  },
+  "transport": {
+    "repository": null,
+    "producerRunId": null,
+    "artifactId": null,
+    "archiveSha256": "7e04c856b1371cd3a21ab46f6d811a2635ecfbe3033059c34f020b6e74807001",
+    "manifestSha256": "51e9fbc0e79d1edb4fb8a0d47af2641cfc100142ca90562de749c6c5e442e74c",
+    "files": 707,
+    "fontCount": 102
+  },
+  "commands": [
+    {
+      "label": "snapshot-verify",
+      "executable": "/Users/kyle.mathews/.n/bin/node",
+      "arguments": [
+        "scripts/receiving-snapshot.cjs",
+        "--verify"
+      ],
+      "log": "01-snapshot-verify.log",
+      "status": "completed",
+      "completion": "close-confirmed",
+      "childCloseConfirmed": true,
+      "cleanupErrors": [],
+      "code": 0,
+      "signal": null,
+      "error": null,
+      "timedOut": false,
+      "interruption": null
+    },
+    {
+      "label": "git-init",
+      "executable": "git",
+      "arguments": [
+        "init",
+        "--quiet",
+        "--initial-branch=receiving",
+        "/private/tmp/typography-linux-shadcn-3YrIVL/repo"
+      ],
+      "log": "02-git-init.log",
+      "status": "completed",
+      "completion": "close-confirmed",
+      "childCloseConfirmed": true,
+      "cleanupErrors": [],
+      "code": 0,
+      "signal": null,
+      "error": null,
+      "timedOut": false,
+      "interruption": null
+    },
+    {
+      "label": "git-owned-root",
+      "executable": "git",
+      "arguments": [
+        "--git-dir=/private/tmp/typography-linux-shadcn-3YrIVL/repo/.git",
+        "--work-tree=/private/tmp/typography-linux-shadcn-3YrIVL/repo",
+        "rev-parse",
+        "--show-toplevel",
+        "--absolute-git-dir",
+        "--git-common-dir"
+      ],
+      "log": "03-git-owned-root.log",
+      "status": "completed",
+      "completion": "close-confirmed",
+      "childCloseConfirmed": true,
+      "cleanupErrors": [],
+      "code": 0,
+      "signal": null,
+      "error": null,
+      "timedOut": false,
+      "interruption": null
+    },
+    {
+      "label": "git-no-crlf",
+      "executable": "git",
+      "arguments": [
+        "--git-dir=/private/tmp/typography-linux-shadcn-3YrIVL/repo/.git",
+        "--work-tree=/private/tmp/typography-linux-shadcn-3YrIVL/repo",
+        "config",
+        "core.autocrlf",
+        "false"
+      ],
+      "log": "04-git-no-crlf.log",
+      "status": "completed",
+      "completion": "close-confirmed",
+      "childCloseConfirmed": true,
+      "cleanupErrors": [],
+      "code": 0,
+      "signal": null,
+      "error": null,
+      "timedOut": false,
+      "interruption": null
+    },
+    {
+      "label": "git-no-attributes",
+      "executable": "git",
+      "arguments": [
+        "--git-dir=/private/tmp/typography-linux-shadcn-3YrIVL/repo/.git",
+        "--work-tree=/private/tmp/typography-linux-shadcn-3YrIVL/repo",
+        "config",
+        "core.attributesFile",
+        "/private/tmp/typography-linux-shadcn-3YrIVL/transport/empty-gitconfig"
+      ],
+      "log": "05-git-no-attributes.log",
+      "status": "completed",
+      "completion": "close-confirmed",
+      "childCloseConfirmed": true,
+      "cleanupErrors": [],
+      "code": 0,
+      "signal": null,
+      "error": null,
+      "timedOut": false,
+      "interruption": null
+    },
+    {
+      "label": "git-add-exact",
+      "executable": "git",
+      "arguments": [
+        "--git-dir=/private/tmp/typography-linux-shadcn-3YrIVL/repo/.git",
+        "--work-tree=/private/tmp/typography-linux-shadcn-3YrIVL/repo",
+        "--literal-pathspecs",
+        "add",
+        "--pathspec-from-file=/private/tmp/typography-linux-shadcn-3YrIVL/transport/source-paths.nul",
+        "--pathspec-file-nul"
+      ],
+      "log": "06-git-add-exact.log",
+      "status": "completed",
+      "completion": "close-confirmed",
+      "childCloseConfirmed": true,
+      "cleanupErrors": [],
+      "code": 0,
+      "signal": null,
+      "error": null,
+      "timedOut": false,
+      "interruption": null
+    },
+    {
+      "label": "git-index-identity",
+      "executable": "git",
+      "arguments": [
+        "--git-dir=/private/tmp/typography-linux-shadcn-3YrIVL/repo/.git",
+        "--work-tree=/private/tmp/typography-linux-shadcn-3YrIVL/repo",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "log": "07-git-index-identity.log",
+      "status": "completed",
+      "completion": "close-confirmed",
+      "childCloseConfirmed": true,
+      "cleanupErrors": [],
+      "code": 0,
+      "signal": null,
+      "error": null,
+      "timedOut": false,
+      "interruption": null
+    },
+    {
+      "label": "git-snapshot-commit",
+      "executable": "git",
+      "arguments": [
+        "--git-dir=/private/tmp/typography-linux-shadcn-3YrIVL/repo/.git",
+        "--work-tree=/private/tmp/typography-linux-shadcn-3YrIVL/repo",
+        "-c",
+        "user.name=Receiving snapshot",
+        "-c",
+        "user.email=receiving@example.invalid",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "--quiet",
+        "-m",
+        "Exact receiving snapshot (local setup only)"
+      ],
+      "log": "08-git-snapshot-commit.log",
+      "status": "completed",
+      "completion": "close-confirmed",
+      "childCloseConfirmed": true,
+      "cleanupErrors": [],
+      "code": 0,
+      "signal": null,
+      "error": null,
+      "timedOut": false,
+      "interruption": null
+    },
+    {
+      "label": "git-identity",
+      "executable": "git",
+      "arguments": [
+        "--git-dir=/private/tmp/typography-linux-shadcn-3YrIVL/repo/.git",
+        "--work-tree=/private/tmp/typography-linux-shadcn-3YrIVL/repo",
+        "rev-parse",
+        "HEAD"
+      ],
+      "log": "09-git-identity.log",
+      "status": "completed",
+      "completion": "close-confirmed",
+      "childCloseConfirmed": true,
+      "cleanupErrors": [],
+      "code": 0,
+      "signal": null,
+      "error": null,
+      "timedOut": false,
+      "interruption": null
+    }
+  ],
+  "cleanupErrors": [],
+  "primaryError": null,
+  "source": {
+    "sourceHead": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+    "dirty": true,
+    "workflowRevision": null,
+    "receivingCommit": "5f6b351ca57f166350b6ebcb446807cca034bb32"
+  },
+  "platform": {
+    "platform": "darwin",
+    "architecture": "arm64",
+    "release": "25.6.0",
+    "version": "Darwin Kernel Version 25.6.0: Tue Aug 18 17:51:47 PDT 2026; root:xnu-12377.161.15.700.19~2/RELEASE_ARM64_T6050",
+    "displayScaling": null,
+    "runner": {
+      "RUNNER_OS": null,
+      "RUNNER_ARCH": null,
+      "ImageOS": null,
+      "ImageVersion": null
+    }
+  },
+  "runtime": {
+    "node": "v24.19.0"
+  },
+  "sourceDrift": [],
+  "finished": "2026-11-25T12:39:45.229Z",
+  "exitCode": 0
+}

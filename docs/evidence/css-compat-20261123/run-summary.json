@@ -1,0 +1,413 @@
+{
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "dirty working-tree infrastructure snapshot; no production/oracle/study edits in this slice",
+  "command": "pnpm --config.verify-deps-before-run=false run lint:css",
+  "exitCode": 1,
+  "build": "ESM/CJS/declarations pass",
+  "generated": [
+    {
+      "host": "core",
+      "file": "core-default.css",
+      "bytes": 75491
+    },
+    {
+      "host": "radix",
+      "file": "radix-default.css",
+      "bytes": 177403
+    },
+    {
+      "host": "base-ui",
+      "file": "base-ui-default.css",
+      "bytes": 75928
+    },
+    {
+      "host": "shadcn",
+      "file": "shadcn-default.css",
+      "bytes": 79164
+    },
+    {
+      "host": "mui",
+      "file": "mui-default.css",
+      "bytes": 393041
+    },
+    {
+      "host": "core",
+      "file": "core-fractional-compact.css",
+      "bytes": 76723
+    },
+    {
+      "host": "radix",
+      "file": "radix-fractional-compact.css",
+      "bytes": 177699
+    },
+    {
+      "host": "base-ui",
+      "file": "base-ui-fractional-compact.css",
+      "bytes": 77171
+    },
+    {
+      "host": "shadcn",
+      "file": "shadcn-fractional-compact.css",
+      "bytes": 80541
+    },
+    {
+      "host": "mui",
+      "file": "mui-fractional-compact.css",
+      "bytes": 397274
+    },
+    {
+      "host": "core",
+      "file": "core-measured-normal.css",
+      "bytes": 78249
+    },
+    {
+      "host": "radix",
+      "file": "radix-measured-normal.css",
+      "bytes": 181039
+    },
+    {
+      "host": "base-ui",
+      "file": "base-ui-measured-normal.css",
+      "bytes": 78694
+    },
+    {
+      "host": "shadcn",
+      "file": "shadcn-measured-normal.css",
+      "bytes": 81997
+    },
+    {
+      "host": "mui",
+      "file": "mui-measured-normal.css",
+      "bytes": 400806
+    },
+    {
+      "host": "core",
+      "file": "core-extended.css",
+      "bytes": 74440
+    },
+    {
+      "host": "radix",
+      "file": "radix-extended.css",
+      "bytes": 174243
+    },
+    {
+      "host": "base-ui",
+      "file": "base-ui-extended.css",
+      "bytes": 74878
+    },
+    {
+      "host": "shadcn",
+      "file": "shadcn-extended.css",
+      "bytes": 78104
+    },
+    {
+      "host": "mui",
+      "file": "mui-extended.css",
+      "bytes": 390586
+    },
+    {
+      "host": "core",
+      "file": "core-source.css",
+      "bytes": 26771
+    },
+    {
+      "host": "core",
+      "file": "core-source-metrics.css",
+      "bytes": 26845
+    },
+    {
+      "host": "radix",
+      "file": "radix-devtools.css",
+      "bytes": 3654
+    }
+  ],
+  "groups": [
+    {
+      "message": "core: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-marker-pseudo\" is only partially supported by Safari 27,16.4,16.5,16.6,17,17.1,17.2,17.3,17.4,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 16.4,16.5,16.6-16.7,17,17.1,17.2,17.3,17.4,17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "core: plugin/no-unsupported-browser-features: Unexpected browser feature \"text-decoration\" is only partially supported by Edge 111-156, Firefox 113-160, Chrome 111-157, Safari 27,16.4,16.5,16.6,17,17.1,17.2,17.3,17.4,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 16.4,16.5,16.6-16.7,17,17.1,17.2,17.3,17.4,17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "core: at-rule-disallowed-list: Unexpected at-rule \"@scope\" (at-rule-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "core: at-rule-disallowed-list: Unexpected at-rule \"@property\" (at-rule-disallowed-list)",
+      "count": 40
+    },
+    {
+      "message": "core: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"padding-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "core: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "core: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "core: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-end\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "core: declaration-property-value-disallowed-list: Unexpected value \"var(--type-font-metric, ex-height) calc(var(--type-font-normal-ratio) * (1 - var(--type-font-is-bold, 0)) * (1 - var(--type-font-is-italic, 0)) + var(--type-font-bold-ratio) * var(--type-font-is-bold, 0) * (1 - var(--type-font-is-italic, 0)) + var(--type-font-italic-ratio) * (1 - var(--type-font-is-bold, 0)) * var(--type-font-is-italic, 0) + var(--type-font-bold-italic-ratio) * var(--type-font-is-bold, 0) * var(--type-font-is-italic, 0))\" for property \"font-size-adjust\" (declaration-property-value-disallowed-list)",
+      "count": 100
+    },
+    {
+      "message": "core: declaration-property-value-disallowed-list: Unexpected value \"trim-both ex alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 64
+    },
+    {
+      "message": "core: declaration-property-value-disallowed-list: Unexpected value \"ex alphabetic\" for property \"text-box-edge\" (declaration-property-value-disallowed-list)",
+      "count": 8
+    },
+    {
+      "message": "core: declaration-property-value-disallowed-list: Unexpected value \"trim-both cap alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-marker-pseudo\" is only partially supported by Safari 27,16.4,16.5,16.6,17,17.1,17.2,17.3,17.4,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 16.4,16.5,16.6-16.7,17,17.1,17.2,17.3,17.4,17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "radix: plugin/no-unsupported-browser-features: Unexpected browser feature \"text-decoration\" is only partially supported by Edge 111-156, Firefox 113-160, Chrome 111-157, Safari 27,16.4,16.5,16.6,17,17.1,17.2,17.3,17.4,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 16.4,16.5,16.6-16.7,17,17.1,17.2,17.3,17.4,17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "radix: at-rule-disallowed-list: Unexpected at-rule \"@scope\" (at-rule-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: at-rule-disallowed-list: Unexpected at-rule \"@property\" (at-rule-disallowed-list)",
+      "count": 40
+    },
+    {
+      "message": "radix: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"padding-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-end\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"--type-before-offset\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"--type-after-offset\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "radix: declaration-property-value-disallowed-list: Unexpected value \"var(--type-font-metric, ex-height) calc(var(--type-font-normal-ratio) * (1 - var(--type-font-is-bold, 0)) * (1 - var(--type-font-is-italic, 0)) + var(--type-font-bold-ratio) * var(--type-font-is-bold, 0) * (1 - var(--type-font-is-italic, 0)) + var(--type-font-italic-ratio) * (1 - var(--type-font-is-bold, 0)) * var(--type-font-is-italic, 0) + var(--type-font-bold-italic-ratio) * var(--type-font-is-bold, 0) * var(--type-font-is-italic, 0))\" for property \"font-size-adjust\" (declaration-property-value-disallowed-list)",
+      "count": 172
+    },
+    {
+      "message": "radix: declaration-property-value-disallowed-list: Unexpected value \"trim-both ex alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 140
+    },
+    {
+      "message": "radix: declaration-property-value-disallowed-list: Unexpected value \"ex alphabetic\" for property \"text-box-edge\" (declaration-property-value-disallowed-list)",
+      "count": 8
+    },
+    {
+      "message": "radix: declaration-property-value-disallowed-list: Unexpected value \"trim-both cap alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "base-ui: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-marker-pseudo\" is only partially supported by Safari 27,16.4,16.5,16.6,17,17.1,17.2,17.3,17.4,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 16.4,16.5,16.6-16.7,17,17.1,17.2,17.3,17.4,17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "base-ui: plugin/no-unsupported-browser-features: Unexpected browser feature \"text-decoration\" is only partially supported by Edge 111-156, Firefox 113-160, Chrome 111-157, Safari 27,16.4,16.5,16.6,17,17.1,17.2,17.3,17.4,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 16.4,16.5,16.6-16.7,17,17.1,17.2,17.3,17.4,17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "base-ui: at-rule-disallowed-list: Unexpected at-rule \"@scope\" (at-rule-disallowed-list)",
+      "count": 8
+    },
+    {
+      "message": "base-ui: at-rule-disallowed-list: Unexpected at-rule \"@property\" (at-rule-disallowed-list)",
+      "count": 40
+    },
+    {
+      "message": "base-ui: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"padding-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "base-ui: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "base-ui: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "base-ui: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-end\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "base-ui: declaration-property-value-disallowed-list: Unexpected value \"var(--type-font-metric, ex-height) calc(var(--type-font-normal-ratio) * (1 - var(--type-font-is-bold, 0)) * (1 - var(--type-font-is-italic, 0)) + var(--type-font-bold-ratio) * var(--type-font-is-bold, 0) * (1 - var(--type-font-is-italic, 0)) + var(--type-font-italic-ratio) * (1 - var(--type-font-is-bold, 0)) * var(--type-font-is-italic, 0) + var(--type-font-bold-italic-ratio) * var(--type-font-is-bold, 0) * var(--type-font-is-italic, 0))\" for property \"font-size-adjust\" (declaration-property-value-disallowed-list)",
+      "count": 100
+    },
+    {
+      "message": "base-ui: declaration-property-value-disallowed-list: Unexpected value \"trim-both ex alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 64
+    },
+    {
+      "message": "base-ui: declaration-property-value-disallowed-list: Unexpected value \"ex alphabetic\" for property \"text-box-edge\" (declaration-property-value-disallowed-list)",
+      "count": 8
+    },
+    {
+      "message": "base-ui: declaration-property-value-disallowed-list: Unexpected value \"trim-both cap alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "shadcn: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-marker-pseudo\" is only partially supported by Safari 27,16.4,16.5,16.6,17,17.1,17.2,17.3,17.4,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 16.4,16.5,16.6-16.7,17,17.1,17.2,17.3,17.4,17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "shadcn: plugin/no-unsupported-browser-features: Unexpected browser feature \"text-decoration\" is only partially supported by Edge 111-156, Firefox 128-160, Chrome 111-157, Safari 27,16.4,16.5,16.6,17,17.1,17.2,17.3,17.4,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 16.4,16.5,16.6-16.7,17,17.1,17.2,17.3,17.4,17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "shadcn: at-rule-disallowed-list: Unexpected at-rule \"@scope\" (at-rule-disallowed-list)",
+      "count": 12
+    },
+    {
+      "message": "shadcn: at-rule-disallowed-list: Unexpected at-rule \"@property\" (at-rule-disallowed-list)",
+      "count": 40
+    },
+    {
+      "message": "shadcn: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"padding-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "shadcn: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "shadcn: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "shadcn: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-end\" (declaration-property-unit-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "shadcn: declaration-property-value-disallowed-list: Unexpected value \"var(--type-font-metric, ex-height) calc(var(--type-font-normal-ratio) * (1 - var(--type-font-is-bold, 0)) * (1 - var(--type-font-is-italic, 0)) + var(--type-font-bold-ratio) * var(--type-font-is-bold, 0) * (1 - var(--type-font-is-italic, 0)) + var(--type-font-italic-ratio) * (1 - var(--type-font-is-bold, 0)) * var(--type-font-is-italic, 0) + var(--type-font-bold-italic-ratio) * var(--type-font-is-bold, 0) * var(--type-font-is-italic, 0))\" for property \"font-size-adjust\" (declaration-property-value-disallowed-list)",
+      "count": 112
+    },
+    {
+      "message": "shadcn: declaration-property-value-disallowed-list: Unexpected value \"trim-both ex alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 64
+    },
+    {
+      "message": "shadcn: declaration-property-value-disallowed-list: Unexpected value \"ex alphabetic\" for property \"text-box-edge\" (declaration-property-value-disallowed-list)",
+      "count": 8
+    },
+    {
+      "message": "shadcn: declaration-property-value-disallowed-list: Unexpected value \"trim-both cap alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "mui: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-marker-pseudo\" is only partially supported by Safari 27,17,17.1,17.2,17.3,17.4,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 17,17.1,17.2,17.3,17.4,17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "mui: plugin/no-unsupported-browser-features: Unexpected browser feature \"text-decoration\" is only partially supported by Edge 121-156, Firefox 121-160, Chrome 117-157, Safari 27,17,17.1,17.2,17.3,17.4,17.5,17.6,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27.1,27.2, Safari on iOS 17,17.1,17.2,17.3,17.4,17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 4
+    },
+    {
+      "message": "mui: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-autofill\" is not supported by Firefox 121-160 (plugin/no-unsupported-browser-features)",
+      "count": 20
+    },
+    {
+      "message": "mui: at-rule-disallowed-list: Unexpected at-rule \"@scope\" (at-rule-disallowed-list)",
+      "count": 4
+    },
+    {
+      "message": "mui: at-rule-disallowed-list: Unexpected at-rule \"@property\" (at-rule-disallowed-list)",
+      "count": 40
+    },
+    {
+      "message": "mui: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"padding-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 36
+    },
+    {
+      "message": "mui: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 36
+    },
+    {
+      "message": "mui: declaration-property-unit-disallowed-list: Unexpected unit \"cap\" for property \"margin-block-start\" (declaration-property-unit-disallowed-list)",
+      "count": 36
+    },
+    {
+      "message": "mui: declaration-property-unit-disallowed-list: Unexpected unit \"lh\" for property \"margin-block-end\" (declaration-property-unit-disallowed-list)",
+      "count": 36
+    },
+    {
+      "message": "mui: declaration-property-value-disallowed-list: Unexpected value \"var(--type-font-metric, ex-height) calc(var(--type-font-normal-ratio) * (1 - var(--type-font-is-bold, 0)) * (1 - var(--type-font-is-italic, 0)) + var(--type-font-bold-ratio) * var(--type-font-is-bold, 0) * (1 - var(--type-font-is-italic, 0)) + var(--type-font-italic-ratio) * (1 - var(--type-font-is-bold, 0)) * var(--type-font-is-italic, 0) + var(--type-font-bold-italic-ratio) * var(--type-font-is-bold, 0) * var(--type-font-is-italic, 0))\" for property \"font-size-adjust\" (declaration-property-value-disallowed-list)",
+      "count": 812
+    },
+    {
+      "message": "mui: declaration-property-value-disallowed-list: Unexpected value \"trim-both ex alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 140
+    },
+    {
+      "message": "mui: declaration-property-value-disallowed-list: Unexpected value \"ex alphabetic\" for property \"text-box-edge\" (declaration-property-value-disallowed-list)",
+      "count": 8
+    },
+    {
+      "message": "mui: declaration-property-value-disallowed-list: Unexpected value \"trim-both cap alphabetic\" for property \"text-box\" (declaration-property-value-disallowed-list)",
+      "count": 36
+    },
+    {
+      "message": "core: property-disallowed-list: Unexpected property \"size-adjust\" (property-disallowed-list)",
+      "count": 2
+    },
+    {
+      "message": "core: property-disallowed-list: Unexpected property \"ascent-override\" (property-disallowed-list)",
+      "count": 1
+    },
+    {
+      "message": "core: property-disallowed-list: Unexpected property \"descent-override\" (property-disallowed-list)",
+      "count": 1
+    },
+    {
+      "message": "core: property-disallowed-list: Unexpected property \"line-gap-override\" (property-disallowed-list)",
+      "count": 1
+    },
+    {
+      "message": "radix: plugin/no-unsupported-browser-features: Unexpected browser feature \"css-resize\" is not supported by Safari on iOS 16.4,16.5,16.6-16.7,17,17.1,17.2,17.3,17.4,17.5,17.6-17.7,18,18.1,18.2,18.3,18.4,18.5-18.7,26,26.1,26.2,26.3,26.4,26.5,26.6,27 (plugin/no-unsupported-browser-features)",
+      "count": 1
+    }
+  ],
+  "findings": 2374,
+  "calibrations": "portable CSS accepted; Can I Use plus ten critical-feature controls rejected; exact measured/normal-reference and public font-source artifacts emitted",
+  "sourceSha256": {
+    "browser-support.mjs": "e08901ee6a3421bb31dc71cef3b56099535f5fab6da98a734b6490aad8361ffb",
+    "stylelint.config.mjs": "98525618dd1e0687a3411bf5ffd7ef6deb40ad86a9399c45848b28881ebd238c",
+    "scripts/check-css-compat.mjs": "ca06dcf680c8736319cf0797144ee22b7cda5aade13eec07fd19b82ae674d6e3",
+    "package.json": "667e65c38b8d1638193e79e2f673a3c3cb5cb7dcfd4d2636b16b53f7d676acce"
+  },
+  "limits": [
+    "not a rendering oracle",
+    "no old-version browser or cross-OS execution",
+    "no typography production repair or preview publication",
+    "upstream partial-support warnings remain strict",
+    "synthetic normal-reference inputs test emission only"
+  ]
+}

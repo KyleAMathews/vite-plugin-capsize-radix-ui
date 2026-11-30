@@ -1,0 +1,200 @@
+[
+  {
+    "record": "author/corrected-red/corrected-red-zero-marker.json",
+    "sha256": "71b88c7cb8227b3cdeab34d7ec58a7c20e3f635305085c65d142399078dd8105",
+    "passed": 0,
+    "failed": 3,
+    "skipped": 114,
+    "success": false,
+    "classification": "Retained bounded execution; no extra final execution credit"
+  },
+  {
+    "record": "author/corrected-red/corrected-red.json",
+    "sha256": "7fce60e8749fa3752610fd3ec56da5168dff3b472524bc304de5529e15c48804",
+    "passed": 0,
+    "failed": 3,
+    "skipped": 114,
+    "success": false,
+    "classification": "Retained bounded execution; no extra final execution credit"
+  },
+  {
+    "record": "author/corrected-red/final-driver-red.json",
+    "sha256": "0b6fe89e9bbf0d408331050a8382ecdb3cdbef0e8a323b1349301891459cdecb",
+    "passed": 0,
+    "failed": 3,
+    "skipped": 114,
+    "success": false,
+    "classification": "Retained bounded execution; no extra final execution credit"
+  },
+  {
+    "record": "author/corrected-red/release-red.json",
+    "sha256": "5eb630112c67dc51c85132278a2b21175dc74d9ec39419f34a060821ef8af2a0",
+    "passed": 0,
+    "failed": 3,
+    "skipped": 114,
+    "success": false,
+    "classification": "Final-driver restored exact1f: three semantic failures,114 explicitly unselected"
+  },
+  {
+    "record": "author/faults/heading-body-leading/result.json",
+    "sha256": "c4ae87d1ba7e49846c409f0009e0c55df6d02712158ea303865b90b9da982351",
+    "passed": 0,
+    "failed": 1,
+    "skipped": 116,
+    "success": false,
+    "classification": "One selected actual-source helper fault, one registered semantic failure,116 explicitly unselected; no setup/crash credit"
+  },
+  {
+    "record": "author/faults/inline-block-reserve/result.json",
+    "sha256": "10ea05eefcaec9583db33a27f6489ab3f3a8cf18af562c4b473338684b3b35bb",
+    "passed": 0,
+    "failed": 1,
+    "skipped": 116,
+    "success": false,
+    "classification": "One selected actual-source helper fault, one registered semantic failure,116 explicitly unselected; no setup/crash credit"
+  },
+  {
+    "record": "author/faults/stale-block-reference/result.json",
+    "sha256": "b54dc87cfa7d36a8b123ac59fe3164e9d92ff44af7255dd3b0151c1ce3384b5c",
+    "passed": 0,
+    "failed": 1,
+    "skipped": 116,
+    "success": false,
+    "classification": "One selected actual-source helper fault, one registered semantic failure,116 explicitly unselected; no setup/crash credit"
+  },
+  {
+    "record": "author/faults/stale-flow-leading/result.json",
+    "sha256": "cdd0cd749851831821172210f62eb5b656736fe7f88c79f80914bfdef1684944",
+    "passed": 0,
+    "failed": 1,
+    "skipped": 116,
+    "success": false,
+    "classification": "One selected actual-source helper fault, one registered semantic failure,116 explicitly unselected; no setup/crash credit"
+  },
+  {
+    "record": "author/final-driver-green.json",
+    "sha256": "6d51e50658273378d97d24204747f92f5e52b420ea8ad9113b448b14fceab966",
+    "passed": 117,
+    "failed": 0,
+    "skipped": 0,
+    "success": true,
+    "classification": "Retained bounded execution; no extra final execution credit"
+  },
+  {
+    "record": "author/green-final.json",
+    "sha256": "91c6d0c2cac1305c1dc91b8154f46dd79e10ba9a2de4df05eccbbf502826ae07",
+    "passed": 108,
+    "failed": 9,
+    "skipped": 0,
+    "success": false,
+    "classification": "Still RED 108 pass / 9 fail despite filename. Invalid marker sensing and unresolved intermediate framework determinism report; not product RED or fault kills."
+  },
+  {
+    "record": "author/green.json",
+    "sha256": "d9cab5bd296d2fb0b88061c317ec695363d889bf59beb53142b5ecf68a0fe6ec",
+    "passed": 109,
+    "failed": 8,
+    "skipped": 0,
+    "success": false,
+    "classification": "Retained bounded execution; no extra final execution credit"
+  },
+  {
+    "record": "author/native-override-probe.json",
+    "sha256": "06e27ebaf74548b8d6c6c665cc2143faad694309bbc7edfdae1e179b7aaf6fb1",
+    "passed": 2,
+    "failed": 1,
+    "skipped": 114,
+    "success": false,
+    "classification": "Retained bounded execution; no extra final execution credit"
+  },
+  {
+    "record": "author/neighbor-179.json",
+    "sha256": "db219453c7df4922b7920f0a07e26fe7a02e02f799cfff11db36cf876bb51779",
+    "passed": 179,
+    "failed": 0,
+    "skipped": 0,
+    "success": true,
+    "classification": "Retained bounded execution; no extra final execution credit"
+  },
+  {
+    "record": "author/receiving/receiving-final.json",
+    "sha256": "1c52fd1f4b8656ef8a20acebc1557633c8f5e5dbf21a98f96c246128c8093772",
+    "passed": 117,
+    "failed": 0,
+    "skipped": 0,
+    "success": true,
+    "classification": "Final separate maintained-relative-path registered 117/117"
+  },
+  {
+    "record": "author/red.json",
+    "sha256": "1d117ef1ff0a093a40056ebc5031eb61d6553f71e3b4fe3179af88028a9a6c0c",
+    "passed": 50,
+    "failed": 67,
+    "skipped": 0,
+    "success": false,
+    "classification": "Initial invalid checkpoint API: law labels used as checkpoints and [object Object] differences. Diagnostic only; no registered checkpoint or fault-kill credit."
+  },
+  {
+    "record": "author/release-green.json",
+    "sha256": "b013eb6426f12b3c0821ff6a3e9f411d61c7fa7a4cf691d62338b74f1ea096fc",
+    "passed": 117,
+    "failed": 0,
+    "skipped": 0,
+    "success": true,
+    "classification": "Final frozen-source registered 117/117"
+  },
+  {
+    "record": "author/sensor-ordinary.json",
+    "sha256": "59209ae314240dc556c90cb411c6693ac9b7f50512511ad343dd72692b285ae3",
+    "passed": 3,
+    "failed": 0,
+    "skipped": 114,
+    "success": true,
+    "classification": "Retained bounded execution; no extra final execution credit"
+  },
+  {
+    "record": "author/sensor-ordinary2.json",
+    "sha256": "20e426f8f6ff075d8efac07989a42708b223ae9b1adb8f039de65aefaaf7655b",
+    "passed": 3,
+    "failed": 0,
+    "skipped": 114,
+    "success": true,
+    "classification": "Retained bounded execution; no extra final execution credit"
+  },
+  {
+    "record": "author/setup-browser-sandbox.json",
+    "sha256": "c8344cf530b5f34201173b34d8a9a571161a9497f5403999bd41d740b84128b7",
+    "passed": 0,
+    "failed": 117,
+    "skipped": 0,
+    "success": false,
+    "classification": "Retained bounded execution; no extra final execution credit"
+  },
+  {
+    "record": "author/unmarked-explicit-probe.json",
+    "sha256": "e2202b5a68004b406403f5879eaf522dff82d4efb0a04951bfd15e978d6117ce",
+    "passed": 0,
+    "failed": 3,
+    "skipped": 114,
+    "success": false,
+    "classification": "Retained bounded execution; no extra final execution credit"
+  },
+  {
+    "record": "author/unmarked-explicit2.json",
+    "sha256": "2b30ed1ac4bfa9c9acb1f5d74d17384dd30c79a47c6e76372ea936ea0b23e5da",
+    "passed": 3,
+    "failed": 0,
+    "skipped": 114,
+    "success": true,
+    "classification": "Retained bounded execution; no extra final execution credit"
+  },
+  {
+    "record": "author/white-space-probe.json",
+    "sha256": "4b413568a4760fc5b9b5ffde6227f3ed667865d40bb277c93bbdac3bd955b96c",
+    "passed": 1,
+    "failed": 2,
+    "skipped": 114,
+    "success": false,
+    "classification": "Retained bounded execution; no extra final execution credit"
+  }
+]

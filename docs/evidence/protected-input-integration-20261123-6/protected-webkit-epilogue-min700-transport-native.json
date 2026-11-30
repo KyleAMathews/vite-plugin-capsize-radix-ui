@@ -1,0 +1,90 @@
+{
+  "roi": {
+    "left": 12,
+    "right": 73,
+    "top": 27,
+    "bottom": 52,
+    "width": 61,
+    "height": 25
+  },
+  "legacy": {
+    "actualMass": 404.65882352941156,
+    "referenceMass": 414.67450980392147,
+    "missingMass": 10.015686274509676,
+    "extraMass": 0,
+    "actualCount": 362,
+    "referenceCount": 370,
+    "actualTop": 33,
+    "actualBottom": 49,
+    "referenceTop": 30,
+    "referenceBottom": 49,
+    "missing": 5,
+    "extra": 0
+  },
+  "milliseconds": 17,
+  "results": [
+    {
+      "name": "measured-native",
+      "actualMass": 404.6588235294118,
+      "referenceMass": 414.6745098039216,
+      "matchedMass": 404.6588235294118,
+      "missingPercent": 2.4153127423351175,
+      "extraPercent": 0,
+      "massRatio": 0.9758468725766488
+    },
+    {
+      "name": "identical-reference",
+      "actualMass": 414.6745098039216,
+      "referenceMass": 414.6745098039216,
+      "matchedMass": 414.6745098039216,
+      "missingPercent": 0,
+      "extraPercent": 0,
+      "massRatio": 1
+    },
+    {
+      "name": "reference-shift-1px",
+      "actualMass": 414.6745098039216,
+      "referenceMass": 414.6745098039216,
+      "matchedMass": 414.6745098039216,
+      "missingPercent": 0,
+      "extraPercent": 0,
+      "massRatio": 1
+    },
+    {
+      "name": "reference-shift-2px",
+      "actualMass": 414.6745098039216,
+      "referenceMass": 414.6745098039216,
+      "matchedMass": 379.8588235294118,
+      "missingPercent": 8.395907018970702,
+      "extraPercent": 8.395907018970702,
+      "massRatio": 1
+    },
+    {
+      "name": "crop-3-top-ink-rows",
+      "actualMass": 386.2627450980392,
+      "referenceMass": 414.6745098039216,
+      "matchedMass": 386.2627450980392,
+      "missingPercent": 6.851582152786972,
+      "extraPercent": 0,
+      "massRatio": 0.9314841784721303
+    },
+    {
+      "name": "crop-3-bottom-ink-rows",
+      "actualMass": 351.75686274509803,
+      "referenceMass": 414.6745098039216,
+      "matchedMass": 351.75686274509803,
+      "missingPercent": 15.172779028200715,
+      "extraPercent": 0,
+      "massRatio": 0.8482722097179929
+    },
+    {
+      "name": "remove-heaviest-interior-row",
+      "actualMass": 365.38039215686274,
+      "referenceMass": 414.6745098039216,
+      "matchedMass": 365.38039215686274,
+      "missingPercent": 11.887424107733919,
+      "extraPercent": 0,
+      "massRatio": 0.8811257589226608
+    }
+  ]
+}

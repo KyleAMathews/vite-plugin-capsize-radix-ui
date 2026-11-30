@@ -1,0 +1,50 @@
+[
+  {
+    "id": "reject-bidi-selector",
+    "source": "oracles/browser-launch.ts",
+    "find": ": engine === `firefox` && channel === `moz-firefox`",
+    "replace": ": false",
+    "intent": "Reintroduce selector rejection for every stock Firefox BiDi request.",
+    "author": "night_firefox_acquisition (self-generated after oracle inspection)"
+  },
+  {
+    "id": "reject-bidi-exact-path",
+    "source": "oracles/browser-launch.ts",
+    "find": "if (executablePath && channel && engine === `chromium`)",
+    "replace": "if (executablePath && channel)",
+    "intent": "Reintroduce the erroneous product/path conflict for Firefox BiDi.",
+    "author": "night_firefox_acquisition (self-generated after oracle inspection)"
+  },
+  {
+    "id": "drop-exact-path",
+    "source": "oracles/browser-launch.ts",
+    "find": "...(executablePath ? { executablePath } : {}),",
+    "replace": "/* deliberately omitted */",
+    "intent": "Drop the requested executable while retaining all other options.",
+    "author": "night_firefox_acquisition (self-generated after oracle inspection)"
+  },
+  {
+    "id": "drop-bidi-transport",
+    "source": "oracles/browser-launch.ts",
+    "find": "...(channel ? { channel } : {}),",
+    "replace": "/* deliberately omitted */",
+    "intent": "Drop the explicit BiDi selector at the launch handoff.",
+    "author": "night_firefox_acquisition (self-generated after oracle inspection)"
+  },
+  {
+    "id": "substitute-launch-engine",
+    "source": "oracles/browser-launch.ts",
+    "find": "return { chromium, firefox, webkit }[engine].launch(options)",
+    "replace": "return chromium.launch(options)",
+    "intent": "Launch Chromium for a Firefox or WebKit request.",
+    "author": "night_firefox_acquisition (self-generated after oracle inspection)"
+  },
+  {
+    "id": "allow-bidi-wrong-engine",
+    "source": "oracles/browser-launch.ts",
+    "find": ": engine === `firefox` && channel === `moz-firefox`",
+    "replace": ": channel === `moz-firefox`",
+    "intent": "Accept the Firefox BiDi selector for WebKit.",
+    "author": "night_firefox_acquisition (self-generated after oracle inspection)"
+  }
+]

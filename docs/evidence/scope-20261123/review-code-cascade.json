@@ -1,0 +1,100 @@
+[
+  {
+    "kind": "flat",
+    "chain": [
+      {
+        "tag": "SPAN",
+        "classes": "",
+        "fontSize": "10.1092px",
+        "adjust": "cap-height 0.727539",
+        "font": "source-code-pro",
+        "weight": "300",
+        "normal": "15.0668px",
+        "light": "15.0668px",
+        "width": 6.609375
+      },
+      {
+        "tag": "SPAN",
+        "classes": "rt-Text rt-r-size-7 rt-r-weight-light",
+        "fontSize": "10.1092px",
+        "adjust": "cap-height 0.727539",
+        "font": "source-code-pro",
+        "weight": "300",
+        "normal": "15.0668px",
+        "light": "15.0668px",
+        "width": 6.609375
+      },
+      {
+        "tag": "CODE",
+        "classes": "",
+        "fontSize": "10.1092px",
+        "adjust": "none",
+        "font": "source-code-pro",
+        "weight": "400",
+        "normal": "12.4007px",
+        "light": "12.5557px",
+        "width": 6.609375
+      },
+      {
+        "tag": "PRE",
+        "classes": "",
+        "fontSize": "10.1092px",
+        "adjust": "none",
+        "font": "source-code-pro",
+        "weight": "400",
+        "normal": "12.4007px",
+        "light": "12.5557px",
+        "width": 1264
+      }
+    ]
+  },
+  {
+    "kind": "scoped",
+    "chain": [
+      {
+        "tag": "SPAN",
+        "classes": "",
+        "fontSize": "10.1092px",
+        "adjust": "cap-height 0.727539",
+        "font": "source-code-pro",
+        "weight": "300",
+        "normal": "15.0668px",
+        "light": "15.0668px",
+        "width": 6.609375
+      },
+      {
+        "tag": "SPAN",
+        "classes": "rt-Text rt-r-size-7 rt-r-weight-light",
+        "fontSize": "10.1092px",
+        "adjust": "cap-height 0.727539",
+        "font": "source-code-pro",
+        "weight": "300",
+        "normal": "15.0668px",
+        "light": "15.0668px",
+        "width": 6.609375
+      },
+      {
+        "tag": "CODE",
+        "classes": "",
+        "fontSize": "10.1092px",
+        "adjust": "none",
+        "font": "source-code-pro",
+        "weight": "400",
+        "normal": "12.4007px",
+        "light": "12.5557px",
+        "width": 6.609375
+      },
+      {
+        "tag": "PRE",
+        "classes": "",
+        "fontSize": "10.1092px",
+        "adjust": "none",
+        "font": "source-code-pro",
+        "weight": "400",
+        "normal": "12.4007px",
+        "light": "12.5557px",
+        "width": 1264
+      }
+    ]
+  }
+]

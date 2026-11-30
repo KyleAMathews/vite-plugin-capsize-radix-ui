@@ -1,0 +1,11 @@
+{
+  "scopeRules": [
+    "@property --outer-registered { syntax: \"<length>\"; inherits: true; initial-value: 0px; }",
+    "@scope (.root) to ([data-typography-scope]) {\n  @property --scope-registered { syntax: \"<length>\"; inherits: true; initial-value: 0px; }\n  :scope { font-size: 20px; --outer-registered: 1em; --scope-registered: 1em; }\n  :scope .child { font-size: 10px; width: var(--scope-registered); height: var(--outer-registered); }\n}"
+  ],
+  "rootScoped": "20px",
+  "childScoped": "20px",
+  "childOuter": "20px",
+  "width": "20px",
+  "height": "20px"
+}

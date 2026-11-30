@@ -1,0 +1,457 @@
+{
+  "kind": "CSS-analysis-diagnostic-evidence",
+  "archiveSHA256": "ad75acd616078655e3cedf526bcf32c7acf1f42ea45343e681b224271b27f451",
+  "members": [
+    {
+      "path": "README.md",
+      "bytes": 6166,
+      "sha256": "130f83f25dfb10203a730047cba978918b6b443b4f45cf57c4fb648d1115eb08"
+    },
+    {
+      "path": "analysis-tools/package.json",
+      "bytes": 147,
+      "sha256": "636e77d2e8740d2eb6f0151232ffd612fbc71f5ec952254f302bd24ab9eace94"
+    },
+    {
+      "path": "audit.log",
+      "bytes": 1321,
+      "sha256": "8571bbc56fda7faf55820db68f507dbf27d9941dd6b154031554ebbb053ef0e6"
+    },
+    {
+      "path": "audit.mjs",
+      "bytes": 7492,
+      "sha256": "2a303f51cd6406f7248a2f6468e0e071c2daf3f514c292fb88d91bc100702d3f"
+    },
+    {
+      "path": "independent-postfix-check.cjs",
+      "bytes": 6047,
+      "sha256": "9badea2208a8171a1c179fc4d67de175d16c61b11bea854a1016bdff18bfaa3f"
+    },
+    {
+      "path": "independent-postfix-check.json",
+      "bytes": 12917,
+      "sha256": "361cf64c4b5ae5c9f897784e642c0b498e382d224a24bb68cbd206ee03dfd04c"
+    },
+    {
+      "path": "independent-postfix-check.log",
+      "bytes": 3431,
+      "sha256": "ed99e3ada5269c79734451b7553e36661a28af827f4811f8b879107049d157ec"
+    },
+    {
+      "path": "independent-review-initial.md",
+      "bytes": 12743,
+      "sha256": "a094d2c2ce3ebfa05e43c2c8275927c8fd792fb9db833baaa07eb52b2629bfa0"
+    },
+    {
+      "path": "independent-review.cjs",
+      "bytes": 7868,
+      "sha256": "eab017db3082eea80f012acef0833ed8b5e875a2b9ce0162c23938b4f8b11722"
+    },
+    {
+      "path": "independent-review.json",
+      "bytes": 14921,
+      "sha256": "80d69798ed040d8e2de3d745c75f26856b9e2dfb3fdc390dfdc94b81a1416b9c"
+    },
+    {
+      "path": "independent-review.log",
+      "bytes": 2788,
+      "sha256": "0ec4088d00b3863b8836f90799c82ce578d81b291d656285650ce0aac0a1680c"
+    },
+    {
+      "path": "independent-review.md",
+      "bytes": 15487,
+      "sha256": "3caeca88eab4c371791411d4389bde626fe9b6738d98a6292b2484d9f520972b"
+    },
+    {
+      "path": "lightning-install.log",
+      "bytes": 24,
+      "sha256": "c59541a7d8bfc9987c0aa47adf2cdd2858be8b66de5abc0331d5a6484ae63ab6"
+    },
+    {
+      "path": "postfix-audit.log",
+      "bytes": 1326,
+      "sha256": "fc88cf736433db4d36d93b20cd15fa5aee20c5afd7458c38ca17ff693a881c5d"
+    },
+    {
+      "path": "postfix-results/base-ui-3.cssnano-default.css",
+      "bytes": 440315,
+      "sha256": "183e6e9492088b2225b62b9ffeed38ebb4ae8e10b57d2cbebe62706b15e0922c"
+    },
+    {
+      "path": "postfix-results/base-ui-3.csso-no-restructure.css",
+      "bytes": 450234,
+      "sha256": "bf771d843a762184d0d1f04420cf11cc066f2bdd0356b5183c1bf685539de0a6"
+    },
+    {
+      "path": "postfix-results/base-ui-3.csso-restructure.css",
+      "bytes": 263291,
+      "sha256": "d1d51215225b060f1235cde15e44fded50f85f863fa8d819376e73e7e3d02b5a"
+    },
+    {
+      "path": "postfix-results/base-ui-3.esbuild.css",
+      "bytes": 455719,
+      "sha256": "e01eb66f058af23765f0226519954b5138253a11a216e2d47fe42af9e68e8e81"
+    },
+    {
+      "path": "postfix-results/base-ui-3.lightningcss.css",
+      "bytes": 424982,
+      "sha256": "3de6a4c69d91cf14d25dc0aa5404f8f3894b6dec4873efe37b7841afaa8399d3"
+    },
+    {
+      "path": "postfix-results/base-ui-3.metrics.json",
+      "bytes": 16255,
+      "sha256": "e17ab345acb8eb5cd3f1bd80305b76f748798fb61a658cd217b93d1f7c2aaf39"
+    },
+    {
+      "path": "postfix-results/base-ui-3.wallace.json",
+      "bytes": 147572,
+      "sha256": "e68a85eca483c108dafefd4ef8532d8b0409ad255779535327a2bc7f7d9c7360"
+    },
+    {
+      "path": "postfix-results/mui-3-core.cssnano-default.css",
+      "bytes": 439116,
+      "sha256": "47f77d13da354364663412c92adf93e2c2129ab6a641165f40bb8b759f6a2ceb"
+    },
+    {
+      "path": "postfix-results/mui-3-core.csso-no-restructure.css",
+      "bytes": 449034,
+      "sha256": "5ea718fa1471cfc9af3fa07cbcd46211f83c66827dde89ff2f87ee03ea8f689e"
+    },
+    {
+      "path": "postfix-results/mui-3-core.csso-restructure.css",
+      "bytes": 262104,
+      "sha256": "00ca5ac0a531cc58862087b89f7e36d9ca9b040d88dcc45b845f7d1a24dd4d3a"
+    },
+    {
+      "path": "postfix-results/mui-3-core.esbuild.css",
+      "bytes": 454489,
+      "sha256": "f78a0e5c9a54dfb3839f8e8b0e630544e32c1e57e91bd2732b3021556a9ee338"
+    },
+    {
+      "path": "postfix-results/mui-3-core.lightningcss.css",
+      "bytes": 423795,
+      "sha256": "c9e6606accf6c1bf447cb6042edf358b37e918a0fca02345030b7f5171d1999f"
+    },
+    {
+      "path": "postfix-results/mui-3-core.metrics.json",
+      "bytes": 16056,
+      "sha256": "aa81d43b05d177f9da3d8a4c9315b1739443d2b4367c75f834c6df87eda1c47e"
+    },
+    {
+      "path": "postfix-results/mui-3-core.wallace.json",
+      "bytes": 144124,
+      "sha256": "011104343e2e2e63e5ef905d2559f7d3d0ffef50093158c6df0fcb60e0cc061a"
+    },
+    {
+      "path": "postfix-results/mui-3-native.cssnano-default.css",
+      "bytes": 4930716,
+      "sha256": "d50f59c4264ad4e698e5363d686d8b9e2cd9c1c880d51f802d1c99b0b8070cf0"
+    },
+    {
+      "path": "postfix-results/mui-3-native.csso-no-restructure.css",
+      "bytes": 2410602,
+      "sha256": "8397a89f3dcb629aada6d95c217d024a35fb70ed00efa9e4474bba5b41efe537"
+    },
+    {
+      "path": "postfix-results/mui-3-native.csso-restructure.css",
+      "bytes": 1865901,
+      "sha256": "42c92bb1862b50ad90bfd32dc2adc4d142d142949531d3e2fdf975413491744e"
+    },
+    {
+      "path": "postfix-results/mui-3-native.esbuild.css",
+      "bytes": 5057412,
+      "sha256": "c8c1df8df0259cc35b241dd9137c68d731bd8876a115191b5b0a90a5dd3842ff"
+    },
+    {
+      "path": "postfix-results/mui-3-native.lightningcss.css",
+      "bytes": 4961001,
+      "sha256": "6a2b28685eb42f1fa2002ecd4df3723feff9e46abb4903c401929287dd824530"
+    },
+    {
+      "path": "postfix-results/mui-3-native.metrics.json",
+      "bytes": 16460,
+      "sha256": "a1fde9b3918b5e5bee8575b6569e5a4daf4028b98f1a272b7f9be5fb2feec86e"
+    },
+    {
+      "path": "postfix-results/mui-3-native.wallace.json",
+      "bytes": 1008259,
+      "sha256": "f7313550441297aebf5cd8b177ae5f8481484c0717156741ec8342e9bcd81b54"
+    },
+    {
+      "path": "postfix-results/radix-3.cssnano-default.css",
+      "bytes": 849558,
+      "sha256": "0d886160deeb44ba14aa69ade671ca8997f3592abe86e13f02d887ba864ac433"
+    },
+    {
+      "path": "postfix-results/radix-3.csso-no-restructure.css",
+      "bytes": 872507,
+      "sha256": "ddb33da995773fb07bfdbfd7cfdc3d8dacfe9317c7dc62921ed8e622af606d2c"
+    },
+    {
+      "path": "postfix-results/radix-3.csso-restructure.css",
+      "bytes": 619193,
+      "sha256": "8477f1a1429303db224bbb852ecfcf3bc410e8c81f2c12846a39143124f4f334"
+    },
+    {
+      "path": "postfix-results/radix-3.esbuild.css",
+      "bytes": 882633,
+      "sha256": "9742a3a8838fd8324f31831f5aa71cac903553c549be40c330e35afb7646a0e4"
+    },
+    {
+      "path": "postfix-results/radix-3.lightningcss.css",
+      "bytes": 819226,
+      "sha256": "186ef60a7a874f221ecedfb4e382d7ac932e4ae2678eda29110e3a0beb6645f7"
+    },
+    {
+      "path": "postfix-results/radix-3.metrics.json",
+      "bytes": 19693,
+      "sha256": "8e42f2aa47b940ce7756dd0d07ab48010b42c18747e61ce345855bbf1754f42a"
+    },
+    {
+      "path": "postfix-results/radix-3.wallace.json",
+      "bytes": 238235,
+      "sha256": "ddbcdd72748461c13f5b7f8f21267b0684c9b730d77173bc761aa53e0aba5305"
+    },
+    {
+      "path": "postfix-results/report.json",
+      "bytes": 34149,
+      "sha256": "eb7d32c3b1efe8a4f4e8acda78a636263e7a6f281cb71480e321c151de507e09"
+    },
+    {
+      "path": "postfix-results/shadcn-3.cssnano-default.css",
+      "bytes": 701536,
+      "sha256": "04718c7fd84fec7f5517ff0eeba775f19eaa24c4014aec51adfdefdd69b0baeb"
+    },
+    {
+      "path": "postfix-results/shadcn-3.csso-no-restructure.css",
+      "bytes": 717526,
+      "sha256": "3645d47c52f0c46c7f3ce118c0048277add2e23a56fda3b70aae845f535bf225"
+    },
+    {
+      "path": "postfix-results/shadcn-3.csso-restructure.css",
+      "bytes": 511201,
+      "sha256": "dadf40e12f198ac056f738009525521e5ca7546692dfb4989f7c2627f81b4249"
+    },
+    {
+      "path": "postfix-results/shadcn-3.esbuild.css",
+      "bytes": 726518,
+      "sha256": "8bae8e3174a7c6f7ad24fc700ede683524b716de1a3d934e5a6e76ddf76063c7"
+    },
+    {
+      "path": "postfix-results/shadcn-3.lightningcss.css",
+      "bytes": 691162,
+      "sha256": "200a08523a5631667498cc4f7815ab23f1a69b8d95c4a8eef9c9a51493f8025c"
+    },
+    {
+      "path": "postfix-results/shadcn-3.metrics.json",
+      "bytes": 17297,
+      "sha256": "65b17174ccc6b73cffdb6be35c0ea5971e0055caefe44c1d69608cce921617e6"
+    },
+    {
+      "path": "postfix-results/shadcn-3.wallace.json",
+      "bytes": 228730,
+      "sha256": "f0709e6049527c9f2a4806be8a04ebc9e574521016a1a583c62c0c6d22e5c062"
+    },
+    {
+      "path": "results/base-ui-3.cssnano-default.css",
+      "bytes": 440315,
+      "sha256": "183e6e9492088b2225b62b9ffeed38ebb4ae8e10b57d2cbebe62706b15e0922c"
+    },
+    {
+      "path": "results/base-ui-3.csso-no-restructure.css",
+      "bytes": 450234,
+      "sha256": "bf771d843a762184d0d1f04420cf11cc066f2bdd0356b5183c1bf685539de0a6"
+    },
+    {
+      "path": "results/base-ui-3.csso-restructure.css",
+      "bytes": 263291,
+      "sha256": "d1d51215225b060f1235cde15e44fded50f85f863fa8d819376e73e7e3d02b5a"
+    },
+    {
+      "path": "results/base-ui-3.esbuild.css",
+      "bytes": 455719,
+      "sha256": "e01eb66f058af23765f0226519954b5138253a11a216e2d47fe42af9e68e8e81"
+    },
+    {
+      "path": "results/base-ui-3.lightningcss.css",
+      "bytes": 424982,
+      "sha256": "3de6a4c69d91cf14d25dc0aa5404f8f3894b6dec4873efe37b7841afaa8399d3"
+    },
+    {
+      "path": "results/base-ui-3.metrics.json",
+      "bytes": 16255,
+      "sha256": "e17ab345acb8eb5cd3f1bd80305b76f748798fb61a658cd217b93d1f7c2aaf39"
+    },
+    {
+      "path": "results/base-ui-3.wallace.json",
+      "bytes": 147571,
+      "sha256": "70c2921400f065e07caae4df522ca286ee7fd46c527800d4379694fdaa735fe7"
+    },
+    {
+      "path": "results/mui-3-core.cssnano-default.css",
+      "bytes": 439116,
+      "sha256": "47f77d13da354364663412c92adf93e2c2129ab6a641165f40bb8b759f6a2ceb"
+    },
+    {
+      "path": "results/mui-3-core.csso-no-restructure.css",
+      "bytes": 449034,
+      "sha256": "5ea718fa1471cfc9af3fa07cbcd46211f83c66827dde89ff2f87ee03ea8f689e"
+    },
+    {
+      "path": "results/mui-3-core.csso-restructure.css",
+      "bytes": 262104,
+      "sha256": "00ca5ac0a531cc58862087b89f7e36d9ca9b040d88dcc45b845f7d1a24dd4d3a"
+    },
+    {
+      "path": "results/mui-3-core.esbuild.css",
+      "bytes": 454489,
+      "sha256": "f78a0e5c9a54dfb3839f8e8b0e630544e32c1e57e91bd2732b3021556a9ee338"
+    },
+    {
+      "path": "results/mui-3-core.lightningcss.css",
+      "bytes": 423795,
+      "sha256": "c9e6606accf6c1bf447cb6042edf358b37e918a0fca02345030b7f5171d1999f"
+    },
+    {
+      "path": "results/mui-3-core.metrics.json",
+      "bytes": 16056,
+      "sha256": "aa81d43b05d177f9da3d8a4c9315b1739443d2b4367c75f834c6df87eda1c47e"
+    },
+    {
+      "path": "results/mui-3-core.wallace.json",
+      "bytes": 144124,
+      "sha256": "011104343e2e2e63e5ef905d2559f7d3d0ffef50093158c6df0fcb60e0cc061a"
+    },
+    {
+      "path": "results/mui-3-native.cssnano-default.css",
+      "bytes": 4930716,
+      "sha256": "d50f59c4264ad4e698e5363d686d8b9e2cd9c1c880d51f802d1c99b0b8070cf0"
+    },
+    {
+      "path": "results/mui-3-native.csso-no-restructure.css",
+      "bytes": 2410602,
+      "sha256": "8397a89f3dcb629aada6d95c217d024a35fb70ed00efa9e4474bba5b41efe537"
+    },
+    {
+      "path": "results/mui-3-native.csso-restructure.css",
+      "bytes": 1865901,
+      "sha256": "42c92bb1862b50ad90bfd32dc2adc4d142d142949531d3e2fdf975413491744e"
+    },
+    {
+      "path": "results/mui-3-native.esbuild.css",
+      "bytes": 5057412,
+      "sha256": "c8c1df8df0259cc35b241dd9137c68d731bd8876a115191b5b0a90a5dd3842ff"
+    },
+    {
+      "path": "results/mui-3-native.lightningcss.css",
+      "bytes": 4961001,
+      "sha256": "6a2b28685eb42f1fa2002ecd4df3723feff9e46abb4903c401929287dd824530"
+    },
+    {
+      "path": "results/mui-3-native.metrics.json",
+      "bytes": 16460,
+      "sha256": "a1fde9b3918b5e5bee8575b6569e5a4daf4028b98f1a272b7f9be5fb2feec86e"
+    },
+    {
+      "path": "results/mui-3-native.wallace.json",
+      "bytes": 1008258,
+      "sha256": "688272574738f8403fb38ba44645a24336755b89bc6f3ddf376d8c294ab877b2"
+    },
+    {
+      "path": "results/radix-3.cssnano-default.css",
+      "bytes": 849558,
+      "sha256": "0d886160deeb44ba14aa69ade671ca8997f3592abe86e13f02d887ba864ac433"
+    },
+    {
+      "path": "results/radix-3.csso-no-restructure.css",
+      "bytes": 872507,
+      "sha256": "ddb33da995773fb07bfdbfd7cfdc3d8dacfe9317c7dc62921ed8e622af606d2c"
+    },
+    {
+      "path": "results/radix-3.csso-restructure.css",
+      "bytes": 619193,
+      "sha256": "8477f1a1429303db224bbb852ecfcf3bc410e8c81f2c12846a39143124f4f334"
+    },
+    {
+      "path": "results/radix-3.esbuild.css",
+      "bytes": 882633,
+      "sha256": "9742a3a8838fd8324f31831f5aa71cac903553c549be40c330e35afb7646a0e4"
+    },
+    {
+      "path": "results/radix-3.lightningcss.css",
+      "bytes": 819226,
+      "sha256": "186ef60a7a874f221ecedfb4e382d7ac932e4ae2678eda29110e3a0beb6645f7"
+    },
+    {
+      "path": "results/radix-3.metrics.json",
+      "bytes": 19693,
+      "sha256": "8e42f2aa47b940ce7756dd0d07ab48010b42c18747e61ce345855bbf1754f42a"
+    },
+    {
+      "path": "results/radix-3.wallace.json",
+      "bytes": 238235,
+      "sha256": "665d2364031e8e54e4fac7c557c82b44a11facbf5e1bf2bc303b989d1c69f3ed"
+    },
+    {
+      "path": "results/report.json",
+      "bytes": 53067,
+      "sha256": "4ba1f3f80818cc01529fe5e8501a81faf23eede60a36dd293b27ab837e66b7d4"
+    },
+    {
+      "path": "results/shadcn-3.cssnano-default.css",
+      "bytes": 701419,
+      "sha256": "b9da5da2bc34e82ac329f8ecb8c43e24bcd7d4913e4528d1d445211e0d975fe4"
+    },
+    {
+      "path": "results/shadcn-3.csso-no-restructure.css",
+      "bytes": 682500,
+      "sha256": "020db062d1beb045028bfd9875b69dcb4b5f498da12973f0d84b6a90e035147d"
+    },
+    {
+      "path": "results/shadcn-3.csso-restructure.css",
+      "bytes": 476175,
+      "sha256": "fec9c4d536832bbe9e0dd613111e0e058809858db295098ace7f7ab9c0d5e086"
+    },
+    {
+      "path": "results/shadcn-3.esbuild.css",
+      "bytes": 726440,
+      "sha256": "c65e39ea05cecc79b5885ab27baf9520451ea8e7fa86ffcac02f9dc92a40dec4"
+    },
+    {
+      "path": "results/shadcn-3.lightningcss.css",
+      "bytes": 658923,
+      "sha256": "04217f4914bcb184cedb917b8c56c2bf51dcb1209d7ebc4ce7e0e1820c5f66df"
+    },
+    {
+      "path": "results/shadcn-3.metrics.json",
+      "bytes": 17297,
+      "sha256": "22e6a73f6367427096d151f92433499fc02a2bd9f4ef385f4fffac607cd09e25"
+    },
+    {
+      "path": "results/shadcn-3.wallace.json",
+      "bytes": 228730,
+      "sha256": "fcb28f86b178ee23ed1b103f9542fc2f0da97a5c33232d3589f94ad46267dbe3"
+    },
+    {
+      "path": "syntax-probe.cjs",
+      "bytes": 2349,
+      "sha256": "9e88c1c74cfd78dea8fe4f21ca16a7aad841a2efef6108212cbc74dfee9f1afc"
+    },
+    {
+      "path": "syntax-probe.json",
+      "bytes": 8725,
+      "sha256": "f05c47ab56cb24c8bc1095bcba7a7b38d5a1c6a43062b077d8229a9dd67ce595"
+    },
+    {
+      "path": "syntax-probe.log",
+      "bytes": 3538,
+      "sha256": "1b3caf9431e517cb7a4b9b8647ede8ee7ade0ab36a2eee10eac289a5de1fc514"
+    },
+    {
+      "path": "tool-install.log",
+      "bytes": 25,
+      "sha256": "346d278dfc71f96332e08dfbf1629ea55f06daf1954b076fd5bb57171b44d5d0"
+    }
+  ],
+  "limits": "Diagnostic metrics/optimizer outputs, not rendering certificates or adopted CSS. Preserves pre-fix and post-fix inputs separately. Installed dependencies excluded; exact pinned tool manifest included."
+}

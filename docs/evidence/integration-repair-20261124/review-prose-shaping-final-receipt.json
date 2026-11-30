@@ -1,0 +1,326 @@
+{
+  "scope": "Final bounded utility/context model acceptance; no browser rerun. Earlier1735/0full4file run precedes smallguard/reach changes; final44/0utility and20/0control receipts are selected final-source evidence, not another fullcampaign.",
+  "sourceHashes": {
+    "oracles/code-font-inputs.ts": "e68eb35912ce7bbe3e01b02cb85eb8334ece80ddf746d7e56d5a2b7c2bcfa38a",
+    "oracles/source-text-observation.ts": "5e2e6978e6baa658c51586f82efaca15617ae7b6692d3fdb146762f710ec1957",
+    "oracles/integration-controls.oracle.test.ts": "7a7a5e16ebffe3c314e514a4ae855c543cb843fe85cdee069272900f1c0d0325",
+    "oracles/integration-control-geometry.ts": "4810ada4457fccb8e188b1890e2c1cd9b6047aa292a68630f3f4bd7d81f6c22c",
+    "oracles/apparent-size-model.ts": "c1ac98a90dc23da76b01982c1424e74c90baa3844d5471430708f8d7eb7587b0",
+    "src/typography/font-normalization.ts": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+    "src/typography/typography.ts": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+    "src/typography/mui.ts": "b11727b150444f335f4e34548ab1b3f5d1ae530afa71263511795cb7c66480d7",
+    "src/typography/radix.ts": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde",
+    "oracles/utility-integration.oracle.test.ts": "b920000ec7cc228ee5603b3350ab3abf8ea34322ca0592eb070abe8553de2362",
+    "oracles/utility-integration-fixture.tsx": "5c03e791c97fd814d15dd999e73e1cd5f07ac2f8c3dc677b4c5d3d84d1029478"
+  },
+  "sourceStableDuringProbe": true,
+  "allOldAnchorFieldsPreserved": true,
+  "utilityModelUnchanged": true,
+  "productSourceHashes": {
+    "src/typography/shadcn.ts": {
+      "expected": "89ae4f91939efaf50b14be48e8325ec0fefc26f4fcb3f87fa3bfe79ee7d0f42e",
+      "actual": "89ae4f91939efaf50b14be48e8325ec0fefc26f4fcb3f87fa3bfe79ee7d0f42e"
+    },
+    "src/typography/base-ui.ts": {
+      "expected": "44c6d94dd6ab1737abe8dcd2462ae4a49983c1061a2e82b8064851d0bbfa609d",
+      "actual": "44c6d94dd6ab1737abe8dcd2462ae4a49983c1061a2e82b8064851d0bbfa609d"
+    },
+    "src/typography/code-styles.ts": {
+      "expected": "6f70a513739ee595c3a897d9fe66b8a9b2fae1838edcb13f19e10dd1e9aee431",
+      "actual": "6f70a513739ee595c3a897d9fe66b8a9b2fae1838edcb13f19e10dd1e9aee431"
+    }
+  },
+  "allProductSourceHashesMatch": true,
+  "receipts": {
+    "utility-leading-repair/targeted-v2-results.json": {
+      "totals": {
+        "success": true,
+        "numPassedTests": 44,
+        "numFailedTests": 0,
+        "numPendingTests": 622
+      },
+      "selected": [
+        {
+          "name": "semantic-utility-role-fidelity fixed seed 20261123: native-sized emphasis",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity fixed seed 20261123: portal in descendant prose",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity fixed seed 20261123: measured native medium face",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity fixed seed 20261123: unmeasured native medium face",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity fixed seed 20261123: mixed fractional portal update",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity fixed seed 20261123: explicit control overrides",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity random seed: native-sized emphasis",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity random seed: portal in descendant prose",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity random seed: measured native medium face",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity random seed: unmeasured native medium face",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity random seed: mixed fractional portal update",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity random seed: explicit control overrides",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity calibration: supported prose shaping stays measured",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity calibration: input reference leading differs",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity calibration: input editor leading differs",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity calibration: input physical override leading differs",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity determinism: constructed history: native-sized emphasis",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity determinism: constructed history: portal in descendant prose",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity determinism: constructed history: measured native medium face",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity determinism: constructed history: unmeasured native medium face",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity determinism: constructed history: mixed fractional portal update",
+          "status": "passed"
+        },
+        {
+          "name": "semantic-utility-role-fidelity determinism: constructed history: explicit control overrides",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity fixed seed 20261123: native-sized emphasis",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity fixed seed 20261123: portal in descendant prose",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity fixed seed 20261123: measured native medium face",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity fixed seed 20261123: unmeasured native medium face",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity fixed seed 20261123: mixed fractional portal update",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity fixed seed 20261123: explicit control overrides",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity random seed: native-sized emphasis",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity random seed: portal in descendant prose",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity random seed: measured native medium face",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity random seed: unmeasured native medium face",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity random seed: mixed fractional portal update",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity random seed: explicit control overrides",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity calibration: supported prose shaping stays measured",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity calibration: input reference leading differs",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity calibration: input editor leading differs",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity calibration: input physical override leading differs",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity determinism: constructed history: native-sized emphasis",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity determinism: constructed history: portal in descendant prose",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity determinism: constructed history: measured native medium face",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity determinism: constructed history: unmeasured native medium face",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity determinism: constructed history: mixed fractional portal update",
+          "status": "passed"
+        },
+        {
+          "name": "shadcn-utility-role-fidelity determinism: constructed history: explicit control overrides",
+          "status": "passed"
+        }
+      ]
+    },
+    "shaping-repair/prose-compatible-targeted.json": {
+      "totals": {
+        "success": true,
+        "numPassedTests": 20,
+        "numFailedTests": 0,
+        "numPendingTests": 472
+      },
+      "selected": [
+        {
+          "name": "integration-control-reference-placement fixed seed 20261122: tracked exact source controls",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-reference-placement random seed: tracked exact source controls",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-reference-placement calibration: native control key duplicate",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-reference-placement calibration: native control key missing",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-reference-placement calibration: native control key unknown",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-reference-placement determinism: constructed history: tracked exact source controls",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-native-roles fixed seed 20261122: tracked exact source controls",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-native-roles random seed: tracked exact source controls",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-native-roles calibration: native control key duplicate",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-native-roles calibration: native control key missing",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-native-roles calibration: native control key unknown",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-native-roles determinism: constructed history: tracked exact source controls",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-lowercase-scale fixed seed 20261122: tracked exact source controls",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-lowercase-scale random seed: tracked exact source controls",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-lowercase-scale calibration: native control key duplicate",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-lowercase-scale calibration: native control key missing",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-lowercase-scale calibration: native control key unknown",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-lowercase-scale calibration: source shaping policy differs",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-lowercase-scale calibration: source shaping advance differs",
+          "status": "passed"
+        },
+        {
+          "name": "integration-control-lowercase-scale determinism: constructed history: tracked exact source controls",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "probeCounts": {
+    "positive": 48,
+    "unsupported": 28,
+    "missing": 28,
+    "checkerAlternatives": 6,
+    "checkerUnsupported": 7
+  },
+  "evidenceHashes": {
+    "utility-leading-repair/targeted-v2-results.json": "a52ee95b0be7b1b3faade2ad09b0f275ad194a2facc0eb7b3b8aa7e6707b22cf",
+    "shaping-repair/prose-compatible-targeted.json": "e4c8e5cecf22d98bb21605e63847c5109582254f510869bcd00d1b3f0278bbbd",
+    "review-prose-shaping-final-probe.json": "4e495f6b9b6b480709e8449a1d5e1641ded4956482d81c8829d1823b64e240f8",
+    "control-blink-harfbuzz-shaper.cc": "773388ef89af6e3c11266fc29b03dd4b0d8f943b9be89ef8ee1724c16651bd8a",
+    "control-blink-shaping-source.json": "eefb149bdabe5ec90640e8bdcc75261718ae759033ce9bbb7d8c2c5b2c3b60ee"
+  }
+}

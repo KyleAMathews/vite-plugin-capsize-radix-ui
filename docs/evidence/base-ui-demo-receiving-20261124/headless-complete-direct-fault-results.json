@@ -1,0 +1,65 @@
+{
+  "restoredHash": "831063e082f88594ac4c9b7b367eb755cd6f8a7a835bf1df98dc193e9a807400",
+  "faults": [
+    {
+      "id": "headless-raw-em",
+      "exit": 1,
+      "registeredLawKill": true,
+      "sourceHash": "801c90344cd60f484108b5bd2abadeb6ed04c10dfa97bf239a91761ddf6b47fa"
+    },
+    {
+      "id": "headless-base-reference",
+      "exit": 1,
+      "registeredLawKill": true,
+      "sourceHash": "f0a8ecddedb0b1ffe11aa7b212451758503f69a4710ca6df10645b93801d2186"
+    },
+    {
+      "id": "headless-base-code",
+      "exit": 1,
+      "registeredLawKill": true,
+      "sourceHash": "6b49216467aa37c9c896be8401cb46c13d5eded8dc106db95c623ec29ece4545"
+    },
+    {
+      "id": "headless-variant-offset",
+      "exit": 1,
+      "registeredLawKill": true,
+      "sourceHash": "b5861f43679e74783a64b6a49da55a24e24f0deb250f2e067b9de9f71ff53f63"
+    },
+    {
+      "id": "headless-ignore-step",
+      "exit": 1,
+      "registeredLawKill": true,
+      "sourceHash": "69842bd0667388435564b7f3b2789ffccaf0d2d27a5fe7cac51ba9698376b98d"
+    },
+    {
+      "id": "headless-no-top-reserve",
+      "exit": 1,
+      "registeredLawKill": true,
+      "sourceHash": "bdb4d20606f023b190a5d563ada0bcfede897f73a231f0d4476c01084eeb5827"
+    },
+    {
+      "id": "headless-explicit-weight-ratio",
+      "exit": 1,
+      "registeredLawKill": true,
+      "sourceHash": "1612eebd5a701c65f2f89238f4b353445b7a09bfd068a42a9172bade947793fa"
+    },
+    {
+      "id": "headless-heading-borrows-body-code",
+      "exit": 1,
+      "registeredLawKill": true,
+      "sourceHash": "54dd9687adda3118d42f94401115bba3ba037426358040cbb8391bb3e3471c9f"
+    },
+    {
+      "id": "headless-explicit-code-weight",
+      "exit": 1,
+      "registeredLawKill": true,
+      "sourceHash": "bbf00c2dee6b1c1a2820a5fd0cb9ef0142553cc55933fbc580a6ad28a86a80f6"
+    },
+    {
+      "id": "headless-explicit-italic-code-weight",
+      "exit": 1,
+      "registeredLawKill": true,
+      "sourceHash": "ec655fa0f6140e0be15dc2a05185e244691eaf4033f194ffe1886a7ed5cc7b83"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "file": "README.md",
+    "sha256": "b0edc4abcebe5b1f8352eacaeab7e80832adb5e9ed1764a50bbab994f468ba53"
+  },
+  {
+    "file": "portable-leaf-v2-chromium.json.gz",
+    "sha256": "4e3ba23c639de0f18fd768f7c8973f3dd2469d6e2cd31b86cc85be473532e2cd"
+  },
+  {
+    "file": "portable-leaf-v2-firefox.json.gz",
+    "sha256": "862905a992726634e6a606fa14cec2b66f4e4a8d357eb90c59cfef5322429e61"
+  },
+  {
+    "file": "portable-leaf-v2-webkit.json.gz",
+    "sha256": "dc860fc219b35b8aa66c6c4bb01901cf53c25089a8f070ff5fcbb86bed1255a2"
+  },
+  {
+    "file": "portable-leaf-v2.cjs",
+    "sha256": "8ce4c3455b8191ee341207bce488afaf8cf9a7b831e11c691b039553ac03e67f"
+  },
+  {
+    "file": "results.json",
+    "sha256": "ef6e267227f9f3e993e7e548edda54269a517c1328fca58ec8ae1fabfb7023da"
+  },
+  {
+    "file": "webkit-baseline-holdout-freeze.json",
+    "sha256": "6d3935f644334fa647261dbc2df291f51a0898bb727ac06a73108a0d76f4daa7"
+  },
+  {
+    "file": "webkit-baseline-holdout.cjs",
+    "sha256": "f895a5efd6ce20ec1a388d404e0d2990d779bb028503da865f2d421fcf638339"
+  },
+  {
+    "file": "webkit-baseline-holdout.json.gz",
+    "sha256": "bbab5a5f96513cdc992df90439f30750efe4be09596ef54da49b6bbd0417a898"
+  },
+  {
+    "file": "webkit-baseline-prior-summary.json",
+    "sha256": "b18eeda75557931c8727d406997366eb786f1150b5711ec00f4b76eb88b6b5b6"
+  },
+  {
+    "file": "webkit-baseline-research.md",
+    "sha256": "92bb90ee2aaa3ec926a0e16d82df566ee164044f80ad741e894fbde012f05d60"
+  },
+  {
+    "file": "webkit-baseline-sources/FontCoreText.cpp",
+    "sha256": "1f3d88d073f194044722177ac6ec5b14fb2097d48149a652c39076a6bc282be9"
+  },
+  {
+    "file": "webkit-baseline-sources/FontMetrics.h",
+    "sha256": "b4f3004ec72249e3a0df09546d307d611d2b64bcd7ca69fe9b90ea63dbdd7bbc"
+  },
+  {
+    "file": "webkit-baseline-sources/InlineFormattingUtils.cpp",
+    "sha256": "3b9d06e65abf4107b7d8ed8d5600e7355cf86a141eebc9f95ea8c038dfcccb3d"
+  },
+  {
+    "file": "webkit-baseline-sources/InlineLineBoxBuilder.cpp",
+    "sha256": "a0dcd36d11637a2fb1c759228ea6276dd7625842af1fc63e9e10e4136ff02ae6"
+  },
+  {
+    "file": "webkit-baseline-sources/LayoutUnit.h",
+    "sha256": "b039ae94a33e2bc40380aa02bdfc28cc11400c1004468cdfab0d463072848727"
+  },
+  {
+    "file": "webkit-baseline-sources/OpenTypeCG.cpp",
+    "sha256": "42c4fe7aaf7484b5f231ed7f70b7e70e848f47faf3e25a8f9da5c4413fe42688"
+  },
+  {
+    "file": "webkit-baseline-sources/OpenTypeUtilities.cpp",
+    "sha256": "bf0b2b26d95e21c8e9069904ef053651d0ea8247c374de86091020b268a016ca"
+  },
+  {
+    "file": "webkit-baseline-sources/manifest.json",
+    "sha256": "2cb9a78ae8416e81da36e0d6800e8bf3dceba7cf89a324ae01c7d03fd7f5890e"
+  },
+  {
+    "file": "webkit-source-manifest.json",
+    "sha256": "2cb9a78ae8416e81da36e0d6800e8bf3dceba7cf89a324ae01c7d03fd7f5890e"
+  }
+]

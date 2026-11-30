@@ -1,0 +1,47 @@
+[
+  {
+    "browser": "chromium",
+    "suite": "decorated-input",
+    "code": 0
+  },
+  {
+    "browser": "chromium",
+    "suite": "shadcn-editor",
+    "code": 0
+  },
+  {
+    "browser": "chromium",
+    "suite": "integration-focus",
+    "code": 0
+  },
+  {
+    "browser": "firefox",
+    "suite": "decorated-input",
+    "code": 0
+  },
+  {
+    "browser": "firefox",
+    "suite": "shadcn-editor",
+    "code": 1
+  },
+  {
+    "browser": "firefox",
+    "suite": "integration-focus",
+    "code": 0
+  },
+  {
+    "browser": "webkit",
+    "suite": "decorated-input",
+    "code": 1
+  },
+  {
+    "browser": "webkit",
+    "suite": "shadcn-editor",
+    "code": 0
+  },
+  {
+    "browser": "webkit",
+    "suite": "integration-focus",
+    "code": 0
+  }
+]

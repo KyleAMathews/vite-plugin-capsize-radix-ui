@@ -1,0 +1,499 @@
+{
+  "scope": "pure saved-artifact review only; no Docker/browser command",
+  "hashes": {
+    "parent": "18ed38c189679c1889398c74bc5dab1153cb5764db9d82f9d5cf66029516b67c",
+    "runner": "7270993db76e0ffd759a2a4a83dd5233b81820ba1722d021d6e900b85e2657dc",
+    "freeze": "6d3935f644334fa647261dbc2df291f51a0898bb727ac06a73108a0d76f4daa7",
+    "payload": "7d6e0b50175d381311e7edfdd7e0d973abe534761854dc9bbab5fa4cfd531fd5"
+  },
+  "adaptation": {
+    "pageBodyIdentical": true,
+    "checkerIdenticalApartFromRejectionExitCode": true,
+    "sameFreezeAsMac": true,
+    "payloadFreezeIdentical": true
+  },
+  "fonts": [
+    {
+      "family": "inter",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "bytesMatch": true,
+      "metadataMatch": true,
+      "metricsMatch": true,
+      "missingGlyphs": []
+    },
+    {
+      "family": "inter",
+      "weight": 500,
+      "style": "italic",
+      "resource": "sha256:ec7b5fad608d36d16f65939bd09e70b4bb81446fa7ee32b345d0c2e4fcd174b7",
+      "bytesMatch": true,
+      "metadataMatch": true,
+      "metricsMatch": true,
+      "missingGlyphs": []
+    },
+    {
+      "family": "arvo",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521",
+      "bytesMatch": true,
+      "metadataMatch": true,
+      "metricsMatch": true,
+      "missingGlyphs": []
+    },
+    {
+      "family": "alegreya-sans",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:efc0ba5184e11b9496b0263a1051f778bb1a77c74705a604b9fbd9d58dcffcbb",
+      "bytesMatch": true,
+      "metadataMatch": true,
+      "metricsMatch": true,
+      "missingGlyphs": []
+    },
+    {
+      "family": "lato",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:c447dd7677b419db7b21dbdfc6277c7816a913ffda76fd2e52702df538de0e49",
+      "bytesMatch": true,
+      "metadataMatch": true,
+      "metricsMatch": true,
+      "missingGlyphs": []
+    },
+    {
+      "family": "crimson-pro",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:d2a3a146387d91b8d476d508849dd1d93a3cbde85d1e0d303e3d5c970726a703",
+      "bytesMatch": true,
+      "metadataMatch": true,
+      "metricsMatch": true,
+      "missingGlyphs": []
+    },
+    {
+      "family": "space-mono",
+      "weight": 400,
+      "style": "italic",
+      "resource": "sha256:a5fb49042e7305918585561ab5fbd587d708ce74b0f54b56751e2b1151922d19",
+      "bytesMatch": true,
+      "metadataMatch": true,
+      "metricsMatch": true,
+      "missingGlyphs": []
+    },
+    {
+      "family": "literata",
+      "weight": 700,
+      "style": "italic",
+      "resource": "sha256:8a42dbed45f1855e2dcad9709173019013991c32aa71356e80a1e0ee9bb76763",
+      "bytesMatch": true,
+      "metadataMatch": true,
+      "metricsMatch": true,
+      "missingGlyphs": []
+    }
+  ],
+  "engines": {
+    "chromium": {
+      "browser": "156.0.8078.80",
+      "platform": "linux",
+      "arch": "arm64",
+      "image": "sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f",
+      "os": {
+        "platform": "linux",
+        "arch": "arm64",
+        "release": "7.0.14-linuxkit",
+        "version": "#1 SMP PREEMPT Tue Nov 10 17:08:40 UTC 2026",
+        "distribution": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n"
+      },
+      "identity": {
+        "node": "v26.13.0",
+        "nodePath": "/usr/bin/node",
+        "nodeSha256": "66f4a883c880ef336276e7730c01cbae2b92fb8e6a51f7371f920599cac824b7",
+        "playwright": "1.62.1",
+        "executable": "/ms-playwright/chromium-1248/chrome-linux-arm64/chrome",
+        "executableSha256": "814ed1914d7193bce033337823f3a05aefff1f3534867bce1740f4f235430c36",
+        "scriptSha256": "7270993db76e0ffd759a2a4a83dd5233b81820ba1722d021d6e900b85e2657dc",
+        "freezeSha256": "6d3935f644334fa647261dbc2df291f51a0898bb727ac06a73108a0d76f4daa7",
+        "payloadSha256": "7d6e0b50175d381311e7edfdd7e0d973abe534761854dc9bbab5fa4cfd531fd5",
+        "fonts": [
+          {
+            "family": "inter",
+            "weight": 400,
+            "style": "normal",
+            "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+            "actual": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+          },
+          {
+            "family": "inter",
+            "weight": 500,
+            "style": "italic",
+            "resource": "sha256:ec7b5fad608d36d16f65939bd09e70b4bb81446fa7ee32b345d0c2e4fcd174b7",
+            "actual": "sha256:ec7b5fad608d36d16f65939bd09e70b4bb81446fa7ee32b345d0c2e4fcd174b7"
+          },
+          {
+            "family": "arvo",
+            "weight": 400,
+            "style": "normal",
+            "resource": "sha256:b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521",
+            "actual": "sha256:b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521"
+          },
+          {
+            "family": "alegreya-sans",
+            "weight": 400,
+            "style": "normal",
+            "resource": "sha256:efc0ba5184e11b9496b0263a1051f778bb1a77c74705a604b9fbd9d58dcffcbb",
+            "actual": "sha256:efc0ba5184e11b9496b0263a1051f778bb1a77c74705a604b9fbd9d58dcffcbb"
+          },
+          {
+            "family": "lato",
+            "weight": 700,
+            "style": "normal",
+            "resource": "sha256:c447dd7677b419db7b21dbdfc6277c7816a913ffda76fd2e52702df538de0e49",
+            "actual": "sha256:c447dd7677b419db7b21dbdfc6277c7816a913ffda76fd2e52702df538de0e49"
+          },
+          {
+            "family": "crimson-pro",
+            "weight": 400,
+            "style": "normal",
+            "resource": "sha256:d2a3a146387d91b8d476d508849dd1d93a3cbde85d1e0d303e3d5c970726a703",
+            "actual": "sha256:d2a3a146387d91b8d476d508849dd1d93a3cbde85d1e0d303e3d5c970726a703"
+          },
+          {
+            "family": "space-mono",
+            "weight": 400,
+            "style": "italic",
+            "resource": "sha256:a5fb49042e7305918585561ab5fbd587d708ce74b0f54b56751e2b1151922d19",
+            "actual": "sha256:a5fb49042e7305918585561ab5fbd587d708ce74b0f54b56751e2b1151922d19"
+          },
+          {
+            "family": "literata",
+            "weight": 700,
+            "style": "italic",
+            "resource": "sha256:8a42dbed45f1855e2dcad9709173019013991c32aa71356e80a1e0ee9bb76763",
+            "actual": "sha256:8a42dbed45f1855e2dcad9709173019013991c32aa71356e80a1e0ee9bb76763"
+          }
+        ]
+      },
+      "identityEqual": true,
+      "scriptHashMatches": true,
+      "freezeHashMatches": true,
+      "payloadHashMatches": true,
+      "fontIdentitiesMatch": true,
+      "status": "bounded-candidate-received",
+      "recheckedStatus": "bounded-candidate-received",
+      "summaryMatches": true,
+      "complete": true,
+      "errors": [],
+      "context": {
+        "dpr": 1,
+        "zoom": 1,
+        "viewport": {
+          "width": 900,
+          "height": 700
+        },
+        "capabilities": {
+          "mozAppearance": false,
+          "appleBodyFont": false,
+          "webkitTouchCallout": false,
+          "textBox": true
+        }
+      },
+      "groups": {
+        "raw": {
+          "rows": 192,
+          "baselineFailures": 0,
+          "heightFailures": 0,
+          "advanceFailures": 0,
+          "rawFailuresByFace": {
+            "inter/400/normal": 0,
+            "inter/500/italic": 0,
+            "arvo/400/normal": 0,
+            "alegreya-sans/400/normal": 0,
+            "lato/700/normal": 0,
+            "crimson-pro/400/normal": 0,
+            "space-mono/400/italic": 0,
+            "literata/700/italic": 0
+          }
+        },
+        "portable-css": {
+          "rows": 192,
+          "baselineFailures": 0,
+          "heightFailures": 0,
+          "advanceFailures": 0,
+          "rawFailuresByFace": {}
+        },
+        "rival": {
+          "rows": 192,
+          "baselineFailures": 164,
+          "heightFailures": 0,
+          "advanceFailures": 0,
+          "rawFailuresByFace": {}
+        }
+      }
+    },
+    "firefox": {
+      "browser": "157.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "image": "sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f",
+      "os": {
+        "platform": "linux",
+        "arch": "arm64",
+        "release": "7.0.14-linuxkit",
+        "version": "#1 SMP PREEMPT Tue Nov 10 17:08:40 UTC 2026",
+        "distribution": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n"
+      },
+      "identity": {
+        "node": "v26.13.0",
+        "nodePath": "/usr/bin/node",
+        "nodeSha256": "66f4a883c880ef336276e7730c01cbae2b92fb8e6a51f7371f920599cac824b7",
+        "playwright": "1.62.1",
+        "executable": "/ms-playwright/firefox-1555/firefox/firefox",
+        "executableSha256": "d075ee9793db4ae00fe5969a04229f830aea76f6d96eeaaddf5ee5b42cad197c",
+        "scriptSha256": "7270993db76e0ffd759a2a4a83dd5233b81820ba1722d021d6e900b85e2657dc",
+        "freezeSha256": "6d3935f644334fa647261dbc2df291f51a0898bb727ac06a73108a0d76f4daa7",
+        "payloadSha256": "7d6e0b50175d381311e7edfdd7e0d973abe534761854dc9bbab5fa4cfd531fd5",
+        "fonts": [
+          {
+            "family": "inter",
+            "weight": 400,
+            "style": "normal",
+            "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+            "actual": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+          },
+          {
+            "family": "inter",
+            "weight": 500,
+            "style": "italic",
+            "resource": "sha256:ec7b5fad608d36d16f65939bd09e70b4bb81446fa7ee32b345d0c2e4fcd174b7",
+            "actual": "sha256:ec7b5fad608d36d16f65939bd09e70b4bb81446fa7ee32b345d0c2e4fcd174b7"
+          },
+          {
+            "family": "arvo",
+            "weight": 400,
+            "style": "normal",
+            "resource": "sha256:b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521",
+            "actual": "sha256:b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521"
+          },
+          {
+            "family": "alegreya-sans",
+            "weight": 400,
+            "style": "normal",
+            "resource": "sha256:efc0ba5184e11b9496b0263a1051f778bb1a77c74705a604b9fbd9d58dcffcbb",
+            "actual": "sha256:efc0ba5184e11b9496b0263a1051f778bb1a77c74705a604b9fbd9d58dcffcbb"
+          },
+          {
+            "family": "lato",
+            "weight": 700,
+            "style": "normal",
+            "resource": "sha256:c447dd7677b419db7b21dbdfc6277c7816a913ffda76fd2e52702df538de0e49",
+            "actual": "sha256:c447dd7677b419db7b21dbdfc6277c7816a913ffda76fd2e52702df538de0e49"
+          },
+          {
+            "family": "crimson-pro",
+            "weight": 400,
+            "style": "normal",
+            "resource": "sha256:d2a3a146387d91b8d476d508849dd1d93a3cbde85d1e0d303e3d5c970726a703",
+            "actual": "sha256:d2a3a146387d91b8d476d508849dd1d93a3cbde85d1e0d303e3d5c970726a703"
+          },
+          {
+            "family": "space-mono",
+            "weight": 400,
+            "style": "italic",
+            "resource": "sha256:a5fb49042e7305918585561ab5fbd587d708ce74b0f54b56751e2b1151922d19",
+            "actual": "sha256:a5fb49042e7305918585561ab5fbd587d708ce74b0f54b56751e2b1151922d19"
+          },
+          {
+            "family": "literata",
+            "weight": 700,
+            "style": "italic",
+            "resource": "sha256:8a42dbed45f1855e2dcad9709173019013991c32aa71356e80a1e0ee9bb76763",
+            "actual": "sha256:8a42dbed45f1855e2dcad9709173019013991c32aa71356e80a1e0ee9bb76763"
+          }
+        ]
+      },
+      "identityEqual": true,
+      "scriptHashMatches": true,
+      "freezeHashMatches": true,
+      "payloadHashMatches": true,
+      "fontIdentitiesMatch": true,
+      "status": "candidate-rejected",
+      "recheckedStatus": "candidate-rejected",
+      "summaryMatches": true,
+      "complete": true,
+      "errors": [],
+      "context": {
+        "dpr": 1,
+        "zoom": 1,
+        "viewport": {
+          "width": 900,
+          "height": 700
+        },
+        "capabilities": {
+          "mozAppearance": true,
+          "appleBodyFont": false,
+          "webkitTouchCallout": false,
+          "textBox": true
+        }
+      },
+      "groups": {
+        "raw": {
+          "rows": 192,
+          "baselineFailures": 80,
+          "heightFailures": 0,
+          "advanceFailures": 0,
+          "rawFailuresByFace": {
+            "inter/400/normal": 16,
+            "inter/500/italic": 16,
+            "arvo/400/normal": 0,
+            "alegreya-sans/400/normal": 16,
+            "lato/700/normal": 0,
+            "crimson-pro/400/normal": 8,
+            "space-mono/400/italic": 8,
+            "literata/700/italic": 16
+          }
+        },
+        "portable-css": {
+          "rows": 192,
+          "baselineFailures": 80,
+          "heightFailures": 0,
+          "advanceFailures": 0,
+          "rawFailuresByFace": {}
+        },
+        "rival": {
+          "rows": 192,
+          "baselineFailures": 192,
+          "heightFailures": 0,
+          "advanceFailures": 0,
+          "rawFailuresByFace": {}
+        }
+      }
+    }
+  },
+  "lifecycle": [
+    {
+      "file": "chromium-full.lifecycle.json",
+      "owner": "3c3b2af4-08fa-43c5-ab8a-66673033e87d",
+      "name": "typography-leaf-chromium-full-3c3b2af4",
+      "image": "sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f",
+      "exit": 0,
+      "networkNone": true,
+      "readOnlyRoot": true,
+      "removeWhenDone": true,
+      "ownerLabel": true,
+      "requestedDigestPresent": true,
+      "readOnlyInputAndDeps": true,
+      "containerId": "422d3b05bd12b6253f1d480f120cff0712d14bfdd28305a1a804db8f70d32a16",
+      "cleanupRecorded": true,
+      "stage": "/private/tmp/typography-linux-leaf-1aSxPA",
+      "stageRemoved": true,
+      "stageNowAbsent": true,
+      "cleanupAuditOwnAbsent": true,
+      "resultHashMatches": true
+    },
+    {
+      "file": "chromium-smoke-staged.lifecycle.json",
+      "owner": "5096a198-55c7-4ab6-af54-b2f40941ccba",
+      "name": "typography-leaf-chromium-smoke-5096a198",
+      "image": "sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f",
+      "exit": 2,
+      "networkNone": true,
+      "readOnlyRoot": true,
+      "removeWhenDone": true,
+      "ownerLabel": true,
+      "requestedDigestPresent": true,
+      "readOnlyInputAndDeps": true,
+      "containerId": "816a71cc7977b9e347a1309ed72ece36e801db71fcb7aa784fc0b415426935a4",
+      "cleanupRecorded": true,
+      "stage": "/private/tmp/typography-linux-leaf-GnQj8n",
+      "stageRemoved": true,
+      "stageNowAbsent": true,
+      "cleanupAuditOwnAbsent": true,
+      "resultHashMatches": true
+    },
+    {
+      "file": "chromium-smoke.lifecycle.json",
+      "owner": "9268bcd4-4e6b-4944-ac15-3dd5a2f03982",
+      "name": "typography-leaf-chromium-smoke-9268bcd4",
+      "image": "sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f",
+      "exit": 125,
+      "networkNone": true,
+      "readOnlyRoot": true,
+      "removeWhenDone": true,
+      "ownerLabel": true,
+      "requestedDigestPresent": true,
+      "readOnlyInputAndDeps": true,
+      "containerId": null,
+      "cleanupRecorded": null,
+      "stageNowAbsent": null,
+      "cleanupAuditOwnAbsent": true,
+      "resultHashMatches": null
+    },
+    {
+      "file": "firefox-full.lifecycle.json",
+      "owner": "11fc85f6-6bf5-4c0f-89c4-1cedeee0f688",
+      "name": "typography-leaf-firefox-full-11fc85f6",
+      "image": "sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f",
+      "exit": 2,
+      "networkNone": true,
+      "readOnlyRoot": true,
+      "removeWhenDone": true,
+      "ownerLabel": true,
+      "requestedDigestPresent": true,
+      "readOnlyInputAndDeps": true,
+      "containerId": "6151febfff3e031030735da9ddc4fe9b8d087bc57a71b87e19a5b86426c1d3b8",
+      "cleanupRecorded": true,
+      "stage": "/private/tmp/typography-linux-leaf-qA4hib",
+      "stageRemoved": true,
+      "stageNowAbsent": true,
+      "cleanupAuditOwnAbsent": true,
+      "resultHashMatches": true
+    }
+  ],
+  "sources": [
+    {
+      "path": "gfx/thebes/gfxFT2FontBase.cpp",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/79cae699787ab5cb701a5a1359d70fccc8f4bad4/gfx/thebes/gfxFT2FontBase.cpp",
+      "sha256": "cf380cb4040127d275322a8ea60080eded4abfcc42f63703b2e168207e68c357",
+      "hashMatches": true
+    },
+    {
+      "path": "gfx/thebes/gfxFT2Utils.cpp",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/79cae699787ab5cb701a5a1359d70fccc8f4bad4/gfx/thebes/gfxFT2Utils.cpp",
+      "sha256": "55eda96fe2742d6042e0b937f2a6d3303d67a62ffea679a080ae56393d15497d",
+      "hashMatches": true
+    },
+    {
+      "path": "gfx/thebes/gfxFont.cpp",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/79cae699787ab5cb701a5a1359d70fccc8f4bad4/gfx/thebes/gfxFont.cpp",
+      "sha256": "af2ea5820fcf76b86402e838a70655ba4faa647aadfe89dc4b99030132204730",
+      "hashMatches": true
+    }
+  ],
+  "offlineNearest": {
+    "rows": 192,
+    "failures": 32,
+    "maxError": 0.51666259765625,
+    "byFace": {
+      "inter": 0,
+      "arvo": 16,
+      "alegreya-sans": 0,
+      "lato": 16,
+      "crimson-pro": 0,
+      "space-mono": 0,
+      "literata": 0
+    },
+    "allSavedDetailsMatch": true,
+    "summaryMatches": true
+  },
+  "cleanupAuditSaysAllAbsent": true,
+  "sourceCommit": "79cae699787ab5cb701a5a1359d70fccc8f4bad4",
+  "sourceScope": "explanatory source only; not matched to installed157 binary",
+  "limits": [
+    "No Docker/image inspect or live process check performed by reviewer; image/browser/node provenance is cross-checked from retained receipts and immutable Docker invocation.",
+    "Actual macOS/Linux browser versions differ; no OS-only causal claim.",
+    "OriginalFirefox80 rejection and offlineNearest32 failure remain original results; no revised candidate or new browser run in this review."
+  ]
+}

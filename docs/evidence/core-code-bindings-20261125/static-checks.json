@@ -1,0 +1,70 @@
+{
+  "kind": "Final direct installed Node CLI static checks; no package-manager install and no source edits",
+  "records": [
+    {
+      "name": "tsc-production",
+      "cwd": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/packages/candidate",
+      "args": [
+        "/Users/kyle.mathews/programs/typography-next/node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--project",
+        "tsconfig.json"
+      ],
+      "startedAt": "2026-11-26T07:26:47.524Z",
+      "finishedAt": "2026-11-26T07:26:48.340Z",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "tsc-isolated",
+      "cwd": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/packages/candidate",
+      "args": [
+        "/Users/kyle.mathews/programs/typography-next/node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--project",
+        "oracles/isolated-source-consumers.tsconfig.json"
+      ],
+      "startedAt": "2026-11-26T07:26:47.526Z",
+      "finishedAt": "2026-11-26T07:26:48.227Z",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "tsc-scalar-inline",
+      "cwd": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/packages/candidate",
+      "args": [
+        "/Users/kyle.mathews/programs/typography-next/node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--project",
+        "oracles/scalar-inline-code.tsconfig.json"
+      ],
+      "startedAt": "2026-11-26T07:26:47.526Z",
+      "finishedAt": "2026-11-26T07:26:48.236Z",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "lint-promoted-typescript",
+      "cwd": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/packages/candidate",
+      "args": [
+        "/Users/kyle.mathews/programs/typography-next/node_modules/eslint/bin/eslint.js",
+        "src/typography/stylesheet.ts",
+        "oracles/code-rendering.oracle.test.ts",
+        "oracles/source-token-consumers.oracle.test.ts",
+        "oracles/typography.oracle.test.ts",
+        "oracles/isolated-source-model.ts",
+        "oracles/isolated-source-receiver.ts",
+        "oracles/isolated-source-consumers.oracle.test.ts",
+        "oracles/isolated-source.vitest.config.ts",
+        "oracles/scalar-inline-code-model.ts",
+        "oracles/scalar-inline-code-receiver.ts",
+        "oracles/scalar-inline-code.oracle.test.ts",
+        "oracles/scalar-inline-code.vitest.config.ts"
+      ],
+      "startedAt": "2026-11-26T07:26:47.527Z",
+      "finishedAt": "2026-11-26T07:26:48.387Z",
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}

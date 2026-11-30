@@ -1,0 +1,123 @@
+{
+  "archiveName": "core-source-ratio-20261126",
+  "pathNotation": "raw-evidence.tar.gz::<member> names a bundled file; trailing slash names a bundled subtree. Original provenance paths can name excluded assets/dependencies or old runtime captures.",
+  "chronology": [
+    {
+      "stage": "original research and adjacent formulations",
+      "records": [
+        "raw-evidence.tar.gz::two-forms/",
+        "raw-evidence.tar.gz::algebra-summary.json",
+        "raw-evidence.tar.gz::old-nonfinite-classification.json"
+      ],
+      "scope": "Current43pipeline proof and prior broad records remain separate numerical diagnostics."
+    },
+    {
+      "stage": "frozen pair and owns-only routing",
+      "records": [
+        "raw-evidence.tar.gz::manifest.json",
+        "source-versions.json",
+        "raw-evidence.tar.gz::ownership-delta/"
+      ],
+      "productionFilesChanged": 1,
+      "proposedFiles": 4,
+      "inputFreeze": 1010
+    },
+    {
+      "stage": "actual before626 reuse",
+      "records": [
+        "raw-evidence.tar.gz::baseline-reuse-proof.json",
+        "raw-evidence.tar.gz::review-d/reuse-audit-results.json",
+        "raw-evidence.tar.gz::reused-B-code626/"
+      ],
+      "freshDInvocationClaimed": false
+    },
+    {
+      "stage": "paired positive receiving",
+      "records": [
+        "receiving-summary.json",
+        "raw-evidence.tar.gz::receiving/",
+        "raw-evidence.tar.gz::review-d/receiving-audit-results.json"
+      ],
+      "distinctPerArm": 1681,
+      "candidateCode626Fresh": true,
+      "freshOtherPerArm": 1055
+    },
+    {
+      "stage": "six actual faults and first causes",
+      "records": [
+        "raw-evidence.tar.gz::fault-receiving/",
+        "raw-evidence.tar.gz::fault-first-cause/",
+        "raw-evidence.tar.gz::review-d/fault-evidence-audit-results.json"
+      ],
+      "shrunkAndOriginalWitnessesKeptDistinct": true
+    },
+    {
+      "stage": "raw and supplemental exact key receiving",
+      "records": [
+        "key-reconciliation.json",
+        "open-key-boundaries.json",
+        "raw-evidence.tar.gz::gaps-before/",
+        "raw-evidence.tar.gz::gaps-candidate/",
+        "raw-evidence.tar.gz::gaps-native400-before/",
+        "raw-evidence.tar.gz::gaps-native400-candidate/"
+      ],
+      "candidateKilled": 27,
+      "candidateOpen": 28,
+      "untouchedSitesUnexecuted": 82
+    },
+    {
+      "stage": "M17 probes and append-only helper correction",
+      "records": [
+        "raw-evidence.tar.gz::probe-m17-public.json",
+        "raw-evidence.tar.gz::probe-m17-engine-relative.json",
+        "raw-evidence.tar.gz::probe-m17-helper-corrected.json",
+        "M17-delivery-correction.json",
+        "decision-record.json"
+      ],
+      "captures": [
+        16,
+        16,
+        16
+      ],
+      "first32HelperAttributionsSuperseded": true,
+      "mainSheetEvidenceStillValid": true,
+      "lawAdopted": false
+    },
+    {
+      "stage": "fixed size and static checks",
+      "records": [
+        "size-comparison.json",
+        "raw-evidence.tar.gz::static-controls/"
+      ],
+      "fiftyTimesTargetClaimed": false,
+      "singleMuiBrotliIncreaseBytes": 4
+    },
+    {
+      "stage": "independent bounded review",
+      "records": [
+        "independent-review.md",
+        "closing-handoff.json"
+      ],
+      "candidateKilled": 27,
+      "candidateOpen": 28,
+      "HELP008RemainsOpenNonGating": true
+    },
+    {
+      "stage": "final canonical/build boundary",
+      "records": [
+        "final-current-status.json",
+        "final-current-summary.json",
+        "final-closing-review.md",
+        "raw-evidence.tar.gz::final-current/closing-controls.json",
+        "raw-evidence.tar.gz::final-current/closing-source-controls.json",
+        "raw-evidence.tar.gz::final-current/closing-hashes.json"
+      ],
+      "canonicalBuildReady": true,
+      "freshRootChecks": 415,
+      "reusedCandidateIdentities": 1266
+    }
+  ],
+  "sourceCopies": "source-input-index.json",
+  "excluded": "excluded-provenance.json",
+  "noWholeFileOperatorOrUniversalNumericOrFiftyTimesOrReleaseClaim": true
+}

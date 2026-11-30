@@ -1,0 +1,16 @@
+{
+  "gitHead": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "dirtyTree": true,
+  "oraclesPin": "6d05f05",
+  "sha256": {
+    "README.md": "8332366a82044798f9bcf2fa5c683068b48cf64923c588dbefb148e0d0d5dab7",
+    "ordinary-integration.log": "40fe861cc8882fa24f585512126e615c415fdd418af7cd10bc20cfb970f56c41",
+    "review/config-resolution.json": "e11cc9ca9ce4485fae87ff2aedb31c2b666fc2418a40890267bbabe1aeb88723",
+    "review/config-resolution.log": "91f0f11ad352eeaadd63317787708613824be89cc3537ae68f2f38b99e6d4260",
+    "review/config-resolution.mjs": "0025a21d590b8b07dcd688df429772d56533239035f606a0162fc8946cf2a0d7",
+    "review/review.md": "744b81296482eec1962537a7d9ce3b8e0651c77b5bce820eee4e7b1288a69ab8",
+    "reviewed-tree/oracles/README.md": "79d2df0b5373866a01461b0f1a5967cc4362b957d3fdf4aeef0bb21700e2a417",
+    "reviewed-tree/oracles/reference-all.vitest.config.ts": "51203c9633afc3c1a9d3ba9ed280174641724bcdc82c171a0463786193d67c7e",
+    "reviewed-tree/vitest.config.ts": "9979d2ad54741953867487dd45c76af14c7d60566b08988bf56ad52d95f6534b"
+  }
+}

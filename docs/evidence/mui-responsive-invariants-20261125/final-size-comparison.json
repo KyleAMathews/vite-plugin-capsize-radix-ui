@@ -1,0 +1,155 @@
+{
+  "beforeProjection": {
+    "file": "src/typography/mui.ts",
+    "sourceSHA256": "b11727b150444f335f4e34548ab1b3f5d1ae530afa71263511795cb7c66480d7",
+    "policy": "Frozen before MUI module substituted by onLoad; other modules and exact inputs are current"
+  },
+  "changedCompiledSourceInputs": {
+    "src/typography/mui-role-invariants.ts": [
+      null,
+      "f9c5cf44279a1fba66cd27fbba2d4465753528202cff31c3bc122cae690808ed"
+    ],
+    "src/typography/mui.ts": [
+      "b11727b150444f335f4e34548ab1b3f5d1ae530afa71263511795cb7c66480d7",
+      "8b1a5464c7e45da9fb5bfaf8fdfb1735426d0d28d2e1932615b7eba5fe3cb1a8"
+    ]
+  },
+  "rows": [
+    {
+      "file": "radix-1.css",
+      "before": {
+        "rawBytes": 215674,
+        "minifiedBytes": 204902,
+        "gzipBytes": 12581,
+        "brotliBytes": 7122,
+        "sha256": "b7e4fc7768c44ae80f31b7968293216f392404c251a069a53e9be27d14bc5d5c"
+      },
+      "after": {
+        "rawBytes": 215674,
+        "minifiedBytes": 204902,
+        "gzipBytes": 12581,
+        "brotliBytes": 7122,
+        "sha256": "b7e4fc7768c44ae80f31b7968293216f392404c251a069a53e9be27d14bc5d5c"
+      }
+    },
+    {
+      "file": "base-ui-1.css",
+      "before": {
+        "rawBytes": 108537,
+        "minifiedBytes": 102598,
+        "gzipBytes": 6688,
+        "brotliBytes": 4628,
+        "sha256": "3919b0d2f36ca8faab3a91cd84c6877f69c7e21937df71ac5a8ed94b4a5bf9bb"
+      },
+      "after": {
+        "rawBytes": 108537,
+        "minifiedBytes": 102598,
+        "gzipBytes": 6688,
+        "brotliBytes": 4628,
+        "sha256": "3919b0d2f36ca8faab3a91cd84c6877f69c7e21937df71ac5a8ed94b4a5bf9bb"
+      }
+    },
+    {
+      "file": "shadcn-1.css",
+      "before": {
+        "rawBytes": 201901,
+        "minifiedBytes": 191820,
+        "gzipBytes": 9847,
+        "brotliBytes": 5793,
+        "sha256": "766a628355a2f45dca5893e3b6d34c720416d516bfd872c29715f04174b3d8e0"
+      },
+      "after": {
+        "rawBytes": 201901,
+        "minifiedBytes": 191820,
+        "gzipBytes": 9847,
+        "brotliBytes": 5793,
+        "sha256": "766a628355a2f45dca5893e3b6d34c720416d516bfd872c29715f04174b3d8e0"
+      }
+    },
+    {
+      "file": "mui-1.css",
+      "before": {
+        "rawBytes": 1843076,
+        "minifiedBytes": 1813370,
+        "gzipBytes": 75592,
+        "brotliBytes": 14396,
+        "sha256": "b92b11e8cff8432a0cf1fbe14e5bcdfa231a6b832915367316ada21a08f3f6f9"
+      },
+      "after": {
+        "rawBytes": 1843076,
+        "minifiedBytes": 1813370,
+        "gzipBytes": 75592,
+        "brotliBytes": 14396,
+        "sha256": "b92b11e8cff8432a0cf1fbe14e5bcdfa231a6b832915367316ada21a08f3f6f9"
+      }
+    },
+    {
+      "file": "radix-3.css",
+      "before": {
+        "rawBytes": 646526,
+        "minifiedBytes": 614188,
+        "gzipBytes": 37185,
+        "brotliBytes": 14160,
+        "sha256": "048eb54bdd50c4c3a7b8c7a22a587da503628e3b664c92d2bfac2b59857aafac"
+      },
+      "after": {
+        "rawBytes": 646526,
+        "minifiedBytes": 614188,
+        "gzipBytes": 37185,
+        "brotliBytes": 14160,
+        "sha256": "048eb54bdd50c4c3a7b8c7a22a587da503628e3b664c92d2bfac2b59857aafac"
+      }
+    },
+    {
+      "file": "base-ui-3.css",
+      "before": {
+        "rawBytes": 323857,
+        "minifiedBytes": 306344,
+        "gzipBytes": 18245,
+        "brotliBytes": 7561,
+        "sha256": "4b8f8ea00bb05a6912df73f62f40ce83a719a5ad75c334c1684d064fc43c746b"
+      },
+      "after": {
+        "rawBytes": 323857,
+        "minifiedBytes": 306344,
+        "gzipBytes": 18245,
+        "brotliBytes": 7561,
+        "sha256": "4b8f8ea00bb05a6912df73f62f40ce83a719a5ad75c334c1684d064fc43c746b"
+      }
+    },
+    {
+      "file": "shadcn-3.css",
+      "before": {
+        "rawBytes": 607400,
+        "minifiedBytes": 577143,
+        "gzipBytes": 28292,
+        "brotliBytes": 10004,
+        "sha256": "24d077c3709360af3ee9f1c3c60319bad35a0f169ef65409486aa523b67f3b78"
+      },
+      "after": {
+        "rawBytes": 607400,
+        "minifiedBytes": 577143,
+        "gzipBytes": 28292,
+        "brotliBytes": 10004,
+        "sha256": "24d077c3709360af3ee9f1c3c60319bad35a0f169ef65409486aa523b67f3b78"
+      }
+    },
+    {
+      "file": "mui-3.css",
+      "before": {
+        "rawBytes": 5405005,
+        "minifiedBytes": 5359831,
+        "gzipBytes": 191711,
+        "brotliBytes": 22275,
+        "sha256": "b8c56bd6b724893925b1c868b7bd59f2958fcaaa9db1f1c43712432ae7c4e41e"
+      },
+      "after": {
+        "rawBytes": 3802385,
+        "minifiedBytes": 3757211,
+        "gzipBytes": 144951,
+        "brotliBytes": 23776,
+        "sha256": "7f4756711f13740b7fb231fd6c5b333aec0b598db1273a7f12095ade9ea866bd"
+      }
+    }
+  ]
+}

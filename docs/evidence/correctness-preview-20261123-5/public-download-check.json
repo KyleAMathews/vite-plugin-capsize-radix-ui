@@ -1,0 +1,16 @@
+[
+  {
+    "package": "vite-plugin-capsize-radix",
+    "version": "0.3.0-preview.20261123.5",
+    "localSha256": "19e0e7feca1a1def3e938b952443c988ff88d1f18421d7055b22a0610a200849",
+    "anonymousSha256": "19e0e7feca1a1def3e938b952443c988ff88d1f18421d7055b22a0610a200849",
+    "match": true
+  },
+  {
+    "package": "typography-next-devtools",
+    "version": "0.3.0-preview.20261123.5",
+    "localSha256": "7ef47fe9c0f7df71b8bc2f4e6562959a51317cc3d68a30423594f8fe40c25265",
+    "anonymousSha256": "7ef47fe9c0f7df71b8bc2f4e6562959a51317cc3d68a30423594f8fe40c25265",
+    "match": true
+  }
+]

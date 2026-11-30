@@ -1,0 +1,19 @@
+{
+  "first": {
+    "ok": false,
+    "error": "AggregateError: Browser history and cleanup failed [Error: receiving failed; Error: fixture clear failed]"
+  },
+  "afterFailure": {
+    "initializations": 1,
+    "closed": 1,
+    "retained": 0
+  },
+  "second": {
+    "id": 2
+  },
+  "afterClose": {
+    "initializations": 2,
+    "closed": 2,
+    "retained": 0
+  }
+}

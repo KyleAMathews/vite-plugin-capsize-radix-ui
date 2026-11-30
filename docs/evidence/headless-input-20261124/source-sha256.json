@@ -1,0 +1,19 @@
+{
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "oraclePin": "6d05f05",
+  "files": {
+    "src/typography/native-inputs.ts": "ae67c1b49389b0f82786b33cdfafc1f018ec391a39f4062d05749f06a302f5af",
+    "src/typography/base-ui.ts": "dd11f2b54b0acbbf8e82ec0acf05e1320dfe1e92a5cb2e90f74f8c527b464c01",
+    "oracles/input-frame.oracle.test.ts": "a279e772111a907bcce30bb79f6c46cfa537fe5605f9b193e118025524350e57",
+    "oracles/input-frame-fixture.ts": "75a516eab41d1841fdf2f37708db5dc35f2d762a2fa238bc159d61fbbfee7f3b",
+    "oracles/input-frame.vitest.config.ts": "9db8c247df0ed83c334390e61bcd9751700d5d22cf2cd746a370eb60f82bc3ac",
+    "oracles/input-frame.tsconfig.json": "62e3c8590f2a460cebd2b21776a1d5c4a85e80c27ee0bcc2220c73201108d11c",
+    "oracles/demo-editor-paint.oracle.test.ts": "d1bc93143992820886b024643d7ff00ef45bd4939a8bd4d1bfd438afe06534de",
+    "oracles/demo-editor-stage.ts": "1fd81e2213dc6038a805f3b68ff23b8c5545b4153ad27104d525568308b341f3",
+    "oracles/demo-editor-paint.vitest.config.ts": "fa2ad2f8e1e86db99672f40d7d707c45eac93f474a08e38a2b96a56fa1740089",
+    "oracles/demo-editor-paint.tsconfig.json": "fcf54ebcc6e44a45f06dc5037c663cdf70e988a5bf842c9a7259860fd0fa125e",
+    "oracles/receiving-cleanup.ts": "d18aa4df521d83ea7b7973e9c42ae54a980331d3476a5636b7a8a073df42a22a",
+    "package.json": "227003f92d200e99b25bf7c2df503a326146dfe119ca07d8596092b5a0ceb58d",
+    "docs/component-integrations.md": "f1e19b0e1dff95ee31f1d6e75d4ec05aa2436a73b0bbdc902d5984969e3ed777"
+  }
+}

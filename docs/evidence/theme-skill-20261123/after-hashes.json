@@ -1,0 +1,13 @@
+{
+  "hashes": {
+    "skills/typography-theme/SKILL.md": "1cf06b169f4286bb0745b5f0041f12fb80f718e9f5c132a3bf4f41a578af697b",
+    "docs/mcp.md": "334cfadafd650f9df5b26699c98d618c838654d9aad07a5360f95433c6713212",
+    "src/typography/project-inspection.ts": "0a1f33afe70f21e6ed3df150329fe23eec0ba5b025988ef0c44010ebbaaace31",
+    "mcp/src/server.ts": "8597638d34c9d78538658c2c7780151cb0d943cf6376c030d501a9b8c72a8dff",
+    "mcp/src/schema.ts": "da30841d6f23ba05b8d5e6b9f9534282449124683127942715ed82e34770ccc1",
+    "src/typography/shadcn.ts": "760d626e6bb2f13c7a4f3f4e076a097e231b55b9f51e9d03843a15b8c9a170e8",
+    "src/typography/prose-styles.ts": "541d8e99fad105a260f4b225ddd1bf6a955d187b93c338e92015ffe6b942ec60",
+    "src/typography/typography.ts": "efb99178a7c5ef3e473041ea7dc5fffe30b90c8430f896671b4f71960288b24b"
+  },
+  "changed_during_review": []
+}

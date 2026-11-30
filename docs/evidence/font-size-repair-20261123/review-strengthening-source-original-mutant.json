@@ -1,0 +1,10 @@
+[
+  {
+    "id": "original-cap-height-adjustment",
+    "source": "src/typography/text-style.ts",
+    "find": "\"font-size\": `${physicalFontSize(fontSize, font)}px`,\n    \"font-size-adjust\": `none`,",
+    "replace": "\"font-size\": `${fontSize}px`,\n    \"font-size-adjust\": font ? `cap-height ${1118 / 2048 * font.capHeight / font.xHeight}` : `ex-height ${1118 / 2048}`,",
+    "intent": "Restore the original cap-height adjustment mechanism; Source Serif large-small must fail actual original-size rendering.",
+    "author": "Codex, production normalization repair 2026-11-23"
+  }
+]

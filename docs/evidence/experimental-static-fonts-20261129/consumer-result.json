@@ -1,0 +1,66 @@
+{
+  "packageRoot": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/canonical-font-adoption/consumer/packed/package",
+  "dependencyReceiving": "Linked prior installed dependencies; fresh install unavailable (npm503).",
+  "publicEntries": [
+    "vite-plugin-capsize-radix",
+    "vite-plugin-capsize-radix/typography",
+    "vite-plugin-capsize-radix/typography/browser",
+    "vite-plugin-capsize-radix/typography/mui",
+    "vite-plugin-capsize-radix/typography/radix",
+    "vite-plugin-capsize-radix/typography/base-ui",
+    "vite-plugin-capsize-radix/typography/shadcn",
+    "vite-plugin-capsize-radix/typography/inspection",
+    "vite-plugin-capsize-radix/typography/build"
+  ],
+  "adapters": [
+    {
+      "host": "radix",
+      "mode": "require",
+      "cssBytes": 793023
+    },
+    {
+      "host": "radix",
+      "mode": "import",
+      "cssBytes": 793023
+    },
+    {
+      "host": "mui",
+      "mode": "require",
+      "cssBytes": 86220
+    },
+    {
+      "host": "mui",
+      "mode": "import",
+      "cssBytes": 86220
+    },
+    {
+      "host": "base-ui",
+      "mode": "require",
+      "cssBytes": 87524
+    },
+    {
+      "host": "base-ui",
+      "mode": "import",
+      "cssBytes": 87524
+    },
+    {
+      "host": "shadcn",
+      "mode": "require",
+      "cssBytes": 195929
+    },
+    {
+      "host": "shadcn",
+      "mode": "import",
+      "cssBytes": 195929
+    }
+  ],
+  "buildHelper": {
+    "exactMeasurement": true,
+    "originalBytesRetained": true,
+    "staticPreparation": true,
+    "preparedFamilyFaces": 4,
+    "finalMeasurementIdentity": true
+  },
+  "tarSHA256": "0c390f3abe77e0e0bb3bbce0917fe1a5c64f5486d8574ba34485204a835edad4",
+  "passed": true
+}

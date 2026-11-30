@@ -1,0 +1,110 @@
+[
+  {
+    "record": "author/code-block-positive-before-invalid-leading-input-setup-only.json",
+    "sha256": "5abb3e205c3083e33e4e1a2b27c7b23184a4c71380759fc7f1ef0bfbbf987a23",
+    "passed": 2,
+    "failed": 3,
+    "skipped": 174,
+    "success": false,
+    "classification": "Earlier bounded execution; raw status is retained, no extra final execution credit Setup/model scope; never final green or runtime-kill credit."
+  },
+  {
+    "record": "author/code-block-positive-before-size-only.json",
+    "sha256": "12d75b77a304acc413294944e6dd6329f8abefc27adfbc123238bce792902b08",
+    "passed": 5,
+    "failed": 0,
+    "skipped": 174,
+    "success": true,
+    "classification": "Earlier bounded execution; raw status is retained, no extra final execution credit"
+  },
+  {
+    "record": "author/code-block-positive-before.json",
+    "sha256": "68424e59f957a739ce69552a12055ebab6996be3eb34afa034370741f5bf462d",
+    "passed": 5,
+    "failed": 0,
+    "skipped": 174,
+    "success": true,
+    "classification": "Earlier bounded execution; raw status is retained, no extra final execution credit"
+  },
+  {
+    "record": "author/combined-focused.json",
+    "sha256": "e3b63a9f087d4e59ebd4dc953d1f4f8ae17b26fa9af10c99a327d1e369c5e934",
+    "passed": 85,
+    "failed": 0,
+    "skipped": 94,
+    "success": true,
+    "classification": "Earlier bounded execution; raw status is retained, no extra final execution credit"
+  },
+  {
+    "record": "author/combined-full-pre-comment-freeze.json",
+    "sha256": "c3f8e374f7e02477c28dcebbb864a4cdfd4e63ad44a508b73de738263dac02fc",
+    "passed": 179,
+    "failed": 0,
+    "skipped": 0,
+    "success": true,
+    "classification": "Earlier bounded execution; raw status is retained, no extra final execution credit"
+  },
+  {
+    "record": "author/combined-full.json",
+    "sha256": "7da6667f6968dd2e1fdf4ff523e075a566aad2ace94d05e56f86c78bba16667e",
+    "passed": 179,
+    "failed": 0,
+    "skipped": 0,
+    "success": true,
+    "classification": "Final full registered 179/179; source freeze and prose-only addendum are separately bound"
+  },
+  {
+    "record": "author/combined-red-block-reference-model-setup-only.json",
+    "sha256": "a272313f1af1bd5937f62b5481698db49ec0334b4a4d14183bb6296110998e3f",
+    "passed": 22,
+    "failed": 63,
+    "skipped": 94,
+    "success": false,
+    "classification": "Mixed raw RED: 22 pass / 63 fail / 94 unselected. Three invalid physical-19 block-model failures are setup/model defects, not product kills. Setup/model scope; never final green or runtime-kill credit."
+  },
+  {
+    "record": "author/combined-red.json",
+    "sha256": "05fb4462dff79a015f1671c929469fd793e1f7e55bb53d42ae633c7b618bcc2c",
+    "passed": 22,
+    "failed": 63,
+    "skipped": 94,
+    "success": false,
+    "classification": "Mixed raw RED: 22 pass / 63 fail / 94 unselected. Three invalid physical-19 block-model failures are setup/model defects, not product kills."
+  },
+  {
+    "record": "author/em-inheritance-green.json",
+    "sha256": "dec54931d6af25f95911947821cbdefcbaee94af710d24e3f911b30576bdd8de",
+    "passed": 112,
+    "failed": 2,
+    "skipped": 0,
+    "success": false,
+    "classification": "Intermediate still RED despite filename: 112 pass / 2 fail"
+  },
+  {
+    "record": "author/em-inheritance-red.json",
+    "sha256": "224b68c6e4ecce6f452c232d98be5951e1eb99080d90ecfb6723dcf0beee7fde",
+    "passed": 96,
+    "failed": 18,
+    "skipped": 0,
+    "success": false,
+    "classification": "Earlier bounded execution; raw status is retained, no extra final execution credit"
+  },
+  {
+    "record": "author/old730.json",
+    "sha256": "45730ce6d43dd388e50a27c1c2c553c1f534128fc583dc80dc1320ad11801f06",
+    "passed": 730,
+    "failed": 0,
+    "skipped": 0,
+    "success": true,
+    "classification": "Earlier bounded execution; raw status is retained, no extra final execution credit"
+  },
+  {
+    "record": "author/original-a619-fault.json",
+    "sha256": "5b26a34f25ed922182a7f85b38271f3fd858f2420c9cb14b84192ab2bb9e600a",
+    "passed": 2,
+    "failed": 5,
+    "skipped": 172,
+    "success": false,
+    "classification": "Earlier bounded execution; raw status is retained, no extra final execution credit"
+  }
+]

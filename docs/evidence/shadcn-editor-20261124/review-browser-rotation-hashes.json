@@ -1,0 +1,5 @@
+{
+  "oracles/demo-editor-paint.oracle.test.ts": "02012f8ab4d631766c4f41645577929607f00ab30af935a6c01f083317a85fcd",
+  "oracles/shadcn-editor.vitest.config.ts": "a933de617ff008663ce91f6387f6abba5f61724343c16bca670c301d54b62f0e",
+  "oracles/receiving-cleanup.ts": "d18aa4df521d83ea7b7973e9c42ae54a980331d3476a5636b7a8a073df42a22a"
+}

@@ -1,0 +1,1303 @@
+{
+  "sourceSHA256": "a870fd537476710a2b85ed67d82a93155de821ab5ab4a3d55920c0e30106f382",
+  "counts": {
+    "killed": 23
+  },
+  "observed": {
+    "authored": 7,
+    "generated": 16
+  },
+  "results": [
+    {
+      "id": "typography/mui.ts:M51",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "batch": "number11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/cf8c0c21-6514-4654-bfcf-d8a50afad3df.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M51",
+          "number": 51,
+          "source": "src/typography/mui.ts",
+          "line": 61,
+          "position": 2446,
+          "operator": "if-true",
+          "original": "key === `fontSize`",
+          "replacement": "true",
+          "anchor": "if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/native-sx.oracle.test.ts"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 10.382608084000003,
+          "batch": "number11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/cf8c0c21-6514-4654-bfcf-d8a50afad3df.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M52",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "batch": "number11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/0266067c-73ce-4525-9502-4bca70377d93.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M52",
+          "number": 52,
+          "source": "src/typography/mui.ts",
+          "line": 61,
+          "position": 2446,
+          "operator": "if-false",
+          "original": "key === `fontSize`",
+          "replacement": "false",
+          "anchor": "if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/native-sx.oracle.test.ts"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 12.883449415999996,
+          "batch": "number11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/0266067c-73ce-4525-9502-4bca70377d93.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M53",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "batch": "number11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/f17ecf7c-d156-4ebc-8a43-b2ef9e2304ad.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M53",
+          "number": 53,
+          "source": "src/typography/mui.ts",
+          "line": 61,
+          "position": 2450,
+          "operator": "binary-swap",
+          "original": "===",
+          "replacement": "!==",
+          "anchor": "if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ]",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/native-sx.oracle.test.ts"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 10.141534625,
+          "batch": "number11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/f17ecf7c-d156-4ebc-8a43-b2ef9e2304ad.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M54",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "batch": "number11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/7a5ecc31-b483-4e19-8864-3795276745fc.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M54",
+          "number": 54,
+          "source": "src/typography/mui.ts",
+          "line": 62,
+          "position": 2481,
+          "operator": "return-undefined",
+          "original": "[\n          {\n            \"&&&\": {\n              fontSize: request,\n            },\n          },\n        ]",
+          "replacement": "undefined",
+          "anchor": "return [ { \"&&&\" : { fontSize : request , } , } , ]",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return [ { \"&&&\" : { fontSize : request , } , } , ]",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/native-sx.oracle.test.ts"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 13.231894833000005,
+          "batch": "number11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/7a5ecc31-b483-4e19-8864-3795276745fc.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M55",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"&&&\" : { fontSize : request , } , } , ]",
+      "batch": "number11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/dc239122-a925-42e7-89fb-5f430e741b2b.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M55",
+          "number": 55,
+          "source": "src/typography/mui.ts",
+          "line": 64,
+          "position": 2507,
+          "operator": "field-drop",
+          "original": "\"&&&\": {\n              fontSize: request,\n            }",
+          "replacement": "",
+          "anchor": "return [ { \"&&&\" : { fontSize : request , } , } , ]",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"&&&\" : { fontSize : request , } , } , ]",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/native-sx.oracle.test.ts"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 12.884671582999989,
+          "batch": "number11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/dc239122-a925-42e7-89fb-5f430e741b2b.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M56",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"&&&\" : { fontSize : request , } , } , ]~2",
+      "batch": "number11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/bdc49c05-54ed-43c3-8f87-c3cf98258161.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M56",
+          "number": 56,
+          "source": "src/typography/mui.ts",
+          "line": 65,
+          "position": 2530,
+          "operator": "field-drop",
+          "original": "fontSize: request",
+          "replacement": "",
+          "anchor": "return [ { \"&&&\" : { fontSize : request , } , } , ]",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return [ { \"&&&\" : { fontSize : request , } , } , ]~2",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/native-sx.oracle.test.ts"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 13.13390120800001,
+          "batch": "number11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/bdc49c05-54ed-43c3-8f87-c3cf98258161.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "authored:native-sx-original",
+      "key": "src/typography/mui.ts#authored:native-sx-original",
+      "authored": true,
+      "batch": "number11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/083720b8-2df1-443e-983e-4b466aa046cd.json"
+      ],
+      "attempts": [
+        {
+          "id": "authored:native-sx-original",
+          "authored": true,
+          "authoredId": "native-sx-original",
+          "source": "src/typography/mui.ts",
+          "key": "src/typography/mui.ts#authored:native-sx-original",
+          "operator": "authored",
+          "function": "nativeTypographyRequests",
+          "intent": "Remove explicit same-element font-size priority and restore original defect",
+          "author": "native-sx behavioral challenges",
+          "original": "      if (key === `fontSize`)\n        return [\n          {\n            \"&&&\": {\n              fontSize: request,\n            },\n          },\n        ]\n",
+          "replacement": " ",
+          "line": 61,
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 1.1683169170000038,
+          "batch": "number11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/083720b8-2df1-443e-983e-4b466aa046cd.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "authored:native-sx-default-override",
+      "key": "src/typography/mui.ts#authored:native-sx-default-override",
+      "authored": true,
+      "batch": "number11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/fd1219d5-4f9d-4e91-a628-08ec52be3a7c.json"
+      ],
+      "attempts": [
+        {
+          "id": "authored:native-sx-default-override",
+          "authored": true,
+          "authoredId": "native-sx-default-override",
+          "source": "src/typography/mui.ts",
+          "key": "src/typography/mui.ts#authored:native-sx-default-override",
+          "operator": "authored",
+          "function": "nativeTypographyRequests",
+          "intent": "Override native defaults even when no font size was requested",
+          "author": "native-sx behavioral challenges",
+          "original": "  if (!value || typeof value !== `object`) return []",
+          "replacement": "  if (!value || typeof value !== `object`) return []\n  if (!Object.prototype.hasOwnProperty.call(value, `fontSize`) && !Object.keys(value).some(key => key.startsWith(`@media`))) return [{ \"&&&\": { fontSize: 11 } }]",
+          "line": 53,
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 1.164163916999998,
+          "batch": "number11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/fd1219d5-4f9d-4e91-a628-08ec52be3a7c.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "authored:native-sx-weak-priority",
+      "key": "src/typography/mui.ts#authored:native-sx-weak-priority",
+      "authored": true,
+      "batch": "number11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/6be324b5-4457-417b-a043-dfb42e2eef82.json"
+      ],
+      "attempts": [
+        {
+          "id": "authored:native-sx-weak-priority",
+          "authored": true,
+          "authoredId": "native-sx-weak-priority",
+          "source": "src/typography/mui.ts",
+          "key": "src/typography/mui.ts#authored:native-sx-weak-priority",
+          "operator": "authored",
+          "function": "nativeTypographyRequests",
+          "intent": "Let semantic normalization replace an explicit native raw size",
+          "author": "native-sx behavioral challenges",
+          "original": "\"&&&\"",
+          "replacement": "\"&\"",
+          "line": 64,
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 1.1555312910000066,
+          "batch": "number11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/number11/receipts/6be324b5-4457-417b-a043-dfb42e2eef82.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "authored:native-sx-ignore-zero",
+      "key": "src/typography/mui.ts#authored:native-sx-ignore-zero",
+      "authored": true,
+      "batch": "number0",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":0,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number0/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/number0/receipts/b162c264-a865-4a46-a0b8-14d4c41c9a13.json"
+      ],
+      "attempts": [
+        {
+          "id": "authored:native-sx-ignore-zero",
+          "authored": true,
+          "authoredId": "native-sx-ignore-zero",
+          "source": "src/typography/mui.ts",
+          "key": "src/typography/mui.ts#authored:native-sx-ignore-zero",
+          "operator": "authored",
+          "function": "nativeTypographyRequests",
+          "intent": "Treat a resolved zero size as omitted",
+          "author": "native-sx behavioral challenges",
+          "original": "if (key === `fontSize`)",
+          "replacement": "if (key === `fontSize` && Number.parseFloat(String(request)) !== 0)",
+          "line": 61,
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"number\",\"value\":0,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 1.0989384160000009,
+          "batch": "number0",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/number0/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/number0/receipts/b162c264-a865-4a46-a0b8-14d4c41c9a13.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M39",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "batch": "object11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"object\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/receipts/e8ed3b4a-8542-44c7-b871-f24a5869d19d.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M39",
+          "number": 39,
+          "source": "src/typography/mui.ts",
+          "line": 56,
+          "position": 2227,
+          "operator": "if-true",
+          "original": "key.startsWith(`@media`)",
+          "replacement": "true",
+          "anchor": "if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:if-true:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/native-sx.oracle.test.ts"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"object\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 10.481595416999998,
+          "batch": "object11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/receipts/e8ed3b4a-8542-44c7-b871-f24a5869d19d.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M40",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "batch": "object11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"object\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/receipts/59f774d2-82d1-4242-9300-0adaa19b8616.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M40",
+          "number": 40,
+          "source": "src/typography/mui.ts",
+          "line": 56,
+          "position": 2227,
+          "operator": "if-false",
+          "original": "key.startsWith(`@media`)",
+          "replacement": "false",
+          "anchor": "if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:if-false:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/native-sx.oracle.test.ts"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"object\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 12.807173666000002,
+          "batch": "object11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/receipts/59f774d2-82d1-4242-9300-0adaa19b8616.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M41",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "batch": "object11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"object\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/receipts/7328f9a2-4cef-4a1c-a87d-d5ec6bab734a.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M41",
+          "number": 41,
+          "source": "src/typography/mui.ts",
+          "line": 56,
+          "position": 2227,
+          "operator": "value-undefined",
+          "original": "key.startsWith(`@media`)",
+          "replacement": "undefined",
+          "anchor": "if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/native-sx.oracle.test.ts"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"object\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 12.831730000000004,
+          "batch": "object11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/receipts/7328f9a2-4cef-4a1c-a87d-d5ec6bab734a.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M42",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "batch": "object11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"object\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/receipts/f3584945-771a-48c4-ab39-fb3d700a70ab.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M42",
+          "number": 42,
+          "source": "src/typography/mui.ts",
+          "line": 57,
+          "position": 2268,
+          "operator": "return-undefined",
+          "original": "nativeTypographyRequests(request).map((style) => ({\n          [key]: style,\n        }))",
+          "replacement": "undefined",
+          "anchor": "return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/native-sx.oracle.test.ts"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"object\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 12.867105582999997,
+          "batch": "object11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/receipts/f3584945-771a-48c4-ab39-fb3d700a70ab.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M43",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "batch": "object11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"object\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/receipts/ad6ecc64-9a9a-4895-82e0-e3be1f7c2e85.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M43",
+          "number": 43,
+          "source": "src/typography/mui.ts",
+          "line": 57,
+          "position": 2268,
+          "operator": "value-undefined",
+          "original": "nativeTypographyRequests(request).map((style) => ({\n          [key]: style,\n        }))",
+          "replacement": "undefined",
+          "anchor": "return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/native-sx.oracle.test.ts"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"object\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 13.519406042000002,
+          "batch": "object11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/receipts/ad6ecc64-9a9a-4895-82e0-e3be1f7c2e85.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M44",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+      "batch": "object11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"object\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/receipts/4c9adafd-e4d4-4cc0-88b3-830e49c9ae1f.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M44",
+          "number": 44,
+          "source": "src/typography/mui.ts",
+          "line": 58,
+          "position": 2330,
+          "operator": "field-drop",
+          "original": "[key]: style",
+          "replacement": "",
+          "anchor": "return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:field-drop:return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) )",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/native-sx.oracle.test.ts"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"object\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 13.289411250000004,
+          "batch": "object11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/receipts/4c9adafd-e4d4-4cc0-88b3-830e49c9ae1f.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "authored:native-sx-flatten-media",
+      "key": "src/typography/mui.ts#authored:native-sx-flatten-media",
+      "authored": true,
+      "batch": "object11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"object\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/receipts/2e13ce70-7842-48d5-9443-f343a2ee2957.json"
+      ],
+      "attempts": [
+        {
+          "id": "authored:native-sx-flatten-media",
+          "authored": true,
+          "authoredId": "native-sx-flatten-media",
+          "source": "src/typography/mui.ts",
+          "key": "src/typography/mui.ts#authored:native-sx-flatten-media",
+          "operator": "authored",
+          "function": "nativeTypographyRequests",
+          "intent": "Publish responsive native sizes without their media conditions",
+          "author": "native-sx behavioral challenges",
+          "original": "        return nativeTypographyRequests(request).map((style) => ({\n          [key]: style,\n        }))",
+          "replacement": "        return nativeTypographyRequests(request)",
+          "line": 57,
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"object\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 1.1262124169999879,
+          "batch": "object11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/object11/receipts/2e13ce70-7842-48d5-9443-f343a2ee2957.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "authored:native-sx-omit-strings",
+      "key": "src/typography/mui.ts#authored:native-sx-omit-strings",
+      "authored": true,
+      "batch": "px11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"px\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/px11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/px11/receipts/e4d60bc6-48a2-4d26-9896-10ce16c59a21.json"
+      ],
+      "attempts": [
+        {
+          "id": "authored:native-sx-omit-strings",
+          "authored": true,
+          "authoredId": "native-sx-omit-strings",
+          "source": "src/typography/mui.ts",
+          "key": "src/typography/mui.ts#authored:native-sx-omit-strings",
+          "operator": "authored",
+          "function": "nativeTypographyRequests",
+          "intent": "Ignore string-valued native font sizes",
+          "author": "native-sx behavioral challenges",
+          "original": "if (key === `fontSize`)",
+          "replacement": "if (key === `fontSize` && typeof request === `number`)",
+          "line": 61,
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"px\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 1.2062057499999974,
+          "batch": "px11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/px11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/px11/receipts/e4d60bc6-48a2-4d26-9896-10ce16c59a21.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "authored:native-sx-rem-becomes-px",
+      "key": "src/typography/mui.ts#authored:native-sx-rem-becomes-px",
+      "authored": true,
+      "batch": "rem11",
+      "outcome": "killed",
+      "laws": [
+        "same-element physical sizing"
+      ],
+      "by": [
+        "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"rem\",\"value\":11,\"steps\":1}"
+      ],
+      "registeredCheckpoint": "rendered",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/rem11/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/rem11/receipts/2a93feb9-17e2-4266-89bb-9bdf419dd3c5.json"
+      ],
+      "attempts": [
+        {
+          "id": "authored:native-sx-rem-becomes-px",
+          "authored": true,
+          "authoredId": "native-sx-rem-becomes-px",
+          "source": "src/typography/mui.ts",
+          "key": "src/typography/mui.ts#authored:native-sx-rem-becomes-px",
+          "operator": "authored",
+          "function": "nativeTypographyRequests",
+          "intent": "Treat a rem request as a px request",
+          "author": "native-sx behavioral challenges",
+          "original": "            fontSize: request,",
+          "replacement": "            fontSize: typeof request === `string` ? request.replace(`rem`, `px`) : request,",
+          "line": 65,
+          "outcome": "killed",
+          "by": [
+            "native-same-element-sx-physical-size > {\"tag\":\"code\",\"form\":\"rem\",\"value\":11,\"steps\":1}"
+          ],
+          "laws": [
+            "same-element physical sizing"
+          ],
+          "randomAlso": false,
+          "seconds": 1.2246066250000003,
+          "batch": "rem11",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/rem11/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/rem11/receipts/2a93feb9-17e2-4266-89bb-9bdf419dd3c5.json"
+          ],
+          "registeredCheckpoint": "rendered"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M37",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : NativeTypographyStyle [ ] => { if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )\n      if (!terms.length) return []\n      switch (key) {\n        case ` margin `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[2] ?? terms[0],\n            },\n          ]\n        case ` marginBlock `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[1] ?? terms[0],\n            },\n          ]\n        case ` marginTop `:\n        case ` marginBlockStart `:\n          return [{ \"--type-margin-start\": terms[0] }]\n        case ` marginBottom `:\n        case ` marginBlockEnd `:\n          return [{ \"--type-margin-end\": terms[0] }]\n        default:\n          return []\n      }\n    }\n  )",
+      "batch": "recipe-with-receipts",
+      "outcome": "killed",
+      "laws": [
+        "native responsive relationships"
+      ],
+      "by": [
+        "recipes-native-responsive-relationships > {\"host\":\"mui\",\"container\":false,\"indent\":false,\"override\":\"zero\",\"extended\":true}"
+      ],
+      "registeredCheckpoint": "compiled",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-with-receipts/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-with-receipts/receipts/be6eb212-c03f-4641-b1c0-6d61c2561e73.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M37",
+          "number": 37,
+          "source": "src/typography/mui.ts",
+          "line": 54,
+          "position": 2135,
+          "operator": "return-undefined",
+          "original": "Object.entries(value).flatMap(\n    ([key, request]): NativeTypographyStyle[] => {\n      if (key.startsWith(`@media`))\n        return nativeTypographyRequests(request).map((style) => ({\n          [key]: style,\n        }))\n      if (typeof request !== `number` && typeof request !== `string`) return []\n      if (key === `fontSize`)\n        return [\n          {\n            \"&&&\": {\n              fontSize: request,\n            },\n          },\n        ]\n      const terms = marginTerms(\n        typeof request === `number` ? `${request}px` : request\n      )\n      if (!terms.length) return []\n      switch (key) {\n        case `margin`:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[2] ?? terms[0],\n            },\n          ]\n        case `marginBlock`:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[1] ?? terms[0],\n            },\n          ]\n        case `marginTop`:\n        case `marginBlockStart`:\n          return [{ \"--type-margin-start\": terms[0] }]\n        case `marginBottom`:\n        case `marginBlockEnd`:\n          return [{ \"--type-margin-end\": terms[0] }]\n        default:\n          return []\n      }\n    }\n  )",
+          "replacement": "undefined",
+          "anchor": "return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : NativeTypographyStyle [ ] => { if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )\n      if (!terms.length) return []\n      switch (key) {\n        case ` margin `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[2] ?? terms[0],\n            },\n          ]\n        case ` marginBlock `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[1] ?? terms[0],\n            },\n          ]\n        case ` marginTop `:\n        case ` marginBlockStart `:\n          return [{ \"--type-margin-start\": terms[0] }]\n        case ` marginBottom `:\n        case ` marginBlockEnd `:\n          return [{ \"--type-margin-end\": terms[0] }]\n        default:\n          return []\n      }\n    }\n  )",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:return-undefined:return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : NativeTypographyStyle [ ] => { if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )\n      if (!terms.length) return []\n      switch (key) {\n        case ` margin `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[2] ?? terms[0],\n            },\n          ]\n        case ` marginBlock `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[1] ?? terms[0],\n            },\n          ]\n        case ` marginTop `:\n        case ` marginBlockStart `:\n          return [{ \"--type-margin-start\": terms[0] }]\n        case ` marginBottom `:\n        case ` marginBlockEnd `:\n          return [{ \"--type-margin-end\": terms[0] }]\n        default:\n          return []\n      }\n    }\n  )",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/recipe-receiving.oracle.test.tsx"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "recipes-native-responsive-relationships > {\"host\":\"mui\",\"container\":false,\"indent\":false,\"override\":\"zero\",\"extended\":true}"
+          ],
+          "laws": [
+            "native responsive relationships"
+          ],
+          "randomAlso": false,
+          "seconds": 0.4708817500000005,
+          "batch": "recipe-with-receipts",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-with-receipts/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-with-receipts/receipts/be6eb212-c03f-4641-b1c0-6d61c2561e73.json"
+          ],
+          "registeredCheckpoint": "compiled"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M38",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : NativeTypographyStyle [ ] => { if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )\n      if (!terms.length) return []\n      switch (key) {\n        case ` margin `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[2] ?? terms[0],\n            },\n          ]\n        case ` marginBlock `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[1] ?? terms[0],\n            },\n          ]\n        case ` marginTop `:\n        case ` marginBlockStart `:\n          return [{ \"--type-margin-start\": terms[0] }]\n        case ` marginBottom `:\n        case ` marginBlockEnd `:\n          return [{ \"--type-margin-end\": terms[0] }]\n        default:\n          return []\n      }\n    }\n  )",
+      "batch": "recipe-with-receipts",
+      "outcome": "killed",
+      "laws": [
+        "native responsive relationships"
+      ],
+      "by": [
+        "recipes-native-responsive-relationships > {\"host\":\"mui\",\"container\":false,\"indent\":false,\"override\":\"zero\",\"extended\":true}"
+      ],
+      "registeredCheckpoint": "compiled",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-with-receipts/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-with-receipts/receipts/0884b814-2e0a-4fbb-bc84-df6a6d3ca6e5.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M38",
+          "number": 38,
+          "source": "src/typography/mui.ts",
+          "line": 54,
+          "position": 2135,
+          "operator": "value-undefined",
+          "original": "Object.entries(value).flatMap(\n    ([key, request]): NativeTypographyStyle[] => {\n      if (key.startsWith(`@media`))\n        return nativeTypographyRequests(request).map((style) => ({\n          [key]: style,\n        }))\n      if (typeof request !== `number` && typeof request !== `string`) return []\n      if (key === `fontSize`)\n        return [\n          {\n            \"&&&\": {\n              fontSize: request,\n            },\n          },\n        ]\n      const terms = marginTerms(\n        typeof request === `number` ? `${request}px` : request\n      )\n      if (!terms.length) return []\n      switch (key) {\n        case `margin`:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[2] ?? terms[0],\n            },\n          ]\n        case `marginBlock`:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[1] ?? terms[0],\n            },\n          ]\n        case `marginTop`:\n        case `marginBlockStart`:\n          return [{ \"--type-margin-start\": terms[0] }]\n        case `marginBottom`:\n        case `marginBlockEnd`:\n          return [{ \"--type-margin-end\": terms[0] }]\n        default:\n          return []\n      }\n    }\n  )",
+          "replacement": "undefined",
+          "anchor": "return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : NativeTypographyStyle [ ] => { if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )\n      if (!terms.length) return []\n      switch (key) {\n        case ` margin `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[2] ?? terms[0],\n            },\n          ]\n        case ` marginBlock `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[1] ?? terms[0],\n            },\n          ]\n        case ` marginTop `:\n        case ` marginBlockStart `:\n          return [{ \"--type-margin-start\": terms[0] }]\n        case ` marginBottom `:\n        case ` marginBlockEnd `:\n          return [{ \"--type-margin-end\": terms[0] }]\n        default:\n          return []\n      }\n    }\n  )",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:return Object . entries ( value ) . flatMap ( ( [ key , request ] ) : NativeTypographyStyle [ ] => { if ( key . startsWith ( `@media` ) ) return nativeTypographyRequests ( request ) . map ( ( style ) => ( { [ key ] : style , } ) ) if ( typeof request !== `number` && typeof request !== `string` ) return [ ] if ( key === `fontSize` ) return [ { \"&&&\" : { fontSize : request , } , } , ] const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )\n      if (!terms.length) return []\n      switch (key) {\n        case ` margin `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[2] ?? terms[0],\n            },\n          ]\n        case ` marginBlock `:\n          return [\n            {\n              \"--type-margin-start\": terms[0],\n              \"--type-margin-end\": terms[1] ?? terms[0],\n            },\n          ]\n        case ` marginTop `:\n        case ` marginBlockStart `:\n          return [{ \"--type-margin-start\": terms[0] }]\n        case ` marginBottom `:\n        case ` marginBlockEnd `:\n          return [{ \"--type-margin-end\": terms[0] }]\n        default:\n          return []\n      }\n    }\n  )",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/recipe-receiving.oracle.test.tsx"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "recipes-native-responsive-relationships > {\"host\":\"mui\",\"container\":false,\"indent\":false,\"override\":\"zero\",\"extended\":true}"
+          ],
+          "laws": [
+            "native responsive relationships"
+          ],
+          "randomAlso": false,
+          "seconds": 0.4007596249999988,
+          "batch": "recipe-with-receipts",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-with-receipts/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-with-receipts/receipts/0884b814-2e0a-4fbb-bc84-df6a6d3ca6e5.json"
+          ],
+          "registeredCheckpoint": "compiled"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M57",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )",
+      "batch": "recipe-with-receipts",
+      "outcome": "killed",
+      "laws": [
+        "native responsive relationships"
+      ],
+      "by": [
+        "recipes-native-responsive-relationships > {\"host\":\"mui\",\"container\":false,\"indent\":false,\"override\":\"zero\",\"extended\":true}"
+      ],
+      "registeredCheckpoint": "compiled",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-with-receipts/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-with-receipts/receipts/b48eb9be-2063-41ae-afa6-d363a451dc2a.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M57",
+          "number": 57,
+          "source": "src/typography/mui.ts",
+          "line": 69,
+          "position": 2607,
+          "operator": "value-undefined",
+          "original": "marginTerms(\n        typeof request === `number` ? `${request}px` : request\n      )",
+          "replacement": "undefined",
+          "anchor": "const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:value-undefined:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/recipe-receiving.oracle.test.tsx"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "recipes-native-responsive-relationships > {\"host\":\"mui\",\"container\":false,\"indent\":false,\"override\":\"zero\",\"extended\":true}"
+          ],
+          "laws": [
+            "native responsive relationships"
+          ],
+          "randomAlso": false,
+          "seconds": 0.4638944169999995,
+          "batch": "recipe-with-receipts",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-with-receipts/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-with-receipts/receipts/b48eb9be-2063-41ae-afa6-d363a451dc2a.json"
+          ],
+          "registeredCheckpoint": "compiled"
+        }
+      ]
+    },
+    {
+      "id": "typography/mui.ts:M58",
+      "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )",
+      "batch": "recipe-m58-existing-mui",
+      "outcome": "killed",
+      "laws": [
+        "paragraph separation"
+      ],
+      "by": [
+        "recipes-paragraph-separation > {\"host\":\"mui\",\"container\":false,\"indent\":false,\"override\":\"zero\",\"extended\":true}"
+      ],
+      "registeredCheckpoint": "layout",
+      "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/gaps/results.json",
+      "receipts": [
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/9f626b31-4989-49da-95a6-23951b483b00.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/c3346b8c-ac45-4e01-851f-ea62a7a6c7e6.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/58a74d7f-af44-439b-b730-6d4a10ad95bd.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/6bd5ab5b-073d-4f81-9e09-5bdc0337ffc8.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/6f0c934b-84b7-4f90-8f44-0b5fc7893baf.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/3a6859bd-e8f4-42e3-bd4e-2c30a0d33b18.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/2e0cc2d8-c5f0-4545-acc0-2bf0f7d221e9.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/60ada1c9-946d-4b73-a560-46ad849e858f.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/ca48995a-882d-4ac5-bcf7-c92611c9114b.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/d271018e-9b91-4a54-a73c-18042a9874a9.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/bb43f42c-694d-441c-a8c3-d9ac1c14ec5e.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/22df5540-24ad-4276-8c27-deec7b88c2e3.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/fe0dd326-0b33-4217-8a00-6431daf374cb.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/f2c3449e-847a-4562-aaf9-a0fed51dd909.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/1f8968fb-ee05-4e45-b9aa-ed1204a9169f.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/cf1a68c8-d609-49d3-90a5-b72bd36e3e0e.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/0941339c-8e16-40b2-8327-b8558cc8ce75.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/7460d99d-b671-4521-bea7-cf5593c77687.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/54048c9f-af88-4611-ad04-db6b997a2fbb.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/ee1f7e0e-660f-4188-b8b5-d9e495cda66e.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/e9fbfe2e-bac2-4459-8db7-41235d2949e9.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/abd54b9c-77f7-4977-bcdd-d5db505330d8.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/2f984239-460a-420b-a3e9-924e9a2a6537.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/7352bd35-bc6d-4884-b08d-bb3c8e2c4e42.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/9f0830b5-99f3-420f-8fe6-2a0d335d0979.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/c2032c11-413e-4c36-a45e-9490929f3fa5.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/2f7c8d56-1886-4b23-8dce-05704fe61aa2.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/e3886b77-b8ca-4d87-9a30-9e74f7ba78e6.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/bcae8602-e2d0-4b7d-beaa-c8afd1010265.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/af4d3512-8b89-4902-979c-9ac8932c0e86.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/f7516bb3-3229-48e1-8d99-f193569df258.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/17d7dbbb-f30a-421a-a5e1-e2f84f257187.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/04be2de2-f17f-4e9d-9e00-d89db99f0743.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/643c7e46-7db5-458d-97aa-0fb2fa158781.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/89752f13-fef8-4f86-a545-08f113d4264f.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/3ed8f302-9f1f-4dfc-a2f1-1a066f7f39f3.json",
+        "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/58cc913f-125b-4f56-9d2e-34550b60bd72.json"
+      ],
+      "attempts": [
+        {
+          "id": "typography/mui.ts:M58",
+          "number": 58,
+          "source": "src/typography/mui.ts",
+          "line": 70,
+          "position": 2643,
+          "operator": "binary-swap",
+          "original": "===",
+          "replacement": "!==",
+          "anchor": "const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/recipe-receiving.oracle.test.tsx"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "survived",
+          "seconds": 0.45873233400000024,
+          "changedTests": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/recipe-receiving.oracle.test.tsx > recipes-native-responsive-relationships > {\"host\":\"mui\",\"container\":false,\"indent\":false,\"override\":\"zero\",\"extended\":true}"
+          ],
+          "class": "not-judged",
+          "batch": "recipe-with-receipts",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-with-receipts/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-with-receipts/receipts/b1683c42-0d51-4380-8f63-6fce850e0a4f.json"
+          ],
+          "registeredCheckpoint": "layout"
+        },
+        {
+          "id": "typography/mui.ts:M58",
+          "number": 58,
+          "source": "src/typography/mui.ts",
+          "line": 70,
+          "position": 2643,
+          "operator": "binary-swap",
+          "original": "===",
+          "replacement": "!==",
+          "anchor": "const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/recipe-receiving.oracle.test.tsx"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "survived",
+          "seconds": 0.5464947919999995,
+          "changedTests": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/recipe-receiving.oracle.test.tsx > recipes-native-responsive-relationships > {\"host\":\"mui\",\"container\":false,\"indent\":false,\"override\":\"positive\",\"extended\":false}"
+          ],
+          "class": "not-judged",
+          "batch": "recipe-positive",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-positive/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-positive/receipts/39a4e44f-52ea-459e-8e5c-1575a35fa3a9.json"
+          ],
+          "registeredCheckpoint": "layout"
+        },
+        {
+          "id": "typography/mui.ts:M58",
+          "number": 58,
+          "source": "src/typography/mui.ts",
+          "line": 70,
+          "position": 2643,
+          "operator": "binary-swap",
+          "original": "===",
+          "replacement": "!==",
+          "anchor": "const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )",
+          "function": "nativeTypographyRequests",
+          "key": "src/typography/mui.ts#nativeTypographyRequests:binary-swap:const terms = marginTerms ( typeof request === `number` ? `${ request } px ` : request\n      )",
+          "oracleFiles": [
+            "/Users/kyle.mathews/programs/typography-next/oracles/recipe-receiving.oracle.test.tsx"
+          ],
+          "ordinaryFiles": [],
+          "outcome": "killed",
+          "by": [
+            "recipes-paragraph-separation > {\"host\":\"mui\",\"container\":false,\"indent\":false,\"override\":\"zero\",\"extended\":true}"
+          ],
+          "laws": [
+            "paragraph separation"
+          ],
+          "randomAlso": false,
+          "seconds": 7.099892874999997,
+          "batch": "recipe-m58-existing-mui",
+          "report": "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/gaps/results.json",
+          "receipts": [
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/9f626b31-4989-49da-95a6-23951b483b00.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/c3346b8c-ac45-4e01-851f-ea62a7a6c7e6.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/58a74d7f-af44-439b-b730-6d4a10ad95bd.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/6bd5ab5b-073d-4f81-9e09-5bdc0337ffc8.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/6f0c934b-84b7-4f90-8f44-0b5fc7893baf.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/3a6859bd-e8f4-42e3-bd4e-2c30a0d33b18.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/2e0cc2d8-c5f0-4545-acc0-2bf0f7d221e9.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/60ada1c9-946d-4b73-a560-46ad849e858f.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/ca48995a-882d-4ac5-bcf7-c92611c9114b.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/d271018e-9b91-4a54-a73c-18042a9874a9.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/bb43f42c-694d-441c-a8c3-d9ac1c14ec5e.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/22df5540-24ad-4276-8c27-deec7b88c2e3.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/fe0dd326-0b33-4217-8a00-6431daf374cb.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/f2c3449e-847a-4562-aaf9-a0fed51dd909.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/1f8968fb-ee05-4e45-b9aa-ed1204a9169f.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/cf1a68c8-d609-49d3-90a5-b72bd36e3e0e.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/0941339c-8e16-40b2-8327-b8558cc8ce75.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/7460d99d-b671-4521-bea7-cf5593c77687.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/54048c9f-af88-4611-ad04-db6b997a2fbb.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/ee1f7e0e-660f-4188-b8b5-d9e495cda66e.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/e9fbfe2e-bac2-4459-8db7-41235d2949e9.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/abd54b9c-77f7-4977-bcdd-d5db505330d8.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/2f984239-460a-420b-a3e9-924e9a2a6537.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/7352bd35-bc6d-4884-b08d-bb3c8e2c4e42.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/9f0830b5-99f3-420f-8fe6-2a0d335d0979.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/c2032c11-413e-4c36-a45e-9490929f3fa5.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/2f7c8d56-1886-4b23-8dce-05704fe61aa2.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/e3886b77-b8ca-4d87-9a30-9e74f7ba78e6.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/bcae8602-e2d0-4b7d-beaa-c8afd1010265.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/af4d3512-8b89-4902-979c-9ac8932c0e86.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/f7516bb3-3229-48e1-8d99-f193569df258.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/17d7dbbb-f30a-421a-a5e1-e2f84f257187.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/04be2de2-f17f-4e9d-9e00-d89db99f0743.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/643c7e46-7db5-458d-97aa-0fb2fa158781.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/89752f13-fef8-4f86-a545-08f113d4264f.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/3ed8f302-9f1f-4dfc-a2f1-1a066f7f39f3.json",
+            "raw-evidence.tar.gz::native-sx-current-fault-verification/recipe-m58-existing-mui/receipts/58cc913f-125b-4f56-9d2e-34550b60bd72.json"
+          ],
+          "registeredCheckpoint": "layout"
+        }
+      ]
+    }
+  ],
+  "originalSummary": "raw-evidence.tar.gz::native-sx-current-fault-verification/summary.json",
+  "rawReceiptIndex": "raw-evidence.tar.gz::native-sx-current-fault-verification/receipt-index.json"
+}

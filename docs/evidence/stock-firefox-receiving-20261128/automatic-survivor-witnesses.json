@@ -1,0 +1,130 @@
+[
+  {
+    "id": "M6",
+    "requested": "invalid",
+    "env": {},
+    "find": "Error(`Unsupported receiving engine: ${requested}`)",
+    "replacement": "undefined",
+    "versions": [
+      {
+        "name": "baseline",
+        "sha256": "d7b1a516802474a0996f69cd83e329f4f48c589aa3930c1c98c628c3698bc4b8",
+        "choice": {
+          "threw": true,
+          "thrownType": "object",
+          "thrownBrand": "[object Error]",
+          "text": "Error: Unsupported receiving engine: invalid"
+        },
+        "launch": {
+          "threw": true,
+          "thrownType": "object",
+          "thrownBrand": "[object Error]",
+          "text": "Error: Unsupported receiving engine: invalid"
+        }
+      },
+      {
+        "name": "mutant",
+        "sha256": "5925be13abd97fbda64bb6d8208ed8a8d642d4350242193da073f656ea094da5",
+        "choice": {
+          "threw": true,
+          "thrownType": "undefined",
+          "thrownBrand": "[object Undefined]",
+          "text": "undefined"
+        },
+        "launch": {
+          "threw": true,
+          "thrownType": "undefined",
+          "thrownBrand": "[object Undefined]",
+          "text": "undefined"
+        }
+      }
+    ]
+  },
+  {
+    "id": "M18",
+    "requested": "firefox",
+    "env": {
+      "ORACLE_BROWSER_CHANNEL": "chrome"
+    },
+    "find": "Error(`Unsupported receiving product ${channel} for ${engine}`)",
+    "replacement": "undefined",
+    "versions": [
+      {
+        "name": "baseline",
+        "sha256": "d7b1a516802474a0996f69cd83e329f4f48c589aa3930c1c98c628c3698bc4b8",
+        "choice": {
+          "threw": true,
+          "thrownType": "object",
+          "thrownBrand": "[object Error]",
+          "text": "Error: Unsupported receiving product chrome for firefox"
+        },
+        "launch": {
+          "threw": true,
+          "thrownType": "object",
+          "thrownBrand": "[object Error]",
+          "text": "Error: Unsupported receiving product chrome for firefox"
+        }
+      },
+      {
+        "name": "mutant",
+        "sha256": "981c925e7dbc1c6f9aa292ad4abff9b6229296ffbd25ef7b62730e12a46ee983",
+        "choice": {
+          "threw": true,
+          "thrownType": "undefined",
+          "thrownBrand": "[object Undefined]",
+          "text": "undefined"
+        },
+        "launch": {
+          "threw": true,
+          "thrownType": "undefined",
+          "thrownBrand": "[object Undefined]",
+          "text": "undefined"
+        }
+      }
+    ]
+  },
+  {
+    "id": "M24",
+    "requested": "chromium",
+    "env": {
+      "CHROME_PATH": "/test/browser",
+      "ORACLE_BROWSER_CHANNEL": "chrome"
+    },
+    "find": "Error(`Choose a receiving executable or product channel, not both`)",
+    "replacement": "undefined",
+    "versions": [
+      {
+        "name": "baseline",
+        "sha256": "d7b1a516802474a0996f69cd83e329f4f48c589aa3930c1c98c628c3698bc4b8",
+        "choice": {
+          "threw": true,
+          "thrownType": "object",
+          "thrownBrand": "[object Error]",
+          "text": "Error: Choose a receiving executable or product channel, not both"
+        },
+        "launch": {
+          "threw": true,
+          "thrownType": "object",
+          "thrownBrand": "[object Error]",
+          "text": "Error: Choose a receiving executable or product channel, not both"
+        }
+      },
+      {
+        "name": "mutant",
+        "sha256": "435476c7c47da4e2e642365d01fba5d67482d3dfee54fc6e96397674b568344e",
+        "choice": {
+          "threw": true,
+          "thrownType": "undefined",
+          "thrownBrand": "[object Undefined]",
+          "text": "undefined"
+        },
+        "launch": {
+          "threw": true,
+          "thrownType": "undefined",
+          "thrownBrand": "[object Undefined]",
+          "text": "undefined"
+        }
+      }
+    ]
+  }
+]

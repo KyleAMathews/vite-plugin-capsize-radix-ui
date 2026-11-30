@@ -1,0 +1,263 @@
+{
+  "date": "2026-11-25T05:16:35.462Z",
+  "engine": "webkit",
+  "node": "v24.19.0",
+  "browser": "26.5",
+  "platform": "darwin",
+  "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+  "reference": {
+    "A": 19.4609375,
+    "D": 7.23828125,
+    "H": 23.2,
+    "childReferenceSize": 45.254833995939045,
+    "childLineHeight": 65.61950929411161
+  },
+  "css": "body{margin:0;font-family:wrapper-inter;font-size:16px;line-height:23.2px}#host{margin:0}.text{font:inherit;margin:0;padding:0;border:0}.rt-Text.rt-r-size-8{font-size:45.254833995939045px;line-height:65.61950929411161px}.word{white-space:nowrap}[data-marker]{display:inline-block;width:0;height:0;font-size:0;line-height:0;vertical-align:11.6px}\n.native-trim{text-box:trim-both ex alphabetic;padding-block-start:calc(19.4609375px - 1ex);padding-block-end:7.23828125px}\n.outer{display:grid;grid-template-columns:minmax(0,1fr) 0;align-items:first baseline}\n.inner{display:grid;grid-template-columns:minmax(0,1fr) 0;grid-template-rows:0 auto;align-items:last baseline;margin-block-start:-1000px;margin-block-end:0}\n.inner>.text{grid-column:1;grid-row:1 / span 2;margin-block-start:0;margin-block-end:-1000px}\n.inner::after,.outer::after{content:\"\\200B\";display:block;grid-column:2;font-size:0;line-height:0;white-space:pre;width:0}\n.inner::after{grid-row:2;padding-block-start:0;padding-block-end:7.23828125px;align-self:last baseline}\n.outer::after{padding-block-start:19.4609375px;padding-block-end:0;align-self:first baseline}",
+  "rows": [
+    {
+      "scene": "one-line",
+      "kind": "current-text-box",
+      "containerWidth": 600,
+      "expectedLines": 1,
+      "height": 26.6875,
+      "width": 600,
+      "textTop": 0,
+      "textHeight": 26.6875,
+      "markers": {
+        "one": 19.44375
+      },
+      "uniqueBaselines": [
+        19.444
+      ],
+      "firstError": -0.016937500000000938,
+      "lastDescent": 7.243500000000001,
+      "descentError": 0.005218750000000938,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": null
+    },
+    {
+      "scene": "one-line",
+      "kind": "baseline-wrappers",
+      "containerWidth": 600,
+      "expectedLines": 1,
+      "height": 26.6875,
+      "width": 600,
+      "textTop": 2.046875,
+      "textHeight": 23.1875,
+      "markers": {
+        "one": 19.459375
+      },
+      "uniqueBaselines": [
+        19.459
+      ],
+      "firstError": -0.0019375000000003695,
+      "lastDescent": 7.2285,
+      "descentError": -0.00978124999999963,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": null
+    },
+    {
+      "scene": "three-lines",
+      "kind": "current-text-box",
+      "containerWidth": 600,
+      "expectedLines": 3,
+      "height": 73.078125,
+      "width": 600,
+      "textTop": 0,
+      "textHeight": 73.078125,
+      "markers": {
+        "line-1": 19.44375,
+        "line-2": 42.646875,
+        "line-3": 65.85
+      },
+      "uniqueBaselines": [
+        19.444,
+        42.647,
+        65.85
+      ],
+      "firstError": -0.016937500000000938,
+      "lastDescent": 7.228125000000006,
+      "descentError": -0.010156249999994316,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": null
+    },
+    {
+      "scene": "three-lines",
+      "kind": "baseline-wrappers",
+      "containerWidth": 600,
+      "expectedLines": 3,
+      "height": 73.09375,
+      "width": 600,
+      "textTop": 2.046875,
+      "textHeight": 69.59375,
+      "markers": {
+        "line-1": 19.459375,
+        "line-2": 42.6625,
+        "line-3": 65.865625
+      },
+      "uniqueBaselines": [
+        19.459,
+        42.663,
+        65.866
+      ],
+      "firstError": -0.0019375000000003695,
+      "lastDescent": 7.22775,
+      "descentError": -0.010531249999999659,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": null
+    },
+    {
+      "scene": "native-inline-size8",
+      "kind": "current-text-box",
+      "containerWidth": 600,
+      "height": 60.453125,
+      "width": 600,
+      "textTop": 0,
+      "textHeight": 60.453125,
+      "markers": {
+        "one": 19.44375,
+        "two": 53.209375
+      },
+      "uniqueBaselines": [
+        19.444,
+        53.209
+      ],
+      "firstError": -0.016937500000000938,
+      "lastDescent": 7.244124999999997,
+      "descentError": 0.005843749999996817,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": {
+        "fontSize": "45.254833px",
+        "lineHeight": "65.619507px"
+      }
+    },
+    {
+      "scene": "native-inline-size8",
+      "kind": "baseline-wrappers",
+      "containerWidth": 600,
+      "height": 60.453125,
+      "width": 600,
+      "textTop": -29.8125,
+      "textHeight": 88.8125,
+      "markers": {
+        "one": 19.459375,
+        "two": 53.225
+      },
+      "uniqueBaselines": [
+        19.459,
+        53.225
+      ],
+      "firstError": -0.0019375000000003695,
+      "lastDescent": 7.228124999999999,
+      "descentError": -0.010156250000001421,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": {
+        "fontSize": "45.254833px",
+        "lineHeight": "65.619507px"
+      }
+    },
+    {
+      "scene": "narrow-normal-wrap",
+      "kind": "current-text-box",
+      "containerWidth": 140,
+      "height": 119.484375,
+      "width": 140,
+      "textTop": 0,
+      "textHeight": 119.484375,
+      "markers": {
+        "word-0": 19.44375,
+        "word-1": 19.44375,
+        "word-2": 19.44375,
+        "word-3": 42.646875,
+        "word-4": 42.646875,
+        "word-5": 42.646875,
+        "word-6": 42.646875,
+        "word-7": 65.85,
+        "word-8": 65.85,
+        "word-9": 65.85,
+        "word-10": 89.053125,
+        "word-11": 89.053125,
+        "word-12": 112.240625,
+        "word-13": 112.240625
+      },
+      "uniqueBaselines": [
+        19.444,
+        42.647,
+        65.85,
+        89.053,
+        112.241
+      ],
+      "firstError": -0.016937500000000938,
+      "lastDescent": 7.243375,
+      "descentError": 0.005093750000000341,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": null
+    },
+    {
+      "scene": "narrow-normal-wrap",
+      "kind": "baseline-wrappers",
+      "containerWidth": 140,
+      "height": 119.5,
+      "width": 140,
+      "textTop": 2.046875,
+      "textHeight": 116,
+      "markers": {
+        "word-0": 19.459375,
+        "word-1": 19.459375,
+        "word-2": 19.459375,
+        "word-3": 42.6625,
+        "word-4": 42.6625,
+        "word-5": 42.6625,
+        "word-6": 42.6625,
+        "word-7": 65.865625,
+        "word-8": 65.865625,
+        "word-9": 65.865625,
+        "word-10": 89.053125,
+        "word-11": 89.053125,
+        "word-12": 112.25625,
+        "word-13": 112.25625
+      },
+      "uniqueBaselines": [
+        19.459,
+        42.663,
+        65.866,
+        89.053,
+        112.256
+      ],
+      "firstError": -0.0019375000000003695,
+      "lastDescent": 7.244,
+      "descentError": 0.005718749999999773,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": null
+    }
+  ],
+  "summary": {
+    "rows": 8,
+    "candidateFailures": [],
+    "nativeSupportsTextBox": true
+  }
+}

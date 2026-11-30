@@ -1,0 +1,9 @@
+{
+  "src/devtools/panel.tsx": "a64e01b2d74556ac0ce17ce9d4f1fd36eb0dc7ee5bd1471d10fd3865d1eb7c6d",
+  "src/devtools/state.ts": "3c1f52346a6b37307a54bfe67531585c9b85a102901e030c357447eaf3b5b77d",
+  "demo/main.tsx": "a9694bbea5833f5d531498ed3043b9ffe170594adf4b31230716e125a4a431e8",
+  "mcp/src/schema.ts": "ba6f468fb0d986480b02ed25eb2bd7a692fb9a91a4a48977af30189d1fc16059",
+  "oracles/devtools-recipes.oracle.test.ts": "24ddb8e37131519b0c410ced97e72f8238fc2f51ae7ca42db6f11afeca7b74f7",
+  "oracles/devtools-recipe-fixture.tsx": "cb1c6cbb52e61cb9c408e14c258e9149ae2f30e1cc226973f5a963770e15db8a",
+  "oracles/recipe-schema.oracle.test.ts": "95648fbfd478f27bb945e2dcece1d332e4f749fd82a95954dd84edb2585b2d63"
+}

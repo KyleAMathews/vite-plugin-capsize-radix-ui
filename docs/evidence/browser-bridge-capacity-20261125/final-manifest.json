@@ -1,0 +1,101 @@
+{
+  "sources": {
+    "oracles/browser-source-bridge.mjs": "ed0393f7088ee8e7ce125719688618d2fb0b7d0b3cfa45bb261ac272787610d6",
+    "oracles/browser-source-bridge.d.mts": "a87a3debb3585b36ce2463e7610b1cafe1731043528eb378d130d85e6de79c16",
+    "oracles/browser-source-bridge.oracle.test.ts": "acc4c6f5d7db6f95352d3c18e50fd1c321bc5978ac471518abf24471093eb087",
+    "oracles/browser-source-bridge.vitest.config.ts": "5e77ee0e3df899c602edcac62bd134c24b35ac5731ff93a58c73fea9f12bf82a",
+    "oracles/native-sx-driver.ts": "8a6c68cefc3d9a5310e81d230a3130a9182ba67e540e5ee01a9805510388bfb0",
+    "oracles/native-sx-fixture.tsx": "a8c18694c5b944e8479c4442c6ca24881ef2acf58ae06f91c87246094bf4e410",
+    "oracles/native-sx.oracle.test.ts": "694dd2e73c1a05acf3ffc0a19b23a79b7ab6f31cbf2d427f98b6f3a92771cadc"
+  },
+  "artifacts": {
+    "results.md": {
+      "sha256": "3b43bb50d091a9baec34a6c6106d3a848911445a59abc6fc52d79d2f11ef028f",
+      "bytes": 7687
+    },
+    "repair.diff": {
+      "sha256": "1c75143a13c7a9a6cd946012639a485701358da85e4c8f4d4093606d2c4bed30",
+      "bytes": 38278
+    },
+    "review-ledger.md": {
+      "sha256": "d6423a835e78f78ae01a91135dbadad2ae7f712567040087caa034439c93fbf9",
+      "bytes": 4378
+    },
+    "final-summary.json": {
+      "sha256": "d0374df0dbaf3ad00bafd16267915b870b6487b080075e9e376c17607d7a6aa0",
+      "bytes": 4610
+    },
+    "before.json": {
+      "sha256": "5203e4f626e52234726a759df1a19a7446330ba24ab7a6c6c96cafefbff2592c",
+      "bytes": 45195
+    },
+    "after.json": {
+      "sha256": "73daeccad6869d7ae6f0972bd037605a65c4455055ec5f98408e4e5eae9a2ee3",
+      "bytes": 10217
+    },
+    "http-final.json": {
+      "sha256": "ee9fbb013f1645489b9a6279215e08286f34ab3dfe69e410dacd0be16512ff54",
+      "bytes": 13251
+    },
+    "http-final-receipts.jsonl": {
+      "sha256": "f94d74cc5505754ed469b4243b6db9ab26e6acbd721f18ab42bf47b1891c9912",
+      "bytes": 24630
+    },
+    "authored-http-receipts.jsonl": {
+      "sha256": "bcffab5556e9d42344652fdce11c9e44ef91e9567488839616839d5c4ade4dda",
+      "bytes": 27454133
+    },
+    "authored-http-gaps/results.json": {
+      "sha256": "55795b184d6dea36835381f5b2e5ef74fd07362e2919e37c4b8563259f784ae8",
+      "bytes": 2436
+    },
+    "cached-final-command.json": {
+      "sha256": "fbe83af48e60bee2f3ceed34e4ae1315a2e1ffb02f9056b815882b6db1a730a0",
+      "bytes": 9373
+    },
+    "cached-final.log": {
+      "sha256": "406af86b12b7edcd8735997a2b69eec974d7bcbbbc5ceddf441297d474e47ed9",
+      "bytes": 4122
+    },
+    "cached-final-gaps/results.json": {
+      "sha256": "b6b6dd243989a6289aad23ebdb1723aa0859d52508f2ed743ef2b6eada3d86a8",
+      "bytes": 2440
+    },
+    "cached-final-receipt.json": {
+      "sha256": "b2d4252b07ca2d963de25db371eb94c42972e0b2e8714bc07872338eefb36e3a",
+      "bytes": 869009
+    },
+    "cached-final-receipt.json.bridge.json": {
+      "sha256": "6dd34d0d5a27d19ca97969ba258085b187609a88e6b39e63d64b6f7263dd0891",
+      "bytes": 99859972
+    },
+    "cached-low-command.json": {
+      "sha256": "583a1819e9524dddb24b3031e8e538f000e4323fa0211236064b4013c3b5d094",
+      "bytes": 9371
+    },
+    "cached-low.log": {
+      "sha256": "50e3aedb3b02945a9d301c68297d8d0f1f376ee9f9b84477ba96f6cffd10d790",
+      "bytes": 3374
+    },
+    "cached-low-receipt.json": {
+      "sha256": "777cac56297d8d5dacd73188166c44eb390c1a205b6914945f5bde622bd11882",
+      "bytes": 11433381
+    },
+    "cached-low-receipt.json.bridge.json": {
+      "sha256": "1ad2786644ce71aa0c4c4cd9f9ba7564a3c1aeab5dc232b1774c3dd25de966bc",
+      "bytes": 3142182
+    },
+    "open-browser-codec-gap.json": {
+      "sha256": "75579857da556df0bf3a25544a63cf0d2e0aea705036cc5a58f97c33f5748836",
+      "bytes": 809
+    },
+    "native-compact-projection-audit.json": {
+      "sha256": "d2508a6b8780006e4580ab94b0f97654d175ce294bad4e028a5f26619bd9a25a",
+      "bytes": 11146
+    },
+    "mutants/truncate-string.json": {
+      "sha256": "2c50dcb07e0b6f4379091874a212eab68ea79c517d3f65d1966dd72782709ac1",
+      "bytes": 589
+    }
+  }
+}

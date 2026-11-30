@@ -1,0 +1,251 @@
+{
+ "run": {
+  "id": "f15265668cf9",
+  "inputs": "2 source files, 4 oracle files, 0 ordinary test files, 7 authored mutants, seed (none), pool threads; a partial run (--only or --sample)"
+ },
+ "options": {
+  "pkg": "/Users/kyle.mathews/programs/typography-next",
+  "envPrefix": "ORACLE",
+  "daemon": false,
+  "ordinary": false,
+  "contexts": 16,
+  "sources": [
+   "src/typography/project-inspection.ts",
+   "mcp/src/schema.ts"
+  ],
+  "out": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/overnight-20261124/mcp-handoff-gaps",
+  "only": [
+   "authored:static-only-rejected-source",
+   "authored:discard-input-status",
+   "authored:root-status-in-context",
+   "authored:rewrite-width",
+   "authored:discard-input-families",
+   "authored:drop-rejected-requests",
+   "authored:positive-only-provenance"
+  ],
+  "testTimeout": 15000,
+  "hangLimit": 10000,
+  "firstLimit": 2000,
+  "mutantLimit": 30000,
+  "pool": "threads",
+  "mutants": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/overnight-20261124/mcp-mutants",
+  "config": "oracles/project-source-handoff.vitest.config.ts"
+ },
+ "provisional": false,
+ "baseline": [
+  {
+   "file": "oracles/mcp-schema.oracle.test.ts",
+   "ordinary": false,
+   "passed": 33,
+   "failed": 0,
+   "skipped": 0
+  },
+  {
+   "file": "oracles/mcp-server.oracle.test.ts",
+   "ordinary": false,
+   "passed": 243,
+   "failed": 0,
+   "skipped": 0
+  },
+  {
+   "file": "oracles/mcp-source-schema.oracle.test.ts",
+   "ordinary": false,
+   "passed": 45,
+   "failed": 0,
+   "skipped": 0
+  },
+  {
+   "file": "oracles/project-inspection.oracle.test.ts",
+   "ordinary": false,
+   "passed": 198,
+   "failed": 0,
+   "skipped": 0
+  }
+ ],
+ "excluded": [],
+ "nondeterministic": [],
+ "mutantSeconds": 3.03,
+ "evidence": {
+  "reused": 0,
+  "computed": 25,
+  "cut": 0,
+  "idle": 0,
+  "spin": 0,
+  "rerun": 0,
+  "unchanged": 0,
+  "budget": 0
+ },
+ "results": [
+  {
+   "id": "authored:discard-input-families",
+   "authored": true,
+   "authoredId": "discard-input-families",
+   "source": "mcp/src/schema.ts",
+   "key": "mcp/src/schema.ts#authored:discard-input-families",
+   "operator": "authored",
+   "function": "projectSchema",
+   "intent": "Discard prepared family records during parsing",
+   "author": "self-generated",
+   "original": "inputSources: z.array(inputSourceSchema).optional()",
+   "replacement": "inputSources: z.array(inputSourceSchema).optional().transform(()=>undefined)",
+   "line": 140,
+   "outcome": "killed",
+   "by": [
+    "mcp-server-handoff > fixed seed 20261123: rejected variable",
+    "mcp-source-schema > fixed seed 20261124: rejected variable"
+   ],
+   "laws": [
+    "handoff",
+    "snapshot schema"
+   ],
+   "randomAlso": false,
+   "seconds": 0.955728791999998
+  },
+  {
+   "id": "authored:discard-input-status",
+   "authored": true,
+   "authoredId": "discard-input-status",
+   "source": "src/typography/project-inspection.ts",
+   "key": "src/typography/project-inspection.ts#authored:discard-input-status",
+   "operator": "authored",
+   "function": "describe",
+   "intent": "Omit bound/missing prepared family evidence",
+   "author": "self-generated",
+   "original": "inputSourceStatus: theme.inputSourceStatus",
+   "replacement": "inputSourceStatus: []",
+   "line": 45,
+   "outcome": "killed",
+   "by": [
+    "project-inspection-handoff > fixed seed 20261123: rejected variable"
+   ],
+   "laws": [
+    "handoff"
+   ],
+   "randomAlso": false,
+   "seconds": 0.106796875
+  },
+  {
+   "id": "authored:drop-rejected-requests",
+   "authored": true,
+   "authoredId": "drop-rejected-requests",
+   "source": "mcp/src/schema.ts",
+   "key": "mcp/src/schema.ts#authored:drop-rejected-requests",
+   "operator": "authored",
+   "function": "inputSourceSchema",
+   "intent": "Drop original identities of rejected assets",
+   "author": "self-generated",
+   "original": "requested: z.array(sourceIdentitySchema)",
+   "replacement": "requested: z.array(sourceIdentitySchema).transform(()=>[])",
+   "line": 125,
+   "outcome": "killed",
+   "by": [
+    "mcp-server-handoff > fixed seed 20261123: rejected variable",
+    "mcp-source-schema > fixed seed 20261124: rejected variable"
+   ],
+   "laws": [
+    "handoff",
+    "snapshot schema"
+   ],
+   "randomAlso": false,
+   "seconds": 0.8781361250000009
+  },
+  {
+   "id": "authored:positive-only-provenance",
+   "authored": true,
+   "authoredId": "positive-only-provenance",
+   "source": "mcp/src/schema.ts",
+   "key": "mcp/src/schema.ts#authored:positive-only-provenance",
+   "operator": "authored",
+   "function": "sourceIdentitySchema",
+   "intent": "Reject a legal snapshot describing a rejected negative-weight request",
+   "author": "self-generated",
+   "original": "weight: z.number().finite()",
+   "replacement": "weight: z.number().finite().positive()",
+   "line": 101,
+   "outcome": "killed",
+   "by": [
+    "mcp-server-handoff > fixed seed 20261123: rejected variable",
+    "mcp-source-schema > fixed seed 20261124: rejected variable"
+   ],
+   "laws": [
+    "handoff",
+    "snapshot schema"
+   ],
+   "randomAlso": false,
+   "seconds": 0.902625207999994
+  },
+  {
+   "id": "authored:rewrite-width",
+   "authored": true,
+   "authoredId": "rewrite-width",
+   "source": "mcp/src/schema.ts",
+   "key": "mcp/src/schema.ts#authored:rewrite-width",
+   "operator": "authored",
+   "function": "anchorSchema",
+   "intent": "Rewrite supplied width instead of preserving measurement",
+   "author": "self-generated",
+   "original": "meanGlyphWidth: positive",
+   "replacement": "meanGlyphWidth: positive.transform(()=>1)",
+   "line": 93,
+   "outcome": "killed",
+   "by": [
+    "mcp-server-handoff > fixed seed 20261123: rejected variable",
+    "mcp-source-schema > fixed seed 20261124: mode partial"
+   ],
+   "laws": [
+    "handoff",
+    "snapshot schema"
+   ],
+   "randomAlso": false,
+   "seconds": 0.9826255000000019
+  },
+  {
+   "id": "authored:root-status-in-context",
+   "authored": true,
+   "authoredId": "root-status-in-context",
+   "source": "src/typography/project-inspection.ts",
+   "key": "src/typography/project-inspection.ts#authored:root-status-in-context",
+   "operator": "authored",
+   "function": "inspectTypographyProject",
+   "intent": "Use root bindings for a different context family",
+   "author": "self-generated",
+   "original": "describe(theme.context(name))",
+   "replacement": "{...describe(theme.context(name)),inputSourceStatus:theme.inputSourceStatus}",
+   "line": 80,
+   "outcome": "killed",
+   "by": [
+    "project-inspection-handoff > fixed seed 20261123: rejected collection"
+   ],
+   "laws": [
+    "handoff"
+   ],
+   "randomAlso": false,
+   "seconds": 0.15231475000000136
+  },
+  {
+   "id": "authored:static-only-rejected-source",
+   "authored": true,
+   "authoredId": "static-only-rejected-source",
+   "source": "mcp/src/schema.ts",
+   "key": "mcp/src/schema.ts#authored:static-only-rejected-source",
+   "operator": "authored",
+   "function": "sourceIdentitySchema",
+   "intent": "Drop legal variable/collection rejection provenance",
+   "author": "independent review",
+   "original": "instance: z.enum([`static`, `variable`, `collection`])",
+   "replacement": "instance: z.literal(`static`)",
+   "line": 104,
+   "outcome": "killed",
+   "by": [
+    "mcp-server-handoff > fixed seed 20261123: rejected variable",
+    "mcp-source-schema > fixed seed 20261124: rejected variable"
+   ],
+   "laws": [
+    "handoff",
+    "snapshot schema"
+   ],
+   "randomAlso": false,
+   "seconds": 1.0188727079999989
+  }
+ ]
+}

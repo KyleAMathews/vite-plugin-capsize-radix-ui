@@ -1,0 +1,25 @@
+{
+  "head": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "identity": "uncommitted source hashes; not a clean committed revision",
+  "oraclePin": "6d05f05",
+  "sourceSha256": {
+    "src/devtools/index.ts": "734f93ffb0e37d99a0c2f0db2c3f3815c67597f6f0208a8f889373df48d942f4",
+    "src/devtools/panel.tsx": "fb835377926fc924df942764f1f2c1f1ee911364957673e1ad6e53ba6bb55a89",
+    "src/devtools/state.ts": "fc709ed919a6d5c8882926d372a4569ed81ab6f3d708372e66a2e6aa2c66afdf",
+    "src/devtools/styles.css": "2b8c34c57c5c6f12df40e2609239f875082c2db0c20397fe884e6a77098b764c",
+    "demo/main.tsx": "086f0a7e7117cc11c7363235ba193b5a6ffb5636873385aa59a9e3c8bcae2136",
+    "demo/styles.css": "5e747759fa5c989da9ff96ffb2bf31cf7f251d9ccd255f4486b7ed8416a9be4a",
+    "package.json": "2b8dfbbcf6d0ac2b5c01b9c24fa9ab9725cdc96f0f81c4f083b35b7e5438fa8d",
+    "tsconfig.json": "537168e5c5ed814bea95959efb0db3e1f6d7d18cbd3cf981ebd8e90f7361e599",
+    "oracles/devtools-state.oracle.test.ts": "bd02bcba0fda83fabca32046a0be106e49ad8514f5709a19338cce2a73816c5e",
+    "oracles/devtools-state.vitest.config.ts": "01f7ece786d02cda77590755237bb37c91e3df1190a4b65ef2418ee6f5619ce4",
+    "oracles/devtools-state.tsconfig.json": "d5061f7cbc6065dc88c0168c8ba4957c499ebd10e2c3aac00b2ec1f3d906eb1e",
+    "oracles/devtools-panel.oracle.test.tsx": "409877b30c616ea308b788f6e7fc6de356c25e030d925703d87b2502a50dd3cf",
+    "oracles/devtools-panel.vitest.config.ts": "8c0f8d1b9f791dfa75bf4c1d945e907d6acc6aef0082b2441ba9da7fadf32e6f",
+    "oracles/devtools-panel.tsconfig.json": "80b90597c16fbb9f987b20afc046a87ad5065ca5b2d14765517ad42b4f784183",
+    "oracles/reference-all.vitest.config.ts": "2abe036532c508fdb6feca714a7e9a910a0c5d700ed695abbfee7b42243ac399",
+    "oracles/mutants/devtools-state/review.json": "3fdd9383d6ed5e77fa5ff9d43e4570d647d6c19d2e3b4d2fd2cc866c4fac5b31",
+    "oracles/mutants/devtools-panel/review.json": "d4d2c739979898764fab8a34cdf24866a81b7093dcda39958fa970332378227a",
+    "docs/devtools.md": "183969a43256c531d595ff76421982764a35753cf024c123134acfe9e97a4f9b"
+  }
+}

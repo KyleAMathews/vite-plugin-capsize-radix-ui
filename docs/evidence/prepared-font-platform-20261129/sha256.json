@@ -1,0 +1,13 @@
+{
+  "README.md": "7db8aa31a323245ad6a9daab17ad9eb67485b0cd157c54585adbc219ac630642",
+  "inputs.json": "eb410973af7f95739c9c2e24109e3c42999f8b962e9f1747f1fad383cdb8c436",
+  "linux-chromium-retry.json": "e44fc94f8c8bea099400a3ac2dc716d6374da27063e2478896b5e6d3570caf16",
+  "linux-firefox-invalid-comparison.json": "d92e5f212e4fbcace22742db9f926c7676ab4f7e65622abfcbf42a8466210c06",
+  "linux-firefox-selfclip.json": "d77f5460d456650ae55fd6b2b77570ddf02c48f33ef1affe21d0ca5a85b43015",
+  "mac-chromium.json": "8b6da29847de144ad3ea8c752a17cf8193c2879187c078522ad9db86c46df414",
+  "mac-firefox.json": "b701cf281a28835c7f4ce79af7f922a49e7161657cfe88c9c200cdea41c917cc",
+  "mac-webkit.json": "4afb99c156b591a0d886b70b7cc2564ae99799cac5e8e9305fb2536367873c6d",
+  "receive-canonical-clip.cjs": "155e3a1a96b3a732e554252bfcea54e51e81782b9dbd9e0cd5b6cdfa159313c2",
+  "receive.cjs": "957403173f6f23ea928977fc41194ed0c50a785a351b765d6906c2882475ef89",
+  "tested-input-sha256.json": "a2bd6086478186775487c7c4f64f7e08c35343db124147c57c5cef0da406ef72"
+}

@@ -1,0 +1,48 @@
+{
+  "report": "raw-evidence.tar.gz::final-code-626/receiving/before/code.json",
+  "receipt": "raw-evidence.tar.gz::final-code-626/receiving/before/code.receipt.json",
+  "count": 626,
+  "graphProof": "raw-evidence.tar.gz::final-code-626/code-graph-proof.json",
+  "graphCreatedAt": "2026-11-26T06:09:32.537Z",
+  "graphSummary": {
+    "nodeModules": 38,
+    "hostModules": 145,
+    "byteDifferences": [
+      {
+        "graph": "node",
+        "file": "src/typography/stylesheet-groups.ts",
+        "beforeSha256": "622fbdecda8bcc636da0c91193877c3f3a69e6d94d026305589ffd46fe75892b",
+        "canonicalSha256": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e",
+        "byteIdentical": false,
+        "normalizedEmittedBehaviorIdentical": true
+      }
+    ],
+    "behavioralDifferences": []
+  },
+  "executedOracleSha256": "b8049ea2d6b6be54803dd68ae5300e0e5082a2181ec0e3df68e234f092adbb25",
+  "canonicalOracleStillOriginal": true,
+  "executedCopies": "raw-evidence.tar.gz::final-code-626/executed-before-ownership/",
+  "laterOwnershipDelta": "raw-evidence.tar.gz::final-code-626/ownership-delta/",
+  "laterOwnershipRecords": [
+    {
+      "name": "code-rendering.oracle.test.ts",
+      "beforeSha256": "b8049ea2d6b6be54803dd68ae5300e0e5082a2181ec0e3df68e234f092adbb25",
+      "afterSha256": "abb768d1b90bb6c89c9a2c710d5af8fbbaa1cb7c508b0a09e0e9941c8cc996df",
+      "ownsOnlyAST": true
+    },
+    {
+      "name": "source-token-consumers.oracle.test.ts",
+      "beforeSha256": "1a4c95c99552bc95d8a5244eb4d153acdb36b3890beebdf062478fa0107d743d",
+      "afterSha256": "a03be4651339711abf0850ad6513c7acbd6a7fa3050bf000da9be9a1eab16b9f",
+      "ownsOnlyAST": true
+    },
+    {
+      "name": "isolated-source-consumers.oracle.test.ts",
+      "beforeSha256": "eb96863fca3fcadea5ef84c8b532adfc8a2233f7c27aa36bdb9158d098fdc68e",
+      "afterSha256": "b96f706f143336dfe0a9690821bedd16a6512d38dc21682b0be7cf96150b1fe7",
+      "ownsOnlyAST": true
+    }
+  ],
+  "sourceIndex": "source-input-index.json#complementary-code626-executed",
+  "note": "The original code626 run used the preserved original oracle bytes. Later owns-only routing edits in the B materialization do not relabel that run or replace its executed bytes. The canonical code oracle remains original; the graph proof and final review bind the actual production/font/dependency inputs."
+}

@@ -1,0 +1,74 @@
+{
+  "kind": "Independent D review artifact index; no browser or canonical certification",
+  "reviewSha256": "b3cd3a7e283890a2143f313a13634e0821eddaecf8bea34d50fbea4dd846976c",
+  "files": {
+    "bounded-independent-review.md": {
+      "sha256": "b3cd3a7e283890a2143f313a13634e0821eddaecf8bea34d50fbea4dd846976c",
+      "bytes": 17519
+    },
+    "fault-evidence-audit-results.json": {
+      "sha256": "70f9ee93f96e339da60c3128d2765d9d82737e7dcbb0d3b69c923980a9a80a1e",
+      "bytes": 17833
+    },
+    "fault-evidence-audit.cjs": {
+      "sha256": "16ef2e0c282c64812628d563efefcf470793596f41bc006184c0579192e8387a",
+      "bytes": 8010
+    },
+    "final-binding-audit-results.json": {
+      "sha256": "bdd41634892f6707439bcf8a2f5a99a01adef40715b5c4f55ad870027213fa99",
+      "bytes": 22676
+    },
+    "final-binding-audit.cjs": {
+      "sha256": "39235e38bd7f3adf36f78ee7faf99a292574b39a7d4bb8d81fa61cd6c0bc1277",
+      "bytes": 8910
+    },
+    "guard-control-results.json": {
+      "sha256": "7cd0b0dade3fef1195e90da5243e0f8290a5823dc118509f92288a801729b814",
+      "bytes": 37582
+    },
+    "guard-control.mjs": {
+      "sha256": "e12c6b8c46f24f6f3391cc67308ba08b7ca1e3e1394057bf1ba6340ac1841102",
+      "bytes": 8056
+    },
+    "inventory-audit-results.json": {
+      "sha256": "7681a2e5a3f4cf71dd62acd220906da35a4bb3a7c473693d8b4df28795a6c205",
+      "bytes": 16139
+    },
+    "inventory-audit.cjs": {
+      "sha256": "f5688cf9fded0b0d04cb3fc374b9c0b47dba8e4b96a06a55e0e4e8ba33a50945",
+      "bytes": 2721
+    },
+    "mutation-evidence-audit-results.json": {
+      "sha256": "f80381fa9ddffa21a2ca3fb9e3361e9c4bff136ae351b998829aad13a494e751",
+      "bytes": 19544
+    },
+    "mutation-evidence-audit.cjs": {
+      "sha256": "ae1874b3b7b0b5caf1a746ca642b1dfd962d3ddbe9aef3deecece421ee721e24",
+      "bytes": 4806
+    },
+    "outline-prediction-results.json": {
+      "sha256": "29067f2586269c9a7aa0d6bd1b623fc3a4855661d90a48a293551e763dc6111d",
+      "bytes": 3962
+    },
+    "rebuild-outline-prediction.mjs": {
+      "sha256": "2baea4b0ce9e1491f14704313695cd40aa1d16754bbad8a9a0fd2dc84d4594d7",
+      "bytes": 4849
+    },
+    "receiving-audit-results.json": {
+      "sha256": "465491c30d544e8d3923df47ea90709601337364b24c3f03a7fc4ba80e8e09b1",
+      "bytes": 841926
+    },
+    "receiving-audit.cjs": {
+      "sha256": "ec6315299b286b0fcb2a0cf96b15748ae2b686a37aff55d8ab1e7a7a97312e7a",
+      "bytes": 3519
+    },
+    "reuse-audit-results.json": {
+      "sha256": "c2c2b3203416597c4445a7ea009b7d6351ef558005c12b53548646c8b054fe97",
+      "bytes": 1923
+    },
+    "reuse-audit.cjs": {
+      "sha256": "9619f74fad0ec7c27ac45219bdccbb43c6bd25078b5ec0d4d62403f7acf6b24a",
+      "bytes": 7879
+    }
+  }
+}

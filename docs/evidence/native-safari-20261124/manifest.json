@@ -1,0 +1,208 @@
+{
+  "scope": "Evidence archive inventory, not a production build or full browser fingerprint",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 3261,
+      "sha256": "de1eb947d9544eb3a1ce3218882d158166b59ec725948adf0264d302848be714"
+    },
+    {
+      "file": "licenses/alegreya-sans.txt",
+      "bytes": 6088,
+      "sha256": "88e1533e966154efb4a5279bbbc919d94e85d2a0d864849ecd6e1506b74a38c2"
+    },
+    {
+      "file": "licenses/arvo.txt",
+      "bytes": 4508,
+      "sha256": "f4f2cb57f7050c4e615863a39bf04811eada567d76d99b10b0f33d1e10e6cccd"
+    },
+    {
+      "file": "licenses/crimson-pro.txt",
+      "bytes": 4511,
+      "sha256": "a36998c273ee904e6303921fce9da2fe49c96b42cfb0bc1b70de9c3b58546a41"
+    },
+    {
+      "file": "licenses/inter.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "file": "licenses/lato.txt",
+      "bytes": 6074,
+      "sha256": "9648253641ec1d1f8ba2fbe8997909f7bfc48cc38537946f6272321788465b84"
+    },
+    {
+      "file": "licenses/literata.txt",
+      "bytes": 4506,
+      "sha256": "9895ebc015226accf416b758ac1ca02a2fb4f83a89d316791ef697c3dc0852aa"
+    },
+    {
+      "file": "licenses/space-mono.txt",
+      "bytes": 4726,
+      "sha256": "761663b7fb7667764f42243f9b1b2bcfccf41b158a7ab508bed4961dcf377eab"
+    },
+    {
+      "file": "native-safari-client-validation.json",
+      "bytes": 2625,
+      "sha256": "2ab42400d3491aa21b3a182852557d74601770969540587dac8663989b17f6c1"
+    },
+    {
+      "file": "payload.json.gz",
+      "bytes": 177048,
+      "sha256": "52516c337b527cb5c837041adffc09a8900d7898be67a45ff98e528b7ab403a5",
+      "rawBytes": 238955,
+      "rawSha256": "7d6e0b50175d381311e7edfdd7e0d973abe534761854dc9bbab5fa4cfd531fd5"
+    },
+    {
+      "file": "receipt.json.gz",
+      "bytes": 14240,
+      "sha256": "0638147678fee3215cb955ea0f72f81285b2928fcd86fb86365327e995fa6556",
+      "rawBytes": 482916,
+      "rawSha256": "e7ed6898792cf6c75f661e333e8246a63bce0541f8af0a746f7498e69c979a5e"
+    },
+    {
+      "file": "review-native-safari-client-validator.json.gz",
+      "bytes": 1349,
+      "sha256": "15bd2ec52c86835d4d9791ba7170d448426d528468e0c00cade38c1ae40070f8",
+      "rawBytes": 7997,
+      "rawSha256": "39be54ffd4762c0c528948e9c667ce2fc67775aef03385b245122d7a280a945a"
+    },
+    {
+      "file": "review-native-safari-oracle.md",
+      "bytes": 16368,
+      "sha256": "b90f1bc1ebe87def8356fc2809244a7fca3ab1fd202bcc5f32784ff8cc560af6"
+    },
+    {
+      "file": "review-native-safari-probe.json.gz",
+      "bytes": 2821,
+      "sha256": "7786c5a992df50185ac7b0344868aab6a18da91061ddd7430c8565a536b574ea",
+      "rawBytes": 22876,
+      "rawSha256": "fbd246cf1882978e625a3730c4d5e30e33f2af59ea8a6b9a21fc2e0c722d4474"
+    },
+    {
+      "file": "review-native-safari-receipt.md",
+      "bytes": 9130,
+      "sha256": "2c67a2c3e1cbd14f510a6d5fc32dfd0e370e8716a942e3f0bcd78463f7b25c76"
+    },
+    {
+      "file": "review-native-safari-verification.json.gz",
+      "bytes": 2783,
+      "sha256": "b826c137d918406b64f9e65f3704de21d9cb98f60baa071a885b230f0857d75b",
+      "rawBytes": 15340,
+      "rawSha256": "f3d80c5dfd513f52677afbeede8d6f5cb7f1d2703dea4ccc7ee04ac023ec8b5b"
+    },
+    {
+      "file": "source/index.html",
+      "bytes": 683,
+      "sha256": "1aa0f91a6abf02d4521d1aa2df27a05b69d9785224effb94f3cefb36ef24b5a9"
+    },
+    {
+      "file": "source/receiver.js",
+      "bytes": 5016,
+      "sha256": "17a26ec6d6190b251384d5371f03b771228ce2f7773310054bba179b151b8445"
+    },
+    {
+      "file": "source/review-native-safari-client-validator.cjs",
+      "bytes": 4693,
+      "sha256": "0fa7a1febfb997305cae5b48f0965510c75366a785d33aa00b2ee5337cdf7ae2"
+    },
+    {
+      "file": "source/review-native-safari-probe.cjs",
+      "bytes": 8073,
+      "sha256": "360d732f1de9b8073ae35df35bb4b8ac3cf88778978d2837d281c3f1b9b53aa1"
+    },
+    {
+      "file": "source/review-native-safari.cjs",
+      "bytes": 10886,
+      "sha256": "53e30e11e5617d4e35dbb3a8fbe08f757489b4ec23e93e4048a1219ae6e9f091"
+    },
+    {
+      "file": "source/serve.cjs",
+      "bytes": 10836,
+      "sha256": "039de1be0103148d02431a0ff2b9f78d47c902bcd0c14e4361b11db881f6a3c1"
+    },
+    {
+      "file": "source/setup.json",
+      "bytes": 5001,
+      "sha256": "5233ce907b0174261a1c405b0942e933b68b9d77ff93bd024f9f0ec759225843"
+    },
+    {
+      "file": "source/validate-native-safari-client.cjs",
+      "bytes": 4777,
+      "sha256": "35d713402ae5fca6649e0eb6f0663f2415d4fdf1377b10ff50a7b3a3dd3e1ac5"
+    },
+    {
+      "file": "source/webkit-baseline-holdout-freeze.json",
+      "bytes": 6449,
+      "sha256": "6d3935f644334fa647261dbc2df291f51a0898bb727ac06a73108a0d76f4daa7"
+    },
+    {
+      "file": "source/webkit-baseline-holdout.cjs",
+      "bytes": 7042,
+      "sha256": "f895a5efd6ce20ec1a388d404e0d2990d779bb028503da865f2d421fcf638339"
+    },
+    {
+      "file": "ui-observation.md",
+      "bytes": 1142,
+      "sha256": "da90384542481c11e04b3ca253e53e67e1cf492a3d899b4a1c9eb7b086703169"
+    }
+  ],
+  "fontPayloadAndLicenses": [
+    {
+      "family": "inter",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "licenseSha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "family": "inter",
+      "weight": 500,
+      "style": "italic",
+      "resource": "sha256:ec7b5fad608d36d16f65939bd09e70b4bb81446fa7ee32b345d0c2e4fcd174b7",
+      "licenseSha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "family": "arvo",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521",
+      "licenseSha256": "f4f2cb57f7050c4e615863a39bf04811eada567d76d99b10b0f33d1e10e6cccd"
+    },
+    {
+      "family": "alegreya-sans",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:efc0ba5184e11b9496b0263a1051f778bb1a77c74705a604b9fbd9d58dcffcbb",
+      "licenseSha256": "88e1533e966154efb4a5279bbbc919d94e85d2a0d864849ecd6e1506b74a38c2"
+    },
+    {
+      "family": "lato",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:c447dd7677b419db7b21dbdfc6277c7816a913ffda76fd2e52702df538de0e49",
+      "licenseSha256": "9648253641ec1d1f8ba2fbe8997909f7bfc48cc38537946f6272321788465b84"
+    },
+    {
+      "family": "crimson-pro",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:d2a3a146387d91b8d476d508849dd1d93a3cbde85d1e0d303e3d5c970726a703",
+      "licenseSha256": "a36998c273ee904e6303921fce9da2fe49c96b42cfb0bc1b70de9c3b58546a41"
+    },
+    {
+      "family": "space-mono",
+      "weight": 400,
+      "style": "italic",
+      "resource": "sha256:a5fb49042e7305918585561ab5fbd587d708ce74b0f54b56751e2b1151922d19",
+      "licenseSha256": "761663b7fb7667764f42243f9b1b2bcfccf41b158a7ab508bed4961dcf377eab"
+    },
+    {
+      "family": "literata",
+      "weight": 700,
+      "style": "italic",
+      "resource": "sha256:8a42dbed45f1855e2dcad9709173019013991c32aa71356e80a1e0ee9bb76763",
+      "licenseSha256": "9895ebc015226accf416b758ac1ca02a2fb4f83a89d316791ef697c3dc0852aa"
+    }
+  ]
+}

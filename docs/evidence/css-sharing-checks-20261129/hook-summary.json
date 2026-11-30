@@ -1,0 +1,124 @@
+{
+  "sourcePin": {
+    "checkedAtUTC": "2026-11-29T15:08:49.504Z",
+    "canonicalCheckedFiles": 47,
+    "canonicalChangedSinceStart": [
+      "src/typography/mui-role-invariants.ts",
+      "src/typography/mui.ts"
+    ],
+    "canonicalContext": "Parent confirmed expected independent MUI two-file integration; this task only read canonical.",
+    "candidateChangedSincePinned": [],
+    "oldGraphChangedSinceStartingSource": [],
+    "sourceHashes": {
+      "src/typography/stylesheet.ts": "cee0fb0fa5dea313aee331448b0cf81e8a796aad19b1d7241deb300026220119",
+      "src/typography/native-control-source.ts": "c4c3c8b0734b1dd4a961c36900ba9cb03f3bb82e3e42a7e3cfa2d03fcf908200"
+    },
+    "oracleSha256": "9cef17a14ee2e93612ad353adda689e73f12ba391d28fa3a660a9b5122776b09",
+    "baselineOracleSha256": "9cef17a14ee2e93612ad353adda689e73f12ba391d28fa3a660a9b5122776b09",
+    "currentHistoryCount": 18,
+    "currentTestCount": 21
+  },
+  "oldTests": 21,
+  "newTests": 21,
+  "historyCount": 18,
+  "reach": {
+    "viewport": 9,
+    "container": 9,
+    "ready-to-fallback": 2,
+    "fallback-to-ready": 2,
+    "exact-continuation": 2,
+    "stable-weight": 12,
+    "reentrant-emission": 10,
+    "nested-responsive-emission": 8,
+    "caught-nested-generation": 4,
+    "all-snapshots-composed": 4,
+    "return": 18
+  },
+  "authored": {
+    "provisional": false,
+    "nondeterministic": [],
+    "results": [
+      {
+        "id": "authored:forget-outer-hook",
+        "outcome": "killed",
+        "laws": [
+          "active native source evidence"
+        ],
+        "by": [
+          "responsive-native-source-evidence > 400-400/false/all-snapshots-responsive"
+        ]
+      },
+      {
+        "id": "authored:omit-hook-restoration",
+        "outcome": "killed",
+        "laws": [
+          "active native source evidence"
+        ],
+        "by": [
+          "responsive-native-source-evidence > 400-700/false/false"
+        ]
+      },
+      {
+        "id": "authored:restore-only-on-success",
+        "outcome": "killed",
+        "laws": [
+          "active native source evidence"
+        ],
+        "by": [
+          "responsive-native-source-evidence > 400-400/false/all-snapshots-throwing-responsive"
+        ]
+      }
+    ]
+  },
+  "automaticNeighbors": {
+    "provisional": false,
+    "nondeterministic": [],
+    "results": [
+      {
+        "id": "typography/stylesheet.ts:M183",
+        "outcome": "survived",
+        "classification": "not-observed"
+      },
+      {
+        "id": "typography/stylesheet.ts:M187",
+        "outcome": "killed",
+        "laws": [
+          "active native source evidence"
+        ],
+        "by": [
+          "responsive-native-source-evidence > 400-400/false/all-snapshots-responsive"
+        ]
+      },
+      {
+        "id": "typography/stylesheet.ts:M188",
+        "outcome": "killed",
+        "laws": [
+          "active native source evidence"
+        ],
+        "by": [
+          "responsive-native-source-evidence > 400-400/false/all-snapshots-responsive"
+        ]
+      }
+    ]
+  },
+  "fullInventoryRerun": false,
+  "productEdited": false,
+  "types": "pass",
+  "lint": "pass",
+  "remainingAutomatic": {
+    "selected": 241,
+    "shared": 58,
+    "new": 183,
+    "after": {
+      "killed": 129,
+      "survived": 105,
+      "unreached": 7
+    },
+    "oldShared": {
+      "killed": 43,
+      "survived": 15
+    },
+    "oldKillsPendingOrLost": [],
+    "unactedGaps": []
+  }
+}

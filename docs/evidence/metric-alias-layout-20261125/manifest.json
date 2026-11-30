@@ -1,0 +1,120 @@
+{
+  "description": "Bounded compatibility research; font binaries/dependency trees/local ledgers excluded. Historical paths are provenance.",
+  "archive": {
+    "file": "records.tar.gz",
+    "bytes": 60803,
+    "sha256": "e489de081b3cc445da40019ed2b7bf136f8bcc376be224a762a052f9961b57a6"
+  },
+  "files": [
+    {
+      "path": "audit-bytes.json",
+      "bytes": 8989,
+      "sha256": "3e34dea27b9d748e88c91a474b90c4ac6b651bf67a8a2dcabda148b541215b37"
+    },
+    {
+      "path": "audit-bytes.py",
+      "bytes": 3450,
+      "sha256": "af80268f570faf19c7b90e8e542c49c63d93f0995f50d10de215b5a6b2181afe"
+    },
+    {
+      "path": "audit-glyphs-initial-setup-error.json",
+      "bytes": 385,
+      "sha256": "0cd3013b90fcc0d4e88671743ebd823ea37bae383a412d9d0b4e98030c72bcb2"
+    },
+    {
+      "path": "audit-glyphs.cjs",
+      "bytes": 3446,
+      "sha256": "225f30a3e7336d64deebc306730c256bf212ee967ab05007269d40075487b17f"
+    },
+    {
+      "path": "audit-glyphs.json",
+      "bytes": 14019,
+      "sha256": "8358cfdf9e84c723f58e41f3250461d55f6278897a03f7c6f9e3a61923a20016"
+    },
+    {
+      "path": "build-aliases.cjs",
+      "bytes": 6038,
+      "sha256": "7093bfb5f45866de7ff374d6afd834a645af1b327f453e5c69cc6feb45904fab"
+    },
+    {
+      "path": "chromium.json",
+      "bytes": 251302,
+      "sha256": "013d0a69858488e2532e51e1fb146b1ebf7c49b3d1bb935b4d52389f162613e0"
+    },
+    {
+      "path": "firefox.json",
+      "bytes": 265914,
+      "sha256": "8560b5c1f9f3c5376b522bb256745952576911e9ae4faabac49139445d41fc3b"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 7016,
+      "sha256": "f79e68c54e01fd89421d7c136c707100aad1017114c64a979f0febd4a67b0a33"
+    },
+    {
+      "path": "metric-alias-layout.md",
+      "bytes": 12284,
+      "sha256": "5f066dd94308f2e45368c46c13089181804707dbc1132d59c5eda95c970c2936"
+    },
+    {
+      "path": "probe-freeze.json",
+      "bytes": 1784,
+      "sha256": "a36f9c78d2203843581c046e13977fadf8db37ec3e5ae7b3c8b2b96a8b633cf9"
+    },
+    {
+      "path": "probe.cjs",
+      "bytes": 8699,
+      "sha256": "02e05fb3cb7e968c5e1ec6b0d4b68f173614172d408c2596b8adc5caa0b12102"
+    },
+    {
+      "path": "receiving-summary.json",
+      "bytes": 15638,
+      "sha256": "be641cdf21f48ac178d8c0f5d51874fc034923047e1d9e326144580cd3b9c808"
+    },
+    {
+      "path": "review-metric-alias.md",
+      "bytes": 9121,
+      "sha256": "5f4538fe9130e7d93652f831fcd06d0bf496d5f1ba339137df36b538d4836e13"
+    },
+    {
+      "path": "review-metric-alias.sha256",
+      "bytes": 732,
+      "sha256": "4955a4ec0a81d2a5a9df62d36249b554a6f340eec3948b67096c1c2a624e34db"
+    },
+    {
+      "path": "review-metric-checks.json",
+      "bytes": 25073,
+      "sha256": "1a2c5df86b967b20cf1c9cc3cc34c2d5780a02cbad4e753e01cb7a9cdc2af788"
+    },
+    {
+      "path": "review-metric-checks.log",
+      "bytes": 1150,
+      "sha256": "e10de862c5a99c613a5a80012d27a91e82d32af96e0fc403e7cd31ea90a3471f"
+    },
+    {
+      "path": "review-metric-checks.py",
+      "bytes": 11817,
+      "sha256": "b3876c151c83c9e7274cc76b70ce21a5fd0787ce9336efd48834d3f3549da652"
+    },
+    {
+      "path": "review-metric-glyphs.cjs",
+      "bytes": 3614,
+      "sha256": "f171c38fcaf42fc3e72420e7c4c3c174cb32b49a501fe9f310e162ef51046412"
+    },
+    {
+      "path": "review-metric-glyphs.json",
+      "bytes": 14411,
+      "sha256": "d2106e0dc768dbe6e3db51c38fec50fba77f2330b30373e9ab477f871588b7e6"
+    },
+    {
+      "path": "review-metric-glyphs.log",
+      "bytes": 567,
+      "sha256": "c4bda307cd9aa016494b19a96879467090125981b40e8736d6a837a0a9bcad1c"
+    },
+    {
+      "path": "webkit.json",
+      "bytes": 254090,
+      "sha256": "623e09fcf0787c8fd21ea05d67cc0356f13cd5cff0835abf374d3e7d6b71377d"
+    }
+  ]
+}

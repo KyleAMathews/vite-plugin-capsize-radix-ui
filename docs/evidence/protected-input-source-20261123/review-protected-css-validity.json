@@ -1,0 +1,27 @@
+[
+  {
+    "kind": "valid",
+    "rules": 1,
+    "cssText": "@font-face { font-family: A; src: local(\"Arial\"); font-weight: 400; }",
+    "family": "A",
+    "weight": "400"
+  },
+  {
+    "kind": "invalid-prelude",
+    "rules": 0
+  },
+  {
+    "kind": "important",
+    "rules": 1,
+    "cssText": "@font-face { font-family: A; src: local(\"Arial\"); }",
+    "family": "A",
+    "weight": ""
+  },
+  {
+    "kind": "single-quotes",
+    "rules": 1,
+    "cssText": "@font-face { font-family: A; src: local(\"Arial\"); font-weight: 400; }",
+    "family": "A",
+    "weight": "400"
+  }
+]

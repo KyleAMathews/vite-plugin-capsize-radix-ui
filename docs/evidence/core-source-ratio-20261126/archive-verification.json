@@ -1,0 +1,17 @@
+{
+  "rawMembers": 446,
+  "rawBytes": 40832326,
+  "compressedBytes": 3621814,
+  "sourcePaths": 440,
+  "sourceCopies": 120,
+  "allRawHashesVerified": true,
+  "portableLinks": 660,
+  "allPortableLinksResolve": true,
+  "excludedProvenance": 2731,
+  "noWholeMaterializedFontDependencyLedgerTrees": true,
+  "HELP008ExactSectionHashVerified": true,
+  "allAuthorReviewerInputHashesVerified": true,
+  "canonicalBuildReady": true,
+  "finalCanonicalSourceCopies": 7,
+  "canonicalWritesTestsBuildsInstalls": 0
+}

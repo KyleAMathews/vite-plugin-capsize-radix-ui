@@ -1,0 +1,130 @@
+{
+  "status": "verification-in-progress",
+  "lawChanges": false,
+  "productionChanges": false,
+  "verified": {
+    "initialCommonDeclarationsAndDeterministicLeading": {
+      "passed": 160,
+      "failed": 0
+    },
+    "reviewedSpacingDeclarations": {
+      "passed": 150,
+      "failed": 0
+    },
+    "reviewedChildEnvelopePriorToFiveSymmetricCountCases": {
+      "passed": 106,
+      "failed": 0
+    },
+    "frozenStudyFilesUnchanged": 63,
+    "finalExpandedChildEnvelope": {
+      "passed": 121,
+      "failed": 0,
+      "pending": 0
+    }
+  },
+  "registeredSelectedFaults": {
+    "initialSSRSpacing": {
+      "provisional": false,
+      "nondeterministic": 0,
+      "baselinePassed": 3,
+      "baselineFailed": 0,
+      "faults": [
+        {
+          "id": "authored:portable-spacing-freeze",
+          "source": "src/typography/integration-spacing.ts",
+          "outcome": "killed"
+        }
+      ]
+    },
+    "childResult": {
+      "provisional": false,
+      "nondeterministic": 0,
+      "baselinePassed": 13,
+      "baselineFailed": 0,
+      "faults": [
+        {
+          "id": "authored:receiving-ignore-fault-id",
+          "source": "oracles/receiving-result.ts",
+          "outcome": "killed"
+        },
+        {
+          "id": "authored:receiving-ignore-source",
+          "source": "oracles/receiving-result.ts",
+          "outcome": "killed"
+        },
+        {
+          "id": "authored:receiving-ignore-exit",
+          "source": "oracles/receiving-result.ts",
+          "outcome": "killed"
+        },
+        {
+          "id": "authored:receiving-ignore-signal",
+          "source": "oracles/receiving-result.ts",
+          "outcome": "killed"
+        },
+        {
+          "id": "authored:receiving-ignore-provisional",
+          "source": "oracles/receiving-result.ts",
+          "outcome": "killed"
+        },
+        {
+          "id": "authored:receiving-ignore-nondeterminism",
+          "source": "oracles/receiving-result.ts",
+          "outcome": "killed"
+        },
+        {
+          "id": "authored:receiving-ignore-baseline-failures",
+          "source": "oracles/receiving-result.ts",
+          "outcome": "killed"
+        },
+        {
+          "id": "authored:receiving-drop-diagnostic",
+          "source": "oracles/receiving-result.ts",
+          "outcome": "killed"
+        },
+        {
+          "id": "authored:receiving-fractional-count",
+          "source": "oracles/receiving-result.ts",
+          "outcome": "killed"
+        },
+        {
+          "id": "authored:receiving-missing-provisional",
+          "source": "oracles/receiving-result.ts",
+          "outcome": "killed"
+        },
+        {
+          "id": "authored:receiving-lost-baseline",
+          "source": "oracles/receiving-result.ts",
+          "outcome": "killed"
+        }
+      ]
+    },
+    "finalSSRSpacing": {
+      "provisional": false,
+      "nondeterministic": 0,
+      "baselinePassed": 3,
+      "baselineFailed": 0,
+      "faults": [
+        {
+          "id": "authored:portable-spacing-freeze",
+          "source": "src/typography/integration-spacing.ts",
+          "outcome": "killed"
+        }
+      ]
+    }
+  },
+  "pending": [
+    "full SSR browser campaigns after cache-key repair",
+    "actual isolated clean/fault/restored build witness",
+    "broader automatic helper inventory (selected source faults only so far)"
+  ],
+  "knownFailuresRetained": [
+    "initial browser workers reached4GB V8 heap; two OOMs, no typography verdict; initial run stopped",
+    "initial child observer recorded permitted timestamps/temporary paths and failed20 determinism checks; projection corrected",
+    "initial gap run over full CLI blocked406 mutants by missing-result baseline RED; no406-kill claim",
+    "first selected helper fault run had10 nondeterministic traces and was stopped; not a certificate"
+  ],
+  "externalHelp": [
+    "HELP-001: actual Safari session creation refused while Allow remote automation disabled; see docs/decisions-needed.md"
+  ]
+}

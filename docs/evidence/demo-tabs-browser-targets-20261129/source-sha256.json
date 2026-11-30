@@ -1,0 +1,10 @@
+{
+  ".browserslistrc": "36b5133c818d66e318d122cd69e7b0c6e3ebccd775fd4dd6dc5a656c6349d748",
+  "browser-support.mjs": "cf0194767508d4193fd65fd98745e650dc46093b39f1620927a4abbba8041ae2",
+  "scripts/browser-targets.mjs": "82cdd742d703047ba9ec2f8222535a6a5dc9b2f030bec769c5020f51d41a45b5",
+  "scripts/check-css-compat.mjs": "dd944b57d911c783d17ddfeb79873ac8869f2b3ea8fde261cb01adf5e2e6b09d",
+  "demo/styles.css": "f0e19c77c003bf13b71d529d15a9bc0f8dd86677b5ae595ca6b427074a854d49",
+  "docs/browser-support.md": "3e76d58584ce16ab1de149da81bb447a93faf594ef9318746d4a31a603574262",
+  "package.json": "6f7c97d63af1652c50699ebeb993a048bcd8691319ca49688938f9b29efd3be1",
+  "pnpm-lock.yaml": "7636680e1cbd65ce84c6e669629e0981c30fe4c647e5f944fbb2ecda265a02e9"
+}

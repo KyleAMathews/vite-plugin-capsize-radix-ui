@@ -1,0 +1,195 @@
+{
+  "kind": "frozen-paired-behavioral-receiving",
+  "updatedAt": "2026-11-26T04:41:55.819Z",
+  "seed": 20261125,
+  "arms": {
+    "before": {
+      "facade-semantic": {
+        "status": "finished",
+        "exitCode": 0,
+        "startedAt": "2026-11-26T03:50:46.290Z",
+        "finishedAt": "2026-11-26T03:51:03.567Z",
+        "expectedSelected": 49,
+        "selectedObserved": 49,
+        "passed": 49,
+        "failed": 0,
+        "excluded": 135,
+        "success": true,
+        "failures": [],
+        "selectedNamesMatch": true
+      },
+      "code": {
+        "status": "finished",
+        "exitCode": 0,
+        "startedAt": "2026-11-26T03:51:39.602Z",
+        "finishedAt": "2026-11-26T03:59:21.821Z",
+        "expectedSelected": 626,
+        "selectedObserved": 626,
+        "passed": 626,
+        "failed": 0,
+        "excluded": 0,
+        "success": true,
+        "failures": [],
+        "selectedNamesMatch": true
+      },
+      "source-tokens": {
+        "status": "finished",
+        "exitCode": 0,
+        "startedAt": "2026-11-26T04:07:47.516Z",
+        "finishedAt": "2026-11-26T04:07:52.269Z",
+        "expectedSelected": 18,
+        "selectedObserved": 18,
+        "passed": 18,
+        "failed": 0,
+        "excluded": 0,
+        "success": true,
+        "failures": [],
+        "selectedNamesMatch": true
+      },
+      "recipes": {
+        "status": "finished",
+        "exitCode": 0,
+        "startedAt": "2026-11-26T04:08:19.940Z",
+        "finishedAt": "2026-11-26T04:09:12.956Z",
+        "expectedSelected": 275,
+        "selectedObserved": 275,
+        "passed": 275,
+        "failed": 0,
+        "excluded": 0,
+        "success": true,
+        "failures": [],
+        "selectedNamesMatch": true
+      },
+      "utility": {
+        "status": "finished",
+        "exitCode": 0,
+        "startedAt": "2026-11-26T04:10:26.866Z",
+        "finishedAt": "2026-11-26T04:19:04.246Z",
+        "expectedSelected": 738,
+        "selectedObserved": 738,
+        "passed": 738,
+        "failed": 0,
+        "excluded": 0,
+        "success": true,
+        "failures": [],
+        "selectedNamesMatch": true
+      },
+      "layout-scope": {
+        "status": "finished",
+        "exitCode": 0,
+        "startedAt": "2026-11-26T04:28:13.799Z",
+        "finishedAt": "2026-11-26T04:34:37.643Z",
+        "expectedSelected": 1604,
+        "selectedObserved": 1604,
+        "passed": 1604,
+        "failed": 0,
+        "excluded": 0,
+        "success": true,
+        "failures": [],
+        "selectedNamesMatch": true
+      }
+    },
+    "custom-runs": {
+      "facade-semantic": {
+        "status": "finished",
+        "exitCode": 0,
+        "startedAt": "2026-11-26T03:51:15.446Z",
+        "finishedAt": "2026-11-26T03:51:32.767Z",
+        "expectedSelected": 49,
+        "selectedObserved": 49,
+        "passed": 49,
+        "failed": 0,
+        "excluded": 135,
+        "success": true,
+        "failures": [],
+        "selectedNamesMatch": true
+      },
+      "code": {
+        "status": "finished",
+        "exitCode": 0,
+        "startedAt": "2026-11-26T03:59:34.718Z",
+        "finishedAt": "2026-11-26T04:07:39.781Z",
+        "expectedSelected": 626,
+        "selectedObserved": 626,
+        "passed": 626,
+        "failed": 0,
+        "excluded": 0,
+        "success": true,
+        "failures": [],
+        "selectedNamesMatch": true
+      },
+      "source-tokens": {
+        "status": "finished",
+        "exitCode": 0,
+        "startedAt": "2026-11-26T04:08:05.276Z",
+        "finishedAt": "2026-11-26T04:08:09.917Z",
+        "expectedSelected": 18,
+        "selectedObserved": 18,
+        "passed": 18,
+        "failed": 0,
+        "excluded": 0,
+        "success": true,
+        "failures": [],
+        "selectedNamesMatch": true
+      },
+      "recipes": {
+        "status": "finished",
+        "exitCode": 0,
+        "startedAt": "2026-11-26T04:09:25.656Z",
+        "finishedAt": "2026-11-26T04:10:18.341Z",
+        "expectedSelected": 275,
+        "selectedObserved": 275,
+        "passed": 275,
+        "failed": 0,
+        "excluded": 0,
+        "success": true,
+        "failures": [],
+        "selectedNamesMatch": true
+      },
+      "utility": {
+        "status": "finished",
+        "exitCode": 0,
+        "startedAt": "2026-11-26T04:19:24.281Z",
+        "finishedAt": "2026-11-26T04:28:03.495Z",
+        "expectedSelected": 738,
+        "selectedObserved": 738,
+        "passed": 738,
+        "failed": 0,
+        "excluded": 0,
+        "success": true,
+        "failures": [],
+        "selectedNamesMatch": true
+      },
+      "layout-scope": {
+        "status": "finished",
+        "exitCode": 0,
+        "startedAt": "2026-11-26T04:35:01.436Z",
+        "finishedAt": "2026-11-26T04:41:36.674Z",
+        "expectedSelected": 1604,
+        "selectedObserved": 1604,
+        "passed": 1604,
+        "failed": 0,
+        "excluded": 0,
+        "success": true,
+        "failures": [],
+        "selectedNamesMatch": true
+      }
+    }
+  },
+  "classification": "all six full behavioral gates passed on both frozen arms; mutation and final-source adoption evidence remain separate",
+  "totals": {
+    "before": {
+      "completedGates": 6,
+      "passed": 3310,
+      "failed": 0,
+      "selectedNamesMatch": true
+    },
+    "custom-runs": {
+      "completedGates": 6,
+      "passed": 3310,
+      "failed": 0,
+      "selectedNamesMatch": true
+    }
+  },
+  "complete": true
+}

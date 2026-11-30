@@ -1,0 +1,816 @@
+[
+  {
+    "name": "original",
+    "rules": [
+      {
+        "selector": ":scope",
+        "ds": [
+          [
+            "font-family",
+            "\"Inter\""
+          ],
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "font-weight",
+            "normal"
+          ],
+          [
+            "color",
+            "inherit"
+          ],
+          [
+            "--type-profile-bleed",
+            "1.0000000000000002e-10px"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow",
+        "ds": [
+          [
+            "display",
+            "flex"
+          ],
+          [
+            "flex-direction",
+            "column"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow > :where(p, h1, h2, h3, h4, h5, h6)",
+        "ds": [
+          [
+            "margin-block-start",
+            "var(--type-before-offset, 0px)"
+          ],
+          [
+            "margin-block-end",
+            "var(--type-after-offset, 0px)"
+          ],
+          [
+            "flex-shrink",
+            "0"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow > :where(p:not(.rt-Text):not(.MuiTypography-root))",
+        "ds": [
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "text-box",
+            "trim-both ex alphabetic"
+          ],
+          [
+            "padding-block-start",
+            "calc(6.5478515626px - 1ex)"
+          ],
+          [
+            "padding-block-end",
+            "1.0000000000000002e-10px"
+          ],
+          [
+            "--type-before-offset",
+            "calc(5.52392578125px - max(1ex, 6.5478515626px))"
+          ],
+          [
+            "--type-after-offset",
+            "-1.02392578135px"
+          ],
+          [
+            "font-family",
+            "\"Inter\""
+          ],
+          [
+            "font-weight",
+            "normal"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow > :where(h1:not(.rt-Heading):not(.MuiTypography-root))",
+        "ds": [
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "text-box",
+            "trim-both ex alphabetic"
+          ],
+          [
+            "padding-block-start",
+            "calc(6.5478515626px - 1ex)"
+          ],
+          [
+            "padding-block-end",
+            "1.0000000000000002e-10px"
+          ],
+          [
+            "--type-before-offset",
+            "calc(5.52392578125px - max(1ex, 6.5478515626px))"
+          ],
+          [
+            "--type-after-offset",
+            "-1.02392578135px"
+          ],
+          [
+            "font-family",
+            "\"Inter\""
+          ],
+          [
+            "font-weight",
+            "bold"
+          ],
+          [
+            "color",
+            "inherit"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow > :where(h2:not(.rt-Heading):not(.MuiTypography-root))",
+        "ds": [
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "text-box",
+            "trim-both ex alphabetic"
+          ],
+          [
+            "padding-block-start",
+            "calc(6.5478515626px - 1ex)"
+          ],
+          [
+            "padding-block-end",
+            "1.0000000000000002e-10px"
+          ],
+          [
+            "--type-before-offset",
+            "calc(5.52392578125px - max(1ex, 6.5478515626px))"
+          ],
+          [
+            "--type-after-offset",
+            "-1.02392578135px"
+          ],
+          [
+            "font-family",
+            "\"Inter\""
+          ],
+          [
+            "font-weight",
+            "bold"
+          ],
+          [
+            "color",
+            "inherit"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow > :where(h3:not(.rt-Heading):not(.MuiTypography-root))",
+        "ds": [
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "text-box",
+            "trim-both ex alphabetic"
+          ],
+          [
+            "padding-block-start",
+            "calc(6.5478515626px - 1ex)"
+          ],
+          [
+            "padding-block-end",
+            "1.0000000000000002e-10px"
+          ],
+          [
+            "--type-before-offset",
+            "calc(5.52392578125px - max(1ex, 6.5478515626px))"
+          ],
+          [
+            "--type-after-offset",
+            "-1.02392578135px"
+          ],
+          [
+            "font-family",
+            "\"Inter\""
+          ],
+          [
+            "font-weight",
+            "bold"
+          ],
+          [
+            "color",
+            "inherit"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow > :where(h4:not(.rt-Heading):not(.MuiTypography-root))",
+        "ds": [
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "text-box",
+            "trim-both ex alphabetic"
+          ],
+          [
+            "padding-block-start",
+            "calc(6.5478515626px - 1ex)"
+          ],
+          [
+            "padding-block-end",
+            "1.0000000000000002e-10px"
+          ],
+          [
+            "--type-before-offset",
+            "calc(5.52392578125px - max(1ex, 6.5478515626px))"
+          ],
+          [
+            "--type-after-offset",
+            "-1.02392578135px"
+          ],
+          [
+            "font-family",
+            "\"Inter\""
+          ],
+          [
+            "font-weight",
+            "bold"
+          ],
+          [
+            "color",
+            "inherit"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow > :where(h5:not(.rt-Heading):not(.MuiTypography-root))",
+        "ds": [
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "text-box",
+            "trim-both ex alphabetic"
+          ],
+          [
+            "padding-block-start",
+            "calc(6.5478515626px - 1ex)"
+          ],
+          [
+            "padding-block-end",
+            "1.0000000000000002e-10px"
+          ],
+          [
+            "--type-before-offset",
+            "calc(5.52392578125px - max(1ex, 6.5478515626px))"
+          ],
+          [
+            "--type-after-offset",
+            "-1.02392578135px"
+          ],
+          [
+            "font-family",
+            "\"Inter\""
+          ],
+          [
+            "font-weight",
+            "bold"
+          ],
+          [
+            "color",
+            "inherit"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow > :where(h6:not(.rt-Heading):not(.MuiTypography-root))",
+        "ds": [
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "text-box",
+            "trim-both ex alphabetic"
+          ],
+          [
+            "padding-block-start",
+            "calc(6.5478515626px - 1ex)"
+          ],
+          [
+            "padding-block-end",
+            "1.0000000000000002e-10px"
+          ],
+          [
+            "--type-before-offset",
+            "calc(5.52392578125px - max(1ex, 6.5478515626px))"
+          ],
+          [
+            "--type-after-offset",
+            "-1.02392578135px"
+          ],
+          [
+            "font-family",
+            "\"Inter\""
+          ],
+          [
+            "font-weight",
+            "bold"
+          ],
+          [
+            "color",
+            "inherit"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "alternative",
+    "rules": [
+      {
+        "selector": ":scope",
+        "ds": [
+          [
+            "font-family",
+            "Inter"
+          ],
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "font-weight",
+            "400"
+          ],
+          [
+            "color",
+            "inherit"
+          ],
+          [
+            "--type-profile-bleed",
+            "1.0000000000000002e-1px"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow",
+        "ds": [
+          [
+            "display",
+            "flex"
+          ],
+          [
+            "flex-direction",
+            "column"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow>:where(p,h1,h2,h3,h4,h5,h6)",
+        "ds": [
+          [
+            "margin-block-start",
+            "var(--type-before-offset, 0px)"
+          ],
+          [
+            "margin-block-end",
+            "var(--type-after-offset, 0px)"
+          ],
+          [
+            "flex-shrink",
+            "0"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow>:where(p:not(.rt-Text):not(.MuiTypography-root))",
+        "ds": [
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "text-box",
+            "trim-both ex alphabetic"
+          ],
+          [
+            "padding-block-start",
+            "calc(6.5478515626px - 1ex)"
+          ],
+          [
+            "padding-block-end",
+            "1.0000000000000002e-1px"
+          ],
+          [
+            "--type-before-offset",
+            "calc(5.52392578125px - max(1ex, 6.5478515626px))"
+          ],
+          [
+            "--type-after-offset",
+            "-1.02392578135px"
+          ],
+          [
+            "font-family",
+            "Inter"
+          ],
+          [
+            "font-weight",
+            "400"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow>:where(h1:not(.rt-Heading):not(.MuiTypography-root))",
+        "ds": [
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "text-box",
+            "trim-both ex alphabetic"
+          ],
+          [
+            "padding-block-start",
+            "calc(6.5478515626px - 1ex)"
+          ],
+          [
+            "padding-block-end",
+            "1.0000000000000002e-1px"
+          ],
+          [
+            "--type-before-offset",
+            "calc(5.52392578125px - max(1ex, 6.5478515626px))"
+          ],
+          [
+            "--type-after-offset",
+            "-1.02392578135px"
+          ],
+          [
+            "font-family",
+            "Inter"
+          ],
+          [
+            "font-weight",
+            "700"
+          ],
+          [
+            "color",
+            "inherit"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow>:where(h2:not(.rt-Heading):not(.MuiTypography-root))",
+        "ds": [
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "text-box",
+            "trim-both ex alphabetic"
+          ],
+          [
+            "padding-block-start",
+            "calc(6.5478515626px - 1ex)"
+          ],
+          [
+            "padding-block-end",
+            "1.0000000000000002e-1px"
+          ],
+          [
+            "--type-before-offset",
+            "calc(5.52392578125px - max(1ex, 6.5478515626px))"
+          ],
+          [
+            "--type-after-offset",
+            "-1.02392578135px"
+          ],
+          [
+            "font-family",
+            "Inter"
+          ],
+          [
+            "font-weight",
+            "700"
+          ],
+          [
+            "color",
+            "inherit"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow>:where(h3:not(.rt-Heading):not(.MuiTypography-root))",
+        "ds": [
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "text-box",
+            "trim-both ex alphabetic"
+          ],
+          [
+            "padding-block-start",
+            "calc(6.5478515626px - 1ex)"
+          ],
+          [
+            "padding-block-end",
+            "1.0000000000000002e-1px"
+          ],
+          [
+            "--type-before-offset",
+            "calc(5.52392578125px - max(1ex, 6.5478515626px))"
+          ],
+          [
+            "--type-after-offset",
+            "-1.02392578135px"
+          ],
+          [
+            "font-family",
+            "Inter"
+          ],
+          [
+            "font-weight",
+            "700"
+          ],
+          [
+            "color",
+            "inherit"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow>:where(h4:not(.rt-Heading):not(.MuiTypography-root))",
+        "ds": [
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "text-box",
+            "trim-both ex alphabetic"
+          ],
+          [
+            "padding-block-start",
+            "calc(6.5478515626px - 1ex)"
+          ],
+          [
+            "padding-block-end",
+            "1.0000000000000002e-1px"
+          ],
+          [
+            "--type-before-offset",
+            "calc(5.52392578125px - max(1ex, 6.5478515626px))"
+          ],
+          [
+            "--type-after-offset",
+            "-1.02392578135px"
+          ],
+          [
+            "font-family",
+            "Inter"
+          ],
+          [
+            "font-weight",
+            "700"
+          ],
+          [
+            "color",
+            "inherit"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow>:where(h5:not(.rt-Heading):not(.MuiTypography-root))",
+        "ds": [
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "text-box",
+            "trim-both ex alphabetic"
+          ],
+          [
+            "padding-block-start",
+            "calc(6.5478515626px - 1ex)"
+          ],
+          [
+            "padding-block-end",
+            "1.0000000000000002e-1px"
+          ],
+          [
+            "--type-before-offset",
+            "calc(5.52392578125px - max(1ex, 6.5478515626px))"
+          ],
+          [
+            "--type-after-offset",
+            "-1.02392578135px"
+          ],
+          [
+            "font-family",
+            "Inter"
+          ],
+          [
+            "font-weight",
+            "700"
+          ],
+          [
+            "color",
+            "inherit"
+          ]
+        ]
+      },
+      {
+        "selector": ":scope .type-flow>:where(h6:not(.rt-Heading):not(.MuiTypography-root))",
+        "ds": [
+          [
+            "font-size",
+            "9px"
+          ],
+          [
+            "font-size-adjust",
+            "none"
+          ],
+          [
+            "line-height",
+            "4.5px"
+          ],
+          [
+            "text-box",
+            "trim-both ex alphabetic"
+          ],
+          [
+            "padding-block-start",
+            "calc(6.5478515626px - 1ex)"
+          ],
+          [
+            "padding-block-end",
+            "1.0000000000000002e-1px"
+          ],
+          [
+            "--type-before-offset",
+            "calc(5.52392578125px - max(1ex, 6.5478515626px))"
+          ],
+          [
+            "--type-after-offset",
+            "-1.02392578135px"
+          ],
+          [
+            "font-family",
+            "Inter"
+          ],
+          [
+            "font-weight",
+            "700"
+          ],
+          [
+            "color",
+            "inherit"
+          ]
+        ]
+      }
+    ]
+  }
+]

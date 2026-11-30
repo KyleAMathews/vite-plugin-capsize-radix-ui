@@ -1,0 +1,16 @@
+{
+  "head": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "uncommitted working tree, content hashes identify reviewed files",
+  "sources": {
+    "src/typography/code-styles.ts": "989d58a25f0fb2dcdb88560d769f4639a5c4ac393db05e67dab8d32d78e5d24a",
+    "oracles/code-rendering.oracle.test.ts": "682e6908ea76a17f72e32269f5936ca37a572b6fbc66f2a6df71fe26080814bf",
+    "oracles/code-browser-driver.ts": "14b08c4992af1e9c7b8d7bff814ac04803884c636d7f653d1fbfef2668da8ebc",
+    "oracles/code-fixture.tsx": "a1df73d3113327734501d7c7f2128579a344768b65b92fd7a291cc3daa02f41f",
+    "oracles/code-driver-fidelity.oracle.test.ts": "1ffa94e42d4ad0e2d6dbc2510a591ea96ca8cff6f891dec682aec8014876716b",
+    "oracles/code-driver-fidelity.vitest.config.ts": "4f5aef10b088e94471c9f6398f4cd328d57141c9d4bd59b1ac148c6ae1d87e18",
+    "oracles/code-roles.vitest.config.ts": "032225f747c89b952dfa7cb15bb16d513e0dbc391cca3e43d3f28746f8bcfd5f",
+    "oracles/code-scale-expression-gaps.vitest.config.ts": "ff032d1c1e3af26d67b618e1f112c8db89f3dc63fc375f7c1694050ff0043aba",
+    "oracles/mutants/code-scale-expression/faults.json": "b8ce73d2ba12e3f58d334e810cb4853225c87c0b2caf1533ff5e214c79176ba4",
+    "oracles/mutants/code-driver-fidelity/faults.json": "e6b9368eba9144f35cfac0c48460df344fe06d156edab375c267cc175c89020f"
+  }
+}

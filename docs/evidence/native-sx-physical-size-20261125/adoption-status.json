@@ -1,0 +1,13 @@
+{
+  "status": "prepared-for-parent-adoption",
+  "canonicalFilesChangedByArchiveBuilder": false,
+  "testsBuildsDependenciesRunByArchiveBuilder": false,
+  "finalQualityEvidenceIncluded": true,
+  "independentClosingReviewIncluded": true,
+  "wholeMuiMutationCoverageClaimed": false,
+  "formattedSource": {
+    "oracles/native-sx-driver.ts": "dba2f97ea1ed87fc7155f77128f85a7d4b3ed0dd5f126eb7e6b02abd28673bd1",
+    "oracles/recipe-receiving.oracle.test.tsx": "e955b55c6aa1ce95d880bb83794d2973c1903c02ea725d6d95a43733a1f90ef7"
+  },
+  "muiSource": "a870fd537476710a2b85ed67d82a93155de821ab5ab4a3d55920c0e30106f382"
+}

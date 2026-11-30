@@ -1,0 +1,166 @@
+{
+  "scope": "Exactly one source-predicted reversed-nesting variant; four cases/eight rows per engine; no production/oracle/API change",
+  "runOrder": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "endpointTolerancePx": 0.05,
+  "sensorEffectTolerancePx": 0.02,
+  "sourcePredictionReceipt": "gecko-baseline-export-source-receipt.json",
+  "sourcePredictionReceiptSha256": "7fd224f6e65d48d99fa90ca7e5b4f8c9420f5a50c5e7dcef45dfb8a7cdab76c5",
+  "preservedPriorInputs": {
+    "portable-baseline-wrapper-probe.cjs": {
+      "expectedSha256": "39e03834f4fee0133eb8975668ec2bf85e3e646f8ad7f77330fa12e751f5b5eb",
+      "actualSha256": "39e03834f4fee0133eb8975668ec2bf85e3e646f8ad7f77330fa12e751f5b5eb",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-probe.json": {
+      "expectedSha256": "1a12b7c24d3899eee8edbcb57d10cd8f64c4db4938681b105125b543bc74a498",
+      "actualSha256": "1a12b7c24d3899eee8edbcb57d10cd8f64c4db4938681b105125b543bc74a498",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-probe.md": {
+      "expectedSha256": "19ff47725e4a0be2d08965ebb951a031b3412a2edd5eca4724442201ba1758b6",
+      "actualSha256": "19ff47725e4a0be2d08965ebb951a031b3412a2edd5eca4724442201ba1758b6",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v2.cjs": {
+      "expectedSha256": "1667583ec7a68310c41d927f4e35453c57b257657359da9542a5944282c0bbae",
+      "actualSha256": "1667583ec7a68310c41d927f4e35453c57b257657359da9542a5944282c0bbae",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v2-chromium.json": {
+      "expectedSha256": "3f1dab0953e36f76e73abb6af1f4545e4482edc2c1b7aae516abe8d40e6bd72c",
+      "actualSha256": "3f1dab0953e36f76e73abb6af1f4545e4482edc2c1b7aae516abe8d40e6bd72c",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v2-firefox.json": {
+      "expectedSha256": "dae3c3601da590b1ca569fe70cbc648706b972353f916a40f8437e58fb8a4a40",
+      "actualSha256": "dae3c3601da590b1ca569fe70cbc648706b972353f916a40f8437e58fb8a4a40",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v2-webkit.json": {
+      "expectedSha256": "3d076759c9d18456cc2f89c6c4e4306b7b5c87a6f869d31a8c74f72615f3a4a2",
+      "actualSha256": "3d076759c9d18456cc2f89c6c4e4306b7b5c87a6f869d31a8c74f72615f3a4a2",
+      "unchanged": true
+    },
+    "baseline-export-research.md": {
+      "expectedSha256": "9b8a0e3cda36c69f15918ea8f6f294e7e275ae593fb43d4d1085be47fd287ae7",
+      "actualSha256": "9b8a0e3cda36c69f15918ea8f6f294e7e275ae593fb43d4d1085be47fd287ae7",
+      "unchanged": true
+    },
+    "gecko-baseline-export-research.md": {
+      "expectedSha256": "2ed20a4dee0881f769f0cb13adcda1357fa1185383e82bca5bbadbb183cbb7ff",
+      "actualSha256": "2ed20a4dee0881f769f0cb13adcda1357fa1185383e82bca5bbadbb183cbb7ff",
+      "unchanged": true
+    },
+    "gecko-baseline-sources/playwright-v1.62.1-firefox-UPSTREAM_CONFIG.sh": {
+      "expectedSha256": "e5008bedc327907c9ff55fe275bcef25cdee4cd6e6b100175cf7fae68a014a8b",
+      "actualSha256": "e5008bedc327907c9ff55fe275bcef25cdee4cd6e6b100175cf7fae68a014a8b",
+      "unchanged": true
+    },
+    "gecko-baseline-sources/nsGridContainerFrame-playwright-upstream-f1b6c0f86b96.cpp": {
+      "expectedSha256": "c1aa844b4aad50560a4b256733ab420436088bd722791aa833a7f85a9949c9f6",
+      "actualSha256": "c1aa844b4aad50560a4b256733ab420436088bd722791aa833a7f85a9949c9f6",
+      "unchanged": true
+    },
+    "gecko-baseline-sources/nsGridContainerFrame-8eaa24877d2d.cpp": {
+      "expectedSha256": "93f0ead5248754f8c4742bd15b9ce3bdf0d963f411e23e8f89c17aabd18cad2d",
+      "actualSha256": "93f0ead5248754f8c4742bd15b9ce3bdf0d963f411e23e8f89c17aabd18cad2d",
+      "unchanged": true
+    },
+    "gecko-baseline-sources/nsFlexContainerFrame-8eaa24877d2d.cpp": {
+      "expectedSha256": "28c6f71019aa4f563ab01b2f720b7688b00e00f7ec4bfc9322a80c1fba3c97b2",
+      "actualSha256": "28c6f71019aa4f563ab01b2f720b7688b00e00f7ec4bfc9322a80c1fba3c97b2",
+      "unchanged": true
+    }
+  },
+  "files": {
+    "portable-baseline-wrapper-v3.cjs": "ecd989914a7d3b28ea1519734d3a41098c57f5096c4e363fefce89d05723d0f5",
+    "portable-baseline-wrapper-v3.md": "e24f1ff38c9c7e0444472e970a4bf11ef2992046d85f73d490ba88f605842aae",
+    "portable-baseline-wrapper-v3-chromium.json": "f1211a64de4ff1ccd596c541a53be56e9b6182c03b2ebd4788737886a9402cce",
+    "portable-baseline-wrapper-v3-firefox.json": "c982d0216ff375652960e6ee04ebf88b8aff10aa0040cf8546aae2ac4460f582",
+    "portable-baseline-wrapper-v3-webkit.json": "eda3b50f8d4a11f365064ffecc008c4da825b130c329ecc592ddbbaadb558199"
+  },
+  "engines": {
+    "chromium": {
+      "browser": "158.0.8127.38",
+      "node": "v24.19.0",
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "nativeTextBoxReferenceAvailable": true,
+      "candidateCases": 4,
+      "candidateFailedCases": 0,
+      "maxAbsoluteFirstError": 0.0019375000000003695,
+      "maxAbsoluteDescentError": 0.010531249999999659,
+      "sensorChangedRows": 0,
+      "candidateHeights": {
+        "one-line": 26.6875,
+        "three-lines": 73.09375,
+        "native-inline-size8": 60.3125,
+        "narrow-normal-wrap": 119.5
+      },
+      "lineCounts": {
+        "one-line": 1,
+        "three-lines": 3,
+        "native-inline-size8": 2,
+        "narrow-normal-wrap": 5
+      },
+      "nativeInlineSizeAndLeadingEqualToReferenceRow": true,
+      "nativeInlineBaselineAdvance": 33.625,
+      "referenceRowNativeInlineBaselineAdvance": 33.625
+    },
+    "firefox": {
+      "browser": "153.0",
+      "node": "v24.19.0",
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "nativeTextBoxReferenceAvailable": false,
+      "candidateCases": 4,
+      "candidateFailedCases": 0,
+      "maxAbsoluteFirstError": 0.0060624999999987494,
+      "maxAbsoluteDescentError": 0.0052843017578112494,
+      "sensorChangedRows": 0,
+      "candidateHeights": {
+        "one-line": 26.699996948242188,
+        "three-lines": 73.10000610351562,
+        "native-inline-size8": 60.616668701171875,
+        "narrow-normal-wrap": 119.5
+      },
+      "lineCounts": {
+        "one-line": 1,
+        "three-lines": 3,
+        "native-inline-size8": 2,
+        "narrow-normal-wrap": 5
+      },
+      "nativeInlineSizeAndLeadingEqualToReferenceRow": true,
+      "nativeInlineBaselineAdvance": 33.91667175292969,
+      "referenceRowNativeInlineBaselineAdvance": 33.91667175292968
+    },
+    "webkit": {
+      "browser": "26.5",
+      "node": "v24.19.0",
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "nativeTextBoxReferenceAvailable": true,
+      "candidateCases": 4,
+      "candidateFailedCases": 0,
+      "maxAbsoluteFirstError": 0.0019375000000003695,
+      "maxAbsoluteDescentError": 0.010531249999999659,
+      "sensorChangedRows": 0,
+      "candidateHeights": {
+        "one-line": 26.6875,
+        "three-lines": 73.09375,
+        "native-inline-size8": 60.453125,
+        "narrow-normal-wrap": 119.5
+      },
+      "lineCounts": {
+        "one-line": 1,
+        "three-lines": 3,
+        "native-inline-size8": 2,
+        "narrow-normal-wrap": 5
+      },
+      "nativeInlineSizeAndLeadingEqualToReferenceRow": true,
+      "nativeInlineBaselineAdvance": 33.765625,
+      "referenceRowNativeInlineBaselineAdvance": 33.765625
+    }
+  }
+}

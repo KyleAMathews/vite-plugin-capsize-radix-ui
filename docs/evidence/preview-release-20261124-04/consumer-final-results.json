@@ -1,0 +1,16 @@
+[
+  {
+    "consumer": "core",
+    "install": 0,
+    "smoke": 0,
+    "installedHashes": 128,
+    "version": "0.3.0-preview.20261124.4"
+  },
+  {
+    "consumer": "devtools",
+    "install": 0,
+    "smoke": 0,
+    "installedHashes": 9,
+    "version": "0.3.0-preview.20261124.4"
+  }
+]

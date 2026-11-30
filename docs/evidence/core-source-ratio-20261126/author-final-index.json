@@ -1,0 +1,27 @@
+{
+  "kind": "D final author-side evidence pointers; independent review owns its own final receipt",
+  "sha256": {
+    "README.md": "ee624bdbcd7d66adeed63d392dee043a016c55995da5a992709158ee76a77363",
+    "promotion-manifest.json": "b78d0fc71ef45f229272f7216b00503c3f2ff8b4b2ac118a67d0ca8d618e42bf",
+    "promotion.patch": "59998c48f1e434c7d3b25ef477cede45bd9f773206f98d2a6c908d0604e0818f",
+    "source-and-freeze-proof.json": "5f9fff2595d121f4cc71bcef8730db4476cf738ebf8e940a6920ccdf78e7c13c",
+    "positive-receiving-summary.json": "1f14fd674515cb5218aa358bc486f870a07e6c38947a78e5c23576f103d887f8",
+    "baseline-reuse-proof.json": "b9cf9a4779b4f765339ba12d4cb4f8a1c6c12255cbf66efecb19cf180fc27162",
+    "key-reconciliation.json": "d97add14672457797935c2729ae0fb0535c4530b7abc07c9b081e50140e6f826",
+    "survivor-semantics.json": "0e9eb797197525f1e8f73843193212f610c89704a991e892a12eea035d820d17",
+    "probe-m17-delivery-correction.json": "525de57c9a57eae14ffdce1c6a538b9c4e301a06364334fd64507675e37a13e1",
+    "review-response-ledger.jsonl": "1e67455312f29b85005fa08df5e1fc5b3d3d4977449e81e2bf113fe03069f631",
+    "size-comparison.json": "d1539a870e8ed6ee35982a90184b2783ce8c8d53398ed2e21f77da965089323f",
+    "static-controls/results.json": "15ea1fc636e786822d01d7412840f2c81bf2a4cc9c22e903d8f5d36510141f4f"
+  },
+  "stageSourceSha256": "0f0cfbc649598168d978a7f59885166e8d1a3263a5671ba549fcada75c9a5115",
+  "mutationCounts": {
+    "beforeRawKilled": 18,
+    "beforeRawSurvived": 2,
+    "candidateRawKilled": 26,
+    "candidateRawSurvived": 29,
+    "candidateSupplementalKilled": 27,
+    "candidateRemainingOpen": 28
+  },
+  "canonicalWrites": false
+}

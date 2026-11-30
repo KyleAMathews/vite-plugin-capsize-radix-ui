@@ -1,0 +1,17 @@
+{
+  "chromium": {
+    "outer": "20px",
+    "inner": "14px",
+    "scopeRule": true
+  },
+  "firefox": {
+    "outer": "20px",
+    "inner": "14px",
+    "scopeRule": true
+  },
+  "webkit": {
+    "outer": "20px",
+    "inner": "14px",
+    "scopeRule": true
+  }
+}

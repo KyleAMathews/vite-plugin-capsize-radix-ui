@@ -1,0 +1,162 @@
+{
+  "scope": "Exact core text-style bundle and final experimental static assets; read-only receiving, no MUI/native-input/all-OS certificate",
+  "fonts": [
+    {
+      "id": "inter",
+      "mode": "css",
+      "file": "fonts/css-inter.experimental-upm-v1.woff2",
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "anchor": {
+        "family": "Lab_css_inter",
+        "weight": 400,
+        "style": "normal",
+        "synthesis": "none",
+        "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+        "capHeight": 1490,
+        "xHeight": 1118,
+        "unitsPerEm": 2048,
+        "appearance": {
+          "metric": "latin-prose-ui-v1",
+          "meanGlyphWidth": 903.1470588235294
+        }
+      },
+      "outline": {
+        "above": 1539,
+        "below": 442
+      },
+      "advance": 6824
+    },
+    {
+      "id": "inter",
+      "mode": "asset",
+      "file": "fonts/asset-inter.experimental-upm-v1.woff2",
+      "resource": "sha256:0ee55bd8ad4cfe48a50407939136c31dddf4c4f7f110c5344c46b336d7aaad16",
+      "anchor": {
+        "family": "Lab_asset_inter",
+        "weight": 400,
+        "style": "normal",
+        "synthesis": "none",
+        "resource": "sha256:0ee55bd8ad4cfe48a50407939136c31dddf4c4f7f110c5344c46b336d7aaad16",
+        "capHeight": 1490,
+        "xHeight": 1118,
+        "unitsPerEm": 2048,
+        "appearance": {
+          "metric": "latin-prose-ui-v1",
+          "meanGlyphWidth": 903.1470588235294
+        }
+      },
+      "outline": {
+        "above": 1539,
+        "below": 442
+      },
+      "advance": 6824
+    },
+    {
+      "id": "josefin-sans",
+      "mode": "css",
+      "file": "fonts/css-josefin-sans.experimental-upm-v1.woff2",
+      "resource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+      "anchor": {
+        "family": "Lab_css_josefin_sans",
+        "weight": 400,
+        "style": "normal",
+        "synthesis": "none",
+        "resource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "appearance": {
+          "metric": "latin-prose-ui-v1",
+          "meanGlyphWidth": 402.33613445378154
+        }
+      },
+      "outline": {
+        "above": 753,
+        "below": 205
+      },
+      "advance": 3228
+    },
+    {
+      "id": "josefin-sans",
+      "mode": "asset",
+      "file": "fonts/asset-josefin-sans.experimental-upm-v1.woff2",
+      "resource": "sha256:3d33028832ee203ac79d3c1330fbef1068985f619a96319bc2f4a274af342e7d",
+      "anchor": {
+        "family": "Lab_asset_josefin_sans",
+        "weight": 400,
+        "style": "normal",
+        "synthesis": "none",
+        "resource": "sha256:3d33028832ee203ac79d3c1330fbef1068985f619a96319bc2f4a274af342e7d",
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 813,
+        "appearance": {
+          "metric": "latin-prose-ui-v1",
+          "meanGlyphWidth": 402.33613445378154
+        }
+      },
+      "outline": {
+        "above": 753,
+        "below": 205
+      },
+      "advance": 3228
+    },
+    {
+      "id": "source-serif-4",
+      "mode": "css",
+      "file": "fonts/css-source-serif-4.experimental-upm-v1.woff2",
+      "resource": "sha256:02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
+      "anchor": {
+        "family": "Lab_css_source_serif_4",
+        "weight": 400,
+        "style": "normal",
+        "synthesis": "none",
+        "resource": "sha256:02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
+        "capHeight": 670,
+        "xHeight": 492,
+        "unitsPerEm": 1000,
+        "appearance": {
+          "metric": "latin-prose-ui-v1",
+          "meanGlyphWidth": 484.66386554621846
+        }
+      },
+      "outline": {
+        "above": 731,
+        "below": 243
+      },
+      "advance": 3433
+    },
+    {
+      "id": "source-serif-4",
+      "mode": "asset",
+      "file": "fonts/asset-source-serif-4.experimental-upm-v1.woff2",
+      "resource": "sha256:10288cd41c6d7489140769349be57140a01a6114283a9ee5b66bab3d3c3a6e4b",
+      "anchor": {
+        "family": "Lab_asset_source_serif_4",
+        "weight": 400,
+        "style": "normal",
+        "synthesis": "none",
+        "resource": "sha256:10288cd41c6d7489140769349be57140a01a6114283a9ee5b66bab3d3c3a6e4b",
+        "capHeight": 670,
+        "xHeight": 492,
+        "unitsPerEm": 971,
+        "appearance": {
+          "metric": "latin-prose-ui-v1",
+          "meanGlyphWidth": 484.66386554621846
+        }
+      },
+      "outline": {
+        "above": 731,
+        "below": 243
+      },
+      "advance": 3433
+    }
+  ],
+  "engineSHA256": "912ffacb75cb9d69b7a1342edeb37566bd7b120310f4562e0a0cc381c3b7700a",
+  "sourceSHA256": {
+    "/Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/@capsizecss+metrics@3.6.2/node_modules/@capsizecss/metrics/entireMetricsCollection/inter/regular/index.mjs": "5599242f96adeac46be97018cfcc1e5a52255da4f7a70a3a8cc8fcdeb064b354",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/code-styles.ts": "9bd8c2281833389adcf73d3f32dbe6c0ac9e7789714e5de2a4691f4683a35062",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/font-normalization.ts": "30716d90effd6920c8f741d9ff2b5e06b89df2589191cee6fbe01edd0f8d9186",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/text-style.ts": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe"
+  }
+}

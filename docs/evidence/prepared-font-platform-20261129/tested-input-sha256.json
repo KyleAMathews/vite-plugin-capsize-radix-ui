@@ -1,0 +1,15 @@
+{
+  "stage": "/private/tmp/typography-night-platform-2f8de991",
+  "sourceFiles": {
+    "receive-canonical-clip.cjs": "155e3a1a96b3a732e554252bfcea54e51e81782b9dbd9e0cd5b6cdfa159313c2",
+    "receive.cjs": "957403173f6f23ea928977fc41194ed0c50a785a351b765d6906c2882475ef89",
+    "engine.cjs": "912ffacb75cb9d69b7a1342edeb37566bd7b120310f4562e0a0cc381c3b7700a",
+    "inputs.json": "eb410973af7f95739c9c2e24109e3c42999f8b962e9f1747f1fad383cdb8c436",
+    "fonts/asset-josefin-sans.experimental-upm-v1.woff2": "3d33028832ee203ac79d3c1330fbef1068985f619a96319bc2f4a274af342e7d",
+    "fonts/asset-source-serif-4.experimental-upm-v1.woff2": "10288cd41c6d7489140769349be57140a01a6114283a9ee5b66bab3d3c3a6e4b",
+    "fonts/css-inter.experimental-upm-v1.woff2": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+    "fonts/css-josefin-sans.experimental-upm-v1.woff2": "242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+    "fonts/asset-inter.experimental-upm-v1.woff2": "0ee55bd8ad4cfe48a50407939136c31dddf4c4f7f110c5344c46b336d7aaad16",
+    "fonts/css-source-serif-4.experimental-upm-v1.woff2": "02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "status": "frozen-final-firefox-review",
+  "files": [
+    {
+      "file": "review-linux-shadcn.md",
+      "sha256": "62d2b66014dae3d0f7b50206d2f9671f4a2cafe54d8255c8d7114463fc28113e"
+    },
+    {
+      "file": "review-linux-shadcn-checks.cjs",
+      "sha256": "736d59e902cea277ce1334a0599b894243904e14efcffd923f3a3b1674b9c65e"
+    },
+    {
+      "file": "review-linux-shadcn-checks.json",
+      "sha256": "380cb8625b389e294053b0c2736af63af72ee10fbba638b383d03547c851de38"
+    },
+    {
+      "file": "review-expected-inventory.json",
+      "sha256": "b2fc82ca6541775ddb51c1aecdaf0b3d4085683e9074bceff747b37225192c8b"
+    },
+    {
+      "file": "prepare.cjs",
+      "sha256": "40847fed3a257f84b143546a98fd07b03993edd5c05c429c5e5954a78851b2fd"
+    },
+    {
+      "file": "preparation.json",
+      "sha256": "480df56af287de13723aff09607014efe22786ebb411f3218e221c73921fe6d9"
+    },
+    {
+      "file": "run.cjs",
+      "sha256": "22216c2c98b8a42c3509b95de746672a7064d7f283982ece47ec21e786058c75"
+    },
+    {
+      "file": "receive.cjs",
+      "sha256": "3a568e7182ee4c4984fa3955d4df163a9f63472e18940fcead69c6b3948e3651"
+    },
+    {
+      "file": "diagnostic-initial.config.mjs",
+      "sha256": "fe53727c4aa70687d55c6f07827f4e49850c6c2357f831b7a4bdab3570f07c17"
+    },
+    {
+      "file": "diagnostic.config.mjs",
+      "sha256": "5ac82d18d0e0a26da021ef4a60788237855c3b6543736ce2ef6e51e267319f3d"
+    },
+    {
+      "file": "transport-result.json",
+      "sha256": "ddc16e33e08cf0769648258727b81ae9c6f650d768a39180b583358de7422a01"
+    },
+    {
+      "file": "firefox-diagnostic.lifecycle.json",
+      "sha256": "5d98bae7bb34ad45f2ffec009218bd7efb413ec4df087c2bf451a1898c06414a"
+    },
+    {
+      "file": "firefox-diagnostic.log",
+      "sha256": "b7ee8070d9dc0c251d5591d37ff2934125e784d6520e7c586b8534dc90552739"
+    },
+    {
+      "file": "firefox-diagnostic/setup.json",
+      "sha256": "a5bfb2b5458ed4d1878af0527a5aef74f64bf598b2c64e16ccca2b0fae65e526"
+    },
+    {
+      "file": "firefox-diagnostic-config-fixed.lifecycle.json",
+      "sha256": "8c73d19483937f66e3a7ca3dcc5c7be2cbd34071ab7fead3d197541f428db5c8"
+    },
+    {
+      "file": "firefox-diagnostic-config-fixed.log",
+      "sha256": "1567fa86c19d1c2ecc58fba8532194dabf5d1f84451c44c92e71e1a1415473b0"
+    },
+    {
+      "file": "firefox-diagnostic-config-fixed/setup.json",
+      "sha256": "5319cff4c248a00aa527957cb3c6ef0910cc05b8d3ef8313753f1eb007acf9c0"
+    },
+    {
+      "file": "firefox-diagnostic-config-fixed/vitest.json",
+      "sha256": "ac4d60b340218bb9a5af4239c0cd38879e0091f16cd0e965874121bf801cf4a0"
+    }
+  ]
+}

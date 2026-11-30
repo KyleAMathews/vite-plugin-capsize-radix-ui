@@ -1,0 +1,385 @@
+{
+  "format": "sha256-text-capsule-v1",
+  "files": {
+    "README.md": {
+      "sha256": "a1d543cd50f929a1948c9289f5bf621032552f1390f7f004bb72347c40d5e30e",
+      "bytes": 5039
+    },
+    "current/full/audit.json": {
+      "sha256": "e449406602b9aadeee7618476ed6aeebf971294824ca750843cf06088dee0cca",
+      "bytes": 698941
+    },
+    "current/full/calibration-verdicts.jsonl": {
+      "sha256": "b7c26c5bffa6c5f40a99a6481821ec0c591084a201b7a41c85bf3d1f44cefd33",
+      "bytes": 1777
+    },
+    "current/full/command.json": {
+      "sha256": "c22b76b66bc2c6f25c998ad3473bb39a5f8f5efe6fda777abe8284eba4d40eeb",
+      "bytes": 15705
+    },
+    "current/full/output.log": {
+      "sha256": "eab487ddc1b604608b507dc6eed3f4e3d2a30098c87fdace5811e45c8ede4a9b",
+      "bytes": 323624
+    },
+    "current/full/report.json": {
+      "sha256": "87ec2568c8a9cd800df101a7a0a31637b2fe4568afa40c0a60f98e1d5d1f0fa8",
+      "bytes": 80243
+    },
+    "current/preflight/collected271.json": {
+      "sha256": "aa2bbb61fc45d4d84a8d303f0ee26c6a29735c2957c92cc496d574435c8f6ae6",
+      "bytes": 55541
+    },
+    "current/preflight/command.json": {
+      "sha256": "d41fc95118a6a4675e02d13ad3b5e2a788b33c1fca505592d66359b5bc1537bb",
+      "bytes": 21316
+    },
+    "current/review/closing-review.md": {
+      "sha256": "ba041bc56813cd921d800da7aa33675ea87f0442edf3d0ab325a2ff1363f5cb3",
+      "bytes": 7681
+    },
+    "current/review/independent-full-audit.json": {
+      "sha256": "2e53ec42b1586e51ca84829762b57f08898569b340f7a43da13c253f64be9521",
+      "bytes": 10840
+    },
+    "current/review/independent-full-audit.log": {
+      "sha256": "665eeddc0f7417ae711ba3ad2478a4533151dd37db60c9bddb2e841fb717689e",
+      "bytes": 2326
+    },
+    "current/review/independent-minimal-audit.json": {
+      "sha256": "5849047cc824a8dda4f301ae72a05b072c21d1aa5ba99b0a03a3de2bb6819378",
+      "bytes": 3092
+    },
+    "current/review/minimal-acceptance.md": {
+      "sha256": "423b78bad19baf34aef7f34f58e3b1ad6bbf6d78770f4d45b2ed661bcd86f3f1",
+      "bytes": 4325
+    },
+    "current/selected/audit.json": {
+      "sha256": "739c63029b4424beb23da7f05185eb09042970c944bb26181b7ee7d914300c0b",
+      "bytes": 1104
+    },
+    "current/selected/command.json": {
+      "sha256": "d0ab204187e2444b7000d05317a6a98fc76302cb4ed4f741bdb51789bde1c5f1",
+      "bytes": 15849
+    },
+    "deciding/M445/audit.json": {
+      "sha256": "21f4adb199a946d533bd40b2ac5388cf4f8816ae7004dbe02311a92104dd0dce",
+      "bytes": 7324
+    },
+    "deciding/M445/command.json": {
+      "sha256": "d66612007a3b37f4fad945d922c4b238c46c031e03b822e27190a0b7eb61577a",
+      "bytes": 16049
+    },
+    "deciding/M445/derived-append.json": {
+      "sha256": "381152ed85a56b6f5b71eb656ecb717b4d0e3a337800d1f8075de49a976813c3",
+      "bytes": 1121
+    },
+    "deciding/M445/framework-summary.md": {
+      "sha256": "a79dbfde47552ff70dfd409d4e913f6ff45091507d1c8ef190bd61c6da86e21f",
+      "bytes": 1467
+    },
+    "deciding/M445/instrumented-typography.ts": {
+      "sha256": "db8d2c073e4f1b3c3545540edb31dc63e4e52026e6cbe9ec682617819c62aa9d",
+      "bytes": 52659
+    },
+    "deciding/M445/results.json": {
+      "sha256": "d39a8b9e50cdebf2cbdfad7e406f7c26b9adc9af243c42e8f6c495fd168a5403",
+      "bytes": 2204
+    },
+    "deciding/M445/results.jsonl": {
+      "sha256": "778078e5a42b9b66fcd09f3aec929711ef6dc30d098f7194070e31b012ddbd89",
+      "bytes": 696
+    },
+    "deciding/M445/verdicts.jsonl": {
+      "sha256": "cda0efb6be9ce9ff292d0f805d3cfebbf39469365a720fedfaf76ea5c03c7146",
+      "bytes": 2922
+    },
+    "index.json": {
+      "sha256": "c58786fdda29f0490bdd830a282ab3d6b5cd33667c2b6f8e474f17bc579606f2",
+      "bytes": 11553
+    },
+    "lineage/85fd/full-closing-review.md": {
+      "sha256": "e352dfd852ba9842c140f3487717364fee604ee3be9a8c65db0122cac11200b8",
+      "bytes": 8190
+    },
+    "lineage/85fd/full-shared-hashes.json": {
+      "sha256": "5b7cfdd2d0105b23f6161f47df1aa412b0f4a516290db94ef33bd35018e5d8dc",
+      "bytes": 276532
+    },
+    "lineage/85fd/source42-sha256.json": {
+      "sha256": "85fd42dd5386e0175054e7383ea727dfb4b380681a6f610a82cb666854340e30",
+      "bytes": 4428
+    },
+    "lineage/portable/closing-review.md": {
+      "sha256": "c733c574d48bede7f232a041ea7f3f5b02d531116718d78c5090a2e04c5a6816",
+      "bytes": 9771
+    },
+    "lineage/portable/default-discovery-audit.json": {
+      "sha256": "2cd61b8c248463cdf5d9d4d678007928426c1a8527e31b0fc766ce799b2fc327",
+      "bytes": 236
+    },
+    "lineage/portable/generation2-sha256.json": {
+      "sha256": "a2e28176491e8043b0fba5c8891608ca9e56a8dff89ab2b1518bd2d0fd8bee49",
+      "bytes": 8649
+    },
+    "lineage/portable/semantic-proof.json": {
+      "sha256": "2b1a11e93ba08933ef4d942357f0cb5672b9e49fdd5a16e6b868c2c12e205b14",
+      "bytes": 2924
+    },
+    "lineage/portable/shared-hashes.json": {
+      "sha256": "400b666da909e0c49dade73ddb9af1d0e3464442c3a4f49991d5088e8f51eb78",
+      "bytes": 29895
+    },
+    "maintained/docs/oracle-history/typography-surface.structural-20261126.ts.txt": {
+      "sha256": "c316fd53d369a572d289c364a1c14fe1cb186822bf42802074d1170dd7f2ef09",
+      "bytes": 27687
+    },
+    "maintained/docs/oracles/behavioral-css-handoff.md": {
+      "sha256": "d5f9c76af0641b115652a3e45d94f97bf25e029d8536ddfe7c9b617b1edaa459",
+      "bytes": 1893
+    },
+    "maintained/oracles/behavior-law.ts": {
+      "sha256": "9a4f9fa143b61fdfa5d84e48a9ee43c135704f7e9f7e5f93b4d440e392c72083",
+      "bytes": 1991
+    },
+    "maintained/oracles/body-size-rhythm.vitest.config.ts": {
+      "sha256": "fa1297c46b54027ef574147f3d887c5e926583f8773e2215380f28c1f5bd4f65",
+      "bytes": 657
+    },
+    "maintained/oracles/browser-history.ts": {
+      "sha256": "41ddbd53627de34f2360fd6800e51e99f964fb003113eae367eabc6a21e7394c",
+      "bytes": 6943
+    },
+    "maintained/oracles/browser-launch.ts": {
+      "sha256": "e5465b1692c609eb9abd08a6ce5079ed248660bf60b025b7e0106942861f2930",
+      "bytes": 1680
+    },
+    "maintained/oracles/browser-source-bridge.d.mts": {
+      "sha256": "a87a3debb3585b36ce2463e7610b1cafe1731043528eb378d130d85e6de79c16",
+      "bytes": 987
+    },
+    "maintained/oracles/browser-source-bridge.mjs": {
+      "sha256": "ed0393f7088ee8e7ce125719688618d2fb0b7d0b3cfa45bb261ac272787610d6",
+      "bytes": 15566
+    },
+    "maintained/oracles/browser-source-plugin.ts": {
+      "sha256": "200745fe32323a4eea865447b44824e08d132e094e25e621afe5441526b5b5fa",
+      "bytes": 315
+    },
+    "maintained/oracles/browser-test-scope.ts": {
+      "sha256": "a4e81c97db282c595443d34bfd5aae6adb752a6c6eaafbe339d9614f7ed17dc4",
+      "bytes": 283
+    },
+    "maintained/oracles/browser-test-setup.ts": {
+      "sha256": "de0cccec417caabf7c8a00606732d3014cd964444e9059d1e1b7732bb655f543",
+      "bytes": 319
+    },
+    "maintained/oracles/capture-verdict.ts": {
+      "sha256": "0cc462fce280fa32920ecadd9e10a0e4f0aa9350b7a2c501478a3eac68ee2c7b",
+      "bytes": 869
+    },
+    "maintained/oracles/context-quantities.vitest.config.ts": {
+      "sha256": "8163510bb9d3b1744eb97609e2fc58de681b1e3c0dca2c84880e4f1d0014b89b",
+      "bytes": 469
+    },
+    "maintained/oracles/context-receiving.vitest.config.ts": {
+      "sha256": "dd28ce8ed9601a3c36f6f5ee4ab1ce884f6948498f4230a54853c8d0b7241481",
+      "bytes": 682
+    },
+    "maintained/oracles/devtools-panel.vitest.config.ts": {
+      "sha256": "19e47c4f59ec763ca2d0bd0f1f63a61aec40d18bdeb2ba2c097002104c2c7ab1",
+      "bytes": 1392
+    },
+    "maintained/oracles/facade-normalization.vitest.config.ts": {
+      "sha256": "5022f3925785872ff7078531bd16eefaffafa7aca38555f1f7f40adb68b75604",
+      "bytes": 590
+    },
+    "maintained/oracles/font-receiving.ts": {
+      "sha256": "4be0dc4637279253a58ef167dd25eb13a4b6ca9bfba9af9183a38b93649af81a",
+      "bytes": 3269
+    },
+    "maintained/oracles/lifecycle-check.ts": {
+      "sha256": "9245632681942d65fcdb3f24262d59eb5701e96a18c90a56fb8247a2f45200d3",
+      "bytes": 6116
+    },
+    "maintained/oracles/lifecycle-fixture.ts": {
+      "sha256": "5fe98000c540854ce12c2f301c46a39b85d6b60d91f418891f5e3f1858becf42",
+      "bytes": 3780
+    },
+    "maintained/oracles/lifecycle-observations.ts": {
+      "sha256": "73863df2349897d252648d2c88382d8c8cced14c03f3bfda8a8b95420991008d",
+      "bytes": 1521
+    },
+    "maintained/oracles/lifecycle-plan.ts": {
+      "sha256": "b94d60eebf73f5062de49d9bcb7cf2ccbf7d5e225c832924d7189b5a26a3186c",
+      "bytes": 2182
+    },
+    "maintained/oracles/lifecycle-receiver.ts": {
+      "sha256": "ab6b1702a092c1e0aa4c63ad595bdd2614ce523ecde58d15838d085b102918cd",
+      "bytes": 20906
+    },
+    "maintained/oracles/lifecycle-types.ts": {
+      "sha256": "8560df94fcd494b49e01e6177f6a33a2a8d85b80dd09180fc2d0397daf078375",
+      "bytes": 1722
+    },
+    "maintained/oracles/oracle-owning-source.ts": {
+      "sha256": "53bf86e0604af413a44cc40809fc387ff47bc3a26193917f796f3651df873dbe",
+      "bytes": 1770
+    },
+    "maintained/oracles/prior-surface.oracle.test.ts": {
+      "sha256": "375a1e6dee15602c8700ce5f572f2fd45176f36009ac02d4b24e3205ab984d51",
+      "bytes": 17168
+    },
+    "maintained/oracles/public-api-receiver.ts": {
+      "sha256": "0f246ceddb3eeb3ff4b8d8a934d0b45ca77f2030d3ffb3eb8160a93c958b87a6",
+      "bytes": 1307
+    },
+    "maintained/oracles/receipt-store.ts": {
+      "sha256": "48eef9d54e610af383ab8ea2d7e6dde518ea67f1b718684bed5408315b4301ca",
+      "bytes": 1077
+    },
+    "maintained/oracles/recipes-neighbors.vitest.config.ts": {
+      "sha256": "1ba8d0d2fe93e5702746e542da3434d88cb8f1917cda1390d2ba87a60dbd7b6e",
+      "bytes": 989
+    },
+    "maintained/oracles/reference-all.vitest.config.ts": {
+      "sha256": "4dbdfd7e630686b1f188e47cd9c0191a364f130d128091b549b59053da1cdbb5",
+      "bytes": 802
+    },
+    "maintained/oracles/scope-neighbors.vitest.config.ts": {
+      "sha256": "24b629a06e99d77e0adfb44bc07617f96f018bbdb3f6acc074c3a41c93e091ba",
+      "bytes": 678
+    },
+    "maintained/oracles/source-controls.ts": {
+      "sha256": "df5e9b60ca1d3ef4ec89233fe28e3e5250f86b82a4b4c944aa5f0c455be9c34f",
+      "bytes": 4455
+    },
+    "maintained/oracles/surface-input-model.ts": {
+      "sha256": "20052cd065108a40451400ce88de89dc16148e07ce0f1986e5f61b0a54beee93",
+      "bytes": 7230
+    },
+    "maintained/oracles/surface-inputs.ts": {
+      "sha256": "c12a2a602a56202909becccf8641053f28914f5f441445045a7ec298748b3fe9",
+      "bytes": 6280
+    },
+    "maintained/oracles/surface-receiver.ts": {
+      "sha256": "c813185c0e4c5a9259b6ee8cee69b09be22a2ad5b1e4471abaa59d556225ce4c",
+      "bytes": 14353
+    },
+    "maintained/oracles/surface-target-model.ts": {
+      "sha256": "24d84732fcc40a70335345ecd9e73e3aa37d7d76f32560e15d44e2864bc77072",
+      "bytes": 2461
+    },
+    "maintained/oracles/typography-lifecycle.vitest.config.ts": {
+      "sha256": "ac558e46e09412930af95820251fecaf3ffd613e8092d80b5b356e8b4e72c488",
+      "bytes": 379
+    },
+    "maintained/oracles/typography-surface.oracle.test.ts": {
+      "sha256": "ec2f2c4dc5f24351092f546979cb2aea6f64d200ba7f787ab9ba096d216889b2",
+      "bytes": 4972
+    },
+    "maintained/oracles/x-height-composition.vitest.config.ts": {
+      "sha256": "c4d635af20c4859cb22dae016387837ed71bba8975bb228a8c31fcd7c41c641e",
+      "bytes": 562
+    },
+    "maintained/oracles/x-height-fast.vitest.config.ts": {
+      "sha256": "b000d409625267b9b92118c8ddb1ccddc27a1a8d457fac0785089ba51c8b4c54",
+      "bytes": 798
+    },
+    "maintained/tsconfig.json": {
+      "sha256": "537168e5c5ed814bea95959efb0db3e1f6d7d18cbd3cf981ebd8e90f7361e599",
+      "bytes": 803
+    },
+    "maintained/tsconfig.lifecycle.json": {
+      "sha256": "7a86ba1046d62458f0aa5ab36d637e622efdf6934fc58229349977312a651473",
+      "bytes": 1433
+    },
+    "maintained/vitest.config.ts": {
+      "sha256": "9979d2ad54741953867487dd45c76af14c7d60566b08988bf56ad52d95f6534b",
+      "bytes": 140
+    },
+    "maintained-overlay/guard-controls.json": {
+      "sha256": "9f98eb83c320deb870e364272717f7a9c409c85944a5e6367d40f5cd7f4335cd",
+      "bytes": 6353
+    },
+    "maintained-overlay/promotion-files.json": {
+      "sha256": "5b855381f50fa508ed40477025f6f1622124307e68cacf7f06460bca21f0e067",
+      "bytes": 7271
+    },
+    "maintained-overlay/targeted-config-changes.json": {
+      "sha256": "cb707746d70c9e3e19b636151ac5c521dcc0108c5cc52974cc91c2984439df4e",
+      "bytes": 2451
+    },
+    "maintained-overlay/targeted-config-collections.json": {
+      "sha256": "3cc6b45808e58fac616943e585ca0ed0620274dede7eb4e1d2a73e6548342c34",
+      "bytes": 5096
+    },
+    "original-audit-tools/audit-full.cjs": {
+      "sha256": "c8cbe4b73f9c99e8fa3f581fb4d90e3387225418176872a2ba7671f230de6456",
+      "bytes": 8598
+    },
+    "original-audit-tools/audit-runtime.cjs": {
+      "sha256": "c4278767948a6eb9525a379903ff0925a0d0c7dafeff6023d9f79c38232f9ad1",
+      "bytes": 5754
+    },
+    "original-audit-tools/audit-selected.cjs": {
+      "sha256": "fe21b15b546f8830f85ee4fca8c2c36eef93cad738a6077e59f41587189530cc",
+      "bytes": 3816
+    },
+    "original-audit-tools/capture.cjs": {
+      "sha256": "4c85c8803524e005e255a17ca9b074f0e8604c6f32e6c0c41ecbeeabe9a6e0e3",
+      "bytes": 3460
+    },
+    "original-audit-tools/decode.cjs": {
+      "sha256": "0b4fdb2ceafacdc70603e265d5448bbfba57ee05bf6cbdec735c6e440bd8e75d",
+      "bytes": 1073
+    },
+    "original-audit-tools/derive-generated-append.mjs": {
+      "sha256": "a3444ea052546f1f2e2c606fae9f28655d5d0870c9c30a113d8940dd3ac0e584",
+      "bytes": 2406
+    },
+    "original-audit-tools/independent-audit-full.cjs": {
+      "sha256": "41e8f881fd57416e8d5e68ed16f5806a71fba7540d8759efa9d665dbe0741a2c",
+      "bytes": 13964
+    },
+    "original-audit-tools/run-canonical.py": {
+      "sha256": "0a4353618c27029985f6f279b2031713dea327a5dfc846f8f44d410a6964d8a8",
+      "bytes": 7073
+    },
+    "provenance/copied-originals.json": {
+      "sha256": "4af7b07c8c0c3bc2b2476b6cda9c7b42b09f983f9c6e64aa235dd73db167b51c",
+      "bytes": 28377
+    },
+    "provenance/native-companion.json": {
+      "sha256": "dc4254089ee331b4767b3bce4093d316ad064b5c094efe620429c4e872cd694d",
+      "bytes": 736
+    },
+    "provenance/omitted-1f-evidence.json": {
+      "sha256": "f91cc52d1cedd5b6e609dade24935f9035210a56dcdcee77bcfe951c8579df05",
+      "bytes": 432463
+    },
+    "provenance/original-1f-minimal-shared-hashes.json": {
+      "sha256": "6563def33a7c10196b028c8b272292e26d6d57016fc980f7955edf9308801ee3",
+      "bytes": 24022
+    },
+    "provenance/original-1f-shared-hashes.json": {
+      "sha256": "8d7ae003eeccd1603914f8d8831453b5f3295f552b95c3c54dbacf67c825a6a4",
+      "bytes": 304383
+    },
+    "source-identity/current82-bindings.json": {
+      "sha256": "8594d74ec1013b02559a477e320a70e73259e3b8f9e13e4ff64b967e805c7fe3",
+      "bytes": 8649
+    },
+    "source-identity/source42-sha256.json": {
+      "sha256": "1f072895b3b0e32ae52b551b6fce6739de5a1b437a2d4062c7d48ca82ac0518e",
+      "bytes": 4428
+    },
+    "source-identity/typography.ts": {
+      "sha256": "a61c706a4963925852edbde0bd30ace4dc73894e04dbe5a55cce0c7055558346",
+      "bytes": 26912
+    },
+    "verify.py": {
+      "sha256": "1bdac643fd6083ca56d19ac516f6b50ad2073da24fdfb7d2f0a005379961f20e",
+      "bytes": 7415
+    }
+  }
+}

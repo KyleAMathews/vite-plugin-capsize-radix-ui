@@ -1,0 +1,155 @@
+{
+  "original": {
+    "outer": {
+      "x": 77,
+      "y": 600.109375,
+      "width": 290.1875,
+      "height": 29.921875,
+      "top": 600.109375,
+      "right": 367.1875,
+      "bottom": 630.03125,
+      "left": 77
+    },
+    "label": {
+      "x": 93,
+      "y": 587.953125,
+      "width": 258.1875,
+      "height": 44.8125,
+      "top": 587.953125,
+      "right": 351.1875,
+      "bottom": 632.765625,
+      "left": 93
+    },
+    "overflow": "visible",
+    "labelOverflow": "visible",
+    "color": "rgb(255, 255, 255)",
+    "labelColor": "rgb(255, 255, 255)",
+    "fontSize": "22.760469px",
+    "lineHeight": "18.822859px",
+    "padding": "18.324884px 0px 11.421631px",
+    "margin": "-18.15625px 0px -8.734375px"
+  },
+  "before": {
+    "outer": {
+      "x": 77,
+      "y": 600.109375,
+      "width": 290.1875,
+      "height": 29.921875,
+      "top": 600.109375,
+      "right": 367.1875,
+      "bottom": 630.03125,
+      "left": 77
+    },
+    "label": {
+      "x": 93,
+      "y": 587.953125,
+      "width": 258.1875,
+      "height": 44.8125,
+      "top": 587.953125,
+      "right": 351.1875,
+      "bottom": 632.765625,
+      "left": 93
+    },
+    "overflow": "visible",
+    "labelOverflow": "visible",
+    "color": "rgb(255, 255, 255)",
+    "labelColor": "rgb(255, 255, 255)",
+    "fontSize": "22.760469px",
+    "lineHeight": "18.822859px",
+    "padding": "18.324884px 0px 11.421631px",
+    "margin": "-18.15625px 0px -8.734375px"
+  },
+  "after": {
+    "outer": {
+      "x": 77,
+      "y": 600.109375,
+      "width": 290.1875,
+      "height": 29.921875,
+      "top": 600.109375,
+      "right": 367.1875,
+      "bottom": 630.03125,
+      "left": 77
+    },
+    "label": {
+      "x": 93,
+      "y": 587.953125,
+      "width": 258.1875,
+      "height": 44.8125,
+      "top": 587.953125,
+      "right": 351.1875,
+      "bottom": 632.765625,
+      "left": 93
+    },
+    "overflow": "hidden",
+    "labelOverflow": "visible",
+    "color": "rgb(255, 255, 255)",
+    "labelColor": "rgb(255, 255, 255)",
+    "fontSize": "22.760469px",
+    "lineHeight": "18.822859px",
+    "padding": "18.324884px 0px 11.421631px",
+    "margin": "-18.15625px 0px -8.734375px"
+  },
+  "geometryPreserved": true,
+  "diffs": [
+    {
+      "x": 99,
+      "y": 599,
+      "visible": [
+        92,
+        92,
+        92
+      ],
+      "hidden": [
+        33,
+        33,
+        33
+      ],
+      "grayscaleDifference": 177
+    },
+    {
+      "x": 100,
+      "y": 599,
+      "visible": [
+        199,
+        199,
+        199
+      ],
+      "hidden": [
+        33,
+        33,
+        33
+      ],
+      "grayscaleDifference": 498
+    },
+    {
+      "x": 101,
+      "y": 599,
+      "visible": [
+        203,
+        203,
+        203
+      ],
+      "hidden": [
+        33,
+        33,
+        33
+      ],
+      "grayscaleDifference": 510
+    },
+    {
+      "x": 102,
+      "y": 599,
+      "visible": [
+        97,
+        97,
+        97
+      ],
+      "hidden": [
+        33,
+        33,
+        33
+      ],
+      "grayscaleDifference": 192
+    }
+  ]
+}

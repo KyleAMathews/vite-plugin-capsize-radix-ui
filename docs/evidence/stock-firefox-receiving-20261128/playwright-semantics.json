@@ -1,0 +1,52 @@
+{
+  "playwrightVersion": "1.62.1",
+  "inspected": [
+    {
+      "path": "/Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/playwright-core@1.62.1/node_modules/playwright-core/lib/coreBundle.js",
+      "sha256": "9393fa79e1c67c74edc26b610d65a4f7ed73d345a762465cc88340a33a2454ac",
+      "excerpts": [
+        {
+          "start": 33025,
+          "end": 33029,
+          "text": "        this._executables.push(this._createBidiFirefoxChannel(\"moz-firefox\", {\n          \"linux\": \"/snap/bin/firefox\",\n          \"darwin\": \"/Applications/Firefox.app/Contents/MacOS/firefox\",\n          \"win32\": \"\\\\Mozilla Firefox\\\\firefox.exe\"\n        }));"
+        },
+        {
+          "start": 39482,
+          "end": 39531,
+          "text": "          return browser;\n        } catch (error) {\n          await progress2.race(browserProcess.close().catch(() => {\n          }));\n          throw error;\n        }\n      }\n      async _prepareToLaunch(options, isPersistent, userDataDir) {\n        const {\n          ignoreDefaultArgs,\n          ignoreAllDefaultArgs,\n          args = []\n        } = options;\n        const tempDirectories = [];\n        let artifactsDir;\n        if (options.artifactsDir) {\n          artifactsDir = options.artifactsDir;\n        } else {\n          artifactsDir = await import_fs25.default.promises.mkdtemp(import_path25.default.join(import_os10.default.tmpdir(), \"playwright-artifacts-\"));\n          tempDirectories.push(artifactsDir);\n        }\n        if (userDataDir) {\n          assert(import_path25.default.isAbsolute(userDataDir), \"userDataDir must be an absolute path\");\n          if (!await existsAsync(userDataDir))\n            await import_fs25.default.promises.mkdir(userDataDir, { recursive: true, mode: 448 });\n        } else {\n          userDataDir = await import_fs25.default.promises.mkdtemp(import_path25.default.join(import_os10.default.tmpdir(), `playwright_${this._name}dev_profile-`));\n          tempDirectories.push(userDataDir);\n        }\n        await this.prepareUserDataDir(options, userDataDir);\n        const browserArguments = [];\n        if (ignoreAllDefaultArgs)\n          browserArguments.push(...args);\n        else if (ignoreDefaultArgs)\n          browserArguments.push(...(await this.defaultArgs(options, isPersistent, userDataDir)).filter((arg) => ignoreDefaultArgs.indexOf(arg) === -1));\n        else\n          browserArguments.push(...await this.defaultArgs(options, isPersistent, userDataDir));\n        let executable;\n        const customExecutablePath = await this.resolveExecutablePath(options);\n        if (customExecutablePath) {\n          executable = customExecutablePath;\n        } else {\n          const registryExecutable = registry.findExecutable(this.getExecutableName(options));\n          if (!registryExecutable || registryExecutable.browserName !== this._name)\n            throw new Error(`Unsupported ${this._name} channel \"${options.channel}\"`);\n          executable = registryExecutable.executablePathOrDie(this.attribution.playwright.options.sdkLanguage);\n          await registry.validateHostRequirementsForExecutablesIfNeeded([registryExecutable], this.attribution.playwright.options.sdkLanguage);\n        }\n        return { executable, browserArguments, userDataDir, artifactsDir, tempDirectories };\n      }"
+        },
+        {
+          "start": 43563,
+          "end": 43575,
+          "text": "    BidiFirefox = class extends BrowserType {\n      constructor(parent) {\n        super(parent, \"firefox\");\n      }\n      executablePath() {\n        return \"\";\n      }\n      async connectToTransport(transport, options) {\n        return BidiBrowser.connect(this.attribution.playwright, transport, options);\n      }\n      doRewriteStartupLog(logs) {\n        if (logs.includes(`as root in a regular user's session is not supported.`))\n          logs = \"\\n\" + wrapInASCIIBox(`Firefox is unable to launch if the $HOME folder isn't owned by the current user."
+        },
+        {
+          "start": 43616,
+          "end": 43645,
+          "text": "          path: userDataDir,\n          preferences: options.firefoxUserPrefs || {}\n        });\n      }\n      async defaultArgs(options, isPersistent, userDataDir) {\n        const { args = [], headless } = options;\n        const userDataDirArg = args.find((arg) => arg.startsWith(\"-profile\") || arg.startsWith(\"--profile\"));\n        if (userDataDirArg)\n          throw this._createUserDataDirArgMisuseError(\"--profile\");\n        if (args.find((arg) => !arg.startsWith(\"-\")))\n          throw new Error(\"Arguments can not specify page to be opened\");\n        const firefoxArguments = [\"--remote-debugging-port=0\"];\n        if (headless)\n          firefoxArguments.push(\"--headless\");\n        else\n          firefoxArguments.push(\"--foreground\");\n        firefoxArguments.push(`--profile`, userDataDir);\n        firefoxArguments.push(...args);\n        return firefoxArguments;\n      }\n      async waitForReadyState(options, browserLogsCollector) {\n        const result2 = new ManualPromise();\n        browserLogsCollector.onMessage((message) => {\n          const match = message.match(/WebDriver BiDi listening on (ws:\\/\\/.*)$/);\n          if (match)\n            result2.resolve({ wsEndpoint: match[1] + \"/session\" });\n        });\n        return result2;\n      }\n    };"
+        },
+        {
+          "start": 45626,
+          "end": 45638,
+          "text": "      constructor(parent, bidiFirefox) {\n        super(parent, \"firefox\");\n        this._bidiFirefox = bidiFirefox;\n      }\n      launch(progress2, options, protocolLogger) {\n        if (options.channel?.startsWith(\"moz-\"))\n          return this._bidiFirefox.launch(progress2, options, protocolLogger);\n        return super.launch(progress2, options, protocolLogger);\n      }\n      async launchPersistentContext(progress2, userDataDir, options) {\n        if (options.channel?.startsWith(\"moz-\"))\n          return this._bidiFirefox.launchPersistentContext(progress2, userDataDir, options);\n        return super.launchPersistentContext(progress2, userDataDir, options);"
+        }
+      ]
+    },
+    {
+      "path": "/Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/playwright-core@1.62.1/node_modules/playwright-core/types/types.d.ts",
+      "sha256": "6c688250f2b7061cec3a17ab8797671137b653f8c4e81a6df3190cb112a7579a",
+      "excerpts": [
+        {
+          "start": 24949,
+          "end": 24960,
+          "text": "  artifactsDir?: string;\n\n  /**\n   * Browser distribution channel.\n   *\n   * Use \"chromium\" to [opt in to new headless mode](https://playwright.dev/docs/browsers#chromium-new-headless-mode).\n   *\n   * Use \"chrome\", \"chrome-beta\", \"chrome-dev\", \"chrome-canary\", \"msedge\", \"msedge-beta\", \"msedge-dev\", or\n   * \"msedge-canary\" to use branded [Google Chrome and Microsoft Edge](https://playwright.dev/docs/browsers#google-chrome--microsoft-edge).\n   */\n  channel?: string;\n"
+        },
+        {
+          "start": 24975,
+          "end": 24982,
+          "text": "  /**\n   * Path to a browser executable to run instead of the bundled one. If\n   * [`executablePath`](https://playwright.dev/docs/api/class-browsertype#browser-type-launch-option-executable-path) is\n   * a relative path, then it is resolved relative to the current working directory. Note that Playwright only works\n   * with the bundled Chromium, Firefox or WebKit, use at your own risk.\n   */\n  executablePath?: string;\n"
+        }
+      ]
+    }
+  ]
+}

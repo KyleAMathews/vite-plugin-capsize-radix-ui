@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "reviewer": "/root/platform_runner_review",
+  "kind": "linux-shadcn-chromium-receiving-audit",
+  "offlineReviewer": true,
+  "checks": {
+    "framework": {
+      "files": 78,
+      "sha256": "1c5032816574af17cc2804c625cba546d4efcb8cbbd9a0cc51ee2ab67d076828",
+      "playwright": "1.62.1",
+      "pin": "6d05f05"
+    },
+    "sourceAndFonts": {
+      "archiveSha256": "7e04c856b1371cd3a21ab46f6d811a2635ecfbe3033059c34f020b6e74807001",
+      "manifestSha256": "51e9fbc0e79d1edb4fb8a0d47af2641cfc100142ca90562de749c6c5e442e74c",
+      "sourceFiles": 707,
+      "archiveEntries": 708,
+      "fontIdentitiesAndPayloads": 102,
+      "fontLicensesExact": true,
+      "archiveAndReceivingBytesExact": true,
+      "runnerCopiesExact": true,
+      "canonicalReceiverAndParserMatchReviewedRepair": true,
+      "lockfilesExact": true,
+      "transportExit": 0,
+      "transportCommands": 9,
+      "transportCloseConfirmed": true
+    },
+    "selection": {
+      "file": "/repo/oracles/demo-editor-paint.oracle.test.ts",
+      "pattern": "^demo-shadcn-editor-(paint|native-behavior|caret-visibility)",
+      "sourceSha256": "b1d9f4af0c38b9f9d0004160a18391c997f553bfb71372d440093d0d6b29dafb",
+      "eligible400NormalFamilies": 39,
+      "paintCases": 172,
+      "behaviorCases": 16,
+      "caretCases": 16,
+      "selectedTests": 217,
+      "unselectedBaseUiTests": 115,
+      "groups": [
+        {
+          "id": "demo-shadcn-editor-paint",
+          "tests": 178
+        },
+        {
+          "id": "demo-shadcn-editor-native-behavior",
+          "tests": 19
+        },
+        {
+          "id": "demo-shadcn-editor-caret-visibility",
+          "tests": 20
+        }
+      ],
+      "allHistoriesThresholdsCalibrationsUnchanged": true,
+      "fixedConfigSha256": "5ac82d18d0e0a26da021ef4a60788237855c3b6543736ce2ef6e51e267319f3d",
+      "initialConfigSha256": "fe53727c4aa70687d55c6f07827f4e49850c6c2357f831b7a4bdab3570f07c17"
+    },
+    "runtime": {
+      "setup": {
+        "started": "2026-11-25T12:49:04.747Z",
+        "engine": "chromium",
+        "mode": "diagnostic",
+        "node": "v26.13.0",
+        "platform": "linux",
+        "architecture": "arm64",
+        "release": "7.0.14-linuxkit",
+        "osRelease": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+        "manifestSha256": "51e9fbc0e79d1edb4fb8a0d47af2641cfc100142ca90562de749c6c5e442e74c",
+        "beforeDrift": [],
+        "sourceHead": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+        "verify": {
+          "status": 0,
+          "stdout": "{\"status\":\"snapshot-verified\",\"files\":707,\"fonts\":102}\n",
+          "stderr": ""
+        },
+        "executable": "/ms-playwright/chromium-1248/chrome-linux-arm64/chrome",
+        "executableSHA256": "814ed1914d7193bce033337823f3a05aefff1f3534867bce1740f4f235430c36",
+        "command": [
+          "node_modules/vitest/vitest.mjs",
+          "run",
+          "--config",
+          "/runner/diagnostic.config.mjs",
+          "--configLoader",
+          "runner",
+          "--reporter=json",
+          "--outputFile=/evidence/vitest.json"
+        ],
+        "exitCode": 0,
+        "signal": null,
+        "afterDrift": [],
+        "manifestUnchanged": true,
+        "finished": "2026-11-25T12:56:00.210Z"
+      },
+      "immutableImage": "sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f",
+      "readOnlyCache": "/private/tmp/typography-linux-receiving-20261124",
+      "recordedChromiumExecutableSha256": "814ed1914d7193bce033337823f3a05aefff1f3534867bce1740f4f235430c36",
+      "versionNotReprobed": true
+    },
+    "outcome": {
+      "success": true,
+      "fileStatus": "passed",
+      "selectedCounts": {
+        "passed": 217
+      },
+      "all332NamesExact": true,
+      "selected217NamesExact": true,
+      "unselected115NotCredited": true,
+      "failed": [],
+      "reportSha256": "7984b1c2de937e89a224903e38b96078b01c4b406e4dd4b8c84e826c6e374027",
+      "hookMessage": "",
+      "calibrations": [
+        {
+          "id": "demo-shadcn-editor-paint",
+          "name": "calibration: context corrupted",
+          "status": "passed"
+        },
+        {
+          "id": "demo-shadcn-editor-paint",
+          "name": "calibration: viewport corrupted",
+          "status": "passed"
+        },
+        {
+          "id": "demo-shadcn-editor-paint",
+          "name": "calibration: remote-ink corrupted",
+          "status": "passed"
+        },
+        {
+          "id": "demo-shadcn-editor-paint",
+          "name": "calibration: internal ink missing",
+          "status": "passed"
+        },
+        {
+          "id": "demo-shadcn-editor-native-behavior",
+          "name": "calibration: restoration missing",
+          "status": "passed"
+        },
+        {
+          "id": "demo-shadcn-editor-caret-visibility",
+          "name": "calibration: native caret deliberately hidden in browser",
+          "status": "passed"
+        },
+        {
+          "id": "demo-shadcn-editor-caret-visibility",
+          "name": "calibration: caret absent",
+          "status": "passed"
+        }
+      ],
+      "determinism": [
+        {
+          "id": "demo-shadcn-editor-paint",
+          "status": "passed"
+        },
+        {
+          "id": "demo-shadcn-editor-native-behavior",
+          "status": "passed"
+        },
+        {
+          "id": "demo-shadcn-editor-caret-visibility",
+          "status": "passed"
+        }
+      ],
+      "groups": [
+        {
+          "id": "demo-shadcn-editor-paint",
+          "rows": 178,
+          "statuses": {
+            "passed": 178
+          }
+        },
+        {
+          "id": "demo-shadcn-editor-native-behavior",
+          "rows": 19,
+          "statuses": {
+            "passed": 19
+          }
+        },
+        {
+          "id": "demo-shadcn-editor-caret-visibility",
+          "rows": 20,
+          "statuses": {
+            "passed": 20
+          }
+        }
+      ]
+    },
+    "cleanup": {
+      "exitCode": 0,
+      "closeConfirmed": true,
+      "containerAbsent": true,
+      "evidenceCopied": true,
+      "noSignalOrTimeoutOrInterruption": true,
+      "sourceAfterDrift": [],
+      "manifestUnchanged": true
+    },
+    "reach": {
+      "reportedProperties": 3,
+      "properties": [
+        {
+          "id": "demo-shadcn-editor-paint",
+          "counts": {
+            "alegreya": 4,
+            "alegreya-sans": 4,
+            "arvo": 4,
+            "atkinson-hyperlegible": 4,
+            "bodoni-moda": 4,
+            "compact": 16,
+            "crimson-pro": 4,
+            "crimson-text": 4,
+            "dm-sans": 4,
+            "dm-serif-display": 4,
+            "epilogue": 8,
+            "extended": 156,
+            "figtree": 4,
+            "fira-sans": 4,
+            "fractional": 16,
+            "fraunces": 4,
+            "instrument-sans": 4,
+            "instrument-serif": 4,
+            "inter": 8,
+            "josefin-sans": 8,
+            "lato": 4,
+            "libre-baskerville": 4,
+            "literata": 4,
+            "manrope": 4,
+            "merriweather": 4,
+            "merriweather-sans": 4,
+            "montserrat": 4,
+            "newsreader": 4,
+            "normal": 16,
+            "numeric": 156,
+            "oswald": 4,
+            "outfit": 4,
+            "playfair-display": 4,
+            "plus-jakarta-sans": 4,
+            "pt-sans": 4,
+            "quattrocento-sans": 4,
+            "raleway": 4,
+            "rosario": 4,
+            "search": 86,
+            "source-code-pro": 4,
+            "source-sans-3": 4,
+            "source-serif-4": 4,
+            "space-grotesk": 4,
+            "space-mono": 4,
+            "specimen": 86,
+            "work-sans": 8
+          },
+          "exactExpectedCounts": true
+        },
+        {
+          "id": "demo-shadcn-editor-native-behavior",
+          "counts": {
+            "epilogue": 4,
+            "inter": 4,
+            "josefin-sans": 4,
+            "search": 8,
+            "specimen": 8,
+            "work-sans": 4
+          },
+          "exactExpectedCounts": true
+        },
+        {
+          "id": "demo-shadcn-editor-caret-visibility",
+          "counts": {
+            "epilogue": 4,
+            "inter": 4,
+            "josefin-sans": 4,
+            "search": 8,
+            "specimen": 8,
+            "work-sans": 4
+          },
+          "exactExpectedCounts": true
+        }
+      ]
+    },
+    "priorFirefoxSetupFailure": {
+      "classification": "setup-failure-before-oracle-collection",
+      "exitCode": 1,
+      "closeConfirmed": true,
+      "containerAbsent": true,
+      "sourceDrift": [],
+      "kill": false,
+      "typographyResult": false,
+      "cause": "extensionless absolute Vitest config import could not resolve"
+    },
+    "firefoxFrozenArtifacts": {
+      "count": 18,
+      "allUnchanged": true
+    },
+    "sameSelectionAndReachAsFirefox": true
+  },
+  "newContract": false,
+  "status": "verified-selected-pass",
+  "limits": [
+    "This is the finite existing shadcn editor paint/native-behavior/caret receiving slice, not the entire integration suite or an all-OS certification.",
+    "No contract, histories, model, raster thresholds, calibration budget or source fonts were changed.",
+    "The prior Firefox initial attempt is preserved separately as setup failure, not a Chromium failure, product violation or mutation kill.",
+    "The pinned Linux Chromium executable identity is recorded by the reviewed receiver; this diagnostic does not reprobe its version."
+  ]
+}

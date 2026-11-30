@@ -1,0 +1,270 @@
+[
+  {
+    "file": "README.md",
+    "sha256": "919b4432b974506dd547856ce9c7569fd7ce2437b9b751c33b56802b8e9c4d53"
+  },
+  {
+    "file": "composition-token-diagnosis.md",
+    "sha256": "b13b204a92cfde9b093c8330dc8e55459c3af93ccfec4757b9f8a56d8030b35d"
+  },
+  {
+    "file": "control-blink-shaping-source.json",
+    "sha256": "eefb149bdabe5ec90640e8bdcc75261718ae759033ce9bbb7d8c2c5b2c3b60ee"
+  },
+  {
+    "file": "control-shaping-diagnosis.md",
+    "sha256": "044d2ad9c1926b91980c50caa51ff05ffee08118fd0ea0c188a7f0a490fbdef0"
+  },
+  {
+    "file": "control-source-shaping.json",
+    "sha256": "5e5c271fbc3de639081823d2006aef68fbd6edf4897c495438ec99a5b8069709"
+  },
+  {
+    "file": "current-red-repair/before/oracles/integration-compiler.ts",
+    "sha256": "fd93d0903956cbeb111f46995a05bc2e1414e27fe0728e902d6b666109fe47c1"
+  },
+  {
+    "file": "current-red-repair/before/oracles/integration-fixture.tsx",
+    "sha256": "bf724e78f2ccbd4dd15f5103e45294bc1ce6f76a5b513038760ba2f68ff5f9f5"
+  },
+  {
+    "file": "current-red-repair/before/oracles/integration.oracle.test.ts",
+    "sha256": "d9ccff3752d011972fac1d441882fa15c400cb5731f84b90726d2cf6818189b6"
+  },
+  {
+    "file": "current-red-repair/before/src/typography/mui.ts",
+    "sha256": "7fcb1f7be24e49bac0abb0a02418337460681063211051474b0264fbb6c27853"
+  },
+  {
+    "file": "current-red-repair/before-sha256.json",
+    "sha256": "38cb04cbf98078a1c66ff53a5dd09670cacac348601ce9040cf766324eeb53c1"
+  },
+  {
+    "file": "current-red-repair/design.md",
+    "sha256": "4ef72ae5320425affca6ecf03ffb60a3e95338496d86d29e4fc93ae2b62aee8b"
+  },
+  {
+    "file": "current-red-repair/frozen-study-check.json",
+    "sha256": "f29b498dc7d46fe69c32c98551e5967ce22a5ae91a19e00c90cce7b91f111e58"
+  },
+  {
+    "file": "mui-gutter-retained-gap/results.json",
+    "sha256": "fed1d018c992d10c97a6abc3f7ae1b0a4607fb8018edebe9901aebe3784ae34a"
+  },
+  {
+    "file": "mui-gutter-retained-gap/summary.md",
+    "sha256": "9f33283d8e1a4f473235cc690c931a1df55756b1fee93fc2a0614eb6808a619b"
+  },
+  {
+    "file": "mui-gutter-retained-request.json",
+    "sha256": "ed1f676a093ea1d427509c1ec36fc79e1a6361c219735cb0413acc8fbfcea8a9"
+  },
+  {
+    "file": "profile-marker-diagnosis.md",
+    "sha256": "772070b85586523292176cb05890cb888db9926b3beb980dbb68e3e9abfb42e6"
+  },
+  {
+    "file": "repair-calibrations-v2.json.gz",
+    "sha256": "b5c306ec1da05a4145f7abd50452668dfbac7172104d99c5cb8dea008ad252b5"
+  },
+  {
+    "file": "repair-calibrations.json.gz",
+    "sha256": "df5b33c8439da1d34c528829ec6689af2cb41432ac33a14f3d5c969f1f238988"
+  },
+  {
+    "file": "repair-full-browser-receipt.json",
+    "sha256": "ea3dd7ba1115f2970aa24d3afe4293a47132579fa1024b71ac60a0b640b00269"
+  },
+  {
+    "file": "repair-full-browser-results.json.gz",
+    "sha256": "e65b23e6b970a9776524ac3e1bf3a0a8d66996340e937b9eb0533e16d2e369c4"
+  },
+  {
+    "file": "review-control-law-clarification.md",
+    "sha256": "2492d5967ee8533c510a3cefd424e0ec89ab363aa94375a0eced1792b4980369"
+  },
+  {
+    "file": "review-integration-repair-implementation.md",
+    "sha256": "feffeaafd1fbbace5f26394f0cae4d8c659d8feaf3393dd145f4c8391f88fb73"
+  },
+  {
+    "file": "review-integration-repair-model.md",
+    "sha256": "528b1790fd281058bb5616e1f7643a102c95bdb471a5c2d8c28302b7afa64186"
+  },
+  {
+    "file": "review-prose-shaping-final-receipt.json",
+    "sha256": "5c1b692fe76cc6cc8838e84dc2e9f343ae210882792764212b41e07defea5228"
+  },
+  {
+    "file": "review-shaping-final-receipt.json",
+    "sha256": "95fe39ae0b816ea4103fe42b0369fcc8b72cd8a63c462acf0eb0c092f3411e2f"
+  },
+  {
+    "file": "review-shaping-repair-implementation.md",
+    "sha256": "dfef106474cc9de3293bdce71936beb20ab2afa82dd2296453b7f83fabcd1cff"
+  },
+  {
+    "file": "review-shaping-repair-model.md",
+    "sha256": "01d3aa8225a9ea41099ad82b504501159684817bd83b143485fb0c9fa2f4c24a"
+  },
+  {
+    "file": "review-utility-leading-model.md",
+    "sha256": "4b9ba2cab259e2b15f868ba802c9cf1833486056cd6e63d6ce894effd6fe9aa8"
+  },
+  {
+    "file": "review-utility-leading-repair.md",
+    "sha256": "51c3c19a1f10f588612df99198a282b78b8cf0da18473311d19cd8d2c4d78778"
+  },
+  {
+    "file": "review-utility-neighbor-diagnosis.md",
+    "sha256": "3a808e2de347740d085f3094cfd133e41e34dfcdeb2c722d86a7b07e22aadba2"
+  },
+  {
+    "file": "shaping-full-browser-receipt.json",
+    "sha256": "ed1db6a053302dd3eed6c78fb841353d0274ee764755d07eb991566eba903544"
+  },
+  {
+    "file": "shaping-full-browser-results.json.gz",
+    "sha256": "10280b8d123b0b1fd10561852a28ba3d21880c10a3d93e2642006ab2ea53e2b7"
+  },
+  {
+    "file": "shaping-repair/before/oracles/code-font-inputs.ts",
+    "sha256": "896fa12efd74585f183cc8434df75b754f2013b2285916ace281e051370686d0"
+  },
+  {
+    "file": "shaping-repair/before/oracles/integration-control-geometry.ts",
+    "sha256": "4810ada4457fccb8e188b1890e2c1cd9b6047aa292a68630f3f4bd7d81f6c22c"
+  },
+  {
+    "file": "shaping-repair/before/oracles/integration-controls.oracle.test.ts",
+    "sha256": "03fc7c4717f868fd696125b67cc5b9411412bdd1cee6a30493931a68b9524c7a"
+  },
+  {
+    "file": "shaping-repair/before/oracles/source-text-observation.ts",
+    "sha256": "562c9af0116aaacf20dfe7632839e12a4baf81c06e0ad67094bf7bc2dfe212a9"
+  },
+  {
+    "file": "shaping-repair/before-sha256.json",
+    "sha256": "1193535bc13cc8e75c5eddced313a9edd23cb112859d5caaaf5024305eaa18d8"
+  },
+  {
+    "file": "shaping-repair/design.md",
+    "sha256": "c6a4be285a404caaf275dd4a3fcafbd70447baf9fc7a6bff3151aa44dce9ed00"
+  },
+  {
+    "file": "shaping-repair/final-targeted-results.json.gz",
+    "sha256": "4fbc63650ddf858cd9096ab0393ba7a1233358010aeb1336ceb1bc0acc94c832"
+  },
+  {
+    "file": "shaping-repair/prose-compatible-targeted.json.gz",
+    "sha256": "9bf30cacd25f06432e378e5fa0db0d7d0d137af327e31c295f87cdcc10d6f885"
+  },
+  {
+    "file": "shaping-repair/source-fault-clean.log",
+    "sha256": "2a35ff633980ec58a1435b246b1d5c84e407925d55a4069f1ae1cb9fc9e0441d"
+  },
+  {
+    "file": "shaping-repair/source-fault-fault.log",
+    "sha256": "b705928952132bb41c242a13c838714630075f14bad05bc644eb389169d8c492"
+  },
+  {
+    "file": "shaping-repair/source-fault-restored.log",
+    "sha256": "04a210bfdd4ebe2cee66763da39dba778fc9a5bc1c26dbfbf0e1031192a88380"
+  },
+  {
+    "file": "shaping-repair/source-fault-result.json",
+    "sha256": "e60ba3eaed231f564b1fbcda5623b5746e07acc66d83fbc47379974d890b0813"
+  },
+  {
+    "file": "shaping-repair/source-fault.cjs",
+    "sha256": "aea629552334cf2003183a3e21301b015099a3ab2a50deb394b52ab7d087a77c"
+  },
+  {
+    "file": "shaping-repair/targeted-results.json.gz",
+    "sha256": "c34f52522c25e9ace2e3169b3687fd25321ebc2803abc0e4b4d04f456ea0d546"
+  },
+  {
+    "file": "shaping-repair/utility-neighbors.json.gz",
+    "sha256": "618210a4a7e559da4916e315218d1ba0686deaef36f3fa533e19a40fe229caf9"
+  },
+  {
+    "file": "source/oracles/code-font-inputs.ts",
+    "sha256": "e68eb35912ce7bbe3e01b02cb85eb8334ece80ddf746d7e56d5a2b7c2bcfa38a"
+  },
+  {
+    "file": "source/oracles/integration-compiler.ts",
+    "sha256": "9567b8665b181d52d76698cc5606ae9a63f12a7e2df078d9147c332f91d60809"
+  },
+  {
+    "file": "source/oracles/integration-controls.oracle.test.ts",
+    "sha256": "7a7a5e16ebffe3c314e514a4ae855c543cb843fe85cdee069272900f1c0d0325"
+  },
+  {
+    "file": "source/oracles/integration-fixture.tsx",
+    "sha256": "d960e8670483221db28f89bb412bf87aca92b3fdb0518b10dfef72d349b37b8d"
+  },
+  {
+    "file": "source/oracles/integration.oracle.test.ts",
+    "sha256": "cf96bc2c5874b53f193c42d3f9ee3ba841e38fbaea4e58beec99fcecfd127ae7"
+  },
+  {
+    "file": "source/oracles/integration.tsconfig.json",
+    "sha256": "31121af85be32d602363256047717b89c4c931427e1bc4487333e0c961d873b2"
+  },
+  {
+    "file": "source/oracles/source-text-observation.ts",
+    "sha256": "5e2e6978e6baa658c51586f82efaca15617ae7b6692d3fdb146762f710ec1957"
+  },
+  {
+    "file": "source/oracles/utility-integration-fixture.tsx",
+    "sha256": "5c03e791c97fd814d15dd999e73e1cd5f07ac2f8c3dc677b4c5d3d84d1029478"
+  },
+  {
+    "file": "source/oracles/utility-integration.oracle.test.ts",
+    "sha256": "b920000ec7cc228ee5603b3350ab3abf8ea34322ca0592eb070abe8553de2362"
+  },
+  {
+    "file": "source/src/typography/mui.ts",
+    "sha256": "b11727b150444f335f4e34548ab1b3f5d1ae530afa71263511795cb7c66480d7"
+  },
+  {
+    "file": "source-sha256.json",
+    "sha256": "f91da1a704b15cdbf3b83e7cb8c8be2f894f3c03bb3700b656f3cd002cd891e6"
+  },
+  {
+    "file": "ssr-final-browser-results.json.gz",
+    "sha256": "df3825ae0ebb3573ffe237ecb7673c36c67ceff60c2330f02575e09bcf4b1ea2"
+  },
+  {
+    "file": "summary.json",
+    "sha256": "a16a430a8379c8f39e7aeb62effcc3c998a2b65d2973ac0673d191d45a16ee0a"
+  },
+  {
+    "file": "utility-full-browser-receipt.json",
+    "sha256": "cbac5341df7ae8c8281cc4b0011b6fed39f585c09078424746da541d93601fda"
+  },
+  {
+    "file": "utility-full-browser-results.json.gz",
+    "sha256": "f5771ec13fdf510770506b98561a4e4f208af25bf6a3ff7784da49861367541a"
+  },
+  {
+    "file": "utility-leading-repair/before/oracles/utility-integration-fixture.tsx",
+    "sha256": "6ee54d8276753617d571116b470c6e2f5336316967d7e8496df467da2820775e"
+  },
+  {
+    "file": "utility-leading-repair/before/oracles/utility-integration.oracle.test.ts",
+    "sha256": "f1a66e6219900a2165f4294f2856dc6a3020b8c918d8b3c878d2d7ae2bd83a1b"
+  },
+  {
+    "file": "utility-leading-repair/design.md",
+    "sha256": "85bbe7ba4d770104b0ea34e90319499936a3eaf9d5bcb5df58e3463be4007bb4"
+  },
+  {
+    "file": "utility-leading-repair/targeted-results.json.gz",
+    "sha256": "0af59c90aebe67b210cabafa2ba47276023155b5c61b9c97bc2c5e842f32ef3f"
+  },
+  {
+    "file": "utility-leading-repair/targeted-v2-results.json.gz",
+    "sha256": "a4e8246b08a6e374ddb4cfb8d329e10cbf9abffd144a76a1b27f85eb49253ec1"
+  }
+]

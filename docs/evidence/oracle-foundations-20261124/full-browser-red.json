@@ -1,0 +1,29 @@
+{
+  "status": "RED",
+  "passed": 1405,
+  "failed": 268,
+  "pending": 0,
+  "rawReportSha256": "776a3cc420ceaa5f192e0755f80a80ef2ca26f49941b1ba4fcd23659eafc309f",
+  "files": [
+    {
+      "file": "integration-composition.oracle.test.ts",
+      "passed": 73,
+      "failed": 57
+    },
+    {
+      "file": "integration-controls.oracle.test.ts",
+      "passed": 265,
+      "failed": 207
+    },
+    {
+      "file": "integration-spacing.oracle.test.ts",
+      "passed": 28,
+      "failed": 0
+    },
+    {
+      "file": "integration.oracle.test.ts",
+      "passed": 1039,
+      "failed": 4
+    }
+  ]
+}

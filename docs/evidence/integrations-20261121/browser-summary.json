@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-21",
+  "oracleRun": {
+    "id": "5e99c7a62db3",
+    "inputs": "3 source files, 3 oracle files, 0 ordinary test files, 5 authored mutants, seed 20261121, pool threads"
+  },
+  "oracleChecks": 1056,
+  "mutants": 139,
+  "generatedMutants": 134,
+  "authoredMutants": 5,
+  "gaps": 0,
+  "nondeterministic": 0,
+  "demo": {
+    "fontHostBrowserCases": 234,
+    "twoLineSpecimenBoxes": 2106,
+    "interactionSuites": 6,
+    "fonts": [
+      "Alegreya",
+      "Alegreya Sans",
+      "Arvo",
+      "Atkinson Hyperlegible",
+      "Bodoni Moda",
+      "Crimson Pro",
+      "Crimson Text",
+      "DM Sans",
+      "DM Serif Display",
+      "Epilogue",
+      "Figtree",
+      "Fira Sans",
+      "Fraunces",
+      "Instrument Sans",
+      "Instrument Serif",
+      "Inter",
+      "Josefin Sans",
+      "Lato",
+      "Libre Baskerville",
+      "Literata",
+      "Manrope",
+      "Merriweather",
+      "Merriweather Sans",
+      "Montserrat",
+      "Newsreader",
+      "Oswald",
+      "Outfit",
+      "PT Sans",
+      "Playfair Display",
+      "Plus Jakarta Sans",
+      "Quattrocento Sans",
+      "Raleway",
+      "Rosario",
+      "Source Code Pro",
+      "Source Sans 3",
+      "Source Serif 4",
+      "Space Grotesk",
+      "Space Mono",
+      "Work Sans"
+    ],
+    "browsers": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "errors": []
+  },
+  "paint": {
+    "browser": "Chrome",
+    "geometryRows": 156,
+    "controlPairs": 312,
+    "missingInkPixels": 0,
+    "changedInkPixels": 0,
+    "positiveControls": "Undersized input and button both lose ink, as required."
+  },
+  "contrast": {
+    "textObservations": 37895,
+    "controlObservations": 4968,
+    "textFailures": 0,
+    "controlFailures": 0,
+    "unverified": 0,
+    "minimumNormalText": 4.560073389740151,
+    "minimumLargeText": 3.537528765314287,
+    "minimumControl": 3.4503633040581883,
+    "distinct": []
+  },
+  "browserVersions": {
+    "webkit": [
+      "26.5"
+    ],
+    "chromium": [
+      "157.0.8103.79"
+    ],
+    "firefox": [
+      "157.0"
+    ]
+  },
+  "limits": [
+    "Finite fonts, samples, native components and numeric domains.",
+    "Oracle receiving fixture uses Chrome. Demo geometry and interactions use Chrome, Firefox and WebKit.",
+    "Pixel clipping comparisons use Chrome/DPR1 and extended profiles, two sizes and two leading modes.",
+    "No universal Unicode paint certificate, arbitrary CSS override promise or equal control-height promise."
+  ]
+}

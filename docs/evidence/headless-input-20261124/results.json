@@ -1,0 +1,32 @@
+{
+  "targetedChecks": 424,
+  "groups": {
+    "frame": {
+      "frame-current-final.log": 42
+    },
+    "paint": {
+      "chromium-paint-final.log": 92,
+      "firefox-paint-final.log": 92,
+      "webkit-paint-final.log": 92
+    },
+    "native-warm": {
+      "chromium-warm-receipt-final.log": 11,
+      "firefox-warm-receipt-final.log": 11,
+      "webkit-warm-receipt-final.log": 11
+    },
+    "native-and-caret": {
+      "chromium-behavior-final.log": 22,
+      "webkit-behavior-final.log": 22
+    },
+    "native-neighbors": {
+      "chromium-native-neighbors.log": 17,
+      "firefox-native-neighbors.log": 17,
+      "webkit-native-neighbors.log": 17
+    }
+  },
+  "firefoxCaret": "unverified: ordinary native-input capture positive control also produces zero caret pixels",
+  "automaticMutationTransport": "open:12sampled mutations unreached by external Vite fixture",
+  "directSourceFaultsRejected": 5,
+  "browserOutputFaultsRejected": 7,
+  "frozenStudyFilesUnchanged": 63
+}

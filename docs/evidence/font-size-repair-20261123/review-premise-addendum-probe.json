@@ -1,0 +1,625 @@
+{
+  "summary": {
+    "actual": [
+      {
+        "case": "valid",
+        "parent": "none",
+        "verdict": {
+          "kind": "pass"
+        }
+      },
+      {
+        "case": "valid",
+        "parent": "cap-height 0.8",
+        "verdict": {
+          "kind": "pass"
+        }
+      },
+      {
+        "case": "valid",
+        "parent": "ex-height 0.7",
+        "verdict": {
+          "kind": "pass"
+        }
+      },
+      {
+        "case": "physical-overflow",
+        "parent": "none",
+        "verdict": {
+          "kind": "pass"
+        }
+      },
+      {
+        "case": "physical-zero",
+        "parent": "none",
+        "verdict": {
+          "kind": "pass"
+        }
+      }
+    ],
+    "differentiating": [
+      {
+        "mode": "without-finite",
+        "case": "physical-overflow",
+        "parent": "none",
+        "verdict": {
+          "kind": "violation",
+          "checkpoint": "style",
+          "message": "authored geometry changed",
+          "law": "measurement premise"
+        }
+      },
+      {
+        "mode": "without-positive",
+        "case": "physical-zero",
+        "parent": "none",
+        "verdict": {
+          "kind": "violation",
+          "checkpoint": "style",
+          "message": "authored geometry changed",
+          "law": "measurement premise"
+        }
+      },
+      {
+        "mode": "without-reset",
+        "case": "valid",
+        "parent": "none",
+        "verdict": {
+          "kind": "pass"
+        }
+      },
+      {
+        "mode": "without-reset",
+        "case": "valid",
+        "parent": "cap-height 0.8",
+        "verdict": {
+          "kind": "violation",
+          "checkpoint": "style",
+          "message": "exact correction misses reference lowercase height",
+          "law": "measurement premise"
+        }
+      },
+      {
+        "mode": "without-reset",
+        "case": "valid",
+        "parent": "ex-height 0.7",
+        "verdict": {
+          "kind": "violation",
+          "checkpoint": "style",
+          "message": "exact projection needs the reported metric premise; use the real-byte rendering oracle to resolve this representation",
+          "law": "measurement premise"
+        }
+      }
+    ]
+  },
+  "raw": [
+    {
+      "units": 1.7976931348623157e+308,
+      "measurementRatio": 0.5458984375,
+      "denominator": "5.562684646268003e-309",
+      "ratio": "9.81357873425815e+307",
+      "physical": "Infinity"
+    },
+    {
+      "units": 5e-324,
+      "measurementRatio": 0.5458984375,
+      "denominator": "Infinity",
+      "ratio": "0",
+      "physical": "0"
+    }
+  ],
+  "loadedHashes": {
+    "/Users/kyle.mathews/programs/typography-next/oracles/normalization-premise.oracle.test.ts": "8fa340324bb82b942dd180847de5005b35ba341311f69e9f9c0fe2708cd9a2d2",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/text-style.ts": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/font-normalization.ts": "5c12cc5706c90fa4a31fa3cf2812be5b6fd91e213b4548b11b640b6446079a61"
+  },
+  "results": [
+    {
+      "mode": "actual",
+      "h": {
+        "mode": "valid",
+        "inheritedAdjustment": "none",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "21.097524154589372px",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "actual",
+      "h": {
+        "mode": "valid",
+        "inheritedAdjustment": "cap-height 0.8",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "21.097524154589372px",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "actual",
+      "h": {
+        "mode": "valid",
+        "inheritedAdjustment": "ex-height 0.7",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "21.097524154589372px",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "actual",
+      "h": {
+        "mode": "physical-overflow",
+        "inheritedAdjustment": "none",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "16px",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "actual",
+      "h": {
+        "mode": "physical-zero",
+        "inheritedAdjustment": "none",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "16px",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "without-finite",
+      "h": {
+        "mode": "valid",
+        "inheritedAdjustment": "none",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "21.097524154589372px",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "without-finite",
+      "h": {
+        "mode": "valid",
+        "inheritedAdjustment": "cap-height 0.8",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "21.097524154589372px",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "without-finite",
+      "h": {
+        "mode": "valid",
+        "inheritedAdjustment": "ex-height 0.7",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "21.097524154589372px",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "without-finite",
+      "h": {
+        "mode": "physical-overflow",
+        "inheritedAdjustment": "none",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "Infinitypx",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "violation",
+        "checkpoint": "style",
+        "message": "authored geometry changed",
+        "law": "measurement premise"
+      }
+    },
+    {
+      "mode": "without-finite",
+      "h": {
+        "mode": "physical-zero",
+        "inheritedAdjustment": "none",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "16px",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "without-positive",
+      "h": {
+        "mode": "valid",
+        "inheritedAdjustment": "none",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "21.097524154589372px",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "without-positive",
+      "h": {
+        "mode": "valid",
+        "inheritedAdjustment": "cap-height 0.8",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "21.097524154589372px",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "without-positive",
+      "h": {
+        "mode": "valid",
+        "inheritedAdjustment": "ex-height 0.7",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "21.097524154589372px",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "without-positive",
+      "h": {
+        "mode": "physical-overflow",
+        "inheritedAdjustment": "none",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "16px",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "without-positive",
+      "h": {
+        "mode": "physical-zero",
+        "inheritedAdjustment": "none",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "0px",
+        "font-size-adjust": "none",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "violation",
+        "checkpoint": "style",
+        "message": "authored geometry changed",
+        "law": "measurement premise"
+      }
+    },
+    {
+      "mode": "without-reset",
+      "h": {
+        "mode": "valid",
+        "inheritedAdjustment": "none",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "21.097524154589372px",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "without-reset",
+      "h": {
+        "mode": "valid",
+        "inheritedAdjustment": "cap-height 0.8",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "21.097524154589372px",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "violation",
+        "checkpoint": "style",
+        "message": "exact correction misses reference lowercase height",
+        "law": "measurement premise"
+      }
+    },
+    {
+      "mode": "without-reset",
+      "h": {
+        "mode": "valid",
+        "inheritedAdjustment": "ex-height 0.7",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "21.097524154589372px",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "violation",
+        "checkpoint": "style",
+        "message": "exact projection needs the reported metric premise; use the real-byte rendering oracle to resolve this representation",
+        "law": "measurement premise"
+      }
+    },
+    {
+      "mode": "without-reset",
+      "h": {
+        "mode": "physical-overflow",
+        "inheritedAdjustment": "none",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "16px",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    },
+    {
+      "mode": "without-reset",
+      "h": {
+        "mode": "physical-zero",
+        "inheritedAdjustment": "none",
+        "field": "capHeight",
+        "bad": 0,
+        "capHeight": 702,
+        "xHeight": 414,
+        "unitsPerEm": 1000,
+        "size": 16,
+        "leading": 1.45
+      },
+      "style": {
+        "font-size": "16px",
+        "line-height": "23.2px",
+        "text-box": "trim-both ex alphabetic",
+        "padding-block-start": "calc(14.96875px - 1ex)",
+        "padding-block-end": "4.4921875px"
+      },
+      "verdict": {
+        "kind": "pass"
+      }
+    }
+  ]
+}

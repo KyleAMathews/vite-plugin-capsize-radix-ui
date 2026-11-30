@@ -1,0 +1,20 @@
+{
+  "rows": [
+    {
+      "mode": "asset",
+      "families": 39,
+      "faces": 76,
+      "uniqueResources": 76,
+      "ordinaryBlockInputShareResource": true
+    },
+    {
+      "mode": "css",
+      "families": 39,
+      "faces": 76,
+      "uniqueResources": 76,
+      "ordinaryBlockInputShareResource": true
+    }
+  ],
+  "totalFontFiles": 151,
+  "legacyRoleFiles": []
+}

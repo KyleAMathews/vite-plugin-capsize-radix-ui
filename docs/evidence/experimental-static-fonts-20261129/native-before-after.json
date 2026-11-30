@@ -1,0 +1,443 @@
+{
+  "rows": [
+    {
+      "family": "inter",
+      "weight": 400,
+      "before": {
+        "status": "ready",
+        "family": "type-input-8e976fb5288cad3e1cf5442b57c9446b2e960348fffee64b450dadfc5c91f6d2",
+        "resource": "sha256:03686dd9a185dda66e003e0a66e2d4ced9295fd88d821170e527323d166f6f20",
+        "bytes": "sha256:03686dd9a185dda66e003e0a66e2d4ced9295fd88d821170e527323d166f6f20",
+        "format": "truetype",
+        "css": "sha256:8705573d97f9be82d96fff0566bc7ea260eda8373efc18760876b8563a4f6790",
+        "provenance": {
+          "family": "inter",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+          "instance": "static"
+        },
+        "measurement": {
+          "family": "inter",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+          "synthesis": "none",
+          "capHeight": 1490,
+          "xHeight": 1118,
+          "unitsPerEm": 2048,
+          "appearance": {
+            "metric": "latin-prose-ui-v1",
+            "meanGlyphWidth": 903.1470588235294
+          }
+        },
+        "envelope": {
+          "above": 2263,
+          "below": 480,
+          "unitsPerEm": 2048
+        }
+      },
+      "after": {
+        "status": "ready",
+        "family": "type-input-8e976fb5288cad3e1cf5442b57c9446b2e960348fffee64b450dadfc5c91f6d2",
+        "resource": "sha256:03686dd9a185dda66e003e0a66e2d4ced9295fd88d821170e527323d166f6f20",
+        "bytes": "sha256:03686dd9a185dda66e003e0a66e2d4ced9295fd88d821170e527323d166f6f20",
+        "format": "truetype",
+        "css": "sha256:8705573d97f9be82d96fff0566bc7ea260eda8373efc18760876b8563a4f6790",
+        "provenance": {
+          "family": "inter",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+          "instance": "static"
+        },
+        "measurement": {
+          "family": "inter",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+          "synthesis": "none",
+          "capHeight": 1490,
+          "xHeight": 1118,
+          "unitsPerEm": 2048,
+          "appearance": {
+            "metric": "latin-prose-ui-v1",
+            "meanGlyphWidth": 903.1470588235294
+          }
+        },
+        "envelope": {
+          "above": 2263,
+          "below": 480,
+          "unitsPerEm": 2048
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "family": "inter",
+      "weight": 700,
+      "before": {
+        "status": "ready",
+        "family": "type-input-42bd4d8a9a343e4af21c2b209229bbe650ea781abe022cdd1b3ea9105ec4bb11",
+        "resource": "sha256:3de54e35ecf69868fca22da3e7a10da71a12a6f1ff0bd5fb1fe2768096840fd2",
+        "bytes": "sha256:3de54e35ecf69868fca22da3e7a10da71a12a6f1ff0bd5fb1fe2768096840fd2",
+        "format": "truetype",
+        "css": "sha256:343fbfcb4c4ee58f2bc9a2c96d4fdb97b241f7a2013a3a3c65ab1eec8866825a",
+        "provenance": {
+          "family": "inter",
+          "weight": 700,
+          "style": "normal",
+          "resource": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+          "instance": "static"
+        },
+        "measurement": {
+          "family": "inter",
+          "weight": 700,
+          "style": "normal",
+          "resource": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+          "synthesis": "none",
+          "capHeight": 1490,
+          "xHeight": 1118,
+          "unitsPerEm": 2048,
+          "appearance": {
+            "metric": "latin-prose-ui-v1",
+            "meanGlyphWidth": 1000.8529411764706
+          }
+        },
+        "envelope": {
+          "above": 2264,
+          "below": 480,
+          "unitsPerEm": 2048
+        }
+      },
+      "after": {
+        "status": "ready",
+        "family": "type-input-42bd4d8a9a343e4af21c2b209229bbe650ea781abe022cdd1b3ea9105ec4bb11",
+        "resource": "sha256:3de54e35ecf69868fca22da3e7a10da71a12a6f1ff0bd5fb1fe2768096840fd2",
+        "bytes": "sha256:3de54e35ecf69868fca22da3e7a10da71a12a6f1ff0bd5fb1fe2768096840fd2",
+        "format": "truetype",
+        "css": "sha256:343fbfcb4c4ee58f2bc9a2c96d4fdb97b241f7a2013a3a3c65ab1eec8866825a",
+        "provenance": {
+          "family": "inter",
+          "weight": 700,
+          "style": "normal",
+          "resource": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+          "instance": "static"
+        },
+        "measurement": {
+          "family": "inter",
+          "weight": 700,
+          "style": "normal",
+          "resource": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+          "synthesis": "none",
+          "capHeight": 1490,
+          "xHeight": 1118,
+          "unitsPerEm": 2048,
+          "appearance": {
+            "metric": "latin-prose-ui-v1",
+            "meanGlyphWidth": 1000.8529411764706
+          }
+        },
+        "envelope": {
+          "above": 2264,
+          "below": 480,
+          "unitsPerEm": 2048
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "family": "josefin-sans",
+      "weight": 400,
+      "before": {
+        "status": "ready",
+        "family": "type-input-1d35d78bc716aeaac4298aae7a91bf264fdb6d20b689c0ea5f65faa591f167f2",
+        "resource": "sha256:8e2aa79ae68bcf29e1fc4a5c984b00c28ac808390c62a83f47d116ce88b0117b",
+        "bytes": "sha256:8e2aa79ae68bcf29e1fc4a5c984b00c28ac808390c62a83f47d116ce88b0117b",
+        "format": "truetype",
+        "css": "sha256:9b7ad82e5d346b206243fc93398dc636ebd91e6d2b7f7e087060e6c5b302a905",
+        "provenance": {
+          "family": "josefin-sans",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+          "instance": "static"
+        },
+        "measurement": {
+          "family": "josefin-sans",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+          "synthesis": "none",
+          "capHeight": 702,
+          "xHeight": 414,
+          "unitsPerEm": 1000,
+          "appearance": {
+            "metric": "latin-prose-ui-v1",
+            "meanGlyphWidth": 402.33613445378154
+          }
+        },
+        "envelope": {
+          "above": 969,
+          "below": 236,
+          "unitsPerEm": 1000
+        }
+      },
+      "after": {
+        "status": "ready",
+        "family": "type-input-1d35d78bc716aeaac4298aae7a91bf264fdb6d20b689c0ea5f65faa591f167f2",
+        "resource": "sha256:8e2aa79ae68bcf29e1fc4a5c984b00c28ac808390c62a83f47d116ce88b0117b",
+        "bytes": "sha256:8e2aa79ae68bcf29e1fc4a5c984b00c28ac808390c62a83f47d116ce88b0117b",
+        "format": "truetype",
+        "css": "sha256:9b7ad82e5d346b206243fc93398dc636ebd91e6d2b7f7e087060e6c5b302a905",
+        "provenance": {
+          "family": "josefin-sans",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+          "instance": "static"
+        },
+        "measurement": {
+          "family": "josefin-sans",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+          "synthesis": "none",
+          "capHeight": 702,
+          "xHeight": 414,
+          "unitsPerEm": 1000,
+          "appearance": {
+            "metric": "latin-prose-ui-v1",
+            "meanGlyphWidth": 402.33613445378154
+          }
+        },
+        "envelope": {
+          "above": 969,
+          "below": 236,
+          "unitsPerEm": 1000
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "family": "josefin-sans",
+      "weight": 700,
+      "before": {
+        "status": "ready",
+        "family": "type-input-4ec99ed6405245553b600fc25fe2689b73894612b4c75cf738c35dd767b12ae1",
+        "resource": "sha256:a9ced312e0eb981e04ec4e57202dd13436db07856d0c32a2871049a25aac7fc2",
+        "bytes": "sha256:a9ced312e0eb981e04ec4e57202dd13436db07856d0c32a2871049a25aac7fc2",
+        "format": "truetype",
+        "css": "sha256:8671eb80ceb7e11b0cfcd59eaefa6452e4699fd66277fa283338cda3f23653a7",
+        "provenance": {
+          "family": "josefin-sans",
+          "weight": 700,
+          "style": "normal",
+          "resource": "sha256:a3c6a58cd814957f4d0f30bd99afae615e74cba87dbef88a276593bcb3b3568b",
+          "instance": "static"
+        },
+        "measurement": {
+          "family": "josefin-sans",
+          "weight": 700,
+          "style": "normal",
+          "resource": "sha256:a3c6a58cd814957f4d0f30bd99afae615e74cba87dbef88a276593bcb3b3568b",
+          "synthesis": "none",
+          "capHeight": 702,
+          "xHeight": 437,
+          "unitsPerEm": 1000,
+          "appearance": {
+            "metric": "latin-prose-ui-v1",
+            "meanGlyphWidth": 447.52100840336135
+          }
+        },
+        "envelope": {
+          "above": 1004,
+          "below": 238,
+          "unitsPerEm": 1000
+        }
+      },
+      "after": {
+        "status": "ready",
+        "family": "type-input-4ec99ed6405245553b600fc25fe2689b73894612b4c75cf738c35dd767b12ae1",
+        "resource": "sha256:a9ced312e0eb981e04ec4e57202dd13436db07856d0c32a2871049a25aac7fc2",
+        "bytes": "sha256:a9ced312e0eb981e04ec4e57202dd13436db07856d0c32a2871049a25aac7fc2",
+        "format": "truetype",
+        "css": "sha256:8671eb80ceb7e11b0cfcd59eaefa6452e4699fd66277fa283338cda3f23653a7",
+        "provenance": {
+          "family": "josefin-sans",
+          "weight": 700,
+          "style": "normal",
+          "resource": "sha256:a3c6a58cd814957f4d0f30bd99afae615e74cba87dbef88a276593bcb3b3568b",
+          "instance": "static"
+        },
+        "measurement": {
+          "family": "josefin-sans",
+          "weight": 700,
+          "style": "normal",
+          "resource": "sha256:a3c6a58cd814957f4d0f30bd99afae615e74cba87dbef88a276593bcb3b3568b",
+          "synthesis": "none",
+          "capHeight": 702,
+          "xHeight": 437,
+          "unitsPerEm": 1000,
+          "appearance": {
+            "metric": "latin-prose-ui-v1",
+            "meanGlyphWidth": 447.52100840336135
+          }
+        },
+        "envelope": {
+          "above": 1004,
+          "below": 238,
+          "unitsPerEm": 1000
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "family": "source-serif-4",
+      "weight": 400,
+      "before": {
+        "status": "ready",
+        "family": "type-input-f3f9e9e37c5c90712a6bb027f65f1c0aaa21377edc2f45a92bfee05345491094",
+        "resource": "sha256:9a2666b042857159f91729b9a8728a44bc395823a57749e0e5ac977d7f5b8917",
+        "bytes": "sha256:9a2666b042857159f91729b9a8728a44bc395823a57749e0e5ac977d7f5b8917",
+        "format": "truetype",
+        "css": "sha256:56638fd5c15a41d11648f5ed1b2589d947f109744de300ddd02b86c93ae83523",
+        "provenance": {
+          "family": "source-serif-4",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
+          "instance": "static"
+        },
+        "measurement": {
+          "family": "source-serif-4",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
+          "synthesis": "none",
+          "capHeight": 670,
+          "xHeight": 492,
+          "unitsPerEm": 1000,
+          "appearance": {
+            "metric": "latin-prose-ui-v1",
+            "meanGlyphWidth": 484.66386554621846
+          }
+        },
+        "envelope": {
+          "above": 995,
+          "below": 267,
+          "unitsPerEm": 1000
+        }
+      },
+      "after": {
+        "status": "ready",
+        "family": "type-input-f3f9e9e37c5c90712a6bb027f65f1c0aaa21377edc2f45a92bfee05345491094",
+        "resource": "sha256:9a2666b042857159f91729b9a8728a44bc395823a57749e0e5ac977d7f5b8917",
+        "bytes": "sha256:9a2666b042857159f91729b9a8728a44bc395823a57749e0e5ac977d7f5b8917",
+        "format": "truetype",
+        "css": "sha256:56638fd5c15a41d11648f5ed1b2589d947f109744de300ddd02b86c93ae83523",
+        "provenance": {
+          "family": "source-serif-4",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
+          "instance": "static"
+        },
+        "measurement": {
+          "family": "source-serif-4",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
+          "synthesis": "none",
+          "capHeight": 670,
+          "xHeight": 492,
+          "unitsPerEm": 1000,
+          "appearance": {
+            "metric": "latin-prose-ui-v1",
+            "meanGlyphWidth": 484.66386554621846
+          }
+        },
+        "envelope": {
+          "above": 995,
+          "below": 267,
+          "unitsPerEm": 1000
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "family": "source-serif-4",
+      "weight": 700,
+      "before": {
+        "status": "ready",
+        "family": "type-input-2b0f87caaa1a8446d929c31c4e4f7d255896c52cb1d4b6e312a6d3a6d896d946",
+        "resource": "sha256:ff406e27ce75e425346423c14a336bdb9ca809de9c0732a307f8bb6f06a2953a",
+        "bytes": "sha256:ff406e27ce75e425346423c14a336bdb9ca809de9c0732a307f8bb6f06a2953a",
+        "format": "truetype",
+        "css": "sha256:77900aaf52e78340ae38596d7bafe2d050c58edee3be099bca3f9f60e0e434d0",
+        "provenance": {
+          "family": "source-serif-4",
+          "weight": 700,
+          "style": "normal",
+          "resource": "sha256:7691c51bc286a9014db0048277d2c3f2ad0a90b533dc8adfb16cb22a95390d39",
+          "instance": "static"
+        },
+        "measurement": {
+          "family": "source-serif-4",
+          "weight": 700,
+          "style": "normal",
+          "resource": "sha256:7691c51bc286a9014db0048277d2c3f2ad0a90b533dc8adfb16cb22a95390d39",
+          "synthesis": "none",
+          "capHeight": 670,
+          "xHeight": 499,
+          "unitsPerEm": 1000,
+          "appearance": {
+            "metric": "latin-prose-ui-v1",
+            "meanGlyphWidth": 526.1638655462185
+          }
+        },
+        "envelope": {
+          "above": 1008,
+          "below": 261,
+          "unitsPerEm": 1000
+        }
+      },
+      "after": {
+        "status": "ready",
+        "family": "type-input-2b0f87caaa1a8446d929c31c4e4f7d255896c52cb1d4b6e312a6d3a6d896d946",
+        "resource": "sha256:ff406e27ce75e425346423c14a336bdb9ca809de9c0732a307f8bb6f06a2953a",
+        "bytes": "sha256:ff406e27ce75e425346423c14a336bdb9ca809de9c0732a307f8bb6f06a2953a",
+        "format": "truetype",
+        "css": "sha256:77900aaf52e78340ae38596d7bafe2d050c58edee3be099bca3f9f60e0e434d0",
+        "provenance": {
+          "family": "source-serif-4",
+          "weight": 700,
+          "style": "normal",
+          "resource": "sha256:7691c51bc286a9014db0048277d2c3f2ad0a90b533dc8adfb16cb22a95390d39",
+          "instance": "static"
+        },
+        "measurement": {
+          "family": "source-serif-4",
+          "weight": 700,
+          "style": "normal",
+          "resource": "sha256:7691c51bc286a9014db0048277d2c3f2ad0a90b533dc8adfb16cb22a95390d39",
+          "synthesis": "none",
+          "capHeight": 670,
+          "xHeight": 499,
+          "unitsPerEm": 1000,
+          "appearance": {
+            "metric": "latin-prose-ui-v1",
+            "meanGlyphWidth": 526.1638655462185
+          }
+        },
+        "envelope": {
+          "above": 1008,
+          "below": 261,
+          "unitsPerEm": 1000
+        }
+      },
+      "unchanged": true
+    }
+  ],
+  "allUnchanged": true
+}

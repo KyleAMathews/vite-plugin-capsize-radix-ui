@@ -1,0 +1,79 @@
+[
+  {
+    "file": "base-ui-1.css.gz",
+    "rawSha256": "dd4487891d717d4a8a155b284f530441a68719234cd585de616d0a5af3105e2e",
+    "rawBytes": 160270,
+    "archiveSha256": "e24468d8182c9e792b50acf66424cd923fb708590194d9d420f5a9998379c63d",
+    "archiveBytes": 8015
+  },
+  {
+    "file": "base-ui-3.css.gz",
+    "rawSha256": "20c10a6f631e3365b9b9480f1c7af69626e60a06e340dfc03b7bf5e028e1dbf7",
+    "rawBytes": 479056,
+    "archiveSha256": "2136e89a1c8a0cebef730c037728be5817e73b777b4fd51d40bb77e20e1879b9",
+    "archiveBytes": 22346
+  },
+  {
+    "file": "mui-1-native-roles.css.gz",
+    "rawSha256": "ba258b8ea1027c5ee79413a50c0586d3e7212722c77e606f704fac6eebe417c1",
+    "rawBytes": 1735666,
+    "archiveSha256": "7517dddb83d60daa6bf64b7550f9bec10948f1934990799be4644bb0cd05e323",
+    "archiveBytes": 69594
+  },
+  {
+    "file": "mui-1.css.gz",
+    "rawSha256": "b5f43dce746f6e7226abef21e87a37c77aee19ce85554a4d29e47bde4810b131",
+    "rawBytes": 1894809,
+    "archiveSha256": "3706251ef9c169515326c86db259a799936eede149580cc04b8e6a81270ca701",
+    "archiveBytes": 77035
+  },
+  {
+    "file": "mui-3-native-roles.css.gz",
+    "rawSha256": "c2a458e51c30a67f95d3261ba44c76bad913872565611228e9707175b19fdf22",
+    "rawBytes": 5082618,
+    "archiveSha256": "27f580812182ec7139bd9ac7863a3bbab39a66c1a72a2a7d95cfe0402138a799",
+    "archiveBytes": 174687
+  },
+  {
+    "file": "mui-3.css.gz",
+    "rawSha256": "2533bef58ea6cbd7719f895311038f45a17b72db28b4c31b79968c85b1a39b13",
+    "rawBytes": 5560204,
+    "archiveSha256": "299ef7785c5b0f06ab2267d2945299b39132d91b8a9bb81e31556721c181020a",
+    "archiveBytes": 196385
+  },
+  {
+    "file": "mui-native.css.gz",
+    "rawSha256": "9aded5a8aa3253d7e59820b0b7b0c9044ddd91639a7b68ad0e1b5a5f626c862e",
+    "rawBytes": 73683,
+    "archiveSha256": "9b6257d24b8bc4ecd26d0296b4e35d200b8393881bb626b2205cf69d9d2c9e56",
+    "archiveBytes": 4680
+  },
+  {
+    "file": "radix-1.css.gz",
+    "rawSha256": "9983c370bf2ba0b0b8c01f995299b02264b177d345285ea62b8485c6c282cd90",
+    "rawBytes": 308636,
+    "archiveSha256": "7ac756ba3a15136e5d9016bec5628830382c1d5ec6ad754b8972d4b8a5793129",
+    "archiveBytes": 14748
+  },
+  {
+    "file": "radix-3.css.gz",
+    "rawSha256": "9ccaca0bb78ffa21283e860503bffa36b22f155c5ea33d0e07f55f669b6d81c6",
+    "rawBytes": 925412,
+    "archiveSha256": "31dcda82654706368b48669f892b3d1131754c187f058ef7a2821c2a59449b32",
+    "archiveBytes": 43368
+  },
+  {
+    "file": "shadcn-1.css.gz",
+    "rawSha256": "e6ea7364e03dd542c53f5b9cc4c881cb13880cb29cc602df93cc8878dc83c643",
+    "rawBytes": 253595,
+    "archiveSha256": "5c68692b47489ea2fc715c42e01f8ca4fd239650bf8c31def628a27640a59c10",
+    "archiveBytes": 11194
+  },
+  {
+    "file": "shadcn-3.css.gz",
+    "rawSha256": "13e7680d474ce44ed5b4532aac1beeb59bc778e7a144dc164190b8bf64443237",
+    "rawBytes": 1081268,
+    "archiveSha256": "9ed1680649c786d21f2b2ad53707bbbe40502a3af8ebc916f5bf8a09e7ba97d5",
+    "archiveBytes": 46938
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "uncommitted working-tree snapshot",
+  "sourceHashes": {
+    "scripts/build-devtools.mjs": "a6d03aaa3ccc81b65c715eaea04d465a54148f8c33108050736a1450f0c9a60e",
+    "src/devtools/panel.tsx": "9fa2f6f053d9a666c6c92356fbec8e9c3934d420dc65566de2359827b1dafd06",
+    "src/devtools/index.ts": "bb7ea4f4af681d9029ae30ada297b9bc618287443bc051d58eaef799ca2feb9a",
+    "src/devtools/styles.css": "e68ebf57f099385ee24e9a4ed44731bd0a8647f87227ad3a03e3f723b01381af",
+    "oracles/devtools-package.oracle.test.ts": "9780a501d12c6b3300f8131d190a10c02614120891f184717f7d631bdf362a86",
+    "oracles/devtools-package-styles.oracle.test.ts": "5230442292c05bcefc198a5dfd79aaf05193878464eaa75eb0d5cf4ff8945555",
+    "packages/devtools/package.json": "75842121aa4ae092c9dfeb883cd0052c230b30af88827fa3b2274a6a6cce8352"
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "source": "src/typography/stylesheet-groups.ts",
+    "author": "same-value ratio refactor behavioral challenge",
+    "id": "ratio-groups-merge-competing-values",
+    "find": "const key = JSON.stringify([feature, entries[index][1][property]])",
+    "replace": "const key = JSON.stringify([feature])",
+    "intent": "Give source and substituted code owners the same ratio despite different local denominators"
+  },
+  {
+    "source": "src/typography/stylesheet-groups.ts",
+    "author": "same-value ratio refactor behavioral challenge",
+    "id": "ratio-groups-code-source-denominator",
+    "find": "group.style[property] = entries[partition[0]][1][property]",
+    "replace": "group.style[property] = entries[partition[0]][1][property].replaceAll(`var(--type-code-scale)`, `var(--type-font-scale, 1)`)",
+    "intent": "Let original body-face em correction replace code em correction in nested code captures"
+  },
+  {
+    "source": "src/typography/stylesheet-groups.ts",
+    "author": "same-value ratio refactor behavioral challenge",
+    "id": "ratio-groups-drop-local-ratio",
+    "find": "indices.map((i) => entries[i][0]).join(`,\\n`),\n      style,",
+    "replace": "indices.map((i) => entries[i][0]).join(`,\\n`),\n      Object.fromEntries(Object.entries(style).filter(([property]) => !property.startsWith(`--type-sub-code-`))),",
+    "intent": "Delete the grouped original-element ratio bindings from emitted output while retaining original-rule removal"
+  },
+  {
+    "source": "src/typography/stylesheet-groups.ts",
+    "author": "same-value ratio refactor behavioral challenge",
+    "id": "ratio-groups-hoist-to-scope",
+    "find": "insertions[indices[0]].push([\n      indices.map((i) => entries[i][0]).join(`,\\n`),\n      style,\n    ])",
+    "replace": "const ratioEntries = Object.entries(style).filter(([property]) => property.startsWith(`--type-sub-code-`))\n    if (ratioEntries.length) insertions[indices[0]].push([`:scope`, Object.fromEntries(ratioEntries)])\n    insertions[indices[0]].push([\n      indices.map((i) => entries[i][0]).join(`,\\n`),\n      Object.fromEntries(Object.entries(style).filter(([property]) => !property.startsWith(`--type-sub-code-`))),\n    ])",
+    "intent": "Hoist only relative-code ratios to scope while preserving every other grouped normalization binding on original elements"
+  }
+]

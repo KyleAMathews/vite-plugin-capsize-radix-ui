@@ -1,0 +1,125 @@
+{
+  "description": "Bounded compatibility research; font binaries/dependency trees/local ledgers excluded. Historical paths are provenance.",
+  "archive": {
+    "file": "records.tar.gz",
+    "bytes": 1164660,
+    "sha256": "19531ac343822aadcb1295ce8f082879fbb05b78d2b7835e09c8266b16423b69"
+  },
+  "files": [
+    {
+      "path": "chromium.log",
+      "bytes": 935,
+      "sha256": "d071856e898c10cc895f54daca5529651a6fe328617aee9158693432a24be22b"
+    },
+    {
+      "path": "direct-flow-chromium.json",
+      "bytes": 2494928,
+      "sha256": "f4745a0d2dd98ec720147b8867c897ee6a2311efc20843635fd258931e8f4bed"
+    },
+    {
+      "path": "direct-flow-emission.json",
+      "bytes": 4756627,
+      "sha256": "b1d7e38f169bdc9b309c137adf0981c4eccaec727938b9faa959699073fdb833"
+    },
+    {
+      "path": "important-reset.log",
+      "bytes": 3661,
+      "sha256": "4f16417d4d6839f5c32851f14168f565b03dd727d2dc2b249b2eb6436b36f9e5"
+    },
+    {
+      "path": "important-reset/direct-flow-chromium.json",
+      "bytes": 3142498,
+      "sha256": "60e49d4a6d4ccf2014ba20b39c709ed7914309c85b2f385797ef8bacdd0f9f5f"
+    },
+    {
+      "path": "important-reset/direct-flow-emission.json",
+      "bytes": 4756964,
+      "sha256": "cd10cb06a58cdc010070b49d8cb4b3bb1ecc997b3780638abfc13b001ed4d597"
+    },
+    {
+      "path": "layered-flow-adversarial.cjs",
+      "bytes": 15462,
+      "sha256": "f06498ef08f4b2e428b4305974a578e45f648e5100557edfb752b40d4e4a4602"
+    },
+    {
+      "path": "layered-flow-probe.cjs",
+      "bytes": 13846,
+      "sha256": "79681ba4b45cadaab29efeecbcf8252a077e83fecc0dc74daf45abe3545eaa93"
+    },
+    {
+      "path": "layered-flow.md",
+      "bytes": 7371,
+      "sha256": "7f17872196ab217bbf01919db1fdf5466cd8c5a6a4bf80e8072fe857c95c0f22"
+    },
+    {
+      "path": "layered-flow.reviewed-before-wording.md",
+      "bytes": 7308,
+      "sha256": "c0bbd83724de35e95b1fc7d6cc131c92841968de23d4ea47c3d5a0a7959edcac"
+    },
+    {
+      "path": "normal-clean.log",
+      "bytes": 1030,
+      "sha256": "65c2f8148f1207ab15197eec6f0a0de12ef71a8c5f6283fbcd3213b2bcfc27cc"
+    },
+    {
+      "path": "normal-clean/direct-flow-chromium.json",
+      "bytes": 2817891,
+      "sha256": "d18717c1e006d761fcc3b33eebfa5ef6dc9dbfb2aba5c5291fd456c597f61242"
+    },
+    {
+      "path": "normal-clean/direct-flow-emission.json",
+      "bytes": 4756906,
+      "sha256": "b0f9b2250d2bf8af73dcaef23ded8fb2bff7003d53bc9a1340f4ac1ad77c75ef"
+    },
+    {
+      "path": "normal-reset.log",
+      "bytes": 3111,
+      "sha256": "4b22dd37b790fe23202d7c4ea02a34395fe0f8a4c8308d4f21c56bc73807e21e"
+    },
+    {
+      "path": "normal-reset/direct-flow-chromium.json",
+      "bytes": 3148238,
+      "sha256": "715fbcbfbc18a408c42486b8abcfc2535f64f5d47408d4e4cb0675cbec11f507"
+    },
+    {
+      "path": "normal-reset/direct-flow-emission.json",
+      "bytes": 4756906,
+      "sha256": "ee1e7291d03a37b85038a4b871520b3be953c5eb9bce20e61705363596574e69"
+    },
+    {
+      "path": "report-wording-corrections.json",
+      "bytes": 399,
+      "sha256": "4c0b329edd4cccb0095a1158c81883d6de62c855af479bcb80332237ce25da65"
+    },
+    {
+      "path": "review-layered-flow-ast.cjs",
+      "bytes": 2367,
+      "sha256": "a68cc9223a6a0c1d1d61dfa8ea6403f15409d9de16fa5441cfbfc0e0e7203e5f"
+    },
+    {
+      "path": "review-layered-flow-ast.json",
+      "bytes": 15618,
+      "sha256": "f97dd071e577eafbce2131daab94044b4a5805a005d7a34621530a0106ffb44d"
+    },
+    {
+      "path": "review-layered-flow-checks.json",
+      "bytes": 46496,
+      "sha256": "a6a48fba4966b650f5c31276fc8cd70a1e1c68a3e865c10835261c2c9d1c40d6"
+    },
+    {
+      "path": "review-layered-flow-checks.py",
+      "bytes": 8631,
+      "sha256": "aebbfb48085af3d9934506737bd4ef09a50c6d81e1ea88b05239da5f2fdb4b80"
+    },
+    {
+      "path": "review-layered-flow-hashes.json",
+      "bytes": 4808,
+      "sha256": "b835f0d7644a2fd2422804a1abe07a93e799bccf52035271048cff84ff2a31b6"
+    },
+    {
+      "path": "review-layered-flow.md",
+      "bytes": 11962,
+      "sha256": "ea7c0f30d235854196972729301782999dc859f063458c3a1a05c10be7353d54"
+    }
+  ]
+}

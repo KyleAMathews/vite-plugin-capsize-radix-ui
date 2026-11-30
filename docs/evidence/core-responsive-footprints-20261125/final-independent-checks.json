@@ -1,0 +1,273 @@
+{
+  "pairedReports": [
+    {
+      "before": "before-code.json",
+      "candidate": "candidate-code.json",
+      "beforeCounts": {
+        "numTotalTests": 626,
+        "numPassedTests": 626,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "candidateCounts": {
+        "numTotalTests": 626,
+        "numPassedTests": 626,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "sameNamedPassedIdentities": true,
+      "reportSHA256": {
+        "before-code.json": "9971ac5e185f78e9bc1ff24f5a9b02083ffca4ee2958e446626eb32d7289001d",
+        "candidate-code.json": "260c047306e6343a95be3fedd5f3072f2041f03e15c81b910524ca79f2624958"
+      }
+    },
+    {
+      "before": "before-native.json",
+      "candidate": "candidate-native.json",
+      "beforeCounts": {
+        "numTotalTests": 1185,
+        "numPassedTests": 1185,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "candidateCounts": {
+        "numTotalTests": 1185,
+        "numPassedTests": 1185,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "sameNamedPassedIdentities": true,
+      "reportSHA256": {
+        "before-native.json": "6069aaa783a0da98c1f00a573c581e02f44ed91912121fb12d2c12c5fdc18d1c",
+        "candidate-native.json": "3ec7a76cecbf6c0bb7a69a8c7568e97da89a81786e4182cee4241948dea17f5f"
+      }
+    },
+    {
+      "before": "before-responsive.json",
+      "candidate": "candidate-responsive.json",
+      "beforeCounts": {
+        "numTotalTests": 38,
+        "numPassedTests": 38,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "candidateCounts": {
+        "numTotalTests": 38,
+        "numPassedTests": 38,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "sameNamedPassedIdentities": true,
+      "reportSHA256": {
+        "before-responsive.json": "ceece4aa8eaa631a742747d99218108a9582927a5e9a705a45b7daa545eb76e5",
+        "candidate-responsive.json": "3c81d2d9544ad360ecc36295dd2c060ac0342907062b14fd062c915e8a19a52a"
+      }
+    },
+    {
+      "before": "before-facade.json",
+      "candidate": "candidate-facade.json",
+      "beforeCounts": {
+        "numTotalTests": 267,
+        "numPassedTests": 267,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "candidateCounts": {
+        "numTotalTests": 267,
+        "numPassedTests": 267,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "sameNamedPassedIdentities": true,
+      "reportSHA256": {
+        "before-facade.json": "8e2fe6cc28802563a64a25d5fc66532416008860f9e2a9b61ecf9f2642cc55a2",
+        "candidate-facade.json": "486845de32b2f98ebde6e4bb86073581e408f679f5da9bd7e9c90682e92c468f"
+      }
+    },
+    {
+      "before": "final-before-consumers.json",
+      "candidate": "candidate-consumers.json",
+      "beforeCounts": {
+        "numTotalTests": 293,
+        "numPassedTests": 293,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "candidateCounts": {
+        "numTotalTests": 293,
+        "numPassedTests": 293,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "sameNamedPassedIdentities": true,
+      "reportSHA256": {
+        "final-before-consumers.json": "0ea52faea5343f80299e9e89fecb36b5aa521ba448fef54c6ff6a6085f3a45e0",
+        "candidate-consumers.json": "035b4701f2422c4d215e935dcf66f387c9774d54c08a4745f0c439e600849ca1"
+      }
+    },
+    {
+      "before": "before-pure.json",
+      "candidate": "final-pure.json",
+      "beforeCounts": {
+        "numTotalTests": 60,
+        "numPassedTests": 60,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "candidateCounts": {
+        "numTotalTests": 60,
+        "numPassedTests": 60,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "sameNamedPassedIdentities": true,
+      "reportSHA256": {
+        "before-pure.json": "179b5b4ff91aa41d4679b475e535f5d5694075d177bf349a7f3a586be261eab3",
+        "final-pure.json": "69d0bc1cf6f5d50693cdaac38eda956aa7c11d53261eeb31435822237d972a63"
+      }
+    }
+  ],
+  "canonicalSources": {
+    "stylesheet": {
+      "candidateSha256": "8b50928ffaf5f4bd48960ef59d2e308dc4ba00d9ea07e0520b166b915255fc20",
+      "canonicalSha256": "1cb81d621b38528ae6cda28f5ad880582e0e1db954b4f706d73b8393c4051e79",
+      "compiledSha256": "6babad02319481ef5a131e943f8fe1c77f1bc1ae8ea754c301bdd80538f2540f",
+      "equal": true,
+      "currentSHA256": "1cb81d621b38528ae6cda28f5ad880582e0e1db954b4f706d73b8393c4051e79",
+      "currentMatchesRecorded": true
+    },
+    "typography": {
+      "candidateSha256": "2738c0eba12f3149f73a83b584eb714b4ff0e7a5e9acd1dd4555455acda4f9e4",
+      "canonicalSha256": "255bbe8594c05d376698ee53b8f510f3b5c6359ec8b47081c9ba19ccfdd203fa",
+      "compiledSha256": "878a5d93a78c67e326c13ee187153a2816e7063cd4031333edddf85033efad2c",
+      "equal": true,
+      "currentSHA256": "255bbe8594c05d376698ee53b8f510f3b5c6359ec8b47081c9ba19ccfdd203fa",
+      "currentMatchesRecorded": true
+    },
+    "responsive-invariants": {
+      "candidateSha256": "f919e7a61fc57cac646081c1fe087627821d9abb357267aceb1a88048124d58c",
+      "canonicalSha256": "8f81daf8303eb9bfc2f7975d288c24a0957309be4f88c7d5f951ead4e845ec5f",
+      "compiledSha256": "f236277e3be2f125735dd6c3cbb01f2546c2be6eeedb2b107fa4f0408f3d321d",
+      "equal": true,
+      "currentSHA256": "8f81daf8303eb9bfc2f7975d288c24a0957309be4f88c7d5f951ead4e845ec5f",
+      "currentMatchesRecorded": true
+    }
+  },
+  "sizeHandoff": {
+    "outputs": 8,
+    "sameEightOutputHashes": true,
+    "finalFileHashMismatches": [],
+    "sameOriginalReductionBaseline": true,
+    "finalSourceHashMismatches": []
+  },
+  "final-helper-inventory": {
+    "run": {
+      "id": "1004f8a89dc5",
+      "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 2 authored mutants, seed 20261125, pool threads"
+    },
+    "provisional": false,
+    "keys": 41,
+    "uniqueKeys": 41,
+    "outcomes": {
+      "killed": 24,
+      "survived": 16,
+      "unreached": 1
+    },
+    "baseline": [
+      {
+        "file": "oracles/recipe-receiving.oracle.test.tsx",
+        "ordinary": false,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 259
+      }
+    ],
+    "nondeterministic": [],
+    "excluded": [],
+    "killedWithoutNamedLaw": []
+  },
+  "final-widened-inventory": {
+    "run": {
+      "id": "78ad3059ca4b",
+      "inputs": "1 source files, 2 oracle files, 0 ordinary test files, 2 authored mutants, seed 20261125, pool threads"
+    },
+    "provisional": false,
+    "keys": 41,
+    "uniqueKeys": 41,
+    "outcomes": {
+      "killed": 25,
+      "survived": 16
+    },
+    "baseline": [
+      {
+        "file": "oracles/recipe-receiving.oracle.test.tsx",
+        "ordinary": false,
+        "passed": 275,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "file": "oracles/responsive.oracle.test.ts",
+        "ordinary": false,
+        "passed": 60,
+        "failed": 0,
+        "skipped": 0
+      }
+    ],
+    "nondeterministic": [],
+    "excluded": [],
+    "killedWithoutNamedLaw": []
+  },
+  "final-retained-gaps": {
+    "run": {
+      "id": "06e721d3d355",
+      "inputs": "2 source files, 1 oracle files, 0 ordinary test files, 3 authored mutants, seed 20261125, pool threads; a partial run (--only or --sample)"
+    },
+    "provisional": false,
+    "keys": 3,
+    "uniqueKeys": 3,
+    "outcomes": {
+      "killed": 3
+    },
+    "baseline": [
+      {
+        "file": "oracles/responsive-code.oracle.test.ts",
+        "ordinary": false,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 34
+      }
+    ],
+    "nondeterministic": [],
+    "excluded": [],
+    "killedWithoutNamedLaw": []
+  },
+  "gapAccountingInputHashes": {
+    "initialResults": true,
+    "widenedResults": true,
+    "controls": true
+  },
+  "builtPackage": {
+    "numTotalTests": 35,
+    "numPassedTests": 35,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "success": true
+  },
+  "frozenStudies": {
+    "checked": 63,
+    "differences": []
+  }
+}

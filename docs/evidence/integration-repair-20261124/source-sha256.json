@@ -1,0 +1,16 @@
+{
+  "dirty": true,
+  "base": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "files": {
+    "src/typography/mui.ts": "b11727b150444f335f4e34548ab1b3f5d1ae530afa71263511795cb7c66480d7",
+    "oracles/integration-compiler.ts": "9567b8665b181d52d76698cc5606ae9a63f12a7e2df078d9147c332f91d60809",
+    "oracles/integration-fixture.tsx": "d960e8670483221db28f89bb412bf87aca92b3fdb0518b10dfef72d349b37b8d",
+    "oracles/integration.oracle.test.ts": "cf96bc2c5874b53f193c42d3f9ee3ba841e38fbaea4e58beec99fcecfd127ae7",
+    "oracles/integration-controls.oracle.test.ts": "7a7a5e16ebffe3c314e514a4ae855c543cb843fe85cdee069272900f1c0d0325",
+    "oracles/integration.tsconfig.json": "31121af85be32d602363256047717b89c4c931427e1bc4487333e0c961d873b2",
+    "oracles/code-font-inputs.ts": "e68eb35912ce7bbe3e01b02cb85eb8334ece80ddf746d7e56d5a2b7c2bcfa38a",
+    "oracles/source-text-observation.ts": "5e2e6978e6baa658c51586f82efaca15617ae7b6692d3fdb146762f710ec1957",
+    "oracles/utility-integration-fixture.tsx": "5c03e791c97fd814d15dd999e73e1cd5f07ac2f8c3dc677b4c5d3d84d1029478",
+    "oracles/utility-integration.oracle.test.ts": "b920000ec7cc228ee5603b3350ab3abf8ea34322ca0592eb070abe8553de2362"
+  }
+}

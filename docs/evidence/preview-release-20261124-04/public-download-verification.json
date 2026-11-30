@@ -1,0 +1,37 @@
+{
+  "release": "https://github.com/KyleAMathews/vite-plugin-capsize-radix-ui/releases/tag/typography-next-preview-20261124-04",
+  "assets": [
+    {
+      "asset": "PREVIEW.md",
+      "sha256": "e41d3190dc29c06dd47be12ac00d8663c2dd6b2a156775d29c2728153adb8cef",
+      "bytes": 12603,
+      "anonymousDownloadMatches": true
+    },
+    {
+      "asset": "SHA256SUMS",
+      "sha256": "8b038f69eab6d43f62233ee07593a65574e201d75b3f8a97ad4f68b657c1cab8",
+      "bytes": 345,
+      "anonymousDownloadMatches": true
+    },
+    {
+      "asset": "typography-next-audit-20261124-04.tgz",
+      "sha256": "391326046ec683c0b3fbc99ad96b19b1dc57d744a9ac3a2c3a24bf8135a7aa8d",
+      "bytes": 1225855,
+      "anonymousDownloadMatches": true
+    },
+    {
+      "asset": "typography-next-devtools-0.3.0-preview.20261124.4.tgz",
+      "sha256": "52e8e032c4d6ac3bec790cf76f63c35dae9142b340bb2e69be6387f1998c49e8",
+      "bytes": 233436,
+      "anonymousDownloadMatches": true
+    },
+    {
+      "asset": "vite-plugin-capsize-radix-0.3.0-preview.20261124.4.tgz",
+      "sha256": "f1b1182b19a27386211a0b72bfb434101f521272a3575e823dbec9c7edb0f8cc",
+      "bytes": 585440,
+      "anonymousDownloadMatches": true
+    }
+  ],
+  "auditFiles": 691,
+  "localFeedbackNotPublished": true
+}

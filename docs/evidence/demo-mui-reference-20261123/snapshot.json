@@ -1,0 +1,20 @@
+{
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "sourceState": "Reviewed uncommitted working tree; no source commit implied.",
+  "oraclePin": "6d05f05",
+  "sha256": {
+    "demo/components.tsx": "ed1544b6e2b4349d9e819ca31dfa0f0f98dfe8d499bbcdb447fbd70708c541f4",
+    "demo/test-integrations.mjs": "c23f1bd583a438e8333d49b64de117e43ac09b30674ad307d1fd0099a94a265e",
+    "oracles/demo-mui-reference.oracle.test.ts": "207327bb56ccc7d559554b83ff92640f8d1e9582e6eef09fedf0615db2be406f",
+    "oracles/demo-mui-reference-fixture.tsx": "508d3238bfd9c1520166405ec90c166347352d70f1153417a0986ee54cc94017",
+    "oracles/demo-mui-reference-driver.ts": "046e4ad05ae42b683a1468eb3d256885f6491e3a9724cc75f0f946fa07d7afaf",
+    "oracles/demo-mui-reference.vitest.config.ts": "ef56b2c3d4595b938de82b1f43bbffd414f8d404b8cbdfa240500b14ebd2f914",
+    "oracles/demo-mui-reference.tsconfig.json": "4f97a7eeee334fdfa49c0984c7ce44477d7a8735d84b302aff1653cecb142f9b",
+    "oracles/demo-mui-reference-gaps.vitest.config.ts": "6d32e945423cae682fb1c5216976aa12e2ded5b002bc50208677fedd3691c600",
+    "oracles/mutants/demo-mui-reference/faults.json": "ef4de20b69d186a67136fc0812d8b86018219ae88f9530b7fa6440df1e2afe68",
+    "oracles/reference-size-integration-design.md": "1b7fb1eb4f9e0ce5597db4320a3971b1399ea37f11e1c54f4b06d46385abf660",
+    "src/typography/code-styles.ts": "8c964758a734be3ce82a8491b8a96d29d2aab83d918bf02a3dbd2e5e5716e68d",
+    "src/typography/font-normalization.ts": "5c23f3c57d7571a4e69d8d02762152182ec1f7ee9fb41b3bef5317b810bc4ee1",
+    "src/typography/reference-layout.ts": "b489afca01fecfbe38246f25b53ffad46f509b1d75ac525c5b426d026db6d250"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "demo/headless-components.tsx": "831063e082f88594ac4c9b7b367eb755cd6f8a7a835bf1df98dc193e9a807400",
+  "demo/test-demo.cjs": "c3dc36bcf5bb7049a264d6fc93c57f655ac61ead4a2db1db423496325713ffd6",
+  "oracles/demo-mui-reference.oracle.test.ts": "b28dd26153e2ba2f13d78eec09717ddfbb48b1f17a58680f55c01b79e6ecb4d5",
+  "oracles/demo-mui-reference-fixture.tsx": "980a7c47b65475884b5cde2b1752247c40cf901df6a009f36be555215304f6f6",
+  "oracles/demo-receiving.oracle.test.ts": "9a10265187b1ce958e3a9840b5689e76517c4e73d0e3606493917174755f01ea",
+  "oracles/demo-receiving-fixture.tsx": "6c25d16a7f01033e99b689a30fb2d7732159143901698d4fbf9f065f42ac52bf",
+  "oracles/demo-receiving-markup.tsx": "7eb35c30b36c60ee27488cb781b405b3920bc12adf78a94772c8a408b09e7173",
+  "oracles/demo-receiving-driver.ts": "d42a20e878486d3957d4080b714d92cb0ae18978e2aac5877c26c458a93e8ba4"
+}

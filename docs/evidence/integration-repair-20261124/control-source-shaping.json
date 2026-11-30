@@ -1,0 +1,225 @@
+{
+  "resource": "sha256:418b06936717d2e9b6c7a1fb61acb7e2f40030be4b230452f96505230e7b6b41",
+  "decodedResource": "sha256:d7e5cd8c539fc00ba5f67d04a2ab023afd7582b30b283f16b54656697eba9012",
+  "unitsPerEm": 1000,
+  "xHeight": 500,
+  "unpackVersion": "2.4.0",
+  "fontkitVersion": "2.0.4",
+  "harfbuzzVersion": "hb-shape (HarfBuzz) 14.6.0",
+  "rows": [
+    {
+      "requested": {},
+      "advance": 3228,
+      "glyphs": [
+        7,
+        107,
+        146,
+        131,
+        133,
+        151
+      ],
+      "advances": [
+        660,
+        532,
+        516,
+        627,
+        627,
+        266
+      ]
+    },
+    {
+      "requested": {
+        "liga": false
+      },
+      "advance": 3228,
+      "glyphs": [
+        7,
+        107,
+        146,
+        131,
+        133,
+        151
+      ],
+      "advances": [
+        660,
+        532,
+        516,
+        627,
+        627,
+        266
+      ]
+    },
+    {
+      "requested": {
+        "clig": false
+      },
+      "advance": 3228,
+      "glyphs": [
+        7,
+        107,
+        146,
+        131,
+        133,
+        151
+      ],
+      "advances": [
+        660,
+        532,
+        516,
+        627,
+        627,
+        266
+      ]
+    },
+    {
+      "requested": {
+        "calt": false
+      },
+      "advance": 3268,
+      "glyphs": [
+        7,
+        107,
+        146,
+        131,
+        133,
+        116
+      ],
+      "advances": [
+        660,
+        532,
+        516,
+        627,
+        667,
+        266
+      ]
+    },
+    {
+      "requested": {
+        "liga": false,
+        "clig": false
+      },
+      "advance": 3228,
+      "glyphs": [
+        7,
+        107,
+        146,
+        131,
+        133,
+        151
+      ],
+      "advances": [
+        660,
+        532,
+        516,
+        627,
+        627,
+        266
+      ]
+    },
+    {
+      "requested": {
+        "liga": false,
+        "clig": false,
+        "calt": false
+      },
+      "advance": 3268,
+      "glyphs": [
+        7,
+        107,
+        146,
+        131,
+        133,
+        116
+      ],
+      "advances": [
+        660,
+        532,
+        516,
+        627,
+        667,
+        266
+      ]
+    },
+    {
+      "requested": {
+        "liga": false,
+        "clig": false,
+        "calt": false,
+        "kern": false
+      },
+      "advance": 3228,
+      "glyphs": [
+        7,
+        107,
+        146,
+        131,
+        133,
+        116
+      ],
+      "advances": [
+        660,
+        532,
+        516,
+        627,
+        627,
+        266
+      ]
+    },
+    {
+      "requested": {
+        "liga": false,
+        "clig": false,
+        "calt": false,
+        "kern": true
+      },
+      "advance": 3268,
+      "glyphs": [
+        7,
+        107,
+        146,
+        131,
+        133,
+        116
+      ],
+      "advances": [
+        660,
+        532,
+        516,
+        627,
+        667,
+        266
+      ]
+    }
+  ],
+  "hb": [
+    {
+      "features": "kern=1",
+      "output": "[7=0+660|107=1+532|146=2+516|131=3+627|133=4+627|151=5+266]"
+    },
+    {
+      "features": "kern=0",
+      "output": "[7=0+660|107=1+532|146=2+516|131=3+627|133=4+627|151=5+266]"
+    },
+    {
+      "features": "liga=0",
+      "output": "[7=0+660|107=1+532|146=2+516|131=3+627|133=4+627|151=5+266]"
+    },
+    {
+      "features": "clig=0",
+      "output": "[7=0+660|107=1+532|146=2+516|131=3+627|133=4+627|151=5+266]"
+    },
+    {
+      "features": "calt=0",
+      "output": "[7=0+660|107=1+532|146=2+516|131=3+627|133=4+667|116=5+266]"
+    },
+    {
+      "features": "liga=0,clig=0,calt=0,kern=1",
+      "output": "[7=0+660|107=1+532|146=2+516|131=3+627|133=4+667|116=5+266]"
+    },
+    {
+      "features": "liga=0,clig=0,calt=0,kern=0",
+      "output": "[7=0+660|107=1+532|146=2+516|131=3+627|133=4+627|116=5+266]"
+    }
+  ],
+  "scope": "source-only feature lattice; original source unchanged; decoded SFNT is WOFF2 decompression only for hb-shape"
+}

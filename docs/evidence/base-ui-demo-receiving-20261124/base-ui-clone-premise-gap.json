@@ -1,0 +1,26 @@
+{
+  "original": {
+    "family": "type-input-family-211e4e8e2a5f0b021fe1ad178b65954a7cdc687b127758dcd26fe9480f80edb8",
+    "weight": "400",
+    "size": "16px"
+  },
+  "paintClones": [
+    {
+      "family": "Arial",
+      "weight": "400",
+      "size": "16px"
+    },
+    {
+      "family": "Arial",
+      "weight": "400",
+      "size": "16px"
+    }
+  ],
+  "paint": {
+    "ink": 847,
+    "missing": 0,
+    "changed": 0,
+    "height": 42
+  },
+  "strictWouldPass": true
+}

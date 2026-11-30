@@ -1,0 +1,289 @@
+{
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "158.0.8127.38",
+      "support": {
+        "capHeight": true,
+        "textBox": true
+      },
+      "handoff": {
+        "reference": {
+          "status": "ready",
+          "reference": {
+            "family": "Inter",
+            "context": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36; dpr=1; regular 400; line-height:normal",
+            "lineHeights": {
+              "16": 20,
+              "31": 37,
+              "32": 39,
+              "18.5": 22
+            }
+          },
+          "missingSizes": []
+        },
+        "receiving": {
+          "boldTextWeight": "700",
+          "strongWeight": "700",
+          "headingColor": "rgb(34, 68, 51)"
+        },
+        "missing": {
+          "status": "unverified",
+          "reference": {
+            "family": "Unavailable-Inter-Reference",
+            "context": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36; dpr=1; regular 400; line-height:normal",
+            "lineHeights": {}
+          },
+          "missingSizes": [
+            16,
+            31
+          ],
+          "reason": "The reference font did not load"
+        },
+        "widths": [
+          178.203125,
+          178.203125
+        ],
+        "styleNodes": 1
+      },
+      "inputPositiveControl": {
+        "ink": 1100,
+        "missing": 967,
+        "changed": 1031,
+        "height": 42,
+        "inputPremise": {
+          "source": {
+            "family": "type-input-family-0794ec6db032ca6d5a29d442da1fff699f2ffe8d67ea5acee10f378da2587da9",
+            "weight": "400",
+            "style": "normal",
+            "fontSize": "18.5597px",
+            "lineHeight": "normal"
+          },
+          "reference": {
+            "family": "type-input-family-0794ec6db032ca6d5a29d442da1fff699f2ffe8d67ea5acee10f378da2587da9",
+            "weight": "400",
+            "style": "normal",
+            "fontSize": "18.5597px",
+            "lineHeight": "normal"
+          },
+          "candidate": {
+            "family": "type-input-family-0794ec6db032ca6d5a29d442da1fff699f2ffe8d67ea5acee10f378da2587da9",
+            "weight": "400",
+            "style": "normal",
+            "fontSize": "18.5597px",
+            "lineHeight": "normal"
+          },
+          "internalPaint": "unverified: comparison opens outer frame only"
+        }
+      },
+      "buttonPositiveControl": {
+        "ink": 1037,
+        "missing": 874,
+        "changed": 938,
+        "height": 42,
+        "inputPremise": null
+      }
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "support": {
+        "capHeight": true,
+        "textBox": true
+      },
+      "handoff": {
+        "reference": {
+          "status": "ready",
+          "reference": {
+            "family": "Inter",
+            "context": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:157.0) Gecko/20100101 Firefox/157.0; dpr=1; regular 400; line-height:normal",
+            "lineHeights": {
+              "16": 20,
+              "31": 39,
+              "32": 39,
+              "18.5": 23
+            }
+          },
+          "missingSizes": []
+        },
+        "receiving": {
+          "boldTextWeight": "700",
+          "strongWeight": "700",
+          "headingColor": "rgb(34, 68, 51)"
+        },
+        "missing": {
+          "status": "unverified",
+          "reference": {
+            "family": "Unavailable-Inter-Reference",
+            "context": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:157.0) Gecko/20100101 Firefox/157.0; dpr=1; regular 400; line-height:normal",
+            "lineHeights": {}
+          },
+          "missingSizes": [
+            16,
+            31
+          ],
+          "reason": "The reference font did not load"
+        },
+        "widths": [
+          178.1666717529297,
+          178.1666717529297
+        ],
+        "styleNodes": 1
+      },
+      "inputPositiveControl": {
+        "ink": 1090,
+        "missing": 961,
+        "changed": 1021,
+        "height": 42,
+        "inputPremise": {
+          "source": {
+            "family": "\"type-input-family-0794ec6db032ca6d5a29d442da1fff699f2ffe8d67ea5acee10f378da2587da9\"",
+            "weight": "400",
+            "style": "normal",
+            "fontSize": "18.5625px",
+            "lineHeight": "normal"
+          },
+          "reference": {
+            "family": "\"type-input-family-0794ec6db032ca6d5a29d442da1fff699f2ffe8d67ea5acee10f378da2587da9\"",
+            "weight": "400",
+            "style": "normal",
+            "fontSize": "18.5625px",
+            "lineHeight": "normal"
+          },
+          "candidate": {
+            "family": "\"type-input-family-0794ec6db032ca6d5a29d442da1fff699f2ffe8d67ea5acee10f378da2587da9\"",
+            "weight": "400",
+            "style": "normal",
+            "fontSize": "18.5625px",
+            "lineHeight": "normal"
+          },
+          "internalPaint": "unverified: comparison opens outer frame only"
+        }
+      },
+      "buttonPositiveControl": {
+        "ink": 1021,
+        "missing": 863,
+        "changed": 935,
+        "height": 42,
+        "inputPremise": null
+      }
+    },
+    {
+      "name": "webkit",
+      "version": "26.5",
+      "support": {
+        "capHeight": true,
+        "textBox": true
+      },
+      "handoff": {
+        "reference": {
+          "status": "ready",
+          "reference": {
+            "family": "Inter",
+            "context": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15; dpr=1; regular 400; line-height:normal",
+            "lineHeights": {
+              "16": 20,
+              "31": 37,
+              "32": 39,
+              "18.5": 22
+            }
+          },
+          "missingSizes": []
+        },
+        "receiving": {
+          "boldTextWeight": "700",
+          "strongWeight": "700",
+          "headingColor": "rgb(34, 68, 51)"
+        },
+        "missing": {
+          "status": "unverified",
+          "reference": {
+            "family": "Unavailable-Inter-Reference",
+            "context": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15; dpr=1; regular 400; line-height:normal",
+            "lineHeights": {}
+          },
+          "missingSizes": [
+            16,
+            31
+          ],
+          "reason": "The reference font did not load"
+        },
+        "widths": [
+          178.15625,
+          178.15625
+        ],
+        "styleNodes": 1
+      },
+      "inputPositiveControl": {
+        "ink": 1092,
+        "missing": 962,
+        "changed": 1027,
+        "height": 42,
+        "inputPremise": {
+          "source": {
+            "family": "type-input-family-0794ec6db032ca6d5a29d442da1fff699f2ffe8d67ea5acee10f378da2587da9",
+            "weight": "400",
+            "style": "normal",
+            "fontSize": "18.55971px",
+            "lineHeight": "normal"
+          },
+          "reference": {
+            "family": "type-input-family-0794ec6db032ca6d5a29d442da1fff699f2ffe8d67ea5acee10f378da2587da9",
+            "weight": "400",
+            "style": "normal",
+            "fontSize": "18.55971px",
+            "lineHeight": "normal"
+          },
+          "candidate": {
+            "family": "type-input-family-0794ec6db032ca6d5a29d442da1fff699f2ffe8d67ea5acee10f378da2587da9",
+            "weight": "400",
+            "style": "normal",
+            "fontSize": "18.55971px",
+            "lineHeight": "normal"
+          },
+          "internalPaint": "unverified: comparison opens outer frame only"
+        }
+      },
+      "buttonPositiveControl": {
+        "ink": 1028,
+        "missing": 873,
+        "changed": 928,
+        "height": 42,
+        "inputPremise": null
+      }
+    }
+  ],
+  "rows": 468,
+  "paintPairs": 936,
+  "interactions": [
+    {
+      "browser": "chromium",
+      "projectCreate": true,
+      "search": true,
+      "selection": true,
+      "cssExport": true,
+      "journal": true
+    },
+    {
+      "browser": "firefox",
+      "projectCreate": true,
+      "search": true,
+      "selection": true,
+      "cssExport": true,
+      "journal": true
+    },
+    {
+      "browser": "webkit",
+      "projectCreate": true,
+      "search": true,
+      "selection": true,
+      "cssExport": true,
+      "journal": true
+    }
+  ],
+  "failure": null,
+  "limits": [
+    "Control paint compares outer-frame stress at extended profiles/DPR1. Native editor internal paint remains unverified because reference/candidate retain its inner viewport; no universal glyph guarantee.",
+    "Source cap and physical-em probes compare each selected face at the independently predicted apparent size; line height uses deterministic Inter-reference geometry."
+  ]
+}

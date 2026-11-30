@@ -1,0 +1,3518 @@
+{
+  "date": "2026-11-21T22:13:06.559Z",
+  "rows": [
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Inter",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Inter",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Inter",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Work Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Work Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Work Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Josefin Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Josefin Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Josefin Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Source Serif 4",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Source Serif 4",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Source Serif 4",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Source Sans 3",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Source Sans 3",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Source Sans 3",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Rosario",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Rosario",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Rosario",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Crimson Text",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Crimson Text",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Crimson Text",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Crimson Pro",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Crimson Pro",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Crimson Pro",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Montserrat",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Montserrat",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Montserrat",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Arvo",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Arvo",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Arvo",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Alegreya",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Alegreya",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Alegreya",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Alegreya Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Alegreya Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Alegreya Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Playfair Display",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Playfair Display",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Playfair Display",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Fira Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Fira Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Fira Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Quattrocento Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Quattrocento Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Quattrocento Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Libre Baskerville",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Libre Baskerville",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Libre Baskerville",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Raleway",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Raleway",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Raleway",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Lato",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Lato",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Lato",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "PT Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "PT Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "PT Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Oswald",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Oswald",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Oswald",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Merriweather",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Merriweather",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Merriweather",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Merriweather Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Merriweather Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Merriweather Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Source Code Pro",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Source Code Pro",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Source Code Pro",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Instrument Serif",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Instrument Serif",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Instrument Serif",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Instrument Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Instrument Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Instrument Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "DM Serif Display",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "DM Serif Display",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "DM Serif Display",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "DM Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "DM Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "DM Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Fraunces",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Fraunces",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Fraunces",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Epilogue",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Epilogue",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Epilogue",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Plus Jakarta Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Plus Jakarta Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Plus Jakarta Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Space Grotesk",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Space Grotesk",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Space Grotesk",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Space Mono",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Space Mono",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Space Mono",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Newsreader",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Newsreader",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Newsreader",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Figtree",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Figtree",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Figtree",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Bodoni Moda",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Bodoni Moda",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Bodoni Moda",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Outfit",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Outfit",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Outfit",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Manrope",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Manrope",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Manrope",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Atkinson Hyperlegible",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Atkinson Hyperlegible",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Atkinson Hyperlegible",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Literata",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Literata",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "chromium",
+      "version": "157.0.8103.79",
+      "font": "Literata",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Inter",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Inter",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Inter",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Work Sans",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Work Sans",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Work Sans",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Josefin Sans",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Josefin Sans",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Josefin Sans",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Source Serif 4",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Source Serif 4",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Source Serif 4",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Source Sans 3",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Source Sans 3",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Source Sans 3",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Rosario",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Rosario",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Rosario",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Crimson Text",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Crimson Text",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Crimson Text",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Crimson Pro",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Crimson Pro",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Crimson Pro",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Montserrat",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Montserrat",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Montserrat",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Arvo",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Arvo",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Arvo",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Alegreya",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Alegreya",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Alegreya",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Alegreya Sans",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Alegreya Sans",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Alegreya Sans",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Playfair Display",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Playfair Display",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Playfair Display",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Fira Sans",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Fira Sans",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Fira Sans",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Quattrocento Sans",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Quattrocento Sans",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Quattrocento Sans",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Libre Baskerville",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Libre Baskerville",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Libre Baskerville",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Raleway",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Raleway",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Raleway",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Lato",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Lato",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Lato",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "PT Sans",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "PT Sans",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "PT Sans",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Oswald",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Oswald",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Oswald",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Merriweather",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Merriweather",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Merriweather",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Merriweather Sans",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Merriweather Sans",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Merriweather Sans",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Source Code Pro",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Source Code Pro",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Source Code Pro",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Instrument Serif",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Instrument Serif",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Instrument Serif",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Instrument Sans",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Instrument Sans",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Instrument Sans",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "DM Serif Display",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "DM Serif Display",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "DM Serif Display",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "DM Sans",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "DM Sans",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "DM Sans",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Fraunces",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Fraunces",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Fraunces",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Epilogue",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Epilogue",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Epilogue",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Plus Jakarta Sans",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Plus Jakarta Sans",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Plus Jakarta Sans",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Space Grotesk",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Space Grotesk",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Space Grotesk",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Space Mono",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Space Mono",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Space Mono",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Newsreader",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Newsreader",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Newsreader",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Figtree",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Figtree",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Figtree",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Bodoni Moda",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Bodoni Moda",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Bodoni Moda",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Outfit",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Outfit",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Outfit",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Manrope",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Manrope",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Manrope",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Atkinson Hyperlegible",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Atkinson Hyperlegible",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Atkinson Hyperlegible",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Literata",
+      "profile": "compact",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Literata",
+      "profile": "regular",
+      "first": 39.83332824707031,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "font": "Literata",
+      "profile": "extended",
+      "first": 39.81666564941406,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Inter",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Inter",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Inter",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Work Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Work Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Work Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Josefin Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Josefin Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Josefin Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Source Serif 4",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Source Serif 4",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Source Serif 4",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Source Sans 3",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Source Sans 3",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Source Sans 3",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Rosario",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Rosario",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Rosario",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Crimson Text",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Crimson Text",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Crimson Text",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Crimson Pro",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Crimson Pro",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Crimson Pro",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Montserrat",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Montserrat",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Montserrat",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Arvo",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Arvo",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Arvo",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Alegreya",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.968753814697266,
+      "line": 19.999996185302734,
+      "height": 147.9375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Alegreya",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.968753814697266,
+      "line": 19.999996185302734,
+      "height": 147.953125
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Alegreya",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 39.984378814697266,
+      "line": 19.999996185302734,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Alegreya Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Alegreya Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Alegreya Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 39.999996185302734,
+      "line": 20.000003814697266,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Playfair Display",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Playfair Display",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Playfair Display",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Fira Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Fira Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Fira Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Quattrocento Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Quattrocento Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Quattrocento Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Libre Baskerville",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Libre Baskerville",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Libre Baskerville",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Raleway",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Raleway",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Raleway",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Lato",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Lato",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Lato",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 39.999996185302734,
+      "line": 20.000003814697266,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "PT Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "PT Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "PT Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Oswald",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Oswald",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Oswald",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Merriweather",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Merriweather",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Merriweather",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 39.999996185302734,
+      "line": 20.000003814697266,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Merriweather Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Merriweather Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Merriweather Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 39.999996185302734,
+      "line": 20.000003814697266,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Source Code Pro",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Source Code Pro",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Source Code Pro",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Instrument Serif",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Instrument Serif",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Instrument Serif",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Instrument Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Instrument Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Instrument Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "DM Serif Display",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "DM Serif Display",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "DM Serif Display",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "DM Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "DM Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "DM Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Fraunces",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Fraunces",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Fraunces",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Epilogue",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Epilogue",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Epilogue",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Plus Jakarta Sans",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Plus Jakarta Sans",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Plus Jakarta Sans",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Space Grotesk",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Space Grotesk",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Space Grotesk",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Space Mono",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Space Mono",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Space Mono",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Newsreader",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Newsreader",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Newsreader",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Figtree",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Figtree",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Figtree",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Bodoni Moda",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Bodoni Moda",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Bodoni Moda",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Outfit",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Outfit",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Outfit",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Manrope",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Manrope",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Manrope",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Atkinson Hyperlegible",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Atkinson Hyperlegible",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Atkinson Hyperlegible",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Literata",
+      "profile": "compact",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.96875
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Literata",
+      "profile": "regular",
+      "first": 39.8125,
+      "gap": 39.984375,
+      "line": 20,
+      "height": 147.984375
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "font": "Literata",
+      "profile": "extended",
+      "first": 39.828125,
+      "gap": 40,
+      "line": 20,
+      "height": 148
+    }
+  ],
+  "limits": [
+    "39 local demo fonts, three profiles, Inter16/20, explicit Latin lines, DPR1. Reference geometry, not universal glyph paint."
+  ]
+}

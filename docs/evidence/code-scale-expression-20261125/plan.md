@@ -1,0 +1,11 @@
+# Factor the local code-scale denominator
+
+The post-MUI-reduction PostCSS analysis attributes53.6%of remaining native declaration-token bytes to inline-code relationships. In codeSubRatios(), ten properties repeat the exact same four-term activeRatio expression as their denominator. Consider one private unregistered --type-code-scale declaration emitted beside those properties at every original codeSubRatios call boundary, then divide each source ratio by that local property.
+
+This is expression factoring under the existing automatic inline-code size, source/weight/style, nested capture and authored leading laws. No selector, source measurement, helper/public role result, registration, source-owner ratio, font-size activeSize expression, code-block policy, query or scope changes. The new number expression stays on the exact original element; it is not hoisted to an ancestor. Every current call emits its own denominator so source/weight/slant flags resolve locally.
+
+Preservation is the same rendered glyph sizes, leading and relative sub/sup captures at all current checkpoints. A nested custom property is an implementation choice; its spelling, declaration count and formula are not oracle guarantees. Input-only numeric models, real source-shaped text and actual code/block receivers remain authoritative. Independent structural metrics are diagnostics, not proof of safe removal.
+
+Before adoption: inspect dependencies for cycles, current flag/capture boundaries and existing owners; save source; prototype the fixed size fixture; run unchanged affected code/source receiving on before and after with the same seed and budgets. Challenge wrong local scale, stale ancestor scale and lost slant/bold dependency with registered behavioral faults. Preserve runtime/setup errors separately. Independent oracle-review agents follow the slice.
+
+Design grammar check: no semantic model or product state changes; existing laws are reused. Production representation gains a named shared subexpression and removes repeated copies. Alternatives are keeping the inline expression or factoring only same-context rule declarations. Local expression factoring has the smallest dependency/selector surface; no new product approval is required.

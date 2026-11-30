@@ -1,0 +1,19 @@
+# Native inherited-font correction — November 25, 2026
+
+MUI Typography variant=inherit uses the parent face even when rendered as em/i. The adapter's normalization had treated those tags as fresh italics, so it sized a normal selected face with italic metrics. Native inherited source/code slant state now follows the actual parent. Explicit Code/Em mergers retain their italic policy. The chosen static native style slot is an implementation, not an oracle law.
+
+## Behavioral evidence
+
+The new general role/code/leading receiving oracle passes **203/203 checks**: all64 finite histories, three independent law partitions, required reach, five calibrations and fresh same-law determinism. It receives real SSR/CSR MUI, viewport/named queries, source/weight/slant swaps, two code faces, fractional sizes, two profiles, actual Code/Em mergers and authored relative reductions across14checkpoints. The independent model checks157,696glyph advances/source identities and1,792outer line distances. Complete loaded original bytes, specimen coverage, actual Chromium selected resources, neutral shaping and retained live-update/topology premises are validated. CSS selectors, private variables, static slot choice, computed normalized em and byte count are not product verdicts.
+
+Before production changed, the registered gap baseline rejected two of three focused laws on unchanged source:62.015625px actual advance versus63.542311283254904px expected; authored leading passed. A first full candidate retained171passes/32failures because the fixture omitted its intended75%SUB style outside prose. The model/tolerance did not change: existing SUBs now explicitly receive that authored percentage, preserving the plain UI context. The final203check run is separate; it does not rewrite the failed fixture run. Typed helper cleanup/source handoff and all original review findings are retained.
+
+All **five authored wrong implementations** reject through registered source/inline-code laws: original defect, source-only/code-only repairs, forced-normal state and unguarded code mergers. All **five newly generated keys** in the changed exported factory also reject. The factory inventory grows46→51keys; this is not an audit of the entire304-key MUI source or all unchanged callees. An empty-replacement refusal and a zero-selected-mutant command are retained without kill credit. Actual accepted runs are authored-gaps-received and new-key-gaps.
+
+Existing full shared recipe/spacing/paragraph receiving passes275/275; package entries35/35; root type check and targeted ESLint pass. Raw receiver strict TypeScript passes. Package, standalone DevTools and demo are rebuilt. All63 frozen study files remain unchanged. Every fixed scalar/three-snapshot CSS benchmark hash is unchanged (the fixed fixture has no inherit nodes). That comparison is a diagnostic, not a size law. The50×targets remain unmet; compatibility remains unresolved.
+
+## Review and limits
+
+Independent model/table/logarithmic controls reconstruct all planned outputs; a second closing reviewer checks final source and evidence. See the readable reviews and exact manifest. Raw reports, commands, source snapshots, healthy/faulty receiving, acquisition failures and control data are compressed in raw-evidence.tar.gz. Local ledgers and feedback remain outside the archive. Source is uncommitted atop f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856; exact dirty-source hashes bind the evidence.
+
+This is bounded Chromium/macOS role/source/leading evidence. Non-CDP resource selection stays unverified. It does not certify fallback/loading, native editable clipping, arbitrary raw CSS/descendants, every component, Safari/Firefox/Windows/Linux receiving or universal pixel rounding. Raw same-element sx sizing remains a separate active repair. No package was published for this slice.

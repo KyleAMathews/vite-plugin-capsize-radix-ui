@@ -1,0 +1,22 @@
+{
+  "code": {
+    "passedBefore": 626,
+    "passedProjected": 626,
+    "sameTestNamesAndStatuses": true
+  },
+  "native": {
+    "passedBefore": 1185,
+    "passedProjected": 1185,
+    "sameTestNamesAndStatuses": true
+  },
+  "consumers": {
+    "passedBefore": 245,
+    "passedProjected": 245,
+    "sameTestNamesAndStatuses": true
+  },
+  "facade": {
+    "passedBefore": 267,
+    "passedProjected": 267,
+    "sameTestNamesAndStatuses": true
+  }
+}

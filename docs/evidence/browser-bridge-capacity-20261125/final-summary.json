@@ -1,0 +1,134 @@
+{
+  "sourceHashes": {
+    "oracles/browser-source-bridge.mjs": "ed0393f7088ee8e7ce125719688618d2fb0b7d0b3cfa45bb261ac272787610d6",
+    "oracles/browser-source-bridge.d.mts": "a87a3debb3585b36ce2463e7610b1cafe1731043528eb378d130d85e6de79c16",
+    "oracles/browser-source-bridge.oracle.test.ts": "acc4c6f5d7db6f95352d3c18e50fd1c321bc5978ac471518abf24471093eb087",
+    "oracles/browser-source-bridge.vitest.config.ts": "5e77ee0e3df899c602edcac62bd134c24b35ac5731ff93a58c73fea9f12bf82a",
+    "oracles/native-sx-driver.ts": "8a6c68cefc3d9a5310e81d230a3130a9182ba67e540e5ee01a9805510388bfb0",
+    "oracles/native-sx-fixture.tsx": "a8c18694c5b944e8479c4442c6ca24881ef2acf58ae06f91c87246094bf4e410",
+    "oracles/native-sx.oracle.test.ts": "694dd2e73c1a05acf3ffc0a19b23a79b7ab6f31cbf2d427f98b6f3a92771cadc"
+  },
+  "modelsAndHistories": {
+    "native-sx-plan.ts": {
+      "current": "48d6796feec1fbfa0b7bc6b0554dfe73118b2efbf91618d5017dfe65055795dd",
+      "adopted": "48d6796feec1fbfa0b7bc6b0554dfe73118b2efbf91618d5017dfe65055795dd"
+    },
+    "native-sx-model.ts": {
+      "current": "2107994966ac29c61c8ac97c7da9f0494ebb4c628bdd7d432ba423df5132c517",
+      "adopted": "2107994966ac29c61c8ac97c7da9f0494ebb4c628bdd7d432ba423df5132c517"
+    }
+  },
+  "productionUnchangedInFinalRuns": true,
+  "muiSha256": "a6e54c28038222590fcf202a661dbc187f3a9906d09fa9ed238ed6472274bcb3",
+  "native": {
+    "ok": true,
+    "frames": 19,
+    "errors": {
+      "acquisition": [],
+      "product": [],
+      "sensing": [],
+      "cleanup": []
+    },
+    "allPageClientServerErrorsEmpty": true,
+    "factories": [
+      [
+        0,
+        {
+          "revision": 0,
+          "constructed": true,
+          "calls": [
+            "Typography",
+            "createMuiThemeOptions",
+            "createTheme"
+          ]
+        }
+      ],
+      [
+        14,
+        {
+          "revision": 1,
+          "constructed": true,
+          "calls": [
+            "Typography",
+            "createMuiThemeOptions",
+            "createTheme"
+          ]
+        }
+      ]
+    ],
+    "requests": {
+      "count": 294530,
+      "bytes": 11412074,
+      "largest": 167278,
+      "overflow": 0,
+      "dispatched": 294530,
+      "ended": 294530
+    },
+    "callCount": 294530,
+    "sourceInstrumented": [
+      "/Users/kyle.mathews/programs/typography-next/src/typography/mui.ts"
+    ]
+  },
+  "lowCap": {
+    "ok": false,
+    "frames": 0,
+    "stage": "acquisition",
+    "budget": 65536,
+    "lastRequest": {
+      "bytes": 167278,
+      "overflow": true,
+      "dispatched": false,
+      "ended": true,
+      "chunkCount": 4,
+      "chunkBytes": [
+        16384,
+        65536,
+        65536,
+        19822
+      ]
+    },
+    "serverErrors": [
+      "RangeError: Oracle bridge request exceeds maxRequestBytes (65536)"
+    ],
+    "clientErrors": [
+      {
+        "method": "v",
+        "name": "RangeError",
+        "message": "Oracle bridge request exceeds maxRequestBytes (65536)"
+      }
+    ]
+  },
+  "http": {
+    "numPassedTests": 43,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "authoredTransportFault": {
+    "id": "authored:truncate-string",
+    "authored": true,
+    "authoredId": "truncate-string",
+    "source": "oracles/browser-source-bridge.mjs",
+    "key": "oracles/browser-source-bridge.mjs#authored:truncate-string",
+    "operator": "authored",
+    "function": "encode",
+    "intent": "Silently remove one character from a runtime-returned string while retaining a valid wire envelope; the exact primitive transport law must reject it.",
+    "author": "native sx transport repair; self-generated after checker inspection",
+    "original": "    if (kind === `boolean` || kind === `string`) return [kind, value]\n    if (kind === `number`)",
+    "replacement": "    if (kind === `boolean` || kind === `string`) return [kind, kind === `string` ? value.slice(1) : value]\n    if (kind === `number`)",
+    "line": 92,
+    "outcome": "killed",
+    "by": [
+      "browser-bridge-bounded-request > {\"budget\":65536,\"explicit\":false,\"kind\":\"ascii\",\"delta\":-1}"
+    ],
+    "laws": [
+      "bounded primitive receiving"
+    ],
+    "randomAlso": false,
+    "seconds": 0.02221199999999999
+  },
+  "validation": {
+    "strictTypeScript": "pnpm exec tsc --project /Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-oracle-slice/bridge-transport-repair/tsconfig.json; exit0",
+    "eslint": "Targeted repository ESLint over changed executable harness/oracle files; exit0"
+  },
+  "openGap": "open-browser-codec-gap.json; browser encoder undefined remains pending; no MUI kill credited."
+}

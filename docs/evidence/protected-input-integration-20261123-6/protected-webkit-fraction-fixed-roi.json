@@ -1,0 +1,34 @@
+{
+  "fixedRectangle": {
+    "left": 8,
+    "right": 51,
+    "top": 19,
+    "bottom": 37
+  },
+  "results": [
+    {
+      "name": "original",
+      "actual": 135.54509803921576,
+      "reference": 135.521568627451,
+      "ratio": 1.0001736211586323,
+      "L1": 10.141176470588235,
+      "changed": 49
+    },
+    {
+      "name": "positive-layout-unit",
+      "actual": 135.54509803921576,
+      "reference": 135.54509803921576,
+      "ratio": 1,
+      "L1": 0,
+      "changed": 0
+    },
+    {
+      "name": "original-native",
+      "actual": 134.90980392156868,
+      "reference": 135.521568627451,
+      "ratio": 0.9954858498755719,
+      "L1": 10.776470588235291,
+      "changed": 52
+    }
+  ]
+}

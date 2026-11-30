@@ -1,0 +1,23 @@
+[
+  {
+    "original": "replay-diagnosis/full165-raw-observations.jsonl",
+    "originalBytes": 132723440,
+    "originalSha256": "3e38d622e55f759cec6c495cecbc5ba2ffdc1254bb2345c1eca0ae9083a3f1fe",
+    "archived": "replay-diagnosis/full165-raw-observations.jsonl.gz",
+    "archivedSha256": "3351bb94f5353ffa4ca48cb4cbc47557b83a1164adb752903358ade0ddd5c34b"
+  },
+  {
+    "original": "replay-diagnosis/raw-observations.jsonl",
+    "originalBytes": 1633817,
+    "originalSha256": "5ff96e69e8642a2910c1ec763ac0770aee00c2d93d335f746a5fc49a4b4a274c",
+    "archived": "replay-diagnosis/raw-observations.jsonl.gz",
+    "archivedSha256": "4da5a8adccb4fc69c884c93abab647bad6091355ec469a89afb84beec546b2eb"
+  },
+  {
+    "original": "replay-diagnosis/generated-raw-observations.jsonl",
+    "originalBytes": 11663223,
+    "originalSha256": "55efd28e7d085f555ba61ae9809722c9a3a5f68a096189effa733d2eac92d2b2",
+    "archived": "replay-diagnosis/generated-raw-observations.jsonl.gz",
+    "archivedSha256": "fee2d9206876f3a7751e63789bee34a4d43f7293b7fc1d05937e95d25d498776"
+  }
+]

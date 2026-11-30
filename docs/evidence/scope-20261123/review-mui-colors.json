@@ -1,0 +1,38 @@
+[
+  {
+    "input": "(default)",
+    "expected": "inherit",
+    "status": "rendered",
+    "hasButton": true,
+    "palettePrimary": "rgba(0, 0, 0, 0.87)",
+    "paperColor": "inherit",
+    "htmlLength": 36545
+  },
+  {
+    "input": "inherit",
+    "expected": "inherit",
+    "status": "rendered",
+    "hasButton": true,
+    "palettePrimary": "rgba(0, 0, 0, 0.87)",
+    "paperColor": "inherit",
+    "htmlLength": 36545
+  },
+  {
+    "input": "var(--app-body-color, rgb(31, 40, 60))",
+    "expected": "var(--app-body-color, rgb(31, 40, 60))",
+    "status": "rendered",
+    "hasButton": true,
+    "palettePrimary": "rgba(0, 0, 0, 0.87)",
+    "paperColor": "var(--app-body-color, rgb(31, 40, 60))",
+    "htmlLength": 36672
+  },
+  {
+    "input": "rgb(31, 40, 60)",
+    "expected": "rgb(31, 40, 60)",
+    "status": "rendered",
+    "hasButton": true,
+    "palettePrimary": "rgba(0, 0, 0, 0.87)",
+    "paperColor": "rgb(31, 40, 60)",
+    "htmlLength": 36600
+  }
+]

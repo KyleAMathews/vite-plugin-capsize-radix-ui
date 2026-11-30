@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-29",
+  "scope": "Opt-in experimental Node helpers; CSS normalization remains default",
+  "canonical": {
+    "asset": {
+      "passed": 628,
+      "failed": 0
+    },
+    "family": {
+      "passed": 80,
+      "failed": 0
+    },
+    "codec": {
+      "passed": 20,
+      "failed": 0
+    }
+  },
+  "packageBuild": "pass",
+  "standaloneDevtoolsBuild": "pass",
+  "demoBuild": "pass",
+  "targetedLint": "pass",
+  "types": "pass",
+  "consumer": {
+    "result": "pass",
+    "strictESMCJSTypes": "pass",
+    "dependencyTree": "reused installed dependencies; fresh install unavailable (npm503)"
+  },
+  "platformAssets": "same three exact hashes as prior five-browser receiving",
+  "knownLimits": [
+    "Codec selected-fault run8/9kills, final verification-decode bypass timing-observation gap remains.",
+    "Independent codec review provisional; worker stopped with automated content flag after saved source20check receiving review. No rerun of flagged campaign.",
+    "Earlier broader asset automatic campaign and remaining gaps are not closed; no full font-validator or full changed-function audit certificate.",
+    "Family historical81fault run predates codec repair; repaired dependency has80fresh family checks and separate valid-font receiving.",
+    "No stable-browser, native-input paint, fallback, Windows or actual Safari certificate.",
+    "General low-level helper returns a private CSS alias; preserving authored theme/DevTools labels transparently needs follow-up binding.",
+    "No new version published."
+  ]
+}

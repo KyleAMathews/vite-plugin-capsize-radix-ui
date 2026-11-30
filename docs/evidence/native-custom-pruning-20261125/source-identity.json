@@ -1,0 +1,18 @@
+{
+  "head": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "uncommitted working tree; exact hashes identify reviewed content",
+  "sources": {
+    "src/typography/mui-role-invariants.ts": "35d3e972511251dcf9bc3d5327743664305aab0e51f4b82e3d42371e8b1bcfff",
+    "src/typography/mui.ts": "8b1a5464c7e45da9fb5bfaf8fdfb1735426d0d28d2e1932615b7eba5fe3cb1a8",
+    "src/typography/responsive.ts": "19fbe9d33dd0baa95e0c0927b3eb6e7b628dd810db025183eeecce051ffb91d1",
+    "src/typography/code-styles.ts": "989d58a25f0fb2dcdb88560d769f4639a5c4ac393db05e67dab8d32d78e5d24a",
+    "src/typography/prose-styles.ts": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0",
+    "oracles/responsive-code-model.ts": "add0a7800d5c1c23c13ae560bcde961c4ad50b9cbece94133fea5b80d0eb3da1",
+    "oracles/responsive-code-receiver.ts": "d29c22a73c63adca48ccd012075545d21c9d28e32cfdd61b580dcef05bc4b2fc",
+    "oracles/responsive-code.oracle.test.ts": "a85b732fc9878c41db90a1579681e22823b697c6c166558bc34c27405c0209b7",
+    "oracles/responsive-code.vitest.config.ts": "5b47ce8d84b569770098680e9b0f6c68e30411b664ff3fb635e7ad492b2e5622",
+    "oracles/responsive-code.tsconfig.json": "2d1bfc94d1810b2f5e27a47075200f336c98fce35ad25245974855e337e35115",
+    "oracles/native-custom-pruning-gaps.vitest.config.ts": "6d5284750765f8c842ae65e371e283cae7bd39cd134ae003b60cb7844ffdb035",
+    "oracles/mutants/native-custom-pruning/faults.json": "1c6b76f72b87df9cd68796b8ece8b00dfa9ae02e83c4c45a44f57e27142ef90d"
+  }
+}

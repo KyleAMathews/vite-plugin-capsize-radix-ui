@@ -1,0 +1,1200 @@
+{
+  "schema": 1,
+  "recordScope": "Bounded local evidence, not a release or full OS/browser certification. Local append-only review ledgers are excluded; original full reviews are included.",
+  "archive": {
+    "file": "records.tar.gz",
+    "bytes": 536817,
+    "sha256": "1b7bdc404bb8c49bf6a15d814d07fb7b26bc9186a7f1cd68a2f2f8db4a6e5ca4"
+  },
+  "files": [
+    {
+      "path": "fonts/assets/inter-400-normal.woff2",
+      "bytes": 23664,
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    {
+      "path": "fonts/assets/playfair-display-400-normal.woff2",
+      "bytes": 21856,
+      "sha256": "1fe9ad5d8b2ebd8ecb8fbd05bed1e3fdfa52dae3f1a04e1c219918442fe9394d"
+    },
+    {
+      "path": "fonts/assets/work-sans-400-normal.woff2",
+      "bytes": 19900,
+      "sha256": "418b06936717d2e9b6c7a1fb61acb7e2f40030be4b230452f96505230e7b6b41"
+    },
+    {
+      "path": "fonts/licenses/inter.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "fonts/licenses/playfair-display.txt",
+      "bytes": 4630,
+      "sha256": "c052aafd2a71e90bcee6e69f475029d430a10d548c08ffcae350171f0e9668b1"
+    },
+    {
+      "path": "fonts/licenses/work-sans.txt",
+      "bytes": 4515,
+      "sha256": "e7c426573d51f3d2e5e92254878c862344ffa0b9272f79a880f9f99010f002c7"
+    },
+    {
+      "path": "frozen-study-check.json",
+      "bytes": 62,
+      "sha256": "f29b498dc7d46fe69c32c98551e5967ce22a5ae91a19e00c90cce7b91f111e58"
+    },
+    {
+      "path": "records/lifecycle-neighbors/contract-questions.md",
+      "bytes": 2481,
+      "sha256": "0351a7af842f58ae020a0cc7af4c9257275177d6592cfa79d6cc4fb859bb1a1e"
+    },
+    {
+      "path": "records/lifecycle-neighbors/lifecycle-neighbors-probe.cjs",
+      "bytes": 11851,
+      "sha256": "1cab8f243e5d381dd930b7689288779b4a17581a8cb3574a47871c9bfafe1dde"
+    },
+    {
+      "path": "records/lifecycle-neighbors/lifecycle-neighbors.md",
+      "bytes": 8960,
+      "sha256": "03f559b4336f287c1bc1e9a5d2c9dd76a444aa5848213e48d5d27d6c8108b102"
+    },
+    {
+      "path": "records/lifecycle-neighbors/native-inputs-received.ts",
+      "bytes": 15073,
+      "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+    },
+    {
+      "path": "records/lifecycle-neighbors/native-inputs.bundle.js",
+      "bytes": 15059,
+      "sha256": "2d75fc12eb9ae1cac883a3f2f589a01a78c0c3c2fab22c20c59fc6e5edc3f8de"
+    },
+    {
+      "path": "records/lifecycle-neighbors/playfair-display-idle-loaded-add-automatic-after-transition.png",
+      "bytes": 15145,
+      "sha256": "78bca46a9f5b0d3b657d7e8979cb26e505e09daa3fb81afba747d1dd79592677"
+    },
+    {
+      "path": "records/lifecycle-neighbors/playfair-display-idle-loaded-add-fresh-after-transition.png",
+      "bytes": 15138,
+      "sha256": "2e7711e7da97bd45f1003e01f04834fa233d0fdc3967579839a3b817d8a7f702"
+    },
+    {
+      "path": "records/lifecycle-neighbors/playfair-display-idle-loaded-add.json",
+      "bytes": 13377,
+      "sha256": "92c6ad81e9de1105884b84933415d533f3565a1adc5c65e5916f80c58c81a369"
+    },
+    {
+      "path": "records/lifecycle-neighbors/playfair-display-selected-failure-automatic-after-transition.png",
+      "bytes": 15376,
+      "sha256": "e4c99b029edc8089db134871a52183b6f70249815c8c00b6d9888c341b2d53c3"
+    },
+    {
+      "path": "records/lifecycle-neighbors/playfair-display-selected-failure-fresh-after-transition.png",
+      "bytes": 15369,
+      "sha256": "a62b650c028f543514c2817f030deb7810b802128d388727c369388ee5fc484d"
+    },
+    {
+      "path": "records/lifecycle-neighbors/playfair-display-selected-failure.json",
+      "bytes": 12037,
+      "sha256": "e69cbbead3021a1e5c5297222d217a6a6dbb192a3169389cc3ea332b6f49c7d0"
+    },
+    {
+      "path": "records/lifecycle-neighbors/review-fallback-checks.json",
+      "bytes": 11748,
+      "sha256": "586ccc104ebaf78ba247f2ab77c3cdd4e0347500b9d21b8b4d54b7735fc5b024"
+    },
+    {
+      "path": "records/lifecycle-neighbors/review-fallback-hashes.json",
+      "bytes": 1308,
+      "sha256": "cd8a5ccb1127076b499957121551f45c8092c0d16a709b3ed6c19785a4832750"
+    },
+    {
+      "path": "records/lifecycle-neighbors/review-fallback-inspection.cjs",
+      "bytes": 3013,
+      "sha256": "7a22e217f8b55db8f39c8d0c54df9ed94c6ed680ed3955176b7b6f995807916d"
+    },
+    {
+      "path": "records/lifecycle-neighbors/review-fallback.md",
+      "bytes": 10173,
+      "sha256": "39b76616058672cfe8a35b608453a2cacd2561e63115f97725e7ae28f5403f82"
+    },
+    {
+      "path": "records/lifecycle-neighbors/run.log",
+      "bytes": 4552,
+      "sha256": "2c42be8569cf99ff58411140db6c1bfe728bd8fa593cfad06646eedfe538ee55"
+    },
+    {
+      "path": "records/lifecycle-neighbors/summary.json",
+      "bytes": 4551,
+      "sha256": "ba2a18b8f8d5af5d9053701ae247fe405b01bcd7ae4723006791cc09e34ea8a6"
+    },
+    {
+      "path": "records/lifecycle-neighbors/work-sans-idle-loaded-add-automatic-after-transition.png",
+      "bytes": 15042,
+      "sha256": "47604adc1e085a62dad58b70ca635dd08dd5f9cb630f1d03608163b9cc710be9"
+    },
+    {
+      "path": "records/lifecycle-neighbors/work-sans-idle-loaded-add-fresh-after-transition.png",
+      "bytes": 15035,
+      "sha256": "e820b5a4d8842a403370171bb1e9e4dd6de6a75edd560199d3148db6aa520d0f"
+    },
+    {
+      "path": "records/lifecycle-neighbors/work-sans-idle-loaded-add.json",
+      "bytes": 13237,
+      "sha256": "749f2cc184a601e2e234634d62969eed24a83e60555fa95d95a8389c5732f332"
+    },
+    {
+      "path": "records/lifecycle-neighbors/work-sans-selected-failure-automatic-after-transition.png",
+      "bytes": 15376,
+      "sha256": "e4c99b029edc8089db134871a52183b6f70249815c8c00b6d9888c341b2d53c3"
+    },
+    {
+      "path": "records/lifecycle-neighbors/work-sans-selected-failure-fresh-after-transition.png",
+      "bytes": 15369,
+      "sha256": "a62b650c028f543514c2817f030deb7810b802128d388727c369388ee5fc484d"
+    },
+    {
+      "path": "records/lifecycle-neighbors/work-sans-selected-failure.json",
+      "bytes": 11995,
+      "sha256": "4ac412e00b6c8b9f8154cf6e7bdb1f83d20644a40d8445f493c8e9d3d376a439"
+    },
+    {
+      "path": "records/partial-font-refresh/both-held.png",
+      "bytes": 38033,
+      "sha256": "581cfd1bc1dafc139391385b2b2bf3385597e219b977a2ac302b6d1e7a641818"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-oracle-source/partial-font-refresh-driver.ts",
+      "bytes": 13156,
+      "sha256": "1023f1d12e76d6b7cae6a1b38028bdfe842891b954d5fceb860d73746b460d0e"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-oracle-source/partial-font-refresh-model.ts",
+      "bytes": 769,
+      "sha256": "7c790ac07b6ea6195617f04522325a73b8812e1a42a484859fabf458ab8a780b"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-oracle-source/partial-font-refresh.oracle.test.ts",
+      "bytes": 11618,
+      "sha256": "63c6c1ca5f8a15cfdc76e9b7ea02b92079aae5c096707e4ac8421cc7796710e7"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-oracle-source/partial-font-refresh.tsconfig.json",
+      "bytes": 151,
+      "sha256": "aa704219bd2d7317db526511f979707b676a9cb0a1d9af4c85458b684ee920fe"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-oracle-source/partial-font-refresh.vitest.config.ts",
+      "bytes": 286,
+      "sha256": "28784e817b28a85cb90125d92bbf70508dcb445f9aaa2e9466f37f349462651f"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-red.md",
+      "bytes": 8578,
+      "sha256": "e77873ecb0bf929b35f20a558949a72032b58d9bfc956ac8a9b280484fe7115a"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-red/playfair-display-selected-first-false.json",
+      "bytes": 6321,
+      "sha256": "e2a72085cbfc15ecfd94b89d687b00bc41e463b06770399161d4dd2a8af7b09a"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-red/playfair-display-selected-first-true.json",
+      "bytes": 7988,
+      "sha256": "4b36c1a3556c209d620177ace327fb83ba329ccfabd20999a071ed478c629f33"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-red/playfair-display-unrelated-fails-false.json",
+      "bytes": 6371,
+      "sha256": "fbdf63d9524d92917824246f731a5bbdd405cf79a597d54a8df7447d46e0d65e"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-red/playfair-display-unrelated-first-false.json",
+      "bytes": 6279,
+      "sha256": "eb870d76979d66fde46a3dae770afbabda149d7d2c9a79d3fe911b87d851de4e"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-red/work-sans-selected-first-false.json",
+      "bytes": 6245,
+      "sha256": "24a1b7bba64359ddcc6f7a8e24bb02292c9a5045255c9e6c81eb33941eb1e99b"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-red/work-sans-selected-first-true.json",
+      "bytes": 7912,
+      "sha256": "064f35d5a7403cf0b01fdc30c4db3a56e88e4bae09b674b0ad258092bc4e1c70"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-red/work-sans-unrelated-fails-false.json",
+      "bytes": 6283,
+      "sha256": "19182df9a12f26e7fba31fad536196711fa09eb44601301aa99c31cbc41f4f0a"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-red/work-sans-unrelated-first-false.json",
+      "bytes": 6191,
+      "sha256": "a2a8c7ae40e07cf3572a440105103e6cae44552eef1b3fc55bb0785e45dca9b9"
+    },
+    {
+      "path": "records/partial-font-refresh/canonical-source-hashes.json",
+      "bytes": 1567,
+      "sha256": "7777f7661c27894b11011dde4574a78277d429a040df4c22e228bbd1b0af36ce"
+    },
+    {
+      "path": "records/partial-font-refresh/chromium-decorated-input.json",
+      "bytes": 39100,
+      "sha256": "93b0a0110cf9625fd3495546c2495c0e282c92aa26867b62a1441d242d61e482"
+    },
+    {
+      "path": "records/partial-font-refresh/chromium-decorated-input.log",
+      "bytes": 6570,
+      "sha256": "4885cde04446c9ee2a37258c3d507d58303980b60aa7785eab03444a9e4abb17"
+    },
+    {
+      "path": "records/partial-font-refresh/chromium-input-frame.json",
+      "bytes": 14641,
+      "sha256": "b09616894a8bfec28bb07a1339d3e2a68a785be02816b8d768f25e7fd8881c5f"
+    },
+    {
+      "path": "records/partial-font-refresh/chromium-input-frame.log",
+      "bytes": 2412,
+      "sha256": "d180e0e1bac6499bbbc83be80a1d7fae9f2ac460c5c51197057b7606e29a7cae"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-green.log",
+      "bytes": 497,
+      "sha256": "2b4860ede8884ee459164d364712e928e89bdc423051f11f9f2fb1b3e1e3484c"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-green/playfair-display-selected-first-false-attach-during.json",
+      "bytes": 7118,
+      "sha256": "304612757864fd12b333cd4b27a2ac73689a648b44bf6b12d986a4b2b3b3ab64"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-green/playfair-display-selected-first-false-late-added.json",
+      "bytes": 7232,
+      "sha256": "0ed8a5a73fd1ad7d2bdb7eebed4c3cd1b502b478ce475e401ada138b49ba7b4e"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-green/playfair-display-selected-first-false.json",
+      "bytes": 6909,
+      "sha256": "06b2aecbb579f650aa82e015d43e514c9f5478ba4ed6a9fc02b91d74058c467d"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-green/playfair-display-selected-first-true.json",
+      "bytes": 8564,
+      "sha256": "29b19d0b63c96e57deb0f911928815e45a066d43da6bc6b4d5b810343ef70ee9"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-green/playfair-display-unrelated-fails-false.json",
+      "bytes": 6947,
+      "sha256": "a70b0559827ac0c5fe72241066274f8035e5639d9b4d4607ca1ef4ceb2009680"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-green/playfair-display-unrelated-first-false.json",
+      "bytes": 6855,
+      "sha256": "cfd1f94f28e14e309deda0d43cf30be0e3b205c2d9636c197631c5d27c0c3ee3"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-green/work-sans-selected-first-false-attach-during.json",
+      "bytes": 7030,
+      "sha256": "e5977ffce1c47c8c26d8f25b3abbebb027471756e4cd927590e91da6cd6d0c52"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-green/work-sans-selected-first-false-late-added.json",
+      "bytes": 7144,
+      "sha256": "d74581d3f0eb860e8503937cd0ba41c29de9650a5959b96046875a8a30585299"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-green/work-sans-selected-first-false.json",
+      "bytes": 6821,
+      "sha256": "b098f358541fac26362336607142d738409cff863505e876c127b80dab7abd80"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-green/work-sans-selected-first-true.json",
+      "bytes": 8488,
+      "sha256": "78d846d981e06a9fcda5dfe49d222f9b76d8f87996bc2f8eb5cf8a6a8cd795f0"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-green/work-sans-unrelated-fails-false.json",
+      "bytes": 6859,
+      "sha256": "1ae0ea106b93296433e8f13118b4864f993645505c5c5508277c7c015f891737"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-green/work-sans-unrelated-first-false.json",
+      "bytes": 6767,
+      "sha256": "34ece3068085af831bfb3664a2d5296243459a9c3cab15150dca09a56ed36c62"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-pure.cjs",
+      "bytes": 4232,
+      "sha256": "5b1727608259c527fc39bbf0eb467e143c6682ce8fbfa8f51932d48f9080f875"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-pure.json",
+      "bytes": 60700,
+      "sha256": "1b342c6b2fee7752d51d462f250d681001833a194fc81d1a0bc65f62b8eecf96"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-green.log",
+      "bytes": 497,
+      "sha256": "bfe9c2490d3e261eb99f62dfee14d954eed21107239428bec87cdfa6b65e8645"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-green/playfair-display-selected-first-false-attach-during.json",
+      "bytes": 7118,
+      "sha256": "304612757864fd12b333cd4b27a2ac73689a648b44bf6b12d986a4b2b3b3ab64"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-green/playfair-display-selected-first-false-late-added.json",
+      "bytes": 7232,
+      "sha256": "0ed8a5a73fd1ad7d2bdb7eebed4c3cd1b502b478ce475e401ada138b49ba7b4e"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-green/playfair-display-selected-first-false.json",
+      "bytes": 6909,
+      "sha256": "06b2aecbb579f650aa82e015d43e514c9f5478ba4ed6a9fc02b91d74058c467d"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-green/playfair-display-selected-first-true.json",
+      "bytes": 8564,
+      "sha256": "29b19d0b63c96e57deb0f911928815e45a066d43da6bc6b4d5b810343ef70ee9"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-green/playfair-display-unrelated-fails-false.json",
+      "bytes": 6947,
+      "sha256": "a70b0559827ac0c5fe72241066274f8035e5639d9b4d4607ca1ef4ceb2009680"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-green/playfair-display-unrelated-first-false.json",
+      "bytes": 6855,
+      "sha256": "cfd1f94f28e14e309deda0d43cf30be0e3b205c2d9636c197631c5d27c0c3ee3"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-green/work-sans-selected-first-false-attach-during.json",
+      "bytes": 7030,
+      "sha256": "e5977ffce1c47c8c26d8f25b3abbebb027471756e4cd927590e91da6cd6d0c52"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-green/work-sans-selected-first-false-late-added.json",
+      "bytes": 7144,
+      "sha256": "d74581d3f0eb860e8503937cd0ba41c29de9650a5959b96046875a8a30585299"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-green/work-sans-selected-first-false.json",
+      "bytes": 6821,
+      "sha256": "b098f358541fac26362336607142d738409cff863505e876c127b80dab7abd80"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-green/work-sans-selected-first-true.json",
+      "bytes": 8488,
+      "sha256": "78d846d981e06a9fcda5dfe49d222f9b76d8f87996bc2f8eb5cf8a6a8cd795f0"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-green/work-sans-unrelated-fails-false.json",
+      "bytes": 6859,
+      "sha256": "1ae0ea106b93296433e8f13118b4864f993645505c5c5508277c7c015f891737"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-green/work-sans-unrelated-first-false.json",
+      "bytes": 6767,
+      "sha256": "34ece3068085af831bfb3664a2d5296243459a9c3cab15150dca09a56ed36c62"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-pure.cjs",
+      "bytes": 4480,
+      "sha256": "dd4e834248471bc6a4a19936c6618a7441b2500984bd5cf7da0d3f9257d11538"
+    },
+    {
+      "path": "records/partial-font-refresh/enforcement-v2-pure.json",
+      "bytes": 60700,
+      "sha256": "9aa9a7971a0861f188744c1a152b17cc5fa548e4b258c6b1e5cd2a1fdcfab6b2"
+    },
+    {
+      "path": "records/partial-font-refresh/expanded-green.log",
+      "bytes": 497,
+      "sha256": "f8eb8e22d566652665287cf070e35a5f3d2608ac2d6dede639083cfaca0269d3"
+    },
+    {
+      "path": "records/partial-font-refresh/expanded-green/playfair-display-selected-first-false-attach-during.json",
+      "bytes": 7118,
+      "sha256": "304612757864fd12b333cd4b27a2ac73689a648b44bf6b12d986a4b2b3b3ab64"
+    },
+    {
+      "path": "records/partial-font-refresh/expanded-green/playfair-display-selected-first-false-late-added.json",
+      "bytes": 7232,
+      "sha256": "0ed8a5a73fd1ad7d2bdb7eebed4c3cd1b502b478ce475e401ada138b49ba7b4e"
+    },
+    {
+      "path": "records/partial-font-refresh/expanded-green/playfair-display-selected-first-false.json",
+      "bytes": 6909,
+      "sha256": "06b2aecbb579f650aa82e015d43e514c9f5478ba4ed6a9fc02b91d74058c467d"
+    },
+    {
+      "path": "records/partial-font-refresh/expanded-green/playfair-display-selected-first-true.json",
+      "bytes": 8564,
+      "sha256": "29b19d0b63c96e57deb0f911928815e45a066d43da6bc6b4d5b810343ef70ee9"
+    },
+    {
+      "path": "records/partial-font-refresh/expanded-green/playfair-display-unrelated-fails-false.json",
+      "bytes": 6947,
+      "sha256": "a70b0559827ac0c5fe72241066274f8035e5639d9b4d4607ca1ef4ceb2009680"
+    },
+    {
+      "path": "records/partial-font-refresh/expanded-green/playfair-display-unrelated-first-false.json",
+      "bytes": 6855,
+      "sha256": "cfd1f94f28e14e309deda0d43cf30be0e3b205c2d9636c197631c5d27c0c3ee3"
+    },
+    {
+      "path": "records/partial-font-refresh/expanded-green/work-sans-selected-first-false-attach-during.json",
+      "bytes": 7030,
+      "sha256": "e5977ffce1c47c8c26d8f25b3abbebb027471756e4cd927590e91da6cd6d0c52"
+    },
+    {
+      "path": "records/partial-font-refresh/expanded-green/work-sans-selected-first-false-late-added.json",
+      "bytes": 7144,
+      "sha256": "d74581d3f0eb860e8503937cd0ba41c29de9650a5959b96046875a8a30585299"
+    },
+    {
+      "path": "records/partial-font-refresh/expanded-green/work-sans-selected-first-false.json",
+      "bytes": 6821,
+      "sha256": "b098f358541fac26362336607142d738409cff863505e876c127b80dab7abd80"
+    },
+    {
+      "path": "records/partial-font-refresh/expanded-green/work-sans-selected-first-true.json",
+      "bytes": 8488,
+      "sha256": "78d846d981e06a9fcda5dfe49d222f9b76d8f87996bc2f8eb5cf8a6a8cd795f0"
+    },
+    {
+      "path": "records/partial-font-refresh/expanded-green/work-sans-unrelated-fails-false.json",
+      "bytes": 6859,
+      "sha256": "1ae0ea106b93296433e8f13118b4864f993645505c5c5508277c7c015f891737"
+    },
+    {
+      "path": "records/partial-font-refresh/expanded-green/work-sans-unrelated-first-false.json",
+      "bytes": 6767,
+      "sha256": "34ece3068085af831bfb3664a2d5296243459a9c3cab15150dca09a56ed36c62"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors.cjs",
+      "bytes": 3789,
+      "sha256": "85a1c56bc56a315a611f6b4a744fbc0041fde71fa6cc27e12055a7ee58ca5a38"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors.log",
+      "bytes": 623,
+      "sha256": "b8c9d51c5de6af6de7cf912f7df1fcb6a2cccb1be33d3514ae4ef62a6521cca9"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors/chromium-decorated-input.json",
+      "bytes": 39086,
+      "sha256": "0b956e3a42c4755abe0fbca42ef710c3baeb3d302bc4823059fa54a027f34112"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors/chromium-decorated-input.log",
+      "bytes": 6692,
+      "sha256": "133d0bb85b7e2b1522f448912769320ec3986e6cf95e3347e468f2a4d3838f28"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors/chromium-input-frame.json",
+      "bytes": 14643,
+      "sha256": "8f0400c72784b74783dd77070ae0410bf9f14c440fdfac184112168a0b361f94"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors/chromium-input-frame.log",
+      "bytes": 2428,
+      "sha256": "8420f22098c598ac1dc6c6eccf2e3d5f5da08470da760a3c88c705d79bd51f86"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors/firefox-decorated-input.json",
+      "bytes": 39108,
+      "sha256": "dfe2f5b58fbdb64122b4a4eb01158542c29f03724f0e011c34467a0b66ec7ee1"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors/firefox-decorated-input.log",
+      "bytes": 10490,
+      "sha256": "e80d5e102d620d898991ae3f4c0781e562d7e5d1d1137cdbc273dbda46cb9c35"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors/firefox-input-frame.json",
+      "bytes": 20109,
+      "sha256": "d4172e8e2188a2489305070bd532be0048530004920914b8a63598cfba97c615"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors/firefox-input-frame.log",
+      "bytes": 13758,
+      "sha256": "7139d6473cbe39cd5bbe453afb416bcfa91d5757b13c9249852abc69b1741743"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors/neighbor-receiving.json",
+      "bytes": 11780,
+      "sha256": "6218da9f4331acc8787fc922ebdca6ebba35be142f31ac7a2a604c120845a539"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors/webkit-decorated-input.json",
+      "bytes": 39123,
+      "sha256": "d4ecdc1d271ab56d8ac8ba419e5edd42b88009128f36efd5b2e44b6529b573dd"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors/webkit-decorated-input.log",
+      "bytes": 10489,
+      "sha256": "be0fe0c0a7694f00eec1cf68cfe813825ae84287377781b175070ddff6f2a898"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors/webkit-input-frame.json",
+      "bytes": 14661,
+      "sha256": "47831b0ee2292f49e5f44048d48744fe89b0c36d54a8bf1edf70fd5458b49d2a"
+    },
+    {
+      "path": "records/partial-font-refresh/final-neighbors/webkit-input-frame.log",
+      "bytes": 3944,
+      "sha256": "3b92b3a0f597bea0ecc3e6160b067546fdfbf4cdc23065c6dcb5bc91ab9ce0bf"
+    },
+    {
+      "path": "records/partial-font-refresh/final-original-fault-skipped-filter.log",
+      "bytes": 230,
+      "sha256": "5806ddd9c5edff593a56b9db07e1906365dae904d9706ae4c6e27c59c599689b"
+    },
+    {
+      "path": "records/partial-font-refresh/final-original-fault.log",
+      "bytes": 2760,
+      "sha256": "d9fa671cceb69093108ae0825d1827da8d56b58110264413dba86cb333f3b9f8"
+    },
+    {
+      "path": "records/partial-font-refresh/final-original-fault/playfair-display-selected-first-false.json",
+      "bytes": 6944,
+      "sha256": "d37b86c36e9f24e4a89bc7d15f4d1f5f7371c30528ab7b03b91b3c6663fe8055"
+    },
+    {
+      "path": "records/partial-font-refresh/final-source-sha256.json",
+      "bytes": 819,
+      "sha256": "77fdd402edf41d914cd71bb0117d14b1fedeefd3dbe449efb74d3c4e2debbb02"
+    },
+    {
+      "path": "records/partial-font-refresh/final-v2-original-fault.log",
+      "bytes": 2760,
+      "sha256": "fc1db695e003cee73640c5fa6110346ddcc78ca316f46e08e84f093c512bfc93"
+    },
+    {
+      "path": "records/partial-font-refresh/final-v2-original-fault/playfair-display-selected-first-false.json",
+      "bytes": 6944,
+      "sha256": "d37b86c36e9f24e4a89bc7d15f4d1f5f7371c30528ab7b03b91b3c6663fe8055"
+    },
+    {
+      "path": "records/partial-font-refresh/firefox-decorated-input.json",
+      "bytes": 50449,
+      "sha256": "ee2a3581864aaaa24987b83495ec2a0fa4daa6ffa058dfd9b47ac2da2de77235"
+    },
+    {
+      "path": "records/partial-font-refresh/firefox-decorated-input.log",
+      "bytes": 32805,
+      "sha256": "a74433ef1faa79ca4bcf4e1cc94992ffb2cc909ca43ada95a02baef6c33f8b0b"
+    },
+    {
+      "path": "records/partial-font-refresh/firefox-input-frame.json",
+      "bytes": 29887,
+      "sha256": "2b8ea6aadec347433c78c481377a5b112442ffd408725c842b1ef212fd5a5d9b"
+    },
+    {
+      "path": "records/partial-font-refresh/firefox-input-frame.log",
+      "bytes": 26997,
+      "sha256": "06c91bb84e7e207bfdf7bc5b089256de5815734b479ee7f357e5ccfab75d6a3a"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-original-transport.log",
+      "bytes": 3384,
+      "sha256": "a2da38a2f3d4ac00a4fa743dcd5bbb79e097fc884aafc747cbc11bb1e7645bcf"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-original-transport/results.json",
+      "bytes": 9256,
+      "sha256": "3548552d0624d6958e46bd539f6cb2eac3f8f7746d57df79d6ca78800f127eef"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-original-transport/state.json",
+      "bytes": 347,
+      "sha256": "598dddaa8f0176a24a403fa91da7eaad27f0deba4f46bea4280a32c6dc9e8f56"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-original-transport/stream.log",
+      "bytes": 1456,
+      "sha256": "fb963c6ecd617491ac65b2e80024309aff0f71228809deaea3241efc0a2f8675"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-original-transport/summary.md",
+      "bytes": 2536,
+      "sha256": "35bcad339dc56f8d49fd136320f3fc3081499d4521d05156d48124f50f2bdaf3"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-red-receipts/playfair-display-selected-first-false.json",
+      "bytes": 6321,
+      "sha256": "e2a72085cbfc15ecfd94b89d687b00bc41e463b06770399161d4dd2a8af7b09a"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-red-receipts/playfair-display-selected-first-true.json",
+      "bytes": 7988,
+      "sha256": "4b36c1a3556c209d620177ace327fb83ba329ccfabd20999a071ed478c629f33"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-red-receipts/playfair-display-unrelated-fails-false.json",
+      "bytes": 6371,
+      "sha256": "fbdf63d9524d92917824246f731a5bbdd405cf79a597d54a8df7447d46e0d65e"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-red-receipts/playfair-display-unrelated-first-false.json",
+      "bytes": 6279,
+      "sha256": "eb870d76979d66fde46a3dae770afbabda149d7d2c9a79d3fe911b87d851de4e"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-red-receipts/work-sans-selected-first-false.json",
+      "bytes": 6245,
+      "sha256": "24a1b7bba64359ddcc6f7a8e24bb02292c9a5045255c9e6c81eb33941eb1e99b"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-red-receipts/work-sans-selected-first-true.json",
+      "bytes": 7912,
+      "sha256": "064f35d5a7403cf0b01fdc30c4db3a56e88e4bae09b674b0ad258092bc4e1c70"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-red-receipts/work-sans-unrelated-fails-false.json",
+      "bytes": 6283,
+      "sha256": "19182df9a12f26e7fba31fad536196711fa09eb44601301aa99c31cbc41f4f0a"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-red-receipts/work-sans-unrelated-first-false.json",
+      "bytes": 6191,
+      "sha256": "a2a8c7ae40e07cf3572a440105103e6cae44552eef1b3fc55bb0785e45dca9b9"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-transport-receipts/playfair-display-selected-first-false.json",
+      "bytes": 1710,
+      "sha256": "9863055dd5c921261b0ade317e86cbd7e7896f0e2a81c6b34d1d893331eee0f3"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-transport-receipts/playfair-display-selected-first-true.json",
+      "bytes": 1710,
+      "sha256": "9863055dd5c921261b0ade317e86cbd7e7896f0e2a81c6b34d1d893331eee0f3"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-transport-receipts/playfair-display-unrelated-fails-false.json",
+      "bytes": 1710,
+      "sha256": "9863055dd5c921261b0ade317e86cbd7e7896f0e2a81c6b34d1d893331eee0f3"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-transport-receipts/playfair-display-unrelated-first-false.json",
+      "bytes": 1710,
+      "sha256": "9863055dd5c921261b0ade317e86cbd7e7896f0e2a81c6b34d1d893331eee0f3"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-transport-receipts/work-sans-selected-first-false.json",
+      "bytes": 1696,
+      "sha256": "3bfcac476eac60fe184a1da6ed7e1e41778c3d1db5747af389ad6afcf4d151b1"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-transport-receipts/work-sans-selected-first-true.json",
+      "bytes": 1696,
+      "sha256": "3bfcac476eac60fe184a1da6ed7e1e41778c3d1db5747af389ad6afcf4d151b1"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-transport-receipts/work-sans-unrelated-fails-false.json",
+      "bytes": 1696,
+      "sha256": "3bfcac476eac60fe184a1da6ed7e1e41778c3d1db5747af389ad6afcf4d151b1"
+    },
+    {
+      "path": "records/partial-font-refresh/gap-transport-receipts/work-sans-unrelated-first-false.json",
+      "bytes": 1696,
+      "sha256": "3bfcac476eac60fe184a1da6ed7e1e41778c3d1db5747af389ad6afcf4d151b1"
+    },
+    {
+      "path": "records/partial-font-refresh/global-ready-after-unrelated-failure.png",
+      "bytes": 37751,
+      "sha256": "fd8c91864fdd6daaab50252367b69e95dbfad8813e25d0e915885e5ce726e78d"
+    },
+    {
+      "path": "records/partial-font-refresh/green.log",
+      "bytes": 435,
+      "sha256": "c3c00b050da41060c724625a59279652a8ee456c892b1120cdc6f01fe16a5a49"
+    },
+    {
+      "path": "records/partial-font-refresh/green/playfair-display-selected-first-false.json",
+      "bytes": 6804,
+      "sha256": "7afb536890ef565243099ca14b25e20ecb5bf2b5a17551f6c64122df34bb61aa"
+    },
+    {
+      "path": "records/partial-font-refresh/green/playfair-display-selected-first-true.json",
+      "bytes": 8459,
+      "sha256": "4ca65257adc610fc0d07a407fcd6bfa757c10490491bead84d0bc5c6f2c3160d"
+    },
+    {
+      "path": "records/partial-font-refresh/green/playfair-display-unrelated-fails-false.json",
+      "bytes": 6842,
+      "sha256": "0e2bd21d507c0168e3d89e1c65510ef083fce9428b810da15c53c5f4f528ae16"
+    },
+    {
+      "path": "records/partial-font-refresh/green/playfair-display-unrelated-first-false.json",
+      "bytes": 6750,
+      "sha256": "acb65dcd4447bbe3bef855d3449ac7a13252146a7f933b3540a9d1270ea84539"
+    },
+    {
+      "path": "records/partial-font-refresh/green/work-sans-selected-first-false.json",
+      "bytes": 6716,
+      "sha256": "88dd9a02a5c083686d0cc48c5479f6c877314d6178d98ecb2ea3c644b8e4b6c3"
+    },
+    {
+      "path": "records/partial-font-refresh/green/work-sans-selected-first-true.json",
+      "bytes": 8383,
+      "sha256": "db0fb86a68783c31620c143bd7f5973018133dc31fde2711638ae09c1caa021c"
+    },
+    {
+      "path": "records/partial-font-refresh/green/work-sans-unrelated-fails-false.json",
+      "bytes": 6754,
+      "sha256": "9da020c308059dca5f43f55d42b9c3aeb69a52f467d32d82908220e5dc89ae52"
+    },
+    {
+      "path": "records/partial-font-refresh/green/work-sans-unrelated-first-false.json",
+      "bytes": 6662,
+      "sha256": "4d215173eca31d065cf5d05b1bbfae9aca49475f0dab675eb209ab9a508279f3"
+    },
+    {
+      "path": "records/partial-font-refresh/native-inputs-before.ts",
+      "bytes": 13542,
+      "sha256": "e629f3b37aa839eb2e2be5b84fd27ba87e2a4faac1a6194268619b67e8c03714"
+    },
+    {
+      "path": "records/partial-font-refresh/native-inputs.bundle.js",
+      "bytes": 13907,
+      "sha256": "c041f55bb0f1c952086d4c939bf95f68bcff57e0ea7386eadbb1d330c8bf8190"
+    },
+    {
+      "path": "records/partial-font-refresh/neighbor-receiving.cjs",
+      "bytes": 3688,
+      "sha256": "975603e90a8d1a3759d104e8f15d5fd432beca57a4864c9013969e8f32032702"
+    },
+    {
+      "path": "records/partial-font-refresh/neighbor-receiving.json",
+      "bytes": 33527,
+      "sha256": "f1b561bc083fef9fd77add8ddadd5f2d3f8b6915256d4e54432132efd3dcea7a"
+    },
+    {
+      "path": "records/partial-font-refresh/neighbor-receiving.log",
+      "bytes": 634,
+      "sha256": "c75249790859497b5a85fbb5709234cb63ca4277265c56c9f3df39a0e82037be"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-green.log",
+      "bytes": 3063,
+      "sha256": "751153a8f75f8958485d5beab4245270d1c4941f2f0d1caf33af1a9e5e3bb234"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-green/playfair-display-selected-first-false-attach-during.json",
+      "bytes": 7118,
+      "sha256": "dfc7ff51a24f5e1254c0636006c5f5014cb4cd325931b8638c5c6442510e99a3"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-green/playfair-display-selected-first-false-late-added.json",
+      "bytes": 7220,
+      "sha256": "19779e0d0f1c0f63e81703880a9501b70c7d9ea4e56cbc82a6353e603724682f"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-green/playfair-display-selected-first-false.json",
+      "bytes": 6909,
+      "sha256": "d07a93eb7a884b2f719a125c6bddd2b1f1af3dee9a2bc7c21afa25a4bf6b5dfb"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-green/playfair-display-selected-first-true.json",
+      "bytes": 8564,
+      "sha256": "014cf905b4489f85d5301ed9159d97b50d188ac2c6ea4e1900dee7c07432b7d0"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-green/playfair-display-unrelated-fails-false.json",
+      "bytes": 6947,
+      "sha256": "5384b60c171a77c55bb849d0d71ae4fb4b71f9accc993adea3ae01de2e9f973b"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-green/playfair-display-unrelated-first-false.json",
+      "bytes": 6855,
+      "sha256": "2c5dc1f496034933f5eaf53af00c4f2eddac54d93fff2c743b879ac7a7a26fa1"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-green/work-sans-selected-first-false-attach-during.json",
+      "bytes": 7030,
+      "sha256": "bbdb7cbad9a304d43f0e2fbac306e8e60d315d76fe2873f0ccb226ad0e0eb953"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-green/work-sans-selected-first-false-late-added.json",
+      "bytes": 7144,
+      "sha256": "8dc328655dddbac8c122a341b2584022d59f8abb1a961da30f09abb4c656e40b"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-green/work-sans-selected-first-false.json",
+      "bytes": 6821,
+      "sha256": "bd583eb3094f11561b5a67aa80f3485f7b0cf32784799b1dd476caecc1725d8e"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-green/work-sans-selected-first-true.json",
+      "bytes": 8488,
+      "sha256": "05c9999131821ff437e0f2de47ea4ea6ef22420666ccdf54887558e7511ed784"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-green/work-sans-unrelated-fails-false.json",
+      "bytes": 6859,
+      "sha256": "7b2fad60c3a41a36e742567a35f86ae37fe1412bdeed08be3b200ad9ec877930"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-green/work-sans-unrelated-first-false.json",
+      "bytes": 6767,
+      "sha256": "8d8de01c5ec390fdeb91c76dd21e870244b97a2c66074d8f33df185f4889e9ee"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-oracle-source/partial-font-refresh-driver.ts",
+      "bytes": 17190,
+      "sha256": "52424374947e9a9edd344c4bf60e5ec056fcb56d12b2a34b9ae9c348f5692241"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-oracle-source/partial-font-refresh-model.ts",
+      "bytes": 905,
+      "sha256": "aa85e79c62923d6f7956ad4f83f158e3c981f0dd8aa5806bbdb4e579e7214ae3"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-oracle-source/partial-font-refresh.oracle.test.ts",
+      "bytes": 15205,
+      "sha256": "af7ec214f55ba0e4370956f29960ee258386b00843aca8fa5817e3ab46b335a0"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-red.md",
+      "bytes": 3913,
+      "sha256": "4da197b054d8fa8a56ca2909564ffe8ad1669b9ce5789604815661ba0f79cb40"
+    },
+    {
+      "path": "records/partial-font-refresh/neighboring-source-hashes.json",
+      "bytes": 3186,
+      "sha256": "53335b43da00c8f814cb4bfe7faf340e225a1f6fabb61c484e2f01238e9868d3"
+    },
+    {
+      "path": "records/partial-font-refresh/oracle-before-review.ts",
+      "bytes": 15205,
+      "sha256": "af7ec214f55ba0e4370956f29960ee258386b00843aca8fa5817e3ab46b335a0"
+    },
+    {
+      "path": "records/partial-font-refresh/oracle-gap-red.log",
+      "bytes": 3878,
+      "sha256": "f0399cc410e82f2d2fa91554dc7f87fb273efcd2028d72c52aff94e8d63c05c3"
+    },
+    {
+      "path": "records/partial-font-refresh/oracle-gap-red/results.json",
+      "bytes": 1876,
+      "sha256": "ef82b9e7da1d18ba92a33be1ffaaec1c10db402afc071ab9b5613a353bed30f8"
+    },
+    {
+      "path": "records/partial-font-refresh/oracle-gap-red/results.jsonl",
+      "bytes": 497,
+      "sha256": "b498e165012a336eef7e09caa0a7e506de431d15bc98b453055c476bbd54d846"
+    },
+    {
+      "path": "records/partial-font-refresh/oracle-gap-red/state.json",
+      "bytes": 339,
+      "sha256": "2ddf41f70991dee7c22d7d039a062b4191a8a2646d2e31f034a4d7cf73855cee"
+    },
+    {
+      "path": "records/partial-font-refresh/oracle-gap-red/stream.log",
+      "bytes": 1787,
+      "sha256": "3b56fc4dacad450d59fe80e173037cbe8638257f6903a37c768d8d9f978a0e84"
+    },
+    {
+      "path": "records/partial-font-refresh/oracle-gap-red/summary.md",
+      "bytes": 2727,
+      "sha256": "63bfd1aa105815c3dd08b555ef70ef4003c2011f3e743e3fadc0de5b108886fd"
+    },
+    {
+      "path": "records/partial-font-refresh/oracle-gap-red/test-output.log",
+      "bytes": 203,
+      "sha256": "d524284dce21a1f8b054b255901c2fc5f7404de4a92f3f3dca12e2191aa23db2"
+    },
+    {
+      "path": "records/partial-font-refresh/original-global-only-before-repin.json",
+      "bytes": 7414,
+      "sha256": "4e30dbfc427c80cacc2b45eaa46f96c6772bf9c14249f0bc59d9f7b7dbd4e4a2"
+    },
+    {
+      "path": "records/partial-font-refresh/original-source-fault.log",
+      "bytes": 2671,
+      "sha256": "87a107086b11b9ba8c5f9eaf4d13471aff1488578e8f095d8df0eb5438cb7a81"
+    },
+    {
+      "path": "records/partial-font-refresh/original-source-fault/playfair-display-selected-first-false.json",
+      "bytes": 6944,
+      "sha256": "473d54dbb373a85738c309e33cc890aa96ea6e42387b75513475a818d42b61b4"
+    },
+    {
+      "path": "records/partial-font-refresh/partial-font-refresh-probe.cjs",
+      "bytes": 12665,
+      "sha256": "4d0be8f6ef46a7c5e3a196964d561f4ba2a1cda08e889496e8ca5a03b39849d4"
+    },
+    {
+      "path": "records/partial-font-refresh/partial-font-refresh-probe.json",
+      "bytes": 42544,
+      "sha256": "136593790fecf4e34097ad9ac3ce8a66913e9805d6f537c6ab0fd571a3732222"
+    },
+    {
+      "path": "records/partial-font-refresh/partial-font-refresh-probe.md",
+      "bytes": 11612,
+      "sha256": "d0a0e23b0a79270c4a3b71345d061d3f7ca9d4168d5a50d0aa214353f4edce3b"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement-fallback-oracle.ts",
+      "bytes": 20391,
+      "sha256": "8a63cad94425fdc54a0a54126f57208ebe1a56d322dc83fcfeb1e6efa2bed866"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement-fallback-pure.json",
+      "bytes": 77274,
+      "sha256": "0c0cb6b4f56e6b4e9e2d2a6fd2979f9a9e591aa92a3c8ca8ff83e35fd16af5df"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement-fallback.cjs",
+      "bytes": 4742,
+      "sha256": "7f36d4179c268e96a0c1792b73961eb3fb03db87580a49d89b63b3cba3373e55"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement-fallback.md",
+      "bytes": 8287,
+      "sha256": "df89429604c26b4a9f6227d38ff956c51414e19fa811442a1c7e47f683ee617b"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement-oracle-8a63cad94425.ts",
+      "bytes": 20391,
+      "sha256": "8a63cad94425fdc54a0a54126f57208ebe1a56d322dc83fcfeb1e6efa2bed866"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement-pure.cjs",
+      "bytes": 6492,
+      "sha256": "5d4d0add912bcb188f9f36718e87b925a845cb3781513b92d6c849756d3b392b"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement-pure.json",
+      "bytes": 175549,
+      "sha256": "fa7975f88f5bc3debc8ca6809453c9a38e99141930c7c0db7c7e6f541c90ba2f"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement-pure.log",
+      "bytes": 6706,
+      "sha256": "e15e95f3a37929f0d723e4f92456cce5a0c5ce2a721af75e68050576a8ec7617"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement-v2-oracle-ca766d27cd81.ts",
+      "bytes": 23620,
+      "sha256": "ca766d27cd81b1cfdf07b9055a4ac39ed3c968412b76c21d82e433f8b4a5a928"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement-v2-pure.cjs",
+      "bytes": 7999,
+      "sha256": "e29664aa8256fd4d9be4008328bab2ccf7b5a020b434dcecc06f2be219306775"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement-v2-pure.json",
+      "bytes": 231673,
+      "sha256": "9c3a7626b4fb08cb04f53ed11ee0f3566ba0fdb6ad022845307e1d2fd4e83359"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement-v2-pure.log",
+      "bytes": 7179,
+      "sha256": "bb168ce314e87cf2e8d81765d6bb964f1102f9fe4e4d17b22a5666fd60a0e052"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement-v2.md",
+      "bytes": 3465,
+      "sha256": "94a818996252865a89bc2fd6ac6db23012ce5947b4df47b8ef9c27fdbea6717b"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement-v2.sha256",
+      "bytes": 592,
+      "sha256": "778e19d1bc6d3e12eb339af2dbf454d5e4497afd047dbf8302481c032965fd4e"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement.md",
+      "bytes": 8065,
+      "sha256": "c540d60db8660a967ba04c76e4a0800e21f480d2e985f8ff907100f33efa6389"
+    },
+    {
+      "path": "records/partial-font-refresh/review-enforcement.sha256",
+      "bytes": 574,
+      "sha256": "9e141a35ac4046f429e5058f9b293b4c9b72c44b62249b6e9c3a4385028f1a1e"
+    },
+    {
+      "path": "records/partial-font-refresh/review-fallback-source-hashes.json",
+      "bytes": 11079,
+      "sha256": "90c03ca1428e2df076da72e64a2e4f315e8c070daaa6acb07c5f2e8852ee57b8"
+    },
+    {
+      "path": "records/partial-font-refresh/review-fallback.md",
+      "bytes": 18246,
+      "sha256": "9ebcc5dbe94acf9f42b2e7aa02ae4741df3113fe2e92b1af8dfe92f9cf042e94"
+    },
+    {
+      "path": "records/partial-font-refresh/review-receiving-pure.cjs",
+      "bytes": 4237,
+      "sha256": "a0d719bf57f0480411a6b1fc4540681bf9348ddaf7aebe1a1feb02ec83e6c784"
+    },
+    {
+      "path": "records/partial-font-refresh/review-receiving-pure.json",
+      "bytes": 60069,
+      "sha256": "112675efbe5c1c9745847bb4958dc4a283aba90cf6fc23543a4feec88954c1ab"
+    },
+    {
+      "path": "records/partial-font-refresh/review-receiving-pure.log",
+      "bytes": 1664,
+      "sha256": "4c6cf218a7ff75b302470a9f7d9978ac0f49915781f34823c543aa07066d3d58"
+    },
+    {
+      "path": "records/partial-font-refresh/review-receiving.md",
+      "bytes": 14248,
+      "sha256": "fb0d156fad4a9b67e29c32f7eeb01cfa18aeca3a75704fe234ec6ae83a59a09d"
+    },
+    {
+      "path": "records/partial-font-refresh/selected-loaded-unrelated-held-auto-manual.png",
+      "bytes": 37751,
+      "sha256": "fd8c91864fdd6daaab50252367b69e95dbfad8813e25d0e915885e5ce726e78d"
+    },
+    {
+      "path": "records/partial-font-refresh/selected-loaded-unrelated-held-auto.png",
+      "bytes": 37766,
+      "sha256": "2980786c2459484172fbd4bf8725f9b9f1d12f18c88c7f4b3a97f3ec98e576d8"
+    },
+    {
+      "path": "records/partial-font-refresh/selected-loaded-unrelated-held-fresh.png",
+      "bytes": 37755,
+      "sha256": "6c6b2cadcff1aa16f87ca9a081b78c3564e582717c660398cec1ec20ba32489d"
+    },
+    {
+      "path": "records/partial-font-refresh/setup-failed-screenshot-wait.json",
+      "bytes": 3085,
+      "sha256": "3d3c61a931b8b74bae3a1534c56fe4693f19529f23b40bfaca28efbc56e115ef"
+    },
+    {
+      "path": "records/partial-font-refresh/source-projection-attempt/partial-font-refresh-driver.ts",
+      "bytes": 13504,
+      "sha256": "b846e87597df087607f345320037eee06836ba05c39f85e51a05d36c42f66451"
+    },
+    {
+      "path": "records/partial-font-refresh/source-projection-attempt/partial-font-refresh.vitest.config.ts",
+      "bytes": 378,
+      "sha256": "ffdf8edee779550030443152fd751cffb1e054b01a8ffb86902bd385701a4843"
+    },
+    {
+      "path": "records/partial-font-refresh/source-projection-attempt/partial-font-source.ts",
+      "bytes": 551,
+      "sha256": "3f1c5763ab05c05f4d96d2de8099dec9c058435e3a616d1ca96e096e423f7b36"
+    },
+    {
+      "path": "records/partial-font-refresh/source-transport-red.log",
+      "bytes": 2864,
+      "sha256": "ed16e52d34c56940d28db095aa9f12ebf2757083346120e9504cbffa48811cd3"
+    },
+    {
+      "path": "records/partial-font-refresh/source-transport-red/playfair-display-selected-first-false.json",
+      "bytes": 6792,
+      "sha256": "a5b6dc963d7a5b0aa4350add0c456d677e9d813fa8da1209adcb2ef6918e0630"
+    },
+    {
+      "path": "records/partial-font-refresh/source-transport-red/playfair-display-selected-first-true.json",
+      "bytes": 8459,
+      "sha256": "dfa17aa6bc8e026aef7c9b0e154911f7783450b82384477260ad951d13fde677"
+    },
+    {
+      "path": "records/partial-font-refresh/source-transport-red/playfair-display-unrelated-fails-false.json",
+      "bytes": 6842,
+      "sha256": "2ac71a9c6a4e15cde63fee38664c5ce8064dda2a8f24689b65bc4b2433955d66"
+    },
+    {
+      "path": "records/partial-font-refresh/source-transport-red/playfair-display-unrelated-first-false.json",
+      "bytes": 6750,
+      "sha256": "dabf2db3bb3143fd7df6ca80662953a5225234bf679dfa8194f377d502600d58"
+    },
+    {
+      "path": "records/partial-font-refresh/source-transport-red/work-sans-selected-first-false.json",
+      "bytes": 6716,
+      "sha256": "147419794b8a4d6d9252f37adbe4224dd02ff93b56d9472a2534a168ed436da7"
+    },
+    {
+      "path": "records/partial-font-refresh/source-transport-red/work-sans-selected-first-true.json",
+      "bytes": 8383,
+      "sha256": "8a713bebac9c0d617def2ed554dff3ecb764328b9578950b745892ef41bc0918"
+    },
+    {
+      "path": "records/partial-font-refresh/source-transport-red/work-sans-unrelated-fails-false.json",
+      "bytes": 6754,
+      "sha256": "bba867bf7272bb8d17abacb19c0b352e679f4b6372174e14e84b0aae8d1d21ef"
+    },
+    {
+      "path": "records/partial-font-refresh/source-transport-red/work-sans-unrelated-first-false.json",
+      "bytes": 6662,
+      "sha256": "f894c9be79d643b4e4a9bcff5da97a86029622f5adf50f60bbefcbdd2edcd462"
+    },
+    {
+      "path": "records/partial-font-refresh/vitest-red.log",
+      "bytes": 2864,
+      "sha256": "8ab27d21b912f49ae79e0b30fb30a166889c5586c53ca07e12c78c66f38360ea"
+    },
+    {
+      "path": "records/partial-font-refresh/webkit-decorated-input.json",
+      "bytes": 39069,
+      "sha256": "43b030fbeb9e536dcc25701968f0ef6d1b9f6f9e581cd638ecfbc6caf4fa468a"
+    },
+    {
+      "path": "records/partial-font-refresh/webkit-decorated-input.log",
+      "bytes": 10473,
+      "sha256": "3169daa43581a9476f4d580fb8fc89c4bc81419e3917f81917bb0aff602d6ebe"
+    },
+    {
+      "path": "records/partial-font-refresh/webkit-input-frame.json",
+      "bytes": 14677,
+      "sha256": "fa43cef9b4660d185af901526d65d15b6421b6ebdd98eb775074c32a39fd7526"
+    },
+    {
+      "path": "records/partial-font-refresh/webkit-input-frame.log",
+      "bytes": 3928,
+      "sha256": "07265ed1ce3e052dcaefa706c3b2d73b7cdd9069e939033bab8eef643cca44e8"
+    },
+    {
+      "path": "reviewed-source/oracles/mutants/partial-font-refresh/original-global-only.json",
+      "bytes": 7766,
+      "sha256": "3f6e26c1d567e5af2e5f5f4c712b1ee7dfd7eda09405ce2940c1a5ac9b70ae56"
+    },
+    {
+      "path": "reviewed-source/oracles/partial-font-refresh-driver.ts",
+      "bytes": 17190,
+      "sha256": "52424374947e9a9edd344c4bf60e5ec056fcb56d12b2a34b9ae9c348f5692241"
+    },
+    {
+      "path": "reviewed-source/oracles/partial-font-refresh-model.ts",
+      "bytes": 905,
+      "sha256": "aa85e79c62923d6f7956ad4f83f158e3c981f0dd8aa5806bbdb4e579e7214ae3"
+    },
+    {
+      "path": "reviewed-source/oracles/partial-font-refresh.oracle.test.ts",
+      "bytes": 23620,
+      "sha256": "ca766d27cd81b1cfdf07b9055a4ac39ed3c968412b76c21d82e433f8b4a5a928"
+    },
+    {
+      "path": "reviewed-source/oracles/partial-font-refresh.tsconfig.json",
+      "bytes": 151,
+      "sha256": "aa704219bd2d7317db526511f979707b676a9cb0a1d9af4c85458b684ee920fe"
+    },
+    {
+      "path": "reviewed-source/oracles/partial-font-refresh.vitest.config.ts",
+      "bytes": 286,
+      "sha256": "28784e817b28a85cb90125d92bbf70508dcb445f9aaa2e9466f37f349462651f"
+    },
+    {
+      "path": "reviewed-source/src/typography/native-inputs.ts",
+      "bytes": 15073,
+      "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+    }
+  ],
+  "reviewedSourceSHA256": {
+    "src/typography/native-inputs.ts": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50",
+    "oracles/partial-font-refresh.oracle.test.ts": "ca766d27cd81b1cfdf07b9055a4ac39ed3c968412b76c21d82e433f8b4a5a928",
+    "oracles/partial-font-refresh-driver.ts": "52424374947e9a9edd344c4bf60e5ec056fcb56d12b2a34b9ae9c348f5692241",
+    "oracles/partial-font-refresh-model.ts": "aa85e79c62923d6f7956ad4f83f158e3c981f0dd8aa5806bbdb4e579e7214ae3",
+    "oracles/partial-font-refresh.vitest.config.ts": "28784e817b28a85cb90125d92bbf70508dcb445f9aaa2e9466f37f349462651f",
+    "oracles/partial-font-refresh.tsconfig.json": "aa704219bd2d7317db526511f979707b676a9cb0a1d9af4c85458b684ee920fe",
+    "oracles/mutants/partial-font-refresh/original-global-only.json": "3f6e26c1d567e5af2e5f5f4c712b1ee7dfd7eda09405ce2940c1a5ac9b70ae56"
+  }
+}

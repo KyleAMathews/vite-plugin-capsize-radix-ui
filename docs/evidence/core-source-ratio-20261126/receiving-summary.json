@@ -1,0 +1,70 @@
+{
+  "kind": "Compact rollup of independently rebuilt actual receiving audit; exact full identities and result/receipt hashes remain in review-d/receiving-audit-results.json",
+  "independentAuditSha256": "465491c30d544e8d3923df47ea90709601337364b24c3f03a7fc4ba80e8e09b1",
+  "perArmTotal": 1681,
+  "records": [
+    {
+      "gate": "code",
+      "before": 626,
+      "candidate": 626,
+      "beforeReused": true,
+      "beforePending": 0,
+      "candidatePending": 0,
+      "identicalPassingTestIds": true
+    },
+    {
+      "gate": "source-tokens",
+      "before": 18,
+      "candidate": 18,
+      "beforeReused": false,
+      "beforePending": 0,
+      "candidatePending": 0,
+      "identicalPassingTestIds": true
+    },
+    {
+      "gate": "isolated-source",
+      "before": 17,
+      "candidate": 17,
+      "beforeReused": false,
+      "beforePending": 0,
+      "candidatePending": 0,
+      "identicalPassingTestIds": true
+    },
+    {
+      "gate": "facade",
+      "before": 52,
+      "candidate": 52,
+      "beforeReused": false,
+      "beforePending": 144,
+      "candidatePending": 144,
+      "identicalPassingTestIds": true
+    },
+    {
+      "gate": "scalar-inline-code",
+      "before": 15,
+      "candidate": 15,
+      "beforeReused": false,
+      "beforePending": 0,
+      "candidatePending": 0,
+      "identicalPassingTestIds": true
+    },
+    {
+      "gate": "responsive-code",
+      "before": 38,
+      "candidate": 38,
+      "beforeReused": false,
+      "beforePending": 0,
+      "candidatePending": 0,
+      "identicalPassingTestIds": true
+    },
+    {
+      "gate": "neighbors",
+      "before": 915,
+      "candidate": 915,
+      "beforeReused": false,
+      "beforePending": 0,
+      "candidatePending": 0,
+      "identicalPassingTestIds": true
+    }
+  ]
+}

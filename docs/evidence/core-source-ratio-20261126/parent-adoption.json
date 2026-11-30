@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-26",
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "dirtySource": true,
+  "stagedManifestSha256": "c6f7e11997dfe696e705ae7dc379b64ed4f88b4646d93ac11da159d3b851c5fe",
+  "stagedRawArchiveSha256": "822230ed6aa9625478d82da0e659652ada2cf1bbb8f39fdc28053783eedd45b3",
+  "canonicalSource": {
+    "src/typography/code-styles.ts": "0f0cfbc649598168d978a7f59885166e8d1a3263a5671ba549fcada75c9a5115",
+    "oracles/code-rendering.oracle.test.ts": "664776d4c9f398cff90d686dfff71446b46e6021705e0972ac5920baa22cd8eb",
+    "oracles/scalar-inline-code.oracle.test.ts": "27d70912e6d14fe621978819316239e21a4e213ce49aed72313e9e253ff33e13",
+    "oracles/responsive-code.oracle.test.ts": "200d3840e9a74615c1571caef8ab4b57e533f23df969de5393b1e0813a188321",
+    "src/typography/stylesheet.ts": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7",
+    "src/typography/stylesheet-groups.ts": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e",
+    "src/typography/mui.ts": "a870fd537476710a2b85ed67d82a93155de821ab5ab4a3d55920c0e30106f382"
+  },
+  "verification": "Parent read the verifier and independently ran every direct/raw/link/source/HELP-008 check before copying; repeated against canonical destination.",
+  "actualFreshRootChecks": 415,
+  "reusedCandidateIdentities": 1266,
+  "pairedDistinctChecksPerArm": 1681,
+  "packageChecks": 35,
+  "openCandidateEntries": 28,
+  "unchangedFunctionSitesNotExecuted": 82,
+  "compatibility": {
+    "status": "red",
+    "fixtures": 23,
+    "findings": 1206
+  },
+  "releaseOccurred": false,
+  "beforeDocumentationSha256": {
+    "TODO.md": "55dbbbf05773f65d13fab76d51dafb7c5b5f5134503d99eef49997b090623fb0",
+    "docs/css-reduction-plan.md": "43d5901aa924b8966d5e312663f5b78c4c986224bc1830eaae30eceef3b5be89",
+    "docs/implementation-queue-20261124.md": "2b6166e8e034c91735e1fe131659006d36a1e31c055d7f40edcb971b16d1520a"
+  }
+}

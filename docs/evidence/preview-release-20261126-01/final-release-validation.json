@@ -1,0 +1,51 @@
+{
+  "version": "0.3.0-preview.20261126.1",
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "status": "experimental-ready-with-documented-limits",
+  "sourceManifestSHA256": "c7fca800c8e66ba7d40e6ca7fcc7904d48f56bfa73d1997e4d114533bf846ea5",
+  "assets": {
+    "vite-plugin-capsize-radix-0.3.0-preview.20261126.1.tgz": "db038b335df28e8417a5c4a7da6ce603239b0b7dd40b9498818c01a6dfcf168a",
+    "typography-next-devtools-0.3.0-preview.20261126.1.tgz": "0b1a57fbe4c15a9a0eed86a6659c879ddfcd6d53e42a63a77a833687198493e3",
+    "typography-next-audit-20261126-01.tgz": "e83647f25e55658d878ebc716384b83667130b166d1629e5346068ff22f054fc",
+    "PREVIEW.md": "62e4d076adc5b01477ae819228ea5f23632001d14e3b1e3cdc8898ce7e13d659"
+  },
+  "freshChecks": {
+    "nativeSizingAndLayout": 296,
+    "renderedLifecycle": 271,
+    "package": 35
+  },
+  "installedDevtoolsLiveControls": 27,
+  "builds": [
+    "types",
+    "targeted-lint",
+    "lifecycle-types",
+    "engine",
+    "standalone-devtools",
+    "demo-types",
+    "demo"
+  ],
+  "independentReviews": {
+    "engine": "3c1104a1681e6a9c2aa2bb077bcf36e055c66c9c423da9a914a168cad4075df9",
+    "devtoolsRestage": "46b9a74063df51de1113df1070b2867719441b550268c4c8ce9a7f8323c05b1d"
+  },
+  "compatibility": {
+    "status": "RED",
+    "fixtures": 23,
+    "findings": 1566
+  },
+  "css50xTarget": "unmet",
+  "auditIntegrity": {
+    "verified": true,
+    "manifestEntries": 1064,
+    "tarFiles": 1065,
+    "productionSourceFiles": 42,
+    "omittedRecords": 35,
+    "omissionKinds": {
+      "compressed evidence log": 33,
+      "local review ledger": 2
+    },
+    "scope": "Independent archive membership/hash/source and omissions audit; no product execution"
+  },
+  "frozenStudyFilesUnchanged": 63,
+  "note": "Summary references completed reports; no source or browser suite rerun during final packaging."
+}

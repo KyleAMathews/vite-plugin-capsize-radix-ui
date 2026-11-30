@@ -1,0 +1,19 @@
+{
+  "families": 39,
+  "anchors": 152,
+  "preparedFamilies": 39,
+  "tools": [
+    "typography_inspect",
+    "typography_preview"
+  ],
+  "rootStatus": [
+    "ready",
+    "ready"
+  ],
+  "prototypeContext": "libre baskerville",
+  "proposalMissingVisible": true,
+  "proposalContextsReplaced": true,
+  "snapshotReread": true,
+  "inputsUnchanged": true,
+  "stderr": ""
+}

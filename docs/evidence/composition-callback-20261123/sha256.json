@@ -1,0 +1,18 @@
+{
+  "README.md": "f4215399a4a5de568841a349b179821b7ff02a05af3bc061be0eddad3362241d",
+  "records/review-receiving.md": "48b4b93943a90163a53b06d87319c3eb7865f85d1732e17dc4553566d9796631",
+  "records/before-owner.oracle.ts": "9341920d9a239a92aa2b1681c3673a8693746e191b2bf823095a914f2e67973f",
+  "records/review-receiving-probe.json.gz": "874a74f0be8073975446b518c9602d6bb9742b81bc577f7654886b6a1675aafb",
+  "records/review-receiving-probe.log.gz": "7ea43fb558d9070600477858214b3e8b0b313726c9ad01a5a10ae00047c97ccb",
+  "records/review-receiving-probe.cjs": "e57367ad20dc0cfaea30c20e03182235c73e6882dbcd20a21b3368036c82afd1",
+  "records/review-hashes.json.gz": "4b1480916d1e89a3628b4fed87a908708e040390030ac65f254c5b0f996355d7",
+  "source/oracles/reference-composition.oracle.test.ts": "bf25b37045679c2a7fa71179c7e4de2061163448aff8e863f4aec51eeca408d8",
+  "source/oracles/composition-browser-driver.ts": "5a9242fd8254770aedf03fbd6189b9cba1bb3d17f0d682a5a90287058c64a84b",
+  "source/oracles/composition.vitest.config.ts": "fee6fd48d5cd7ececfa7f63034f81d9a4b69ce7bab5e2f1b5df058263a2b27fa",
+  "source/oracles/mutants/composition/browser-receiving.json": "db818e37b38256235d7f3ab4448bacbfb20a3d81b113902c6982cec252f9bad4",
+  "records/receiving/summary.md": "60f6f1f614e412ed482c046cb9077c56fe67d648b96a9159d2f9d4b5714b9caf",
+  "records/receiving/test-output.log.gz": "cf144874095f5a1a6702cba38273c96623e73a4ee7cb6fe94c4fc629a4f66f21",
+  "records/receiving/results.json.gz": "e739078bee0aaef70c54ff9c15213b61786eec3cb3be6318240b630edb6fb43d",
+  "records/receiving/stream.log.gz": "7924dca3eed1bcd2b5058c518195eab9ef074107a80d88948f6fb236c1f2737b",
+  "records/receiving/state.json.gz": "41aaa3e79920d5e164cecbb80f506052dcdb3da519e245c07ae6b8ef563408d4"
+}

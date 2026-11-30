@@ -1,0 +1,11 @@
+{
+  "scope": "behavioral oracles only; CSS candidate production not adopted",
+  "files": {
+    "oracles/native-prefix-geometry.vitest.config.ts": "6a0d4197e17c1061f34c4fe65139a962c8764c6dc7c6a33b69a9c0e5966e4cd6",
+    "oracles/native-prefix-geometry.oracle.test.ts": "4cdbb07a7c0a18f6c0798a758212e09836cea5fcdfc82b1ef8e217562f98f676",
+    "oracles/native-prefix-geometry.tsconfig.json": "079486e2dedec06a4d15e57b24ae26620a13bfd80e75b761f4d590b5afca6bde",
+    "oracles/responsive-source-evidence.tsconfig.json": "c2e0b0638a91b27a7c8bd916cfbc5602d1d1a5e0aaa3f3b16124823ec6ebdec0",
+    "oracles/responsive-source-evidence.oracle.test.ts": "9cef17a14ee2e93612ad353adda689e73f12ba391d28fa3a660a9b5122776b09",
+    "oracles/responsive-source-evidence.vitest.config.ts": "48171043836ed39702f97734cacbff575ef918122400ef0b6d3d017f3dc3ab4c"
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "date": "2026-11-25T05:07:05.621Z",
+  "engine": "firefox",
+  "node": "v24.19.0",
+  "browser": "153.0",
+  "platform": "darwin",
+  "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+  "reference": {
+    "A": 19.4609375,
+    "D": 7.23828125,
+    "H": 23.2,
+    "childReferenceSize": 45.254833995939045,
+    "childLineHeight": 65.61950929411161
+  },
+  "css": "body{margin:0;font-family:wrapper-inter;font-size:16px;line-height:23.2px}#host{margin:0}.text{font:inherit;margin:0;padding:0;border:0}.rt-Text.rt-r-size-8{font-size:45.254833995939045px;line-height:65.61950929411161px}.word{white-space:nowrap}[data-marker]{display:inline-block;width:0;height:0;font-size:0;line-height:0;vertical-align:11.6px}\n.native-trim{text-box:trim-both ex alphabetic;padding-block-start:calc(19.4609375px - 1ex);padding-block-end:7.23828125px}\n.outer{display:grid;grid-template-columns:minmax(0,1fr) 0;align-items:last baseline}\n.inner{display:grid;grid-template-columns:minmax(0,1fr) 0;grid-template-rows:auto 0;align-items:first baseline;margin-block-end:-1000px}\n.inner>.text{grid-column:1;grid-row:1 / span 2;margin-block-start:-1000px}\n.inner::after,.outer::after{content:\"\\200B\";display:block;grid-column:2;font-size:0;line-height:0;white-space:pre;width:0}\n.inner::after{grid-row:1;padding-block-start:19.4609375px;align-self:first baseline}\n.outer::after{padding-block-end:7.23828125px;align-self:last baseline}",
+  "rows": [
+    {
+      "scene": "one-line",
+      "kind": "current-text-box",
+      "containerWidth": 600,
+      "expectedLines": 1,
+      "height": 41.16667175292969,
+      "width": 600,
+      "textTop": 0,
+      "textHeight": 41.16667175292969,
+      "markers": {
+        "one": 28.33333740234375
+      },
+      "uniqueBaselines": [
+        28.333
+      ],
+      "firstError": 8.872062499999998,
+      "lastDescent": 12.833671752929689,
+      "descentError": 5.595390502929689,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": null
+    },
+    {
+      "scene": "one-line",
+      "kind": "baseline-wrappers",
+      "containerWidth": 600,
+      "expectedLines": 1,
+      "height": 26.699996948242188,
+      "width": 600,
+      "textTop": 1.866668701171875,
+      "textHeight": 23.199996948242188,
+      "markers": {
+        "one": 19.466668701171876
+      },
+      "uniqueBaselines": [
+        19.467
+      ],
+      "firstError": 0.0060624999999987494,
+      "lastDescent": 7.232996948242189,
+      "descentError": -0.0052843017578112494,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": null
+    },
+    {
+      "scene": "three-lines",
+      "kind": "current-text-box",
+      "containerWidth": 600,
+      "expectedLines": 3,
+      "height": 87.56666564941406,
+      "width": 600,
+      "textTop": 0,
+      "textHeight": 87.56666564941406,
+      "markers": {
+        "line-1": 28.33333740234375,
+        "line-2": 51.53333435058594,
+        "line-3": 74.73333129882812
+      },
+      "uniqueBaselines": [
+        28.333,
+        51.533,
+        74.733
+      ],
+      "firstError": 8.872062499999998,
+      "lastDescent": 12.833665649414058,
+      "descentError": 5.595384399414058,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": null
+    },
+    {
+      "scene": "three-lines",
+      "kind": "baseline-wrappers",
+      "containerWidth": 600,
+      "expectedLines": 3,
+      "height": 26.699996948242188,
+      "width": 600,
+      "textTop": 1.866668701171875,
+      "textHeight": 69.59999084472656,
+      "markers": {
+        "line-1": 19.466668701171876,
+        "line-2": 42.666665649414064,
+        "line-3": 65.86666259765624
+      },
+      "uniqueBaselines": [
+        19.467,
+        42.667,
+        65.867
+      ],
+      "firstError": 0.0060624999999987494,
+      "lastDescent": -39.16700305175782,
+      "descentError": -46.40528430175782,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": null
+    },
+    {
+      "scene": "native-inline-size8",
+      "kind": "current-text-box",
+      "containerWidth": 600,
+      "height": 106.78334045410156,
+      "width": 600,
+      "textTop": 0,
+      "textHeight": 106.78334045410156,
+      "markers": {
+        "one": 60.03333435058594,
+        "two": 93.95000610351562
+      },
+      "uniqueBaselines": [
+        60.033,
+        93.95
+      ],
+      "firstError": 40.5720625,
+      "lastDescent": 12.83334045410156,
+      "descentError": 5.59505920410156,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": {
+        "fontSize": "45.2548px",
+        "lineHeight": "65.6167px"
+      }
+    },
+    {
+      "scene": "native-inline-size8",
+      "kind": "baseline-wrappers",
+      "containerWidth": 600,
+      "height": 26.699996948242188,
+      "width": 600,
+      "textTop": -29.833328247070312,
+      "textHeight": 88.81666564941406,
+      "markers": {
+        "one": 19.466668701171876,
+        "two": 53.383340454101564
+      },
+      "uniqueBaselines": [
+        19.467,
+        53.383
+      ],
+      "firstError": 0.0060624999999987494,
+      "lastDescent": -26.683003051757815,
+      "descentError": -33.921284301757815,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": {
+        "fontSize": "45.2548px",
+        "lineHeight": "65.6167px"
+      }
+    },
+    {
+      "scene": "narrow-normal-wrap",
+      "kind": "current-text-box",
+      "containerWidth": 140,
+      "height": 133.96665954589844,
+      "width": 140,
+      "textTop": 0,
+      "textHeight": 133.96665954589844,
+      "markers": {
+        "word-0": 28.33333740234375,
+        "word-1": 28.33333740234375,
+        "word-2": 28.33333740234375,
+        "word-3": 51.53333435058594,
+        "word-4": 51.53333435058594,
+        "word-5": 51.53333435058594,
+        "word-6": 51.53333435058594,
+        "word-7": 74.73333129882812,
+        "word-8": 74.73333129882812,
+        "word-9": 74.73333129882812,
+        "word-10": 97.9333282470703,
+        "word-11": 97.9333282470703,
+        "word-12": 121.13334045410156,
+        "word-13": 121.13334045410156
+      },
+      "uniqueBaselines": [
+        28.333,
+        51.533,
+        74.733,
+        97.933,
+        121.133
+      ],
+      "firstError": 8.872062499999998,
+      "lastDescent": 12.833659545898442,
+      "descentError": 5.595378295898442,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": null
+    },
+    {
+      "scene": "narrow-normal-wrap",
+      "kind": "baseline-wrappers",
+      "containerWidth": 140,
+      "height": 26.699996948242188,
+      "width": 140,
+      "textTop": 1.866668701171875,
+      "textHeight": 116,
+      "markers": {
+        "word-0": 19.466668701171876,
+        "word-1": 19.466668701171876,
+        "word-2": 19.466668701171876,
+        "word-3": 42.666665649414064,
+        "word-4": 42.666665649414064,
+        "word-5": 42.666665649414064,
+        "word-6": 42.666665649414064,
+        "word-7": 65.86666259765624,
+        "word-8": 65.86666259765624,
+        "word-9": 65.86666259765624,
+        "word-10": 89.06665954589843,
+        "word-11": 89.06665954589843,
+        "word-12": 112.26667175292968,
+        "word-13": 112.26667175292968
+      },
+      "uniqueBaselines": [
+        19.467,
+        42.667,
+        65.867,
+        89.067,
+        112.267
+      ],
+      "firstError": 0.0060624999999987494,
+      "lastDescent": -85.56700305175781,
+      "descentError": -92.80528430175781,
+      "sensorEffects": {
+        "height": 0,
+        "width": 0
+      },
+      "nativeRole": null
+    }
+  ],
+  "summary": {
+    "rows": 8,
+    "candidateFailures": [
+      {
+        "scene": "three-lines",
+        "height": 26.699996948242188,
+        "baselines": [
+          19.467,
+          42.667,
+          65.867
+        ],
+        "firstError": 0.0060624999999987494,
+        "descentError": -46.40528430175782
+      },
+      {
+        "scene": "native-inline-size8",
+        "height": 26.699996948242188,
+        "baselines": [
+          19.467,
+          53.383
+        ],
+        "firstError": 0.0060624999999987494,
+        "descentError": -33.921284301757815
+      },
+      {
+        "scene": "narrow-normal-wrap",
+        "height": 26.699996948242188,
+        "baselines": [
+          19.467,
+          42.667,
+          65.867,
+          89.067,
+          112.267
+        ],
+        "firstError": 0.0060624999999987494,
+        "descentError": -92.80528430175781
+      }
+    ],
+    "nativeSupportsTextBox": false
+  }
+}

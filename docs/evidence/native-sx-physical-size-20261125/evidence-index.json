@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "archiveName": "native-sx-physical-size-20261125",
+  "pathNotation": "raw-evidence.tar.gz::<member> identifies a compressed member; a trailing slash identifies a compressed subtree. Extract under a temporary directory to inspect or replay. Original raw files remain unchanged.",
+  "chronology": [
+    {
+      "stage": "historical13/16RED",
+      "source": "original-13-and-16-red",
+      "records": [
+        "raw-evidence.tar.gz::native-sx-oracle-slice/frozen-13-action-red/",
+        "raw-evidence.tar.gz::native-sx-oracle-slice/frozen-16-action-red/"
+      ],
+      "credit": "Intended physical-size violation on unchanged sx; obsolete source kept distinct."
+    },
+    {
+      "stage": "healthy19scratchRED",
+      "source": "current-19-and-canonical-red",
+      "records": [
+        "raw-evidence.tar.gz::native-sx-oracle-slice/frozen-19-action-red/",
+        "raw-evidence.tar.gz::native-sx-oracle-slice/strengthened-19-red-summary.json"
+      ],
+      "credit": "19 healthy actual frames; intended rendered violation."
+    },
+    {
+      "stage": "canonical19RED",
+      "source": "current-19-and-canonical-red",
+      "records": [
+        "raw-evidence.tar.gz::native-sx-oracle-slice/canonical-adoption/adoption-summary.json"
+      ],
+      "credit": "Canonical path/copy receives unchanged production and rejects physical size."
+    },
+    {
+      "stage": "instrumented19RED",
+      "source": "current-19-and-canonical-red",
+      "records": [
+        "transport-crosslink.json"
+      ],
+      "credit": "Actual framework runtime/RPC,19frames; transport archive separate."
+    },
+    {
+      "stage": "candidate88",
+      "source": "tested-full-candidate",
+      "records": [
+        "raw-evidence.tar.gz::native-sx-oracle-slice/candidate-full.json",
+        "raw-evidence.tar.gz::native-sx-oracle-slice/candidate-full-source-sha256.json"
+      ],
+      "passed": 88
+    },
+    {
+      "stage": "simplifiedFinal88",
+      "source": "simplified-final",
+      "records": [
+        "raw-evidence.tar.gz::native-sx-oracle-slice/final-full.json",
+        "raw-evidence.tar.gz::native-sx-oracle-slice/final-full-source-sha256.json"
+      ],
+      "passed": 88
+    },
+    {
+      "stage": "additive172",
+      "source": "simplified-final",
+      "records": [
+        "raw-evidence.tar.gz::native-sx-first-checkpoint/full-172.json",
+        "raw-evidence.tar.gz::native-sx-first-checkpoint/preservation-audit.json",
+        "raw-evidence.tar.gz::native-sx-first-checkpoint/preserved-88-green/"
+      ],
+      "passed": 172,
+      "originalFullHistories": 84,
+      "fullActions": 19,
+      "appendedRealInitialHistories": 84
+    },
+    {
+      "stage": "exactFaults",
+      "source": "simplified-final",
+      "records": [
+        "fault-results.json",
+        "receipt-index.json",
+        "M58-killing-public-witness.json"
+      ],
+      "authoredKilled": 7,
+      "exactGeneratedKilled": 16,
+      "wholeMuiCoverageClaimed": false
+    },
+    {
+      "stage": "neighbors",
+      "source": "simplified-final",
+      "records": [
+        "raw-evidence.tar.gz::native-sx-oracle-slice/neighbor-native-inheritance.json",
+        "raw-evidence.tar.gz::native-sx-oracle-slice/neighbor-recipes.json"
+      ],
+      "passed": [
+        203,
+        275
+      ]
+    },
+    {
+      "stage": "finalQualityAndFormatting",
+      "source": "simplified-final",
+      "records": [
+        "quality-summary.json",
+        "formatting-semantic-preservation.json",
+        "size-comparison.json",
+        "frozen-study-check.json",
+        "final-independent-review.md"
+      ],
+      "note": "Full-file receiver fingerprints change only through recorded equal-AST formatting."
+    }
+  ],
+  "sourceVersions": "source-versions.json",
+  "transport": "transport-crosslink.json",
+  "setupFailures": [
+    "raw-evidence.tar.gz::native-sx-oracle-slice/attempt1-config-resolution.log",
+    "raw-evidence.tar.gz::native-sx-oracle-slice/attempt2-test-discovery-registered-red.log",
+    "raw-evidence.tar.gz::native-sx-oracle-slice/attempt3-browser-digest-registered-red.log",
+    "raw-evidence.tar.gz::native-sx-oracle-slice/attempt4-extra-source-premise-registered-red.log",
+    "raw-evidence.tar.gz::native-sx-current-fault-verification/attempt1-sandbox-denied/",
+    "raw-evidence.tar.gz::native-sx-current-fault-verification/attempt2-browser-sandbox-denied/",
+    "raw-evidence.tar.gz::native-sx-final-build/commands-attempt1.json",
+    "raw-evidence.tar.gz::native-sx-final-build/attempt2-commands.json"
+  ],
+  "allSetupFailuresSeparateFromSemanticKills": true,
+  "limits": "README.md#limits",
+  "adoption": "Scratch-prepared archive; parent verifies and adopts. No publication performed."
+}

@@ -1,0 +1,13 @@
+{
+  "public-download-verification.json": "731a5fafadc2d45e10792a2490a3f8fb4e1f8519cc9a2001c7a7ff1c1f1d7550",
+  "audit-summary.json": "52eb85885dec25bd5e968e33c1d84d11d898b7b284cf855dcc13464da5a7b8f9",
+  "final-release-validation.json": "b3d2fa3696df8ae7b86f8f5d7408d063552a5b11459140ba8282538696adfbe0",
+  "release-notes.md": "d26855db243bcd695c4d35fdd5185f4d0c3b5bc6f43ace65ef5a2553f758bfe6",
+  "engine-package-review.md": "3c1104a1681e6a9c2aa2bb077bcf36e055c66c9c423da9a914a168cad4075df9",
+  "devtools-package-review.md": "46b9a74063df51de1113df1070b2867719441b550268c4c8ce9a7f8323c05b1d",
+  "README.md": "ccb472fafd5d4702ab984962c786403a5d76ce8b385c7753e341ccc49dbcb2df",
+  "work-report.md": "346ed4558f3a019698c5f11b83a1cd90ae0d661310359520db5b308969236662",
+  "audit-integrity-verification.json": "d3143b1bb3a2a718737c978348fa000032f435842bf69997722d2bbda5b393b4",
+  "published-release.json": "321c907bdd0ab974e39e52b0ae6631ea1c3166cac4730b853a60280d2c57fbcb",
+  "SHA256SUMS": "c030c8cd8849dc9e0db36c23a0984e4ce301abe5266d01bb296041e4482c2d65"
+}

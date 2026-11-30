@@ -1,0 +1,18 @@
+[
+  {
+    "fault": "ignore-editor-insets",
+    "exitCode": 1
+  },
+  {
+    "fault": "ignore-internal-receipt",
+    "exitCode": 1
+  },
+  {
+    "fault": "cross-scope-frame",
+    "exitCode": 1
+  },
+  {
+    "fault": "leak-measurement-lane",
+    "exitCode": 1
+  }
+]

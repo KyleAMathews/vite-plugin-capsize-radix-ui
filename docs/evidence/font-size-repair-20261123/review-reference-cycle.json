@@ -1,0 +1,17 @@
+{
+  "cycle": {
+    "fontSize": "20px",
+    "reference": "20px",
+    "childFontSize": null
+  },
+  "absolute": {
+    "fontSize": "16.5px",
+    "reference": "15px",
+    "childFontSize": null
+  },
+  "relative": {
+    "fontSize": "15px",
+    "reference": "13.6364px",
+    "childFontSize": "16.3637px"
+  }
+}

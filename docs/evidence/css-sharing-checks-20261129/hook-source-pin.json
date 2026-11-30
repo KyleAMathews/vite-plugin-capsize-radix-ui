@@ -1,0 +1,19 @@
+{
+  "checkedAtUTC": "2026-11-29T15:08:49.504Z",
+  "canonicalCheckedFiles": 47,
+  "canonicalChangedSinceStart": [
+    "src/typography/mui-role-invariants.ts",
+    "src/typography/mui.ts"
+  ],
+  "canonicalContext": "Parent confirmed expected independent MUI two-file integration; this task only read canonical.",
+  "candidateChangedSincePinned": [],
+  "oldGraphChangedSinceStartingSource": [],
+  "sourceHashes": {
+    "src/typography/stylesheet.ts": "cee0fb0fa5dea313aee331448b0cf81e8a796aad19b1d7241deb300026220119",
+    "src/typography/native-control-source.ts": "c4c3c8b0734b1dd4a961c36900ba9cb03f3bb82e3e42a7e3cfa2d03fcf908200"
+  },
+  "oracleSha256": "9cef17a14ee2e93612ad353adda689e73f12ba391d28fa3a660a9b5122776b09",
+  "baselineOracleSha256": "9cef17a14ee2e93612ad353adda689e73f12ba391d28fa3a660a9b5122776b09",
+  "currentHistoryCount": 18,
+  "currentTestCount": 21
+}

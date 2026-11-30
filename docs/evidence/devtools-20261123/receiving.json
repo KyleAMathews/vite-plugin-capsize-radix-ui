@@ -1,0 +1,57 @@
+{
+  "browser": "157.0.8103.79",
+  "platform": "darwin",
+  "checks": [
+    "two instances have unique ids",
+    "profile diagram retains CSS source variables",
+    "closed select arrows change theme and default fonts",
+    "second panel remains independent",
+    "explicit body override retained",
+    "override released when equal to intervening default",
+    "range and textarea update exact host values",
+    "panel typography remains fixed across preview settings",
+    "panel stylesheet does not restyle outside button",
+    "external host updates are reflected",
+    "reset returns host default values",
+    "native Radix trigger owns caret",
+    "no browser errors"
+  ],
+  "errors": [],
+  "rangeState": {
+    "a": {
+      "preset": {
+        "id": "field",
+        "title": "Field notes",
+        "body": "Work Sans",
+        "heading": "Fraunces"
+      },
+      "body": "Work Sans",
+      "heading": "Fraunces",
+      "size": 18.5,
+      "ratio": 2,
+      "leading": 1.45,
+      "headingLeading": 1.1,
+      "profile": "regular",
+      "coverage": "basic-latin",
+      "customSamples": "Ågyp\ná"
+    },
+    "b": {
+      "preset": {
+        "id": "workday",
+        "title": "Workday",
+        "body": "Inter",
+        "heading": "Inter"
+      },
+      "body": "Inter",
+      "heading": "Inter",
+      "size": 16,
+      "ratio": 2,
+      "leading": 1.45,
+      "headingLeading": 1.1,
+      "profile": "regular",
+      "coverage": "basic-latin",
+      "customSamples": ""
+    }
+  },
+  "rangeValue": "18.5"
+}

@@ -1,0 +1,497 @@
+{
+  "scope": "Pure canonical adoption/source semantic comparison and complete saved canonical campaign audit; no new browser run.",
+  "head": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "counts": {
+    "passed": 81,
+    "failed": 0
+  },
+  "results": [
+    {
+      "name": "canonical model normalized emittedJS equals reviewed scratch",
+      "passed": true
+    },
+    {
+      "name": "all canonical/scratch phase-area-role/provenance model outputs equal",
+      "passed": true
+    },
+    {
+      "name": "canonical preserves reviewed enumerated",
+      "passed": true
+    },
+    {
+      "name": "canonical preserves reviewed states",
+      "passed": true
+    },
+    {
+      "name": "canonical preserves reviewed id",
+      "passed": true
+    },
+    {
+      "name": "canonical preserves reviewed owns",
+      "passed": true
+    },
+    {
+      "name": "canonical preserves reviewed histories",
+      "passed": true
+    },
+    {
+      "name": "canonical preserves reviewed model",
+      "passed": true
+    },
+    {
+      "name": "canonical preserves reviewed reached",
+      "passed": true
+    },
+    {
+      "name": "canonical preserves reviewed driver",
+      "passed": true
+    },
+    {
+      "name": "canonical preserves reviewed check",
+      "passed": true
+    },
+    {
+      "name": "canonical preserves reviewed calibrations",
+      "passed": true
+    },
+    {
+      "name": "authority now explicitly includes adopted apparent-size rule plus old scope/rhythm",
+      "passed": true
+    },
+    {
+      "name": "only law metadata authority changed",
+      "passed": true
+    },
+    {
+      "name": "normal relative oracle-model import; scratch alias absent",
+      "passed": true
+    },
+    {
+      "name": "full canonical report725/725 no failures/pending/todos",
+      "passed": true
+    },
+    {
+      "name": "every one of720 original histories appears exactly once in canonical report",
+      "passed": true
+    },
+    {
+      "name": "canonical enumeration remains reviewed720 histories exactly",
+      "passed": true
+    },
+    {
+      "name": "all three bound calibrations/reach/determinism explicitly passed",
+      "passed": true
+    },
+    {
+      "name": "registered calibration binding exists profile geometry leaks without changing role values",
+      "passed": true,
+      "details": {
+        "binding": {
+          "enumerated": 0
+        },
+        "history": {
+          "outer": "css",
+          "inner": "css",
+          "outerLast": false,
+          "portalInside": false,
+          "popup": "dialog",
+          "ancestor": "div"
+        }
+      }
+    },
+    {
+      "name": "registered calibration binding exists native label geometry leaks",
+      "passed": true,
+      "details": {
+        "binding": {
+          "enumerated": 72
+        },
+        "history": {
+          "outer": "css",
+          "inner": "base-ui",
+          "outerLast": false,
+          "portalInside": false,
+          "popup": "dialog",
+          "ancestor": "div"
+        }
+      }
+    },
+    {
+      "name": "registered calibration binding exists outer prose leaks into inner paragraph",
+      "passed": true,
+      "details": {
+        "binding": {
+          "enumerated": 0
+        },
+        "history": {
+          "outer": "css",
+          "inner": "css",
+          "outerLast": false,
+          "portalInside": false,
+          "popup": "dialog",
+          "ancestor": "div"
+        }
+      }
+    },
+    {
+      "name": "published reach counts match independently reconstructed full inventory",
+      "passed": true,
+      "details": {
+        "ancestor-code": 120,
+        "ancestor-div": 120,
+        "ancestor-kbd": 120,
+        "ancestor-native-code": 120,
+        "ancestor-pre": 120,
+        "ancestor-samp": 120,
+        "child-update": 720,
+        "contrast-family-update": 720,
+        "inner-base-ui": 144,
+        "inner-css": 144,
+        "inner-mui": 144,
+        "inner-radix": 144,
+        "inner-shadcn": 144,
+        "native-dialog": 120,
+        "native-menu": 120,
+        "outer-base-ui": 120,
+        "outer-css": 120,
+        "outer-first": 360,
+        "outer-last": 360,
+        "outer-mui": 240,
+        "outer-radix": 120,
+        "outer-shadcn": 120,
+        "parent-update": 720,
+        "portal-inside": 360,
+        "portal-outside": 360,
+        "reset": 720
+      }
+    },
+    {
+      "name": "every declared reach state has a positive canonical count",
+      "passed": true,
+      "details": {
+        "declared": 26,
+        "reported": 26
+      }
+    },
+    {
+      "name": "campaign source unchanged src/typography/responsive.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/scope-styles.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/control-focus.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/project-inspection.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/stylesheet.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/vertical-profile.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/reference-layout.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/code-styles.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/radix.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/responsive-invariants.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/integration-spacing.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/base-ui.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/line-spacing.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/mui.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/theme-context.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/mui-role-invariants.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/stylesheet-groups.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/font-coverage.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/native-inputs.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/code-roles.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/prose-styles.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/browser.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/quantities.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/theme-inspection.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/control-layout.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/native-input-source.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/base-ui-packet.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/font-normalization.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/paragraphs.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/index.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/font-source-build.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/native-input-family.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/shadcn.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/native-input-family-build.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/typography.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/theme-measures.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/text-style.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/input-padding.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/font-source-measure.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/theme-style.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged src/typography/font-envelope.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged oracles/mixed-scope-driver.ts",
+      "passed": true
+    },
+    {
+      "name": "campaign source unchanged oracles/mixed-scope-fixture.tsx",
+      "passed": true
+    },
+    {
+      "name": "only model/oracle lexical+authority files differ since campaign",
+      "passed": true,
+      "details": [
+        {
+          "file": "oracles/mixed-scope-model.ts",
+          "before": "d165a6f057ada6fc26d4c27d984e461d711cd290504aefc3fdc97b0b84273f50",
+          "after": "9d13c02f52698aa503d62184d6a995d23f483c4de0e5c724188c8714fae8990e"
+        },
+        {
+          "file": "oracles/mixed-scope.oracle.test.ts",
+          "before": "7206b59d983c9714ad9d3789c989d9fa69bf115c983673feff6e1e973c08d2e2",
+          "after": "1ed1eb5fcb97b7ced6c522574a79b362205172a3fcbe2e733df73d936300c1eb"
+        }
+      ]
+    },
+    {
+      "name": "precleanup model hash reconstructed from final lexical changes",
+      "passed": true,
+      "details": {
+        "reconstructed": "d165a6f057ada6fc26d4c27d984e461d711cd290504aefc3fdc97b0b84273f50",
+        "expected": "d165a6f057ada6fc26d4c27d984e461d711cd290504aefc3fdc97b0b84273f50"
+      }
+    },
+    {
+      "name": "campaign oracle hash reconstructed from unused import and authority-only change",
+      "passed": true,
+      "details": {
+        "reconstructed": "7206b59d983c9714ad9d3789c989d9fa69bf115c983673feff6e1e973c08d2e2",
+        "expected": "7206b59d983c9714ad9d3789c989d9fa69bf115c983673feff6e1e973c08d2e2"
+      }
+    },
+    {
+      "name": "reviewed underlying source still unchanged oracles/mixed-scope-plan.ts",
+      "passed": true
+    },
+    {
+      "name": "reviewed underlying source still unchanged oracles/mixed-scope-driver.ts",
+      "passed": true
+    },
+    {
+      "name": "reviewed underlying source still unchanged oracles/mixed-scope-fixture.tsx",
+      "passed": true
+    },
+    {
+      "name": "reviewed underlying source still unchanged oracles/mixed-scope.vitest.config.ts",
+      "passed": true
+    },
+    {
+      "name": "reviewed underlying source still unchanged oracles/apparent-size-model.ts",
+      "passed": true
+    },
+    {
+      "name": "reviewed underlying source still unchanged oracles/code-font-inputs.ts",
+      "passed": true
+    },
+    {
+      "name": "reviewed underlying source still unchanged src/typography/scope-styles.ts",
+      "passed": true
+    },
+    {
+      "name": "reviewed underlying source still unchanged src/typography/typography.ts",
+      "passed": true
+    },
+    {
+      "name": "reviewed underlying source still unchanged docs/apparent-size-law.md",
+      "passed": true
+    },
+    {
+      "name": "final canonical checker accepts prior reviewed clean trace",
+      "passed": true
+    },
+    {
+      "name": "final canonical checker rejects prior actual scale fault",
+      "passed": true
+    }
+  ],
+  "canonicalCampaign": {
+    "histories": 720,
+    "total": 725,
+    "passed": 725,
+    "failed": 0,
+    "pending": 0,
+    "special": [
+      "reach",
+      "calibration: profile geometry leaks without changing role values",
+      "calibration: native label geometry leaks",
+      "calibration: outer prose leaks into inner paragraph",
+      "determinism"
+    ],
+    "reach": {
+      "ancestor-code": 120,
+      "ancestor-div": 120,
+      "ancestor-kbd": 120,
+      "ancestor-native-code": 120,
+      "ancestor-pre": 120,
+      "ancestor-samp": 120,
+      "child-update": 720,
+      "contrast-family-update": 720,
+      "inner-base-ui": 144,
+      "inner-css": 144,
+      "inner-mui": 144,
+      "inner-radix": 144,
+      "inner-shadcn": 144,
+      "native-dialog": 120,
+      "native-menu": 120,
+      "outer-base-ui": 120,
+      "outer-css": 120,
+      "outer-first": 360,
+      "outer-last": 360,
+      "outer-mui": 240,
+      "outer-radix": 120,
+      "outer-shadcn": 120,
+      "parent-update": 720,
+      "portal-inside": 360,
+      "portal-outside": 360,
+      "reset": 720
+    }
+  },
+  "campaignIdentityChanges": [
+    {
+      "file": "oracles/mixed-scope-model.ts",
+      "before": "d165a6f057ada6fc26d4c27d984e461d711cd290504aefc3fdc97b0b84273f50",
+      "after": "9d13c02f52698aa503d62184d6a995d23f483c4de0e5c724188c8714fae8990e"
+    },
+    {
+      "file": "oracles/mixed-scope.oracle.test.ts",
+      "before": "7206b59d983c9714ad9d3789c989d9fa69bf115c983673feff6e1e973c08d2e2",
+      "after": "1ed1eb5fcb97b7ced6c522574a79b362205172a3fcbe2e733df73d936300c1eb"
+    }
+  ],
+  "remainingDebt": [
+    "Legacy byte-level font-delivery/selection and synthetic-oblique paint certification",
+    "Receiving acquisition/browser/cleanup error classification",
+    "Private/computed-string sameGeometry behavior-gate migration",
+    "Other browser/OS/native-paint/fallback certification",
+    "Versioning final review evidence"
+  ],
+  "hashes": {
+    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/mixed-scope-model-repair/closing-adoption-checks.cjs": "cf03c42a45823889a939560bba53fcf11d10e68f89c7f27b73b684bb2f401360",
+    "/Users/kyle.mathews/programs/typography-next/oracles/mixed-scope-model.ts": "9d13c02f52698aa503d62184d6a995d23f483c4de0e5c724188c8714fae8990e",
+    "/Users/kyle.mathews/programs/typography-next/oracles/mixed-scope.oracle.test.ts": "1ed1eb5fcb97b7ced6c522574a79b362205172a3fcbe2e733df73d936300c1eb",
+    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/mixed-scope-model-repair/canonical-full.json": "cfbb8e15876848a53616b64a60a7bf1fe69d9dfb5400bcac7b391ee6029fd934",
+    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/mixed-scope-model-repair/canonical-full.log": "129fd6fa8c1e1d37a2955223b4bc676e8d50c97770d0a21b1a84632270c02288",
+    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/mixed-scope-model-repair/canonical-before-campaign-sha256.json": "d2cd3b467bb44f1e19f1177998a5a199b52638d22be5e9c58fef731a2204cc00",
+    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/mixed-scope-model-repair/model.ts": "fd56f040fd3772af946b9edc57aa8c715d188266a4f7743737c50a2de2588636",
+    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/mixed-scope-model-repair/corrected-mixed-scope.oracle.test.ts": "e8e3caf38b085c2dab3f580d566b0b60a7cc07102be13b2d0ae0d0d5c5ad3739",
+    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/mixed-scope-model-repair/independent-review.md": "5ce11d2aa9e83ea638e2414a0d80ace2695cc15983f35be3370e73c6e7cd4893"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "typography-next-devtools",
+  "version": "0.3.0-preview.20261124.2",
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "oraclePin": "6d05f05",
+  "changes": "Adopted prose table/abbreviation/wrapped-terminal defaults and exact bold source/code roles; shadcn medium-weight source selection; demo spacing-token and once-only comparison audit. Current provisional appearance score and frozen studies unchanged. Stable portability and complete native paint remain open.",
+  "sourceState": "Uncommitted experimental working-tree snapshot. The release tag identifies its repository base; this package is the actual distribution snapshot.",
+  "buildHashes": {
+    "dist/THIRD_PARTY_NOTICES.txt": "91205574a55a8b91141426f38a96671da6e606c6db7ec68dffa341deacc66cde",
+    "dist/index.d.mts": "a6ef37488ebd968bcaed89547630b80783b848ea1ab52d5e80e79de12dbfca7b",
+    "dist/index.d.ts": "a6ef37488ebd968bcaed89547630b80783b848ea1ab52d5e80e79de12dbfca7b",
+    "dist/index.js": "4327ec50d08ebc7465db5fc90bc954cd45081d3b9d6da35efcade58baa1cdb01",
+    "dist/index.mjs": "e23117de051e67c0cdd4adfd32dfc2ab3887e38271f4e6809ff733b601ca47dc",
+    "dist/styles.css": "1be57d270199f04b1f44fdbab9ffc575fc885ed2c65bf04e14719af56cdf63c1"
+  }
+}

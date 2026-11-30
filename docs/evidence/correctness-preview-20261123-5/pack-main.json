@@ -1,0 +1,356 @@
+[
+  {
+    "id": "vite-plugin-capsize-radix@0.3.0-preview.20261123.5",
+    "name": "vite-plugin-capsize-radix",
+    "version": "0.3.0-preview.20261123.5",
+    "size": 390629,
+    "unpackedSize": 2718524,
+    "shasum": "46a0aa73100073fc6512c88c188d008bd5a29cc6",
+    "integrity": "sha512-0TJ/bM8xu7anlwDJox9BmW8YZgQBWkwGjaa9zb7QWRpki84vFNVmlfsWLkpjhQ5qQ0CycCkWqOPIL9hzrr7SNg==",
+    "filename": "vite-plugin-capsize-radix-0.3.0-preview.20261123.5.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 1069,
+        "mode": 420
+      },
+      {
+        "path": "PREVIEW.md",
+        "size": 8776,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 8668,
+        "mode": 420
+      },
+      {
+        "path": "SKILL.md",
+        "size": 31812,
+        "mode": 420
+      },
+      {
+        "path": "SNAPSHOT.json",
+        "size": 10187,
+        "mode": 420
+      },
+      {
+        "path": "dist/chunk-4NZYVA6K.mjs",
+        "size": 180,
+        "mode": 420
+      },
+      {
+        "path": "dist/chunk-5EO4K3FZ.mjs",
+        "size": 1320,
+        "mode": 420
+      },
+      {
+        "path": "dist/chunk-BUVNGCSR.mjs",
+        "size": 2894,
+        "mode": 420
+      },
+      {
+        "path": "dist/chunk-CCH3CYVJ.mjs",
+        "size": 11493,
+        "mode": 420
+      },
+      {
+        "path": "dist/chunk-QZ7TP4HQ.mjs",
+        "size": 341,
+        "mode": 420
+      },
+      {
+        "path": "dist/chunk-W56SJ2TH.mjs",
+        "size": 1400,
+        "mode": 420
+      },
+      {
+        "path": "dist/chunk-XWGGOJZ5.mjs",
+        "size": 25206,
+        "mode": 420
+      },
+      {
+        "path": "dist/code-roles-C1Kn6iX4.d.mts",
+        "size": 1315,
+        "mode": 420
+      },
+      {
+        "path": "dist/code-roles-C1Kn6iX4.d.ts",
+        "size": 1315,
+        "mode": 420
+      },
+      {
+        "path": "dist/devtools.css",
+        "size": 1004740,
+        "mode": 420
+      },
+      {
+        "path": "dist/devtools/index.d.mts",
+        "size": 2239,
+        "mode": 420
+      },
+      {
+        "path": "dist/devtools/index.d.ts",
+        "size": 2239,
+        "mode": 420
+      },
+      {
+        "path": "dist/devtools/index.js",
+        "size": 122371,
+        "mode": 420
+      },
+      {
+        "path": "dist/devtools/index.mjs",
+        "size": 120809,
+        "mode": 420
+      },
+      {
+        "path": "dist/devtools/styles.css",
+        "size": 1004740,
+        "mode": 420
+      },
+      {
+        "path": "dist/devtools/THIRD_PARTY_NOTICES.txt",
+        "size": 18334,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.mts",
+        "size": 507,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 507,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 12338,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.mjs",
+        "size": 10143,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography-DeKbicTb.d.mts",
+        "size": 10470,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography-DPHZ_Hlp.d.ts",
+        "size": 10469,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/base-ui.d.mts",
+        "size": 2058,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/base-ui.d.ts",
+        "size": 2056,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/base-ui.js",
+        "size": 2492,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/base-ui.mjs",
+        "size": 171,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/browser.d.mts",
+        "size": 908,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/browser.d.ts",
+        "size": 906,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/browser.js",
+        "size": 8636,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/browser.mjs",
+        "size": 6601,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/build.d.mts",
+        "size": 1898,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/build.d.ts",
+        "size": 1897,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/build.js",
+        "size": 4943,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/build.mjs",
+        "size": 3885,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/index.d.mts",
+        "size": 4143,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/index.d.ts",
+        "size": 4140,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/index.js",
+        "size": 47744,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/index.mjs",
+        "size": 5341,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/inspection.d.mts",
+        "size": 1693,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/inspection.d.ts",
+        "size": 1691,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/inspection.js",
+        "size": 43043,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/inspection.mjs",
+        "size": 1905,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/mui.d.mts",
+        "size": 19316,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/mui.d.ts",
+        "size": 19314,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/mui.js",
+        "size": 19015,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/mui.mjs",
+        "size": 9313,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/radix.d.mts",
+        "size": 994,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/radix.d.ts",
+        "size": 992,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/radix.js",
+        "size": 1626,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/radix.mjs",
+        "size": 623,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/shadcn.d.mts",
+        "size": 1539,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/shadcn.d.ts",
+        "size": 1537,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/shadcn.js",
+        "size": 8507,
+        "mode": 420
+      },
+      {
+        "path": "dist/typography/shadcn.mjs",
+        "size": 3783,
+        "mode": 420
+      },
+      {
+        "path": "docs/base-ui-spacing.md",
+        "size": 1588,
+        "mode": 420
+      },
+      {
+        "path": "docs/browser-support.md",
+        "size": 4962,
+        "mode": 420
+      },
+      {
+        "path": "docs/devtools.md",
+        "size": 5027,
+        "mode": 420
+      },
+      {
+        "path": "docs/font-sources.md",
+        "size": 3800,
+        "mode": 420
+      },
+      {
+        "path": "docs/mcp.md",
+        "size": 3197,
+        "mode": 420
+      },
+      {
+        "path": "docs/spacing-tokens.md",
+        "size": 6240,
+        "mode": 420
+      },
+      {
+        "path": "docs/typography-engine.md",
+        "size": 22586,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 3796,
+        "mode": 420
+      },
+      {
+        "path": "skills/typography-theme/SKILL.md",
+        "size": 8736,
+        "mode": 420
+      }
+    ],
+    "entryCount": 68,
+    "bundled": []
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-29",
+  "scope": "Experimental opt-in Node build helpers; CSS default unchanged",
+  "source": {
+    "oracles/codec-family-receiving.vitest.config.ts": {
+      "before": null,
+      "after": "2549a69e4e27224af7f31deeb8fa47d7e9a9bfb544db570fe52eec1d5749e419"
+    },
+    "oracles/codec-receiving-entry.ts": {
+      "before": null,
+      "after": "99c46abdfa4f11fadc6dc3af0a54045028928187f3712cbaa31cf1ec5862c249"
+    },
+    "oracles/static-font-asset-boundaries.oracle.test.ts": {
+      "before": null,
+      "after": "42ab249316a71089ad5834a916eafb3c56ce6255a085ee4636eded3860b9c187"
+    },
+    "oracles/static-font-asset-boundaries.vitest.config.ts": {
+      "before": null,
+      "after": "6454415c5726f6ef1282c5f1a82ba1bd7ffa7b03f4dcfa00c9866cd293f73e5a"
+    },
+    "oracles/static-font-asset-entry.oracle.test.ts": {
+      "before": null,
+      "after": "4ee3d0a34512d64b30bbef869aeaf3a0bff4745c38b886aa5bb1ff3dc788e672"
+    },
+    "oracles/static-font-asset-model.ts": {
+      "before": null,
+      "after": "341f673d4f2478d4e1e82b771f4a881b4679dd296ee8b40de2f425df484c4824"
+    },
+    "oracles/static-font-asset-structure-model.ts": {
+      "before": null,
+      "after": "8e5fe5d7cb413b4708c538a200700b2b1612e9c935e9dc8b9079b7ba67bc3936"
+    },
+    "oracles/static-font-asset-structure.oracle.test.ts": {
+      "before": null,
+      "after": "55eee56d84da038268efce4483aa4880104bc3a8429fcdf6edbe1fbcb25c98e8"
+    },
+    "oracles/static-font-asset-structure.vitest.config.ts": {
+      "before": null,
+      "after": "534cada200973bca9f533e8dee9134a79cd040d5140985f352dfe28050a60b12"
+    },
+    "oracles/static-font-asset.oracle.test.ts": {
+      "before": null,
+      "after": "2cf7c3d7525cedc15f778394f3132453888b0915a998a1f7915eb04d0076eeb3"
+    },
+    "oracles/static-font-asset.tsconfig.json": {
+      "before": null,
+      "after": "0a3868923907e1405d68a877be2802a640049a79aa6e4aea55c9ce31766f89ba"
+    },
+    "oracles/static-font-asset.vitest.config.ts": {
+      "before": null,
+      "after": "62490840a77cbadf3442a19fcb952f4da264f176698a798fb394bd7763047ddc"
+    },
+    "oracles/static-font-family-model.ts": {
+      "before": null,
+      "after": "f18ec4bf51e9ac68ecc9e6056b72a4428aaafd788fe41c4b1b1b3fe130144e7d"
+    },
+    "oracles/static-font-family.oracle.test.ts": {
+      "before": null,
+      "after": "7208dbe1d7482a0f668b93cd72eb803882e7315e17f9631b7acf061f8bab62bd"
+    },
+    "oracles/static-font-family.tsconfig.json": {
+      "before": null,
+      "after": "f6fc34942e1745b3f174b4964a3039365dd5656da32625aecf571efd7f7b7959"
+    },
+    "oracles/static-font-family.vitest.config.ts": {
+      "before": null,
+      "after": "be3c8579aef01fa7a1bb5fdff10952efaea49943a5f50473ee8b088ebf6075ef"
+    },
+    "oracles/woff2-concurrency.oracle.test.ts": {
+      "before": null,
+      "after": "59fd094b04a846d80bcb4a26537525e6c639de02f515841d5d797f390c0b997c"
+    },
+    "oracles/woff2-concurrency.tsconfig.json": {
+      "before": null,
+      "after": "fa6243df76a64ac21bd58fac7e72d75d42d0c0f7e3b85689337148bbc9950033"
+    },
+    "oracles/woff2-concurrency.vitest.config.ts": {
+      "before": null,
+      "after": "1e7144b85cdbfe5d789cba165e59d605c01f7aaf2446c45d443117a00e94844f"
+    },
+    "oracles/woff2-isolation-faults.vitest.config.ts": {
+      "before": null,
+      "after": "f3ac38e73f8cecba85100d7dbe6c419749f91336d3ecc25c4c66b51687cd66ba"
+    },
+    "oracles/woff2-owned.oracle.test.ts": {
+      "before": null,
+      "after": "05f8fc92a5298a6ef33e80fdb4c91f1131f61893463139f4598540ab014c6610"
+    },
+    "src/typography/font-source-build.ts": {
+      "before": "220472d847c4f520ca305d6fe0812edcb93d71e7fe9ff3078083c1a5da8c0d14",
+      "after": "fb4217d7eb54cdb3ee2438dd791b4221ffe2c69b2c727233608960ed054e4423"
+    },
+    "src/typography/native-input-source.ts": {
+      "before": "5d8f4315a52632aaba0fa3aef0f96bfe21257aa6f27339bb7706ba9cfd338d62",
+      "after": "5542e2b60b4b80f48d133ef2777976e39aa3d2672141bb6bd5b857dc20b94e85"
+    },
+    "src/typography/static-font-asset.ts": {
+      "before": null,
+      "after": "f4ddbb6351a0ad5edb9e694856f1eb01fff17110ce78aaa1560d11d6937b4887"
+    },
+    "src/typography/static-font-family.ts": {
+      "before": null,
+      "after": "8a5b95a37662b2b60ad2480a992d2433963deca993530bc439ace186be1b720d"
+    },
+    "src/typography/woff2-owned.ts": {
+      "before": null,
+      "after": "f0c444d5bf45dd589360f23a55a7088d6d2371eb5b6098d548557dd4a2576b5e"
+    }
+  },
+  "knownGaps": [
+    "Codec selected source faults8/9: final verification-decode bypass unobserved; saved independent review provisional.",
+    "Earlier full asset parser inventory has unresolved automatic coverage gaps; no full audit or validator certificate."
+  ]
+}

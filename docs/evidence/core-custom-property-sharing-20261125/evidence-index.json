@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "archiveName": "core-custom-property-sharing-20261125",
+  "pathNotation": "raw-evidence.tar.gz::<member> points to an included member. A trailing slash points to an included subtree. Historical raw manifests and original paths can name excluded provenance; only explicit archive links promise bundled content.",
+  "chronology": [
+    {
+      "stage": "earlier structural A/B/C research",
+      "records": [
+        "raw-evidence.tar.gz::prior-research/README.md",
+        "raw-evidence.tar.gz::prior-research/summary.json",
+        "raw-evidence.tar.gz::prior-research/witness-results.json"
+      ],
+      "credit": "Source-projection diagnostics and one witness only; not registered A1 clearance."
+    },
+    {
+      "stage": "frozen paired preparation",
+      "records": [
+        "raw-evidence.tar.gz::adoption/manifest.json",
+        "raw-evidence.tar.gz::adoption/identity-check.json",
+        "raw-evidence.tar.gz::adoption/additional-inputs.json",
+        "raw-evidence.tar.gz::adoption/receiving-rebind.json"
+      ],
+      "productionBefore": "108c4405bf7970dbb275b1f6630e94a683f3be78d5f38bf2e89efafb3f62d5f1",
+      "productionAfter": "622fbdecda8bcc636da0c91193877c3f3a69e6d94d026305589ffd46fe75892b"
+    },
+    {
+      "stage": "paired full existing receiving",
+      "records": [
+        "receiving-summary.json",
+        "raw-evidence.tar.gz::adoption/receiving/"
+      ],
+      "selectedChecksPerArm": 3310,
+      "facadeUnselectedPerArm": 135,
+      "wholeSelectedNamesMatch": true
+    },
+    {
+      "stage": "initial faults and diagnostic misses",
+      "records": [
+        "raw-evidence.tar.gz::adoption/mutation-accounting.json",
+        "raw-evidence.tar.gz::adoption/negative-witness-audit-initial75.json",
+        "raw-evidence.tar.gz::adoption/open-observation-differences.json"
+      ],
+      "credit": "All initial outcomes preserved; no setup/runtime kill credit."
+    },
+    {
+      "stage": "isolated source-role and aliases",
+      "records": [
+        "supplemental-summary.json",
+        "DESIGN-GRAMMAR.md",
+        "raw-evidence.tar.gz::adoption/isolated-source-receiving/witnesses/",
+        "raw-evidence.tar.gz::adoption/isolated-source-receiving/oracle-only.patch"
+      ],
+      "supplementalChecksPerArm": 12,
+      "combinedDistinctPerArm": 3322
+    },
+    {
+      "stage": "final exact fault accounting",
+      "records": [
+        "authored-controls.json",
+        "generated-dispositions.json",
+        "raw-evidence.tar.gz::adoption/negative-witness-audit.json"
+      ],
+      "beforeAuthored": "38/39 killed",
+      "candidateAuthored": "41/42 killed",
+      "addedGeneratedKilled": 1,
+      "addedGeneratedFrameworkOpen": 8,
+      "sharedReturnOriginal": "framework-open",
+      "otherSharedGeneratedUnexecuted": 54
+    },
+    {
+      "stage": "formatted handoff and independent review",
+      "records": [
+        "source-versions.json",
+        "independent-review.md",
+        "raw-evidence.tar.gz::adoption/formatted-promotion/manifest.json",
+        "raw-evidence.tar.gz::adoption/review-a1/formatted-promotion-verification.json"
+      ]
+    },
+    {
+      "stage": "final combined source",
+      "records": [
+        "final-current-status.json",
+        "final-current-summary.json",
+        "code626-chronology.json",
+        "raw-evidence.tar.gz::final-current/closing-review.md"
+      ],
+      "readyByParentHandoff": true
+    }
+  ],
+  "sourceCopies": "source-input-index.json",
+  "exclusions": "excluded-provenance.json",
+  "boundedClaims": {
+    "pairedDistinctPerArm": 3322,
+    "beforeAuthoredKilled": 38,
+    "beforeAuthoredTotal": 39,
+    "afterAuthoredKilled": 41,
+    "afterAuthoredTotal": 42,
+    "addedGeneratedKilled": 1,
+    "addedGeneratedOpen": 8,
+    "sharedReturnOriginalOpen": true,
+    "otherSharedGeneratedUnexecuted": 54,
+    "zeroGapsClaimed": false,
+    "completeOperatorCoverageClaimed": false,
+    "fiftyTimesTargetClaimed": false
+  },
+  "limits": "README.md#archive-contents-and-limits"
+}

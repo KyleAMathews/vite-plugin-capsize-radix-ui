@@ -1,0 +1,280 @@
+{
+  "status": "independent-css-byte-metrics-check-passed",
+  "reviewedAt": "2026-11-25T01:23:43.534Z",
+  "limits": "Byte verification only; gzip/Brotli measured from rawCSS; source receipts checked at review time rather than made atomic compile snapshots.",
+  "metrics": [
+    {
+      "folder": "css-size-final",
+      "file": "mui-native.css",
+      "rawBytes": 73683,
+      "sha256": "9aded5a8aa3253d7e59820b0b7b0c9044ddd91639a7b68ad0e1b5a5f626c862e"
+    },
+    {
+      "folder": "css-size-final",
+      "file": "radix-1.css",
+      "rawBytes": 308636,
+      "sha256": "9983c370bf2ba0b0b8c01f995299b02264b177d345285ea62b8485c6c282cd90"
+    },
+    {
+      "folder": "css-size-final",
+      "file": "base-ui-1.css",
+      "rawBytes": 160270,
+      "sha256": "dd4487891d717d4a8a155b284f530441a68719234cd585de616d0a5af3105e2e"
+    },
+    {
+      "folder": "css-size-final",
+      "file": "shadcn-1.css",
+      "rawBytes": 253595,
+      "sha256": "e6ea7364e03dd542c53f5b9cc4c881cb13880cb29cc602df93cc8878dc83c643"
+    },
+    {
+      "folder": "css-size-final",
+      "file": "mui-1.css",
+      "rawBytes": 1894809,
+      "sha256": "b5f43dce746f6e7226abef21e87a37c77aee19ce85554a4d29e47bde4810b131"
+    },
+    {
+      "folder": "css-size-final",
+      "file": "radix-3.css",
+      "rawBytes": 925412,
+      "sha256": "9ccaca0bb78ffa21283e860503bffa36b22f155c5ea33d0e07f55f669b6d81c6"
+    },
+    {
+      "folder": "css-size-final",
+      "file": "base-ui-3.css",
+      "rawBytes": 479056,
+      "sha256": "20c10a6f631e3365b9b9480f1c7af69626e60a06e340dfc03b7bf5e028e1dbf7"
+    },
+    {
+      "folder": "css-size-final",
+      "file": "shadcn-3.css",
+      "rawBytes": 1081268,
+      "sha256": "13e7680d474ce44ed5b4532aac1beeb59bc778e7a144dc164190b8bf64443237"
+    },
+    {
+      "folder": "css-size-final",
+      "file": "mui-3.css",
+      "rawBytes": 5560204,
+      "sha256": "2533bef58ea6cbd7719f895311038f45a17b72db28b4c31b79968c85b1a39b13"
+    },
+    {
+      "folder": "css-size-final",
+      "file": "mui-1-native-roles.css",
+      "rawBytes": 1735666,
+      "sha256": "ba258b8ea1027c5ee79413a50c0586d3e7212722c77e606f704fac6eebe417c1"
+    },
+    {
+      "folder": "css-size-final",
+      "file": "mui-3-native-roles.css",
+      "rawBytes": 5082618,
+      "sha256": "c2a458e51c30a67f95d3261ba44c76bad913872565611228e9707175b19fdf22"
+    },
+    {
+      "folder": "css-size-reviewed",
+      "file": "mui-native.css",
+      "rawBytes": 73683,
+      "sha256": "9aded5a8aa3253d7e59820b0b7b0c9044ddd91639a7b68ad0e1b5a5f626c862e"
+    },
+    {
+      "folder": "css-size-reviewed",
+      "file": "radix-1.css",
+      "rawBytes": 308636,
+      "sha256": "9983c370bf2ba0b0b8c01f995299b02264b177d345285ea62b8485c6c282cd90"
+    },
+    {
+      "folder": "css-size-reviewed",
+      "file": "base-ui-1.css",
+      "rawBytes": 160270,
+      "sha256": "dd4487891d717d4a8a155b284f530441a68719234cd585de616d0a5af3105e2e"
+    },
+    {
+      "folder": "css-size-reviewed",
+      "file": "shadcn-1.css",
+      "rawBytes": 253595,
+      "sha256": "e6ea7364e03dd542c53f5b9cc4c881cb13880cb29cc602df93cc8878dc83c643"
+    },
+    {
+      "folder": "css-size-reviewed",
+      "file": "mui-1.css",
+      "rawBytes": 1894809,
+      "sha256": "b5f43dce746f6e7226abef21e87a37c77aee19ce85554a4d29e47bde4810b131"
+    },
+    {
+      "folder": "css-size-reviewed",
+      "file": "radix-3.css",
+      "rawBytes": 925412,
+      "sha256": "9ccaca0bb78ffa21283e860503bffa36b22f155c5ea33d0e07f55f669b6d81c6"
+    },
+    {
+      "folder": "css-size-reviewed",
+      "file": "base-ui-3.css",
+      "rawBytes": 479056,
+      "sha256": "20c10a6f631e3365b9b9480f1c7af69626e60a06e340dfc03b7bf5e028e1dbf7"
+    },
+    {
+      "folder": "css-size-reviewed",
+      "file": "shadcn-3.css",
+      "rawBytes": 1081268,
+      "sha256": "13e7680d474ce44ed5b4532aac1beeb59bc778e7a144dc164190b8bf64443237"
+    },
+    {
+      "folder": "css-size-reviewed",
+      "file": "mui-3.css",
+      "rawBytes": 5560204,
+      "sha256": "2533bef58ea6cbd7719f895311038f45a17b72db28b4c31b79968c85b1a39b13"
+    },
+    {
+      "folder": "css-size-reviewed",
+      "file": "mui-1-native-roles.css",
+      "rawBytes": 1735666,
+      "sha256": "ba258b8ea1027c5ee79413a50c0586d3e7212722c77e606f704fac6eebe417c1"
+    },
+    {
+      "folder": "css-size-reviewed",
+      "file": "mui-3-native-roles.css",
+      "rawBytes": 5082618,
+      "sha256": "c2a458e51c30a67f95d3261ba44c76bad913872565611228e9707175b19fdf22"
+    }
+  ],
+  "sourceSha256": [
+    {
+      "file": "oracles/apparent-size-model.ts",
+      "expected": "c1ac98a90dc23da76b01982c1424e74c90baa3844d5471430708f8d7eb7587b0",
+      "actual": "c1ac98a90dc23da76b01982c1424e74c90baa3844d5471430708f8d7eb7587b0"
+    },
+    {
+      "file": "oracles/code-font-inputs.ts",
+      "expected": "896fa12efd74585f183cc8434df75b754f2013b2285916ace281e051370686d0",
+      "actual": "896fa12efd74585f183cc8434df75b754f2013b2285916ace281e051370686d0"
+    },
+    {
+      "file": "package.json",
+      "expected": "a5f548adc25e75a0a6770b09df2dcd2681d9b4ee456834d3eb4a4227b48de8ac",
+      "actual": "a5f548adc25e75a0a6770b09df2dcd2681d9b4ee456834d3eb4a4227b48de8ac"
+    },
+    {
+      "file": "pnpm-lock.yaml",
+      "expected": "ae6f1f6afc01e49764bd85d34c28c3fcfe8d528434a9cfd1ad4f1120180bf71d",
+      "actual": "ae6f1f6afc01e49764bd85d34c28c3fcfe8d528434a9cfd1ad4f1120180bf71d"
+    },
+    {
+      "file": "scripts/measure-typography-css.mjs",
+      "expected": "e8505a420f59e12f6041d3fb32b9f4764b99d93d38a6fc7d3082a139bb3c4962",
+      "actual": "e8505a420f59e12f6041d3fb32b9f4764b99d93d38a6fc7d3082a139bb3c4962"
+    },
+    {
+      "file": "src/typography/base-ui.ts",
+      "expected": "44c6d94dd6ab1737abe8dcd2462ae4a49983c1061a2e82b8064851d0bbfa609d",
+      "actual": "44c6d94dd6ab1737abe8dcd2462ae4a49983c1061a2e82b8064851d0bbfa609d"
+    },
+    {
+      "file": "src/typography/code-roles.ts",
+      "expected": "c22505a8d9dbdd1ff190d11aab0ee3fa421bab7ebde4115e6926835d421ae5b8",
+      "actual": "c22505a8d9dbdd1ff190d11aab0ee3fa421bab7ebde4115e6926835d421ae5b8"
+    },
+    {
+      "file": "src/typography/code-styles.ts",
+      "expected": "6f70a513739ee595c3a897d9fe66b8a9b2fae1838edcb13f19e10dd1e9aee431",
+      "actual": "6f70a513739ee595c3a897d9fe66b8a9b2fae1838edcb13f19e10dd1e9aee431"
+    },
+    {
+      "file": "src/typography/control-focus.ts",
+      "expected": "aa59d5475a5f92491cf6ed8d091b95b81192694c6a1d9a82fbf4e5a41ef06c4d",
+      "actual": "aa59d5475a5f92491cf6ed8d091b95b81192694c6a1d9a82fbf4e5a41ef06c4d"
+    },
+    {
+      "file": "src/typography/control-layout.ts",
+      "expected": "055754031adceaeed82b038ba259525036fe0dec507508d0478a52ae48ae8495",
+      "actual": "055754031adceaeed82b038ba259525036fe0dec507508d0478a52ae48ae8495"
+    },
+    {
+      "file": "src/typography/font-normalization.ts",
+      "expected": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+      "actual": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c"
+    },
+    {
+      "file": "src/typography/integration-spacing.ts",
+      "expected": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3",
+      "actual": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3"
+    },
+    {
+      "file": "src/typography/mui.ts",
+      "expected": "b11727b150444f335f4e34548ab1b3f5d1ae530afa71263511795cb7c66480d7",
+      "actual": "b11727b150444f335f4e34548ab1b3f5d1ae530afa71263511795cb7c66480d7"
+    },
+    {
+      "file": "src/typography/native-input-family.ts",
+      "expected": "82f41d1858b6896fe15040b8effbae5b4c96b8e3f8609e529827e11dfff08a5b",
+      "actual": "82f41d1858b6896fe15040b8effbae5b4c96b8e3f8609e529827e11dfff08a5b"
+    },
+    {
+      "file": "src/typography/paragraphs.ts",
+      "expected": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61",
+      "actual": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61"
+    },
+    {
+      "file": "src/typography/prose-styles.ts",
+      "expected": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0",
+      "actual": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0"
+    },
+    {
+      "file": "src/typography/quantities.ts",
+      "expected": "d274660fa028123ad190c9ed86cf2417baac7a3587aba3cf117ec2270d852ef8",
+      "actual": "d274660fa028123ad190c9ed86cf2417baac7a3587aba3cf117ec2270d852ef8"
+    },
+    {
+      "file": "src/typography/radix.ts",
+      "expected": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde",
+      "actual": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde"
+    },
+    {
+      "file": "src/typography/reference-layout.ts",
+      "expected": "b489afca01fecfbe38246f25b53ffad46f509b1d75ac525c5b426d026db6d250",
+      "actual": "b489afca01fecfbe38246f25b53ffad46f509b1d75ac525c5b426d026db6d250"
+    },
+    {
+      "file": "src/typography/responsive.ts",
+      "expected": "19fbe9d33dd0baa95e0c0927b3eb6e7b628dd810db025183eeecce051ffb91d1",
+      "actual": "19fbe9d33dd0baa95e0c0927b3eb6e7b628dd810db025183eeecce051ffb91d1"
+    },
+    {
+      "file": "src/typography/scope-styles.ts",
+      "expected": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960",
+      "actual": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960"
+    },
+    {
+      "file": "src/typography/shadcn.ts",
+      "expected": "89ae4f91939efaf50b14be48e8325ec0fefc26f4fcb3f87fa3bfe79ee7d0f42e",
+      "actual": "89ae4f91939efaf50b14be48e8325ec0fefc26f4fcb3f87fa3bfe79ee7d0f42e"
+    },
+    {
+      "file": "src/typography/text-style.ts",
+      "expected": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe",
+      "actual": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe"
+    },
+    {
+      "file": "src/typography/theme-context.ts",
+      "expected": "b3e4dac7ad1518d0550615e84e9dc697747fb552b9eeb3b3ef6824c59b027560",
+      "actual": "b3e4dac7ad1518d0550615e84e9dc697747fb552b9eeb3b3ef6824c59b027560"
+    },
+    {
+      "file": "src/typography/theme-measures.ts",
+      "expected": "07eaa8227995634420109f24cb383f1b1582115116fa6ffd2982c059fa7da47c",
+      "actual": "07eaa8227995634420109f24cb383f1b1582115116fa6ffd2982c059fa7da47c"
+    },
+    {
+      "file": "src/typography/typography.ts",
+      "expected": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+      "actual": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963"
+    }
+  ],
+  "versions": {
+    "node": "v24.19.0",
+    "mui": "9.5.0",
+    "react": "18.3.1",
+    "emotion": "11.14.0",
+    "esbuild": "0.27.2",
+    "zlib": "1.3.2.1-motley-3246f1b"
+  },
+  "finalReportSha256": "4e578cc70048ca6fafc3140e79f83494a168b4f4e19266b90489ce60c66ee69f"
+}

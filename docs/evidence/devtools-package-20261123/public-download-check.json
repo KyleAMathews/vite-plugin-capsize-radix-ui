@@ -1,0 +1,12 @@
+[
+  {
+    "file": "typography-next-devtools-0.3.0-preview.20261123.3.tgz",
+    "sha256": "c64cfcf69cb162b4da7934602c7313945381923d3ae30845638220d32e14e549",
+    "publicAnonymousMatchesTested": true
+  },
+  {
+    "file": "vite-plugin-capsize-radix-0.3.0-preview.20261123.3.tgz",
+    "sha256": "5f2f71a4bd2d2af9a24708590caca260b13919f5a7b6a6b8889116e7bcbc0d7a",
+    "publicAnonymousMatchesTested": true
+  }
+]

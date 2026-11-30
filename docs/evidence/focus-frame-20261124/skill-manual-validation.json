@@ -1,0 +1,7 @@
+{
+  "method": "manual frontmatter/body validation with existing js-yaml parser",
+  "frontmatterUnchanged": true,
+  "yamlParsed": true,
+  "noScaffold": true,
+  "officialValidator": "unavailable: Python PyYAML missing; temporary dependency download unavailable"
+}

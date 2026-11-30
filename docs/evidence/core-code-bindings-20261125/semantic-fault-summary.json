@@ -1,0 +1,51 @@
+{
+  "distinctActualSourceFaults": 6,
+  "primarySemanticRejections": 20,
+  "originalGlobalFaults": {
+    "count": 4,
+    "registeredPrimaryRejections": 16,
+    "directory": "fault-receiving/",
+    "initialUncreditedDirectory": "fault-receiving-json-only/"
+  },
+  "scalarOnlyBodyAndHeading": [
+    {
+      "phase": "registered",
+      "sourceHash": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7",
+      "faultHash": "3cbfb66cf1159430304ea61e69863b3646635b837699c0513e5de7e91f9d47f8",
+      "sourceHit": true,
+      "primaryRejections": 2,
+      "derivativeCalibrationFailuresNotCredited": [
+        "sole-shadcn-inline-code calibration: wrong code glyph",
+        "sole-shadcn-inline-code calibration: wrong source glyph",
+        "sole-shadcn-inline-code calibration: exact code resource changed"
+      ],
+      "leading": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    {
+      "phase": "heading-registered",
+      "sourceHash": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7",
+      "faultHash": "3e641460afb2ee27659bc0459120496497633b0bacfb6392227df51c53583f1d",
+      "sourceHit": true,
+      "primaryRejections": 2,
+      "derivativeCalibrationFailuresNotCredited": [
+        "sole-shadcn-inline-code calibration: wrong code glyph",
+        "sole-shadcn-inline-code calibration: wrong source glyph",
+        "sole-shadcn-inline-code calibration: exact code resource changed"
+      ],
+      "leading": {
+        "passed": 6,
+        "total": 6
+      }
+    }
+  ],
+  "initial91PassSurvivorPreserved": {
+    "receipt": "scalar-code-fault/initial/receipt.json",
+    "passed": 91,
+    "sourceHit": true,
+    "meaning": "Actual scalar-only code fault survived existing91; additional scalar code owner now observes and rejects it"
+  },
+  "canonicalBuildReady": true
+}

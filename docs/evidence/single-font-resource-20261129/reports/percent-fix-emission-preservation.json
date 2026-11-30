@@ -1,0 +1,10 @@
+{
+  "exactlyIdentical": true,
+  "sha256": {
+    "prepared-fonts.css": "a5ba26f8f37e57b46829a38a9cd841a670abc9f907b13fe453e7e9ddaa7a615c",
+    "fonts.css": "024d41d0c576203c77f0b2176fa157699c7cffc448e2ac3b98857c930bc21a6d",
+    "prepared-font-names.css": "023a0f54f9cdc57b4c79a9df46a968a2477a11c199e3dd9222c565305b3e04df",
+    "prepared-font-sources.json": "ae5df597ed14724ebf6e14aa0155709b1cb69ac395e7603e966b5283570cbf4d",
+    "input-sources.json": "26ff493a60aa8ad47ad2a5cae98e636ab5f5360b026b6a5aeee2f8551df54d8c"
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "kind": "Reviewed responsive utility selector repair evidence",
+  "archiveSHA256": "ea3a0200d72a6f9247f0c8b7fd75bbf696a9395addd11c5b34f1647a0e167122",
+  "members": [
+    {
+      "path": "README.md",
+      "bytes": 4231,
+      "sha256": "4ced1878ebef5627f2433bd44f046c7e5766ca94a5fb52f1213ba02932b2746e"
+    },
+    {
+      "path": "after-size/base-ui-1.css",
+      "bytes": 160270,
+      "sha256": "dd4487891d717d4a8a155b284f530441a68719234cd585de616d0a5af3105e2e"
+    },
+    {
+      "path": "after-size/base-ui-3.css",
+      "bytes": 479056,
+      "sha256": "20c10a6f631e3365b9b9480f1c7af69626e60a06e340dfc03b7bf5e028e1dbf7"
+    },
+    {
+      "path": "after-size/mui-1-native-roles.css",
+      "bytes": 1735666,
+      "sha256": "ba258b8ea1027c5ee79413a50c0586d3e7212722c77e606f704fac6eebe417c1"
+    },
+    {
+      "path": "after-size/mui-1.css",
+      "bytes": 1894809,
+      "sha256": "b5f43dce746f6e7226abef21e87a37c77aee19ce85554a4d29e47bde4810b131"
+    },
+    {
+      "path": "after-size/mui-3-native-roles.css",
+      "bytes": 5082618,
+      "sha256": "c2a458e51c30a67f95d3261ba44c76bad913872565611228e9707175b19fdf22"
+    },
+    {
+      "path": "after-size/mui-3.css",
+      "bytes": 5560204,
+      "sha256": "2533bef58ea6cbd7719f895311038f45a17b72db28b4c31b79968c85b1a39b13"
+    },
+    {
+      "path": "after-size/mui-native.css",
+      "bytes": 73683,
+      "sha256": "9aded5a8aa3253d7e59820b0b7b0c9044ddd91639a7b68ad0e1b5a5f626c862e"
+    },
+    {
+      "path": "after-size/radix-1.css",
+      "bytes": 308636,
+      "sha256": "9983c370bf2ba0b0b8c01f995299b02264b177d345285ea62b8485c6c282cd90"
+    },
+    {
+      "path": "after-size/radix-3.css",
+      "bytes": 925412,
+      "sha256": "9ccaca0bb78ffa21283e860503bffa36b22f155c5ea33d0e07f55f669b6d81c6"
+    },
+    {
+      "path": "after-size/results.json",
+      "bytes": 39955,
+      "sha256": "5630c72b82fb7f1db06c06bf20e8c8dce7fd5186a96f30cb956436f6c3c72b09"
+    },
+    {
+      "path": "after-size/shadcn-1.css",
+      "bytes": 253634,
+      "sha256": "3fcfe79c00566e66d51aa8aea21fb6e56855979e5f7080b7b2fce026b6dfb41c"
+    },
+    {
+      "path": "after-size/shadcn-3.css",
+      "bytes": 762599,
+      "sha256": "ffb0c6e612677a8314ea9d2eccc7af0a876066c9d0a90170c118b9251f00ccd3"
+    },
+    {
+      "path": "after-size.log",
+      "bytes": 926,
+      "sha256": "cb8ae938c3d13d4b05056d680b5403b600eb6ca13310c1611422ec8704674e99"
+    },
+    {
+      "path": "before/oracles/utility-integration-driver.ts",
+      "bytes": 12880,
+      "sha256": "40a58664cb9146c4f6a117cbf7190e031c28849f3055067acffab82c69af222d"
+    },
+    {
+      "path": "before/oracles/utility-integration-fixture.tsx",
+      "bytes": 10044,
+      "sha256": "5c03e791c97fd814d15dd999e73e1cd5f07ac2f8c3dc677b4c5d3d84d1029478"
+    },
+    {
+      "path": "before/oracles/utility-integration-plan.ts",
+      "bytes": 500,
+      "sha256": "b413989d3a219092da667e34cba759bb7159a5aa93c609d5e154747403d790d4"
+    },
+    {
+      "path": "before/oracles/utility-integration.oracle.test.ts",
+      "bytes": 35362,
+      "sha256": "b920000ec7cc228ee5603b3350ab3abf8ea34322ca0592eb070abe8553de2362"
+    },
+    {
+      "path": "before/src/typography/shadcn.ts",
+      "bytes": 6465,
+      "sha256": "23ba18c9b94720977b46f0cd0882c72df91b0f3f915763e1c200d0d73bba8d74"
+    },
+    {
+      "path": "check-tsconfig.json",
+      "bytes": 502,
+      "sha256": "e6f1000bd6d305679ef0bb64282853172c7aa216d8b76481549fd22d1ddce38c"
+    },
+    {
+      "path": "demo-build.log",
+      "bytes": 139,
+      "sha256": "497164f6e57faae9032fcf19fa7848184633c140598d3587adedda1b79c5c3c8"
+    },
+    {
+      "path": "design-grammar-review.md",
+      "bytes": 8207,
+      "sha256": "480cb77ddbd4eebf4ff402eaa7f1ed3df53cb8de03b4d4196f1b89b9ee180688"
+    },
+    {
+      "path": "design.md",
+      "bytes": 2218,
+      "sha256": "d6cc63ce6c9c6f2a1bd509697086209bdb5fdb554dfb3cf4212a3dce04d3985e"
+    },
+    {
+      "path": "final-source/oracles/mutants/shadcn-prefix/faults.json",
+      "bytes": 400,
+      "sha256": "dbb1609d8b30e0095d63d7ff0884f50b024dd3302652939e047a66e7eb9a9c57"
+    },
+    {
+      "path": "final-source/oracles/utility-integration-fixture.tsx",
+      "bytes": 10301,
+      "sha256": "c1fdd3e5dce17423c7997a44e245b6848320ed29a80df2a624a3cdbfb48db96a"
+    },
+    {
+      "path": "final-source/oracles/utility-integration.oracle.test.ts",
+      "bytes": 36739,
+      "sha256": "58b5e7815a3465d7fefab96c851337f0877ea0ce231c94365b5b29731eb19fc3"
+    },
+    {
+      "path": "final-source/oracles/utility-prefix.vitest.config.ts",
+      "bytes": 392,
+      "sha256": "2d9a342c0ee0b8e1967a6d7af57be8d6dd68c46ca8a7ab69fe64fc9332655f60"
+    },
+    {
+      "path": "final-source/src/typography/shadcn.ts",
+      "bytes": 6591,
+      "sha256": "8f3f58c7cb1180ad435c4ce163687c2825b629e0d65666b982c9c5be1907c819"
+    },
+    {
+      "path": "final-source-sha256.json",
+      "bytes": 718,
+      "sha256": "6f1631d4ebb22750709f1ac218d0c56f76a19ddb96bc7b71e8a663aea6d90c73"
+    },
+    {
+      "path": "full-utility.json",
+      "bytes": 213544,
+      "sha256": "8db1e76a436e91bf417b86ecbfb298e0690a77832c6651230bd956017d526c05"
+    },
+    {
+      "path": "full-utility.log",
+      "bytes": 240127,
+      "sha256": "5aceda0e23c6e011b8eb4828ef1c02d134510527b64c5bc72141c0f38494521a"
+    },
+    {
+      "path": "gap-final/results.json",
+      "bytes": 2153,
+      "sha256": "5da17333b7d1a2f9212a6fd3484531ad08191552718916714bcdae3330533a4c"
+    },
+    {
+      "path": "gap-final/state.json",
+      "bytes": 613,
+      "sha256": "9a9c1c5791e08e0cd06b875a5b6e75a0fb7b3eed91d2055478dd18559eed9e3f"
+    },
+    {
+      "path": "gap-final/stream.log",
+      "bytes": 777,
+      "sha256": "d9e36f39b3297dc08a073175a8473bdc8c2b9d4d56bdcf22b81800458273da98"
+    },
+    {
+      "path": "gap-final/summary.md",
+      "bytes": 1385,
+      "sha256": "d38a0ac2cf32b13b1c3ea81366ef2a4ca097bf9bd3b7f3c86a83ab8f1ef13151"
+    },
+    {
+      "path": "gap-final/test-output.log",
+      "bytes": 6866,
+      "sha256": "ca1f9e05f6a2274dc8f4e88a4d96b221a670c6ebfe686844dc6878b09eb6670e"
+    },
+    {
+      "path": "gap-final.log",
+      "bytes": 1576,
+      "sha256": "9483d77c9dd24df7e13640867999d2dc6c2db67b75209f776bad9e4c7bba840b"
+    },
+    {
+      "path": "gap-green/results.json",
+      "bytes": 258,
+      "sha256": "23aaeead34842e06a8363fdf22b9623a6b5ff3ff7e25141221574ab5059e19a8"
+    },
+    {
+      "path": "gap-green/summary.md",
+      "bytes": 219,
+      "sha256": "f765927db611d55ac234637c51b5b4c1038ad5d870da9e2895aa9f72cf44feb9"
+    },
+    {
+      "path": "gap-green.log",
+      "bytes": 514,
+      "sha256": "ea96e98c23f16eec1d88bf7d6c90b77203f2b1588eb8365d9046562dc1ee0a4a"
+    },
+    {
+      "path": "gap-red/results.json",
+      "bytes": 2252,
+      "sha256": "e5391fc08cc8112e7d9b5aa41913c1104817e00a3d8c1ebaf147948b9d6cc2fb"
+    },
+    {
+      "path": "gap-red/state.json",
+      "bytes": 331,
+      "sha256": "f7a0ad4f3c8737baf8e7e14d657646dedff294cfa11dccfa9fa1330b1c0c9eac"
+    },
+    {
+      "path": "gap-red/stream.log",
+      "bytes": 2569,
+      "sha256": "0793ce7a6d98e2136a9c8f8d4c5390ad5bb83eded188f4dac3135cc43faeb26b"
+    },
+    {
+      "path": "gap-red/summary.md",
+      "bytes": 3445,
+      "sha256": "85e0c4106c66e62f65100b747d415902e4145bd5737b2d6ba8a3e82b45bf9611"
+    },
+    {
+      "path": "gap-red/test-output.log",
+      "bytes": 1074,
+      "sha256": "a3781b46127e2eeb151abee4e2e6f75515ad9a66b12780b895db9d9d66501548"
+    },
+    {
+      "path": "gap-red.log",
+      "bytes": 5357,
+      "sha256": "76ae10a381502e59b6af9bd3ddf90c61870f70623e6e758bb94abe0f61e75a26"
+    },
+    {
+      "path": "green.json",
+      "bytes": 192881,
+      "sha256": "9202f722ec16e7579d1655c7fdb5a1298d1ae717527d1d1a6fa9efabc2cb93eb"
+    },
+    {
+      "path": "green.log",
+      "bytes": 3291,
+      "sha256": "c6e4e172da0d28e09327d0c412a1bc34a8fb98a138974bf44d4cc116ce915fa0"
+    },
+    {
+      "path": "mutants/faults.json",
+      "bytes": 400,
+      "sha256": "dbb1609d8b30e0095d63d7ff0884f50b024dd3302652939e047a66e7eb9a9c57"
+    },
+    {
+      "path": "package-neighbor.json",
+      "bytes": 13340,
+      "sha256": "74183cba3a4b8f8efaf4a24088bc7c9ea12114ac1c1da5c455270f64e29aa8be"
+    },
+    {
+      "path": "package-neighbor.log",
+      "bytes": 273,
+      "sha256": "1212e47a79cc7bbdda8b9f32215fcd25653045c7c4a706b544dbff07178f44ae"
+    },
+    {
+      "path": "red-mutants/faults.json",
+      "bytes": 352,
+      "sha256": "d276042b24601b035950500069455716fb78dfc034c965b79ba2abeb0d2b35f5"
+    },
+    {
+      "path": "red.json",
+      "bytes": 198754,
+      "sha256": "942c45bb12954a8c4dc6be96aceed739fdbbbf648897fac2bac8ba12910b5d9f"
+    },
+    {
+      "path": "red.log",
+      "bytes": 1199,
+      "sha256": "cb54975d1ba484f2beb8bfc3e86f08cfa82161638a7fbac0805248274f9e0f57"
+    },
+    {
+      "path": "review-audit.cjs",
+      "bytes": 14671,
+      "sha256": "44660e8f11e4a20051b763ffe31aa297cbdff1a3899d179d2aa0369696044017"
+    },
+    {
+      "path": "review-audit.json",
+      "bytes": 14643,
+      "sha256": "8e2ecdfc781186a2c962c5ea4eb233b1932ac99776484c80152ece032701554b"
+    },
+    {
+      "path": "review-before-doc-comment.oracle.txt",
+      "bytes": 36739,
+      "sha256": "58b5e7815a3465d7fefab96c851337f0877ea0ce231c94365b5b29731eb19fc3"
+    },
+    {
+      "path": "review-initial.md",
+      "bytes": 10197,
+      "sha256": "c44a2deaa0799426195967c7bf50348ccf63c97971b9ffd0e5df649e2dcab958"
+    },
+    {
+      "path": "review.md",
+      "bytes": 10914,
+      "sha256": "bdc0ab61bb006ecb708c23565105cd8cc8cbd54ed9bcc9946a5b716330040ee6"
+    },
+    {
+      "path": "second-review.md",
+      "bytes": 10069,
+      "sha256": "cc012aedd1dbf3494ce4c710a188d57b5568b9708257fe08b82a72c44be8c71c"
+    },
+    {
+      "path": "typecheck-oracle-demo-paths.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "typecheck-oracle.log",
+      "bytes": 1784,
+      "sha256": "654b260f21f737969f2f7a8fad4a5cc79477df6c8aada22e3203d21e2b37cab2"
+    },
+    {
+      "path": "utility-prefix.vitest.config.ts",
+      "bytes": 386,
+      "sha256": "410cc78036949884e5ee8e178029e78dadf3ee72ee6784d56877f40c8cb9757e"
+    }
+  ],
+  "sources": [
+    {
+      "file": "src/typography/shadcn.ts",
+      "sha256": "8f3f58c7cb1180ad435c4ce163687c2825b629e0d65666b982c9c5be1907c819"
+    },
+    {
+      "file": "oracles/utility-integration.oracle.test.ts",
+      "sha256": "58b5e7815a3465d7fefab96c851337f0877ea0ce231c94365b5b29731eb19fc3"
+    },
+    {
+      "file": "oracles/utility-integration-fixture.tsx",
+      "sha256": "c1fdd3e5dce17423c7997a44e245b6848320ed29a80df2a624a3cdbfb48db96a"
+    },
+    {
+      "file": "oracles/utility-prefix.vitest.config.ts",
+      "sha256": "2d9a342c0ee0b8e1967a6d7af57be8d6dd68c46ca8a7ab69fe64fc9332655f60"
+    },
+    {
+      "file": "oracles/mutants/shadcn-prefix/faults.json",
+      "sha256": "dbb1609d8b30e0095d63d7ff0884f50b024dd3302652939e047a66e7eb9a9c57"
+    }
+  ],
+  "limits": "Uncommitted evidence; excludes font assets, dependencies and local review ledger. Full738 framework checks are distinct from selected6-case baseline/1authored fault. Setup/refusal attempts retained, not counted as product results."
+}

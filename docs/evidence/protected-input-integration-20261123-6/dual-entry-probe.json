@@ -1,0 +1,466 @@
+{
+  "distinctEntries": true,
+  "serialReady": 76,
+  "total": 76,
+  "concurrentExact": true,
+  "malformedStatus": "unverified",
+  "recoveryExact": true,
+  "artifacts": [
+    {
+      "source": "Inter",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:03686dd9a185dda66e003e0a66e2d4ced9295fd88d821170e527323d166f6f20"
+    },
+    {
+      "source": "Inter",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:3de54e35ecf69868fca22da3e7a10da71a12a6f1ff0bd5fb1fe2768096840fd2"
+    },
+    {
+      "source": "Work Sans",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:7c093e04538dd0673034ef3190c4b289ffd8c887c3465cdd5975839e08137ce9"
+    },
+    {
+      "source": "Work Sans",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:f65e2a34bdd5d5a5fd5861755a9115b5fa3525763155e2d7fc17e0782b21f3bb"
+    },
+    {
+      "source": "Josefin Sans",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:8e2aa79ae68bcf29e1fc4a5c984b00c28ac808390c62a83f47d116ce88b0117b"
+    },
+    {
+      "source": "Josefin Sans",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:a9ced312e0eb981e04ec4e57202dd13436db07856d0c32a2871049a25aac7fc2"
+    },
+    {
+      "source": "Source Serif 4",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:9a2666b042857159f91729b9a8728a44bc395823a57749e0e5ac977d7f5b8917"
+    },
+    {
+      "source": "Source Serif 4",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:ff406e27ce75e425346423c14a336bdb9ca809de9c0732a307f8bb6f06a2953a"
+    },
+    {
+      "source": "Source Sans 3",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:7c4b647a39006060606f875ae616d0b4b289e83f8bb5eb90b1b6a2271965fe9b"
+    },
+    {
+      "source": "Source Sans 3",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:3fa21e5cd8bfc4bd7a3946bc3112a46dafa1cd4953ee931327b37cb0a5aa49bf"
+    },
+    {
+      "source": "Rosario",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:8af5b79087856086e6b96de8853eed01f9257597c20e6e31cf0ef7a48150e13f"
+    },
+    {
+      "source": "Rosario",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:d0d1a78d441aa9f635a3f72de1294e3d4dfbcd8cb944f58dbbd993720a4eec7e"
+    },
+    {
+      "source": "Crimson Text",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:c1d2b78584c449f3343d5a4067b5def3d81c4894fd206193c3bbb89fac46cfc4"
+    },
+    {
+      "source": "Crimson Text",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:dd7a02027edb772fad9a9c44a3eef5409c4545df1b3176e73c8cd6a8b1fac43f"
+    },
+    {
+      "source": "Crimson Pro",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:7201a13f0cec4ca5572a506d3d88a6884423539ccfe3895258d66677f4a95716"
+    },
+    {
+      "source": "Crimson Pro",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:8e0945420bebe01d22cd5a0d6b7a6993c37529d9dc19a632996e4869758286c6"
+    },
+    {
+      "source": "Montserrat",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:aaecd8265f3316374e2a5f47d8e2e237b9a77f38c3a13ca060c530515ecba4e4"
+    },
+    {
+      "source": "Montserrat",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:e3fbd6fc502d507fbb65cbafbd83638b5925cc0e7fea452cc2d0bca2f134328d"
+    },
+    {
+      "source": "Arvo",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:29ee70844fe55f1f8b057b88909ab896d77fe97006885b431d92ae7e3cde6c8e"
+    },
+    {
+      "source": "Arvo",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:2a54a7e74596dbf11ae20edce079bb69206310c77d9f81bd3a3b9031c7de15a1"
+    },
+    {
+      "source": "Alegreya",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:baa2d537679e59e93f6b68551f7430bcb390269e6178121b9c7ee8546f601002"
+    },
+    {
+      "source": "Alegreya",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:05d136444e5c4a8b32d2e96718e55bb8ebef791fae1b7fcbabe6c1db8d2ad375"
+    },
+    {
+      "source": "Alegreya Sans",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:4f51082efdbd07f503a88ace3fceeabfc59f4bcb059634c8a2508f1d119e4b84"
+    },
+    {
+      "source": "Alegreya Sans",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:fe5c0ad298371f71eb0eb2d78ff18e4527a0be0346403db4f59808ac4cd6fc0b"
+    },
+    {
+      "source": "Playfair Display",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:5bacf692dd74933f9ad19cce1bc4579dd8d687d96c4f858b341cef6d5c01fcf3"
+    },
+    {
+      "source": "Playfair Display",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:8dd336853aaf68aa1c23df45f671ef0cc9d4a0277d9d09ba570bba828df3ae8b"
+    },
+    {
+      "source": "Fira Sans",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:04c5c2c84d6dcc56c7079f0257c1c7b069ff35ee11d78778b1ea931ab5a55dec"
+    },
+    {
+      "source": "Fira Sans",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:a28965c35f4849007be91fa47015928e09e5977cdabbfc3f978cc27699112521"
+    },
+    {
+      "source": "Quattrocento Sans",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:2b456721fef9fa92e8e1f1f9c1bb187565e73026d7516c151aacff76065f5277"
+    },
+    {
+      "source": "Quattrocento Sans",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:6344cda1f2c9c2359253cf2ea91b8ae371fcd641fdfad7aaa9b51815fa3d7046"
+    },
+    {
+      "source": "Libre Baskerville",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:b1499d904e2822ebb93ff0ee022841f19ee6a665c86f3435ebd724c48c3fe3b5"
+    },
+    {
+      "source": "Libre Baskerville",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:076ba7a986dd56cc447dc26c9685bd7ce3d55cd9b6a2785d31f1cfb58e53a741"
+    },
+    {
+      "source": "Raleway",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:27be81f675ca528bab01ed21ad3a83187c1253513da4b6abc2c857a9287e670d"
+    },
+    {
+      "source": "Raleway",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:794a0d649ef83f50f96778373459b59976536761ec965af50c02f54c5a245e5f"
+    },
+    {
+      "source": "Lato",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:84a129e254534f998cf4b4504d6c62b348922a389f4313ab6625879474d40c57"
+    },
+    {
+      "source": "Lato",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:bb213f3d62d0fd40589343ee68a7ab3172c5feb522a00d4de3f26c42e45083e6"
+    },
+    {
+      "source": "PT Sans",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:e3d49a98c289e326df47ecb2c19163fcca974b9dd90dc11399f2e625ad17b00b"
+    },
+    {
+      "source": "PT Sans",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:8768ad5b3f8abd9ed91d4a8a7bc7ba1841024d0bb786d04a5dcc0c38cf36dfe5"
+    },
+    {
+      "source": "Oswald",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:c99c05e40361912f32a073e947a96c5e2472f2c0d2dcab9a0f4d4a894fcfc66c"
+    },
+    {
+      "source": "Oswald",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:fbe680fdeb223c17176ff2e28cdb826084e9d9f7396627ad7964e5d5d6a83825"
+    },
+    {
+      "source": "Merriweather",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:ac29f8b74cfdd58de64f2281e1cae28ec9a8a8416f3d3aa7ed82ef0b4df8be8c"
+    },
+    {
+      "source": "Merriweather",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:63484b11ea0713f3ac96ea56c7e26a5f83348e1c37d8487e3d9d513c8cf1556e"
+    },
+    {
+      "source": "Merriweather Sans",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:7366406b3987920da4db60bffb0c49cc52f74a4356d26ce15050f9fa1112babe"
+    },
+    {
+      "source": "Merriweather Sans",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:538b9518e8cea3aaa0de0ada7aa3e5fa54e7dbdb781047e7c812070882243623"
+    },
+    {
+      "source": "Source Code Pro",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:dbd61e6b188be25d9cc8f5da46dedd1f737bf3891d7307fa35423b4d09a5b2d6"
+    },
+    {
+      "source": "Source Code Pro",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:4f0af69d9b2c5a2a51fcb305ec4aaba7a951c98edd7744801d4690b7579402f6"
+    },
+    {
+      "source": "Instrument Serif",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:984591d6717b7e708f1747ece22d361640a97d00a86375d06ae84417530bbce7"
+    },
+    {
+      "source": "Instrument Sans",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:50f2910175f945212c6fed791a34f99295a1824ac00566d17f08a830baf54f9b"
+    },
+    {
+      "source": "Instrument Sans",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:0c282366438b314b1d0ac91b1a4226ee6f73b5255b78c6c5f602be5496eb5ac4"
+    },
+    {
+      "source": "DM Serif Display",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:1680287c8d41c88eb1dc161306ac7df5be739612b4de6ccde5ce3e5d355872ef"
+    },
+    {
+      "source": "DM Sans",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:8f24969f6298bf3267e2f7c0ef4cb8c039804468c5b27d1137597ea5bb64d079"
+    },
+    {
+      "source": "DM Sans",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:8612985c847741e5b11a81cc73f290e233a9cc93bf2dfd3525d47e9ab6033523"
+    },
+    {
+      "source": "Fraunces",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:51066034af8a002f1f1f7648e4de4304fea576e6b3e810957b580c405ce44d27"
+    },
+    {
+      "source": "Fraunces",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:e48441130f251f4f173c0af86c9d22d9c967defedcd727cea14ee34a6f637a0b"
+    },
+    {
+      "source": "Epilogue",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:340146673af5d3b732b341ae65fac42da5d6e3a591456ad765203b022059a369"
+    },
+    {
+      "source": "Epilogue",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:782f172a067520e1bb1619282158cb97bf8c9b7e4de823228948f8bece46b538"
+    },
+    {
+      "source": "Plus Jakarta Sans",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:af7e1504a2cd764c6d4d73117fc6a5d2365f2e710bc3d8a30f371966285028d3"
+    },
+    {
+      "source": "Plus Jakarta Sans",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:4316ec93321acb4a0b0194f2273d973786afc667e142a7354a42893335e2b0e6"
+    },
+    {
+      "source": "Space Grotesk",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:a11d6066843e1669292c8144f568c6689d9ee419c23903eb3e889053047980f4"
+    },
+    {
+      "source": "Space Grotesk",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:a21447aaec815d49139554811faf3cfb64e341859261c371d29dfa8864b3e81a"
+    },
+    {
+      "source": "Space Mono",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:7b7d953374a501f21a69d5ad2a36b20b75ae9b3721ee04b024227aa6632ae023"
+    },
+    {
+      "source": "Space Mono",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:6c7a835bb154f94df856dc6c23f9690cfc11a601e89382408b9bf312b44eba72"
+    },
+    {
+      "source": "Newsreader",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:cfc22c1c564dc38ee44b464f8cca23d044d1186a6dad4ebc07f2f44f0764f3af"
+    },
+    {
+      "source": "Newsreader",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:d1aa343528675d1a0560584930419bcbcf6b564ecf858c6c6830db936c042c96"
+    },
+    {
+      "source": "Figtree",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:3c10fbfbbbae0d047f3353dc15e90fc98746f61082fa40fd9307cd0507e2d831"
+    },
+    {
+      "source": "Figtree",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:9b2c414ac7b3cb3fa8735b772c7267080cf44e1502e406d5ba11d4ac4916b654"
+    },
+    {
+      "source": "Bodoni Moda",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:d185f1762d8add02d73513b2fd564e698ff38d2a8c8c548051880b770648049f"
+    },
+    {
+      "source": "Bodoni Moda",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:da6afa9634dbfc7e89f217e4011afaf654cd10b935214c42a7b48cc533b66a16"
+    },
+    {
+      "source": "Outfit",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:90d54a4e745297c16da2531a6c836fb245af20f4782d1b83139273aedca7d9e3"
+    },
+    {
+      "source": "Outfit",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:185f3cf8be5361af85f09a4e6874a5dfce67d00ee54e1ac171b62a29d8967985"
+    },
+    {
+      "source": "Manrope",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:60dfac0c2762b57776bc1a97d7f24383d4057dd268d24a1e01f111c02032c887"
+    },
+    {
+      "source": "Manrope",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:0caa4fcf1ae30f3199b0eecf338140ad30b1a053e20e22e16fcb7868ac56dbe2"
+    },
+    {
+      "source": "Atkinson Hyperlegible",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:3127a1527114bac713d48671ae846a0df6f7dcbd911274986bcba764f4970d7a"
+    },
+    {
+      "source": "Atkinson Hyperlegible",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:99ce2d073fb323ccda397c5aaa519d026bff47e684febf4df3595f57e6d3bf9a"
+    },
+    {
+      "source": "Literata",
+      "weight": 400,
+      "status": "ready",
+      "resource": "sha256:719a171d4e4b07e8919faedfff090fdf48a43aab7c49e8acf6882b1c0199f546"
+    },
+    {
+      "source": "Literata",
+      "weight": 700,
+      "status": "ready",
+      "resource": "sha256:a48651869f0ab7a10ba74ee89a84e93c66e7f59e15ed524d316f60dbd9cf0028"
+    }
+  ]
+}

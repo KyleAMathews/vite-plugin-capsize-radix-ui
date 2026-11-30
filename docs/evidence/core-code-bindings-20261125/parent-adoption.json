@@ -1,0 +1,12 @@
+{
+  "rawMembersVerified": 499,
+  "directVerified": 57,
+  "currentSourcesVerified": 16,
+  "pairedSelectedPerArm": 728,
+  "actualCanonicalSelected": 102,
+  "packageChecks": 35,
+  "candidateCSSHashesMatched": 8,
+  "frozenStudiesUnchanged": 63,
+  "compatibility": "RED: 23 sheets / 1206 findings",
+  "release": false
+}

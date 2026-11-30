@@ -1,0 +1,359 @@
+{
+  "browser": "157.0.8103.79",
+  "platform": "darwin",
+  "interactions": [
+    {
+      "host": "radix",
+      "create": true,
+      "search": true,
+      "selection": true,
+      "keyboardTabs": true
+    },
+    {
+      "host": "mui",
+      "create": true,
+      "search": true,
+      "selection": true,
+      "keyboardTabs": true
+    },
+    {
+      "host": "base-ui",
+      "create": true,
+      "search": true,
+      "selection": true,
+      "keyboardTabs": true
+    },
+    {
+      "host": "shadcn",
+      "create": true,
+      "search": true,
+      "selection": true,
+      "keyboardTabs": true
+    }
+  ],
+  "widths": [
+    {
+      "host": "radix",
+      "tab": "workspace",
+      "width": 390,
+      "scroll": 390,
+      "viewport": 390
+    },
+    {
+      "host": "radix",
+      "tab": "journal",
+      "width": 390,
+      "scroll": 390,
+      "viewport": 390
+    },
+    {
+      "host": "radix",
+      "tab": "specimen",
+      "width": 390,
+      "scroll": 390,
+      "viewport": 390
+    },
+    {
+      "host": "radix",
+      "tab": "workspace",
+      "width": 780,
+      "scroll": 780,
+      "viewport": 780
+    },
+    {
+      "host": "radix",
+      "tab": "journal",
+      "width": 780,
+      "scroll": 780,
+      "viewport": 780
+    },
+    {
+      "host": "radix",
+      "tab": "specimen",
+      "width": 780,
+      "scroll": 780,
+      "viewport": 780
+    },
+    {
+      "host": "radix",
+      "tab": "workspace",
+      "width": 1500,
+      "scroll": 1500,
+      "viewport": 1500
+    },
+    {
+      "host": "radix",
+      "tab": "journal",
+      "width": 1500,
+      "scroll": 1500,
+      "viewport": 1500
+    },
+    {
+      "host": "radix",
+      "tab": "specimen",
+      "width": 1500,
+      "scroll": 1500,
+      "viewport": 1500
+    },
+    {
+      "host": "mui",
+      "tab": "workspace",
+      "width": 390,
+      "scroll": 390,
+      "viewport": 390
+    },
+    {
+      "host": "mui",
+      "tab": "journal",
+      "width": 390,
+      "scroll": 390,
+      "viewport": 390
+    },
+    {
+      "host": "mui",
+      "tab": "specimen",
+      "width": 390,
+      "scroll": 390,
+      "viewport": 390
+    },
+    {
+      "host": "mui",
+      "tab": "workspace",
+      "width": 780,
+      "scroll": 780,
+      "viewport": 780
+    },
+    {
+      "host": "mui",
+      "tab": "journal",
+      "width": 780,
+      "scroll": 780,
+      "viewport": 780
+    },
+    {
+      "host": "mui",
+      "tab": "specimen",
+      "width": 780,
+      "scroll": 780,
+      "viewport": 780
+    },
+    {
+      "host": "mui",
+      "tab": "workspace",
+      "width": 1500,
+      "scroll": 1500,
+      "viewport": 1500
+    },
+    {
+      "host": "mui",
+      "tab": "journal",
+      "width": 1500,
+      "scroll": 1500,
+      "viewport": 1500
+    },
+    {
+      "host": "mui",
+      "tab": "specimen",
+      "width": 1500,
+      "scroll": 1500,
+      "viewport": 1500
+    },
+    {
+      "host": "base-ui",
+      "tab": "workspace",
+      "width": 390,
+      "scroll": 390,
+      "viewport": 390
+    },
+    {
+      "host": "base-ui",
+      "tab": "journal",
+      "width": 390,
+      "scroll": 390,
+      "viewport": 390
+    },
+    {
+      "host": "base-ui",
+      "tab": "specimen",
+      "width": 390,
+      "scroll": 390,
+      "viewport": 390
+    },
+    {
+      "host": "base-ui",
+      "tab": "workspace",
+      "width": 780,
+      "scroll": 780,
+      "viewport": 780
+    },
+    {
+      "host": "base-ui",
+      "tab": "journal",
+      "width": 780,
+      "scroll": 780,
+      "viewport": 780
+    },
+    {
+      "host": "base-ui",
+      "tab": "specimen",
+      "width": 780,
+      "scroll": 780,
+      "viewport": 780
+    },
+    {
+      "host": "base-ui",
+      "tab": "workspace",
+      "width": 1500,
+      "scroll": 1500,
+      "viewport": 1500
+    },
+    {
+      "host": "base-ui",
+      "tab": "journal",
+      "width": 1500,
+      "scroll": 1500,
+      "viewport": 1500
+    },
+    {
+      "host": "base-ui",
+      "tab": "specimen",
+      "width": 1500,
+      "scroll": 1500,
+      "viewport": 1500
+    },
+    {
+      "host": "shadcn",
+      "tab": "workspace",
+      "width": 390,
+      "scroll": 390,
+      "viewport": 390
+    },
+    {
+      "host": "shadcn",
+      "tab": "journal",
+      "width": 390,
+      "scroll": 390,
+      "viewport": 390
+    },
+    {
+      "host": "shadcn",
+      "tab": "specimen",
+      "width": 390,
+      "scroll": 390,
+      "viewport": 390
+    },
+    {
+      "host": "shadcn",
+      "tab": "workspace",
+      "width": 780,
+      "scroll": 780,
+      "viewport": 780
+    },
+    {
+      "host": "shadcn",
+      "tab": "journal",
+      "width": 780,
+      "scroll": 780,
+      "viewport": 780
+    },
+    {
+      "host": "shadcn",
+      "tab": "specimen",
+      "width": 780,
+      "scroll": 780,
+      "viewport": 780
+    },
+    {
+      "host": "shadcn",
+      "tab": "workspace",
+      "width": 1500,
+      "scroll": 1500,
+      "viewport": 1500
+    },
+    {
+      "host": "shadcn",
+      "tab": "journal",
+      "width": 1500,
+      "scroll": 1500,
+      "viewport": 1500
+    },
+    {
+      "host": "shadcn",
+      "tab": "specimen",
+      "width": 1500,
+      "scroll": 1500,
+      "viewport": 1500
+    }
+  ],
+  "sidebar": [
+    {
+      "host": "radix",
+      "before": {
+        "width": 310,
+        "height": 1060,
+        "font": "Inter, sans-serif",
+        "size": "12px",
+        "line": "18px"
+      },
+      "after": {
+        "width": 310,
+        "height": 1060,
+        "font": "Inter, sans-serif",
+        "size": "12px",
+        "line": "18px"
+      }
+    },
+    {
+      "host": "mui",
+      "before": {
+        "width": 310,
+        "height": 1060,
+        "font": "Inter, sans-serif",
+        "size": "12px",
+        "line": "18px"
+      },
+      "after": {
+        "width": 310,
+        "height": 1060,
+        "font": "Inter, sans-serif",
+        "size": "12px",
+        "line": "18px"
+      }
+    },
+    {
+      "host": "base-ui",
+      "before": {
+        "width": 310,
+        "height": 1060,
+        "font": "Inter, sans-serif",
+        "size": "12px",
+        "line": "18px"
+      },
+      "after": {
+        "width": 310,
+        "height": 1060,
+        "font": "Inter, sans-serif",
+        "size": "12px",
+        "line": "18px"
+      }
+    },
+    {
+      "host": "shadcn",
+      "before": {
+        "width": 310,
+        "height": 1060,
+        "font": "Inter, sans-serif",
+        "size": "12px",
+        "line": "18px"
+      },
+      "after": {
+        "width": 310,
+        "height": 1060,
+        "font": "Inter, sans-serif",
+        "size": "12px",
+        "line": "18px"
+      }
+    }
+  ],
+  "errors": []
+}

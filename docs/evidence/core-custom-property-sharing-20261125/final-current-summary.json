@@ -1,0 +1,243 @@
+{
+  "rootExistingChecks": 2684,
+  "rootSupplementalChecks": 12,
+  "canonicalRootChecks": 2696,
+  "complementaryGraphBoundCodeChecks": 626,
+  "distinctBehavioralTotal": 3322,
+  "packageEntryChecks": 35,
+  "source": {
+    "stylesheetGroups": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e",
+    "mui": "a870fd537476710a2b85ed67d82a93155de821ab5ab4a3d55920c0e30106f382",
+    "routing": "732e31aade1520c8f5d769e0a0f13dd6f43ec9bd5550fbd9ab396c2542e27cdf"
+  },
+  "preflight": [
+    {
+      "name": "root-types",
+      "command": [
+        "pnpm",
+        "run",
+        "check"
+      ],
+      "exit": 0,
+      "seconds": 0.880462646484375
+    },
+    {
+      "name": "targeted-lint",
+      "command": [
+        "pnpm",
+        "exec",
+        "eslint",
+        "src/typography/stylesheet-groups.ts",
+        "oracles/isolated-source-model.ts",
+        "oracles/isolated-source-receiver.ts",
+        "oracles/isolated-source-consumers.oracle.test.ts",
+        "oracles/isolated-source.vitest.config.ts",
+        "oracles/source-token-consumers.oracle.test.ts"
+      ],
+      "exit": 0,
+      "seconds": 0.824984073638916
+    },
+    {
+      "name": "new-receiver-types",
+      "command": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "--project",
+        "oracles/isolated-source-consumers.tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": 0,
+      "seconds": 0.8545589447021484
+    },
+    {
+      "name": "isolated-source",
+      "command": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "oracles/isolated-source.vitest.config.ts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile.json=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/isolated-source.json"
+      ],
+      "exit": 0,
+      "seconds": 3.402650833129883
+    }
+  ],
+  "buildCommands": [
+    {
+      "name": "package-build",
+      "command": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.607311248779297
+    },
+    {
+      "name": "package-entry",
+      "command": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "oracles/adapter-package.vitest.config.ts",
+        "--reporter=json",
+        "--outputFile=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/package-entry.json"
+      ],
+      "exit": 0,
+      "seconds": 0.9122061729431152
+    },
+    {
+      "name": "demo-build",
+      "command": [
+        "pnpm",
+        "run",
+        "demo:build"
+      ],
+      "exit": 0,
+      "seconds": 2.459592342376709
+    },
+    {
+      "name": "size",
+      "command": [
+        "node",
+        "scripts/measure-typography-css.mjs",
+        "--out",
+        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size"
+      ],
+      "exit": 0,
+      "seconds": 4.25203013420105
+    },
+    {
+      "name": "compatibility",
+      "command": [
+        "node",
+        "scripts/check-css-compat.mjs",
+        "--out",
+        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/compatibility"
+      ],
+      "exit": 1,
+      "seconds": 1.5359890460968018
+    }
+  ],
+  "compatibility": {
+    "status": "RED",
+    "auditExit": 1,
+    "sheets": 23,
+    "findings": 1206,
+    "groups": 71,
+    "browserFloorPassing": false
+  },
+  "size": {
+    "rows": [
+      {
+        "adapter": "radix",
+        "snapshots": 1,
+        "before": 146228,
+        "after": 133581,
+        "gzipBefore": 11446,
+        "gzipAfter": 11558,
+        "brotliBefore": 7018,
+        "brotliAfter": 7326,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "base-ui",
+        "snapshots": 1,
+        "before": 74893,
+        "after": 63232,
+        "gzipBefore": 6361,
+        "gzipAfter": 6287,
+        "brotliBefore": 4541,
+        "brotliAfter": 4652,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "shadcn",
+        "snapshots": 1,
+        "before": 168257,
+        "after": 156596,
+        "gzipBefore": 9488,
+        "gzipAfter": 9422,
+        "brotliBefore": 5667,
+        "brotliAfter": 5798,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "mui",
+        "snapshots": 1,
+        "before": 973923,
+        "after": 962262,
+        "gzipBefore": 32712,
+        "gzipAfter": 32652,
+        "brotliBefore": 14547,
+        "brotliAfter": 14742,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "radix",
+        "snapshots": 3,
+        "before": 339130,
+        "after": 321418,
+        "gzipBefore": 28390,
+        "gzipAfter": 28841,
+        "brotliBefore": 13788,
+        "brotliAfter": 14325,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "base-ui",
+        "snapshots": 3,
+        "before": 160143,
+        "after": 142265,
+        "gzipBefore": 14059,
+        "gzipAfter": 14161,
+        "brotliBefore": 7406,
+        "brotliAfter": 7597,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "shadcn",
+        "snapshots": 3,
+        "before": 506468,
+        "after": 472074,
+        "gzipBefore": 27188,
+        "gzipAfter": 26846,
+        "brotliBefore": 9941,
+        "brotliAfter": 10087,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "mui",
+        "snapshots": 3,
+        "before": 1926690,
+        "after": 1908812,
+        "gzipBefore": 87154,
+        "gzipAfter": 87271,
+        "brotliBefore": 22715,
+        "brotliAfter": 23088,
+        "nativeRolesUnchanged": true
+      }
+    ],
+    "targetsUnchanged": true
+  },
+  "compression": {
+    "rawRowsImproved": 8,
+    "gzipRowsIncreased": 4,
+    "brotliRowsIncreased": 8,
+    "universalTransferSizeImprovementClaimed": false,
+    "fiftyTimesGoalClaimed": false
+  },
+  "frozenStudy": {
+    "files": 63,
+    "changed": []
+  },
+  "independentClosingReview": "raw-evidence.tar.gz::final-current/closing-review.md",
+  "closingFreeze": "raw-evidence.tar.gz::final-current/closing-review-sha256.json"
+}

@@ -1,0 +1,290 @@
+{
+  "rows": [
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.38",
+      "host": "radix",
+      "width": 1440,
+      "clientWidth": 1021,
+      "scrollWidth": 1021,
+      "clientHeight": 40,
+      "scrollHeight": 40
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.38",
+      "host": "radix",
+      "width": 1024,
+      "clientWidth": 683,
+      "scrollWidth": 683,
+      "clientHeight": 40,
+      "scrollHeight": 40
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.38",
+      "host": "radix",
+      "width": 390,
+      "clientWidth": 364,
+      "scrollWidth": 364,
+      "clientHeight": 40,
+      "scrollHeight": 40
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.38",
+      "host": "mui",
+      "width": 1440,
+      "clientWidth": 1021,
+      "scrollWidth": 1021,
+      "clientHeight": 48,
+      "scrollHeight": 48
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.38",
+      "host": "mui",
+      "width": 1024,
+      "clientWidth": 683,
+      "scrollWidth": 683,
+      "clientHeight": 48,
+      "scrollHeight": 48
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.38",
+      "host": "mui",
+      "width": 390,
+      "clientWidth": 364,
+      "scrollWidth": 364,
+      "clientHeight": 48,
+      "scrollHeight": 48
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.38",
+      "host": "base-ui",
+      "width": 1440,
+      "clientWidth": 1021,
+      "scrollWidth": 1021,
+      "clientHeight": 45,
+      "scrollHeight": 45
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.38",
+      "host": "base-ui",
+      "width": 1024,
+      "clientWidth": 683,
+      "scrollWidth": 683,
+      "clientHeight": 45,
+      "scrollHeight": 45
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.38",
+      "host": "base-ui",
+      "width": 390,
+      "clientWidth": 364,
+      "scrollWidth": 364,
+      "clientHeight": 45,
+      "scrollHeight": 45
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.38",
+      "host": "shadcn",
+      "width": 1440,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "clientHeight": 36,
+      "scrollHeight": 36
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.38",
+      "host": "shadcn",
+      "width": 1024,
+      "clientWidth": 359,
+      "scrollWidth": 359,
+      "clientHeight": 36,
+      "scrollHeight": 36
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.38",
+      "host": "shadcn",
+      "width": 390,
+      "clientWidth": 343,
+      "scrollWidth": 343,
+      "clientHeight": 36,
+      "scrollHeight": 36
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "host": "radix",
+      "width": 1440,
+      "clientWidth": 1021,
+      "scrollWidth": 1021,
+      "clientHeight": 40,
+      "scrollHeight": 40
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "host": "radix",
+      "width": 1024,
+      "clientWidth": 683,
+      "scrollWidth": 683,
+      "clientHeight": 40,
+      "scrollHeight": 40
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "host": "radix",
+      "width": 390,
+      "clientWidth": 364,
+      "scrollWidth": 364,
+      "clientHeight": 40,
+      "scrollHeight": 40
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "host": "mui",
+      "width": 1440,
+      "clientWidth": 1021,
+      "scrollWidth": 1021,
+      "clientHeight": 48,
+      "scrollHeight": 48
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "host": "mui",
+      "width": 1024,
+      "clientWidth": 683,
+      "scrollWidth": 683,
+      "clientHeight": 48,
+      "scrollHeight": 48
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "host": "mui",
+      "width": 390,
+      "clientWidth": 364,
+      "scrollWidth": 364,
+      "clientHeight": 48,
+      "scrollHeight": 48
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "host": "base-ui",
+      "width": 1440,
+      "clientWidth": 1021,
+      "scrollWidth": 1021,
+      "clientHeight": 45,
+      "scrollHeight": 45
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "host": "base-ui",
+      "width": 1024,
+      "clientWidth": 683,
+      "scrollWidth": 683,
+      "clientHeight": 45,
+      "scrollHeight": 45
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "host": "base-ui",
+      "width": 390,
+      "clientWidth": 364,
+      "scrollWidth": 364,
+      "clientHeight": 45,
+      "scrollHeight": 45
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "host": "shadcn",
+      "width": 1440,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "clientHeight": 36,
+      "scrollHeight": 36
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "host": "shadcn",
+      "width": 1024,
+      "clientWidth": 359,
+      "scrollWidth": 359,
+      "clientHeight": 36,
+      "scrollHeight": 36
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "host": "shadcn",
+      "width": 390,
+      "clientWidth": 343,
+      "scrollWidth": 343,
+      "clientHeight": 36,
+      "scrollHeight": 36
+    }
+  ],
+  "keyboard": [
+    {
+      "browser": "chromium",
+      "host": "radix",
+      "focused": "Journal"
+    },
+    {
+      "browser": "chromium",
+      "host": "mui",
+      "focused": "Journal"
+    },
+    {
+      "browser": "chromium",
+      "host": "base-ui",
+      "focused": "Journal"
+    },
+    {
+      "browser": "chromium",
+      "host": "shadcn",
+      "focused": "Journal"
+    },
+    {
+      "browser": "webkit",
+      "host": "radix",
+      "focused": "Journal"
+    },
+    {
+      "browser": "webkit",
+      "host": "mui",
+      "focused": "Journal"
+    },
+    {
+      "browser": "webkit",
+      "host": "base-ui",
+      "focused": "Journal"
+    },
+    {
+      "browser": "webkit",
+      "host": "shadcn",
+      "focused": "Journal"
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Chrome and Playwright WebKit only; Firefox 153 app readiness blocked by missing text-box capability in preceding probe. Not actual Safari or full Browserslist matrix."
+  ]
+}

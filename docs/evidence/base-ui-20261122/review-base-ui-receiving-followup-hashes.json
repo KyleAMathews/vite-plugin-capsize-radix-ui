@@ -1,0 +1,8 @@
+{
+  "src/typography/base-ui.ts": "6b22e868c21c47b2135b96b280e8c39893879b2ea5304a9e001448afe338ada8",
+  "src/typography/native-inputs.ts": "588fb193c44106a61b5e6568abdec9fc924f2845b12474e441d6752d8d1fdcba",
+  "oracles/headless-integration.oracle.test.ts": "f67228bc144ef706905edbc61949ab9a08f268e350a577f352bf88b8e2d6b27d",
+  "oracles/headless-integration-driver.ts": "51e8bec5d7cca487567982f319f7eaf6071fbe73ca28186b4869bac9be92eefc",
+  "oracles/headless-integration-fixture.tsx": "4fea34780e93e74ce527e396f84813888dc3db7781a8b1b6abb150c50f3f94f4",
+  "oracles/headless-integration-plan.ts": "497da96af500869d8f2e2eda1d9a1f98de5bd0efbacd63f3685e027e7b576cab"
+}

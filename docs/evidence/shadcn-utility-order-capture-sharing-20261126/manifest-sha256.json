@@ -1,0 +1,138 @@
+{
+  "README.md": {
+    "sha256": "597b11e71df2ff247258e1ffa03841d7ebae2e164f38b38ba475864c91c9d815",
+    "bytes": 10799
+  },
+  "accepted-summary.json": {
+    "sha256": "238d88ccb526c4732af37ccedb9b6e64a4a5506ac94c1949d87e7f7e91921f0d",
+    "bytes": 4371
+  },
+  "archive-shadcn.py": {
+    "sha256": "f6ce40ff97d164118dd11cd100ac301b10e009a0fb2b928b0756fa897305cab1",
+    "bytes": 28403
+  },
+  "archive-verification.json": {
+    "sha256": "380270bbb8010a90b36aa30ce26524663af0c5eefa1a77576653f2a8cf9d7a08",
+    "bytes": 1273
+  },
+  "exclusions.json": {
+    "sha256": "004dc856553690a9ffeb961be1ad4fbc2c3a7ba8ba68826a3426dc002c80e56b",
+    "bytes": 131493
+  },
+  "final-current-artifact-bindings.json": {
+    "sha256": "0d2cb9174268290a23755ae41e71abc5d67836fe395decb5a138547bc0822800",
+    "bytes": 36900
+  },
+  "final-current-status.json": {
+    "sha256": "d0262aa5713794194384f8f9c409f30b861f0e232c6ab96d77d15e177b4f7478",
+    "bytes": 4027
+  },
+  "final-current-trusted-records.json": {
+    "sha256": "46dfb32a22a04771e3306ac3d5043beb3b9476f6249588d6798fddf09c39cc18",
+    "bytes": 3370
+  },
+  "final-source/oracles/reference-all.vitest.config.ts": {
+    "sha256": "50aabaeeee4dd6f1963fdb66ca4e04dd642461240498b7a68ae26e64963e0624",
+    "bytes": 686
+  },
+  "final-source/oracles/utility-code-model.mjs": {
+    "sha256": "bb5101a21f5fae599a01b7c1b81e06a8fc0d3e8fa6e96ba5d5694077e25d83fc",
+    "bytes": 5711
+  },
+  "final-source/oracles/utility-code-pilot-model.mjs": {
+    "sha256": "4863478094d8ff4e100bd79e05f6dd38ae5f47657cf7f6536174b413b79835dd",
+    "bytes": 3472
+  },
+  "final-source/oracles/utility-code-plan.mjs": {
+    "sha256": "dc504cf48b781c80327f282ddbe748e481430a3957a8d2821b5ea4f89785cdcb",
+    "bytes": 5409
+  },
+  "final-source/oracles/utility-code-receiver.mjs": {
+    "sha256": "9cf1124285a33863b5ce13c8ca2e8181a0d3ce3d41d70ffa15c005dcf2ae05ec",
+    "bytes": 15316
+  },
+  "final-source/oracles/utility-code.oracle.test.mjs": {
+    "sha256": "24148e21beaa895d6280987c73230e1333cb1aa024fbc0e0cfe561a467f0fd9c",
+    "bytes": 15896
+  },
+  "final-source/oracles/utility-code.vitest.config.mjs": {
+    "sha256": "4ba1b51d6679d6022db4791d2bcc04e2731937201616113920b7f99249cd8772",
+    "bytes": 308
+  },
+  "final-source/oracles/utility-final.vitest.config.mjs": {
+    "sha256": "63624a7c392353b37221249957bff82e5c3ce213db4a878b413a8adbd2e6b721",
+    "bytes": 275
+  },
+  "final-source/oracles/utility-leading.oracle.test.mjs": {
+    "sha256": "709cde4ffea80e0176beee499d068a6a051e42250891363121e7a798599f049f",
+    "bytes": 10782
+  },
+  "final-source/oracles/utility-leading.vitest.config.mjs": {
+    "sha256": "695ac8c19ac138b9e4d291ffbbd8d651d906bb0406f85ad5eeb74187f2639379",
+    "bytes": 207
+  },
+  "final-source/src/typography/shadcn.ts": {
+    "sha256": "9f866f2fdfeaa624ec3e6ee6fd46448d7c11b3c8048295152bc0a8ee79ee0f98",
+    "bytes": 7330
+  },
+  "origin-index.json": {
+    "sha256": "8ac0d2fa9908c92fdfa08454df771184173b136b2a3b8ed913d593f17b78b7b2",
+    "bytes": 363416
+  },
+  "raw-evidence.tar.gz": {
+    "sha256": "878ff34389438700cf313e2e5cad868295e5aff9de0c94ac50a6c7125c3a76ad",
+    "bytes": 1860249
+  },
+  "reviewed-source/oracles/utility-code-model.mjs": {
+    "sha256": "637e36b47d8d3b17e6faf30e60b427c883df780cd9992bfe240d47c56e207522",
+    "bytes": 5751
+  },
+  "reviewed-source/oracles/utility-code-pilot-model.mjs": {
+    "sha256": "9f414db05aac7b6e01becdc2c2504ded898988bb074522e74001f5898f2cfb21",
+    "bytes": 3491
+  },
+  "reviewed-source/oracles/utility-code-plan.mjs": {
+    "sha256": "32b0a9db54c468b497dd30759a19957472c9156b44581667171409610f040974",
+    "bytes": 5433
+  },
+  "reviewed-source/oracles/utility-code-receiver.mjs": {
+    "sha256": "7620ac7ca0c1a802721c03e51f7e3bc7ca9d97e0940cb3df52bf768ec14e8bf6",
+    "bytes": 15454
+  },
+  "reviewed-source/oracles/utility-code.oracle.test.mjs": {
+    "sha256": "8a96f5a52341cc06f671b4117368d852e9330b6607e4205f57bf9f504cde3ac4",
+    "bytes": 16008
+  },
+  "reviewed-source/oracles/utility-code.vitest.config.mjs": {
+    "sha256": "3f01857d28027c22875dcf6023f9f4aeeca546fd2df39b8681c09c82236f8bce",
+    "bytes": 310
+  },
+  "reviewed-source/oracles/utility-final.vitest.config.mjs": {
+    "sha256": "70e62072b5d424faf9643084186c5e9240014cd2959ee50547cad24b1f3bd19b",
+    "bytes": 229
+  },
+  "reviewed-source/oracles/utility-leading.oracle.test.mjs": {
+    "sha256": "9d3019d3c75fc76a3d0caf4190f72531650408cae48193ed79f45f9952e9ae1e",
+    "bytes": 10846
+  },
+  "reviewed-source/oracles/utility-leading.vitest.config.mjs": {
+    "sha256": "ab4f320c96bbcef128a9723fe0ad12e2c8370aa79f479bd153c1942f3715de40",
+    "bytes": 209
+  },
+  "reviewed-source/src/typography/shadcn.ts": {
+    "sha256": "9f866f2fdfeaa624ec3e6ee6fd46448d7c11b3c8048295152bc0a8ee79ee0f98",
+    "bytes": 7330
+  },
+  "source-graphs.json": {
+    "sha256": "3b37aee0628e6a453ea382ba0bb58ce7f7c43b54f7e567264f02361447d9a1fd",
+    "bytes": 561712
+  },
+  "tar-members-sha256.json": {
+    "sha256": "af942a75edac927a201c0a48adaed57b3cdc258322bdf331c4dba7ec9e4ccc82",
+    "bytes": 66890
+  },
+  "verify.py": {
+    "sha256": "bd5fc8c5333bb215e82d673f74e5683ace8ad687821640d97aace44f3d43c49a",
+    "bytes": 13196
+  }
+}

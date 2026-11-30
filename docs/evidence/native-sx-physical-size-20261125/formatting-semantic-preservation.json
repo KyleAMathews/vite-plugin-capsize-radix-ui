@@ -1,0 +1,18 @@
+[
+  {
+    "file": "oracles/native-sx-driver.ts",
+    "before": "2f2f527ec96fecc31b4e5eaf6c498987d84ffe6e078c20b0574321c754af671d",
+    "after": "dba2f97ea1ed87fc7155f77128f85a7d4b3ed0dd5f126eb7e6b02abd28673bd1",
+    "astBefore": "ea27bbfb6775add1481b2347c6b24c9d731076da34d25594cf790cd68833dc82",
+    "astAfter": "ea27bbfb6775add1481b2347c6b24c9d731076da34d25594cf790cd68833dc82",
+    "astEqual": true
+  },
+  {
+    "file": "oracles/recipe-receiving.oracle.test.tsx",
+    "before": "1ecc31303872d38021edaf273d99dc39805451c19938b2d757ed432bc0f0d603",
+    "after": "e955b55c6aa1ce95d880bb83794d2973c1903c02ea725d6d95a43733a1f90ef7",
+    "astBefore": "582f6983a01a81af79fdc178bb477c72e7b67b40b3bef0abc2dbb0a07edc87fd",
+    "astAfter": "582f6983a01a81af79fdc178bb477c72e7b67b40b3bef0abc2dbb0a07edc87fd",
+    "astEqual": true
+  }
+]

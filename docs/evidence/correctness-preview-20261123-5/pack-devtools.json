@@ -1,0 +1,66 @@
+[
+  {
+    "id": "typography-next-devtools@0.3.0-preview.20261123.5",
+    "name": "typography-next-devtools",
+    "version": "0.3.0-preview.20261123.5",
+    "size": 185409,
+    "unpackedSize": 1279682,
+    "shasum": "368debe23dd958533b61410f8077606db8c15b40",
+    "integrity": "sha512-cPmj7UMLiZIz8Wub0mUu/ppq096zYMOaVDtMefWMF3xJAQAKjRixNCqE8uiDmi5+MDKl/2MRJX2JgUgI4NPKSQ==",
+    "filename": "typography-next-devtools-0.3.0-preview.20261123.5.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 1069,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 1523,
+        "mode": 420
+      },
+      {
+        "path": "SNAPSHOT.json",
+        "size": 5282,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.mts",
+        "size": 2239,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 2239,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 122371,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.mjs",
+        "size": 120809,
+        "mode": 420
+      },
+      {
+        "path": "dist/styles.css",
+        "size": 1004740,
+        "mode": 420
+      },
+      {
+        "path": "dist/THIRD_PARTY_NOTICES.txt",
+        "size": 18334,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 1076,
+        "mode": 420
+      }
+    ],
+    "entryCount": 10,
+    "bundled": []
+  }
+]

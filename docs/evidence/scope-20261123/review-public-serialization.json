@@ -1,0 +1,6 @@
+{
+  "flatRoot": true,
+  "serializedRoot": true,
+  "oldSerializationComparisonMatches": false,
+  "cssStartsWith": "@scope (.outer) to ([data-typography-scope]) {\n:scope {\n  --type-code-is-bold: 0"
+}

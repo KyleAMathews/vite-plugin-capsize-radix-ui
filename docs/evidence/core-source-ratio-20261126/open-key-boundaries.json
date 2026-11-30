@@ -1,0 +1,43 @@
+{
+  "candidateKilled": 27,
+  "candidateOpen": 28,
+  "quotientChoices": [
+    "typography/code-styles.ts:M33",
+    "typography/code-styles.ts:M34",
+    "typography/code-styles.ts:M56",
+    "typography/code-styles.ts:M61",
+    "typography/code-styles.ts:M63",
+    "typography/code-styles.ts:M65",
+    "typography/code-styles.ts:M67"
+  ],
+  "numericGuardReach": [
+    "typography/code-styles.ts:M44",
+    "typography/code-styles.ts:M45",
+    "typography/code-styles.ts:M46",
+    "typography/code-styles.ts:M47",
+    "typography/code-styles.ts:M48",
+    "typography/code-styles.ts:M49",
+    "typography/code-styles.ts:M50",
+    "typography/code-styles.ts:M51",
+    "typography/code-styles.ts:M52",
+    "typography/code-styles.ts:M53",
+    "typography/code-styles.ts:M54",
+    "typography/code-styles.ts:M55",
+    "typography/code-styles.ts:M57",
+    "typography/code-styles.ts:M58",
+    "typography/code-styles.ts:M59",
+    "typography/code-styles.ts:M60",
+    "typography/code-styles.ts:M62",
+    "typography/code-styles.ts:M64",
+    "typography/code-styles.ts:M66",
+    "typography/code-styles.ts:M68"
+  ],
+  "ordinaryDiagnosticVectors": 1288,
+  "typedExtremeDiagnosticVectors": 112,
+  "universalAllowedInputProofClaimed": false,
+  "M17Decision": "decision-record.json",
+  "untouchedSitesUnexecutedPerArm": 82,
+  "all17PreviouslyKilledSharedKeysRetained": true,
+  "removedKeysAreKills": false,
+  "zeroGapOrWholeFileCoverageClaimed": false
+}

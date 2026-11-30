@@ -1,0 +1,482 @@
+{
+  "scope": "Exactly five authorized Inter cases at DPR2; wrapper structure and -1000px margins unchanged; no failures and no expansion",
+  "freezeSha256": "5508e4de4261a063340a6b67ecfc47b252f227baf7b82a17f279112d3376778d",
+  "sourceMatchesFreeze": true,
+  "files": {
+    "portable-baseline-wrapper-v3-dpr2-edges.cjs": "c894994872dd86872628d79fd1c4e8c5079e557bd8a83498083f846baed9d761",
+    "portable-baseline-wrapper-v3-dpr2-edges.md": "c70b631290d0ba898c38717dd751173a1d1bea079d731e6009eaccd0048db48a",
+    "portable-baseline-wrapper-v3-dpr2-edges-freeze.json": "5508e4de4261a063340a6b67ecfc47b252f227baf7b82a17f279112d3376778d",
+    "portable-baseline-wrapper-v3-dpr2-edges-chromium.json": "cadb6d07632f730e0ddc99aee3437d501d4e80611e71e58047fdaa16388d5698",
+    "portable-baseline-wrapper-v3-dpr2-edges-firefox.json": "73df51ca39ee0c4b950ca39a5b3413ee5bfa31f265c6dfbfe0bc34d752b9b88f",
+    "portable-baseline-wrapper-v3-dpr2-edges-webkit.json": "274062d70e0b19d913557b2c1bf093b15bff7b14546b32cc7de470c0580d19e7"
+  },
+  "allPriorFilesUnchanged": true,
+  "preservedPriorFiles": {
+    "portable-baseline-wrapper-probe.cjs": {
+      "expectedSha256": "39e03834f4fee0133eb8975668ec2bf85e3e646f8ad7f77330fa12e751f5b5eb",
+      "actualSha256": "39e03834f4fee0133eb8975668ec2bf85e3e646f8ad7f77330fa12e751f5b5eb",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-probe.json": {
+      "expectedSha256": "1a12b7c24d3899eee8edbcb57d10cd8f64c4db4938681b105125b543bc74a498",
+      "actualSha256": "1a12b7c24d3899eee8edbcb57d10cd8f64c4db4938681b105125b543bc74a498",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-probe.md": {
+      "expectedSha256": "19ff47725e4a0be2d08965ebb951a031b3412a2edd5eca4724442201ba1758b6",
+      "actualSha256": "19ff47725e4a0be2d08965ebb951a031b3412a2edd5eca4724442201ba1758b6",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-receipt.json": {
+      "expectedSha256": "9b2038e3cff7eab2ddbecc3086ee43d4e3eed55aef0573f6184f531b4addc222",
+      "actualSha256": "9b2038e3cff7eab2ddbecc3086ee43d4e3eed55aef0573f6184f531b4addc222",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v2.cjs": {
+      "expectedSha256": "1667583ec7a68310c41d927f4e35453c57b257657359da9542a5944282c0bbae",
+      "actualSha256": "1667583ec7a68310c41d927f4e35453c57b257657359da9542a5944282c0bbae",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v2-chromium.json": {
+      "expectedSha256": "3f1dab0953e36f76e73abb6af1f4545e4482edc2c1b7aae516abe8d40e6bd72c",
+      "actualSha256": "3f1dab0953e36f76e73abb6af1f4545e4482edc2c1b7aae516abe8d40e6bd72c",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v2-firefox.json": {
+      "expectedSha256": "dae3c3601da590b1ca569fe70cbc648706b972353f916a40f8437e58fb8a4a40",
+      "actualSha256": "dae3c3601da590b1ca569fe70cbc648706b972353f916a40f8437e58fb8a4a40",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v2-webkit.json": {
+      "expectedSha256": "3d076759c9d18456cc2f89c6c4e4306b7b5c87a6f869d31a8c74f72615f3a4a2",
+      "actualSha256": "3d076759c9d18456cc2f89c6c4e4306b7b5c87a6f869d31a8c74f72615f3a4a2",
+      "unchanged": true
+    },
+    "baseline-export-research.md": {
+      "expectedSha256": "9b8a0e3cda36c69f15918ea8f6f294e7e275ae593fb43d4d1085be47fd287ae7",
+      "actualSha256": "9b8a0e3cda36c69f15918ea8f6f294e7e275ae593fb43d4d1085be47fd287ae7",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v2-receipt.json": {
+      "expectedSha256": "564b281be754babd7ac2c316b751312e66744901ebe0eba06aad577c8e21b936",
+      "actualSha256": "564b281be754babd7ac2c316b751312e66744901ebe0eba06aad577c8e21b936",
+      "unchanged": true
+    },
+    "gecko-baseline-export-research.md": {
+      "expectedSha256": "2ed20a4dee0881f769f0cb13adcda1357fa1185383e82bca5bbadbb183cbb7ff",
+      "actualSha256": "2ed20a4dee0881f769f0cb13adcda1357fa1185383e82bca5bbadbb183cbb7ff",
+      "unchanged": true
+    },
+    "gecko-baseline-sources/playwright-v1.62.1-firefox-UPSTREAM_CONFIG.sh": {
+      "expectedSha256": "e5008bedc327907c9ff55fe275bcef25cdee4cd6e6b100175cf7fae68a014a8b",
+      "actualSha256": "e5008bedc327907c9ff55fe275bcef25cdee4cd6e6b100175cf7fae68a014a8b",
+      "unchanged": true
+    },
+    "gecko-baseline-sources/nsGridContainerFrame-playwright-upstream-f1b6c0f86b96.cpp": {
+      "expectedSha256": "c1aa844b4aad50560a4b256733ab420436088bd722791aa833a7f85a9949c9f6",
+      "actualSha256": "c1aa844b4aad50560a4b256733ab420436088bd722791aa833a7f85a9949c9f6",
+      "unchanged": true
+    },
+    "gecko-baseline-sources/nsGridContainerFrame-8eaa24877d2d.cpp": {
+      "expectedSha256": "93f0ead5248754f8c4742bd15b9ce3bdf0d963f411e23e8f89c17aabd18cad2d",
+      "actualSha256": "93f0ead5248754f8c4742bd15b9ce3bdf0d963f411e23e8f89c17aabd18cad2d",
+      "unchanged": true
+    },
+    "gecko-baseline-sources/nsFlexContainerFrame-8eaa24877d2d.cpp": {
+      "expectedSha256": "28c6f71019aa4f563ab01b2f720b7688b00e00f7ec4bfc9322a80c1fba3c97b2",
+      "actualSha256": "28c6f71019aa4f563ab01b2f720b7688b00e00f7ec4bfc9322a80c1fba3c97b2",
+      "unchanged": true
+    },
+    "gecko-baseline-export-source-receipt.json": {
+      "expectedSha256": "7fd224f6e65d48d99fa90ca7e5b4f8c9420f5a50c5e7dcef45dfb8a7cdab76c5",
+      "actualSha256": "7fd224f6e65d48d99fa90ca7e5b4f8c9420f5a50c5e7dcef45dfb8a7cdab76c5",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v3.cjs": {
+      "expectedSha256": "ecd989914a7d3b28ea1519734d3a41098c57f5096c4e363fefce89d05723d0f5",
+      "actualSha256": "ecd989914a7d3b28ea1519734d3a41098c57f5096c4e363fefce89d05723d0f5",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v3.md": {
+      "expectedSha256": "e24f1ff38c9c7e0444472e970a4bf11ef2992046d85f73d490ba88f605842aae",
+      "actualSha256": "e24f1ff38c9c7e0444472e970a4bf11ef2992046d85f73d490ba88f605842aae",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v3-chromium.json": {
+      "expectedSha256": "f1211a64de4ff1ccd596c541a53be56e9b6182c03b2ebd4788737886a9402cce",
+      "actualSha256": "f1211a64de4ff1ccd596c541a53be56e9b6182c03b2ebd4788737886a9402cce",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v3-firefox.json": {
+      "expectedSha256": "c982d0216ff375652960e6ee04ebf88b8aff10aa0040cf8546aae2ac4460f582",
+      "actualSha256": "c982d0216ff375652960e6ee04ebf88b8aff10aa0040cf8546aae2ac4460f582",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v3-webkit.json": {
+      "expectedSha256": "eda3b50f8d4a11f365064ffecc008c4da825b130c329ecc592ddbbaadb558199",
+      "actualSha256": "eda3b50f8d4a11f365064ffecc008c4da825b130c329ecc592ddbbaadb558199",
+      "unchanged": true
+    },
+    "portable-baseline-wrapper-v3-receipt.json": {
+      "expectedSha256": "25400fb112b2c8550c887024957983fc813fb0f3bedcd9f64f13213be3b00199",
+      "actualSha256": "25400fb112b2c8550c887024957983fc813fb0f3bedcd9f64f13213be3b00199",
+      "unchanged": true
+    }
+  },
+  "engines": {
+    "chromium": {
+      "browser": "158.0.8127.38",
+      "node": "v24.19.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "osRelease": "25.6.0",
+      "playwrightVersion": "1.62.1",
+      "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "headless": true,
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "display": {
+        "devicePixelRatio": 2,
+        "viewport": {
+          "width": 1000,
+          "height": 1000
+        },
+        "screen": {
+          "width": 1000,
+          "height": 1000,
+          "availWidth": 1000,
+          "availHeight": 1000,
+          "colorDepth": 24,
+          "pixelDepth": 24
+        },
+        "visualViewport": {
+          "width": 1000,
+          "height": 1000,
+          "scale": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "resolution2dppx": true,
+        "fontStatus": "loaded",
+        "loadedFonts": [
+          {
+            "family": "wrapper-inter",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          }
+        ]
+      },
+      "nativeTextBoxReferenceAvailable": true,
+      "candidateCases": 5,
+      "candidateFailures": 0,
+      "maxAbsoluteFirstErrorPx": 0.01171875,
+      "maxAbsoluteDescentErrorPx": 0.010156250000001421,
+      "sensorChangedRows": 0,
+      "candidateHeightsPx": {
+        "R9-H4.5-three-lines": 25.75,
+        "R72-H180-three-lines": 466.125,
+        "R16-H23.2-128-lines": 2973.484375,
+        "native-inline-size8": 60.3125,
+        "narrow-normal-wrap": 119.5
+      },
+      "candidateTextHeightsPx": {
+        "R9-H4.5-three-lines": 13.5,
+        "R72-H180-three-lines": 540,
+        "R16-H23.2-128-lines": 2970,
+        "native-inline-size8": 88.828125,
+        "narrow-normal-wrap": 116.015625
+      },
+      "candidateLineCounts": {
+        "R9-H4.5-three-lines": 3,
+        "R72-H180-three-lines": 3,
+        "R16-H23.2-128-lines": 128,
+        "native-inline-size8": 2,
+        "narrow-normal-wrap": 5
+      },
+      "candidateWidthsPx": {
+        "R9-H4.5-three-lines": 600,
+        "R72-H180-three-lines": 600,
+        "R16-H23.2-128-lines": 600,
+        "native-inline-size8": 600,
+        "narrow-normal-wrap": 140
+      },
+      "nativeReferenceRelativeAdvanceChecks": [
+        {
+          "scene": "R9-H4.5-three-lines",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 0.0,
+          "fontSize": "9px",
+          "lineHeight": "4.5px",
+          "textLocalFirstBaselinePx": 5.0,
+          "textLocalLastBaselineToEndPx": -0.5
+        },
+        {
+          "scene": "R72-H180-three-lines",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 0.0,
+          "fontSize": "72px",
+          "lineHeight": "180px",
+          "textLocalFirstBaselinePx": 116.0,
+          "textLocalLastBaselineToEndPx": 64.0
+        },
+        {
+          "scene": "R16-H23.2-128-lines",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 0.0,
+          "fontSize": "16px",
+          "lineHeight": "23.2px",
+          "textLocalFirstBaselinePx": 17.00625,
+          "textLocalLastBaselineToEndPx": 6.196875000000091
+        },
+        {
+          "scene": "native-inline-size8",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 0.0,
+          "fontSize": "16px",
+          "lineHeight": "23.2px",
+          "textLocalFirstBaselinePx": 49.00625,
+          "textLocalLastBaselineToEndPx": 6.196875000000006
+        },
+        {
+          "scene": "narrow-normal-wrap",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 0.0,
+          "fontSize": "16px",
+          "lineHeight": "23.2px",
+          "textLocalFirstBaselinePx": 17.00625,
+          "textLocalLastBaselineToEndPx": 6.196875000000006
+        }
+      ]
+    },
+    "firefox": {
+      "browser": "153.0",
+      "node": "v24.19.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "osRelease": "25.6.0",
+      "playwrightVersion": "1.62.1",
+      "executablePath": "/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox",
+      "headless": true,
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "display": {
+        "devicePixelRatio": 2,
+        "viewport": {
+          "width": 1000,
+          "height": 1000
+        },
+        "screen": {
+          "width": 1366,
+          "height": 768,
+          "availWidth": 1366,
+          "availHeight": 692,
+          "colorDepth": 24,
+          "pixelDepth": 24
+        },
+        "visualViewport": {
+          "width": 1000,
+          "height": 1000,
+          "scale": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) Gecko/20100101 Firefox/153.0",
+        "resolution2dppx": true,
+        "fontStatus": "loaded",
+        "loadedFonts": [
+          {
+            "family": "wrapper-inter",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          }
+        ]
+      },
+      "nativeTextBoxReferenceAvailable": false,
+      "candidateCases": 5,
+      "candidateFailures": 0,
+      "maxAbsoluteFirstErrorPx": 0.0075531005859375,
+      "maxAbsoluteDescentErrorPx": 0.005584716796875,
+      "sensorChangedRows": 0,
+      "candidateHeightsPx": {
+        "R9-H4.5-three-lines": 25.76666259765625,
+        "R72-H180-three-lines": 466.1333312988281,
+        "R16-H23.2-128-lines": 2973.10009765625,
+        "native-inline-size8": 60.616668701171875,
+        "narrow-normal-wrap": 119.5
+      },
+      "candidateTextHeightsPx": {
+        "R9-H4.5-three-lines": 13.5,
+        "R72-H180-three-lines": 540,
+        "R16-H23.2-128-lines": 2969.60009765625,
+        "native-inline-size8": 88.81666564941406,
+        "narrow-normal-wrap": 116
+      },
+      "candidateLineCounts": {
+        "R9-H4.5-three-lines": 3,
+        "R72-H180-three-lines": 3,
+        "R16-H23.2-128-lines": 128,
+        "native-inline-size8": 2,
+        "narrow-normal-wrap": 5
+      },
+      "candidateWidthsPx": {
+        "R9-H4.5-three-lines": 600,
+        "R72-H180-three-lines": 600,
+        "R16-H23.2-128-lines": 600,
+        "native-inline-size8": 600,
+        "narrow-normal-wrap": 140
+      },
+      "nativeReferenceRelativeAdvanceChecks": [
+        {
+          "scene": "R9-H4.5-three-lines",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 0.0,
+          "fontSize": "9px",
+          "lineHeight": "4.5px",
+          "textLocalFirstBaselinePx": 5.25,
+          "textLocalLastBaselineToEndPx": -0.75
+        },
+        {
+          "scene": "R72-H180-three-lines",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 1.52587890625e-05,
+          "fontSize": "72px",
+          "lineHeight": "180px",
+          "textLocalFirstBaselinePx": 116.0,
+          "textLocalLastBaselineToEndPx": 64.00001525878906
+        },
+        {
+          "scene": "R16-H23.2-128-lines",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 3.051757823868684e-05,
+          "fontSize": "16px",
+          "lineHeight": "23.2px",
+          "textLocalFirstBaselinePx": 17.6,
+          "textLocalLastBaselineToEndPx": 5.600164794921966
+        },
+        {
+          "scene": "native-inline-size8",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 7.105427357601002e-15,
+          "fontSize": "16px",
+          "lineHeight": "23.2px",
+          "textLocalFirstBaselinePx": 49.29999694824219,
+          "textLocalLastBaselineToEndPx": 5.599996948242193
+        },
+        {
+          "scene": "narrow-normal-wrap",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 0.0,
+          "fontSize": "16px",
+          "lineHeight": "23.2px",
+          "textLocalFirstBaselinePx": 17.6,
+          "textLocalLastBaselineToEndPx": 5.599996948242193
+        }
+      ]
+    },
+    "webkit": {
+      "browser": "26.5",
+      "node": "v24.19.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "osRelease": "25.6.0",
+      "playwrightVersion": "1.62.1",
+      "executablePath": "/Users/kyle.mathews/Library/Caches/ms-playwright/webkit-2336/pw_run.sh",
+      "headless": true,
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "display": {
+        "devicePixelRatio": 2,
+        "viewport": {
+          "width": 1000,
+          "height": 1000
+        },
+        "screen": {
+          "width": 1000,
+          "height": 1000,
+          "availWidth": 1000,
+          "availHeight": 1000,
+          "colorDepth": 24,
+          "pixelDepth": 24
+        },
+        "visualViewport": {
+          "width": 1000,
+          "height": 1000,
+          "scale": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15",
+        "resolution2dppx": true,
+        "fontStatus": "loaded",
+        "loadedFonts": [
+          {
+            "family": "wrapper-inter",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          }
+        ]
+      },
+      "nativeTextBoxReferenceAvailable": true,
+      "candidateCases": 5,
+      "candidateFailures": 0,
+      "maxAbsoluteFirstErrorPx": 0.01171875,
+      "maxAbsoluteDescentErrorPx": 0.010156250000001421,
+      "sensorChangedRows": 0,
+      "candidateHeightsPx": {
+        "R9-H4.5-three-lines": 25.75,
+        "R72-H180-three-lines": 466.125,
+        "R16-H23.2-128-lines": 2973.09375,
+        "native-inline-size8": 60.453125,
+        "narrow-normal-wrap": 119.5
+      },
+      "candidateTextHeightsPx": {
+        "R9-H4.5-three-lines": 13.5,
+        "R72-H180-three-lines": 540,
+        "R16-H23.2-128-lines": 2969.59375,
+        "native-inline-size8": 88.8125,
+        "narrow-normal-wrap": 116
+      },
+      "candidateLineCounts": {
+        "R9-H4.5-three-lines": 3,
+        "R72-H180-three-lines": 3,
+        "R16-H23.2-128-lines": 128,
+        "native-inline-size8": 2,
+        "narrow-normal-wrap": 5
+      },
+      "candidateWidthsPx": {
+        "R9-H4.5-three-lines": 600,
+        "R72-H180-three-lines": 600,
+        "R16-H23.2-128-lines": 600,
+        "native-inline-size8": 600,
+        "narrow-normal-wrap": 140
+      },
+      "nativeReferenceRelativeAdvanceChecks": [
+        {
+          "scene": "R9-H4.5-three-lines",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 0.0,
+          "fontSize": "9px",
+          "lineHeight": "4.5px",
+          "textLocalFirstBaselinePx": 5.515625,
+          "textLocalLastBaselineToEndPx": -1.015625
+        },
+        {
+          "scene": "R72-H180-three-lines",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 0.015625,
+          "fontSize": "72px",
+          "lineHeight": "180px",
+          "textLocalFirstBaselinePx": 116.1875,
+          "textLocalLastBaselineToEndPx": 63.8125
+        },
+        {
+          "scene": "R16-H23.2-128-lines",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 0.015625,
+          "fontSize": "16px",
+          "lineHeight": "23.200001px",
+          "textLocalFirstBaselinePx": 17.4125,
+          "textLocalLastBaselineToEndPx": 5.790625000000091
+        },
+        {
+          "scene": "native-inline-size8",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 0.0,
+          "fontSize": "16px",
+          "lineHeight": "23.200001px",
+          "textLocalFirstBaselinePx": 49.271875,
+          "textLocalLastBaselineToEndPx": 5.775000000000006
+        },
+        {
+          "scene": "narrow-normal-wrap",
+          "maxMarkerAdvanceDifferenceVsReferencePx": 0.015625,
+          "fontSize": "16px",
+          "lineHeight": "23.200001px",
+          "textLocalFirstBaselinePx": 17.4125,
+          "textLocalLastBaselineToEndPx": 5.790625000000006
+        }
+      ]
+    }
+  }
+}

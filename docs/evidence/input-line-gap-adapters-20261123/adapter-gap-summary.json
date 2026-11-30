@@ -1,0 +1,227 @@
+[
+  {
+    "engine": "chromium",
+    "mode": "original",
+    "histories": 4,
+    "structuredErrors": 0,
+    "runtimeRows": 48,
+    "missingPaintRows": {
+      "runtime": 38,
+      "runtimeRepeat": 38,
+      "caps": 0,
+      "placeholder": 38
+    },
+    "nonIdenticalMassRows": {
+      "runtime": 46,
+      "runtimeRepeat": 46,
+      "caps": 0,
+      "placeholder": 46
+    },
+    "changedGeometryRows": 0,
+    "maximumReferenceBaselineError": 0.014019937374825986,
+    "maximumRepeatGeometryDelta": 0.0,
+    "editingRows": 48,
+    "editingFailures": 0,
+    "unverifiedMeasurementRows": 0
+  },
+  {
+    "engine": "chromium",
+    "mode": "both-gap",
+    "histories": 4,
+    "structuredErrors": 0,
+    "runtimeRows": 48,
+    "missingPaintRows": {
+      "runtime": 0,
+      "runtimeRepeat": 0,
+      "caps": 0,
+      "placeholder": 0
+    },
+    "nonIdenticalMassRows": {
+      "runtime": 0,
+      "runtimeRepeat": 0,
+      "caps": 0,
+      "placeholder": 0
+    },
+    "changedGeometryRows": 0,
+    "maximumReferenceBaselineError": 0.014019937374825986,
+    "maximumRepeatGeometryDelta": 0.0,
+    "editingRows": 48,
+    "editingFailures": 0,
+    "unverifiedMeasurementRows": 48
+  },
+  {
+    "engine": "chromium",
+    "mode": "css-gap",
+    "histories": 4,
+    "structuredErrors": 0,
+    "runtimeRows": 48,
+    "missingPaintRows": {
+      "runtime": 0,
+      "runtimeRepeat": 0,
+      "caps": 0,
+      "placeholder": 0
+    },
+    "nonIdenticalMassRows": {
+      "runtime": 0,
+      "runtimeRepeat": 0,
+      "caps": 0,
+      "placeholder": 0
+    },
+    "changedGeometryRows": 0,
+    "maximumReferenceBaselineError": 0.014019937374825986,
+    "maximumRepeatGeometryDelta": 0.0,
+    "editingRows": 48,
+    "editingFailures": 0,
+    "unverifiedMeasurementRows": 48
+  },
+  {
+    "engine": "firefox",
+    "mode": "original",
+    "histories": 4,
+    "structuredErrors": 0,
+    "runtimeRows": 48,
+    "missingPaintRows": {
+      "runtime": 0,
+      "runtimeRepeat": 0,
+      "caps": 0,
+      "placeholder": 0
+    },
+    "nonIdenticalMassRows": {
+      "runtime": 0,
+      "runtimeRepeat": 0,
+      "caps": 0,
+      "placeholder": 20
+    },
+    "changedGeometryRows": 0,
+    "maximumReferenceBaselineError": 0.007252664425607236,
+    "maximumRepeatGeometryDelta": 0.0,
+    "editingRows": 48,
+    "editingFailures": 0,
+    "unverifiedMeasurementRows": 0
+  },
+  {
+    "engine": "firefox",
+    "mode": "both-gap",
+    "histories": 4,
+    "structuredErrors": 0,
+    "runtimeRows": 48,
+    "missingPaintRows": {
+      "runtime": 0,
+      "runtimeRepeat": 0,
+      "caps": 0,
+      "placeholder": 0
+    },
+    "nonIdenticalMassRows": {
+      "runtime": 0,
+      "runtimeRepeat": 0,
+      "caps": 0,
+      "placeholder": 0
+    },
+    "changedGeometryRows": 0,
+    "maximumReferenceBaselineError": 0.007252664425607236,
+    "maximumRepeatGeometryDelta": 0.0,
+    "editingRows": 48,
+    "editingFailures": 0,
+    "unverifiedMeasurementRows": 48
+  },
+  {
+    "engine": "firefox",
+    "mode": "css-gap",
+    "histories": 4,
+    "structuredErrors": 0,
+    "runtimeRows": 48,
+    "missingPaintRows": {
+      "runtime": 0,
+      "runtimeRepeat": 0,
+      "caps": 0,
+      "placeholder": 0
+    },
+    "nonIdenticalMassRows": {
+      "runtime": 0,
+      "runtimeRepeat": 0,
+      "caps": 0,
+      "placeholder": 0
+    },
+    "changedGeometryRows": 0,
+    "maximumReferenceBaselineError": 0.007252664425607236,
+    "maximumRepeatGeometryDelta": 0.0,
+    "editingRows": 48,
+    "editingFailures": 0,
+    "unverifiedMeasurementRows": 48
+  },
+  {
+    "engine": "webkit",
+    "mode": "original",
+    "histories": 4,
+    "structuredErrors": 0,
+    "runtimeRows": 48,
+    "missingPaintRows": {
+      "runtime": 38,
+      "runtimeRepeat": 38,
+      "caps": 0,
+      "placeholder": 38
+    },
+    "nonIdenticalMassRows": {
+      "runtime": 46,
+      "runtimeRepeat": 46,
+      "caps": 0,
+      "placeholder": 46
+    },
+    "changedGeometryRows": 0,
+    "maximumReferenceBaselineError": 0.014019937374825986,
+    "maximumRepeatGeometryDelta": 0.0,
+    "editingRows": 48,
+    "editingFailures": 0,
+    "unverifiedMeasurementRows": 0
+  },
+  {
+    "engine": "webkit",
+    "mode": "both-gap",
+    "histories": 4,
+    "structuredErrors": 0,
+    "runtimeRows": 48,
+    "missingPaintRows": {
+      "runtime": 0,
+      "runtimeRepeat": 0,
+      "caps": 0,
+      "placeholder": 0
+    },
+    "nonIdenticalMassRows": {
+      "runtime": 0,
+      "runtimeRepeat": 0,
+      "caps": 0,
+      "placeholder": 0
+    },
+    "changedGeometryRows": 0,
+    "maximumReferenceBaselineError": 0.014019937374825986,
+    "maximumRepeatGeometryDelta": 0.0,
+    "editingRows": 48,
+    "editingFailures": 0,
+    "unverifiedMeasurementRows": 48
+  },
+  {
+    "engine": "webkit",
+    "mode": "css-gap",
+    "histories": 4,
+    "structuredErrors": 0,
+    "runtimeRows": 48,
+    "missingPaintRows": {
+      "runtime": 38,
+      "runtimeRepeat": 38,
+      "caps": 0,
+      "placeholder": 38
+    },
+    "nonIdenticalMassRows": {
+      "runtime": 46,
+      "runtimeRepeat": 46,
+      "caps": 0,
+      "placeholder": 46
+    },
+    "changedGeometryRows": 0,
+    "maximumReferenceBaselineError": 0.014019937374825986,
+    "maximumRepeatGeometryDelta": 0.0,
+    "editingRows": 48,
+    "editingFailures": 0,
+    "unverifiedMeasurementRows": 48
+  }
+]

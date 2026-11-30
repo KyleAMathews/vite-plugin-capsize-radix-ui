@@ -1,0 +1,11 @@
+{
+  "source": "Previous code-roles evidence snapshot; typography-engine docs reversed from preserved initial patch; integration expectation reversed from this turn\u2019s three explicit edits. This is a convenience patch against that snapshot, not Git HEAD. Current legacy-prose-port documentation and TODO are included in the source snapshot instead.",
+  "hashes": {
+    "src/typography/typography.ts": "94fd85ab737fece614176584983d83d0f9ab924f52a8e03af6c526fee83b23c5",
+    "oracles/code-rendering.oracle.test.ts": "d518a9e7514562186bf9372ec0f315a6e1967c3482e00662388b6132050e35f0",
+    "oracles/code-browser-driver.ts": "1ffa851748f2d44dc42d2fbe53864a22b71fb8b130d73edbf7ebcf43f481517c",
+    "oracles/code-fixture.tsx": "fd60f8eb46daaffabda76829b3e97e84c7221891607466f98e58cdc5725367a7",
+    "oracles/integration.oracle.test.ts": "45e4a3ea74b0344e27e7f52bd0b0fdb4e7f66c0d3e1db4f991d45d9274f372e8",
+    "docs/typography-engine.md": "c6b00f9db25d02cf5e36a132465e1aa26c44f9c39733454b35178b42f0646815"
+  }
+}

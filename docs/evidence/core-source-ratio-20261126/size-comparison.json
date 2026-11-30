@@ -1,0 +1,234 @@
+{
+  "kind": "Exact current frozen before/candidate8complete outputs; fixed original50xdenominator/nativeSSRtree, not glyph receiving or work law",
+  "records": [
+    {
+      "arm": "before",
+      "cwd": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/packages/before",
+      "startedAt": "2026-11-26T07:46:15.268Z",
+      "script": "scripts/measure-typography-css.mjs",
+      "args": [
+        "--out",
+        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/size-before"
+      ],
+      "status": "finished",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-26T07:46:19.384Z"
+    },
+    {
+      "arm": "candidate",
+      "cwd": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/packages/candidate",
+      "startedAt": "2026-11-26T07:46:19.385Z",
+      "script": "scripts/measure-typography-css.mjs",
+      "args": [
+        "--out",
+        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/size-candidate"
+      ],
+      "status": "finished",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-26T07:46:23.338Z"
+    }
+  ],
+  "fixture": {
+    "body": "inter",
+    "heading": "work-sans",
+    "code": "source-code-pro",
+    "sizes": [
+      16,
+      18,
+      20
+    ],
+    "breakpoints": [
+      640,
+      960
+    ],
+    "lastScaleRatio": 2.25,
+    "bodyLeading": 1.45,
+    "headingLeading": 1.1,
+    "className": "size-probe",
+    "preparedInputSources": false,
+    "embeddedFontBytes": 0
+  },
+  "reductionBaseline": {
+    "recorded": "2026-11-24",
+    "rawBytes": {
+      "radix": 925412,
+      "base-ui": 479056,
+      "shadcn": 1081268,
+      "mui": 5560204
+    },
+    "muiNativeRawBytes": 73683,
+    "note": "Fixed original three-snapshot fixture; current measurements do not reset the 50x goal"
+  },
+  "rows": [
+    {
+      "adapter": "radix",
+      "snapshots": 1,
+      "before": {
+        "raw": 107570,
+        "minified": 99882,
+        "gzip": 8051,
+        "brotli": 5768
+      },
+      "candidate": {
+        "raw": 103854,
+        "minified": 96420,
+        "gzip": 7792,
+        "brotli": 5629
+      },
+      "rawSaved": 3716
+    },
+    {
+      "adapter": "base-ui",
+      "snapshots": 1,
+      "before": {
+        "raw": 59653,
+        "minified": 55681,
+        "gzip": 5614,
+        "brotli": 4239
+      },
+      "candidate": {
+        "raw": 55919,
+        "minified": 52201,
+        "gzip": 5182,
+        "brotli": 4163
+      },
+      "rawSaved": 3734
+    },
+    {
+      "adapter": "shadcn",
+      "snapshots": 1,
+      "before": {
+        "raw": 153017,
+        "minified": 144903,
+        "gzip": 8728,
+        "brotli": 5389
+      },
+      "candidate": {
+        "raw": 149283,
+        "minified": 141423,
+        "gzip": 8290,
+        "brotli": 5314
+      },
+      "rawSaved": 3734
+    },
+    {
+      "adapter": "mui",
+      "snapshots": 1,
+      "before": {
+        "raw": 958683,
+        "minified": 930824,
+        "gzip": 32051,
+        "brotli": 14531,
+        "nativeRoles": {
+          "rawBytes": 900157,
+          "minifiedBytes": 876085,
+          "gzipBytes": 27263,
+          "brotliBytes": 11705,
+          "sha256": "01821b19a67f525b3f6d7990ba1e18447e24f1c171863225c3edb91255ba2fae",
+          "styleTags": 68
+        }
+      },
+      "candidate": {
+        "raw": 955037,
+        "minified": 927432,
+        "gzip": 31373,
+        "brotli": 14535,
+        "nativeRoles": {
+          "rawBytes": 900245,
+          "minifiedBytes": 876173,
+          "gzipBytes": 27031,
+          "brotliBytes": 11577,
+          "sha256": "338fd99508e59811ee2f00857923847ee80269ef1e066d06cb1de9dbd962ce4a",
+          "styleTags": 68
+        }
+      },
+      "rawSaved": 3646
+    },
+    {
+      "adapter": "radix",
+      "snapshots": 3,
+      "before": {
+        "raw": 229267,
+        "minified": 211513,
+        "gzip": 17897,
+        "brotli": 9646
+      },
+      "candidate": {
+        "raw": 201793,
+        "minified": 185877,
+        "gzip": 16421,
+        "brotli": 9125
+      },
+      "rawSaved": 27474
+    },
+    {
+      "adapter": "base-ui",
+      "snapshots": 3,
+      "before": {
+        "raw": 123135,
+        "minified": 113613,
+        "gzip": 10013,
+        "brotli": 6251
+      },
+      "candidate": {
+        "raw": 109108,
+        "minified": 100548,
+        "gzip": 9031,
+        "brotli": 6059
+      },
+      "rawSaved": 14027
+    },
+    {
+      "adapter": "shadcn",
+      "snapshots": 3,
+      "before": {
+        "raw": 461338,
+        "minified": 436936,
+        "gzip": 24782,
+        "brotli": 8752
+      },
+      "candidate": {
+        "raw": 450047,
+        "minified": 426427,
+        "gzip": 23444,
+        "brotli": 8479
+      },
+      "rawSaved": 11291
+    },
+    {
+      "adapter": "mui",
+      "snapshots": 3,
+      "before": {
+        "raw": 1889682,
+        "minified": 1852219,
+        "gzip": 83293,
+        "brotli": 22357,
+        "nativeRoles": {
+          "rawBytes": 1768017,
+          "minifiedBytes": 1739837,
+          "gzipBytes": 74083,
+          "brotliBytes": 17747,
+          "sha256": "c5ff2e31571466bca00c655c09f50fcf7fc8884e74958ee7ca5ddfd4ee3fd9e9",
+          "styleTags": 68
+        }
+      },
+      "candidate": {
+        "raw": 1875654,
+        "minified": 1839153,
+        "gzip": 78776,
+        "brotli": 21722,
+        "nativeRoles": {
+          "rawBytes": 1768016,
+          "minifiedBytes": 1739836,
+          "gzipBytes": 70449,
+          "brotliBytes": 17481,
+          "sha256": "bef64aa8099b55923aa7712674970173aa9f21e1bff8b75effc0499980af32cb",
+          "styleTags": 68
+        }
+      },
+      "rawSaved": 14028
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "file": "portable-leaf-v2-chromium.json.gz",
+    "rawSha256": "46c97d98bfff5b71f6f0b351905a9b874f251793aad177449cda1e9c567ad411",
+    "rawBytes": 7261942,
+    "browser": "158.0.8127.38",
+    "summary": {
+      "rows": 14688,
+      "faces": 102,
+      "sensorChangedRows": 0,
+      "rawPredictionFailures": 0,
+      "portableFailures": 0,
+      "portableRows": 4896,
+      "maxRawPredictionError": 0.012500000000002842,
+      "maxPortableBaselineError": 0.010791015625002842,
+      "maxPortableHeightError": 0.0194091796875
+    },
+    "scope": "frozen Chromium/Gecko source-grounded candidates on a second independent set of sizes/leading and all102 exact static faces; geometry only, no paint/native/prose/floor certificate"
+  },
+  {
+    "file": "portable-leaf-v2-firefox.json.gz",
+    "rawSha256": "9e157f1462e044bc6dce1764a9faae3f2c2f0ab1e4d0db3f2165b14a4e56a080",
+    "rawBytes": 7711833,
+    "browser": "153.0",
+    "summary": {
+      "rows": 14688,
+      "faces": 102,
+      "sensorChangedRows": 0,
+      "rawPredictionFailures": 0,
+      "portableFailures": 0,
+      "portableRows": 4896,
+      "maxRawPredictionError": 0.01666259765625,
+      "maxPortableBaselineError": 0.03009033203125,
+      "maxPortableHeightError": 0.0371246337890625
+    },
+    "scope": "frozen Chromium/Gecko source-grounded candidates on a second independent set of sizes/leading and all102 exact static faces; geometry only, no paint/native/prose/floor certificate"
+  },
+  {
+    "file": "portable-leaf-v2-webkit.json.gz",
+    "rawSha256": "15f2810a818b8c780ca9358efe6590d391a4c1ba402cd9a2d3f29b3d3d7ee1cb",
+    "rawBytes": 7275949,
+    "browser": "26.5",
+    "summary": {
+      "rows": 14688,
+      "faces": 102,
+      "sensorChangedRows": 0,
+      "rawPredictionFailures": 4588,
+      "portableFailures": 4596,
+      "portableRows": 4896,
+      "maxRawPredictionError": 1.3781250000000007,
+      "maxPortableBaselineError": 1.3764160156250007,
+      "maxPortableHeightError": 0.0194091796875
+    },
+    "scope": "frozen Chromium/Gecko source-grounded candidates on a second independent set of sizes/leading and all102 exact static faces; geometry only, no paint/native/prose/floor certificate"
+  },
+  {
+    "file": "webkit-baseline-holdout.json.gz",
+    "rawSha256": "50d53cd71946265de8504c3b2ca5faea6af9d550277d057b722697e5460348ea",
+    "rawBytes": 424975,
+    "browser": "26.5",
+    "summary": {
+      "raw": {
+        "rows": 192,
+        "failures": 0,
+        "maxFirstBaselineError": 0.015625,
+        "maxHeightError": 0.015625,
+        "maxAdjacentBaselineError": 0.0146874999999973
+      },
+      "continuous": {
+        "rows": 192,
+        "failures": 0,
+        "maxFirstBaselineError": 0.01463623046874929,
+        "maxHeightError": 0.015797932942710702,
+        "maxAdjacentBaselineError": 0.0146874999999973
+      },
+      "chromeRival": {
+        "rows": 192,
+        "failures": 172,
+        "maxFirstBaselineError": 1.0413012695312496,
+        "maxHeightError": 0.023089599609377842,
+        "maxAdjacentBaselineError": 0.0146874999999973
+      },
+      "sensorChangedRows": 0
+    },
+    "scope": "new sizes/leading/line counts/translations, frozen source candidate,8exact static faces; geometry only; no Safari/paint/floor/native-control/SSR implementation claim"
+  }
+]

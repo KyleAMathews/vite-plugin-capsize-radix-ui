@@ -1,0 +1,16 @@
+{
+  "native-control-em-inherited-size-repair-20261126/final-source/source-sha256.json": "1f072895b3b0e32ae52b551b6fce6739de5a1b437a2d4062c7d48ca82ac0518e",
+  "native-control-em-inherited-size-repair-20261126/candidate-source.json": "b7ec77b4f2e454fa867afffc2fa6a815911fea55d07ca8d0213b95103f6ec093",
+  "native-control-em-inherited-size-repair-20261126/size-ownership.oracle.test.mjs": "0f3130a23e4fb3865fbd8322c811861fe41462fa57a18eadefa4b7d4b97408b5",
+  "native-control-em-inherited-size-repair-20261126/size-ownership.oracle.test.pre-domain-docs.mjs": "c0f4fc10c403cda50733f852324f260b4eb90824df6b4a94d49836adcb21c8dd",
+  "native-control-em-inherited-size-repair-20261126/native-query-boundary.oracle.test.mjs": "19a61499ded87cdf287a221c4300fa5af4a333a159f89d233ca679c5106b3791",
+  "native-control-em-inherited-size-repair-20261126/size-ownership-driver.mjs": "93a07b795b906fd5a680a384b0086acfe0961bb105dab46b6290b064458e3a19",
+  "native-control-em-inherited-size-repair-20261126/size-ownership-histories.mjs": "3128a708cc6903cd123a680a1c0bdb128b61bbb5aa4375701932f3d97915f6b6",
+  "native-control-em-inherited-size-repair-20261126/native-size-options.ts": "a7c643fa7af7d703d0b2fa61fc6fb5309c3ba51839e14ab0f668fcae35b69863",
+  "native-control-em-inherited-size-repair-20261126/DESIGN.md": "59eef00040b4c81b4f0f4238aa5e1a95cd7881f3c1409b2d82840b2e24089600",
+  "native-control-em-inherited-size-repair-20261126/combined-full.json": "7da6667f6968dd2e1fdf4ff523e075a566aad2ace94d05e56f86c78bba16667e",
+  "native-control-em-inherited-size-repair-20261126/combined-focused.json": "e3b63a9f087d4e59ebd4dc953d1f4f8ae17b26fa9af10c99a327d1e369c5e934",
+  "native-control-em-inherited-size-repair-20261126/combined-red.json": "05fb4462dff79a015f1671c929469fd793e1f7e55bb53d42ae633c7b618bcc2c",
+  "native-control-em-inherited-size-repair-20261126/em-inheritance-red.json": "224b68c6e4ecce6f452c232d98be5951e1eb99080d90ecfb6723dcf0beee7fde",
+  "native-control-em-inherited-size-repair-20261126/code-block-positive-before.json": "68424e59f957a739ce69552a12055ebab6996be3eb34afa034370741f5bf462d"
+}

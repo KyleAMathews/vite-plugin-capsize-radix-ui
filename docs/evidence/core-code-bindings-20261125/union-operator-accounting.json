@@ -1,0 +1,1627 @@
+{
+  "kind": "Per-key conjunction of two actual same-source campaigns, not a fabricated combined CLI run",
+  "source": "src/typography/stylesheet.ts",
+  "sourceHashes": {
+    "before": "1cb81d621b38528ae6cda28f5ad880582e0e1db954b4f706d73b8393c4051e79",
+    "candidate": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7"
+  },
+  "seed": 20261125,
+  "contexts": 1,
+  "arms": {
+    "before": {
+      "oldCampaign": {
+        "file": "raw-evidence.tar.gz::gaps-strengthened-before/results.json",
+        "sha256": "0c7027095e1ea4329d1f0c713a85de93f6c0d733dcb1c0b35dafd43f82baaa76",
+        "counts": {
+          "unowned": 1,
+          "killed": 15,
+          "survived": 1
+        }
+      },
+      "additionalCampaign": {
+        "file": "raw-evidence.tar.gz::gaps-scalar-inline-before/results.json",
+        "sha256": "a0797f080e654208c790499ee28a8696f4270901ddfd074dd2bdd223005ded19",
+        "counts": {
+          "unowned": 10,
+          "killed": 6,
+          "survived": 1
+        }
+      },
+      "sourceKeys": 17,
+      "unionCounts": {
+        "unowned": 1,
+        "killed": 15,
+        "survived": 1
+      },
+      "additionalKills": [],
+      "rows": [
+        {
+          "key": "src/typography/stylesheet.ts#scalarStylesheet:value-undefined:export const scalarStylesheet = Symbol . for ( `typography.js.internal.scalar-stylesheet.v1` )",
+          "id": "typography/stylesheet.ts:M1",
+          "function": "scalarStylesheet",
+          "operator": "value-undefined",
+          "outcome": "unowned",
+          "old91": {
+            "outcome": "unowned"
+          },
+          "added15": {
+            "outcome": "unowned"
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:value-undefined:const css = serializeStylesheetRules ( theme . toJSON ( { ... options , scope : `:scope` } ) )",
+          "id": "typography/stylesheet.ts:M2",
+          "function": "renderScalarStylesheet",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > shadcn/all"
+            ],
+            "laws": [
+              "source token relationships"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:value-undefined:const css = serializeStylesheetRules ( theme . toJSON ( { ... options , scope : `:scope` } ) )~2",
+          "id": "typography/stylesheet.ts:M3",
+          "function": "renderScalarStylesheet",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > shadcn/all"
+            ],
+            "laws": [
+              "source token relationships"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:field-drop:const css = serializeStylesheetRules ( theme . toJSON ( { ... options , scope : `:scope` } ) )",
+          "id": "typography/stylesheet.ts:M4",
+          "function": "renderScalarStylesheet",
+          "operator": "field-drop",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > shadcn/all"
+            ],
+            "laws": [
+              "source token relationships"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:return-undefined:return scopeStyles ( options ?. scope ?? `.typography` , css )",
+          "id": "typography/stylesheet.ts:M5",
+          "function": "renderScalarStylesheet",
+          "operator": "return-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > shadcn/all"
+            ],
+            "laws": [
+              "source token relationships"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:value-undefined:return scopeStyles ( options ?. scope ?? `.typography` , css )",
+          "id": "typography/stylesheet.ts:M6",
+          "function": "renderScalarStylesheet",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > shadcn/all"
+            ],
+            "laws": [
+              "source token relationships"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:binary-swap:return scopeStyles ( options ?. scope ?? `.typography` , css )",
+          "id": "typography/stylesheet.ts:M7",
+          "function": "renderScalarStylesheet",
+          "operator": "binary-swap",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > shadcn/all"
+            ],
+            "laws": [
+              "source token relationships"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:optional-chain:return scopeStyles ( options ?. scope ?? `.typography` , css )",
+          "id": "typography/stylesheet.ts:M8",
+          "function": "renderScalarStylesheet",
+          "operator": "optional-chain",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:value-undefined:const snapshots = themes . map ( ( theme ) => theme . toJSON ( { ... options , scope : `:scope` } ) )",
+          "id": "typography/stylesheet.ts:M9",
+          "function": "renderStylesheetSnapshots",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:value-undefined:const snapshots = themes . map ( ( theme ) => theme . toJSON ( { ... options , scope : `:scope` } ) )~2",
+          "id": "typography/stylesheet.ts:M10",
+          "function": "renderStylesheetSnapshots",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:field-drop:const snapshots = themes . map ( ( theme ) => theme . toJSON ( { ... options , scope : `:scope` } ) )",
+          "id": "typography/stylesheet.ts:M11",
+          "function": "renderStylesheetSnapshots",
+          "operator": "field-drop",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:return-undefined:return omitRepeatedCustomProperties ( snapshots ) . map ( ( rules ) => scopeStyles ( options ?. scope ?? `.typography` , serializeStylesheetRules ( rules ) ) )",
+          "id": "typography/stylesheet.ts:M12",
+          "function": "renderStylesheetSnapshots",
+          "operator": "return-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:value-undefined:return omitRepeatedCustomProperties ( snapshots ) . map ( ( rules ) => scopeStyles ( options ?. scope ?? `.typography` , serializeStylesheetRules ( rules ) ) )",
+          "id": "typography/stylesheet.ts:M13",
+          "function": "renderStylesheetSnapshots",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:value-undefined:return omitRepeatedCustomProperties ( snapshots ) . map ( ( rules ) => scopeStyles ( options ?. scope ?? `.typography` , serializeStylesheetRules ( rules ) ) )~2",
+          "id": "typography/stylesheet.ts:M14",
+          "function": "renderStylesheetSnapshots",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:binary-swap:return omitRepeatedCustomProperties ( snapshots ) . map ( ( rules ) => scopeStyles ( options ?. scope ?? `.typography` , serializeStylesheetRules ( rules ) ) )",
+          "id": "typography/stylesheet.ts:M15",
+          "function": "renderStylesheetSnapshots",
+          "operator": "binary-swap",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:optional-chain:return omitRepeatedCustomProperties ( snapshots ) . map ( ( rules ) => scopeStyles ( options ?. scope ?? `.typography` , serializeStylesheetRules ( rules ) ) )",
+          "id": "typography/stylesheet.ts:M16",
+          "function": "renderStylesheetSnapshots",
+          "operator": "optional-chain",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "typography-css-handoff > fixed seed 20261121: default CSS entry"
+            ],
+            "laws": [
+              "css handoff"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:value-undefined:return omitRepeatedCustomProperties ( snapshots ) . map ( ( rules ) => scopeStyles ( options ?. scope ?? `.typography` , serializeStylesheetRules ( rules ) ) )~3",
+          "id": "typography/stylesheet.ts:M17",
+          "function": "renderStylesheetSnapshots",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        }
+      ]
+    },
+    "candidate": {
+      "oldCampaign": {
+        "file": "raw-evidence.tar.gz::gaps-strengthened-candidate/results.json",
+        "sha256": "a11aff4e25c39d02e4449d31c5aa2246c8771984f63c8a1631438594153c3c06",
+        "counts": {
+          "killed": 35,
+          "survived": 26,
+          "unowned": 1
+        }
+      },
+      "additionalCampaign": {
+        "file": "raw-evidence.tar.gz::gaps-scalar-inline-candidate/results.json",
+        "sha256": "4f295528579eb5f9b1949955788fe5e77f781650371c55a936a7ab6023b669a9",
+        "counts": {
+          "killed": 24,
+          "survived": 24,
+          "unreached": 3,
+          "unowned": 11
+        }
+      },
+      "sourceKeys": 62,
+      "unionCounts": {
+        "killed": 35,
+        "survived": 26,
+        "unowned": 1
+      },
+      "additionalKills": [],
+      "rows": [
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:return-undefined:return Object . fromEntries ( Object . entries ( rules ) . map ( ( [ selector , original ] ) => { if ( selector . startsWith ( `@` ) ) return [ selector , original ] const captures = captureVariants . map ( ( name ) => original [ `--type-code-${ name } - size `]\n      )\n      if (captures.some((value) => value === undefined))\n        return [selector, original]\n      let reference = original[` -- type - reference - size `]\n      if (\n        !reference ||\n        !pixelLength.test(reference) ||\n        !captures.every((value) => pixelLength.test(value)) ||\n        !captureVariants.every((name) =>\n          Number.isFinite(Number(original[` -- type - source - code - $ { name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }\n      return [\n        selector,\n        {\n          ...original,\n          \"--type-code-capture-reference\": reference,\n          ...Object.fromEntries(\n            captureVariants.map((name) => [\n              ` -- type - code - $ { name } - size `,\n              ` calc ( var ( -- type - code - capture - reference ) * var ( -- type - source - code - $ { name } - ratio ) ) `,\n            ])\n          ),\n        },\n      ]\n    })\n  )",
+          "id": "typography/stylesheet.ts:M1",
+          "function": "bindCodeCaptures",
+          "operator": "return-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:return Object . fromEntries ( Object . entries ( rules ) . map ( ( [ selector , original ] ) => { if ( selector . startsWith ( `@` ) ) return [ selector , original ] const captures = captureVariants . map ( ( name ) => original [ `--type-code-${ name } - size `]\n      )\n      if (captures.some((value) => value === undefined))\n        return [selector, original]\n      let reference = original[` -- type - reference - size `]\n      if (\n        !reference ||\n        !pixelLength.test(reference) ||\n        !captures.every((value) => pixelLength.test(value)) ||\n        !captureVariants.every((name) =>\n          Number.isFinite(Number(original[` -- type - source - code - $ { name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }\n      return [\n        selector,\n        {\n          ...original,\n          \"--type-code-capture-reference\": reference,\n          ...Object.fromEntries(\n            captureVariants.map((name) => [\n              ` -- type - code - $ { name } - size `,\n              ` calc ( var ( -- type - code - capture - reference ) * var ( -- type - source - code - $ { name } - ratio ) ) `,\n            ])\n          ),\n        },\n      ]\n    })\n  )",
+          "id": "typography/stylesheet.ts:M2",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:return Object . fromEntries ( Object . entries ( rules ) . map ( ( [ selector , original ] ) => { if ( selector . startsWith ( `@` ) ) return [ selector , original ] const captures = captureVariants . map ( ( name ) => original [ `--type-code-${ name } - size `]\n      )\n      if (captures.some((value) => value === undefined))\n        return [selector, original]\n      let reference = original[` -- type - reference - size `]\n      if (\n        !reference ||\n        !pixelLength.test(reference) ||\n        !captures.every((value) => pixelLength.test(value)) ||\n        !captureVariants.every((name) =>\n          Number.isFinite(Number(original[` -- type - source - code - $ { name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }\n      return [\n        selector,\n        {\n          ...original,\n          \"--type-code-capture-reference\": reference,\n          ...Object.fromEntries(\n            captureVariants.map((name) => [\n              ` -- type - code - $ { name } - size `,\n              ` calc ( var ( -- type - code - capture - reference ) * var ( -- type - source - code - $ { name } - ratio ) ) `,\n            ])\n          ),\n        },\n      ]\n    })\n  )~2",
+          "id": "typography/stylesheet.ts:M3",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:if-true:if ( selector . startsWith ( `@` ) ) return [ selector , original ]",
+          "id": "typography/stylesheet.ts:M4",
+          "function": "bindCodeCaptures",
+          "operator": "if-true",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:if-false:if ( selector . startsWith ( `@` ) ) return [ selector , original ]",
+          "id": "typography/stylesheet.ts:M5",
+          "function": "bindCodeCaptures",
+          "operator": "if-false",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:if ( selector . startsWith ( `@` ) ) return [ selector , original ]",
+          "id": "typography/stylesheet.ts:M6",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:return-undefined:return [ selector , original ]",
+          "id": "typography/stylesheet.ts:M7",
+          "function": "bindCodeCaptures",
+          "operator": "return-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:const captures = captureVariants . map ( ( name ) => original [ `--type-code-${ name } - size `]\n      )",
+          "id": "typography/stylesheet.ts:M8",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:if-true:if ( captures . some ( ( value ) => value === undefined ) ) return [ selector , original ]",
+          "id": "typography/stylesheet.ts:M9",
+          "function": "bindCodeCaptures",
+          "operator": "if-true",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:if-false:if ( captures . some ( ( value ) => value === undefined ) ) return [ selector , original ]",
+          "id": "typography/stylesheet.ts:M10",
+          "function": "bindCodeCaptures",
+          "operator": "if-false",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:if ( captures . some ( ( value ) => value === undefined ) ) return [ selector , original ]",
+          "id": "typography/stylesheet.ts:M11",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:binary-swap:if ( captures . some ( ( value ) => value === undefined ) ) return [ selector , original ]",
+          "id": "typography/stylesheet.ts:M12",
+          "function": "bindCodeCaptures",
+          "operator": "binary-swap",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:return-undefined:return [ selector , original ]~2",
+          "id": "typography/stylesheet.ts:M13",
+          "function": "bindCodeCaptures",
+          "operator": "return-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:if-true:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }",
+          "id": "typography/stylesheet.ts:M14",
+          "function": "bindCodeCaptures",
+          "operator": "if-true",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:if-false:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }",
+          "id": "typography/stylesheet.ts:M15",
+          "function": "bindCodeCaptures",
+          "operator": "if-false",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:binary-swap:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }",
+          "id": "typography/stylesheet.ts:M16",
+          "function": "bindCodeCaptures",
+          "operator": "binary-swap",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:binary-swap:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }~2",
+          "id": "typography/stylesheet.ts:M17",
+          "function": "bindCodeCaptures",
+          "operator": "binary-swap",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:binary-swap:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }~3",
+          "id": "typography/stylesheet.ts:M18",
+          "function": "bindCodeCaptures",
+          "operator": "binary-swap",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:drop-not:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }",
+          "id": "typography/stylesheet.ts:M19",
+          "function": "bindCodeCaptures",
+          "operator": "drop-not",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:drop-not:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }~2",
+          "id": "typography/stylesheet.ts:M20",
+          "function": "bindCodeCaptures",
+          "operator": "drop-not",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }",
+          "id": "typography/stylesheet.ts:M21",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:drop-not:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }~3",
+          "id": "typography/stylesheet.ts:M22",
+          "function": "bindCodeCaptures",
+          "operator": "drop-not",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }~2",
+          "id": "typography/stylesheet.ts:M23",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }~3",
+          "id": "typography/stylesheet.ts:M24",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:drop-not:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }~4",
+          "id": "typography/stylesheet.ts:M25",
+          "function": "bindCodeCaptures",
+          "operator": "drop-not",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }~4",
+          "id": "typography/stylesheet.ts:M26",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }~5",
+          "id": "typography/stylesheet.ts:M27",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:if ( ! reference || ! pixelLength . test ( reference ) || ! captures . every ( ( value ) => pixelLength . test ( value ) ) || ! captureVariants . every ( ( name ) => Number . isFinite ( Number ( original [ `--type-source-code-${ name } - ratio `]))\n        )\n      ) {\n        const matches = captures.map((value, index) =>\n          value.match(\n            new RegExp(\n              ` ^ calc \\ \\ ( ( [ - + 0 - 9.e E ] + px ) \\ \\ * var \\ \\ ( -- type - source - code - $ { captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )\n        if (\n          !matches.every(Boolean) ||\n          !matches.every((match) => match![1] === matches[0]![1])\n        )\n          return [selector, original]\n        reference = matches[0]![1]\n      }~6",
+          "id": "typography/stylesheet.ts:M28",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:const matches = captures . map ( ( value , index ) => value . match ( new RegExp ( `^calc\\\\(([-+0-9.eE]+px) \\\\* var\\\\(--type-source-code-${ captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )",
+          "id": "typography/stylesheet.ts:M29",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:const matches = captures . map ( ( value , index ) => value . match ( new RegExp ( `^calc\\\\(([-+0-9.eE]+px) \\\\* var\\\\(--type-source-code-${ captureVariants [ index ] } - ratio \\ \\ ) \\ \\ ) $ `\n            )\n          )\n        )~2",
+          "id": "typography/stylesheet.ts:M30",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:if-true:if ( ! matches . every ( Boolean ) || ! matches . every ( ( match ) => match ! [ 1 ] === matches [ 0 ] ! [ 1 ] ) ) return [ selector , original ]",
+          "id": "typography/stylesheet.ts:M31",
+          "function": "bindCodeCaptures",
+          "operator": "if-true",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:if-false:if ( ! matches . every ( Boolean ) || ! matches . every ( ( match ) => match ! [ 1 ] === matches [ 0 ] ! [ 1 ] ) ) return [ selector , original ]",
+          "id": "typography/stylesheet.ts:M32",
+          "function": "bindCodeCaptures",
+          "operator": "if-false",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:binary-swap:if ( ! matches . every ( Boolean ) || ! matches . every ( ( match ) => match ! [ 1 ] === matches [ 0 ] ! [ 1 ] ) ) return [ selector , original ]",
+          "id": "typography/stylesheet.ts:M33",
+          "function": "bindCodeCaptures",
+          "operator": "binary-swap",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:drop-not:if ( ! matches . every ( Boolean ) || ! matches . every ( ( match ) => match ! [ 1 ] === matches [ 0 ] ! [ 1 ] ) ) return [ selector , original ]",
+          "id": "typography/stylesheet.ts:M34",
+          "function": "bindCodeCaptures",
+          "operator": "drop-not",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:if ( ! matches . every ( Boolean ) || ! matches . every ( ( match ) => match ! [ 1 ] === matches [ 0 ] ! [ 1 ] ) ) return [ selector , original ]",
+          "id": "typography/stylesheet.ts:M35",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:drop-not:if ( ! matches . every ( Boolean ) || ! matches . every ( ( match ) => match ! [ 1 ] === matches [ 0 ] ! [ 1 ] ) ) return [ selector , original ]~2",
+          "id": "typography/stylesheet.ts:M36",
+          "function": "bindCodeCaptures",
+          "operator": "drop-not",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "unreached"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:if ( ! matches . every ( Boolean ) || ! matches . every ( ( match ) => match ! [ 1 ] === matches [ 0 ] ! [ 1 ] ) ) return [ selector , original ]~2",
+          "id": "typography/stylesheet.ts:M37",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "unreached"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:binary-swap:if ( ! matches . every ( Boolean ) || ! matches . every ( ( match ) => match ! [ 1 ] === matches [ 0 ] ! [ 1 ] ) ) return [ selector , original ]~2",
+          "id": "typography/stylesheet.ts:M38",
+          "function": "bindCodeCaptures",
+          "operator": "binary-swap",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "unreached"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:return-undefined:return [ selector , original ]~3",
+          "id": "typography/stylesheet.ts:M39",
+          "function": "bindCodeCaptures",
+          "operator": "return-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:return-undefined:return [ selector , { ... original , \"--type-code-capture-reference\" : reference , ... Object . fromEntries ( captureVariants . map ( ( name ) => [ `--type-code-${ name } - size `,\n              ` calc ( var ( -- type - code - capture - reference ) * var ( -- type - source - code - $ { name } - ratio ) ) `,\n            ])\n          ),\n        },\n      ]",
+          "id": "typography/stylesheet.ts:M40",
+          "function": "bindCodeCaptures",
+          "operator": "return-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:field-drop:return [ selector , { ... original , \"--type-code-capture-reference\" : reference , ... Object . fromEntries ( captureVariants . map ( ( name ) => [ `--type-code-${ name } - size `,\n              ` calc ( var ( -- type - code - capture - reference ) * var ( -- type - source - code - $ { name } - ratio ) ) `,\n            ])\n          ),\n        },\n      ]",
+          "id": "typography/stylesheet.ts:M41",
+          "function": "bindCodeCaptures",
+          "operator": "field-drop",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:return [ selector , { ... original , \"--type-code-capture-reference\" : reference , ... Object . fromEntries ( captureVariants . map ( ( name ) => [ `--type-code-${ name } - size `,\n              ` calc ( var ( -- type - code - capture - reference ) * var ( -- type - source - code - $ { name } - ratio ) ) `,\n            ])\n          ),\n        },\n      ]",
+          "id": "typography/stylesheet.ts:M42",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#bindCodeCaptures:value-undefined:return [ selector , { ... original , \"--type-code-capture-reference\" : reference , ... Object . fromEntries ( captureVariants . map ( ( name ) => [ `--type-code-${ name } - size `,\n              ` calc ( var ( -- type - code - capture - reference ) * var ( -- type - source - code - $ { name } - ratio ) ) `,\n            ])\n          ),\n        },\n      ]~2",
+          "id": "typography/stylesheet.ts:M43",
+          "function": "bindCodeCaptures",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#scalarStylesheet:value-undefined:export const scalarStylesheet = Symbol . for ( `typography.js.internal.scalar-stylesheet.v1` )",
+          "id": "typography/stylesheet.ts:M44",
+          "function": "scalarStylesheet",
+          "operator": "value-undefined",
+          "outcome": "unowned",
+          "old91": {
+            "outcome": "unowned"
+          },
+          "added15": {
+            "outcome": "unowned"
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:value-undefined:const css = serializeStylesheetRules ( bindCodeCaptures ( theme . toJSON ( { ... options , scope : `:scope` } ) ) )",
+          "id": "typography/stylesheet.ts:M45",
+          "function": "renderScalarStylesheet",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > shadcn/all"
+            ],
+            "laws": [
+              "source token relationships"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:value-undefined:const css = serializeStylesheetRules ( bindCodeCaptures ( theme . toJSON ( { ... options , scope : `:scope` } ) ) )~2",
+          "id": "typography/stylesheet.ts:M46",
+          "function": "renderScalarStylesheet",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > shadcn/all"
+            ],
+            "laws": [
+              "source token relationships"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:value-undefined:const css = serializeStylesheetRules ( bindCodeCaptures ( theme . toJSON ( { ... options , scope : `:scope` } ) ) )~3",
+          "id": "typography/stylesheet.ts:M47",
+          "function": "renderScalarStylesheet",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > shadcn/all"
+            ],
+            "laws": [
+              "source token relationships"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:field-drop:const css = serializeStylesheetRules ( bindCodeCaptures ( theme . toJSON ( { ... options , scope : `:scope` } ) ) )",
+          "id": "typography/stylesheet.ts:M48",
+          "function": "renderScalarStylesheet",
+          "operator": "field-drop",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > shadcn/all"
+            ],
+            "laws": [
+              "source token relationships"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:return-undefined:return scopeStyles ( options ?. scope ?? `.typography` , css )",
+          "id": "typography/stylesheet.ts:M49",
+          "function": "renderScalarStylesheet",
+          "operator": "return-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > shadcn/all"
+            ],
+            "laws": [
+              "source token relationships"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:value-undefined:return scopeStyles ( options ?. scope ?? `.typography` , css )",
+          "id": "typography/stylesheet.ts:M50",
+          "function": "renderScalarStylesheet",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > shadcn/all"
+            ],
+            "laws": [
+              "source token relationships"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:binary-swap:return scopeStyles ( options ?. scope ?? `.typography` , css )",
+          "id": "typography/stylesheet.ts:M51",
+          "function": "renderScalarStylesheet",
+          "operator": "binary-swap",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "isolated-source-role-and-alias-consumers > shadcn/all"
+            ],
+            "laws": [
+              "source token relationships"
+            ]
+          },
+          "added15": {
+            "outcome": "killed",
+            "by": [
+              "sole-shadcn-inline-code > all"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          }
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderScalarStylesheet:optional-chain:return scopeStyles ( options ?. scope ?? `.typography` , css )",
+          "id": "typography/stylesheet.ts:M52",
+          "function": "renderScalarStylesheet",
+          "operator": "optional-chain",
+          "outcome": "survived",
+          "old91": {
+            "outcome": "survived"
+          },
+          "added15": {
+            "outcome": "survived"
+          },
+          "status": "framework-open: bounded representation/typed-private-input evidence in final-operator-accounting.json; not counted as kill"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:value-undefined:const snapshots = themes . map ( ( theme ) => bindCodeCaptures ( theme . toJSON ( { ... options , scope : `:scope` } ) ) )",
+          "id": "typography/stylesheet.ts:M53",
+          "function": "renderStylesheetSnapshots",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:value-undefined:const snapshots = themes . map ( ( theme ) => bindCodeCaptures ( theme . toJSON ( { ... options , scope : `:scope` } ) ) )~2",
+          "id": "typography/stylesheet.ts:M54",
+          "function": "renderStylesheetSnapshots",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:value-undefined:const snapshots = themes . map ( ( theme ) => bindCodeCaptures ( theme . toJSON ( { ... options , scope : `:scope` } ) ) )~3",
+          "id": "typography/stylesheet.ts:M55",
+          "function": "renderStylesheetSnapshots",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:field-drop:const snapshots = themes . map ( ( theme ) => bindCodeCaptures ( theme . toJSON ( { ... options , scope : `:scope` } ) ) )",
+          "id": "typography/stylesheet.ts:M56",
+          "function": "renderStylesheetSnapshots",
+          "operator": "field-drop",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:return-undefined:return omitRepeatedCustomProperties ( snapshots ) . map ( ( rules ) => scopeStyles ( options ?. scope ?? `.typography` , serializeStylesheetRules ( rules ) ) )",
+          "id": "typography/stylesheet.ts:M57",
+          "function": "renderStylesheetSnapshots",
+          "operator": "return-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:value-undefined:return omitRepeatedCustomProperties ( snapshots ) . map ( ( rules ) => scopeStyles ( options ?. scope ?? `.typography` , serializeStylesheetRules ( rules ) ) )",
+          "id": "typography/stylesheet.ts:M58",
+          "function": "renderStylesheetSnapshots",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:value-undefined:return omitRepeatedCustomProperties ( snapshots ) . map ( ( rules ) => scopeStyles ( options ?. scope ?? `.typography` , serializeStylesheetRules ( rules ) ) )~2",
+          "id": "typography/stylesheet.ts:M59",
+          "function": "renderStylesheetSnapshots",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:binary-swap:return omitRepeatedCustomProperties ( snapshots ) . map ( ( rules ) => scopeStyles ( options ?. scope ?? `.typography` , serializeStylesheetRules ( rules ) ) )",
+          "id": "typography/stylesheet.ts:M60",
+          "function": "renderStylesheetSnapshots",
+          "operator": "binary-swap",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:optional-chain:return omitRepeatedCustomProperties ( snapshots ) . map ( ( rules ) => scopeStyles ( options ?. scope ?? `.typography` , serializeStylesheetRules ( rules ) ) )",
+          "id": "typography/stylesheet.ts:M61",
+          "function": "renderStylesheetSnapshots",
+          "operator": "optional-chain",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "typography-css-handoff > fixed seed 20261121: default CSS entry"
+            ],
+            "laws": [
+              "css handoff"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        },
+        {
+          "key": "src/typography/stylesheet.ts#renderStylesheetSnapshots:value-undefined:return omitRepeatedCustomProperties ( snapshots ) . map ( ( rules ) => scopeStyles ( options ?. scope ?? `.typography` , serializeStylesheetRules ( rules ) ) )~3",
+          "id": "typography/stylesheet.ts:M62",
+          "function": "renderStylesheetSnapshots",
+          "operator": "value-undefined",
+          "outcome": "killed",
+          "old91": {
+            "outcome": "killed",
+            "by": [
+              "code-lowercase > fixed seed 20261121: real italic outlines"
+            ],
+            "laws": [
+              "lowercase matching"
+            ]
+          },
+          "added15": {
+            "outcome": "unowned"
+          },
+          "note": "Existing91 already provides the reproducible rejecting law; the new owner intentionally has narrower source roles/inputs"
+        }
+      ]
+    }
+  },
+  "interpretation": "Any actual reproducible law rejection remains a rejection under the conjunction. An unowned/unreached state in one deliberately narrower receiver is preserved raw and does not erase a rejection in the other. Survivors/unowned warnings are not kills. No source keys disappeared or were excluded. Existing91 owner sources unchanged when the separate15 was added; source and new-owner fingerprints are in approved-input-deltas/scalar-inline-delta.",
+  "limits": "This is a compositional evidence join, not a claim that all106 selected checks ran together for every mutant. Exact raw campaign scopes, errors, missing paths and counts remain available."
+}

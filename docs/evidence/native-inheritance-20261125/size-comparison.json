@@ -1,0 +1,61 @@
+{
+  "kind": "diagnostic-fixed-benchmark-not-a-product-law",
+  "outputs": [
+    {
+      "adapter": "radix",
+      "snapshots": 1,
+      "before": 146228,
+      "after": 146228,
+      "sameCss": true
+    },
+    {
+      "adapter": "base-ui",
+      "snapshots": 1,
+      "before": 74893,
+      "after": 74893,
+      "sameCss": true
+    },
+    {
+      "adapter": "shadcn",
+      "snapshots": 1,
+      "before": 168257,
+      "after": 168257,
+      "sameCss": true
+    },
+    {
+      "adapter": "mui",
+      "snapshots": 1,
+      "before": 973923,
+      "after": 973923,
+      "sameCss": true
+    },
+    {
+      "adapter": "radix",
+      "snapshots": 3,
+      "before": 339130,
+      "after": 339130,
+      "sameCss": true
+    },
+    {
+      "adapter": "base-ui",
+      "snapshots": 3,
+      "before": 160143,
+      "after": 160143,
+      "sameCss": true
+    },
+    {
+      "adapter": "shadcn",
+      "snapshots": 3,
+      "before": 506468,
+      "after": 506468,
+      "sameCss": true
+    },
+    {
+      "adapter": "mui",
+      "snapshots": 3,
+      "before": 1926690,
+      "after": 1926690,
+      "sameCss": true
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "scope": "Independent read-only artifact/observation review; no browser reruns, registered oracle, mutant kills, product repair or broad compatibility certificate",
+  "sourceHashes": [
+    {
+      "file": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261124/portable-composition-probe.cjs",
+      "actual": "5a8c9ac197cfb8ee1e1d4f584389088a0cc3bb88238a43c3d00346b542e8293c"
+    },
+    {
+      "file": "/Users/kyle.mathews/programs/typography-next/src/typography/typography.ts",
+      "actual": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963"
+    },
+    {
+      "file": "/Users/kyle.mathews/programs/typography-next/src/typography/text-style.ts",
+      "actual": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe"
+    },
+    {
+      "file": "/Users/kyle.mathews/programs/typography-next/src/typography/prose-styles.ts",
+      "actual": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0"
+    },
+    {
+      "file": "/Users/kyle.mathews/programs/typography-next/src/typography/scope-styles.ts",
+      "actual": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960"
+    },
+    {
+      "file": "/Users/kyle.mathews/programs/typography-next/src/typography/font-normalization.ts",
+      "actual": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c"
+    },
+    {
+      "file": "/Users/kyle.mathews/programs/typography-next/docs/evidence/portable-geometry-20261124/portable-leaf-v2.cjs",
+      "actual": "8ce4c3455b8191ee341207bce488afaf8cf9a7b831e11c691b039553ac03e67f"
+    },
+    {
+      "file": "/Users/kyle.mathews/programs/typography-next/docs/research/future-work-20261124/probes/portable-text-geometry/source-metrics.json",
+      "actual": "12640d7a09a939921b3468d042aaa2d1bf599cf97d8f3e014e94c9745e1c32e8"
+    }
+  ],
+  "rawFaces": {
+    "inter": {
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "upm": 2048,
+      "x": 1118,
+      "width": 903.1470588235294,
+      "cap": 1490,
+      "hhea": [
+        1984,
+        494,
+        0
+      ],
+      "useTypoMetrics": true
+    },
+    "josefin-sans": {
+      "resource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+      "upm": 1000,
+      "x": 414,
+      "width": 402.33613445378154,
+      "cap": 702,
+      "hhea": [
+        750,
+        250,
+        0
+      ],
+      "useTypoMetrics": true
+    },
+    "arvo": {
+      "resource": "sha256:b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521",
+      "upm": 2048,
+      "x": 1036,
+      "width": 992.0504201680673,
+      "cap": 1516,
+      "hhea": [
+        1968,
+        506,
+        55
+      ],
+      "useTypoMetrics": false
+    }
+  },
+  "engines": {
+    "chromium": {
+      "resultHash": "23fb1182aaf458648130ce267d481da171ed0f88214cc812b62bf8f3cc6c6e5c",
+      "browser": "158.0.8127.38",
+      "setup": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "dpr": 1,
+        "textBox": true,
+        "scope": true
+      },
+      "rows": 60,
+      "uniqueScenePairs": 30,
+      "independentChecks": 156,
+      "flatFailures": 12,
+      "perLineFailures": 12,
+      "supportedPerLineFailures": [
+        {
+          "family": "inter",
+          "scene": "native-inline-size8",
+          "kind": "pseudo-candidate",
+          "name": "supported native child paragraph first reference baseline",
+          "actual": 51.459375,
+          "expected": 19.4609375,
+          "error": 31.9984375,
+          "flatPass": false,
+          "perLinePass": false
+        },
+        {
+          "family": "josefin-sans",
+          "scene": "native-inline-size8",
+          "kind": "pseudo-candidate",
+          "name": "supported native child paragraph first reference baseline",
+          "actual": 49.459375,
+          "expected": 19.4609375,
+          "error": 29.9984375,
+          "flatPass": false,
+          "perLinePass": false
+        },
+        {
+          "family": "arvo",
+          "scene": "native-inline-size8",
+          "kind": "pseudo-candidate",
+          "name": "supported native child paragraph first reference baseline",
+          "actual": 51.459375,
+          "expected": 19.4609375,
+          "error": 31.9984375,
+          "flatPass": false,
+          "perLinePass": false
+        }
+      ],
+      "diagnosticOnlyFlatFailures": [],
+      "sensorFailureRows": 0,
+      "nativeInline": [
+        {
+          "family": "inter",
+          "kind": "current-text-box",
+          "valid": true,
+          "first": 19.459375,
+          "second": 53.084375,
+          "lineDistance": 33.625,
+          "paragraphHeight": 60.3125,
+          "childPhysical": "45.2548px",
+          "childLeading": "65.6195px"
+        },
+        {
+          "family": "inter",
+          "kind": "pseudo-candidate",
+          "valid": true,
+          "first": 51.459375,
+          "second": 85.084375,
+          "lineDistance": 33.62499999999999,
+          "paragraphHeight": 92.328125,
+          "childPhysical": "45.2548px",
+          "childLeading": "65.6195px"
+        },
+        {
+          "family": "josefin-sans",
+          "kind": "current-text-box",
+          "valid": true,
+          "first": 19.459375,
+          "second": 55.084375,
+          "lineDistance": 35.625,
+          "paragraphHeight": 62.3125,
+          "childPhysical": "55.6768px",
+          "childLeading": "65.6195px"
+        },
+        {
+          "family": "josefin-sans",
+          "kind": "pseudo-candidate",
+          "valid": true,
+          "first": 49.459375,
+          "second": 85.084375,
+          "lineDistance": 35.62499999999999,
+          "paragraphHeight": 92.328125,
+          "childPhysical": "55.6768px",
+          "childLeading": "65.6195px"
+        },
+        {
+          "family": "arvo",
+          "kind": "current-text-box",
+          "valid": true,
+          "first": 19.459375,
+          "second": 53.084375,
+          "lineDistance": 33.625,
+          "paragraphHeight": 60.3125,
+          "childPhysical": "45.8195px",
+          "childLeading": "65.6195px"
+        },
+        {
+          "family": "arvo",
+          "kind": "pseudo-candidate",
+          "valid": true,
+          "first": 51.459375,
+          "second": 85.084375,
+          "lineDistance": 33.62499999999999,
+          "paragraphHeight": 92.328125,
+          "childPhysical": "45.8195px",
+          "childLeading": "65.6195px"
+        }
+      ]
+    },
+    "firefox": {
+      "resultHash": "4230cff07c8ef9c67ad811ee0cf1c5215add1fa5b4904e367644ef21c101e288",
+      "browser": "153.0",
+      "setup": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) Gecko/20100101 Firefox/153.0",
+        "dpr": 1,
+        "textBox": false,
+        "scope": true
+      },
+      "rows": 60,
+      "uniqueScenePairs": 30,
+      "independentChecks": 78,
+      "flatFailures": 12,
+      "perLineFailures": 12,
+      "supportedPerLineFailures": [
+        {
+          "family": "inter",
+          "scene": "native-inline-size8",
+          "kind": "pseudo-candidate",
+          "name": "supported native child paragraph first reference baseline",
+          "actual": 51.166680908203126,
+          "expected": 19.4609375,
+          "error": 31.705743408203126,
+          "flatPass": false,
+          "perLinePass": false
+        },
+        {
+          "family": "josefin-sans",
+          "scene": "native-inline-size8",
+          "kind": "pseudo-candidate",
+          "name": "supported native child paragraph first reference baseline",
+          "actual": 49.666680908203126,
+          "expected": 19.4609375,
+          "error": 30.205743408203126,
+          "flatPass": false,
+          "perLinePass": false
+        },
+        {
+          "family": "arvo",
+          "scene": "native-inline-size8",
+          "kind": "pseudo-candidate",
+          "name": "supported native child paragraph first reference baseline",
+          "actual": 51.666680908203126,
+          "expected": 19.4609375,
+          "error": 32.205743408203126,
+          "flatPass": false,
+          "perLinePass": false
+        }
+      ],
+      "diagnosticOnlyFlatFailures": [],
+      "sensorFailureRows": 0,
+      "nativeInline": [
+        {
+          "family": "inter",
+          "kind": "current-text-box",
+          "valid": false,
+          "first": 60.03333435058594,
+          "second": 93.95000610351562,
+          "lineDistance": 33.91667175292968,
+          "paragraphHeight": 106.78334045410156,
+          "childPhysical": "45.2548px",
+          "childLeading": "65.6167px"
+        },
+        {
+          "family": "inter",
+          "kind": "pseudo-candidate",
+          "valid": true,
+          "first": 51.166680908203126,
+          "second": 85.08333740234374,
+          "lineDistance": 33.91665649414062,
+          "paragraphHeight": 92.31668090820312,
+          "childPhysical": "45.2548px",
+          "childLeading": "65.6167px"
+        },
+        {
+          "family": "josefin-sans",
+          "kind": "current-text-box",
+          "valid": false,
+          "first": 58.83333740234375,
+          "second": 94.25000915527343,
+          "lineDistance": 35.41667175292968,
+          "paragraphHeight": 108.08334350585938,
+          "childPhysical": "55.6768px",
+          "childLeading": "65.6167px"
+        },
+        {
+          "family": "josefin-sans",
+          "kind": "pseudo-candidate",
+          "valid": true,
+          "first": 49.666680908203126,
+          "second": 85.08333740234374,
+          "lineDistance": 35.41665649414062,
+          "paragraphHeight": 92.31668090820312,
+          "childPhysical": "55.6768px",
+          "childLeading": "65.6167px"
+        },
+        {
+          "family": "arvo",
+          "kind": "current-text-box",
+          "valid": false,
+          "first": 60.5666748046875,
+          "second": 93.98334655761718,
+          "lineDistance": 33.41667175292968,
+          "paragraphHeight": 107.31668090820312,
+          "childPhysical": "45.8195px",
+          "childLeading": "65.6167px"
+        },
+        {
+          "family": "arvo",
+          "kind": "pseudo-candidate",
+          "valid": true,
+          "first": 51.666680908203126,
+          "second": 85.08333740234374,
+          "lineDistance": 33.41665649414062,
+          "paragraphHeight": 92.31668090820312,
+          "childPhysical": "45.8195px",
+          "childLeading": "65.6167px"
+        }
+      ]
+    },
+    "webkit": {
+      "resultHash": "97283a8a7be85c5e74906115cfca2f6cc4b2aadd0fb838aa6cdc6238751d7fe0",
+      "browser": "26.5",
+      "setup": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15",
+        "dpr": 1,
+        "textBox": true,
+        "scope": true
+      },
+      "rows": 60,
+      "uniqueScenePairs": 30,
+      "independentChecks": 156,
+      "flatFailures": 13,
+      "perLineFailures": 12,
+      "supportedPerLineFailures": [
+        {
+          "family": "inter",
+          "scene": "native-inline-size8",
+          "kind": "pseudo-candidate",
+          "name": "supported native child paragraph first reference baseline",
+          "actual": 51.31875,
+          "expected": 19.4609375,
+          "error": 31.8578125,
+          "flatPass": false,
+          "perLinePass": false
+        },
+        {
+          "family": "josefin-sans",
+          "scene": "native-inline-size8",
+          "kind": "pseudo-candidate",
+          "name": "supported native child paragraph first reference baseline",
+          "actual": 49.6625,
+          "expected": 19.4609375,
+          "error": 30.2015625,
+          "flatPass": false,
+          "perLinePass": false
+        },
+        {
+          "family": "arvo",
+          "scene": "native-inline-size8",
+          "kind": "pseudo-candidate",
+          "name": "supported native child paragraph first reference baseline",
+          "actual": 51.240625,
+          "expected": 19.4609375,
+          "error": 31.7796875,
+          "flatPass": false,
+          "perLinePass": false
+        }
+      ],
+      "diagnosticOnlyFlatFailures": [
+        {
+          "family": "inter",
+          "scene": "nested-bare-list",
+          "kind": "current-text-box",
+          "name": "list exterior once",
+          "actual": 120.234375,
+          "expected": 120.29921875,
+          "error": -0.06484374999999432,
+          "flatPass": false,
+          "perLinePass": true
+        }
+      ],
+      "sensorFailureRows": 0,
+      "nativeInline": [
+        {
+          "family": "inter",
+          "kind": "current-text-box",
+          "valid": true,
+          "first": 19.44375,
+          "second": 53.209375,
+          "lineDistance": 33.765625,
+          "paragraphHeight": 60.453125,
+          "childPhysical": "45.254833px",
+          "childLeading": "65.619507px"
+        },
+        {
+          "family": "inter",
+          "kind": "pseudo-candidate",
+          "valid": true,
+          "first": 51.31875,
+          "second": 85.084375,
+          "lineDistance": 33.76562499999999,
+          "paragraphHeight": 92.328125,
+          "childPhysical": "45.254833px",
+          "childLeading": "65.619507px"
+        },
+        {
+          "family": "josefin-sans",
+          "kind": "current-text-box",
+          "valid": true,
+          "first": 19.44375,
+          "second": 54.85,
+          "lineDistance": 35.40625,
+          "paragraphHeight": 62.078125,
+          "childPhysical": "55.676826px",
+          "childLeading": "65.619507px"
+        },
+        {
+          "family": "josefin-sans",
+          "kind": "pseudo-candidate",
+          "valid": true,
+          "first": 49.6625,
+          "second": 85.06875,
+          "lineDistance": 35.40624999999999,
+          "paragraphHeight": 92.3125,
+          "childPhysical": "55.676826px",
+          "childLeading": "65.619507px"
+        },
+        {
+          "family": "arvo",
+          "kind": "current-text-box",
+          "valid": true,
+          "first": 19.459375,
+          "second": 53.2875,
+          "lineDistance": 33.828125,
+          "paragraphHeight": 60.53125,
+          "childPhysical": "45.819519px",
+          "childLeading": "65.619507px"
+        },
+        {
+          "family": "arvo",
+          "kind": "pseudo-candidate",
+          "valid": true,
+          "first": 51.240625,
+          "second": 85.06875,
+          "lineDistance": 33.82812499999999,
+          "paragraphHeight": 92.3125,
+          "childPhysical": "45.819519px",
+          "childLeading": "65.619507px"
+        }
+      ]
+    }
+  },
+  "corruptionChecks": [
+    {
+      "name": "native-size-plus-one",
+      "rejectedBy": [
+        "supported native requested physical size"
+      ]
+    },
+    {
+      "name": "native-leading-plus-one",
+      "rejectedBy": [
+        "supported native authored role leading"
+      ]
+    },
+    {
+      "name": "first-baseline-plus-one",
+      "rejectedBy": [
+        "supported native child paragraph first reference baseline"
+      ]
+    },
+    {
+      "name": "list-interior-box-only-change",
+      "effect": "No change in promised outer/reference observations; diagnostic border boxes are not pinned."
+    }
+  ],
+  "nativePath": {
+    "markup": "<span data-block=\"native-inline\" class=\"rt-Text rt-r-size-8\">Larger native role</span>",
+    "nativeRules": [
+      {
+        "family": "inter",
+        "selector": ":scope :where(.rt-Text.rt-r-size-8)",
+        "style": {
+          "--type-code-normal-size": "calc(45.254833995939045px * var(--type-source-code-normal-ratio))",
+          "--type-code-bold-size": "calc(45.254833995939045px * var(--type-source-code-bold-ratio))",
+          "--type-code-italic-size": "calc(45.254833995939045px * var(--type-source-code-italic-ratio))",
+          "--type-code-bold-italic-size": "calc(45.254833995939045px * var(--type-source-code-bold-italic-ratio))",
+          "--type-code-regular-size": "calc(45.254833995939045px * var(--type-source-code-regular-ratio))",
+          "--type-code-regular-italic-size": "calc(45.254833995939045px * var(--type-source-code-regular-italic-ratio))",
+          "--type-code-light-size": "calc(45.254833995939045px * var(--type-source-code-light-ratio))",
+          "--type-code-light-italic-size": "calc(45.254833995939045px * var(--type-source-code-light-italic-ratio))",
+          "--type-code-medium-size": "calc(45.254833995939045px * var(--type-source-code-medium-ratio))",
+          "--type-code-medium-italic-size": "calc(45.254833995939045px * var(--type-source-code-medium-italic-ratio))",
+          "--type-code-source-line-height": "65.61950929411161px",
+          "--type-reference-size": "45.254833995939045px",
+          "font-size": "calc(var(--type-reference-size) * var(--type-font-scale))",
+          "line-height": "65.61950929411161px"
+        }
+      },
+      {
+        "family": "josefin-sans",
+        "selector": ":scope :where(.rt-Text.rt-r-size-8)",
+        "style": {
+          "--type-code-normal-size": "calc(45.254833995939045px * var(--type-source-code-normal-ratio))",
+          "--type-code-bold-size": "calc(45.254833995939045px * var(--type-source-code-bold-ratio))",
+          "--type-code-italic-size": "calc(45.254833995939045px * var(--type-source-code-italic-ratio))",
+          "--type-code-bold-italic-size": "calc(45.254833995939045px * var(--type-source-code-bold-italic-ratio))",
+          "--type-code-regular-size": "calc(45.254833995939045px * var(--type-source-code-regular-ratio))",
+          "--type-code-regular-italic-size": "calc(45.254833995939045px * var(--type-source-code-regular-italic-ratio))",
+          "--type-code-light-size": "calc(45.254833995939045px * var(--type-source-code-light-ratio))",
+          "--type-code-light-italic-size": "calc(45.254833995939045px * var(--type-source-code-light-italic-ratio))",
+          "--type-code-medium-size": "calc(45.254833995939045px * var(--type-source-code-medium-ratio))",
+          "--type-code-medium-italic-size": "calc(45.254833995939045px * var(--type-source-code-medium-italic-ratio))",
+          "--type-code-source-line-height": "65.61950929411161px",
+          "--type-reference-size": "45.254833995939045px",
+          "font-size": "calc(var(--type-reference-size) * var(--type-font-scale))",
+          "line-height": "65.61950929411161px"
+        }
+      },
+      {
+        "family": "arvo",
+        "selector": ":scope :where(.rt-Text.rt-r-size-8)",
+        "style": {
+          "--type-code-normal-size": "calc(45.254833995939045px * var(--type-source-code-normal-ratio))",
+          "--type-code-bold-size": "calc(45.254833995939045px * var(--type-source-code-bold-ratio))",
+          "--type-code-italic-size": "calc(45.254833995939045px * var(--type-source-code-italic-ratio))",
+          "--type-code-bold-italic-size": "calc(45.254833995939045px * var(--type-source-code-bold-italic-ratio))",
+          "--type-code-regular-size": "calc(45.254833995939045px * var(--type-source-code-regular-ratio))",
+          "--type-code-regular-italic-size": "calc(45.254833995939045px * var(--type-source-code-regular-italic-ratio))",
+          "--type-code-light-size": "calc(45.254833995939045px * var(--type-source-code-light-ratio))",
+          "--type-code-light-italic-size": "calc(45.254833995939045px * var(--type-source-code-light-italic-ratio))",
+          "--type-code-medium-size": "calc(45.254833995939045px * var(--type-source-code-medium-ratio))",
+          "--type-code-medium-italic-size": "calc(45.254833995939045px * var(--type-source-code-medium-italic-ratio))",
+          "--type-code-source-line-height": "65.61950929411161px",
+          "--type-reference-size": "45.254833995939045px",
+          "font-size": "calc(var(--type-reference-size) * var(--type-font-scale))",
+          "line-height": "65.61950929411161px"
+        }
+      }
+    ]
+  },
+  "additionalInputHashes": {
+    "oracles/code-font-inputs.ts": "e68eb35912ce7bbe3e01b02cb85eb8334ece80ddf746d7e56d5a2b7c2bcfa38a",
+    "oracles/apparent-size-model.ts": "c1ac98a90dc23da76b01982c1424e74c90baa3844d5471430708f8d7eb7587b0",
+    "src/typography/radix.ts": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde"
+  },
+  "reviewedMarkdownSha256": "add8e990b4439e921c40aca45361d947ca4ef33d91f6051c5e490443cbad7033"
+}

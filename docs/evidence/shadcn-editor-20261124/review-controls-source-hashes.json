@@ -1,0 +1,10 @@
+{
+  "src/typography/native-inputs.ts": "b2431dd330cca0f4cd0ad0d1a89d95b89418a171e06df0062e93fd8057a99724",
+  "src/typography/input-padding.ts": "d5cb0fe67688a583ff8e4b1a4dd6a02cbaad8d5a2fee4c5b8321767f852d8dcc",
+  "src/typography/shadcn.ts": "14420666d303b0b9e9f622f54f1dae139f3098c608d196d1fe23a9b8d2acd94a",
+  "oracles/input-padding.oracle.test.ts": "16d47915534540f1838dbbef3dc91207b34a89f0e67ea8833046e7b5f7513893",
+  "oracles/decorated-input.oracle.test.ts": "0fabeb15f98d8a21ae77ede4b9d1f542976a9b495a40f53a6aad7dd2a47e577f",
+  "oracles/decorated-input-fixture.ts": "43d4ce3e6183fbbf8025aa2ee9519866caaa4dd7bf6f212888423b63716537e9",
+  "oracles/demo-editor-paint.oracle.test.ts": "a0444645ada417560c7a33b4383ecf8fa8a7b553c7d7fbf51281b631465ccd71",
+  "oracles/integration-focus.oracle.test.ts": "af435a948c85897eba64a59bb921f184e3cc93779ded4844041bdd7f3e0ceac1"
+}

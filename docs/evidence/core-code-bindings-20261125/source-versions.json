@@ -1,0 +1,69 @@
+{
+  "before": "1cb81d621b38528ae6cda28f5ad880582e0e1db954b4f706d73b8393c4051e79",
+  "candidate": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7",
+  "pairProductionDifferences": [
+    "src/typography/stylesheet.ts"
+  ],
+  "commonInputs": {
+    "kind": "scratch-only private scalar capture optimization",
+    "source": "src/typography/stylesheet.ts",
+    "beforeSha256": "1cb81d621b38528ae6cda28f5ad880582e0e1db954b4f706d73b8393c4051e79",
+    "candidateSha256": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7",
+    "commonSerializerSha256": "622fbdecda8bcc636da0c91193877c3f3a69e6d94d026305589ffd46fe75892b",
+    "currentMuiSha256": "a870fd537476710a2b85ed67d82a93155de821ab5ab4a3d55920c0e30106f382"
+  },
+  "formatting": {
+    "beforeSha256": "ac66f5004b83de16baa8d3cf6d2726252ac4b42df42b17ad2711d19f3ee67820",
+    "afterSha256": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7",
+    "emittedJavaScriptUnchanged": true
+  },
+  "facadeFormatting": {
+    "kind": "Prettier-only correction of two lint errors; preserve exact executed preformat sources and receiving",
+    "beforeSha256": "3005c5bec445210d936197cb1eec876e34ea38f11d362f4b2d831c0eb1d785e4",
+    "afterSha256": "6b835ef12b00224d55c9bbd1fa1147ea250b2c4e0c33f659bf9b7bea0cbc4a83",
+    "tokenSequenceEqual": false,
+    "typescriptAstIgnoringTriviaEqual": true,
+    "productionChanged": false,
+    "modelsChecksHistoriesBudgetsChanged": false
+  },
+  "executedFacadeFormattingCopy": "raw-evidence.tar.gz::facade-formatting/before.ts",
+  "approvedCommonDeltas": {
+    "supplementalExpected": {
+      "oracles/isolated-source-model.ts": "db25d9e62192e0534caf534c4898f4d3bd21c71cb60e9e39fabc32f1831cb941",
+      "oracles/isolated-source-receiver.ts": "7f8d6772e73b436aaaf7bc9a1faa75bdea21492c2f3333147a1d2c48673e01bc",
+      "oracles/isolated-source-consumers.oracle.test.ts": "8e9f6050022c6b5a71cb54d0193b127c591b5193aac25993e669691c596c36a7",
+      "oracles/isolated-source.vitest.config.ts": "c2dfdd29bb0e3c3accd47aeabdfb1778d17515d7d506dd18d7837f5b1377480d",
+      "oracles/isolated-source-consumers.tsconfig.json": "46c6bd5e8d12c6a77acf6e531c49f4af6557253ba794391c51ec12c1783aa9aa"
+    },
+    "scalarInlineExpected": {
+      "oracles/scalar-inline-code-model.ts": "e5361956f659617d64ab7968ee771a0d662fcbf9f67cf07ebc304369dd360b58",
+      "oracles/scalar-inline-code-receiver.ts": "a6cc16e2cd1d79a8085cddfbf71b6d0a15a817b7e108ed28a4cd52b393c515bc",
+      "oracles/scalar-inline-code.oracle.test.ts": "4031351522c31a3a31372eb0f1b3c4c39e9dead4e949b6a486c211a36bf17224",
+      "oracles/scalar-inline-code.vitest.config.ts": "897a835b14be598ea2d089a55dd92de5e7c496ad4946c9d740c0046c649495eb",
+      "oracles/scalar-inline-code.tsconfig.json": "8a1e99a51cab5823fb11008f7adabeb673a0bcfd07c5036761de8791b4ce5571"
+    },
+    "kind": "Frozen996files preserved except separately approved, exact recorded oracle metadata/driver/reach additions; no unaccounted production/model/check/history-budget drift",
+    "expected": {
+      "oracles/code-rendering.oracle.test.ts": {
+        "sha256": "abb768d1b90bb6c89c9a2c710d5af8fbbaa1cb7c508b0a09e0e9941c8cc996df",
+        "original": "b8049ea2d6b6be54803dd68ae5300e0e5082a2181ec0e3df68e234f092adbb25",
+        "authority": "Behavioral owner routing only; AST proof in ownership-delta"
+      },
+      "oracles/source-token-consumers.oracle.test.ts": {
+        "sha256": "a03be4651339711abf0850ad6513c7acbd6a7fa3050bf000da9be9a1eab16b9f",
+        "original": "1a4c95c99552bc95d8a5244eb4d153acdb36b3890beebdf062478fa0107d743d",
+        "authority": "Behavioral owner routing only; AST proof in ownership-delta"
+      },
+      "oracles/typography.oracle.test.ts": {
+        "sha256": "6b835ef12b00224d55c9bbd1fa1147ea250b2c4e0c33f659bf9b7bea0cbc4a83",
+        "original": "89e86262dab39623426decd3ebf5b5814067ae0bd790304d9702cd64b572321f",
+        "authority": "Existing defaultCSS entry receiving strengthened; full byte-reversible proof in default-options-delta/proof.json; original49 plus3 appended registrations"
+      }
+    },
+    "drift": []
+  },
+  "executedOldOwnership": "raw-evidence.tar.gz::executed-before-ownership/",
+  "laterOwnership": "raw-evidence.tar.gz::ownership-delta/",
+  "sourceCopies": "source-input-index.json",
+  "canonicalPromotionAndBuildPending": false
+}

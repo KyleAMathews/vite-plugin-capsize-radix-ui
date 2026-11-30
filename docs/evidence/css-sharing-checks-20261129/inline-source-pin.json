@@ -1,0 +1,19 @@
+{
+  "checkedAtUTC": "2026-11-29T15:31:05.637Z",
+  "checkedFiles": 47,
+  "candidateChangedSincePinned": [],
+  "oldGraphChangedSinceStartingSource": [],
+  "canonicalChangedSinceStart": [
+    "src/typography/font-source-build.ts",
+    "src/typography/mui-role-invariants.ts",
+    "src/typography/mui.ts",
+    "src/typography/native-input-source.ts"
+  ],
+  "canonicalContext": "Parent confirmed independent MUI repair and experimental build-only font-helper adoption, including three new modules outside the starting manifest; this task only read canonical. Neither integration is copied into these isolated graphs.",
+  "sourceHashes": {
+    "src/typography/stylesheet.ts": "cee0fb0fa5dea313aee331448b0cf81e8a796aad19b1d7241deb300026220119",
+    "src/typography/native-control-source.ts": "c4c3c8b0734b1dd4a961c36900ba9cb03f3bb82e3e42a7e3cfa2d03fcf908200"
+  },
+  "oracleSha256": "4cdbb07a7c0a18f6c0798a758212e09836cea5fcdfc82b1ef8e217562f98f676",
+  "baselineOracleSha256": "4cdbb07a7c0a18f6c0798a758212e09836cea5fcdfc82b1ef8e217562f98f676"
+}

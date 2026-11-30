@@ -1,0 +1,11 @@
+{
+  "ready": true,
+  "independentBoundedReviewAccepted": true,
+  "finalCanonicalAcceptedWithinBounds": true,
+  "expectedRoot": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current",
+  "pending": [],
+  "HELP008RemainsOpenNonGating": true,
+  "compatibilityCleared": false,
+  "releaseReadyClaimed": false,
+  "canonicalWritesTestsBuildsInstallsByArchiveBuilder": 0
+}

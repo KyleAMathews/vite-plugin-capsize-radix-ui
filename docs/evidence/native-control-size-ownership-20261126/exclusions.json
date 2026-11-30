@@ -1,0 +1,43 @@
+{
+  "selectedOmissions": [
+    {
+      "logical": "canonical-adoption/css-compatibility/core-source-metrics.css",
+      "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-compatibility/core-source-metrics.css",
+      "resolvedInputPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-compatibility/core-source-metrics.css",
+      "sha256": "5152fed5c0188750022bf84a5e4d752794c256201a88d410f2bea4655b3cc75f",
+      "bytes": 26852,
+      "role": "Parent completed final canonical checks; package-consumer successor is a separate stage",
+      "selected": true,
+      "status": "excluded intact",
+      "member": null,
+      "reason": "Font-bearing/base64 payload excluded intact with its exact original hash; no replacement file."
+    },
+    {
+      "logical": "canonical-adoption/css-compatibility/core-source.css",
+      "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-compatibility/core-source.css",
+      "resolvedInputPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-compatibility/core-source.css",
+      "sha256": "6e17c395649125a699194f0ffd63a8d3f2becaf519f039664e2333ce2a957e08",
+      "bytes": 26778,
+      "role": "Parent completed final canonical checks; package-consumer successor is a separate stage",
+      "selected": true,
+      "status": "excluded intact",
+      "member": null,
+      "reason": "Font-bearing/base64 payload excluded intact with its exact original hash; no replacement file."
+    }
+  ],
+  "originalInventory": "all-1063-original-inputs.json",
+  "noFontPayloadSanitizedOrSubstituted": true,
+  "excludedTrees": [
+    ".vite-native-neighbors",
+    ".vite-specialized-baseline-R",
+    ".vite-specialized-source-neighbors",
+    "example",
+    "fonts",
+    "node_modules",
+    "oracles",
+    "prototype",
+    "receiving",
+    "scripts"
+  ],
+  "note": "No dependency/symlink/cache/Git/human-study/local-ledger trees are bundled. Unselected setup/tainted/cached/ancillary records keep original hashes but receive no final semantic credit. Actual source closure is selected, not entire copied packages."
+}

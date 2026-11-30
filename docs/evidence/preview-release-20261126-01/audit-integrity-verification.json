@@ -1,0 +1,12 @@
+{
+  "verified": true,
+  "manifestEntries": 1064,
+  "tarFiles": 1065,
+  "productionSourceFiles": 42,
+  "omittedRecords": 35,
+  "omissionKinds": {
+    "compressed evidence log": 33,
+    "local review ledger": 2
+  },
+  "scope": "Independent archive membership/hash/source and omissions audit; no product execution"
+}

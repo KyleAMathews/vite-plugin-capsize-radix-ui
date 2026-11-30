@@ -1,0 +1,50 @@
+{
+  "repo": "https://github.com/WebKit/WebKit",
+  "commit": "3d3cd6fd009507fb530e5422db3aea040f5186c8",
+  "commitDate": "2026-11-25T00:42:46Z",
+  "observedAt": "2026-11-24",
+  "files": [
+    {
+      "path": "Source/WebCore/platform/graphics/coretext/FontCoreText.cpp",
+      "local": "FontCoreText.cpp",
+      "url": "https://raw.githubusercontent.com/WebKit/WebKit/3d3cd6fd009507fb530e5422db3aea040f5186c8/Source/WebCore/platform/graphics/coretext/FontCoreText.cpp",
+      "sha256": "1f3d88d073f194044722177ac6ec5b14fb2097d48149a652c39076a6bc282be9"
+    },
+    {
+      "path": "Source/WebCore/platform/graphics/FontMetrics.h",
+      "local": "FontMetrics.h",
+      "url": "https://raw.githubusercontent.com/WebKit/WebKit/3d3cd6fd009507fb530e5422db3aea040f5186c8/Source/WebCore/platform/graphics/FontMetrics.h",
+      "sha256": "b4f3004ec72249e3a0df09546d307d611d2b64bcd7ca69fe9b90ea63dbdd7bbc"
+    },
+    {
+      "path": "Source/WebCore/layout/formattingContexts/inline/InlineLineBoxBuilder.cpp",
+      "local": "InlineLineBoxBuilder.cpp",
+      "url": "https://raw.githubusercontent.com/WebKit/WebKit/3d3cd6fd009507fb530e5422db3aea040f5186c8/Source/WebCore/layout/formattingContexts/inline/InlineLineBoxBuilder.cpp",
+      "sha256": "a0dcd36d11637a2fb1c759228ea6276dd7625842af1fc63e9e10e4136ff02ae6"
+    },
+    {
+      "path": "Source/WebCore/layout/formattingContexts/inline/InlineFormattingUtils.cpp",
+      "local": "InlineFormattingUtils.cpp",
+      "url": "https://raw.githubusercontent.com/WebKit/WebKit/3d3cd6fd009507fb530e5422db3aea040f5186c8/Source/WebCore/layout/formattingContexts/inline/InlineFormattingUtils.cpp",
+      "sha256": "3b9d06e65abf4107b7d8ed8d5600e7355cf86a141eebc9f95ea8c038dfcccb3d"
+    },
+    {
+      "path": "Source/WebCore/platform/graphics/opentype/OpenTypeUtilities.cpp",
+      "local": "OpenTypeUtilities.cpp",
+      "url": "https://raw.githubusercontent.com/WebKit/WebKit/3d3cd6fd009507fb530e5422db3aea040f5186c8/Source/WebCore/platform/graphics/opentype/OpenTypeUtilities.cpp",
+      "sha256": "bf0b2b26d95e21c8e9069904ef053651d0ea8247c374de86091020b268a016ca"
+    },
+    {
+      "path": "Source/WebCore/platform/LayoutUnit.h",
+      "local": "LayoutUnit.h",
+      "url": "https://raw.githubusercontent.com/WebKit/WebKit/3d3cd6fd009507fb530e5422db3aea040f5186c8/Source/WebCore/platform/LayoutUnit.h",
+      "sha256": "b039ae94a33e2bc40380aa02bdfc28cc11400c1004468cdfab0d463072848727"
+    },
+    {
+      "path": "Source/WebCore/platform/graphics/opentype/OpenTypeCG.cpp",
+      "local": "OpenTypeCG.cpp",
+      "url": "https://raw.githubusercontent.com/WebKit/WebKit/3d3cd6fd009507fb530e5422db3aea040f5186c8/Source/WebCore/platform/graphics/opentype/OpenTypeCG.cpp",
+      "sha256": "42c4fe7aaf7484b5f231ed7f70b7e70e848f47faf3e25a8f9da5c4413fe42688"
+    }
+  ]
+}

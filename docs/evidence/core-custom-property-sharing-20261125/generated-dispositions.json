@@ -1,0 +1,518 @@
+{
+  "kind": "exact-generated-key-disposition-not-complete-operator-coverage",
+  "inventory": {
+    "before": 69,
+    "after": 64,
+    "shared": 55,
+    "added": 9,
+    "removed": 14,
+    "unexecutedShared": [
+      {
+        "id": "typography/stylesheet-groups.ts:M2",
+        "key": "src/typography/stylesheet-groups.ts#selectorFeatures:if-true:if ( ! selector . startsWith ( `:scope` ) || / [ ^ a - zA - Z0 - 9_ : . , ( ) \\ s > * + ~ - ] / . test ( selector ) ) return undefined"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M3",
+        "key": "src/typography/stylesheet-groups.ts#selectorFeatures:if-false:if ( ! selector . startsWith ( `:scope` ) || / [ ^ a - zA - Z0 - 9_ : . , ( ) \\ s > * + ~ - ] / . test ( selector ) ) return undefined"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M4",
+        "key": "src/typography/stylesheet-groups.ts#selectorFeatures:binary-swap:if ( ! selector . startsWith ( `:scope` ) || / [ ^ a - zA - Z0 - 9_ : . , ( ) \\ s > * + ~ - ] / . test ( selector ) ) return undefined"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M5",
+        "key": "src/typography/stylesheet-groups.ts#selectorFeatures:drop-not:if ( ! selector . startsWith ( `:scope` ) || / [ ^ a - zA - Z0 - 9_ : . , ( ) \\ s > * + ~ - ] / . test ( selector ) ) return undefined"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M6",
+        "key": "src/typography/stylesheet-groups.ts#selectorFeatures:value-undefined:if ( ! selector . startsWith ( `:scope` ) || / [ ^ a - zA - Z0 - 9_ : . , ( ) \\ s > * + ~ - ] / . test ( selector ) ) return undefined"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M7",
+        "key": "src/typography/stylesheet-groups.ts#selectorFeatures:value-undefined:if ( ! selector . startsWith ( `:scope` ) || / [ ^ a - zA - Z0 - 9_ : . , ( ) \\ s > * + ~ - ] / . test ( selector ) ) return undefined~2"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M8",
+        "key": "src/typography/stylesheet-groups.ts#selectorFeatures:value-undefined:const features = [ ... new Set ( selector . match ( / : : ? [ \\ w - ] + / g ) ?? [ ] ) ] . sort ( )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M9",
+        "key": "src/typography/stylesheet-groups.ts#selectorFeatures:binary-swap:const features = [ ... new Set ( selector . match ( / : : ? [ \\ w - ] + / g ) ?? [ ] ) ] . sort ( )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M10",
+        "key": "src/typography/stylesheet-groups.ts#selectorFeatures:value-undefined:const features = [ ... new Set ( selector . match ( / : : ? [ \\ w - ] + / g ) ?? [ ] ) ] . sort ( )~2"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M11",
+        "key": "src/typography/stylesheet-groups.ts#selectorFeatures:return-undefined:return features . every ( ( feature ) => supported . has ( feature ) ) ? features . join ( `,` ) : undefined"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M12",
+        "key": "src/typography/stylesheet-groups.ts#selectorFeatures:value-undefined:return features . every ( ( feature ) => supported . has ( feature ) ) ? features . join ( `,` ) : undefined"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M13",
+        "key": "src/typography/stylesheet-groups.ts#selectorFeatures:value-undefined:return features . every ( ( feature ) => supported . has ( feature ) ) ? features . join ( `,` ) : undefined~2"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M14",
+        "key": "src/typography/stylesheet-groups.ts#selectorFeatures:value-undefined:return features . every ( ( feature ) => supported . has ( feature ) ) ? features . join ( `,` ) : undefined~3"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M15",
+        "key": "src/typography/stylesheet-groups.ts#serialize:return-undefined:return entries . map ( ( [ selector , style ] ) => selector + ` {\\n` + Object . entries ( style ) . map ( ( [ property , value ] ) => `  ` + property + `: ` + value + `;` ) . join ( `\\n` ) + `\\n}` ) . join ( `\\n\\n` )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M16",
+        "key": "src/typography/stylesheet-groups.ts#serialize:value-undefined:return entries . map ( ( [ selector , style ] ) => selector + ` {\\n` + Object . entries ( style ) . map ( ( [ property , value ] ) => `  ` + property + `: ` + value + `;` ) . join ( `\\n` ) + `\\n}` ) . join ( `\\n\\n` )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M17",
+        "key": "src/typography/stylesheet-groups.ts#serialize:value-undefined:return entries . map ( ( [ selector , style ] ) => selector + ` {\\n` + Object . entries ( style ) . map ( ( [ property , value ] ) => `  ` + property + `: ` + value + `;` ) . join ( `\\n` ) + `\\n}` ) . join ( `\\n\\n` )~2"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M18",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const entries = Object . entries ( rules )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M19",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const features = entries . map ( ( [ selector ] ) => selectorFeatures ( selector ) )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M20",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const features = entries . map ( ( [ selector ] ) => selectorFeatures ( selector ) )~2"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M24",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const indices = entries . flatMap ( ( [ , style ] , index ) => Object . prototype . hasOwnProperty . call ( style , property ) ? [ index ] : [ ] )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M25",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const indices = entries . flatMap ( ( [ , style ] , index ) => Object . prototype . hasOwnProperty . call ( style , property ) ? [ index ] : [ ] )~2"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M29",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:if-true:if ( feature === undefined ) continue"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M30",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:if-false:if ( feature === undefined ) continue"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M31",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:binary-swap:if ( feature === undefined ) continue"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M34",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:binary-swap:const partition = partitions . get ( key ) ?? [ ]"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M35",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const partition = partitions . get ( key ) ?? [ ]"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M36",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:delete-call:partition . push ( index )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M37",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:delete-call:partitions . set ( key , partition )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M38",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:for ( const partition of partitions . values ( ) ) { if ( partition . length < 2 ) continue const key = partition . join ( `,` ) const group = groups . get ( key ) ?? { indices : partition , style : { } } group . style [ property ] = entries [ partition [ 0 ] ] [ 1 ] [ property ] groups . set ( key , group ) }"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M39",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:if-true:if ( partition . length < 2 ) continue"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M40",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:if-false:if ( partition . length < 2 ) continue"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M41",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:binary-swap:if ( partition . length < 2 ) continue"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M42",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const key = partition . join ( `,` )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M43",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:binary-swap:const group = groups . get ( key ) ?? { indices : partition , style : { } }"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M44",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const group = groups . get ( key ) ?? { indices : partition , style : { } }"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M45",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:field-drop:const group = groups . get ( key ) ?? { indices : partition , style : { } }"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M46",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:field-drop:const group = groups . get ( key ) ?? { indices : partition , style : { } }~2"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M47",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:delete-call:groups . set ( key , group )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M48",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const original = serialize ( entries )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M50",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:if-false:if ( ! groups . size ) return original"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M51",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:drop-not:if ( ! groups . size ) return original"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M52",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:return-undefined:return original"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M53",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const remaining : Rule [ ] = entries . map ( ( [ selector , style ] ) => [ selector , { ... style } , ] )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M54",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const insertions : Rule [ ] [ ] = entries . map ( ( ) => [ ] )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M55",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:for ( const { indices , style } of groups . values ( ) ) { insertions [ indices [ 0 ] ] . push ( [ indices . map ( ( i ) => entries [ i ] [ 0 ] ) . join ( `,\\n` ) , style , ] ) for ( const index of indices ) for ( const property of Object . keys ( style ) ) delete remaining [ index ] [ 1 ] [ property ] }"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M56",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:delete-call:insertions [ indices [ 0 ] ] . push ( [ indices . map ( ( i ) => entries [ i ] [ 0 ] ) . join ( `,\\n` ) , style , ] )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M57",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:insertions [ indices [ 0 ] ] . push ( [ indices . map ( ( i ) => entries [ i ] [ 0 ] ) . join ( `,\\n` ) , style , ] )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M58",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:for ( const property of Object . keys ( style ) ) delete remaining [ index ] [ 1 ] [ property ]"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M59",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const grouped = serialize ( remaining . flatMap ( ( [ selector , style ] , index ) : Rule [ ] => [ ... insertions [ index ] , ... ( Object . keys ( style ) . length || ! Object . keys ( entries [ index ] [ 1 ] ) . length ? [ [ selector , style ] as Rule ] : [ ] ) , ] ) )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M60",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const grouped = serialize ( remaining . flatMap ( ( [ selector , style ] , index ) : Rule [ ] => [ ... insertions [ index ] , ... ( Object . keys ( style ) . length || ! Object . keys ( entries [ index ] [ 1 ] ) . length ? [ [ selector , style ] as Rule ] : [ ] ) , ] ) )~2"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M61",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:binary-swap:const grouped = serialize ( remaining . flatMap ( ( [ selector , style ] , index ) : Rule [ ] => [ ... insertions [ index ] , ... ( Object . keys ( style ) . length || ! Object . keys ( entries [ index ] [ 1 ] ) . length ? [ [ selector , style ] as Rule ] : [ ] ) , ] ) )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M62",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:drop-not:const grouped = serialize ( remaining . flatMap ( ( [ selector , style ] , index ) : Rule [ ] => [ ... insertions [ index ] , ... ( Object . keys ( style ) . length || ! Object . keys ( entries [ index ] [ 1 ] ) . length ? [ [ selector , style ] as Rule ] : [ ] ) , ] ) )"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M63",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:return-undefined:return grouped . length < original . length ? grouped : original"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M64",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:binary-swap:return grouped . length < original . length ? grouped : original"
+      }
+    ],
+    "removedKeys": [
+      {
+        "id": "typography/stylesheet-groups.ts:M1",
+        "key": "src/typography/stylesheet-groups.ts#properties:value-undefined:const properties = [ ... [ `normal` , `bold` , `italic` , `bold-italic` , `regular` , `regular-italic` , `light` , `light-italic` , `medium` , `medium-italic` , ] . map ( ( name ) => `--type-sub-code-${ name } - ratio `),\n  ` -- type - font - scale `,\n  ...Array.from({ length: 9 }, (_, i) => ` -- font - size - ` + (i + 1)),\n  ...[\n    ` xs `,\n    ` sm `,\n    ` base `,\n    ` lg `,\n    ` xl `,\n    ` 2 xl `,\n    ` 3 xl `,\n    ` 4 xl `,\n    ` 5 xl `,\n    ` 6 xl `,\n    ` 7 xl `,\n    ` 8 xl `,\n    ` 9 xl `,\n  ].map((n) => ` -- text - ` + n),\n  ...[` none `, ` tight `, ` snug `, ` normal `, ` relaxed `, ` loose `].map(\n    (n) => ` -- leading - ` + n\n  ),\n]"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M2",
+        "key": "src/typography/stylesheet-groups.ts#properties:value-undefined:const properties = [ ... [ `normal` , `bold` , `italic` , `bold-italic` , `regular` , `regular-italic` , `light` , `light-italic` , `medium` , `medium-italic` , ] . map ( ( name ) => `--type-sub-code-${ name } - ratio `),\n  ` -- type - font - scale `,\n  ...Array.from({ length: 9 }, (_, i) => ` -- font - size - ` + (i + 1)),\n  ...[\n    ` xs `,\n    ` sm `,\n    ` base `,\n    ` lg `,\n    ` xl `,\n    ` 2 xl `,\n    ` 3 xl `,\n    ` 4 xl `,\n    ` 5 xl `,\n    ` 6 xl `,\n    ` 7 xl `,\n    ` 8 xl `,\n    ` 9 xl `,\n  ].map((n) => ` -- text - ` + n),\n  ...[` none `, ` tight `, ` snug `, ` normal `, ` relaxed `, ` loose `].map(\n    (n) => ` -- leading - ` + n\n  ),\n]~2"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M3",
+        "key": "src/typography/stylesheet-groups.ts#properties:field-drop:const properties = [ ... [ `normal` , `bold` , `italic` , `bold-italic` , `regular` , `regular-italic` , `light` , `light-italic` , `medium` , `medium-italic` , ] . map ( ( name ) => `--type-sub-code-${ name } - ratio `),\n  ` -- type - font - scale `,\n  ...Array.from({ length: 9 }, (_, i) => ` -- font - size - ` + (i + 1)),\n  ...[\n    ` xs `,\n    ` sm `,\n    ` base `,\n    ` lg `,\n    ` xl `,\n    ` 2 xl `,\n    ` 3 xl `,\n    ` 4 xl `,\n    ` 5 xl `,\n    ` 6 xl `,\n    ` 7 xl `,\n    ` 8 xl `,\n    ` 9 xl `,\n  ].map((n) => ` -- text - ` + n),\n  ...[` none `, ` tight `, ` snug `, ` normal `, ` relaxed `, ` loose `].map(\n    (n) => ` -- leading - ` + n\n  ),\n]"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M4",
+        "key": "src/typography/stylesheet-groups.ts#properties:arithmetic-swap:const properties = [ ... [ `normal` , `bold` , `italic` , `bold-italic` , `regular` , `regular-italic` , `light` , `light-italic` , `medium` , `medium-italic` , ] . map ( ( name ) => `--type-sub-code-${ name } - ratio `),\n  ` -- type - font - scale `,\n  ...Array.from({ length: 9 }, (_, i) => ` -- font - size - ` + (i + 1)),\n  ...[\n    ` xs `,\n    ` sm `,\n    ` base `,\n    ` lg `,\n    ` xl `,\n    ` 2 xl `,\n    ` 3 xl `,\n    ` 4 xl `,\n    ` 5 xl `,\n    ` 6 xl `,\n    ` 7 xl `,\n    ` 8 xl `,\n    ` 9 xl `,\n  ].map((n) => ` -- text - ` + n),\n  ...[` none `, ` tight `, ` snug `, ` normal `, ` relaxed `, ` loose `].map(\n    (n) => ` -- leading - ` + n\n  ),\n]"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M5",
+        "key": "src/typography/stylesheet-groups.ts#properties:value-undefined:const properties = [ ... [ `normal` , `bold` , `italic` , `bold-italic` , `regular` , `regular-italic` , `light` , `light-italic` , `medium` , `medium-italic` , ] . map ( ( name ) => `--type-sub-code-${ name } - ratio `),\n  ` -- type - font - scale `,\n  ...Array.from({ length: 9 }, (_, i) => ` -- font - size - ` + (i + 1)),\n  ...[\n    ` xs `,\n    ` sm `,\n    ` base `,\n    ` lg `,\n    ` xl `,\n    ` 2 xl `,\n    ` 3 xl `,\n    ` 4 xl `,\n    ` 5 xl `,\n    ` 6 xl `,\n    ` 7 xl `,\n    ` 8 xl `,\n    ` 9 xl `,\n  ].map((n) => ` -- text - ` + n),\n  ...[` none `, ` tight `, ` snug `, ` normal `, ` relaxed `, ` loose `].map(\n    (n) => ` -- leading - ` + n\n  ),\n]~3"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M6",
+        "key": "src/typography/stylesheet-groups.ts#properties:value-undefined:const properties = [ ... [ `normal` , `bold` , `italic` , `bold-italic` , `regular` , `regular-italic` , `light` , `light-italic` , `medium` , `medium-italic` , ] . map ( ( name ) => `--type-sub-code-${ name } - ratio `),\n  ` -- type - font - scale `,\n  ...Array.from({ length: 9 }, (_, i) => ` -- font - size - ` + (i + 1)),\n  ...[\n    ` xs `,\n    ` sm `,\n    ` base `,\n    ` lg `,\n    ` xl `,\n    ` 2 xl `,\n    ` 3 xl `,\n    ` 4 xl `,\n    ` 5 xl `,\n    ` 6 xl `,\n    ` 7 xl `,\n    ` 8 xl `,\n    ` 9 xl `,\n  ].map((n) => ` -- text - ` + n),\n  ...[` none `, ` tight `, ` snug `, ` normal `, ` relaxed `, ` loose `].map(\n    (n) => ` -- leading - ` + n\n  ),\n]~4"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M28",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:if-true:if ( ! property . startsWith ( `--type-sub-code-` ) && new Set ( indices . map ( ( i ) => entries [ i ] [ 1 ] [ property ] ) ) . size !== 1 ) continue"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M29",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:if-false:if ( ! property . startsWith ( `--type-sub-code-` ) && new Set ( indices . map ( ( i ) => entries [ i ] [ 1 ] [ property ] ) ) . size !== 1 ) continue"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M30",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:binary-swap:if ( ! property . startsWith ( `--type-sub-code-` ) && new Set ( indices . map ( ( i ) => entries [ i ] [ 1 ] [ property ] ) ) . size !== 1 ) continue"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M31",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:drop-not:if ( ! property . startsWith ( `--type-sub-code-` ) && new Set ( indices . map ( ( i ) => entries [ i ] [ 1 ] [ property ] ) ) . size !== 1 ) continue"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M32",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:if ( ! property . startsWith ( `--type-sub-code-` ) && new Set ( indices . map ( ( i ) => entries [ i ] [ 1 ] [ property ] ) ) . size !== 1 ) continue"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M33",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:binary-swap:if ( ! property . startsWith ( `--type-sub-code-` ) && new Set ( indices . map ( ( i ) => entries [ i ] [ 1 ] [ property ] ) ) . size !== 1 ) continue~2"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M34",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:if ( ! property . startsWith ( `--type-sub-code-` ) && new Set ( indices . map ( ( i ) => entries [ i ] [ 1 ] [ property ] ) ) . size !== 1 ) continue~2"
+      },
+      {
+        "id": "typography/stylesheet-groups.ts:M38",
+        "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const key = JSON . stringify ( [ feature , entries [ index ] [ 1 ] [ property ] ] )"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "typography/stylesheet-groups.ts:M1",
+      "key": "src/typography/stylesheet-groups.ts#closedRatios:value-undefined:const closedRatios = new Set ( [ `normal` , `bold` , `italic` , `bold-italic` , `regular` , `regular-italic` , `light` , `light-italic` , `medium` , `medium-italic` , ] . map ( ( name ) => `--type-sub-code-` + name + `-ratio` ) )",
+      "added": true,
+      "original": "[\n    `normal`, `bold`, `italic`, `bold-italic`, `regular`,\n    `regular-italic`, `light`, `light-italic`, `medium`, `medium-italic`,\n  ].map((name) => `--type-sub-code-` + name + `-ratio`)",
+      "replacement": "undefined",
+      "frameworkOutcome": "survived",
+      "frameworkClass": "not-judged",
+      "frameworkDirective": "Make a law in isolated-source-role-and-alias-consumers > core/all reject the changed value.",
+      "report": "raw-evidence.tar.gz::adoption/mutation-receiving/custom-runs/generated-isolated-source/summary.md",
+      "rerun": "--only typography/stylesheet-groups.ts:M1",
+      "disposition": "framework-open; no adopted-law difference in the received domain; representation freedom retained",
+      "rawProof": "isolated-source-receiving/generated-witnesses/M1",
+      "rawDifferences": 1,
+      "cssReceiptDifferences": [
+        {
+          "path": "$.assetReceipt.styles.0.sha256",
+          "before": "d2106d2ea038b466d82e262007ebe677631786b3be0c6c9451c4a3d0b611513b",
+          "after": "1f9d601751a096e3669b9d262e7e167f98e22efc5dc0a7bf112eb1290a8f7924"
+        }
+      ],
+      "otherDifferenceCount": 0
+    },
+    {
+      "id": "typography/stylesheet-groups.ts:M21",
+      "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const properties = new Set ( entries . flatMap ( ( [ , style ] ) => Object . keys ( style ) . filter ( ( property ) => property . startsWith ( `--` ) ) ) )",
+      "added": true,
+      "original": "entries.flatMap(([, style]) =>\n    Object.keys(style).filter((property) => property.startsWith(`--`))\n  )",
+      "replacement": "undefined",
+      "frameworkOutcome": "survived",
+      "frameworkClass": "not-judged",
+      "frameworkDirective": "Make a law in isolated-source-role-and-alias-consumers > core/all reject the changed value.",
+      "report": "raw-evidence.tar.gz::adoption/mutation-receiving/custom-runs/generated-isolated-source/summary.md",
+      "rerun": "--only typography/stylesheet-groups.ts:M21",
+      "disposition": "framework-open; no adopted-law difference in the received domain; representation freedom retained",
+      "rawProof": "isolated-source-receiving/generated-witnesses/M21",
+      "rawDifferences": 1,
+      "cssReceiptDifferences": [
+        {
+          "path": "$.assetReceipt.styles.0.sha256",
+          "before": "d2106d2ea038b466d82e262007ebe677631786b3be0c6c9451c4a3d0b611513b",
+          "after": "5d21158358f1bc129b9468af5c5a310727f14b581076f0b7c275e3156f528839"
+        }
+      ],
+      "otherDifferenceCount": 0
+    },
+    {
+      "id": "typography/stylesheet-groups.ts:M22",
+      "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const properties = new Set ( entries . flatMap ( ( [ , style ] ) => Object . keys ( style ) . filter ( ( property ) => property . startsWith ( `--` ) ) ) )~2",
+      "added": true,
+      "original": "Object.keys(style).filter((property) => property.startsWith(`--`))",
+      "replacement": "undefined",
+      "frameworkOutcome": "survived",
+      "frameworkClass": "not-judged",
+      "frameworkDirective": "Make a law in isolated-source-role-and-alias-consumers > core/all reject the changed value.",
+      "report": "raw-evidence.tar.gz::adoption/mutation-receiving/custom-runs/generated-isolated-source/summary.md",
+      "rerun": "--only typography/stylesheet-groups.ts:M22",
+      "disposition": "framework-open; no adopted-law difference in the received domain; representation freedom retained",
+      "rawProof": "isolated-source-receiving/generated-witnesses/M22",
+      "rawDifferences": 1,
+      "cssReceiptDifferences": [
+        {
+          "path": "$.assetReceipt.styles.0.sha256",
+          "before": "d2106d2ea038b466d82e262007ebe677631786b3be0c6c9451c4a3d0b611513b",
+          "after": "5d21158358f1bc129b9468af5c5a310727f14b581076f0b7c275e3156f528839"
+        }
+      ],
+      "otherDifferenceCount": 0
+    },
+    {
+      "id": "typography/stylesheet-groups.ts:M23",
+      "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const properties = new Set ( entries . flatMap ( ( [ , style ] ) => Object . keys ( style ) . filter ( ( property ) => property . startsWith ( `--` ) ) ) )~3",
+      "added": true,
+      "original": "property.startsWith(`--`)",
+      "replacement": "undefined",
+      "frameworkOutcome": "survived",
+      "frameworkClass": "not-judged",
+      "frameworkDirective": "Make a law in isolated-source-role-and-alias-consumers > core/all reject the changed value.",
+      "report": "raw-evidence.tar.gz::adoption/mutation-receiving/custom-runs/generated-isolated-source/summary.md",
+      "rerun": "--only typography/stylesheet-groups.ts:M23",
+      "disposition": "framework-open; no adopted-law difference in the received domain; representation freedom retained",
+      "rawProof": "isolated-source-receiving/generated-witnesses/M23",
+      "rawDifferences": 1,
+      "cssReceiptDifferences": [
+        {
+          "path": "$.assetReceipt.styles.0.sha256",
+          "before": "d2106d2ea038b466d82e262007ebe677631786b3be0c6c9451c4a3d0b611513b",
+          "after": "5d21158358f1bc129b9468af5c5a310727f14b581076f0b7c275e3156f528839"
+        }
+      ],
+      "otherDifferenceCount": 0
+    },
+    {
+      "id": "typography/stylesheet-groups.ts:M26",
+      "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:if-true:if ( value !== previousValue ) run ++",
+      "added": true,
+      "original": "value !== previousValue",
+      "replacement": "true",
+      "frameworkOutcome": "survived",
+      "frameworkClass": "not-judged",
+      "frameworkDirective": "Make a law in isolated-source-role-and-alias-consumers > core/all reject the changed value.",
+      "report": "raw-evidence.tar.gz::adoption/mutation-receiving/custom-runs/generated-isolated-source/summary.md",
+      "rerun": "--only typography/stylesheet-groups.ts:M26",
+      "disposition": "framework-open; no adopted-law difference in the received domain; representation freedom retained",
+      "rawProof": "isolated-source-receiving/generated-witnesses/M26",
+      "rawDifferences": 1,
+      "cssReceiptDifferences": [
+        {
+          "path": "$.assetReceipt.styles.0.sha256",
+          "before": "d2106d2ea038b466d82e262007ebe677631786b3be0c6c9451c4a3d0b611513b",
+          "after": "cc7cc997447408a098cdd71b2d3daa6e93fade5d6af41d2fd1388137d5b1ce87"
+        }
+      ],
+      "otherDifferenceCount": 0
+    },
+    {
+      "id": "typography/stylesheet-groups.ts:M27",
+      "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:if-false:if ( value !== previousValue ) run ++",
+      "added": true,
+      "original": "value !== previousValue",
+      "replacement": "false",
+      "frameworkOutcome": "survived",
+      "frameworkClass": "not-judged",
+      "frameworkDirective": "Make a law in isolated-source-role-and-alias-consumers > core/all reject the changed value.",
+      "report": "raw-evidence.tar.gz::adoption/mutation-receiving/custom-runs/generated-isolated-source/summary.md",
+      "rerun": "--only typography/stylesheet-groups.ts:M27",
+      "disposition": "framework-open; no adopted-law difference in the received domain; representation freedom retained",
+      "rawProof": "isolated-source-receiving/generated-witnesses/M27",
+      "rawDifferences": 1,
+      "cssReceiptDifferences": [
+        {
+          "path": "$.assetReceipt.styles.0.sha256",
+          "before": "d2106d2ea038b466d82e262007ebe677631786b3be0c6c9451c4a3d0b611513b",
+          "after": "682cb2382da95a5c1bd45c9fc795683c605abc84711b9fb4f3f7a66d04ed9a30"
+        }
+      ],
+      "otherDifferenceCount": 0
+    },
+    {
+      "id": "typography/stylesheet-groups.ts:M28",
+      "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:binary-swap:if ( value !== previousValue ) run ++",
+      "added": true,
+      "original": "!==",
+      "replacement": "===",
+      "frameworkOutcome": "survived",
+      "frameworkClass": "not-judged",
+      "frameworkDirective": "Make a law in isolated-source-role-and-alias-consumers > core/all reject the changed value.",
+      "report": "raw-evidence.tar.gz::adoption/mutation-receiving/custom-runs/generated-isolated-source/summary.md",
+      "rerun": "--only typography/stylesheet-groups.ts:M28",
+      "disposition": "framework-open; no adopted-law difference in the received domain; representation freedom retained",
+      "rawProof": "isolated-source-receiving/generated-witnesses/M28",
+      "rawDifferences": 1,
+      "cssReceiptDifferences": [
+        {
+          "path": "$.assetReceipt.styles.0.sha256",
+          "before": "d2106d2ea038b466d82e262007ebe677631786b3be0c6c9451c4a3d0b611513b",
+          "after": "bd94daaf2bc71b0c44fcfb3ee1b235de565148d059a97cefec3b4ced55abc100"
+        }
+      ],
+      "otherDifferenceCount": 0
+    },
+    {
+      "id": "typography/stylesheet-groups.ts:M32",
+      "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const key = JSON . stringify ( [ feature , value , closedRatios . has ( property ) ? 0 : run ] )",
+      "added": true,
+      "original": "JSON.stringify([feature, value, closedRatios.has(property) ? 0 : run])",
+      "replacement": "undefined",
+      "frameworkOutcome": "killed",
+      "frameworkClass": null,
+      "frameworkDirective": null,
+      "report": "raw-evidence.tar.gz::adoption/mutation-receiving/custom-runs/generated-isolated-source/summary.md",
+      "rerun": "--only typography/stylesheet-groups.ts:M32",
+      "disposition": "actual registered source-token law rejection",
+      "rawProof": "isolated-source-receiving/generated-witnesses/M32",
+      "rawDifferences": 14,
+      "cssReceiptDifferences": [
+        {
+          "path": "$.assetReceipt.styles.0.sha256",
+          "before": "d2106d2ea038b466d82e262007ebe677631786b3be0c6c9451c4a3d0b611513b",
+          "after": "25827d28c2f070dcae877fd33d6d7a3bebdbcddcf672ce8c654ab7a67ae7f0f9"
+        }
+      ],
+      "otherDifferenceCount": 13
+    },
+    {
+      "id": "typography/stylesheet-groups.ts:M33",
+      "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:value-undefined:const key = JSON . stringify ( [ feature , value , closedRatios . has ( property ) ? 0 : run ] )~2",
+      "added": true,
+      "original": "closedRatios.has(property)",
+      "replacement": "undefined",
+      "frameworkOutcome": "survived",
+      "frameworkClass": "not-judged",
+      "frameworkDirective": "Make a law in isolated-source-role-and-alias-consumers > core/all reject the changed value.",
+      "report": "raw-evidence.tar.gz::adoption/mutation-receiving/custom-runs/generated-isolated-source/summary.md",
+      "rerun": "--only typography/stylesheet-groups.ts:M33",
+      "disposition": "framework-open; no adopted-law difference in the received domain; representation freedom retained",
+      "rawProof": "isolated-source-receiving/generated-witnesses/M33",
+      "rawDifferences": 1,
+      "cssReceiptDifferences": [
+        {
+          "path": "$.assetReceipt.styles.0.sha256",
+          "before": "d2106d2ea038b466d82e262007ebe677631786b3be0c6c9451c4a3d0b611513b",
+          "after": "1f9d601751a096e3669b9d262e7e167f98e22efc5dc0a7bf112eb1290a8f7924"
+        }
+      ],
+      "otherDifferenceCount": 0
+    },
+    {
+      "id": "typography/stylesheet-groups.ts:M49",
+      "key": "src/typography/stylesheet-groups.ts#serializeStylesheetRules:if-true:if ( ! groups . size ) return original",
+      "added": false,
+      "original": "!groups.size",
+      "replacement": "true",
+      "frameworkOutcome": "survived",
+      "frameworkClass": "not-judged",
+      "frameworkDirective": "Make a law in isolated-source-role-and-alias-consumers > core/all reject the changed value.",
+      "report": "raw-evidence.tar.gz::adoption/mutation-receiving/custom-runs/generated-isolated-source/summary.md",
+      "rerun": "--only typography/stylesheet-groups.ts:M49",
+      "disposition": "framework-open; no adopted-law difference in the received domain; representation freedom retained",
+      "rawProof": "isolated-source-receiving/generated-witnesses/M49",
+      "rawDifferences": 1,
+      "cssReceiptDifferences": [
+        {
+          "path": "$.assetReceipt.styles.0.sha256",
+          "before": "d2106d2ea038b466d82e262007ebe677631786b3be0c6c9451c4a3d0b611513b",
+          "after": "5d21158358f1bc129b9468af5c5a310727f14b581076f0b7c275e3156f528839"
+        }
+      ],
+      "otherDifferenceCount": 0
+    }
+  ]
+}

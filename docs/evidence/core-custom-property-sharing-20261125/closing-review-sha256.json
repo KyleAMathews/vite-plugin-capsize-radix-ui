@@ -1,0 +1,179 @@
+{
+  "kind": "independent-final-combined-A1-closing-evidence-freeze",
+  "behavioralChecks": 3322,
+  "canonicalRootChecks": 2696,
+  "separateMatchedGraphCodeChecks": 626,
+  "packageChecks": 35,
+  "source": {
+    "stylesheetGroups": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e",
+    "mui": "a870fd537476710a2b85ed67d82a93155de821ab5ab4a3d55920c0e30106f382",
+    "routing": "732e31aade1520c8f5d769e0a0f13dd6f43ec9bd5550fbd9ab396c2542e27cdf"
+  },
+  "openFrameworkAndPlatformLimitsRetained": true,
+  "files": [
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/code-graph-proof.json",
+      "sha256": "3cbe1465b30b9d8d9680f0460c9f838ced957b7b186d31d08294dcccdc9931ba"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/ownership-delta/receipt-applied.json",
+      "sha256": "2de643637841e755b440e97664e36cd8e6728f12083c8527970f21df5b48497a"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/receiving/before/code.json",
+      "sha256": "bda097fe1daf929ded7ac2c03896d14bd0c2bff4b8afb5e2e483fad33acce182"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/build-commands.json",
+      "sha256": "9daf21fe6beebcad80ec8a99505d83fa1d894e8f87ca9438aaa1691be02fa8a1"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/closing-code-inputs/executed-code-rendering.oracle.test.ts",
+      "sha256": "b8049ea2d6b6be54803dd68ae5300e0e5082a2181ec0e3df68e234f092adbb25"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/closing-code-inputs/post-ownership-code-rendering.oracle.test.ts",
+      "sha256": "abb768d1b90bb6c89c9a2c710d5af8fbbaa1cb7c508b0a09e0e9941c8cc996df"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/closing-controls-final-attempt.log",
+      "sha256": "91c3ce0025a830dc6794827561dfc325bf6785765e06d68ab45e32617c64ee11"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/closing-controls.cjs",
+      "sha256": "29225395f16236be7fa728b45d633e4649c344b00e2d49916d9489b139ac2236"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/closing-controls.json",
+      "sha256": "819c00108415cde3f738474112932d72ff96caf0a70fedd86dfcbe44be651353"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/closing-review-ledger.local.md",
+      "sha256": "a300f66eef367145bea6046ce5edb45bc903a39e90d88033adad05c761b92a1e"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/closing-review.md",
+      "sha256": "79a6688d848cd4ed122bac0927f33084b7de6f3aeabcbdb339e0d8c7131ba525"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/compatibility/report.json",
+      "sha256": "5e4ee1dd87473981d89b0da7f2bedbe3a4001142bbe87167fc157e146df79e75"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/facade-semantic.json",
+      "sha256": "0d8242e704be7be6eccb8fb6bdf55fe1341b77dc752f3687ca7755f2bfaab3e6"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/facade-semantic.receipt.json",
+      "sha256": "481155f0f56ae5ad361273fb875e481bd5e1d84f816dfe66cf8f5bbc99b77e86"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/frozen-study-check.json",
+      "sha256": "10d395183f1488df140c6370858652ef404c3ca00edd663b054f3bbb071f9bab"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/isolated-source.json",
+      "sha256": "72fc706c287f54008b200ac18af752d9b946d456cbe443abd16ec193e243b713"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/layout-scope.json",
+      "sha256": "9988fa9d460422d920943716d601bbb8c54840d60bc0a5d0fdafa5c13ffa1d4a"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/layout-scope.receipt.json",
+      "sha256": "8976824835ef579d511ad06b364eb652bd863a29dbe9959c69d500c01f191a1e"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/package-entry.json",
+      "sha256": "2fbbb43a03c0327875a54b75dbfbe5468880df0a2c49c5749586ecbc51cfc0d9"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/preflight-commands.json",
+      "sha256": "80fca6fcaa08bd1989eca25c34561ce110647d60c02341af2adefb870cc0b51b"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/promotion.json",
+      "sha256": "bc017fea309d77d35826459150c6fffcd510a50663bdebfcd5c260b9dec7257d"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/recipes.json",
+      "sha256": "a56eaf9e7ac0cf47e682d30f5d792bf5f0c561b5bffe97af9c9dcb559909967c"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/recipes.receipt.json",
+      "sha256": "ff052a028cb9e516a635a394a43e1323ecab785b014b94cbab62d7a625b0c83e"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size/base-ui-1.css",
+      "sha256": "fa0e1f844d922f10a16fb917383b083af3b0b6096932a9cd12853092772b718d"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size/base-ui-3.css",
+      "sha256": "92dd31fc6d749ee7a45f8724c2f4f56f1ae50c00ba6dfa2671080ab34de5a170"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size/mui-1-native-roles.css",
+      "sha256": "01821b19a67f525b3f6d7990ba1e18447e24f1c171863225c3edb91255ba2fae"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size/mui-1.css",
+      "sha256": "c4cc9869aed7d816b5888eebd82072346bc2dd7f80a1d790f60a66d2bc4faf3e"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size/mui-3-native-roles.css",
+      "sha256": "c5ff2e31571466bca00c655c09f50fcf7fc8884e74958ee7ca5ddfd4ee3fd9e9"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size/mui-3.css",
+      "sha256": "0f379ca80498c5372213873d71f98888746c25450c3e35ccff501ac14a3af686"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size/mui-native.css",
+      "sha256": "9aded5a8aa3253d7e59820b0b7b0c9044ddd91639a7b68ad0e1b5a5f626c862e"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size/radix-1.css",
+      "sha256": "53ee635b9c2c1082d81123e5e166bc912de781b5b151ab0f3e6ec30883fbb608"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size/radix-3.css",
+      "sha256": "ff63324ffd505641445f718142cbd150e872c58f766f94e64b412a0d26e1acd1"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size/results.json",
+      "sha256": "b9e92d68c08c690ebcb7fd942d2a6dd7b03b26d9ab0161c68725af6f1e1edb30"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size/shadcn-1.css",
+      "sha256": "5ba73e599689738088b3bb4833fd671b6e94804b8249fe89dd7159ac00b62ec6"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size/shadcn-3.css",
+      "sha256": "e24ad5fd4040630928fa5e1dd79a4edc1a5e3bbab50b0f36d0ea31fd0ddde10d"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size-comparison.json",
+      "sha256": "cf46224aecf9f3e97a0fb7ea7bfd517b33cb2ad154a2502893c4aed6a6654f07"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/source-tokens.json",
+      "sha256": "a46e6ea84221ad3d50c3bb2ffd1306e496a93dfbe64b973916cfaa8921fc15ca"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/source-tokens.receipt.json",
+      "sha256": "3dd0da759efe759cf0890691b497d3f8029d7ed1efcf20694bf5c74cc5443095"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/summary.json",
+      "sha256": "7535a84f45609335dcdcf0ff73e3193e8f4f4e4e6ce14280ecd183c68d1c5f30"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/utility.json",
+      "sha256": "07512dc332efb5041bec8ec22c7eeedd25e89009404d62f698025c42e0f914d8"
+    },
+    {
+      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/utility.receipt.json",
+      "sha256": "db9f6f1b51d9d19ad39fd25bfb2a27efbf06b7831562cd0f1ceded62ecbf335d"
+    }
+  ]
+}

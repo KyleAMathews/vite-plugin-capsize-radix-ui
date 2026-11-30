@@ -1,0 +1,150 @@
+{
+  "archiveBytes": 575193,
+  "archiveSHA256": "8e8261d75049cba7fa176293c41fd118bbf7fabb37d3470549abbcaba66c5a55",
+  "archiveMatchesManifest": true,
+  "manifestFiles": 17,
+  "tarMembers": 17,
+  "archiveFiles": 17,
+  "duplicateManifestPaths": false,
+  "duplicateOrNonfileTarMembers": false,
+  "unsafeMembers": [],
+  "memberHashOrSizeMismatches": [],
+  "extraMembers": [],
+  "localSourceDifferences": [],
+  "unarchivedOriginalFiles": [],
+  "reviewHashMismatches": [],
+  "canonicalSourceChecks": [
+    {
+      "file": "src/typography/font-normalization.ts",
+      "expected": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+      "actual": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c"
+    },
+    {
+      "file": "src/typography/typography.ts",
+      "expected": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+      "actual": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963"
+    }
+  ],
+  "fontHashReferences": [
+    {
+      "id": "inter",
+      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/inter-400-normal.woff2",
+      "matchesCurrentLocalFont": true
+    },
+    {
+      "id": "work-sans",
+      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/work-sans-400-normal.woff2",
+      "matchesCurrentLocalFont": true
+    },
+    {
+      "id": "source-sans-3",
+      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/source-sans-3-400-normal.woff2",
+      "matchesCurrentLocalFont": true
+    },
+    {
+      "id": "dm-sans",
+      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/dm-sans-400-normal.woff2",
+      "matchesCurrentLocalFont": true
+    },
+    {
+      "id": "figtree",
+      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/figtree-400-normal.woff2",
+      "matchesCurrentLocalFont": true
+    },
+    {
+      "id": "instrument-sans",
+      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/instrument-sans-400-normal.woff2",
+      "matchesCurrentLocalFont": true
+    },
+    {
+      "id": "josefin-sans",
+      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/josefin-sans-400-normal.woff2",
+      "matchesCurrentLocalFont": true
+    }
+  ],
+  "embeddedFontOrDependencyMembers": [],
+  "fontSignatureMembers": [],
+  "embeddedFontDataURLs": [],
+  "privateFeedbackStudyFilenameHits": [],
+  "credentialPatternHits": {
+    "github-token": [],
+    "github-pat": [],
+    "private-key": [],
+    "aws-access": []
+  },
+  "initialAndCorrectedReceivingIdentical": true,
+  "initialAndCorrectedComparisonIdentical": true,
+  "previewDimensions": {
+    "initial-holdout-preview.png": [
+      1200,
+      913
+    ],
+    "holdout-preview.png": [
+      1440,
+      913
+    ]
+  },
+  "planAndTrainingHashesMatch": true,
+  "appearanceCorpusMatches": true,
+  "appearanceSampleCount": 238,
+  "receivingCases": 42,
+  "uniqueCases": 42,
+  "expectedCaseInventory": true,
+  "selected": "instrument-sans",
+  "comparator": "instrument-sans",
+  "recomputedHeldoutComparison": [
+    {
+      "font": "work-sans",
+      "cases": 6,
+      "meanAbsoluteAdvanceErrorPercent": 9.164525279246671,
+      "changedLineCountCases": 3,
+      "changedBreakSequenceCases": 6
+    },
+    {
+      "font": "source-sans-3",
+      "cases": 6,
+      "meanAbsoluteAdvanceErrorPercent": 1.6775657623774605,
+      "changedLineCountCases": 0,
+      "changedBreakSequenceCases": 1
+    },
+    {
+      "font": "dm-sans",
+      "cases": 6,
+      "meanAbsoluteAdvanceErrorPercent": 2.5087501210549292,
+      "changedLineCountCases": 2,
+      "changedBreakSequenceCases": 3
+    },
+    {
+      "font": "figtree",
+      "cases": 6,
+      "meanAbsoluteAdvanceErrorPercent": 0.23816061352759008,
+      "changedLineCountCases": 1,
+      "changedBreakSequenceCases": 1
+    },
+    {
+      "font": "instrument-sans",
+      "cases": 6,
+      "meanAbsoluteAdvanceErrorPercent": 0.06278265643569296,
+      "changedLineCountCases": 1,
+      "changedBreakSequenceCases": 1
+    },
+    {
+      "font": "josefin-sans",
+      "cases": 6,
+      "meanAbsoluteAdvanceErrorPercent": 16.63648547651324,
+      "changedLineCountCases": 4,
+      "changedBreakSequenceCases": 6
+    }
+  ],
+  "recordedErrors": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "cleanupErrors": []
+  },
+  "retainedReview": {
+    "report": "review-fallback-selection.md",
+    "source": "review-fallback-selection.cjs",
+    "results": "review-fallback-selection-results.json",
+    "hashes": "review-fallback-selection-hashes.json"
+  }
+}

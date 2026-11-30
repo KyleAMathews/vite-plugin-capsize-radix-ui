@@ -1,0 +1,7 @@
+{
+  "commit": "25abf646db2bca4a6f2615ce4bcf55281ceebf81",
+  "path": "third_party/blink/renderer/platform/fonts/shaping/harfbuzz_shaper.cc",
+  "url": "https://raw.githubusercontent.com/chromium/chromium/25abf646db2bca4a6f2615ce4bcf55281ceebf81/third_party/blink/renderer/platform/fonts/shaping/harfbuzz_shaper.cc",
+  "sha256": "773388ef89af6e3c11266fc29b03dd4b0d8f943b9be89ef8ee1724c16651bd8a",
+  "scope": "pinned primary mirror source, not exact binary mapping for installedChrome158"
+}

@@ -1,0 +1,1382 @@
+{
+  "final-frozen": {
+    "productionFiles": 42,
+    "files": {
+      "src/typography/base-ui-packet.ts": {
+        "record": "sources/final-frozen/src/typography/base-ui-packet.ts",
+        "sha256": "d30f3de7f66016109feb9cf107b4452c3d6e20b68666f0bf2eb191d92ac1c916"
+      },
+      "src/typography/base-ui.ts": {
+        "record": "sources/final-frozen/src/typography/base-ui.ts",
+        "sha256": "c6ee91c94dc0ac03db386ffbac3284fe5bb1af9e5f3b229abebb0bce6adb50c9"
+      },
+      "src/typography/browser.ts": {
+        "record": "sources/final-frozen/src/typography/browser.ts",
+        "sha256": "2b73bf398e7982ad179aa28b462b6b55d98f6cad70ca5ef0ed68ae888d39ac33"
+      },
+      "src/typography/code-roles.ts": {
+        "record": "sources/final-frozen/src/typography/code-roles.ts",
+        "sha256": "c22505a8d9dbdd1ff190d11aab0ee3fa421bab7ebde4115e6926835d421ae5b8"
+      },
+      "src/typography/code-styles.ts": {
+        "record": "sources/final-frozen/src/typography/code-styles.ts",
+        "sha256": "3e2688af1b8935a38f34b359ba6f3ba591388e226ca4daf94831bab8a1521bb6"
+      },
+      "src/typography/control-focus.ts": {
+        "record": "sources/final-frozen/src/typography/control-focus.ts",
+        "sha256": "aa59d5475a5f92491cf6ed8d091b95b81192694c6a1d9a82fbf4e5a41ef06c4d"
+      },
+      "src/typography/control-layout.ts": {
+        "record": "sources/final-frozen/src/typography/control-layout.ts",
+        "sha256": "055754031adceaeed82b038ba259525036fe0dec507508d0478a52ae48ae8495"
+      },
+      "src/typography/font-coverage.ts": {
+        "record": "sources/final-frozen/src/typography/font-coverage.ts",
+        "sha256": "846e334ccfa8309a426d53e984fecf55cc7a6a64471cfabcc412345276ac83c7"
+      },
+      "src/typography/font-envelope.ts": {
+        "record": "sources/final-frozen/src/typography/font-envelope.ts",
+        "sha256": "cad5ef7b593fb2d0aa9ee2b3ae255e619968a8412103651a08b42a0f638d0256"
+      },
+      "src/typography/font-normalization.ts": {
+        "record": "sources/final-frozen/src/typography/font-normalization.ts",
+        "sha256": "30716d90effd6920c8f741d9ff2b5e06b89df2589191cee6fbe01edd0f8d9186"
+      },
+      "src/typography/font-source-build.ts": {
+        "record": "sources/final-frozen/src/typography/font-source-build.ts",
+        "sha256": "220472d847c4f520ca305d6fe0812edcb93d71e7fe9ff3078083c1a5da8c0d14"
+      },
+      "src/typography/font-source-measure.ts": {
+        "record": "sources/final-frozen/src/typography/font-source-measure.ts",
+        "sha256": "41bedb4dc50121627ae24da0fe4a83345b7b0a090513d3f879f0afc2098cced8"
+      },
+      "src/typography/index.ts": {
+        "record": "sources/final-frozen/src/typography/index.ts",
+        "sha256": "904ecf22c2afe31606f97fed82d40405aaba02bb2f304bd282d2f00ac623c612"
+      },
+      "src/typography/input-padding.ts": {
+        "record": "sources/final-frozen/src/typography/input-padding.ts",
+        "sha256": "d5cb0fe67688a583ff8e4b1a4dd6a02cbaad8d5a2fee4c5b8321767f852d8dcc"
+      },
+      "src/typography/integration-spacing.ts": {
+        "record": "sources/final-frozen/src/typography/integration-spacing.ts",
+        "sha256": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3"
+      },
+      "src/typography/line-spacing.ts": {
+        "record": "sources/final-frozen/src/typography/line-spacing.ts",
+        "sha256": "b71243f0d72c3c1a0cf8ab8b875001e57adde6e9ec187e7eea9c63b97fc1305c"
+      },
+      "src/typography/mui-role-invariants.ts": {
+        "record": "sources/final-frozen/src/typography/mui-role-invariants.ts",
+        "sha256": "35d3e972511251dcf9bc3d5327743664305aab0e51f4b82e3d42371e8b1bcfff"
+      },
+      "src/typography/mui.ts": {
+        "record": "sources/final-frozen/src/typography/mui.ts",
+        "sha256": "e1f250a23b0c86f4077d23bf48dbb8959ed8596f5937740c9f23ec88353914e9"
+      },
+      "src/typography/native-input-family-build.ts": {
+        "record": "sources/final-frozen/src/typography/native-input-family-build.ts",
+        "sha256": "0e0957995f59025691ec990d36917b5b870b903645705009659b7ebbb1774079"
+      },
+      "src/typography/native-input-family.ts": {
+        "record": "sources/final-frozen/src/typography/native-input-family.ts",
+        "sha256": "82f41d1858b6896fe15040b8effbae5b4c96b8e3f8609e529827e11dfff08a5b"
+      },
+      "src/typography/native-input-source.ts": {
+        "record": "sources/final-frozen/src/typography/native-input-source.ts",
+        "sha256": "5d8f4315a52632aaba0fa3aef0f96bfe21257aa6f27339bb7706ba9cfd338d62"
+      },
+      "src/typography/native-inputs.ts": {
+        "record": "sources/final-frozen/src/typography/native-inputs.ts",
+        "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+      },
+      "src/typography/paragraphs.ts": {
+        "record": "sources/final-frozen/src/typography/paragraphs.ts",
+        "sha256": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61"
+      },
+      "src/typography/project-inspection.ts": {
+        "record": "sources/final-frozen/src/typography/project-inspection.ts",
+        "sha256": "7a5484cbad02efe266c5f7bef9edae9ba12426c0944f9575192b246f938507b1"
+      },
+      "src/typography/prose-styles.ts": {
+        "record": "sources/final-frozen/src/typography/prose-styles.ts",
+        "sha256": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0"
+      },
+      "src/typography/quantities.ts": {
+        "record": "sources/final-frozen/src/typography/quantities.ts",
+        "sha256": "d274660fa028123ad190c9ed86cf2417baac7a3587aba3cf117ec2270d852ef8"
+      },
+      "src/typography/radix.ts": {
+        "record": "sources/final-frozen/src/typography/radix.ts",
+        "sha256": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde"
+      },
+      "src/typography/reference-layout.ts": {
+        "record": "sources/final-frozen/src/typography/reference-layout.ts",
+        "sha256": "b489afca01fecfbe38246f25b53ffad46f509b1d75ac525c5b426d026db6d250"
+      },
+      "src/typography/responsive-invariants.ts": {
+        "record": "sources/final-frozen/src/typography/responsive-invariants.ts",
+        "sha256": "8f81daf8303eb9bfc2f7975d288c24a0957309be4f88c7d5f951ead4e845ec5f"
+      },
+      "src/typography/responsive.ts": {
+        "record": "sources/final-frozen/src/typography/responsive.ts",
+        "sha256": "19fbe9d33dd0baa95e0c0927b3eb6e7b628dd810db025183eeecce051ffb91d1"
+      },
+      "src/typography/scope-styles.ts": {
+        "record": "sources/final-frozen/src/typography/scope-styles.ts",
+        "sha256": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960"
+      },
+      "src/typography/shadcn.ts": {
+        "record": "sources/final-frozen/src/typography/shadcn.ts",
+        "sha256": "9f866f2fdfeaa624ec3e6ee6fd46448d7c11b3c8048295152bc0a8ee79ee0f98"
+      },
+      "src/typography/stylesheet-groups.ts": {
+        "record": "sources/final-frozen/src/typography/stylesheet-groups.ts",
+        "sha256": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e"
+      },
+      "src/typography/stylesheet.ts": {
+        "record": "sources/final-frozen/src/typography/stylesheet.ts",
+        "sha256": "f995d28eabeab313e27b975968ccb5690c0e861ceae99ee1b062d69fdde2d963"
+      },
+      "src/typography/text-style.ts": {
+        "record": "sources/final-frozen/src/typography/text-style.ts",
+        "sha256": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe"
+      },
+      "src/typography/theme-context.ts": {
+        "record": "sources/final-frozen/src/typography/theme-context.ts",
+        "sha256": "b3e4dac7ad1518d0550615e84e9dc697747fb552b9eeb3b3ef6824c59b027560"
+      },
+      "src/typography/theme-inspection.ts": {
+        "record": "sources/final-frozen/src/typography/theme-inspection.ts",
+        "sha256": "1eb1377e71e455fc037a3baa9ed29c1a9306b39bdb114c68c2b6e45e5e239b1f"
+      },
+      "src/typography/theme-measures.ts": {
+        "record": "sources/final-frozen/src/typography/theme-measures.ts",
+        "sha256": "07eaa8227995634420109f24cb383f1b1582115116fa6ffd2982c059fa7da47c"
+      },
+      "src/typography/theme-style.ts": {
+        "record": "sources/final-frozen/src/typography/theme-style.ts",
+        "sha256": "6a06ca713eb81e2d89c0063f0ac2844e6f64aa9b377154e060bb0e1efd2882fa"
+      },
+      "src/typography/typography.ts": {
+        "record": "sources/final-frozen/src/typography/typography.ts",
+        "sha256": "a61c706a4963925852edbde0bd30ace4dc73894e04dbe5a55cce0c7055558346"
+      },
+      "src/typography/vertical-profile.ts": {
+        "record": "sources/final-frozen/src/typography/vertical-profile.ts",
+        "sha256": "c28bf368079be2012e25d8f88454b8c013ff37981d3b21d0ccbce3d6b90f6548"
+      },
+      "src/typography/native-control-source.ts": {
+        "record": "sources/final-frozen/src/typography/native-control-source.ts",
+        "sha256": "a619b43babe4703d2863489de980a1a78d3dba37a576f265040c3fd76699ef42"
+      }
+    }
+  },
+  "candidate-disk": {
+    "productionFiles": 42,
+    "files": {
+      "src/typography/base-ui-packet.ts": {
+        "record": "sources/candidate-disk/src/typography/base-ui-packet.ts",
+        "sha256": "d30f3de7f66016109feb9cf107b4452c3d6e20b68666f0bf2eb191d92ac1c916"
+      },
+      "src/typography/base-ui.ts": {
+        "record": "sources/candidate-disk/src/typography/base-ui.ts",
+        "sha256": "c6ee91c94dc0ac03db386ffbac3284fe5bb1af9e5f3b229abebb0bce6adb50c9"
+      },
+      "src/typography/browser.ts": {
+        "record": "sources/candidate-disk/src/typography/browser.ts",
+        "sha256": "2b73bf398e7982ad179aa28b462b6b55d98f6cad70ca5ef0ed68ae888d39ac33"
+      },
+      "src/typography/code-roles.ts": {
+        "record": "sources/candidate-disk/src/typography/code-roles.ts",
+        "sha256": "c22505a8d9dbdd1ff190d11aab0ee3fa421bab7ebde4115e6926835d421ae5b8"
+      },
+      "src/typography/code-styles.ts": {
+        "record": "sources/candidate-disk/src/typography/code-styles.ts",
+        "sha256": "3e2688af1b8935a38f34b359ba6f3ba591388e226ca4daf94831bab8a1521bb6"
+      },
+      "src/typography/control-focus.ts": {
+        "record": "sources/candidate-disk/src/typography/control-focus.ts",
+        "sha256": "aa59d5475a5f92491cf6ed8d091b95b81192694c6a1d9a82fbf4e5a41ef06c4d"
+      },
+      "src/typography/control-layout.ts": {
+        "record": "sources/candidate-disk/src/typography/control-layout.ts",
+        "sha256": "055754031adceaeed82b038ba259525036fe0dec507508d0478a52ae48ae8495"
+      },
+      "src/typography/font-coverage.ts": {
+        "record": "sources/candidate-disk/src/typography/font-coverage.ts",
+        "sha256": "846e334ccfa8309a426d53e984fecf55cc7a6a64471cfabcc412345276ac83c7"
+      },
+      "src/typography/font-envelope.ts": {
+        "record": "sources/candidate-disk/src/typography/font-envelope.ts",
+        "sha256": "cad5ef7b593fb2d0aa9ee2b3ae255e619968a8412103651a08b42a0f638d0256"
+      },
+      "src/typography/font-normalization.ts": {
+        "record": "sources/candidate-disk/src/typography/font-normalization.ts",
+        "sha256": "30716d90effd6920c8f741d9ff2b5e06b89df2589191cee6fbe01edd0f8d9186"
+      },
+      "src/typography/font-source-build.ts": {
+        "record": "sources/candidate-disk/src/typography/font-source-build.ts",
+        "sha256": "220472d847c4f520ca305d6fe0812edcb93d71e7fe9ff3078083c1a5da8c0d14"
+      },
+      "src/typography/font-source-measure.ts": {
+        "record": "sources/candidate-disk/src/typography/font-source-measure.ts",
+        "sha256": "41bedb4dc50121627ae24da0fe4a83345b7b0a090513d3f879f0afc2098cced8"
+      },
+      "src/typography/index.ts": {
+        "record": "sources/candidate-disk/src/typography/index.ts",
+        "sha256": "904ecf22c2afe31606f97fed82d40405aaba02bb2f304bd282d2f00ac623c612"
+      },
+      "src/typography/input-padding.ts": {
+        "record": "sources/candidate-disk/src/typography/input-padding.ts",
+        "sha256": "d5cb0fe67688a583ff8e4b1a4dd6a02cbaad8d5a2fee4c5b8321767f852d8dcc"
+      },
+      "src/typography/integration-spacing.ts": {
+        "record": "sources/candidate-disk/src/typography/integration-spacing.ts",
+        "sha256": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3"
+      },
+      "src/typography/line-spacing.ts": {
+        "record": "sources/candidate-disk/src/typography/line-spacing.ts",
+        "sha256": "b71243f0d72c3c1a0cf8ab8b875001e57adde6e9ec187e7eea9c63b97fc1305c"
+      },
+      "src/typography/mui-role-invariants.ts": {
+        "record": "sources/candidate-disk/src/typography/mui-role-invariants.ts",
+        "sha256": "35d3e972511251dcf9bc3d5327743664305aab0e51f4b82e3d42371e8b1bcfff"
+      },
+      "src/typography/mui.ts": {
+        "record": "sources/candidate-disk/src/typography/mui.ts",
+        "sha256": "e1f250a23b0c86f4077d23bf48dbb8959ed8596f5937740c9f23ec88353914e9"
+      },
+      "src/typography/native-input-family-build.ts": {
+        "record": "sources/candidate-disk/src/typography/native-input-family-build.ts",
+        "sha256": "0e0957995f59025691ec990d36917b5b870b903645705009659b7ebbb1774079"
+      },
+      "src/typography/native-input-family.ts": {
+        "record": "sources/candidate-disk/src/typography/native-input-family.ts",
+        "sha256": "82f41d1858b6896fe15040b8effbae5b4c96b8e3f8609e529827e11dfff08a5b"
+      },
+      "src/typography/native-input-source.ts": {
+        "record": "sources/candidate-disk/src/typography/native-input-source.ts",
+        "sha256": "5d8f4315a52632aaba0fa3aef0f96bfe21257aa6f27339bb7706ba9cfd338d62"
+      },
+      "src/typography/native-inputs.ts": {
+        "record": "sources/candidate-disk/src/typography/native-inputs.ts",
+        "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+      },
+      "src/typography/paragraphs.ts": {
+        "record": "sources/candidate-disk/src/typography/paragraphs.ts",
+        "sha256": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61"
+      },
+      "src/typography/project-inspection.ts": {
+        "record": "sources/candidate-disk/src/typography/project-inspection.ts",
+        "sha256": "7a5484cbad02efe266c5f7bef9edae9ba12426c0944f9575192b246f938507b1"
+      },
+      "src/typography/prose-styles.ts": {
+        "record": "sources/candidate-disk/src/typography/prose-styles.ts",
+        "sha256": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0"
+      },
+      "src/typography/quantities.ts": {
+        "record": "sources/candidate-disk/src/typography/quantities.ts",
+        "sha256": "d274660fa028123ad190c9ed86cf2417baac7a3587aba3cf117ec2270d852ef8"
+      },
+      "src/typography/radix.ts": {
+        "record": "sources/candidate-disk/src/typography/radix.ts",
+        "sha256": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde"
+      },
+      "src/typography/reference-layout.ts": {
+        "record": "sources/candidate-disk/src/typography/reference-layout.ts",
+        "sha256": "b489afca01fecfbe38246f25b53ffad46f509b1d75ac525c5b426d026db6d250"
+      },
+      "src/typography/responsive-invariants.ts": {
+        "record": "sources/candidate-disk/src/typography/responsive-invariants.ts",
+        "sha256": "8f81daf8303eb9bfc2f7975d288c24a0957309be4f88c7d5f951ead4e845ec5f"
+      },
+      "src/typography/responsive.ts": {
+        "record": "sources/candidate-disk/src/typography/responsive.ts",
+        "sha256": "19fbe9d33dd0baa95e0c0927b3eb6e7b628dd810db025183eeecce051ffb91d1"
+      },
+      "src/typography/scope-styles.ts": {
+        "record": "sources/candidate-disk/src/typography/scope-styles.ts",
+        "sha256": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960"
+      },
+      "src/typography/shadcn.ts": {
+        "record": "sources/candidate-disk/src/typography/shadcn.ts",
+        "sha256": "9f866f2fdfeaa624ec3e6ee6fd46448d7c11b3c8048295152bc0a8ee79ee0f98"
+      },
+      "src/typography/stylesheet-groups.ts": {
+        "record": "sources/candidate-disk/src/typography/stylesheet-groups.ts",
+        "sha256": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e"
+      },
+      "src/typography/stylesheet.ts": {
+        "record": "sources/candidate-disk/src/typography/stylesheet.ts",
+        "sha256": "f995d28eabeab313e27b975968ccb5690c0e861ceae99ee1b062d69fdde2d963"
+      },
+      "src/typography/text-style.ts": {
+        "record": "sources/candidate-disk/src/typography/text-style.ts",
+        "sha256": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe"
+      },
+      "src/typography/theme-context.ts": {
+        "record": "sources/candidate-disk/src/typography/theme-context.ts",
+        "sha256": "b3e4dac7ad1518d0550615e84e9dc697747fb552b9eeb3b3ef6824c59b027560"
+      },
+      "src/typography/theme-inspection.ts": {
+        "record": "sources/candidate-disk/src/typography/theme-inspection.ts",
+        "sha256": "1eb1377e71e455fc037a3baa9ed29c1a9306b39bdb114c68c2b6e45e5e239b1f"
+      },
+      "src/typography/theme-measures.ts": {
+        "record": "sources/candidate-disk/src/typography/theme-measures.ts",
+        "sha256": "07eaa8227995634420109f24cb383f1b1582115116fa6ffd2982c059fa7da47c"
+      },
+      "src/typography/theme-style.ts": {
+        "record": "sources/candidate-disk/src/typography/theme-style.ts",
+        "sha256": "6a06ca713eb81e2d89c0063f0ac2844e6f64aa9b377154e060bb0e1efd2882fa"
+      },
+      "src/typography/typography.ts": {
+        "record": "sources/candidate-disk/src/typography/typography.ts",
+        "sha256": "a61c706a4963925852edbde0bd30ace4dc73894e04dbe5a55cce0c7055558346"
+      },
+      "src/typography/vertical-profile.ts": {
+        "record": "sources/candidate-disk/src/typography/vertical-profile.ts",
+        "sha256": "c28bf368079be2012e25d8f88454b8c013ff37981d3b21d0ccbce3d6b90f6548"
+      },
+      "src/typography/native-control-source.ts": {
+        "record": "sources/candidate-disk/src/typography/native-control-source.ts",
+        "sha256": "a619b43babe4703d2863489de980a1a78d3dba37a576f265040c3fd76699ef42"
+      }
+    }
+  },
+  "original-ES-red": {
+    "productionFiles": 42,
+    "files": {
+      "src/typography/base-ui-packet.ts": {
+        "record": "sources/original-ES-red/src/typography/base-ui-packet.ts",
+        "sha256": "d30f3de7f66016109feb9cf107b4452c3d6e20b68666f0bf2eb191d92ac1c916"
+      },
+      "src/typography/base-ui.ts": {
+        "record": "sources/original-ES-red/src/typography/base-ui.ts",
+        "sha256": "c6ee91c94dc0ac03db386ffbac3284fe5bb1af9e5f3b229abebb0bce6adb50c9"
+      },
+      "src/typography/browser.ts": {
+        "record": "sources/original-ES-red/src/typography/browser.ts",
+        "sha256": "2b73bf398e7982ad179aa28b462b6b55d98f6cad70ca5ef0ed68ae888d39ac33"
+      },
+      "src/typography/code-roles.ts": {
+        "record": "sources/original-ES-red/src/typography/code-roles.ts",
+        "sha256": "c22505a8d9dbdd1ff190d11aab0ee3fa421bab7ebde4115e6926835d421ae5b8"
+      },
+      "src/typography/code-styles.ts": {
+        "record": "sources/original-ES-red/src/typography/code-styles.ts",
+        "sha256": "3e2688af1b8935a38f34b359ba6f3ba591388e226ca4daf94831bab8a1521bb6"
+      },
+      "src/typography/control-focus.ts": {
+        "record": "sources/original-ES-red/src/typography/control-focus.ts",
+        "sha256": "aa59d5475a5f92491cf6ed8d091b95b81192694c6a1d9a82fbf4e5a41ef06c4d"
+      },
+      "src/typography/control-layout.ts": {
+        "record": "sources/original-ES-red/src/typography/control-layout.ts",
+        "sha256": "055754031adceaeed82b038ba259525036fe0dec507508d0478a52ae48ae8495"
+      },
+      "src/typography/font-coverage.ts": {
+        "record": "sources/original-ES-red/src/typography/font-coverage.ts",
+        "sha256": "846e334ccfa8309a426d53e984fecf55cc7a6a64471cfabcc412345276ac83c7"
+      },
+      "src/typography/font-envelope.ts": {
+        "record": "sources/original-ES-red/src/typography/font-envelope.ts",
+        "sha256": "cad5ef7b593fb2d0aa9ee2b3ae255e619968a8412103651a08b42a0f638d0256"
+      },
+      "src/typography/font-normalization.ts": {
+        "record": "sources/original-ES-red/src/typography/font-normalization.ts",
+        "sha256": "30716d90effd6920c8f741d9ff2b5e06b89df2589191cee6fbe01edd0f8d9186"
+      },
+      "src/typography/font-source-build.ts": {
+        "record": "sources/original-ES-red/src/typography/font-source-build.ts",
+        "sha256": "220472d847c4f520ca305d6fe0812edcb93d71e7fe9ff3078083c1a5da8c0d14"
+      },
+      "src/typography/font-source-measure.ts": {
+        "record": "sources/original-ES-red/src/typography/font-source-measure.ts",
+        "sha256": "41bedb4dc50121627ae24da0fe4a83345b7b0a090513d3f879f0afc2098cced8"
+      },
+      "src/typography/index.ts": {
+        "record": "sources/original-ES-red/src/typography/index.ts",
+        "sha256": "904ecf22c2afe31606f97fed82d40405aaba02bb2f304bd282d2f00ac623c612"
+      },
+      "src/typography/input-padding.ts": {
+        "record": "sources/original-ES-red/src/typography/input-padding.ts",
+        "sha256": "d5cb0fe67688a583ff8e4b1a4dd6a02cbaad8d5a2fee4c5b8321767f852d8dcc"
+      },
+      "src/typography/integration-spacing.ts": {
+        "record": "sources/original-ES-red/src/typography/integration-spacing.ts",
+        "sha256": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3"
+      },
+      "src/typography/line-spacing.ts": {
+        "record": "sources/original-ES-red/src/typography/line-spacing.ts",
+        "sha256": "b71243f0d72c3c1a0cf8ab8b875001e57adde6e9ec187e7eea9c63b97fc1305c"
+      },
+      "src/typography/mui-role-invariants.ts": {
+        "record": "sources/original-ES-red/src/typography/mui-role-invariants.ts",
+        "sha256": "35d3e972511251dcf9bc3d5327743664305aab0e51f4b82e3d42371e8b1bcfff"
+      },
+      "src/typography/mui.ts": {
+        "record": "sources/original-ES-red/src/typography/mui.ts",
+        "sha256": "e1f250a23b0c86f4077d23bf48dbb8959ed8596f5937740c9f23ec88353914e9"
+      },
+      "src/typography/native-input-family-build.ts": {
+        "record": "sources/original-ES-red/src/typography/native-input-family-build.ts",
+        "sha256": "0e0957995f59025691ec990d36917b5b870b903645705009659b7ebbb1774079"
+      },
+      "src/typography/native-input-family.ts": {
+        "record": "sources/original-ES-red/src/typography/native-input-family.ts",
+        "sha256": "82f41d1858b6896fe15040b8effbae5b4c96b8e3f8609e529827e11dfff08a5b"
+      },
+      "src/typography/native-input-source.ts": {
+        "record": "sources/original-ES-red/src/typography/native-input-source.ts",
+        "sha256": "5d8f4315a52632aaba0fa3aef0f96bfe21257aa6f27339bb7706ba9cfd338d62"
+      },
+      "src/typography/native-inputs.ts": {
+        "record": "sources/original-ES-red/src/typography/native-inputs.ts",
+        "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+      },
+      "src/typography/paragraphs.ts": {
+        "record": "sources/original-ES-red/src/typography/paragraphs.ts",
+        "sha256": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61"
+      },
+      "src/typography/project-inspection.ts": {
+        "record": "sources/original-ES-red/src/typography/project-inspection.ts",
+        "sha256": "7a5484cbad02efe266c5f7bef9edae9ba12426c0944f9575192b246f938507b1"
+      },
+      "src/typography/prose-styles.ts": {
+        "record": "sources/original-ES-red/src/typography/prose-styles.ts",
+        "sha256": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0"
+      },
+      "src/typography/quantities.ts": {
+        "record": "sources/original-ES-red/src/typography/quantities.ts",
+        "sha256": "d274660fa028123ad190c9ed86cf2417baac7a3587aba3cf117ec2270d852ef8"
+      },
+      "src/typography/radix.ts": {
+        "record": "sources/original-ES-red/src/typography/radix.ts",
+        "sha256": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde"
+      },
+      "src/typography/reference-layout.ts": {
+        "record": "sources/original-ES-red/src/typography/reference-layout.ts",
+        "sha256": "b489afca01fecfbe38246f25b53ffad46f509b1d75ac525c5b426d026db6d250"
+      },
+      "src/typography/responsive-invariants.ts": {
+        "record": "sources/original-ES-red/src/typography/responsive-invariants.ts",
+        "sha256": "8f81daf8303eb9bfc2f7975d288c24a0957309be4f88c7d5f951ead4e845ec5f"
+      },
+      "src/typography/responsive.ts": {
+        "record": "sources/original-ES-red/src/typography/responsive.ts",
+        "sha256": "19fbe9d33dd0baa95e0c0927b3eb6e7b628dd810db025183eeecce051ffb91d1"
+      },
+      "src/typography/scope-styles.ts": {
+        "record": "sources/original-ES-red/src/typography/scope-styles.ts",
+        "sha256": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960"
+      },
+      "src/typography/shadcn.ts": {
+        "record": "sources/original-ES-red/src/typography/shadcn.ts",
+        "sha256": "8f3f58c7cb1180ad435c4ce163687c2825b629e0d65666b982c9c5be1907c819"
+      },
+      "src/typography/stylesheet-groups.ts": {
+        "record": "sources/original-ES-red/src/typography/stylesheet-groups.ts",
+        "sha256": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e"
+      },
+      "src/typography/stylesheet.ts": {
+        "record": "sources/original-ES-red/src/typography/stylesheet.ts",
+        "sha256": "f995d28eabeab313e27b975968ccb5690c0e861ceae99ee1b062d69fdde2d963"
+      },
+      "src/typography/text-style.ts": {
+        "record": "sources/original-ES-red/src/typography/text-style.ts",
+        "sha256": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe"
+      },
+      "src/typography/theme-context.ts": {
+        "record": "sources/original-ES-red/src/typography/theme-context.ts",
+        "sha256": "b3e4dac7ad1518d0550615e84e9dc697747fb552b9eeb3b3ef6824c59b027560"
+      },
+      "src/typography/theme-inspection.ts": {
+        "record": "sources/original-ES-red/src/typography/theme-inspection.ts",
+        "sha256": "1eb1377e71e455fc037a3baa9ed29c1a9306b39bdb114c68c2b6e45e5e239b1f"
+      },
+      "src/typography/theme-measures.ts": {
+        "record": "sources/original-ES-red/src/typography/theme-measures.ts",
+        "sha256": "07eaa8227995634420109f24cb383f1b1582115116fa6ffd2982c059fa7da47c"
+      },
+      "src/typography/theme-style.ts": {
+        "record": "sources/original-ES-red/src/typography/theme-style.ts",
+        "sha256": "6a06ca713eb81e2d89c0063f0ac2844e6f64aa9b377154e060bb0e1efd2882fa"
+      },
+      "src/typography/typography.ts": {
+        "record": "sources/original-ES-red/src/typography/typography.ts",
+        "sha256": "a61c706a4963925852edbde0bd30ace4dc73894e04dbe5a55cce0c7055558346"
+      },
+      "src/typography/vertical-profile.ts": {
+        "record": "sources/original-ES-red/src/typography/vertical-profile.ts",
+        "sha256": "c28bf368079be2012e25d8f88454b8c013ff37981d3b21d0ccbce3d6b90f6548"
+      },
+      "src/typography/native-control-source.ts": {
+        "record": "sources/original-ES-red/src/typography/native-control-source.ts",
+        "sha256": "3b34a8b30671050da1c6e3d31264692ef23c284e5ab5a74d1ecc59323495f919"
+      }
+    }
+  },
+  "corrected-R-baseline": {
+    "productionFiles": 42,
+    "files": {
+      "src/typography/base-ui-packet.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/base-ui-packet.ts",
+        "sha256": "d30f3de7f66016109feb9cf107b4452c3d6e20b68666f0bf2eb191d92ac1c916"
+      },
+      "src/typography/base-ui.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/base-ui.ts",
+        "sha256": "c6ee91c94dc0ac03db386ffbac3284fe5bb1af9e5f3b229abebb0bce6adb50c9"
+      },
+      "src/typography/browser.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/browser.ts",
+        "sha256": "2b73bf398e7982ad179aa28b462b6b55d98f6cad70ca5ef0ed68ae888d39ac33"
+      },
+      "src/typography/code-roles.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/code-roles.ts",
+        "sha256": "c22505a8d9dbdd1ff190d11aab0ee3fa421bab7ebde4115e6926835d421ae5b8"
+      },
+      "src/typography/code-styles.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/code-styles.ts",
+        "sha256": "3e2688af1b8935a38f34b359ba6f3ba591388e226ca4daf94831bab8a1521bb6"
+      },
+      "src/typography/control-focus.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/control-focus.ts",
+        "sha256": "aa59d5475a5f92491cf6ed8d091b95b81192694c6a1d9a82fbf4e5a41ef06c4d"
+      },
+      "src/typography/control-layout.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/control-layout.ts",
+        "sha256": "055754031adceaeed82b038ba259525036fe0dec507508d0478a52ae48ae8495"
+      },
+      "src/typography/font-coverage.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/font-coverage.ts",
+        "sha256": "846e334ccfa8309a426d53e984fecf55cc7a6a64471cfabcc412345276ac83c7"
+      },
+      "src/typography/font-envelope.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/font-envelope.ts",
+        "sha256": "cad5ef7b593fb2d0aa9ee2b3ae255e619968a8412103651a08b42a0f638d0256"
+      },
+      "src/typography/font-normalization.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/font-normalization.ts",
+        "sha256": "30716d90effd6920c8f741d9ff2b5e06b89df2589191cee6fbe01edd0f8d9186"
+      },
+      "src/typography/font-source-build.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/font-source-build.ts",
+        "sha256": "220472d847c4f520ca305d6fe0812edcb93d71e7fe9ff3078083c1a5da8c0d14"
+      },
+      "src/typography/font-source-measure.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/font-source-measure.ts",
+        "sha256": "41bedb4dc50121627ae24da0fe4a83345b7b0a090513d3f879f0afc2098cced8"
+      },
+      "src/typography/index.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/index.ts",
+        "sha256": "904ecf22c2afe31606f97fed82d40405aaba02bb2f304bd282d2f00ac623c612"
+      },
+      "src/typography/input-padding.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/input-padding.ts",
+        "sha256": "d5cb0fe67688a583ff8e4b1a4dd6a02cbaad8d5a2fee4c5b8321767f852d8dcc"
+      },
+      "src/typography/integration-spacing.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/integration-spacing.ts",
+        "sha256": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3"
+      },
+      "src/typography/line-spacing.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/line-spacing.ts",
+        "sha256": "b71243f0d72c3c1a0cf8ab8b875001e57adde6e9ec187e7eea9c63b97fc1305c"
+      },
+      "src/typography/mui-role-invariants.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/mui-role-invariants.ts",
+        "sha256": "35d3e972511251dcf9bc3d5327743664305aab0e51f4b82e3d42371e8b1bcfff"
+      },
+      "src/typography/mui.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/mui.ts",
+        "sha256": "e1f250a23b0c86f4077d23bf48dbb8959ed8596f5937740c9f23ec88353914e9"
+      },
+      "src/typography/native-input-family-build.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/native-input-family-build.ts",
+        "sha256": "0e0957995f59025691ec990d36917b5b870b903645705009659b7ebbb1774079"
+      },
+      "src/typography/native-input-family.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/native-input-family.ts",
+        "sha256": "82f41d1858b6896fe15040b8effbae5b4c96b8e3f8609e529827e11dfff08a5b"
+      },
+      "src/typography/native-input-source.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/native-input-source.ts",
+        "sha256": "5d8f4315a52632aaba0fa3aef0f96bfe21257aa6f27339bb7706ba9cfd338d62"
+      },
+      "src/typography/native-inputs.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/native-inputs.ts",
+        "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+      },
+      "src/typography/paragraphs.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/paragraphs.ts",
+        "sha256": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61"
+      },
+      "src/typography/project-inspection.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/project-inspection.ts",
+        "sha256": "7a5484cbad02efe266c5f7bef9edae9ba12426c0944f9575192b246f938507b1"
+      },
+      "src/typography/prose-styles.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/prose-styles.ts",
+        "sha256": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0"
+      },
+      "src/typography/quantities.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/quantities.ts",
+        "sha256": "d274660fa028123ad190c9ed86cf2417baac7a3587aba3cf117ec2270d852ef8"
+      },
+      "src/typography/radix.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/radix.ts",
+        "sha256": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde"
+      },
+      "src/typography/reference-layout.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/reference-layout.ts",
+        "sha256": "b489afca01fecfbe38246f25b53ffad46f509b1d75ac525c5b426d026db6d250"
+      },
+      "src/typography/responsive-invariants.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/responsive-invariants.ts",
+        "sha256": "8f81daf8303eb9bfc2f7975d288c24a0957309be4f88c7d5f951ead4e845ec5f"
+      },
+      "src/typography/responsive.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/responsive.ts",
+        "sha256": "19fbe9d33dd0baa95e0c0927b3eb6e7b628dd810db025183eeecce051ffb91d1"
+      },
+      "src/typography/scope-styles.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/scope-styles.ts",
+        "sha256": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960"
+      },
+      "src/typography/shadcn.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/shadcn.ts",
+        "sha256": "8f3f58c7cb1180ad435c4ce163687c2825b629e0d65666b982c9c5be1907c819"
+      },
+      "src/typography/stylesheet-groups.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/stylesheet-groups.ts",
+        "sha256": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e"
+      },
+      "src/typography/stylesheet.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/stylesheet.ts",
+        "sha256": "f995d28eabeab313e27b975968ccb5690c0e861ceae99ee1b062d69fdde2d963"
+      },
+      "src/typography/text-style.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/text-style.ts",
+        "sha256": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe"
+      },
+      "src/typography/theme-context.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/theme-context.ts",
+        "sha256": "b3e4dac7ad1518d0550615e84e9dc697747fb552b9eeb3b3ef6824c59b027560"
+      },
+      "src/typography/theme-inspection.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/theme-inspection.ts",
+        "sha256": "1eb1377e71e455fc037a3baa9ed29c1a9306b39bdb114c68c2b6e45e5e239b1f"
+      },
+      "src/typography/theme-measures.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/theme-measures.ts",
+        "sha256": "07eaa8227995634420109f24cb383f1b1582115116fa6ffd2982c059fa7da47c"
+      },
+      "src/typography/theme-style.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/theme-style.ts",
+        "sha256": "6a06ca713eb81e2d89c0063f0ac2844e6f64aa9b377154e060bb0e1efd2882fa"
+      },
+      "src/typography/typography.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/typography.ts",
+        "sha256": "a61c706a4963925852edbde0bd30ace4dc73894e04dbe5a55cce0c7055558346"
+      },
+      "src/typography/vertical-profile.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/vertical-profile.ts",
+        "sha256": "c28bf368079be2012e25d8f88454b8c013ff37981d3b21d0ccbce3d6b90f6548"
+      },
+      "src/typography/native-control-source.ts": {
+        "record": "sources/corrected-R-baseline/src/typography/native-control-source.ts",
+        "sha256": "b9dc80e9bdd7fbf70d3beb59a9f58e069d1dac797564cbc5b51cccde31b37492"
+      }
+    }
+  },
+  "original-helper-alias-fault": {
+    "productionFiles": 42,
+    "files": {
+      "src/typography/base-ui-packet.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/base-ui-packet.ts",
+        "sha256": "d30f3de7f66016109feb9cf107b4452c3d6e20b68666f0bf2eb191d92ac1c916"
+      },
+      "src/typography/base-ui.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/base-ui.ts",
+        "sha256": "c6ee91c94dc0ac03db386ffbac3284fe5bb1af9e5f3b229abebb0bce6adb50c9"
+      },
+      "src/typography/browser.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/browser.ts",
+        "sha256": "2b73bf398e7982ad179aa28b462b6b55d98f6cad70ca5ef0ed68ae888d39ac33"
+      },
+      "src/typography/code-roles.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/code-roles.ts",
+        "sha256": "c22505a8d9dbdd1ff190d11aab0ee3fa421bab7ebde4115e6926835d421ae5b8"
+      },
+      "src/typography/code-styles.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/code-styles.ts",
+        "sha256": "3e2688af1b8935a38f34b359ba6f3ba591388e226ca4daf94831bab8a1521bb6"
+      },
+      "src/typography/control-focus.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/control-focus.ts",
+        "sha256": "aa59d5475a5f92491cf6ed8d091b95b81192694c6a1d9a82fbf4e5a41ef06c4d"
+      },
+      "src/typography/control-layout.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/control-layout.ts",
+        "sha256": "055754031adceaeed82b038ba259525036fe0dec507508d0478a52ae48ae8495"
+      },
+      "src/typography/font-coverage.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/font-coverage.ts",
+        "sha256": "846e334ccfa8309a426d53e984fecf55cc7a6a64471cfabcc412345276ac83c7"
+      },
+      "src/typography/font-envelope.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/font-envelope.ts",
+        "sha256": "cad5ef7b593fb2d0aa9ee2b3ae255e619968a8412103651a08b42a0f638d0256"
+      },
+      "src/typography/font-normalization.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/font-normalization.ts",
+        "sha256": "30716d90effd6920c8f741d9ff2b5e06b89df2589191cee6fbe01edd0f8d9186"
+      },
+      "src/typography/font-source-build.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/font-source-build.ts",
+        "sha256": "220472d847c4f520ca305d6fe0812edcb93d71e7fe9ff3078083c1a5da8c0d14"
+      },
+      "src/typography/font-source-measure.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/font-source-measure.ts",
+        "sha256": "41bedb4dc50121627ae24da0fe4a83345b7b0a090513d3f879f0afc2098cced8"
+      },
+      "src/typography/index.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/index.ts",
+        "sha256": "904ecf22c2afe31606f97fed82d40405aaba02bb2f304bd282d2f00ac623c612"
+      },
+      "src/typography/input-padding.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/input-padding.ts",
+        "sha256": "d5cb0fe67688a583ff8e4b1a4dd6a02cbaad8d5a2fee4c5b8321767f852d8dcc"
+      },
+      "src/typography/integration-spacing.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/integration-spacing.ts",
+        "sha256": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3"
+      },
+      "src/typography/line-spacing.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/line-spacing.ts",
+        "sha256": "b71243f0d72c3c1a0cf8ab8b875001e57adde6e9ec187e7eea9c63b97fc1305c"
+      },
+      "src/typography/mui-role-invariants.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/mui-role-invariants.ts",
+        "sha256": "35d3e972511251dcf9bc3d5327743664305aab0e51f4b82e3d42371e8b1bcfff"
+      },
+      "src/typography/mui.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/mui.ts",
+        "sha256": "e1f250a23b0c86f4077d23bf48dbb8959ed8596f5937740c9f23ec88353914e9"
+      },
+      "src/typography/native-input-family-build.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/native-input-family-build.ts",
+        "sha256": "0e0957995f59025691ec990d36917b5b870b903645705009659b7ebbb1774079"
+      },
+      "src/typography/native-input-family.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/native-input-family.ts",
+        "sha256": "82f41d1858b6896fe15040b8effbae5b4c96b8e3f8609e529827e11dfff08a5b"
+      },
+      "src/typography/native-input-source.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/native-input-source.ts",
+        "sha256": "5d8f4315a52632aaba0fa3aef0f96bfe21257aa6f27339bb7706ba9cfd338d62"
+      },
+      "src/typography/native-inputs.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/native-inputs.ts",
+        "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+      },
+      "src/typography/paragraphs.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/paragraphs.ts",
+        "sha256": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61"
+      },
+      "src/typography/project-inspection.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/project-inspection.ts",
+        "sha256": "7a5484cbad02efe266c5f7bef9edae9ba12426c0944f9575192b246f938507b1"
+      },
+      "src/typography/prose-styles.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/prose-styles.ts",
+        "sha256": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0"
+      },
+      "src/typography/quantities.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/quantities.ts",
+        "sha256": "d274660fa028123ad190c9ed86cf2417baac7a3587aba3cf117ec2270d852ef8"
+      },
+      "src/typography/radix.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/radix.ts",
+        "sha256": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde"
+      },
+      "src/typography/reference-layout.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/reference-layout.ts",
+        "sha256": "b489afca01fecfbe38246f25b53ffad46f509b1d75ac525c5b426d026db6d250"
+      },
+      "src/typography/responsive-invariants.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/responsive-invariants.ts",
+        "sha256": "8f81daf8303eb9bfc2f7975d288c24a0957309be4f88c7d5f951ead4e845ec5f"
+      },
+      "src/typography/responsive.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/responsive.ts",
+        "sha256": "19fbe9d33dd0baa95e0c0927b3eb6e7b628dd810db025183eeecce051ffb91d1"
+      },
+      "src/typography/scope-styles.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/scope-styles.ts",
+        "sha256": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960"
+      },
+      "src/typography/shadcn.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/shadcn.ts",
+        "sha256": "9f866f2fdfeaa624ec3e6ee6fd46448d7c11b3c8048295152bc0a8ee79ee0f98"
+      },
+      "src/typography/stylesheet-groups.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/stylesheet-groups.ts",
+        "sha256": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e"
+      },
+      "src/typography/stylesheet.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/stylesheet.ts",
+        "sha256": "f995d28eabeab313e27b975968ccb5690c0e861ceae99ee1b062d69fdde2d963"
+      },
+      "src/typography/text-style.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/text-style.ts",
+        "sha256": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe"
+      },
+      "src/typography/theme-context.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/theme-context.ts",
+        "sha256": "b3e4dac7ad1518d0550615e84e9dc697747fb552b9eeb3b3ef6824c59b027560"
+      },
+      "src/typography/theme-inspection.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/theme-inspection.ts",
+        "sha256": "1eb1377e71e455fc037a3baa9ed29c1a9306b39bdb114c68c2b6e45e5e239b1f"
+      },
+      "src/typography/theme-measures.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/theme-measures.ts",
+        "sha256": "07eaa8227995634420109f24cb383f1b1582115116fa6ffd2982c059fa7da47c"
+      },
+      "src/typography/theme-style.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/theme-style.ts",
+        "sha256": "6a06ca713eb81e2d89c0063f0ac2844e6f64aa9b377154e060bb0e1efd2882fa"
+      },
+      "src/typography/typography.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/typography.ts",
+        "sha256": "a61c706a4963925852edbde0bd30ace4dc73894e04dbe5a55cce0c7055558346"
+      },
+      "src/typography/vertical-profile.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/vertical-profile.ts",
+        "sha256": "c28bf368079be2012e25d8f88454b8c013ff37981d3b21d0ccbce3d6b90f6548"
+      },
+      "src/typography/native-control-source.ts": {
+        "record": "sources/original-helper-alias-fault/src/typography/native-control-source.ts",
+        "sha256": "3b34a8b30671050da1c6e3d31264692ef23c284e5ab5a74d1ecc59323495f919"
+      }
+    }
+  },
+  "canonical-before": {
+    "productionFiles": 41,
+    "files": {
+      "src/typography/base-ui-packet.ts": {
+        "record": "sources/canonical-before/src/typography/base-ui-packet.ts",
+        "sha256": "d30f3de7f66016109feb9cf107b4452c3d6e20b68666f0bf2eb191d92ac1c916"
+      },
+      "src/typography/base-ui.ts": {
+        "record": "sources/canonical-before/src/typography/base-ui.ts",
+        "sha256": "c6ee91c94dc0ac03db386ffbac3284fe5bb1af9e5f3b229abebb0bce6adb50c9"
+      },
+      "src/typography/browser.ts": {
+        "record": "sources/canonical-before/src/typography/browser.ts",
+        "sha256": "2b73bf398e7982ad179aa28b462b6b55d98f6cad70ca5ef0ed68ae888d39ac33"
+      },
+      "src/typography/code-roles.ts": {
+        "record": "sources/canonical-before/src/typography/code-roles.ts",
+        "sha256": "c22505a8d9dbdd1ff190d11aab0ee3fa421bab7ebde4115e6926835d421ae5b8"
+      },
+      "src/typography/code-styles.ts": {
+        "record": "sources/canonical-before/src/typography/code-styles.ts",
+        "sha256": "0f0cfbc649598168d978a7f59885166e8d1a3263a5671ba549fcada75c9a5115"
+      },
+      "src/typography/control-focus.ts": {
+        "record": "sources/canonical-before/src/typography/control-focus.ts",
+        "sha256": "aa59d5475a5f92491cf6ed8d091b95b81192694c6a1d9a82fbf4e5a41ef06c4d"
+      },
+      "src/typography/control-layout.ts": {
+        "record": "sources/canonical-before/src/typography/control-layout.ts",
+        "sha256": "055754031adceaeed82b038ba259525036fe0dec507508d0478a52ae48ae8495"
+      },
+      "src/typography/font-coverage.ts": {
+        "record": "sources/canonical-before/src/typography/font-coverage.ts",
+        "sha256": "846e334ccfa8309a426d53e984fecf55cc7a6a64471cfabcc412345276ac83c7"
+      },
+      "src/typography/font-envelope.ts": {
+        "record": "sources/canonical-before/src/typography/font-envelope.ts",
+        "sha256": "cad5ef7b593fb2d0aa9ee2b3ae255e619968a8412103651a08b42a0f638d0256"
+      },
+      "src/typography/font-normalization.ts": {
+        "record": "sources/canonical-before/src/typography/font-normalization.ts",
+        "sha256": "a982ff23fd91bfe87156d5911c3d9983ed4bcd868f210ffce9e12860c6da9ef7"
+      },
+      "src/typography/font-source-build.ts": {
+        "record": "sources/canonical-before/src/typography/font-source-build.ts",
+        "sha256": "220472d847c4f520ca305d6fe0812edcb93d71e7fe9ff3078083c1a5da8c0d14"
+      },
+      "src/typography/font-source-measure.ts": {
+        "record": "sources/canonical-before/src/typography/font-source-measure.ts",
+        "sha256": "41bedb4dc50121627ae24da0fe4a83345b7b0a090513d3f879f0afc2098cced8"
+      },
+      "src/typography/index.ts": {
+        "record": "sources/canonical-before/src/typography/index.ts",
+        "sha256": "904ecf22c2afe31606f97fed82d40405aaba02bb2f304bd282d2f00ac623c612"
+      },
+      "src/typography/input-padding.ts": {
+        "record": "sources/canonical-before/src/typography/input-padding.ts",
+        "sha256": "d5cb0fe67688a583ff8e4b1a4dd6a02cbaad8d5a2fee4c5b8321767f852d8dcc"
+      },
+      "src/typography/integration-spacing.ts": {
+        "record": "sources/canonical-before/src/typography/integration-spacing.ts",
+        "sha256": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3"
+      },
+      "src/typography/line-spacing.ts": {
+        "record": "sources/canonical-before/src/typography/line-spacing.ts",
+        "sha256": "b71243f0d72c3c1a0cf8ab8b875001e57adde6e9ec187e7eea9c63b97fc1305c"
+      },
+      "src/typography/mui-role-invariants.ts": {
+        "record": "sources/canonical-before/src/typography/mui-role-invariants.ts",
+        "sha256": "35d3e972511251dcf9bc3d5327743664305aab0e51f4b82e3d42371e8b1bcfff"
+      },
+      "src/typography/mui.ts": {
+        "record": "sources/canonical-before/src/typography/mui.ts",
+        "sha256": "a870fd537476710a2b85ed67d82a93155de821ab5ab4a3d55920c0e30106f382"
+      },
+      "src/typography/native-input-family-build.ts": {
+        "record": "sources/canonical-before/src/typography/native-input-family-build.ts",
+        "sha256": "0e0957995f59025691ec990d36917b5b870b903645705009659b7ebbb1774079"
+      },
+      "src/typography/native-input-family.ts": {
+        "record": "sources/canonical-before/src/typography/native-input-family.ts",
+        "sha256": "82f41d1858b6896fe15040b8effbae5b4c96b8e3f8609e529827e11dfff08a5b"
+      },
+      "src/typography/native-input-source.ts": {
+        "record": "sources/canonical-before/src/typography/native-input-source.ts",
+        "sha256": "5d8f4315a52632aaba0fa3aef0f96bfe21257aa6f27339bb7706ba9cfd338d62"
+      },
+      "src/typography/native-inputs.ts": {
+        "record": "sources/canonical-before/src/typography/native-inputs.ts",
+        "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+      },
+      "src/typography/paragraphs.ts": {
+        "record": "sources/canonical-before/src/typography/paragraphs.ts",
+        "sha256": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61"
+      },
+      "src/typography/project-inspection.ts": {
+        "record": "sources/canonical-before/src/typography/project-inspection.ts",
+        "sha256": "7a5484cbad02efe266c5f7bef9edae9ba12426c0944f9575192b246f938507b1"
+      },
+      "src/typography/prose-styles.ts": {
+        "record": "sources/canonical-before/src/typography/prose-styles.ts",
+        "sha256": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0"
+      },
+      "src/typography/quantities.ts": {
+        "record": "sources/canonical-before/src/typography/quantities.ts",
+        "sha256": "d274660fa028123ad190c9ed86cf2417baac7a3587aba3cf117ec2270d852ef8"
+      },
+      "src/typography/radix.ts": {
+        "record": "sources/canonical-before/src/typography/radix.ts",
+        "sha256": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde"
+      },
+      "src/typography/reference-layout.ts": {
+        "record": "sources/canonical-before/src/typography/reference-layout.ts",
+        "sha256": "b489afca01fecfbe38246f25b53ffad46f509b1d75ac525c5b426d026db6d250"
+      },
+      "src/typography/responsive-invariants.ts": {
+        "record": "sources/canonical-before/src/typography/responsive-invariants.ts",
+        "sha256": "8f81daf8303eb9bfc2f7975d288c24a0957309be4f88c7d5f951ead4e845ec5f"
+      },
+      "src/typography/responsive.ts": {
+        "record": "sources/canonical-before/src/typography/responsive.ts",
+        "sha256": "19fbe9d33dd0baa95e0c0927b3eb6e7b628dd810db025183eeecce051ffb91d1"
+      },
+      "src/typography/scope-styles.ts": {
+        "record": "sources/canonical-before/src/typography/scope-styles.ts",
+        "sha256": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960"
+      },
+      "src/typography/shadcn.ts": {
+        "record": "sources/canonical-before/src/typography/shadcn.ts",
+        "sha256": "9f866f2fdfeaa624ec3e6ee6fd46448d7c11b3c8048295152bc0a8ee79ee0f98"
+      },
+      "src/typography/stylesheet-groups.ts": {
+        "record": "sources/canonical-before/src/typography/stylesheet-groups.ts",
+        "sha256": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e"
+      },
+      "src/typography/stylesheet.ts": {
+        "record": "sources/canonical-before/src/typography/stylesheet.ts",
+        "sha256": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7"
+      },
+      "src/typography/text-style.ts": {
+        "record": "sources/canonical-before/src/typography/text-style.ts",
+        "sha256": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe"
+      },
+      "src/typography/theme-context.ts": {
+        "record": "sources/canonical-before/src/typography/theme-context.ts",
+        "sha256": "b3e4dac7ad1518d0550615e84e9dc697747fb552b9eeb3b3ef6824c59b027560"
+      },
+      "src/typography/theme-inspection.ts": {
+        "record": "sources/canonical-before/src/typography/theme-inspection.ts",
+        "sha256": "1eb1377e71e455fc037a3baa9ed29c1a9306b39bdb114c68c2b6e45e5e239b1f"
+      },
+      "src/typography/theme-measures.ts": {
+        "record": "sources/canonical-before/src/typography/theme-measures.ts",
+        "sha256": "07eaa8227995634420109f24cb383f1b1582115116fa6ffd2982c059fa7da47c"
+      },
+      "src/typography/theme-style.ts": {
+        "record": "sources/canonical-before/src/typography/theme-style.ts",
+        "sha256": "6a06ca713eb81e2d89c0063f0ac2844e6f64aa9b377154e060bb0e1efd2882fa"
+      },
+      "src/typography/typography.ts": {
+        "record": "sources/canonical-before/src/typography/typography.ts",
+        "sha256": "255bbe8594c05d376698ee53b8f510f3b5c6359ec8b47081c9ba19ccfdd203fa"
+      },
+      "src/typography/vertical-profile.ts": {
+        "record": "sources/canonical-before/src/typography/vertical-profile.ts",
+        "sha256": "c28bf368079be2012e25d8f88454b8c013ff37981d3b21d0ccbce3d6b90f6548"
+      }
+    }
+  },
+  "parent-reconstructed": {
+    "productionFiles": 42,
+    "files": {
+      "src/typography/base-ui-packet.ts": {
+        "record": "sources/parent-reconstructed/src/typography/base-ui-packet.ts",
+        "sha256": "d30f3de7f66016109feb9cf107b4452c3d6e20b68666f0bf2eb191d92ac1c916"
+      },
+      "src/typography/base-ui.ts": {
+        "record": "sources/parent-reconstructed/src/typography/base-ui.ts",
+        "sha256": "c6ee91c94dc0ac03db386ffbac3284fe5bb1af9e5f3b229abebb0bce6adb50c9"
+      },
+      "src/typography/browser.ts": {
+        "record": "sources/parent-reconstructed/src/typography/browser.ts",
+        "sha256": "2b73bf398e7982ad179aa28b462b6b55d98f6cad70ca5ef0ed68ae888d39ac33"
+      },
+      "src/typography/code-roles.ts": {
+        "record": "sources/parent-reconstructed/src/typography/code-roles.ts",
+        "sha256": "c22505a8d9dbdd1ff190d11aab0ee3fa421bab7ebde4115e6926835d421ae5b8"
+      },
+      "src/typography/code-styles.ts": {
+        "record": "sources/parent-reconstructed/src/typography/code-styles.ts",
+        "sha256": "3e2688af1b8935a38f34b359ba6f3ba591388e226ca4daf94831bab8a1521bb6"
+      },
+      "src/typography/control-focus.ts": {
+        "record": "sources/parent-reconstructed/src/typography/control-focus.ts",
+        "sha256": "aa59d5475a5f92491cf6ed8d091b95b81192694c6a1d9a82fbf4e5a41ef06c4d"
+      },
+      "src/typography/control-layout.ts": {
+        "record": "sources/parent-reconstructed/src/typography/control-layout.ts",
+        "sha256": "055754031adceaeed82b038ba259525036fe0dec507508d0478a52ae48ae8495"
+      },
+      "src/typography/font-coverage.ts": {
+        "record": "sources/parent-reconstructed/src/typography/font-coverage.ts",
+        "sha256": "846e334ccfa8309a426d53e984fecf55cc7a6a64471cfabcc412345276ac83c7"
+      },
+      "src/typography/font-envelope.ts": {
+        "record": "sources/parent-reconstructed/src/typography/font-envelope.ts",
+        "sha256": "cad5ef7b593fb2d0aa9ee2b3ae255e619968a8412103651a08b42a0f638d0256"
+      },
+      "src/typography/font-normalization.ts": {
+        "record": "sources/parent-reconstructed/src/typography/font-normalization.ts",
+        "sha256": "30716d90effd6920c8f741d9ff2b5e06b89df2589191cee6fbe01edd0f8d9186"
+      },
+      "src/typography/font-source-build.ts": {
+        "record": "sources/parent-reconstructed/src/typography/font-source-build.ts",
+        "sha256": "220472d847c4f520ca305d6fe0812edcb93d71e7fe9ff3078083c1a5da8c0d14"
+      },
+      "src/typography/font-source-measure.ts": {
+        "record": "sources/parent-reconstructed/src/typography/font-source-measure.ts",
+        "sha256": "41bedb4dc50121627ae24da0fe4a83345b7b0a090513d3f879f0afc2098cced8"
+      },
+      "src/typography/index.ts": {
+        "record": "sources/parent-reconstructed/src/typography/index.ts",
+        "sha256": "904ecf22c2afe31606f97fed82d40405aaba02bb2f304bd282d2f00ac623c612"
+      },
+      "src/typography/input-padding.ts": {
+        "record": "sources/parent-reconstructed/src/typography/input-padding.ts",
+        "sha256": "d5cb0fe67688a583ff8e4b1a4dd6a02cbaad8d5a2fee4c5b8321767f852d8dcc"
+      },
+      "src/typography/integration-spacing.ts": {
+        "record": "sources/parent-reconstructed/src/typography/integration-spacing.ts",
+        "sha256": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3"
+      },
+      "src/typography/line-spacing.ts": {
+        "record": "sources/parent-reconstructed/src/typography/line-spacing.ts",
+        "sha256": "b71243f0d72c3c1a0cf8ab8b875001e57adde6e9ec187e7eea9c63b97fc1305c"
+      },
+      "src/typography/mui-role-invariants.ts": {
+        "record": "sources/parent-reconstructed/src/typography/mui-role-invariants.ts",
+        "sha256": "35d3e972511251dcf9bc3d5327743664305aab0e51f4b82e3d42371e8b1bcfff"
+      },
+      "src/typography/mui.ts": {
+        "record": "sources/parent-reconstructed/src/typography/mui.ts",
+        "sha256": "e1f250a23b0c86f4077d23bf48dbb8959ed8596f5937740c9f23ec88353914e9"
+      },
+      "src/typography/native-input-family-build.ts": {
+        "record": "sources/parent-reconstructed/src/typography/native-input-family-build.ts",
+        "sha256": "0e0957995f59025691ec990d36917b5b870b903645705009659b7ebbb1774079"
+      },
+      "src/typography/native-input-family.ts": {
+        "record": "sources/parent-reconstructed/src/typography/native-input-family.ts",
+        "sha256": "82f41d1858b6896fe15040b8effbae5b4c96b8e3f8609e529827e11dfff08a5b"
+      },
+      "src/typography/native-input-source.ts": {
+        "record": "sources/parent-reconstructed/src/typography/native-input-source.ts",
+        "sha256": "5d8f4315a52632aaba0fa3aef0f96bfe21257aa6f27339bb7706ba9cfd338d62"
+      },
+      "src/typography/native-inputs.ts": {
+        "record": "sources/parent-reconstructed/src/typography/native-inputs.ts",
+        "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+      },
+      "src/typography/paragraphs.ts": {
+        "record": "sources/parent-reconstructed/src/typography/paragraphs.ts",
+        "sha256": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61"
+      },
+      "src/typography/project-inspection.ts": {
+        "record": "sources/parent-reconstructed/src/typography/project-inspection.ts",
+        "sha256": "7a5484cbad02efe266c5f7bef9edae9ba12426c0944f9575192b246f938507b1"
+      },
+      "src/typography/prose-styles.ts": {
+        "record": "sources/parent-reconstructed/src/typography/prose-styles.ts",
+        "sha256": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0"
+      },
+      "src/typography/quantities.ts": {
+        "record": "sources/parent-reconstructed/src/typography/quantities.ts",
+        "sha256": "d274660fa028123ad190c9ed86cf2417baac7a3587aba3cf117ec2270d852ef8"
+      },
+      "src/typography/radix.ts": {
+        "record": "sources/parent-reconstructed/src/typography/radix.ts",
+        "sha256": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde"
+      },
+      "src/typography/reference-layout.ts": {
+        "record": "sources/parent-reconstructed/src/typography/reference-layout.ts",
+        "sha256": "b489afca01fecfbe38246f25b53ffad46f509b1d75ac525c5b426d026db6d250"
+      },
+      "src/typography/responsive-invariants.ts": {
+        "record": "sources/parent-reconstructed/src/typography/responsive-invariants.ts",
+        "sha256": "8f81daf8303eb9bfc2f7975d288c24a0957309be4f88c7d5f951ead4e845ec5f"
+      },
+      "src/typography/responsive.ts": {
+        "record": "sources/parent-reconstructed/src/typography/responsive.ts",
+        "sha256": "19fbe9d33dd0baa95e0c0927b3eb6e7b628dd810db025183eeecce051ffb91d1"
+      },
+      "src/typography/scope-styles.ts": {
+        "record": "sources/parent-reconstructed/src/typography/scope-styles.ts",
+        "sha256": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960"
+      },
+      "src/typography/shadcn.ts": {
+        "record": "sources/parent-reconstructed/src/typography/shadcn.ts",
+        "sha256": "9f866f2fdfeaa624ec3e6ee6fd46448d7c11b3c8048295152bc0a8ee79ee0f98"
+      },
+      "src/typography/stylesheet-groups.ts": {
+        "record": "sources/parent-reconstructed/src/typography/stylesheet-groups.ts",
+        "sha256": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e"
+      },
+      "src/typography/stylesheet.ts": {
+        "record": "sources/parent-reconstructed/src/typography/stylesheet.ts",
+        "sha256": "f995d28eabeab313e27b975968ccb5690c0e861ceae99ee1b062d69fdde2d963"
+      },
+      "src/typography/text-style.ts": {
+        "record": "sources/parent-reconstructed/src/typography/text-style.ts",
+        "sha256": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe"
+      },
+      "src/typography/theme-context.ts": {
+        "record": "sources/parent-reconstructed/src/typography/theme-context.ts",
+        "sha256": "b3e4dac7ad1518d0550615e84e9dc697747fb552b9eeb3b3ef6824c59b027560"
+      },
+      "src/typography/theme-inspection.ts": {
+        "record": "sources/parent-reconstructed/src/typography/theme-inspection.ts",
+        "sha256": "1eb1377e71e455fc037a3baa9ed29c1a9306b39bdb114c68c2b6e45e5e239b1f"
+      },
+      "src/typography/theme-measures.ts": {
+        "record": "sources/parent-reconstructed/src/typography/theme-measures.ts",
+        "sha256": "07eaa8227995634420109f24cb383f1b1582115116fa6ffd2982c059fa7da47c"
+      },
+      "src/typography/theme-style.ts": {
+        "record": "sources/parent-reconstructed/src/typography/theme-style.ts",
+        "sha256": "6a06ca713eb81e2d89c0063f0ac2844e6f64aa9b377154e060bb0e1efd2882fa"
+      },
+      "src/typography/typography.ts": {
+        "record": "sources/parent-reconstructed/src/typography/typography.ts",
+        "sha256": "a61c706a4963925852edbde0bd30ace4dc73894e04dbe5a55cce0c7055558346"
+      },
+      "src/typography/vertical-profile.ts": {
+        "record": "sources/parent-reconstructed/src/typography/vertical-profile.ts",
+        "sha256": "c28bf368079be2012e25d8f88454b8c013ff37981d3b21d0ccbce3d6b90f6548"
+      },
+      "src/typography/native-control-source.ts": {
+        "record": "sources/parent-reconstructed/src/typography/native-control-source.ts",
+        "sha256": "a619b43babe4703d2863489de980a1a78d3dba37a576f265040c3fd76699ef42"
+      }
+    }
+  },
+  "canonical-adopted-85fd": {
+    "productionFiles": 42,
+    "files": {
+      "src/typography/base-ui-packet.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/base-ui-packet.ts",
+        "sha256": "d30f3de7f66016109feb9cf107b4452c3d6e20b68666f0bf2eb191d92ac1c916"
+      },
+      "src/typography/base-ui.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/base-ui.ts",
+        "sha256": "c6ee91c94dc0ac03db386ffbac3284fe5bb1af9e5f3b229abebb0bce6adb50c9"
+      },
+      "src/typography/browser.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/browser.ts",
+        "sha256": "2b73bf398e7982ad179aa28b462b6b55d98f6cad70ca5ef0ed68ae888d39ac33"
+      },
+      "src/typography/code-roles.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/code-roles.ts",
+        "sha256": "c22505a8d9dbdd1ff190d11aab0ee3fa421bab7ebde4115e6926835d421ae5b8"
+      },
+      "src/typography/code-styles.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/code-styles.ts",
+        "sha256": "3e2688af1b8935a38f34b359ba6f3ba591388e226ca4daf94831bab8a1521bb6"
+      },
+      "src/typography/control-focus.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/control-focus.ts",
+        "sha256": "aa59d5475a5f92491cf6ed8d091b95b81192694c6a1d9a82fbf4e5a41ef06c4d"
+      },
+      "src/typography/control-layout.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/control-layout.ts",
+        "sha256": "055754031adceaeed82b038ba259525036fe0dec507508d0478a52ae48ae8495"
+      },
+      "src/typography/font-coverage.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/font-coverage.ts",
+        "sha256": "846e334ccfa8309a426d53e984fecf55cc7a6a64471cfabcc412345276ac83c7"
+      },
+      "src/typography/font-envelope.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/font-envelope.ts",
+        "sha256": "cad5ef7b593fb2d0aa9ee2b3ae255e619968a8412103651a08b42a0f638d0256"
+      },
+      "src/typography/font-normalization.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/font-normalization.ts",
+        "sha256": "30716d90effd6920c8f741d9ff2b5e06b89df2589191cee6fbe01edd0f8d9186"
+      },
+      "src/typography/font-source-build.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/font-source-build.ts",
+        "sha256": "220472d847c4f520ca305d6fe0812edcb93d71e7fe9ff3078083c1a5da8c0d14"
+      },
+      "src/typography/font-source-measure.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/font-source-measure.ts",
+        "sha256": "41bedb4dc50121627ae24da0fe4a83345b7b0a090513d3f879f0afc2098cced8"
+      },
+      "src/typography/index.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/index.ts",
+        "sha256": "904ecf22c2afe31606f97fed82d40405aaba02bb2f304bd282d2f00ac623c612"
+      },
+      "src/typography/input-padding.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/input-padding.ts",
+        "sha256": "d5cb0fe67688a583ff8e4b1a4dd6a02cbaad8d5a2fee4c5b8321767f852d8dcc"
+      },
+      "src/typography/integration-spacing.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/integration-spacing.ts",
+        "sha256": "360f52e79909ed4a8174104885615ac7e6380767b2677879d618f57798d98db3"
+      },
+      "src/typography/line-spacing.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/line-spacing.ts",
+        "sha256": "b71243f0d72c3c1a0cf8ab8b875001e57adde6e9ec187e7eea9c63b97fc1305c"
+      },
+      "src/typography/mui-role-invariants.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/mui-role-invariants.ts",
+        "sha256": "35d3e972511251dcf9bc3d5327743664305aab0e51f4b82e3d42371e8b1bcfff"
+      },
+      "src/typography/mui.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/mui.ts",
+        "sha256": "e1f250a23b0c86f4077d23bf48dbb8959ed8596f5937740c9f23ec88353914e9"
+      },
+      "src/typography/native-input-family-build.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/native-input-family-build.ts",
+        "sha256": "0e0957995f59025691ec990d36917b5b870b903645705009659b7ebbb1774079"
+      },
+      "src/typography/native-input-family.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/native-input-family.ts",
+        "sha256": "82f41d1858b6896fe15040b8effbae5b4c96b8e3f8609e529827e11dfff08a5b"
+      },
+      "src/typography/native-input-source.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/native-input-source.ts",
+        "sha256": "5d8f4315a52632aaba0fa3aef0f96bfe21257aa6f27339bb7706ba9cfd338d62"
+      },
+      "src/typography/native-inputs.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/native-inputs.ts",
+        "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+      },
+      "src/typography/paragraphs.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/paragraphs.ts",
+        "sha256": "c6e9f0674272527d5a89407ec67b83a1fdbda42b80b4396a0ffd822480a8ad61"
+      },
+      "src/typography/project-inspection.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/project-inspection.ts",
+        "sha256": "7a5484cbad02efe266c5f7bef9edae9ba12426c0944f9575192b246f938507b1"
+      },
+      "src/typography/prose-styles.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/prose-styles.ts",
+        "sha256": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0"
+      },
+      "src/typography/quantities.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/quantities.ts",
+        "sha256": "d274660fa028123ad190c9ed86cf2417baac7a3587aba3cf117ec2270d852ef8"
+      },
+      "src/typography/radix.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/radix.ts",
+        "sha256": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde"
+      },
+      "src/typography/reference-layout.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/reference-layout.ts",
+        "sha256": "b489afca01fecfbe38246f25b53ffad46f509b1d75ac525c5b426d026db6d250"
+      },
+      "src/typography/responsive-invariants.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/responsive-invariants.ts",
+        "sha256": "8f81daf8303eb9bfc2f7975d288c24a0957309be4f88c7d5f951ead4e845ec5f"
+      },
+      "src/typography/responsive.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/responsive.ts",
+        "sha256": "19fbe9d33dd0baa95e0c0927b3eb6e7b628dd810db025183eeecce051ffb91d1"
+      },
+      "src/typography/scope-styles.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/scope-styles.ts",
+        "sha256": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960"
+      },
+      "src/typography/shadcn.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/shadcn.ts",
+        "sha256": "9f866f2fdfeaa624ec3e6ee6fd46448d7c11b3c8048295152bc0a8ee79ee0f98"
+      },
+      "src/typography/stylesheet-groups.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/stylesheet-groups.ts",
+        "sha256": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e"
+      },
+      "src/typography/stylesheet.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/stylesheet.ts",
+        "sha256": "f995d28eabeab313e27b975968ccb5690c0e861ceae99ee1b062d69fdde2d963"
+      },
+      "src/typography/text-style.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/text-style.ts",
+        "sha256": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe"
+      },
+      "src/typography/theme-context.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/theme-context.ts",
+        "sha256": "b3e4dac7ad1518d0550615e84e9dc697747fb552b9eeb3b3ef6824c59b027560"
+      },
+      "src/typography/theme-inspection.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/theme-inspection.ts",
+        "sha256": "1eb1377e71e455fc037a3baa9ed29c1a9306b39bdb114c68c2b6e45e5e239b1f"
+      },
+      "src/typography/theme-measures.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/theme-measures.ts",
+        "sha256": "07eaa8227995634420109f24cb383f1b1582115116fa6ffd2982c059fa7da47c"
+      },
+      "src/typography/theme-style.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/theme-style.ts",
+        "sha256": "6a06ca713eb81e2d89c0063f0ac2844e6f64aa9b377154e060bb0e1efd2882fa"
+      },
+      "src/typography/typography.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/typography.ts",
+        "sha256": "a61c706a4963925852edbde0bd30ace4dc73894e04dbe5a55cce0c7055558346"
+      },
+      "src/typography/vertical-profile.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/vertical-profile.ts",
+        "sha256": "c28bf368079be2012e25d8f88454b8c013ff37981d3b21d0ccbce3d6b90f6548"
+      },
+      "src/typography/native-control-source.ts": {
+        "record": "sources/canonical-adopted-85fd/src/typography/native-control-source.ts",
+        "sha256": "a619b43babe4703d2863489de980a1a78d3dba37a576f265040c3fd76699ef42"
+      }
+    }
+  }
+}

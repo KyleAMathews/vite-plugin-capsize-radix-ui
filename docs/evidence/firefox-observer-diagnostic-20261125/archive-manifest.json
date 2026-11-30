@@ -1,0 +1,608 @@
+{
+  "schema": 1,
+  "recordScope": "Bounded local evidence, not a release or full OS/browser certification. Local append-only review ledgers are excluded; original full reviews are included.",
+  "archive": {
+    "file": "records.tar.gz",
+    "bytes": 383563,
+    "sha256": "0d6d6f446ee383a0895d45400d20267ac018cde6ea22b18ef273c0ddb4ebc775"
+  },
+  "files": [
+    {
+      "path": "frozen-study-check.json",
+      "bytes": 62,
+      "sha256": "f29b498dc7d46fe69c32c98551e5967ce22a5ae91a19e00c90cce7b91f111e58"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/1-auto-border-overlap-instrumented.json",
+      "bytes": 194254,
+      "sha256": "f1bed3fa0b462d18460dc57eab94b5762cf086b1ed77b3065ed629d421488614"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/1-auto-border-overlap-original.json",
+      "bytes": 3733,
+      "sha256": "d3aa27d9d588319a55ccb23d2f58d9eb905f0f400a4d49f6ad2104f866ce65bb"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/1-fixed-border-overlap-instrumented.json",
+      "bytes": 144646,
+      "sha256": "cac5e59575f0fd13508092008ca0d1487430bf8355ed8b58f059acc52d413db4"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/1-fixed-border-overlap-original.json",
+      "bytes": 3734,
+      "sha256": "2ad5ea7dd8ae86267dfb390ed028f4fc0a55b780f19ce102ec06f611062d0665"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/1-fixed-content-insets-overlap-instrumented.json",
+      "bytes": 146102,
+      "sha256": "96260c89811f5f1724b2dad4f883260ab988bf550dd7700e92d63760223c063e"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/1-fixed-content-insets-overlap-original.json",
+      "bytes": 3816,
+      "sha256": "414211fd98156080507eca3d8485d8b3d3e85b9ebd246d59c897bcd964e270b4"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/1-logical-important-overlap-instrumented.json",
+      "bytes": 503635,
+      "sha256": "6618179dca62771540514f8205be5b0222230924a2fa2060d71c095ed5c6434b"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/1-logical-important-overlap-original.json",
+      "bytes": 5029,
+      "sha256": "14e720c460b8cf930aab98cfa607bf78508dda2c89f47a014b2eb905a6547256"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/2-auto-border-overlap-instrumented.json",
+      "bytes": 194254,
+      "sha256": "53dbe0b099f3e506e666fba9d1c6153bfb9cfd2860c4c976a9b25d2d08b33d86"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/2-auto-border-overlap-original.json",
+      "bytes": 3746,
+      "sha256": "f50816fed606f28d8cf8f237f381159732e3d9b81b818333df10b57796354f43"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/2-fixed-border-overlap-instrumented.json",
+      "bytes": 144646,
+      "sha256": "a671d240854e89ceddee043e9f70a43254f4b295f44bef4c81c00a7150f82766"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/2-fixed-border-overlap-original.json",
+      "bytes": 3734,
+      "sha256": "b2d1cac293e9c5dea1ec85abe2527b8a63ac4de7b26d4cb94c82b1004e8c614c"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/2-fixed-content-insets-overlap-instrumented.json",
+      "bytes": 146102,
+      "sha256": "801c27d3deac559f931675f93a486a872bc50dcd401a57ce14d809b565fb2792"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/2-fixed-content-insets-overlap-original.json",
+      "bytes": 3816,
+      "sha256": "cc823125a2bd0f6be6f04f220fd0716a7693ca86f5040ff92ae64e6de56ec828"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/2-logical-important-overlap-instrumented.json",
+      "bytes": 503635,
+      "sha256": "f40a06498cd8367aa13719738af14fc2a10406a1c5bf42af60227d29469a9f2c"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/2-logical-important-overlap-original.json",
+      "bytes": 5029,
+      "sha256": "25cd1810c078c248aa8e280a99bbf047c545a98f0593e3f14255ddbffc070c90"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/3-auto-border-overlap-instrumented.json",
+      "bytes": 194254,
+      "sha256": "09c0b0b6c80952059e5631d003bd7b25a36b9890ba8c0824524a45ef22684a0f"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/3-auto-border-overlap-original.json",
+      "bytes": 3733,
+      "sha256": "7ed71205d883bef260ebdb96f50a47cef7de37a723c48389070536c1710350f9"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/3-fixed-border-overlap-instrumented.json",
+      "bytes": 144646,
+      "sha256": "117ca14e023efad8be70d0894587ecf2e7b4a68e6fd47a3f2e47ad4cb1af0ce5"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/3-fixed-border-overlap-original.json",
+      "bytes": 3734,
+      "sha256": "385be75e07a9d424b3638dbaa2360978002343b983f27284df273c2f86618119"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/3-fixed-content-insets-overlap-instrumented.json",
+      "bytes": 146102,
+      "sha256": "54a48056849faf357ae3d7472d7365d07f217d841c1b9daf159570601bc36c18"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/3-fixed-content-insets-overlap-original.json",
+      "bytes": 3817,
+      "sha256": "f6b3e0cc121beb7f7dc9b3f1021a01f65725bdedcaf070cab5f8c25ed08bb9bf"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/3-logical-important-overlap-instrumented.json",
+      "bytes": 503635,
+      "sha256": "e4aac40b691394ef8d7036fd5f4afd8adb9e6461542df30e59acf4619a7da31f"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/3-logical-important-overlap-original.json",
+      "bytes": 5029,
+      "sha256": "ef78b052778cfc67b6dce623ddc6c28cc535aa5c5764a35ee9b22377821cf2dd"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/4-auto-border-overlap-instrumented.json",
+      "bytes": 194254,
+      "sha256": "1d4a5e0299301fd4a28d4fd2f513b2544d781d42a38bf5f896860477199c596a"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/4-auto-border-overlap-original.json",
+      "bytes": 3733,
+      "sha256": "c4cb4556687748256ccff6c64b0f7ff992a9e6d1a9c9d168c776f43321ba3e1e"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/4-fixed-border-overlap-instrumented.json",
+      "bytes": 144646,
+      "sha256": "8c25a15f5a2a7cb685eda5db8c70947ab89399a0cc00cab5e08951955998afa8"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/4-fixed-border-overlap-original.json",
+      "bytes": 3734,
+      "sha256": "751d9acc8e4737c511fe27b0f19abc3e28f739c65b194f53678fa4b536d33bd2"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/4-fixed-content-insets-overlap-instrumented.json",
+      "bytes": 146102,
+      "sha256": "a9f754237db7d02a911c3b49ea592f7e7b06c0dd08fbe97e9db5c49c05e152c1"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/4-fixed-content-insets-overlap-original.json",
+      "bytes": 3816,
+      "sha256": "88681dec775629b2e13cfed1d3002b9c6b881a2d6ddfab26e8914fcee7a5fde4"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/4-logical-important-overlap-instrumented.json",
+      "bytes": 503635,
+      "sha256": "66d8521379a3ef70594c59bd02394f4a35197073673600d44799186a32159569"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/4-logical-important-overlap-original.json",
+      "bytes": 5029,
+      "sha256": "a64dd40719e74299dd38263eb9de4756de356767ad3bffbd264777d53a19ffcd"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/README.md",
+      "bytes": 8773,
+      "sha256": "c8bc7c5cfb362c57353ac5e30f6a9b9479999d23ee093611f9fe28f641eb3198"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/analysis.json",
+      "bytes": 1541131,
+      "sha256": "e245a6801720b1425ca2cdc997c9d688f645b19be2da383367670518b5e101a0"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/analysis.log",
+      "bytes": 99279,
+      "sha256": "108c630d603b03841c6b84cc1b7cbe87f9583f7806b1007eb0c12b3e49105987"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/analyze.cjs",
+      "bytes": 3357,
+      "sha256": "39c7f6c4fae330cf2e7b90c21a970fdbd572107c80a149a4b98c8ee9ff7f2b30"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/before/oracles/decorated-input-fixture.ts",
+      "bytes": 5879,
+      "sha256": "43d4ce3e6183fbbf8025aa2ee9519866caaa4dd7bf6f212888423b63716537e9"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/before/oracles/decorated-input.oracle.test.ts",
+      "bytes": 10258,
+      "sha256": "6c9a23c195c72a637ae06d9e99564dceab993634a8c5018f93b7d963ed2d73f2"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/before/oracles/input-frame-fixture.ts",
+      "bytes": 4389,
+      "sha256": "75a516eab41d1841fdf2f37708db5dc35f2d762a2fa238bc159d61fbbfee7f3b"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/before/oracles/input-frame.oracle.test.ts",
+      "bytes": 9335,
+      "sha256": "3ff6694b8d747671f3089acb66c9e4270c9fbdda4e0c3f210add8b1b0fdfd3b1"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/before/src/typography/native-inputs.ts",
+      "bytes": 15073,
+      "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/build-diagnostic.cjs",
+      "bytes": 5713,
+      "sha256": "496f98737ce03386355640bc29e33ee1c188a819c8950fe6ce9c53c16c65252f"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/build-manifest.json",
+      "bytes": 980,
+      "sha256": "ec06b07fea30fda2ab721b5c66f26932bd0da0c1c914a0d67bed82fc0dd5bb01"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/build.log",
+      "bytes": 980,
+      "sha256": "ec06b07fea30fda2ab721b5c66f26932bd0da0c1c914a0d67bed82fc0dd5bb01"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/cap21-records.json",
+      "bytes": 32653,
+      "sha256": "6738237fc60ec23e016cb3a0a9f8b7e4e6b3be62603718e17fd444cfb1e32165"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/decision-note.md",
+      "bytes": 3717,
+      "sha256": "6797cc1f725d0555dd268c8cad6a3a7d5eaa3c2904070818ce731f93a7a2fc92"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/decorated-input-delivery.js",
+      "bytes": 19487,
+      "sha256": "e07953dcb601f6475e498526ca1c9cc07cd970bc6d1b75521187482fa2304bbf"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/decorated-input-instrumented.js",
+      "bytes": 20233,
+      "sha256": "51c2d5c1220a8c02bbbc76556f0d4e8b6a29053983bbf6517680d5b43cde3d06"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/decorated-input-original.js",
+      "bytes": 19062,
+      "sha256": "0dc026f897589a8f1f4e647730eff6379691d685447399016be8667ed0935719"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-1-delivery.json",
+      "bytes": 87839,
+      "sha256": "86cb2026335573f32722ff9cd55535d95593181987c051018130720fa70f6b7a"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-10-delivery.json",
+      "bytes": 93891,
+      "sha256": "866cca98c8116809a477c157705d20c875a323fd4f70c78ad77cd819ac7a531d"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-11-delivery.json",
+      "bytes": 87840,
+      "sha256": "69fd98b0da7b7abb2d8aa42d7d2ace43c864fb9cabb74de356f8a3ff649e8102"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-12-delivery.json",
+      "bytes": 87840,
+      "sha256": "2c3a52c4ae8e1b9d2dfc3b9d3e9578f3033a080909079364e016c538eaddcd3f"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-12-original.json",
+      "bytes": 3464,
+      "sha256": "c56945b5cd1a8882cac3194800d582db593d2b6f28df8b92a7ea4a68e81546c7"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-2-delivery.json",
+      "bytes": 87839,
+      "sha256": "da648b154b08d72feb3d39f4059ed9fdff6946facf81d984d6506d8347220c75"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-3-delivery.json",
+      "bytes": 87839,
+      "sha256": "2f76c1afbda4eddc56949bbe602bf27f53b13603fd5296ca52cf39de7b0e63fd"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-3-original.json",
+      "bytes": 3450,
+      "sha256": "0fae728ed1a6d16902049592fa308c6ebbc23a82bd89e2489ced9996e3526671"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-4-delivery.json",
+      "bytes": 87839,
+      "sha256": "2b1f573e8b1b6539d480926ea1135c1fd5edb6639e399ed5067c9fc4de576714"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-5-delivery.json",
+      "bytes": 87839,
+      "sha256": "29a4ba01c33c1882f51b434c3b5f83a3cfe7083077e7ea2a4fc6a6c5f5069d6c"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-6-delivery.json",
+      "bytes": 87839,
+      "sha256": "9694471db79a4e0fbec1e2effd2ed2c8c1b988018ffab3a43b6e68d6892b2ccf"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-6-original.json",
+      "bytes": 3450,
+      "sha256": "128dafde1bd211ebb363b41db23b6acb72f9417649bc3805aef1cef071da2a80"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-7-delivery.json",
+      "bytes": 87839,
+      "sha256": "085385bf36cc4ea2fd026c8190a2d00a3ae8b3ff8d9021ef337b10a17a5c0583"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-8-delivery.json",
+      "bytes": 87839,
+      "sha256": "4fb1d7f81a585695b9604bec8b5ca0b3781c8f3e24418c9e2fd4fee98367c314"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-9-delivery.json",
+      "bytes": 87839,
+      "sha256": "8ed73ec950802dddad72361354166822988915c3936fd3c38cb40df98dbcb46c"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-9-original.json",
+      "bytes": 3450,
+      "sha256": "7108649344af26dd4568709c44bdde72c1a20e2da3256044dbf334f99fbd7e6c"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-instrument.js",
+      "bytes": 3350,
+      "sha256": "0f3112a34ed6557685bf1818bf1ec0e2662faca0a46950f3c1308168db887534"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery-manifest.json",
+      "bytes": 3447,
+      "sha256": "4dc119a38f6c41adc388d4de63eabc267351cc59aa0bbf2e60d6cc21aeedf323"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/delivery.log",
+      "bytes": 1890,
+      "sha256": "be98d7d9c4fcb17d9841e1688f6778af72ec1dc284b2891b8451fa7ee444a072"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/design.md",
+      "bytes": 3678,
+      "sha256": "acb3b4123b08fca558f17ac5e621555929488fadec0eeadd97da915f271970a0"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/input-frame-delivery.js",
+      "bytes": 18441,
+      "sha256": "67b3b141d32d45487958734a21843dd7833f695ee7b43c8dd8637ded0ee63471"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/input-frame-instrumented.js",
+      "bytes": 19187,
+      "sha256": "da32cfcbc72bbdda6926242997f10736f52befd02fd1c9867ffcf5e53d2c68b7"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/input-frame-original.js",
+      "bytes": 17562,
+      "sha256": "d48707ba23f0474a532d19ba7ed53a47f98eed76e98fae6ba84d5428f7bea381"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/passive-instrument.js",
+      "bytes": 5708,
+      "sha256": "7cad20415fcc692fcbf40b9e01dce59160645189fe0c6b0a9a1a4f927d648ee9"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/positive-controls.json",
+      "bytes": 23687,
+      "sha256": "84e6d6dbca67c0e5051f3dac65572e672c8391476a72f050875502e0734479be"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/receipt-stability.json",
+      "bytes": 49551,
+      "sha256": "4807805b3560ce61d56554eb67c8122b219682329110b4132b4febeb4c0592bc"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-1-delivery.json",
+      "bytes": 87839,
+      "sha256": "86cb2026335573f32722ff9cd55535d95593181987c051018130720fa70f6b7a"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-10-delivery.json",
+      "bytes": 87840,
+      "sha256": "404e9a20d4d8725ab554f05283672b36ef65ca43ac2fb77ca232e1ce9c062ce3"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-11-delivery.json",
+      "bytes": 87840,
+      "sha256": "69fd98b0da7b7abb2d8aa42d7d2ace43c864fb9cabb74de356f8a3ff649e8102"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-12-delivery.json",
+      "bytes": 88115,
+      "sha256": "b1b991e67686a01701b8b9147a77853520446dd087249d593db930d596eda4a0"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-12-original.json",
+      "bytes": 3464,
+      "sha256": "c56945b5cd1a8882cac3194800d582db593d2b6f28df8b92a7ea4a68e81546c7"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-2-delivery.json",
+      "bytes": 88114,
+      "sha256": "ea6f383768c1fb31eb2e3afa7416819cc5bc798d398acf96da3d3d17394da7b5"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-3-delivery.json",
+      "bytes": 88114,
+      "sha256": "43213351332bd68d7ce2a6055aea2436a24cb087b1a85628042b2599606320fa"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-3-original.json",
+      "bytes": 3450,
+      "sha256": "0fae728ed1a6d16902049592fa308c6ebbc23a82bd89e2489ced9996e3526671"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-4-delivery.json",
+      "bytes": 87948,
+      "sha256": "1fceb42e22e117b1ecffb280b6c0b46730fb8c49e8c596d551a8817fe1a246c8"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-5-delivery.json",
+      "bytes": 88114,
+      "sha256": "08cd06d9b08098b12ecf978efd32d0d35f415767cade79ef8a14051b8e62e54c"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-6-delivery.json",
+      "bytes": 88114,
+      "sha256": "1d0f246607dbab13ef6d1fdc502f7d796c1d8f368c71f61536a69d93853c9bdb"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-6-original.json",
+      "bytes": 3450,
+      "sha256": "128dafde1bd211ebb363b41db23b6acb72f9417649bc3805aef1cef071da2a80"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-7-delivery.json",
+      "bytes": 87839,
+      "sha256": "085385bf36cc4ea2fd026c8190a2d00a3ae8b3ff8d9021ef337b10a17a5c0583"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-8-delivery.json",
+      "bytes": 88114,
+      "sha256": "6ed983a58c194c048fe1c9d44d76666116a228f2dce2f26a89e734c7e7b30ced"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-9-delivery.json",
+      "bytes": 87948,
+      "sha256": "982e14439c5eba586b47a73a35e42ede29510e21e4b112403d91382c8dce67a6"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-9-original.json",
+      "bytes": 3450,
+      "sha256": "7108649344af26dd4568709c44bdde72c1a20e2da3256044dbf334f99fbd7e6c"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-instrument.js",
+      "bytes": 3608,
+      "sha256": "177c0333f2dbdff0350eafce9ce2b57786010ad573c6abcc9fe03959e812e5bd"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause-manifest.json",
+      "bytes": 3512,
+      "sha256": "414928eaebfa14520f763844465d981d608850b8633122dfcfb47529b64d6c6e"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/resize-cause.log",
+      "bytes": 1955,
+      "sha256": "d4e34a647eb30c27d3813b3c132a8dc3df418056fe995c89b55b3556c3b3918e"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/retained-trace-analysis.json",
+      "bytes": 43590,
+      "sha256": "2d15792e93e944cbe69e6258af239336228bdc7c0a55e4272a24636debb88947"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/retained-traces.cjs",
+      "bytes": 2894,
+      "sha256": "122cd3978de163f18180f5f4a439429a4d4acc5a5722d4da6cb2e59f988cad9e"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/retained-traces.log",
+      "bytes": 5549,
+      "sha256": "59026f0ff70426d90e00a9e7d5c9d1a42200b7d6b0a9345e87dd5c5c1ab1dbed"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/review-fallback-checks.json",
+      "bytes": 46181,
+      "sha256": "c575d0ab3d865afc6b31bd4af67da5c0f0998de322640b7bdca2cec4254abb1e"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/review-fallback-hashes.json",
+      "bytes": 11357,
+      "sha256": "d9c4815df50f7c8c03fb67b942d0f1644c3bf342a41e866a908c6c19d1688ad8"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/review-fallback-inspect.cjs",
+      "bytes": 6147,
+      "sha256": "a1870bafbf9215c214e03e319e50db4009c3988291e0059627b448acb48fd1b5"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/review-fallback.md",
+      "bytes": 11280,
+      "sha256": "0e3a3976bbd156247081eeb4a3b15fc1d15113ab246839f6804a216d0d91ab0d"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/run-delivery.cjs",
+      "bytes": 2621,
+      "sha256": "8ccf7e00011e7c3036807b30a352833b789eaa117ba17135821065dfd3a9176d"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/run-diagnostic.cjs",
+      "bytes": 5554,
+      "sha256": "efad55b6c31a2b64351398adac13e7fd4286f2f4dfd51b4c361737dd15bb4a5c"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/run-manifest.json",
+      "bytes": 9698,
+      "sha256": "c91eac1d888e3f7d00d2956edaffba72e1777f6fa047c1ce0c91a1efb221764e"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/run-resize-cause.cjs",
+      "bytes": 2633,
+      "sha256": "3dd2d5dc4e7fac2e2a34f83876e955c6b51418f006351d909394b61760d1c694"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/run.log",
+      "bytes": 7343,
+      "sha256": "26096ea90a2d4aab6428b9e958ac9c06a3d2437118ab658a31f2bda445891b32"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/source-freeze.json",
+      "bytes": 619,
+      "sha256": "bbf1933c0baa939187228ef66ef151c21611c8f67477ce19a1cffcfd1d181bca"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/source-preservation.json",
+      "bytes": 1211,
+      "sha256": "7d09387aaaf54a65b9202a8204f9f594439493c22b56ee948c69f0f3303cd0c7"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/summarize.cjs",
+      "bytes": 4682,
+      "sha256": "847e1ff91218e6dee62a90623d4026caa9d45726a21db3f9f28e0241bee3871f"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/summary.json",
+      "bytes": 605179,
+      "sha256": "da1f82d709276f652d9962c0b94f33f2879d8621426a33719ba2037df11ecf3b"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/summary.log",
+      "bytes": 2383,
+      "sha256": "d5f3e0917da81b1d7b5e9d1d46cfe87ce8e1a84569286b394bd1b5a31893ee78"
+    },
+    {
+      "path": "records/firefox-observer-diagnostic/theme.cjs",
+      "bytes": 56345,
+      "sha256": "a3854a7d1634d8de7dd0eb3670abc51cf68fee54dc38b714744aa4e8de0cb479"
+    },
+    {
+      "path": "reviewed-source/oracles/decorated-input-fixture.ts",
+      "bytes": 5879,
+      "sha256": "43d4ce3e6183fbbf8025aa2ee9519866caaa4dd7bf6f212888423b63716537e9"
+    },
+    {
+      "path": "reviewed-source/oracles/decorated-input.oracle.test.ts",
+      "bytes": 10258,
+      "sha256": "6c9a23c195c72a637ae06d9e99564dceab993634a8c5018f93b7d963ed2d73f2"
+    },
+    {
+      "path": "reviewed-source/oracles/input-frame-fixture.ts",
+      "bytes": 4389,
+      "sha256": "75a516eab41d1841fdf2f37708db5dc35f2d762a2fa238bc159d61fbbfee7f3b"
+    },
+    {
+      "path": "reviewed-source/oracles/input-frame.oracle.test.ts",
+      "bytes": 9335,
+      "sha256": "3ff6694b8d747671f3089acb66c9e4270c9fbdda4e0c3f210add8b1b0fdfd3b1"
+    },
+    {
+      "path": "reviewed-source/src/typography/native-inputs.ts",
+      "bytes": 15073,
+      "sha256": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50"
+    }
+  ],
+  "reviewedSourceSHA256": {
+    "src/typography/native-inputs.ts": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50",
+    "oracles/input-frame-fixture.ts": "75a516eab41d1841fdf2f37708db5dc35f2d762a2fa238bc159d61fbbfee7f3b",
+    "oracles/input-frame.oracle.test.ts": "3ff6694b8d747671f3089acb66c9e4270c9fbdda4e0c3f210add8b1b0fdfd3b1",
+    "oracles/decorated-input-fixture.ts": "43d4ce3e6183fbbf8025aa2ee9519866caaa4dd7bf6f212888423b63716537e9",
+    "oracles/decorated-input.oracle.test.ts": "6c9a23c195c72a637ae06d9e99564dceab993634a8c5018f93b7d963ed2d73f2"
+  }
+}

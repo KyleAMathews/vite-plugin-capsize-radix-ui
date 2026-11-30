@@ -1,0 +1,14 @@
+{
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "sourceState": "Reviewed uncommitted working tree",
+  "sha256": {
+    "src/typography/project-inspection.ts": "88716e721660ddc7536837a1380f70072d4fc467abbfec49279f2c4dabd5c467",
+    "mcp/src/schema.ts": "5c08ae2c7fd838d90e68a6ae46543d4c57a44574135fec0df63e8c8bd19ff191",
+    "mcp/src/server.ts": "a958d90bc31ef515b05de967d1eeca117685ee14904aab9f668f67b4461ec68d",
+    "oracles/project-inspection.oracle.test.ts": "fe67bcec153dbbb3b117e7d40b871dc953212c7c078643f637e222ac9333a708",
+    "oracles/mcp-server.oracle.test.ts": "bea48c42fd7698100d27e1fc98d79dee904c076354135598d90c8aaa59633748",
+    "oracles/mcp-source-schema.oracle.test.ts": "94728affc06ae26c37e65a8c021c5b174e15ae2f0050c54f7a92c820f283027a",
+    "oracles/input-source-project-inputs.ts": "ee50015cfc4aa361388b85bf528e324e4028f00b0745c44ba251b9ac4c57c518",
+    "oracles/mcp-server.tsconfig.json": "b99e8429e48680104a1688b3cc71d09dee19e09ac5cd7fb5882b6c63ddd625f6"
+  }
+}

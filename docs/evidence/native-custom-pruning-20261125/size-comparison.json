@@ -1,0 +1,226 @@
+[
+  {
+    "adapter": "radix",
+    "snapshots": 1,
+    "changed": false,
+    "metrics": {
+      "rawBytes": {
+        "before": 146228,
+        "after": 146228,
+        "saved": 0
+      },
+      "minifiedBytes": {
+        "before": 136219,
+        "after": 136219,
+        "saved": 0
+      },
+      "gzipBytes": {
+        "before": 11446,
+        "after": 11446,
+        "saved": 0
+      },
+      "brotliBytes": {
+        "before": 7018,
+        "after": 7018,
+        "saved": 0
+      }
+    },
+    "sha256": "6da514c72d2f8f4888aaed5e9ea0f177069b287846b064bcc3261d19f5fe6841"
+  },
+  {
+    "adapter": "base-ui",
+    "snapshots": 1,
+    "changed": false,
+    "metrics": {
+      "rawBytes": {
+        "before": 74893,
+        "after": 74893,
+        "saved": 0
+      },
+      "minifiedBytes": {
+        "before": 69699,
+        "after": 69699,
+        "saved": 0
+      },
+      "gzipBytes": {
+        "before": 6361,
+        "after": 6361,
+        "saved": 0
+      },
+      "brotliBytes": {
+        "before": 4541,
+        "after": 4541,
+        "saved": 0
+      }
+    },
+    "sha256": "19c125c821f01c1628411e68fa136d2da8d90059d6395e4eb4deb71741461dc3"
+  },
+  {
+    "adapter": "shadcn",
+    "snapshots": 1,
+    "changed": false,
+    "metrics": {
+      "rawBytes": {
+        "before": 168257,
+        "after": 168257,
+        "saved": 0
+      },
+      "minifiedBytes": {
+        "before": 158921,
+        "after": 158921,
+        "saved": 0
+      },
+      "gzipBytes": {
+        "before": 9488,
+        "after": 9488,
+        "saved": 0
+      },
+      "brotliBytes": {
+        "before": 5667,
+        "after": 5667,
+        "saved": 0
+      }
+    },
+    "sha256": "1582e8a912c6e355b4e90a62554dc345164d739151ca8672ad7779a208653458"
+  },
+  {
+    "adapter": "mui",
+    "snapshots": 1,
+    "changed": false,
+    "metrics": {
+      "rawBytes": {
+        "before": 973923,
+        "after": 973923,
+        "saved": 0
+      },
+      "minifiedBytes": {
+        "before": 944842,
+        "after": 944842,
+        "saved": 0
+      },
+      "gzipBytes": {
+        "before": 32712,
+        "after": 32712,
+        "saved": 0
+      },
+      "brotliBytes": {
+        "before": 14547,
+        "after": 14547,
+        "saved": 0
+      }
+    },
+    "sha256": "9c4b112e2a25d0dda146215819ad3e38a6a728fab8f3007e5615f4dd79360795"
+  },
+  {
+    "adapter": "radix",
+    "snapshots": 3,
+    "changed": false,
+    "metrics": {
+      "rawBytes": {
+        "before": 438188,
+        "after": 438188,
+        "saved": 0
+      },
+      "minifiedBytes": {
+        "before": 408139,
+        "after": 408139,
+        "saved": 0
+      },
+      "gzipBytes": {
+        "before": 33168,
+        "after": 33168,
+        "saved": 0
+      },
+      "brotliBytes": {
+        "before": 13947,
+        "after": 13947,
+        "saved": 0
+      }
+    },
+    "sha256": "110c632d0ce009b7b6702a331ec1ef296f73e0c92e9ca0d04f81da63a655835d"
+  },
+  {
+    "adapter": "base-ui",
+    "snapshots": 3,
+    "changed": false,
+    "metrics": {
+      "rawBytes": {
+        "before": 222925,
+        "after": 222925,
+        "saved": 0
+      },
+      "minifiedBytes": {
+        "before": 207647,
+        "after": 207647,
+        "saved": 0
+      },
+      "gzipBytes": {
+        "before": 17006,
+        "after": 17006,
+        "saved": 0
+      },
+      "brotliBytes": {
+        "before": 7397,
+        "after": 7397,
+        "saved": 0
+      }
+    },
+    "sha256": "7874ea9022bd8bccd9949762c615ae7d38881b4c2a12d4a869ed0882338bce8b"
+  },
+  {
+    "adapter": "shadcn",
+    "snapshots": 3,
+    "changed": false,
+    "metrics": {
+      "rawBytes": {
+        "before": 506468,
+        "after": 506468,
+        "saved": 0
+      },
+      "minifiedBytes": {
+        "before": 478446,
+        "after": 478446,
+        "saved": 0
+      },
+      "gzipBytes": {
+        "before": 27188,
+        "after": 27188,
+        "saved": 0
+      },
+      "brotliBytes": {
+        "before": 9941,
+        "after": 9941,
+        "saved": 0
+      }
+    },
+    "sha256": "00eefc6f8831f6d38b481b45d72dc00c733875c3431e76fbefbb39d7e693c4de"
+  },
+  {
+    "adapter": "mui",
+    "snapshots": 3,
+    "changed": true,
+    "metrics": {
+      "rawBytes": {
+        "before": 2263594,
+        "after": 1989472,
+        "saved": 274122
+      },
+      "minifiedBytes": {
+        "before": 2220295,
+        "after": 1946253,
+        "saved": 274042
+      },
+      "gzipBytes": {
+        "before": 101463,
+        "after": 89929,
+        "saved": 11534
+      },
+      "brotliBytes": {
+        "before": 22939,
+        "after": 22769,
+        "saved": 170
+      }
+    },
+    "sha256": "c3ef6a86b40c85370428815b7cadbb75ed45e56405db275f4578fb649a1d850a"
+  }
+]

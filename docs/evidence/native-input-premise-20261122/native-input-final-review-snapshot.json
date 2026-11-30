@@ -1,0 +1,44 @@
+{
+  "reviewedAt": "2026-11-23T06:05:22.155Z",
+  "repo": "/Users/kyle.mathews/programs/typography-next",
+  "sources": [
+    {
+      "path": "oracles/native-input.oracle.test.ts",
+      "sha256": "3d1d9d62d312b054f022a3877e0939ce0089bd310dbec99110960331e9f32a0c"
+    },
+    {
+      "path": "oracles/native-input-fixture.tsx",
+      "sha256": "162e87e77df9208e90c25216d157f20b8accf19df526d7c26e43a34151a8416d"
+    },
+    {
+      "path": "oracles/native-input-driver.ts",
+      "sha256": "f70ee46af03a34ab6e558951af78e3411e21ea0a917bf0e22899b07ac75238e6"
+    },
+    {
+      "path": "src/typography/control-layout.ts",
+      "sha256": "7b2895f781755aaef87351dae3ec820232ef708638db6c637e12dbde6f1c9d44"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "native-input-premise-firefox-owned-final/results.json",
+      "sha256": "4ab4f1a9ea2262857e0247d4bc8bcad24a470ece5587242c175a6f6bdc8008dc"
+    },
+    {
+      "path": "native-input-premise-firefox-owned-final/summary.md",
+      "sha256": "adcbfdc97d234ccc8c2399e7412e418d7e13fecd209ed28e5665d7031bff9b16"
+    },
+    {
+      "path": "native-input-premise-firefox-owned-final/test-output.log",
+      "sha256": "18379010f01f721f964615135cd84db6d915966c51c24d290645069c3d504764"
+    },
+    {
+      "path": "native-input-premise-chrome-owned/results.json",
+      "sha256": "8120aa7c0cd7e0aa484cb94e2a967ec3b6186020b7dd858e7e80be1427c073ff"
+    },
+    {
+      "path": "native-input-determinism-final-direct.json",
+      "sha256": "0546cae6e0c8a19dd42e97b1f2942c94c76b85ef46a6a074b9f50cab7f5710bc"
+    }
+  ]
+}

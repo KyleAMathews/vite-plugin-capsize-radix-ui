@@ -1,0 +1,47 @@
+{
+  "before": {
+    "counts": {
+      "unowned": 10,
+      "killed": 6,
+      "survived": 1
+    },
+    "baseline": [
+      {
+        "file": "oracles/scalar-inline-code.oracle.test.ts",
+        "ordinary": false,
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0
+      }
+    ],
+    "unionCounts": {
+      "unowned": 1,
+      "killed": 15,
+      "survived": 1
+    },
+    "additionalKills": []
+  },
+  "candidate": {
+    "counts": {
+      "killed": 24,
+      "survived": 24,
+      "unreached": 3,
+      "unowned": 11
+    },
+    "baseline": [
+      {
+        "file": "oracles/scalar-inline-code.oracle.test.ts",
+        "ordinary": false,
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0
+      }
+    ],
+    "unionCounts": {
+      "killed": 35,
+      "survived": 26,
+      "unowned": 1
+    },
+    "additionalKills": []
+  }
+}

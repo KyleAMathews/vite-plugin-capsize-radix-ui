@@ -1,0 +1,13 @@
+{
+  "kind": "formatting-only JavaScript compilation equivalence; CSS receiving separate",
+  "files": [
+    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/normalization-bundle/candidate-font-normalization.ts",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/font-normalization.ts"
+  ],
+  "sourceSha256": [
+    "2c207902461731cee08cbe6e366d90ee51b960ae5a9825b6abee77890db2bd33",
+    "a982ff23fd91bfe87156d5911c3d9983ed4bcd868f210ffce9e12860c6da9ef7"
+  ],
+  "compiledSha256": "3e0d41c20187f85337c6782a3665606af737a5d9cdea1829136209741e0252e9",
+  "same": true
+}

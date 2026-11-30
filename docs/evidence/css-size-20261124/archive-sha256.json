@@ -1,0 +1,82 @@
+[
+  {
+    "file": "README.md",
+    "sha256": "5111d7f3656f74fc1bd8474e516eebe5918fc4ce341f616cc8187603fceb1d09"
+  },
+  {
+    "file": "archive.json",
+    "sha256": "bb8c8c26e382124c0c62256cccaa976cb94f405189218dc689cb893bed4333c1"
+  },
+  {
+    "file": "base-ui-1.css.gz",
+    "sha256": "e24468d8182c9e792b50acf66424cd923fb708590194d9d420f5a9998379c63d"
+  },
+  {
+    "file": "base-ui-3.css.gz",
+    "sha256": "2136e89a1c8a0cebef730c037728be5817e73b777b4fd51d40bb77e20e1879b9"
+  },
+  {
+    "file": "mui-1-native-roles.css.gz",
+    "sha256": "7517dddb83d60daa6bf64b7550f9bec10948f1934990799be4644bb0cd05e323"
+  },
+  {
+    "file": "mui-1.css.gz",
+    "sha256": "3706251ef9c169515326c86db259a799936eede149580cc04b8e6a81270ca701"
+  },
+  {
+    "file": "mui-3-native-roles.css.gz",
+    "sha256": "27f580812182ec7139bd9ac7863a3bbab39a66c1a72a2a7d95cfe0402138a799"
+  },
+  {
+    "file": "mui-3.css.gz",
+    "sha256": "299ef7785c5b0f06ab2267d2945299b39132d91b8a9bb81e31556721c181020a"
+  },
+  {
+    "file": "mui-native.css.gz",
+    "sha256": "9b6257d24b8bc4ecd26d0296b4e35d200b8393881bb626b2205cf69d9d2c9e56"
+  },
+  {
+    "file": "post-oracle-repair-equivalence.json",
+    "sha256": "7827cf37a2bf1bb2e3ce5b94b25ff2ef9d0c007c4aa1171ee33d8358cfed4871"
+  },
+  {
+    "file": "radix-1.css.gz",
+    "sha256": "7ac756ba3a15136e5d9016bec5628830382c1d5ec6ad754b8972d4b8a5793129"
+  },
+  {
+    "file": "radix-3.css.gz",
+    "sha256": "31dcda82654706368b48669f892b3d1131754c187f058ef7a2821c2a59449b32"
+  },
+  {
+    "file": "results.json",
+    "sha256": "b965de3f3aa0189b7314a0b79279d8d8bb0d3e94e277e77315659ba1ede27422"
+  },
+  {
+    "file": "review-css-size-accounting.md",
+    "sha256": "3c93447b71a08d89b5cc2433cce3b4eedc280ab5a0f21f4e0ae95202f904e9fb"
+  },
+  {
+    "file": "review-css-size-final-receipt.json",
+    "sha256": "61ce5201e5417b0a4dcf511c13a12182dcb5206d7d561cf948ebdc44b7a8bdd1"
+  },
+  {
+    "file": "review-css-size-harness.md",
+    "sha256": "9504ca046f9562688070e98620f446f947c479de60b6c71bb496f96be682198f"
+  },
+  {
+    "file": "review-css-size-metadata-receipt.json",
+    "sha256": "9b00ff35fed8a16700f213e159ee85f2adcdc1ca6c93e5ed4c9eafc7539bf00a"
+  },
+  {
+    "file": "review-css-size-reviewed-verification.json",
+    "sha256": "ef837881c6312de9bc809c21d56c3197c69518a096759cc227ce7401837e450f"
+  },
+  {
+    "file": "shadcn-1.css.gz",
+    "sha256": "5c68692b47489ea2fc715c42e01f8ca4fd239650bf8c31def628a27640a59c10"
+  },
+  {
+    "file": "shadcn-3.css.gz",
+    "sha256": "9ed1680649c786d21f2b2ad53707bbbe40502a3af8ebc916f5bf8a09e7ba97d5"
+  }
+]

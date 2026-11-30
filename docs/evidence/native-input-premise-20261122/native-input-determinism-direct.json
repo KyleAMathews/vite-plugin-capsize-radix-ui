@@ -1,0 +1,142 @@
+{
+  "h": {
+    "font": "inter",
+    "base": 16,
+    "leading": 1.25,
+    "weight": 400,
+    "profile": "regular",
+    "override": 0,
+    "update": false
+  },
+  "cachedDifferences": [],
+  "uncachedDifferences": [
+    {
+      "path": "phases.0.editing.0.long.scroll",
+      "a": 369,
+      "b": 376
+    },
+    {
+      "path": "phases.0.editing.2.long.scroll",
+      "a": 663,
+      "b": 673
+    },
+    {
+      "path": "phases.0.editing.3.long.scroll",
+      "a": 709,
+      "b": 719
+    },
+    {
+      "path": "phases.0.loaded.0.family",
+      "a": "\"oracle-late-0\", monospace",
+      "b": "\"oracle-late-1\", monospace"
+    },
+    {
+      "path": "phases.0.loaded.1.family",
+      "a": "\"oracle-late-0\", monospace",
+      "b": "\"oracle-late-1\", monospace"
+    },
+    {
+      "path": "phases.0.loaded.2.family",
+      "a": "\"oracle-late-0\", monospace",
+      "b": "\"oracle-late-1\", monospace"
+    },
+    {
+      "path": "phases.0.loaded.3.family",
+      "a": "\"oracle-late-0\", monospace",
+      "b": "\"oracle-late-1\", monospace"
+    },
+    {
+      "path": "phases.0.loaded.4.family",
+      "a": "\"oracle-late-0\", monospace",
+      "b": "\"oracle-late-1\", monospace"
+    },
+    {
+      "path": "phases.0.loaded.5.family",
+      "a": "\"oracle-late-0\", monospace",
+      "b": "\"oracle-late-1\", monospace"
+    }
+  ],
+  "uncachedRepeatDifferences": [
+    {
+      "path": "phases.0.editing.5.long.scroll",
+      "a": 719,
+      "b": 709
+    },
+    {
+      "path": "phases.0.loaded.0.family",
+      "a": "\"oracle-late-1\", monospace",
+      "b": "\"oracle-late-2\", monospace"
+    },
+    {
+      "path": "phases.0.loaded.1.family",
+      "a": "\"oracle-late-1\", monospace",
+      "b": "\"oracle-late-2\", monospace"
+    },
+    {
+      "path": "phases.0.loaded.2.family",
+      "a": "\"oracle-late-1\", monospace",
+      "b": "\"oracle-late-2\", monospace"
+    },
+    {
+      "path": "phases.0.loaded.3.family",
+      "a": "\"oracle-late-1\", monospace",
+      "b": "\"oracle-late-2\", monospace"
+    },
+    {
+      "path": "phases.0.loaded.4.family",
+      "a": "\"oracle-late-1\", monospace",
+      "b": "\"oracle-late-2\", monospace"
+    },
+    {
+      "path": "phases.0.loaded.5.family",
+      "a": "\"oracle-late-1\", monospace",
+      "b": "\"oracle-late-2\", monospace"
+    }
+  ],
+  "families": [
+    [
+      [
+        "\"oracle-late-0\", monospace",
+        "\"oracle-late-0\", monospace",
+        "\"oracle-late-0\", monospace",
+        "\"oracle-late-0\", monospace",
+        "\"oracle-late-0\", monospace",
+        "\"oracle-late-0\", monospace"
+      ]
+    ],
+    [
+      [
+        "\"oracle-late-1\", monospace",
+        "\"oracle-late-1\", monospace",
+        "\"oracle-late-1\", monospace",
+        "\"oracle-late-1\", monospace",
+        "\"oracle-late-1\", monospace",
+        "\"oracle-late-1\", monospace"
+      ]
+    ],
+    [
+      [
+        "\"oracle-late-2\", monospace",
+        "\"oracle-late-2\", monospace",
+        "\"oracle-late-2\", monospace",
+        "\"oracle-late-2\", monospace",
+        "\"oracle-late-2\", monospace",
+        "\"oracle-late-2\", monospace"
+      ]
+    ]
+  ],
+  "ok": [
+    {
+      "ok": true,
+      "errors": []
+    },
+    {
+      "ok": true,
+      "errors": []
+    },
+    {
+      "ok": true,
+      "errors": []
+    }
+  ]
+}

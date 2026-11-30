@@ -1,0 +1,70 @@
+{
+  "scope": "Final shaping reach/receipt recheck; no new browser campaign. Full4file run precedes trace-only reach strengthening; selected20test receipt follows it. Utility-leading changes are a separate scope.",
+  "full": {
+    "success": true,
+    "numPassedTests": 1735,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "fullInputsStable": true,
+  "fullIdentityStable": true,
+  "fullHashCount": 392,
+  "fullBeforeAfterHashEquality": true,
+  "finalTargeted": {
+    "success": true,
+    "numPassedTests": 20,
+    "numFailedTests": 0,
+    "numPendingTests": 472
+  },
+  "deltaFromPreviousReview": [
+    "oracles/integration-controls.oracle.test.ts"
+  ],
+  "sourceHashes": {
+    "oracles/code-font-inputs.ts": "e68eb35912ce7bbe3e01b02cb85eb8334ece80ddf746d7e56d5a2b7c2bcfa38a",
+    "oracles/source-text-observation.ts": "809713f86fd2e59fec37c871a0eea21e847f117c746fd9b2c54b0921389b1b45",
+    "oracles/integration-controls.oracle.test.ts": "4f3da74177257e0fd93801d0004d6d7c36cb43354f439b49e9a2d3bb90ae8298",
+    "oracles/integration-control-geometry.ts": "4810ada4457fccb8e188b1890e2c1cd9b6047aa292a68630f3f4bd7d81f6c22c",
+    "oracles/apparent-size-model.ts": "c1ac98a90dc23da76b01982c1424e74c90baa3844d5471430708f8d7eb7587b0",
+    "src/typography/font-normalization.ts": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+    "src/typography/typography.ts": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+    "src/typography/mui.ts": "b11727b150444f335f4e34548ab1b3f5d1ae530afa71263511795cb7c66480d7",
+    "src/typography/radix.ts": "24d066328efdfd2f7b1ca0406c83ee33953fbf32252e6c0da8d897c22500ecde"
+  },
+  "trackedReachChallenges": [
+    {
+      "case": "source alone/empty trace",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "matching tracked resource",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "wrong resource",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "zero tracking",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "nonfinite tracking",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "default policy",
+      "actual": false,
+      "expected": false
+    }
+  ],
+  "receiptHashes": {
+    "shaping-full-browser-results.json": "9b87b3b132b1756be99f4b488ce56be81236b1cd8499363b85c25125f5d38838",
+    "shaping-full-browser-receipt.json": "ed1db6a053302dd3eed6c78fb841353d0274ee764755d07eb991566eba903544",
+    "shaping-repair/final-targeted-results.json": "35563c85a812e8c273d290afa29c51bd1bb4715ea7d0592cc1c4b753d4efacf0"
+  }
+}

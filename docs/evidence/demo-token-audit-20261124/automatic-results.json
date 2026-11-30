@@ -1,0 +1,108 @@
+{
+ "run": {
+  "id": "7cfff10bdb00",
+  "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 17 authored mutants, seed (none), pool threads; a partial run (--only or --sample)"
+ },
+ "options": {
+  "pkg": "/Users/kyle.mathews/programs/typography-next",
+  "envPrefix": "ORACLE",
+  "daemon": false,
+  "ordinary": false,
+  "contexts": 16,
+  "sources": [
+   "src/typography/prose-styles.ts"
+  ],
+  "out": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/demo-token-audit-20261124/automatic-gaps",
+  "only": [
+   "authored:table-missing-body-source",
+   "authored:plain-abbr-omitted",
+   "authored:wrapped-terminal-gap"
+  ],
+  "testTimeout": 15000,
+  "hangLimit": 10000,
+  "firstLimit": 60000,
+  "mutantLimit": 60000,
+  "pool": "threads",
+  "mutants": "/Users/kyle.mathews/programs/typography-next/oracles/mutants/demo-token-adoption",
+  "config": "oracles/demo-support.vitest.config.ts"
+ },
+ "provisional": false,
+ "baseline": [
+  {
+   "file": "oracles/demo-support.oracle.test.ts",
+   "ordinary": false,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 173
+  }
+ ],
+ "excluded": [],
+ "nondeterministic": [],
+ "mutantSeconds": 6.107,
+ "evidence": {
+  "reused": 0,
+  "computed": 5,
+  "cut": 0,
+  "idle": 0,
+  "spin": 0,
+  "rerun": 0,
+  "unchanged": 0,
+  "budget": 0
+ },
+ "results": [
+  {
+   "id": "authored:table-missing-body-source",
+   "authored": true,
+   "authoredId": "table-missing-body-source",
+   "source": "src/typography/prose-styles.ts",
+   "key": "src/typography/prose-styles.ts#authored:table-missing-body-source",
+   "operator": "authored",
+   "function": "createProseStyles",
+   "intent": "table missing body source",
+   "author": "Codex; adopted-law regression and review fault",
+   "original": "      ...bodyFontStyle,",
+   "replacement": "      /* removed body source packet */",
+   "line": 102,
+   "outcome": "survived",
+   "seconds": 5.035680665999998,
+   "changedTests": [],
+   "class": "not-observed"
+  },
+  {
+   "id": "authored:plain-abbr-omitted",
+   "authored": true,
+   "authoredId": "plain-abbr-omitted",
+   "source": "src/typography/prose-styles.ts",
+   "key": "src/typography/prose-styles.ts#authored:plain-abbr-omitted",
+   "operator": "authored",
+   "function": "createProseStyles",
+   "intent": "plain abbr omitted",
+   "author": "Codex; adopted-law regression and review fault",
+   "original": ":where(abbr, acronym)",
+   "replacement": ":where(abbr[title], acronym)",
+   "line": 116,
+   "outcome": "survived",
+   "seconds": 5.075791166000001,
+   "changedTests": [],
+   "class": "not-observed"
+  },
+  {
+   "id": "authored:wrapped-terminal-gap",
+   "authored": true,
+   "authoredId": "wrapped-terminal-gap",
+   "source": "src/typography/prose-styles.ts",
+   "key": "src/typography/prose-styles.ts#authored:wrapped-terminal-gap",
+   "operator": "authored",
+   "function": "createProseStyles",
+   "intent": "wrapped terminal gap",
+   "author": "Codex; adopted-law regression and review fault",
+   "original": ":where(blockquote, li, dd, figure) :last-child",
+   "replacement": ":where(blockquote, li, dd, figure) > :last-child",
+   "line": 79,
+   "outcome": "survived",
+   "seconds": 4.858486791999998,
+   "changedTests": [],
+   "class": "not-observed"
+  }
+ ]
+}

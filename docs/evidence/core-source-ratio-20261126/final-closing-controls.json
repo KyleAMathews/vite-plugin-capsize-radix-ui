@@ -1,0 +1,223 @@
+{
+  "scope": "Independent current-source/provenance/report/size/study audit; no browser, tests or canonical edits. Prior accepted D review remains the detailed math/mutation authority record.",
+  "promoted": [
+    {
+      "file": "src/typography/code-styles.ts",
+      "sha256": "0f0cfbc649598168d978a7f59885166e8d1a3263a5671ba549fcada75c9a5115"
+    },
+    {
+      "file": "oracles/code-rendering.oracle.test.ts",
+      "sha256": "664776d4c9f398cff90d686dfff71446b46e6021705e0972ac5920baa22cd8eb"
+    },
+    {
+      "file": "oracles/scalar-inline-code.oracle.test.ts",
+      "sha256": "27d70912e6d14fe621978819316239e21a4e213ce49aed72313e9e253ff33e13"
+    },
+    {
+      "file": "oracles/responsive-code.oracle.test.ts",
+      "sha256": "200d3840e9a74615c1571caef8ab4b57e533f23df969de5393b1e0813a188321"
+    }
+  ],
+  "candidateFilesByteIdenticalToCurrent": 1007,
+  "rebuiltDemoOutputs": [
+    {
+      "file": "prototype/dist/demo/assets/index-CBc_yKi-.js",
+      "candidateSha256": "5497fa11bb437c77e496fb33593f20678032ae69e6487cfd8491553d4d247387",
+      "currentSha256": null,
+      "reason": "generated demo rebuilt after promotion; not a receiving source/model/font input"
+    },
+    {
+      "file": "prototype/dist/demo/engine.js",
+      "candidateSha256": "2d26db6babe4c327204607302150617f03829ba98fb611c8c07361cad71de250",
+      "currentSha256": "42c2a6cd18001b5f8296bf1721417916ae25daa9c285f24db737154d17a020b7",
+      "reason": "generated demo rebuilt after promotion; not a receiving source/model/font input"
+    },
+    {
+      "file": "prototype/dist/demo/index.html",
+      "candidateSha256": "b5c5c348749ef521c21c908c261dee76b389f9603a57d88ce8a98b4aef46d2e5",
+      "currentSha256": "ff6d767110ba08d20ca531de154a057f97473fd1815cce551f69189ea2de6120",
+      "reason": "generated demo rebuilt after promotion; not a receiving source/model/font input"
+    }
+  ],
+  "candidateProductFiles": 41,
+  "candidateOracleFiles": 483,
+  "acceptedReviewSHA256": "b3cd3a7e283890a2143f313a13634e0821eddaecf8bea34d50fbea4dd846976c",
+  "pairedGateRecords": [
+    {
+      "gate": "code",
+      "passed": 626,
+      "pending": 0,
+      "resultSha256": "71eb4af033ecf7111c886d220d7dba738cb9e2dd46b1eb358e48eeef067324fe"
+    },
+    {
+      "gate": "source-tokens",
+      "passed": 18,
+      "pending": 0,
+      "resultSha256": "e08ed716acea46a85127e9e726d9084923f7d11d9c1ffa9889b6ba46e9c4c859"
+    },
+    {
+      "gate": "isolated-source",
+      "passed": 17,
+      "pending": 0,
+      "resultSha256": "a0097ac21c5f1c623b0b664e1b8fc29e13835ee5090da62fa65d6b0439a609f5"
+    },
+    {
+      "gate": "facade",
+      "passed": 52,
+      "pending": 144,
+      "resultSha256": "d0974debcbf09f0ce2066001fde27ab379c52b84d3fa669454762d37209a8033"
+    },
+    {
+      "gate": "scalar-inline-code",
+      "passed": 15,
+      "pending": 0,
+      "resultSha256": "60212951b505230f779e2b1536bd5426bef640f7892c8f137df21dabe5282308"
+    },
+    {
+      "gate": "responsive-code",
+      "passed": 38,
+      "pending": 0,
+      "resultSha256": "48c31d6fea6e0f299ed8b7ffb402a3aee61e73400f9dec84eecb30ab4b64bf19"
+    },
+    {
+      "gate": "neighbors",
+      "passed": 915,
+      "pending": 0,
+      "resultSha256": "e5cace892d0c65ad527cac4267baf71e6147f1625efbddc1fa8f5b7833106bfa"
+    }
+  ],
+  "pairedPassesPerArm": 1681,
+  "freshReports": [
+    {
+      "file": "receiving.json",
+      "passed": 140,
+      "pending": 144,
+      "matchesPairedIdentities": true
+    },
+    {
+      "file": "recipe-neighbors.json",
+      "passed": 275,
+      "pending": 0,
+      "matchesPairedIdentities": true
+    }
+  ],
+  "freshActualRoot": 415,
+  "reusedCandidateIdentities": 1266,
+  "packageEntryChecks": 35,
+  "allCommandStatusesExpected": true,
+  "css": [
+    {
+      "adapter": "radix",
+      "snapshots": 1,
+      "sha256": "fcaa772a2ce0153c6f9a81d6c7ecb421cc45f00b983efd477a7b750bfd306623",
+      "rawBefore": 107570,
+      "rawAfter": 103854,
+      "gzipBefore": 8051,
+      "gzipAfter": 7792,
+      "brotliBefore": 5768,
+      "brotliAfter": 5629,
+      "nativeRolesChanged": null
+    },
+    {
+      "adapter": "base-ui",
+      "snapshots": 1,
+      "sha256": "af5379c9ca3f4bb45eecb5ad248721b5e24942c83d3026299a81286d1bccba4d",
+      "rawBefore": 59653,
+      "rawAfter": 55919,
+      "gzipBefore": 5614,
+      "gzipAfter": 5182,
+      "brotliBefore": 4239,
+      "brotliAfter": 4163,
+      "nativeRolesChanged": null
+    },
+    {
+      "adapter": "shadcn",
+      "snapshots": 1,
+      "sha256": "5f801856946fee1da3b670153d0d05aba482de6bb2be43587ffbaaa21795611c",
+      "rawBefore": 153017,
+      "rawAfter": 149283,
+      "gzipBefore": 8728,
+      "gzipAfter": 8290,
+      "brotliBefore": 5389,
+      "brotliAfter": 5314,
+      "nativeRolesChanged": null
+    },
+    {
+      "adapter": "mui",
+      "snapshots": 1,
+      "sha256": "af7cda2351e742e74398692cd6b891e64b5d189e37f89272534f3f76fecff5dc",
+      "rawBefore": 958683,
+      "rawAfter": 955037,
+      "gzipBefore": 32051,
+      "gzipAfter": 31373,
+      "brotliBefore": 14531,
+      "brotliAfter": 14535,
+      "nativeRolesChanged": true
+    },
+    {
+      "adapter": "radix",
+      "snapshots": 3,
+      "sha256": "371bd45778144c64afa5dd97af22e1fd0646e5ebdeecaa6795c985673ec7b303",
+      "rawBefore": 229267,
+      "rawAfter": 201793,
+      "gzipBefore": 17897,
+      "gzipAfter": 16421,
+      "brotliBefore": 9646,
+      "brotliAfter": 9125,
+      "nativeRolesChanged": null
+    },
+    {
+      "adapter": "base-ui",
+      "snapshots": 3,
+      "sha256": "6c6b1c86fd96b6bec9951c3cd57d047ec54576837140ec1d3bbe4765f94cd4b8",
+      "rawBefore": 123135,
+      "rawAfter": 109108,
+      "gzipBefore": 10013,
+      "gzipAfter": 9031,
+      "brotliBefore": 6251,
+      "brotliAfter": 6059,
+      "nativeRolesChanged": null
+    },
+    {
+      "adapter": "shadcn",
+      "snapshots": 3,
+      "sha256": "4d1cabf887580133b1559f5c8c59c2176d2211cf6925d7f2ee6882072b8952f5",
+      "rawBefore": 461338,
+      "rawAfter": 450047,
+      "gzipBefore": 24782,
+      "gzipAfter": 23444,
+      "brotliBefore": 8752,
+      "brotliAfter": 8479,
+      "nativeRolesChanged": null
+    },
+    {
+      "adapter": "mui",
+      "snapshots": 3,
+      "sha256": "8536437fce1c1fe8cd7018f44a10ae4677605eeb62b8e40db64f912789922d0f",
+      "rawBefore": 1889682,
+      "rawAfter": 1875654,
+      "gzipBefore": 83293,
+      "gzipAfter": 78776,
+      "brotliBefore": 22357,
+      "brotliAfter": 21722,
+      "nativeRolesChanged": true
+    }
+  ],
+  "frozenStudyFiles": 63,
+  "open": {
+    "candidateKilled": 27,
+    "candidateOpen": 28,
+    "originalQuotientFrameworkOpen": 7,
+    "numericalGuardReceivingOpen": 20,
+    "sharedM17": 1,
+    "untouchedFunctionSitesUnexecuted": 82,
+    "help008SHA256": "9153d570a09899234cddca534c849db91a3333bf0005ee1c2fed23d877191817"
+  },
+  "compatibility": {
+    "generatedFixtures": 23,
+    "findings": 1206,
+    "status": "RED; no browser floor raised"
+  },
+  "priorSixActualSourceFaults": 6,
+  "limits": "Fresh415duplicate a subset of1681; they are not415extra distinct preservation checks. Other1266are explicit candidate evidence reuse after full source/font/dependency binding, not fresh root executions. All28framework entries and82unexecuted sites stay open; no zero-gap/compatibility certificate."
+}

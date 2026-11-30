@@ -1,0 +1,7 @@
+{
+  "src/typography/static-font-asset.ts": "ae5c601c98ba6b2bbd4491d78b4b15fd264e857ac7710bba769944659504138c",
+  "oracles/static-font-asset-structure.oracle.test.ts": "55eee56d84da038268efce4483aa4880104bc3a8429fcdf6edbe1fbcb25c98e8",
+  "oracles/static-font-asset-structure-model.ts": "8e5fe5d7cb413b4708c538a200700b2b1612e9c935e9dc8b9079b7ba67bc3936",
+  "oracles/static-font-asset-structure.vitest.config.ts": "534cada200973bca9f533e8dee9134a79cd040d5140985f352dfe28050a60b12",
+  "oracles/mutants/static-font-empty-table/faults.json": "f46dd607b32f803f2df1f41c4ce3372714e8563db114e54770524f6457b8b795"
+}

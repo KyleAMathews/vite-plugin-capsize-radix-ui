@@ -1,0 +1,337 @@
+{
+  "archiveBytes": 1972337,
+  "archiveSHA256": "e9fc469300fe044f7e2fd3ffc1b587a19295904dc470ed89f57ebcbd8fc2ec23",
+  "archiveMatchesManifest": true,
+  "manifestFiles": 300,
+  "tarMembers": 300,
+  "archiveFiles": 300,
+  "duplicateManifestPaths": false,
+  "duplicateOrNonfileTarMembers": false,
+  "unsafeMembers": [],
+  "memberHashOrSizeMismatches": [],
+  "extraMembers": [],
+  "localSourceDifferences": [],
+  "ledgerMembers": [],
+  "embeddedFontOrDependencyMembers": [],
+  "fontSignatureMembers": [],
+  "embeddedFontDataURLs": [],
+  "privateFeedbackStudyFilenameHits": [],
+  "sourceArchiveMembers": [],
+  "credentialPatternHits": {
+    "github-token": [],
+    "github-pat": [],
+    "private-key": [],
+    "aws-access": []
+  },
+  "finalCanonicalSourceChecks": [
+    {
+      "file": "oracles/integration-fixture.tsx",
+      "expected": "790d2c17e013bfb306f9e331bd03c6bf67f91b3f736dfe528635408db336ce2d",
+      "actual": "790d2c17e013bfb306f9e331bd03c6bf67f91b3f736dfe528635408db336ce2d",
+      "matches": true
+    },
+    {
+      "file": "oracles/source-text-observation.ts",
+      "expected": "4b1a1118c72e202257008053bf399df30a40f0241b14b370106045c8fefd412e",
+      "actual": "4b1a1118c72e202257008053bf399df30a40f0241b14b370106045c8fefd412e",
+      "matches": true
+    },
+    {
+      "file": "oracles/measurement-probes.ts",
+      "expected": "4f6be8f325750ad7f320fd719636ef50598ce7ff1c106b122c0b38feddd3f34c",
+      "actual": "4f6be8f325750ad7f320fd719636ef50598ce7ff1c106b122c0b38feddd3f34c",
+      "matches": true
+    },
+    {
+      "file": "oracles/integration-fixture-resources.oracle.test.ts",
+      "expected": "d5109d080169a7180f00a6ed338d6f2a8417e2cb9e4231710a9c0d00e8ec9b21",
+      "actual": "d5109d080169a7180f00a6ed338d6f2a8417e2cb9e4231710a9c0d00e8ec9b21",
+      "matches": true
+    },
+    {
+      "file": "oracles/integration-prose-fixture.tsx",
+      "expected": "eaaea187527541ee0899656a1a50e28d5d4ac3fce60444251c420176e635fe6e",
+      "actual": "eaaea187527541ee0899656a1a50e28d5d4ac3fce60444251c420176e635fe6e",
+      "matches": true
+    },
+    {
+      "file": "oracles/integration-prose-driver.ts",
+      "expected": "3a434bef21bed4f0f5a6fa8266cdd2f6c9ae844d2124562767280bfa1fd66c4b",
+      "actual": "3a434bef21bed4f0f5a6fa8266cdd2f6c9ae844d2124562767280bfa1fd66c4b",
+      "matches": true
+    },
+    {
+      "file": "oracles/integration-prose-plan.ts",
+      "expected": "64f247045176547656d0172c13a12b38de560b1ed1d119a5db12823aaca8d338",
+      "actual": "64f247045176547656d0172c13a12b38de560b1ed1d119a5db12823aaca8d338",
+      "matches": true
+    },
+    {
+      "file": "oracles/integration-prose.oracle.test.ts",
+      "expected": "c2b57af48faa68febed01b8763c66f4e201c87176cf35f1292fe3ad6d8f7daa1",
+      "actual": "c2b57af48faa68febed01b8763c66f4e201c87176cf35f1292fe3ad6d8f7daa1",
+      "matches": true
+    }
+  ],
+  "snapshotBoundaries": [
+    {
+      "boundary": "linux-current",
+      "listedFiles": 706,
+      "declaredFiles": 706,
+      "fontFaces": 102,
+      "archiveSHA256": "6fa94e8ac2530785ce3b7d9d7e474168608b80c34fb1b2f9e927b6e09aa333a0",
+      "manifestSHA256": "d262906560d82b6f09aba218e8c4c75900172da7b2116524651f8b6e861eb84f",
+      "matchesPreparation": true
+    },
+    {
+      "boundary": "linux-repaired",
+      "listedFiles": 707,
+      "declaredFiles": 707,
+      "fontFaces": 102,
+      "archiveSHA256": "7839f76196ac30e02b271539487cb6ed52a925e6136d98b3f896b190d4afbbe4",
+      "manifestSHA256": "62778d08b63513224f1e9f656decac75468af7eec7c4b7a37d405bb621172e70",
+      "matchesPreparation": true
+    },
+    {
+      "boundary": "final-source-transport",
+      "listedFiles": 707,
+      "declaredFiles": 707,
+      "fontFaces": 102,
+      "archiveSHA256": "7e04c856b1371cd3a21ab46f6d811a2635ecfbe3033059c34f020b6e74807001",
+      "manifestSHA256": "51e9fbc0e79d1edb4fb8a0d47af2641cfc100142ca90562de749c6c5e442e74c",
+      "matchesPreparation": true
+    }
+  ],
+  "snapshotSourceDeltas": [
+    {
+      "from": "linux-current",
+      "to": "linux-repaired",
+      "changed": [
+        "oracles/source-text-observation.ts",
+        "oracles/integration-fixture.tsx",
+        "oracles/measurement-probes.ts"
+      ]
+    },
+    {
+      "from": "linux-repaired",
+      "to": "final-source-transport",
+      "changed": [
+        "oracles/integration-prose.oracle.test.ts",
+        "oracles/integration-fixture-resources.oracle.test.ts",
+        "oracles/integration-prose-plan.ts",
+        "oracles/integration-prose-fixture.tsx",
+        "oracles/integration-prose-driver.ts"
+      ]
+    }
+  ],
+  "linuxSelectedSpacing": {
+    "contexts": 2,
+    "selectedPassed": 177,
+    "failed": 0,
+    "uncreditedSkipped": 1883,
+    "provisional": false,
+    "nondeterministic": [],
+    "faults": [
+      {
+        "id": "authored:portable-spacing-freeze",
+        "outcome": "killed",
+        "laws": [
+          "native spacing"
+        ]
+      }
+    ],
+    "originalProvisional": true,
+    "originalFaultOutcomes": [
+      "blocked"
+    ]
+  },
+  "macWholeFileCoverage": {
+    "total": 2281,
+    "unique": 2281,
+    "inventory": 2281,
+    "notASingleFullSuiteRun": true,
+    "selections": [
+      {
+        "file": "integration.oracle.test.ts",
+        "report": "review-mac-receiving-failed-suite.json",
+        "reportHashMatches": true,
+        "wholeFilePassed": true,
+        "assertions": 1085,
+        "uniqueNames": 1085,
+        "exactInventory": true,
+        "coverageNamesMatch": true,
+        "globalReportSuccess": false
+      },
+      {
+        "file": "integration-controls.oracle.test.ts",
+        "report": "review-mac-receiving-failed-suite.json",
+        "reportHashMatches": true,
+        "wholeFilePassed": true,
+        "assertions": 492,
+        "uniqueNames": 492,
+        "exactInventory": true,
+        "coverageNamesMatch": true,
+        "globalReportSuccess": false
+      },
+      {
+        "file": "integration-composition.oracle.test.ts",
+        "report": "review-mac-receiving-failed-suite.json",
+        "reportHashMatches": true,
+        "wholeFilePassed": true,
+        "assertions": 130,
+        "uniqueNames": 130,
+        "exactInventory": true,
+        "coverageNamesMatch": true,
+        "globalReportSuccess": false
+      },
+      {
+        "file": "integration-config.oracle.test.ts",
+        "report": "review-mac-receiving-failed-suite.json",
+        "reportHashMatches": true,
+        "wholeFilePassed": true,
+        "assertions": 63,
+        "uniqueNames": 63,
+        "exactInventory": true,
+        "coverageNamesMatch": true,
+        "globalReportSuccess": false
+      },
+      {
+        "file": "integration-fixture-resources.oracle.test.ts",
+        "report": "resource-green.json",
+        "reportHashMatches": true,
+        "wholeFilePassed": true,
+        "assertions": 16,
+        "uniqueNames": 16,
+        "exactInventory": true,
+        "coverageNamesMatch": true,
+        "globalReportSuccess": true
+      },
+      {
+        "file": "integration-focus.oracle.test.ts",
+        "report": "mac-remaining.json",
+        "reportHashMatches": true,
+        "wholeFilePassed": true,
+        "assertions": 75,
+        "uniqueNames": 75,
+        "exactInventory": true,
+        "coverageNamesMatch": true,
+        "globalReportSuccess": false
+      },
+      {
+        "file": "integration-prose.oracle.test.ts",
+        "report": "mac-prose-physical-final.json",
+        "reportHashMatches": true,
+        "wholeFilePassed": true,
+        "assertions": 392,
+        "uniqueNames": 392,
+        "exactInventory": true,
+        "coverageNamesMatch": true,
+        "globalReportSuccess": true
+      },
+      {
+        "file": "integration-spacing.oracle.test.ts",
+        "report": "mac-prose-physical-final.json",
+        "reportHashMatches": true,
+        "wholeFilePassed": true,
+        "assertions": 28,
+        "uniqueNames": 28,
+        "exactInventory": true,
+        "coverageNamesMatch": true,
+        "globalReportSuccess": true
+      }
+    ]
+  },
+  "separateUtilityNeighbor": {
+    "numTotalTests": 666,
+    "numPassedTests": 666,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "success": true
+  },
+  "retainedFailureAndReviewFiles": [
+    "linux-current/mac-failed-full-exit.json",
+    "linux-current/mac-original-interruption.json",
+    "linux-current/mac-progress-interruption.json",
+    "linux-current/prose-ordinary-ex-floor/review-ordinary-floor-checks.cjs",
+    "linux-current/prose-ordinary-ex-floor/review-ordinary-floor-checks.json",
+    "linux-current/prose-ordinary-ex-floor/review-ordinary-floor-checks.log",
+    "linux-current/prose-ordinary-ex-floor/review-ordinary-floor-sha256.json",
+    "linux-current/prose-ordinary-ex-floor/review-ordinary-floor.md",
+    "linux-current/prose-physical-provider/review-provider-physical-checks.cjs",
+    "linux-current/prose-physical-provider/review-provider-physical-checks.json",
+    "linux-current/prose-physical-provider/review-provider-physical-record.json",
+    "linux-current/prose-physical-provider/review-provider-physical.md",
+    "linux-current/prose-premise-original-receipt.json",
+    "linux-current/prose-premise-original.json",
+    "linux-current/resource-red-trace.jsonl",
+    "linux-current/resource-red.config.mjs",
+    "linux-current/resource-red.json",
+    "linux-current/review-combined-inventory-resource-checkpoint.json",
+    "linux-current/review-combined-prose-followup-failure.json",
+    "linux-current/review-combined-prose-followup-failure.log",
+    "linux-current/review-combined-prose-premise-checkpoint.json",
+    "linux-current/review-combined-remaining-failure.json",
+    "linux-current/review-combined-remaining-failure.log",
+    "linux-current/review-combined-resource-checkpoint.json",
+    "linux-current/review-linux-current-checks.cjs",
+    "linux-current/review-linux-current-checks.json",
+    "linux-current/review-linux-current-initial-sha256.json",
+    "linux-current/review-linux-current-sha256.json",
+    "linux-current/review-linux-current.md",
+    "linux-current/review-linux-diagnostic-checks.cjs",
+    "linux-current/review-linux-diagnostic-checks.json",
+    "linux-current/review-linux-diagnostic-sha256.json",
+    "linux-current/review-linux-diagnostic.md",
+    "linux-current/review-mac-combined-coverage-checks.cjs",
+    "linux-current/review-mac-combined-coverage-checks.json",
+    "linux-current/review-mac-combined-coverage-sha256.json",
+    "linux-current/review-mac-combined-coverage.md",
+    "linux-current/review-mac-combined-prose-checks.cjs",
+    "linux-current/review-mac-combined-prose-checks.json",
+    "linux-current/review-mac-combined-prose-sha256.json",
+    "linux-current/review-mac-final-coverage-checks.cjs",
+    "linux-current/review-mac-final-coverage-checks.json",
+    "linux-current/review-mac-final-coverage-sha256.json",
+    "linux-current/review-mac-receiving-checks.cjs",
+    "linux-current/review-mac-receiving-checks.json",
+    "linux-current/review-mac-receiving-failed-suite.json",
+    "linux-current/review-mac-receiving-failed-suite.log",
+    "linux-current/review-mac-receiving-initial-sha256.json",
+    "linux-current/review-mac-receiving-sha256.json",
+    "linux-current/review-mac-receiving.md",
+    "linux-current/review-prose-premise-checks.cjs",
+    "linux-current/review-prose-premise-checks.json",
+    "linux-current/review-prose-premise-record.json",
+    "linux-current/review-prose-premise.md",
+    "linux-current/review-resource-model-checks.cjs",
+    "linux-current/review-resource-model-checks.json",
+    "linux-current/review-resource-model-checks.log",
+    "linux-current/review-resource-model-sha256.json",
+    "linux-current/review-resource-model.md",
+    "linux-current/review-scoped-parity-checks.cjs",
+    "linux-current/review-scoped-parity-checks.json",
+    "linux-current/review-scoped-parity-checks.log",
+    "linux-current/review-scoped-probes-checks.cjs",
+    "linux-current/review-scoped-probes-checks.json",
+    "linux-current/review-scoped-probes-checks.log",
+    "linux-current/review-scoped-probes.md",
+    "linux-current/review-scoped-probes.sha256",
+    "linux-current/review-utility-final-checks.cjs",
+    "linux-current/review-utility-final-checks.json",
+    "linux-current/review-utility-final.md",
+    "linux-repaired/review-linux-repaired-checks.cjs",
+    "linux-repaired/review-linux-repaired-checks.json",
+    "linux-repaired/review-linux-repaired-sha256.json",
+    "linux-repaired/review-linux-repaired.md",
+    "final-source-transport/review-final-transport-checks.cjs",
+    "final-source-transport/review-final-transport-checks.json"
+  ],
+  "directCollectorParity": {
+    "originalRows": 25,
+    "candidateRows": 25,
+    "historiesAndResultsExactlyEqual": true,
+    "inputAndOutputLeaves": 168235,
+    "originalElapsedMs": 284852,
+    "candidateElapsedMs": 28466
+  }
+}

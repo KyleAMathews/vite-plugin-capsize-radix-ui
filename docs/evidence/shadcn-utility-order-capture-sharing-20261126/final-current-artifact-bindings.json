@@ -1,0 +1,677 @@
+{
+  "before-lint-fix/utility-final.vitest.config.mjs": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/before-lint-fix/utility-final.vitest.config.mjs",
+    "sha256": "2d665fc71b03f9836d6ca595b2fd363502d4a321c863fd15007a82019d1eda84",
+    "bytes": 275,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/before-lint-fix/utility-final.vitest.config.mjs",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "before-lint-fix/utility-leading.vitest.config.mjs": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/before-lint-fix/utility-leading.vitest.config.mjs",
+    "sha256": "eec8bddd679c001f81095e88a52810d757efbbbd8cdf7fc404afa7eb269bb870",
+    "bytes": 207,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/before-lint-fix/utility-leading.vitest.config.mjs",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "before-source/oracles/reference-all.vitest.config.ts": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/before-source/oracles/reference-all.vitest.config.ts",
+    "sha256": "5d152ff1e70e230eea4c2d08b629266820bb3a407d3c1ca0912794cfe81f9274",
+    "bytes": 651,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/before-source/oracles/reference-all.vitest.config.ts",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "before-source/src/typography/shadcn.ts": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/before-source/src/typography/shadcn.ts",
+    "sha256": "8f3f58c7cb1180ad435c4ce163687c2825b629e0d65666b982c9c5be1907c819",
+    "bytes": 6591,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/before-source/src/typography/shadcn.ts",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "canonical-receiving.json": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/canonical-receiving.json",
+    "sha256": "43c06d9b4e7d474b85b410fe775ac5d52118379637c08567f4da4e8f3086e059",
+    "bytes": 14645,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/canonical-receiving.json",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "canonical-receiving.log": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/canonical-receiving.log",
+    "sha256": "f7b031730b38c4466e22f91f79c982ed70c52c91f5693f92f0626e51c71961ae",
+    "bytes": 6302,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/canonical-receiving.log",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "closing-review/closing-audit.json": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/closing-review/closing-audit.json",
+    "sha256": "49669c15c9621d543cedae881c19901d96ad13153470ead42417b62b8e0ffba0",
+    "bytes": 5713,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/closing-review/closing-audit.json",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "closing-review/closing-audit.py": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/closing-review/closing-audit.py",
+    "sha256": "d6ca951790433514ce05fbb60d77835dc10afa1d03a5e78cf3d3afbefa730be3",
+    "bytes": 7615,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/closing-review/closing-audit.py",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "closing-review/closing-review.md": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/closing-review/closing-review.md",
+    "sha256": "de99069932b7ce448731c763dbc24efc5befd33bfd92e5dd6f17ddce2812cf2a",
+    "bytes": 8607,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/closing-review/closing-review.md",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "closing-review/source-input-audit.cjs": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/closing-review/source-input-audit.cjs",
+    "sha256": "1486030bb5aa3199f5a72fdad524bc367380e59d07190bb463d2967c8b615c5f",
+    "bytes": 7082,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/closing-review/source-input-audit.cjs",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "closing-review/source-input-audit.json": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/closing-review/source-input-audit.json",
+    "sha256": "d113a687052c5ad8d8b63783482ca0546ab23d8e1a63ca0e8d70a9835ba60150",
+    "bytes": 14531,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/closing-review/source-input-audit.json",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/base-ui-default.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/base-ui-default.css",
+    "sha256": "c37334e9a36abc9eeeea25c857faa5bf3e502a47285bc1184f9c282feae19e01",
+    "bytes": 49831,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/base-ui-default.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/base-ui-extended.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/base-ui-extended.css",
+    "sha256": "23ae2f6ca6132d5fdee429524a0a607b82928bd16082f3c34c6ee3ae5dbdb414",
+    "bytes": 46886,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/base-ui-extended.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/base-ui-fractional-compact.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/base-ui-fractional-compact.css",
+    "sha256": "4f7e8768a6d4a03cf9c4d18280a1183b6666cd7906be1a8ea72e91c166bcae85",
+    "bytes": 50912,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/base-ui-fractional-compact.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/base-ui-measured-normal.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/base-ui-measured-normal.css",
+    "sha256": "02bba755f362851e5ef25984781b01b7cd56f62b7581466bd6f0083043df1424",
+    "bytes": 55623,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/base-ui-measured-normal.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/core-default.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/core-default.css",
+    "sha256": "f328825f63fb7b7bc13e0281e734373770b6d981aa8a879c3a1d408124ae5c81",
+    "bytes": 48699,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/core-default.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/core-extended.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/core-extended.css",
+    "sha256": "0312df97d78dbda3da62d4162e77e530988301c862513604dab9c9dfed6a0d7a",
+    "bytes": 45749,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/core-extended.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/core-fractional-compact.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/core-fractional-compact.css",
+    "sha256": "1d1b4b3c766603eb4a6d050906a27739b3b34b916ebd729e1d93136783e89464",
+    "bytes": 49748,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/core-fractional-compact.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/core-measured-normal.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/core-measured-normal.css",
+    "sha256": "a06b638bd14d10aee47dbd4756326c697d67ee98b0cdf09d19e1cc963aa36e08",
+    "bytes": 54462,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/core-measured-normal.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/core-source-metrics.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/core-source-metrics.css",
+    "sha256": "5152fed5c0188750022bf84a5e4d752794c256201a88d410f2bea4655b3cc75f",
+    "bytes": 26852,
+    "status": "excluded unchanged font-bearing bytes",
+    "member": null,
+    "exclusionReason": "Serialized font-byte/base64 payload excluded unchanged; never silently replaced.",
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/core-source.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/core-source.css",
+    "sha256": "6e17c395649125a699194f0ffd63a8d3f2becaf519f039664e2333ce2a957e08",
+    "bytes": 26778,
+    "status": "excluded unchanged font-bearing bytes",
+    "member": null,
+    "exclusionReason": "Serialized font-byte/base64 payload excluded unchanged; never silently replaced.",
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/mui-default.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/mui-default.css",
+    "sha256": "6f484c672f042a0d60066d5d71674bf937465953d73c961ed9969ddfbb753438",
+    "bytes": 425481,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/mui-default.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/mui-extended.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/mui-extended.css",
+    "sha256": "d3616cc724615daa8da1941a29a94ad0397b48be9311aa0e89b31142b30a4888",
+    "bytes": 421753,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/mui-extended.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/mui-fractional-compact.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/mui-fractional-compact.css",
+    "sha256": "e315a0e396b3827f8dcc49aa437a62600b600e4c540ca8dbc7a892c8ea58c39e",
+    "bytes": 428732,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/mui-fractional-compact.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/mui-measured-normal.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/mui-measured-normal.css",
+    "sha256": "2b0416111855df50304789dcb3575e03b594197d062f53dad55d42f6d6367407",
+    "bytes": 504447,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/mui-measured-normal.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/radix-default.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/radix-default.css",
+    "sha256": "aa31224b42b9493be2873292c2f76d56733b5c6b64104f4ce3f3a1a5e8b76036",
+    "bytes": 80724,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/radix-default.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/radix-devtools.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/radix-devtools.css",
+    "sha256": "f8a280f5b24608f56c098cb1c20e17ebcb1d5b28660f3a40f46f3d1d00cc5c7a",
+    "bytes": 3780,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/radix-devtools.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/radix-extended.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/radix-extended.css",
+    "sha256": "6287c24d70e16ed9f0a496515ffe6efa1c3cd65085bafecc48ae325c3f883fa6",
+    "bytes": 73916,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/radix-extended.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/radix-fractional-compact.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/radix-fractional-compact.css",
+    "sha256": "60d0d5efed130214aaaa9359f69b88235410d7ab6e5df4ab2bc2d9d1ea43b9b0",
+    "bytes": 80748,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/radix-fractional-compact.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/radix-measured-normal.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/radix-measured-normal.css",
+    "sha256": "2dffa18170e8df6f8867b5ac576a63258dbf4a50179cefdb6fc82f505e080023",
+    "bytes": 87030,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/radix-measured-normal.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/report.json": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/report.json",
+    "sha256": "17dc9de4d1301866cfb71baeb0a620278d0872cc1ddc0d90efd54a0a1cfa0064",
+    "bytes": 471470,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/report.json",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/shadcn-default.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/shadcn-default.css",
+    "sha256": "7c7e9416ee49549692c315d3b21bcfd22d25c55d142393592d5c14881c234ff3",
+    "bytes": 87516,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/shadcn-default.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/shadcn-extended.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/shadcn-extended.css",
+    "sha256": "c1e8699e357b3782f6a20b910dc91de87c0a2229483ee1b4d73faa378db5b26e",
+    "bytes": 84521,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/shadcn-extended.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/shadcn-fractional-compact.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/shadcn-fractional-compact.css",
+    "sha256": "3dbc5cacffa7e8b7d95080890e613201029835f371b07b09a032c6b54356bfba",
+    "bytes": 89657,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/shadcn-fractional-compact.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility/shadcn-measured-normal.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility/shadcn-measured-normal.css",
+    "sha256": "1f7733511ce93ec6507f3e212e0aba80167d4aa3bc43fd7a6a37c1ff3d2cec2d",
+    "bytes": 97024,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility/shadcn-measured-normal.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "compatibility.log": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/compatibility.log",
+    "sha256": "87feae8106002a1a24279d848554446e4dc03a8857eac1eb5d40e1630b2ad4b4",
+    "bytes": 14221,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/compatibility.log",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "config-quote-fix.log": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/config-quote-fix.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/config-quote-fix.log",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "config-quote-proof.json": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/config-quote-proof.json",
+    "sha256": "4af804f6a8c1ebdc5b16374d6fa50df3dd39036e55b6635424dcf4d6a2b163a4",
+    "bytes": 728,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/config-quote-proof.json",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "demo-build.log": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/demo-build.log",
+    "sha256": "e49be44bc530324a13352cba4238b049168b52121a891630ccb1f744c66e75a8",
+    "bytes": 161,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/demo-build.log",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "final-current-summary.json": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/final-current-summary.json",
+    "sha256": "1a7cddc0469bdd87eed7110e5db3f333f4c9fbd603fdffa815c08f80a83faa75",
+    "bytes": 4371,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/final-current-summary.json",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "package-build.log": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/package-build.log",
+    "sha256": "c76d796edc9ab7b5b6208f74c462a51f50cc96062378a10a5a988a46a23f409a",
+    "bytes": 3249,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/package-build.log",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "package-entry.json": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/package-entry.json",
+    "sha256": "2398ab26d5b53d8e19e8a230863e9029661187c68449cb10a65ebf1b759c796f",
+    "bytes": 13361,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/package-entry.json",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "package-entry.log": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/package-entry.log",
+    "sha256": "02fe6b5df68b078f37c68d0b05bad438df1cf9206fd9cd28b7b3b904b5dbd43d",
+    "bytes": 286,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/package-entry.log",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "prepare.mjs": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/prepare.mjs",
+    "sha256": "cac5329a4fda567364f92e7d6298e365edd1bf918c2b120ab585bfe22b9bc647",
+    "bytes": 4000,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/prepare.mjs",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "promoted.json": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/promoted.json",
+    "sha256": "5a8145a5e1e272bad0426c3414f87abd66412a0b976ec525f33f6f788a905acd",
+    "bytes": 4498,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/promoted.json",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "promotion.json": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/promotion.json",
+    "sha256": "40528f1180f9633f0d802efff6be9568c48912ee4e7cd6b5e691bae9b7fc4cfd",
+    "bytes": 4610,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/promotion.json",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "root-types.log": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/root-types.log",
+    "sha256": "5ac71a99decf5b92dbfe798066cbe8ea317395f8f764f5a8879fd3511ca99454",
+    "bytes": 6,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/root-types.log",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "size/base-ui-1.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/size/base-ui-1.css",
+    "sha256": "af5379c9ca3f4bb45eecb5ad248721b5e24942c83d3026299a81286d1bccba4d",
+    "bytes": 55919,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/size/base-ui-1.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "size/base-ui-3.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/size/base-ui-3.css",
+    "sha256": "6c6b1c86fd96b6bec9951c3cd57d047ec54576837140ec1d3bbe4765f94cd4b8",
+    "bytes": 109108,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/size/base-ui-3.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "size/mui-1-native-roles.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/size/mui-1-native-roles.css",
+    "sha256": "338fd99508e59811ee2f00857923847ee80269ef1e066d06cb1de9dbd962ce4a",
+    "bytes": 900245,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/size/mui-1-native-roles.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "size/mui-1.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/size/mui-1.css",
+    "sha256": "af7cda2351e742e74398692cd6b891e64b5d189e37f89272534f3f76fecff5dc",
+    "bytes": 955037,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/size/mui-1.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "size/mui-3-native-roles.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/size/mui-3-native-roles.css",
+    "sha256": "bef64aa8099b55923aa7712674970173aa9f21e1bff8b75effc0499980af32cb",
+    "bytes": 1768016,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/size/mui-3-native-roles.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "size/mui-3.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/size/mui-3.css",
+    "sha256": "8536437fce1c1fe8cd7018f44a10ae4677605eeb62b8e40db64f912789922d0f",
+    "bytes": 1875654,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/size/mui-3.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "size/mui-native.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/size/mui-native.css",
+    "sha256": "9aded5a8aa3253d7e59820b0b7b0c9044ddd91639a7b68ad0e1b5a5f626c862e",
+    "bytes": 73683,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/size/mui-native.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "size/radix-1.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/size/radix-1.css",
+    "sha256": "fcaa772a2ce0153c6f9a81d6c7ecb421cc45f00b983efd477a7b750bfd306623",
+    "bytes": 103854,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/size/radix-1.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "size/radix-3.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/size/radix-3.css",
+    "sha256": "371bd45778144c64afa5dd97af22e1fd0646e5ebdeecaa6795c985673ec7b303",
+    "bytes": 201793,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/size/radix-3.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "size/results.json": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/size/results.json",
+    "sha256": "2cdc7574e914853dc54adcc4dffdc7e3cb1635e586339a7f4ab5c383bce9ac60",
+    "bytes": 40900,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/size/results.json",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "size/shadcn-1.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/size/shadcn-1.css",
+    "sha256": "67c54cb6aeaca136aa671553a01fcd016f1096cdf03e31307b88fe9a4b922304",
+    "bytes": 96795,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/size/shadcn-1.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "size/shadcn-3.css": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/size/shadcn-3.css",
+    "sha256": "ba50931fd1fd368ce6c795b175379cfb7caec94ed9c0bffd7ce0d38c7bc631c2",
+    "bytes": 291233,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/size/shadcn-3.css",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "size-and-study-check.json": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/size-and-study-check.json",
+    "sha256": "8cc8c08f843f7e5ad5fff2489dc3eea046c0491432f1930618dbb9db68fdda14",
+    "bytes": 1151,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/size-and-study-check.json",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "size.log": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/size.log",
+    "sha256": "399f2290871e8c9432aaed3575810aa281c2181eb923e64af7f686cc81d451ee",
+    "bytes": 932,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/size.log",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "staged/oracles/reference-all.vitest.config.ts": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/staged/oracles/reference-all.vitest.config.ts",
+    "sha256": "50aabaeeee4dd6f1963fdb66ca4e04dd642461240498b7a68ae26e64963e0624",
+    "bytes": 686,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/staged/oracles/reference-all.vitest.config.ts",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "staged/oracles/utility-code-model.mjs": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/staged/oracles/utility-code-model.mjs",
+    "sha256": "bb5101a21f5fae599a01b7c1b81e06a8fc0d3e8fa6e96ba5d5694077e25d83fc",
+    "bytes": 5711,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/staged/oracles/utility-code-model.mjs",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "staged/oracles/utility-code-pilot-model.mjs": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/staged/oracles/utility-code-pilot-model.mjs",
+    "sha256": "4863478094d8ff4e100bd79e05f6dd38ae5f47657cf7f6536174b413b79835dd",
+    "bytes": 3472,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/staged/oracles/utility-code-pilot-model.mjs",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "staged/oracles/utility-code-plan.mjs": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/staged/oracles/utility-code-plan.mjs",
+    "sha256": "dc504cf48b781c80327f282ddbe748e481430a3957a8d2821b5ea4f89785cdcb",
+    "bytes": 5409,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/staged/oracles/utility-code-plan.mjs",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "staged/oracles/utility-code-receiver.mjs": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/staged/oracles/utility-code-receiver.mjs",
+    "sha256": "9cf1124285a33863b5ce13c8ca2e8181a0d3ce3d41d70ffa15c005dcf2ae05ec",
+    "bytes": 15316,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/staged/oracles/utility-code-receiver.mjs",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "staged/oracles/utility-code.oracle.test.mjs": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/staged/oracles/utility-code.oracle.test.mjs",
+    "sha256": "24148e21beaa895d6280987c73230e1333cb1aa024fbc0e0cfe561a467f0fd9c",
+    "bytes": 15896,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/staged/oracles/utility-code.oracle.test.mjs",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "staged/oracles/utility-code.vitest.config.mjs": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/staged/oracles/utility-code.vitest.config.mjs",
+    "sha256": "4ba1b51d6679d6022db4791d2bcc04e2731937201616113920b7f99249cd8772",
+    "bytes": 308,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/staged/oracles/utility-code.vitest.config.mjs",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "staged/oracles/utility-final.vitest.config.mjs": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/staged/oracles/utility-final.vitest.config.mjs",
+    "sha256": "2d665fc71b03f9836d6ca595b2fd363502d4a321c863fd15007a82019d1eda84",
+    "bytes": 275,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/staged/oracles/utility-final.vitest.config.mjs",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "staged/oracles/utility-leading.oracle.test.mjs": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/staged/oracles/utility-leading.oracle.test.mjs",
+    "sha256": "709cde4ffea80e0176beee499d068a6a051e42250891363121e7a798599f049f",
+    "bytes": 10782,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/staged/oracles/utility-leading.oracle.test.mjs",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "staged/oracles/utility-leading.vitest.config.mjs": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/staged/oracles/utility-leading.vitest.config.mjs",
+    "sha256": "eec8bddd679c001f81095e88a52810d757efbbbd8cdf7fc404afa7eb269bb870",
+    "bytes": 207,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/staged/oracles/utility-leading.vitest.config.mjs",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "staged/src/typography/shadcn.ts": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/staged/src/typography/shadcn.ts",
+    "sha256": "9f866f2fdfeaa624ec3e6ee6fd46448d7c11b3c8048295152bc0a8ee79ee0f98",
+    "bytes": 7330,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/staged/src/typography/shadcn.ts",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "targeted-lint-final.log": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/targeted-lint-final.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/targeted-lint-final.log",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "targeted-lint-first-attempt.log": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/targeted-lint-first-attempt.log",
+    "sha256": "a08781479c7841e23f76be0f68df03486cf39ec6d2c648ff407e63a8a57b3c15",
+    "bytes": 530,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/targeted-lint-first-attempt.log",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  },
+  "targeted-lint.log": {
+    "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/shadcn-final-current-adoption/targeted-lint.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "status": "bundled",
+    "member": "raw-evidence.tar.gz::final-current/targeted-lint.log",
+    "exclusionReason": null,
+    "fontPayloadSanitizedOrSubstituted": false
+  }
+}

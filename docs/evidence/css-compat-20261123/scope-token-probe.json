@@ -1,0 +1,32 @@
+{
+  "absentNative": {
+    "inner": {
+      "padding": "7px",
+      "fontSize": "16px"
+    }
+  },
+  "absentTokens": {
+    "inner": {
+      "padding": "0px",
+      "fontSize": "16px"
+    }
+  },
+  "allCatalog": {
+    "inner": {
+      "padding": "14px",
+      "fontSize": "16px"
+    }
+  },
+  "contextNative": {
+    "inner": {
+      "padding": "0px",
+      "fontSize": "16px"
+    }
+  },
+  "contextTokens": {
+    "inner": {
+      "padding": "14px",
+      "fontSize": "16px"
+    }
+  }
+}

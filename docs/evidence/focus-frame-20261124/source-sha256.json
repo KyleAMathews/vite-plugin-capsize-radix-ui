@@ -1,0 +1,15 @@
+{
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "oraclePin": "6d05f05",
+  "uncommitted": true,
+  "files": {
+    "src/typography/control-focus.ts": "aa59d5475a5f92491cf6ed8d091b95b81192694c6a1d9a82fbf4e5a41ef06c4d",
+    "src/typography/base-ui.ts": "44c6d94dd6ab1737abe8dcd2462ae4a49983c1061a2e82b8064851d0bbfa609d",
+    "demo/styles.css": "e7b0c85eb0acc1b4fc1cae76a5d294b946b0b68bfe85bd01b79d2d5cc6b1629c",
+    "oracles/integration-focus.oracle.test.ts": "af435a948c85897eba64a59bb921f184e3cc93779ded4844041bdd7f3e0ceac1",
+    "oracles/integration-focus.vitest.config.ts": "1acb642364708da7e1d29104216f5a3e11de0a7290084619b569cae1f2e42171",
+    "oracles/integration-focus.tsconfig.json": "ad5ee4eaa4f0131f568627d22a037b0429b3603aec98d992e998e3c084538a8b",
+    "oracles/mutants/focus-frame/focus.json": "5a0971c47fa8381c8a5bafff1ebc61af7ae46fa22f10e0d937547fc46cac6144",
+    "skills/typography-theme/SKILL.md": "379bbf583150ed072fab02e6098e38f4e4e236924bfb204392e75fb4ddb3a84b"
+  }
+}

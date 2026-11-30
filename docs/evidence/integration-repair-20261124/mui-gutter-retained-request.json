@@ -1,0 +1,28 @@
+{
+  "args": [
+    "exec",
+    "oracle-gaps",
+    "--package",
+    "/Users/kyle.mathews/programs/typography-next",
+    "--source",
+    "src/typography/mui.ts",
+    "--config",
+    "oracles/integration.vitest.config.ts",
+    "--mutants",
+    "oracles/mutants/integrations",
+    "--only",
+    "authored:mui-gutter-physical-em",
+    "--seed",
+    "20261121",
+    "--test-timeout",
+    "60000",
+    "--out",
+    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261124/mui-gutter-retained-gap"
+  ],
+  "replay": {
+    "seed": "20261121",
+    "path": "0:0:6:1:1:1:1:0:0:1:3:0:0:1:1:1:1:1:1:1:1:1:1:1:0:3:1:1:0:0:5:0:3:2:0:1:2:1:0:0:3:6:0:0:2:2:1:0:0:1:0:0:0:0:5:12:1:1:3:2:1:5:1:1:1:3:3:3:5:1:1:1:2",
+    "property": "integration-reference-composition",
+    "unit": "random seed: native composition work-sans"
+  }
+}

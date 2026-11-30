@@ -1,0 +1,503 @@
+{
+  "scope": "bounded scratch composition research; no registered oracle, production repair, floor or paint certificate",
+  "engines": {
+    "chromium": {
+      "file": "portable-composition-chromium.json",
+      "sha256": "23fb1182aaf458648130ce267d481da171ed0f88214cc812b62bf8f3cc6c6e5c",
+      "browser": "158.0.8127.38",
+      "setup": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "dpr": 1,
+        "textBox": true,
+        "scope": true
+      },
+      "summary": {
+        "rows": 60,
+        "scenePairs": 30,
+        "sensorFailureRows": 0,
+        "independentChecks": 156,
+        "independentFailures": 12,
+        "supportedDomainFailures": 3,
+        "adjacentCaseFailures": 9,
+        "comparisonDifferences": 12,
+        "firstDifference": {
+          "family": "inter",
+          "scene": "paragraph-list",
+          "differences": [
+            {
+              "block": "one",
+              "field": "top",
+              "current": 8.6875,
+              "candidate": 0.421875,
+              "delta": -8.265625
+            },
+            {
+              "block": "one",
+              "field": "height",
+              "current": 14.9375,
+              "candidate": 23.203125,
+              "delta": 8.265625
+            },
+            {
+              "block": "two",
+              "field": "height",
+              "current": 17,
+              "candidate": 23.203125,
+              "delta": 6.203125
+            }
+          ]
+        }
+      },
+      "failureKinds": {
+        "pseudo-candidate / large-first-inline": 6,
+        "pseudo-candidate / native-inline-size8": 3,
+        "pseudo-candidate / inline-helper-host": 3
+      },
+      "nativeInline": [
+        {
+          "family": "inter",
+          "kind": "current-text-box",
+          "firstBaselineRelativeParagraph": 19.459375,
+          "paragraphHeight": 60.3125,
+          "nativeRole": {
+            "top": -26.578125,
+            "height": 55,
+            "width": 373.5,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "45.2548px",
+            "lineHeight": "65.6195px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "inter",
+          "kind": "pseudo-candidate",
+          "firstBaselineRelativeParagraph": 51.459375,
+          "paragraphHeight": 92.328125,
+          "nativeRole": {
+            "top": 5.421875,
+            "height": 55,
+            "width": 373.5,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "45.2548px",
+            "lineHeight": "65.6195px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "josefin-sans",
+          "kind": "current-text-box",
+          "firstBaselineRelativeParagraph": 19.459375,
+          "paragraphHeight": 62.3125,
+          "nativeRole": {
+            "top": -24.578125,
+            "height": 56,
+            "width": 452.328125,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "55.6768px",
+            "lineHeight": "65.6195px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "josefin-sans",
+          "kind": "pseudo-candidate",
+          "firstBaselineRelativeParagraph": 49.459375,
+          "paragraphHeight": 92.328125,
+          "nativeRole": {
+            "top": 5.421875,
+            "height": 56,
+            "width": 452.328125,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "55.6768px",
+            "lineHeight": "65.6195px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "arvo",
+          "kind": "current-text-box",
+          "firstBaselineRelativeParagraph": 19.459375,
+          "paragraphHeight": 60.3125,
+          "nativeRole": {
+            "top": -26.578125,
+            "height": 55,
+            "width": 398.453125,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "45.8195px",
+            "lineHeight": "65.6195px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "arvo",
+          "kind": "pseudo-candidate",
+          "firstBaselineRelativeParagraph": 51.459375,
+          "paragraphHeight": 92.328125,
+          "nativeRole": {
+            "top": 5.421875,
+            "height": 55,
+            "width": 398.453125,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "45.8195px",
+            "lineHeight": "65.6195px",
+            "rects": 1
+          }
+        }
+      ],
+      "faces": [
+        {
+          "family": "inter",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+        },
+        {
+          "family": "josefin-sans",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a"
+        },
+        {
+          "family": "arvo",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521"
+        }
+      ]
+    },
+    "firefox": {
+      "file": "portable-composition-firefox.json",
+      "sha256": "4230cff07c8ef9c67ad811ee0cf1c5215add1fa5b4904e367644ef21c101e288",
+      "browser": "153.0",
+      "setup": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) Gecko/20100101 Firefox/153.0",
+        "dpr": 1,
+        "textBox": false,
+        "scope": true
+      },
+      "summary": {
+        "rows": 60,
+        "scenePairs": 30,
+        "sensorFailureRows": 0,
+        "independentChecks": 78,
+        "independentFailures": 12,
+        "supportedDomainFailures": 3,
+        "adjacentCaseFailures": 9,
+        "comparisonDifferences": null,
+        "firstDifference": null
+      },
+      "failureKinds": {
+        "pseudo-candidate / large-first-inline": 6,
+        "pseudo-candidate / native-inline-size8": 3,
+        "pseudo-candidate / inline-helper-host": 3
+      },
+      "nativeInline": [
+        {
+          "family": "inter",
+          "kind": "current-text-box",
+          "firstBaselineRelativeParagraph": 60.03333435058594,
+          "paragraphHeight": 106.78334045410156,
+          "nativeRole": {
+            "top": 14,
+            "height": 55,
+            "width": 373.5333251953125,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "45.2548px",
+            "lineHeight": "65.6167px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "inter",
+          "kind": "pseudo-candidate",
+          "firstBaselineRelativeParagraph": 51.166680908203126,
+          "paragraphHeight": 92.31668090820312,
+          "nativeRole": {
+            "top": 5.133331298828125,
+            "height": 55,
+            "width": 373.5333251953125,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "45.2548px",
+            "lineHeight": "65.6167px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "josefin-sans",
+          "kind": "current-text-box",
+          "firstBaselineRelativeParagraph": 58.83333740234375,
+          "paragraphHeight": 108.08334350585938,
+          "nativeRole": {
+            "top": 14.800003051757812,
+            "height": 56,
+            "width": 452.433349609375,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "55.6768px",
+            "lineHeight": "65.6167px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "josefin-sans",
+          "kind": "pseudo-candidate",
+          "firstBaselineRelativeParagraph": 49.666680908203126,
+          "paragraphHeight": 92.31668090820312,
+          "nativeRole": {
+            "top": 5.633331298828125,
+            "height": 56,
+            "width": 452.433349609375,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "55.6768px",
+            "lineHeight": "65.6167px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "arvo",
+          "kind": "current-text-box",
+          "firstBaselineRelativeParagraph": 60.5666748046875,
+          "paragraphHeight": 107.31668090820312,
+          "nativeRole": {
+            "top": 13.533340454101562,
+            "height": 57,
+            "width": 398.51666259765625,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "45.8195px",
+            "lineHeight": "65.6167px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "arvo",
+          "kind": "pseudo-candidate",
+          "firstBaselineRelativeParagraph": 51.666680908203126,
+          "paragraphHeight": 92.31668090820312,
+          "nativeRole": {
+            "top": 4.633331298828125,
+            "height": 57,
+            "width": 398.51666259765625,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "45.8195px",
+            "lineHeight": "65.6167px",
+            "rects": 1
+          }
+        }
+      ],
+      "faces": [
+        {
+          "family": "inter",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+        },
+        {
+          "family": "josefin-sans",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a"
+        },
+        {
+          "family": "arvo",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521"
+        }
+      ]
+    },
+    "webkit": {
+      "file": "portable-composition-webkit.json",
+      "sha256": "97283a8a7be85c5e74906115cfca2f6cc4b2aadd0fb838aa6cdc6238751d7fe0",
+      "browser": "26.5",
+      "setup": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15",
+        "dpr": 1,
+        "textBox": true,
+        "scope": true
+      },
+      "summary": {
+        "rows": 60,
+        "scenePairs": 30,
+        "sensorFailureRows": 0,
+        "independentChecks": 156,
+        "independentFailures": 13,
+        "supportedDomainFailures": 4,
+        "adjacentCaseFailures": 9,
+        "comparisonDifferences": 12,
+        "firstDifference": {
+          "family": "inter",
+          "scene": "paragraph-list",
+          "differences": [
+            {
+              "block": "one",
+              "field": "top",
+              "current": 8.6875,
+              "candidate": 0.015625,
+              "delta": -8.671875
+            },
+            {
+              "block": "one",
+              "field": "height",
+              "current": 14.5,
+              "candidate": 23.1875,
+              "delta": 8.6875
+            },
+            {
+              "block": "two",
+              "field": "height",
+              "current": 17.40625,
+              "candidate": 23.1875,
+              "delta": 5.78125
+            }
+          ]
+        }
+      },
+      "failureKinds": {
+        "current-text-box / nested-bare-list": 1,
+        "pseudo-candidate / large-first-inline": 6,
+        "pseudo-candidate / native-inline-size8": 3,
+        "pseudo-candidate / inline-helper-host": 3
+      },
+      "nativeInline": [
+        {
+          "family": "inter",
+          "kind": "current-text-box",
+          "firstBaselineRelativeParagraph": 19.44375,
+          "paragraphHeight": 60.453125,
+          "nativeRole": {
+            "top": -26.418743133544922,
+            "height": 54.75657653808594,
+            "width": 373.5291748046875,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "45.254833px",
+            "lineHeight": "65.619507px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "inter",
+          "kind": "pseudo-candidate",
+          "firstBaselineRelativeParagraph": 51.31875,
+          "paragraphHeight": 92.328125,
+          "nativeRole": {
+            "top": 5.447090148925781,
+            "height": 54.75657653808594,
+            "width": 373.5291748046875,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "45.254833px",
+            "lineHeight": "65.619507px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "josefin-sans",
+          "kind": "current-text-box",
+          "firstBaselineRelativeParagraph": 19.44375,
+          "paragraphHeight": 62.078125,
+          "nativeRole": {
+            "top": -24.342517852783203,
+            "height": 55.67682647705078,
+            "width": 452.37420654296875,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "55.676826px",
+            "lineHeight": "65.619507px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "josefin-sans",
+          "kind": "pseudo-candidate",
+          "firstBaselineRelativeParagraph": 49.6625,
+          "paragraphHeight": 92.3125,
+          "nativeRole": {
+            "top": 5.877590179443359,
+            "height": 55.67682647705078,
+            "width": 452.37420654296875,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "55.676826px",
+            "lineHeight": "65.619507px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "arvo",
+          "kind": "current-text-box",
+          "firstBaselineRelativeParagraph": 19.459375,
+          "paragraphHeight": 60.53125,
+          "nativeRole": {
+            "top": -26.60057830810547,
+            "height": 55.35033416748047,
+            "width": 398.5268859863281,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "45.819519px",
+            "lineHeight": "65.619507px",
+            "rects": 1
+          }
+        },
+        {
+          "family": "arvo",
+          "kind": "pseudo-candidate",
+          "firstBaselineRelativeParagraph": 51.240625,
+          "paragraphHeight": 92.3125,
+          "nativeRole": {
+            "top": 5.181463241577148,
+            "height": 55.35033416748047,
+            "width": 398.5268859863281,
+            "paddingStart": "0px",
+            "paddingEnd": "0px",
+            "fontSize": "45.819519px",
+            "lineHeight": "65.619507px",
+            "rects": 1
+          }
+        }
+      ],
+      "faces": [
+        {
+          "family": "inter",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+        },
+        {
+          "family": "josefin-sans",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a"
+        },
+        {
+          "family": "arvo",
+          "weight": 400,
+          "style": "normal",
+          "resource": "sha256:b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521"
+        }
+      ]
+    }
+  },
+  "sourceSha256": {
+    "work/implementation-20261124/portable-composition-probe.cjs": "5a8c9ac197cfb8ee1e1d4f584389088a0cc3bb88238a43c3d00346b542e8293c",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/typography.ts": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/text-style.ts": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/prose-styles.ts": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/scope-styles.ts": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/font-normalization.ts": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+    "/Users/kyle.mathews/programs/typography-next/docs/evidence/portable-geometry-20261124/portable-leaf-v2.cjs": "8ce4c3455b8191ee341207bce488afaf8cf9a7b831e11c691b039553ac03e67f",
+    "/Users/kyle.mathews/programs/typography-next/docs/research/future-work-20261124/probes/portable-text-geometry/source-metrics.json": "12640d7a09a939921b3468d042aaa2d1bf599cf97d8f3e014e94c9745e1c32e8"
+  }
+}

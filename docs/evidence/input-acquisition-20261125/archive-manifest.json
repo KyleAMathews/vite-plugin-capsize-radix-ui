@@ -1,0 +1,539 @@
+{
+  "schema": 1,
+  "recordScope": "Bounded local evidence, not a release or full OS/browser certification. Local append-only review ledgers are excluded; original full reviews are included.",
+  "archive": {
+    "file": "records.tar.gz",
+    "bytes": 342857,
+    "sha256": "e003169db453676674469b7f5ac7d5dfcda8c7684c72cf687eca20c2d04ae777"
+  },
+  "files": [
+    {
+      "path": "frozen-study-check.json",
+      "bytes": 62,
+      "sha256": "f29b498dc7d46fe69c32c98551e5967ce22a5ae91a19e00c90cce7b91f111e58"
+    },
+    {
+      "path": "records/acquisition-repair/README.md",
+      "bytes": 8342,
+      "sha256": "1d9aed16db07d814c63fc35db7c9e4472d3e39f46b4108c9649911be60da3d60"
+    },
+    {
+      "path": "records/acquisition-repair/actual-receiving-clarification.json",
+      "bytes": 1774,
+      "sha256": "dde3cb9bd57b0ae83d6c27f84756f59f7a99d2aa82ead72e0ab68484910b4d70"
+    },
+    {
+      "path": "records/acquisition-repair/actual-receiving-sandbox-failure.json",
+      "bytes": 8124,
+      "sha256": "2b48c6fd616575ff1ff4b33af1a71660333fea54eba7a96db373c46a2e24ad93"
+    },
+    {
+      "path": "records/acquisition-repair/actual-receiving-sandbox-failure.log",
+      "bytes": 72,
+      "sha256": "6eb86d37df10d1c699f2e8c8b67f25586c759931f8c5eb89144943f10cf9619b"
+    },
+    {
+      "path": "records/acquisition-repair/actual-receiving.cjs",
+      "bytes": 2854,
+      "sha256": "95c7c0660ebbbfd1cd6f9f81bb03b53a2b64aec5d19f84bee9d30e9fcc2bd547"
+    },
+    {
+      "path": "records/acquisition-repair/actual-receiving.json",
+      "bytes": 3865,
+      "sha256": "e9ccbcd09631039186b647dae29fe386b061e4caf8b26ea849ca2569f616bff8"
+    },
+    {
+      "path": "records/acquisition-repair/actual-receiving.log",
+      "bytes": 670,
+      "sha256": "4afd3d9471905104e84963d6e1d62c04dadf15df647546c3038e73680c013825"
+    },
+    {
+      "path": "records/acquisition-repair/after-sha256.json",
+      "bytes": 1422,
+      "sha256": "910aea86719f4afc26ffd10e9cae6cd09282b0b3042bc146079f4660fe4bf144"
+    },
+    {
+      "path": "records/acquisition-repair/after/docs/cross-os-testing.md",
+      "bytes": 13222,
+      "sha256": "6d3d40c5fc963f21bcf6e0376574e4ef00db75f5a8a86d6f565bf258d3f67910"
+    },
+    {
+      "path": "records/acquisition-repair/after/oracles/browser-launch.oracle.test.ts",
+      "bytes": 7787,
+      "sha256": "8a6bad003f4439ac16575bcfdfd47ebf4a53d3204bc83c8ba40c88dcc7718c96"
+    },
+    {
+      "path": "records/acquisition-repair/after/oracles/browser-launch.ts",
+      "bytes": 1680,
+      "sha256": "e5465b1692c609eb9abd08a6ce5079ed248660bf60b025b7e0106942861f2930"
+    },
+    {
+      "path": "records/acquisition-repair/after/oracles/decorated-input.oracle.test.ts",
+      "bytes": 10258,
+      "sha256": "6c9a23c195c72a637ae06d9e99564dceab993634a8c5018f93b7d963ed2d73f2"
+    },
+    {
+      "path": "records/acquisition-repair/after/oracles/input-acquisition-harness.ts",
+      "bytes": 2340,
+      "sha256": "2b810c52b90052c0ba5794fe184a6c6e2bd579a70431dc5c4a3cd83cff6ac096"
+    },
+    {
+      "path": "records/acquisition-repair/after/oracles/input-acquisition.oracle.test.ts",
+      "bytes": 8918,
+      "sha256": "3d8b9bcbbc910877f20f30796f0149c3523c6dc205d7cb68812728fab0afb266"
+    },
+    {
+      "path": "records/acquisition-repair/after/oracles/input-acquisition.vitest.config.ts",
+      "bytes": 283,
+      "sha256": "2145bbe48d56a61495bd7021886fa2f23fa54c8113eaaeccaaefc389ed86d27b"
+    },
+    {
+      "path": "records/acquisition-repair/after/oracles/input-frame.oracle.test.ts",
+      "bytes": 9335,
+      "sha256": "3ff6694b8d747671f3089acb66c9e4270c9fbdda4e0c3f210add8b1b0fdfd3b1"
+    },
+    {
+      "path": "records/acquisition-repair/before-sha256.json",
+      "bytes": 531,
+      "sha256": "f4f782b95cc9f5fa70f27c04bbe4d71e934787878a6c40f0229bfadce18faf22"
+    },
+    {
+      "path": "records/acquisition-repair/before/docs/cross-os-testing.md",
+      "bytes": 13222,
+      "sha256": "6d3d40c5fc963f21bcf6e0376574e4ef00db75f5a8a86d6f565bf258d3f67910"
+    },
+    {
+      "path": "records/acquisition-repair/before/oracles/browser-launch.oracle.test.ts",
+      "bytes": 7787,
+      "sha256": "8a6bad003f4439ac16575bcfdfd47ebf4a53d3204bc83c8ba40c88dcc7718c96"
+    },
+    {
+      "path": "records/acquisition-repair/before/oracles/browser-launch.ts",
+      "bytes": 1680,
+      "sha256": "e5465b1692c609eb9abd08a6ce5079ed248660bf60b025b7e0106942861f2930"
+    },
+    {
+      "path": "records/acquisition-repair/before/oracles/decorated-input.oracle.test.ts",
+      "bytes": 10666,
+      "sha256": "f25f28835d3cb0a4def36d2e1b20a5e976c01ef23ac7cc0c42decf29b7f96a62"
+    },
+    {
+      "path": "records/acquisition-repair/before/oracles/input-frame.oracle.test.ts",
+      "bytes": 9743,
+      "sha256": "25c567163e8b36de494f61673a5590b6effc8595b5d0e47ca820c1f62ff57708"
+    },
+    {
+      "path": "records/acquisition-repair/chromium-decorated-input.log",
+      "bytes": 683,
+      "sha256": "efb0a71270758d85428b0ef34231e12c76d09f3efa3c4f6b1d94bcb0d7faf3bf"
+    },
+    {
+      "path": "records/acquisition-repair/chromium-input-frame.log",
+      "bytes": 592,
+      "sha256": "1ec1788ff6f2607b2c7270202e1876ed29860e7947c7f2dd24c552679733a83c"
+    },
+    {
+      "path": "records/acquisition-repair/decorated-input.patch",
+      "bytes": 1451,
+      "sha256": "29ca0a28460a96034753518ac34105c845d787f558fd0a06681dfc48d52b94fa"
+    },
+    {
+      "path": "records/acquisition-repair/decorated-input.registered-red.ts",
+      "bytes": 10729,
+      "sha256": "d7870c179feb0263df7a5580b1812d8da8eb9099f85d02069e975d77955fdf28"
+    },
+    {
+      "path": "records/acquisition-repair/design.md",
+      "bytes": 3142,
+      "sha256": "b664fa9186e689083b1bf98f521783212e5c9b3387326f9d55fd1f5cb5c38dce"
+    },
+    {
+      "path": "records/acquisition-repair/extraction-equivalence.json",
+      "bytes": 139,
+      "sha256": "2871ebde3a6c124b500e0c0278033a736018085430c7149169954412d8a593dc"
+    },
+    {
+      "path": "records/acquisition-repair/firefox-before.vitest.config.mjs",
+      "bytes": 994,
+      "sha256": "614ba17d050a2d04a89d1745e47742b2b16dde113cac224ad9926d0f38251a60"
+    },
+    {
+      "path": "records/acquisition-repair/firefox-decorated-input.log",
+      "bytes": 12179,
+      "sha256": "1766808a8528e59d15b7ca8d27c549b99441985b80de79cc35cddfb3cc4f194b"
+    },
+    {
+      "path": "records/acquisition-repair/firefox-distinguishing-before-1.log",
+      "bytes": 242,
+      "sha256": "ecf21d768f22be566797593716b0216e0a5b2da37b7ef5586248b3b65414f9b3"
+    },
+    {
+      "path": "records/acquisition-repair/firefox-distinguishing-before-2.log",
+      "bytes": 4240,
+      "sha256": "e9e2c9517cf2bf971c3ade1c873abdabfaa54b8132fc61f9d02c746171ec4211"
+    },
+    {
+      "path": "records/acquisition-repair/firefox-distinguishing-before-3.log",
+      "bytes": 242,
+      "sha256": "9243f7e9be4251eeb6e65f1434151471e7253b6de050c2588dad356d50bd8425"
+    },
+    {
+      "path": "records/acquisition-repair/firefox-distinguishing-current-1.log",
+      "bytes": 242,
+      "sha256": "d69986fa30566d607888ab1c0a458a35958f10c7e59cc24981de57260d15a171"
+    },
+    {
+      "path": "records/acquisition-repair/firefox-distinguishing-current-2.log",
+      "bytes": 242,
+      "sha256": "75248d02fa5b97a3bebc98ed8f1b89a9e2e049bffb23a3ae7c846df0156447a1"
+    },
+    {
+      "path": "records/acquisition-repair/firefox-distinguishing-current-3.log",
+      "bytes": 242,
+      "sha256": "9d63263c1fd52ae3dc5f179c2131fd5bdafe7530345155f8a7d2b226c11a1437"
+    },
+    {
+      "path": "records/acquisition-repair/firefox-distinguishing.cjs",
+      "bytes": 1640,
+      "sha256": "02fd76e1583db43429d1c585fab91397c730ab90fde874d42aae1ebb33755ef5"
+    },
+    {
+      "path": "records/acquisition-repair/firefox-distinguishing.json",
+      "bytes": 6861,
+      "sha256": "8257695219c3a0c151a319317fe4ad04ad52e737247331a31268215f841c4729"
+    },
+    {
+      "path": "records/acquisition-repair/firefox-distinguishing.log",
+      "bytes": 242,
+      "sha256": "36bbe9aadbb9bf257ca685172dad96f12f6c61ece501f903625684ea92e5541c"
+    },
+    {
+      "path": "records/acquisition-repair/firefox-input-frame.log",
+      "bytes": 23881,
+      "sha256": "e63fc1c2ea6cce3521669c8ecc9e3b067473c3e69aed8a9dad18ab8dbddd1e22"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-green-final.log",
+      "bytes": 4691,
+      "sha256": "b1442ebd30c84b6d315b04cefc54df1a4137d6736554109a492f9557de4da389"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-green-final/results.json",
+      "bytes": 1144157,
+      "sha256": "333ac5ad0e2f96fedff950327f8a6b22a7c9b8c3b3bcc92edae0a2af644d61ed"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-green-final/results.jsonl",
+      "bytes": 1102882,
+      "sha256": "a8122ce31149b2e49a3a05557473cee73d7eb42f296899e7581b88ba70442893"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-green-final/state.json",
+      "bytes": 616,
+      "sha256": "1a8e7a129129d18049f14032bc6eb44e582ef775207fb436dc6ae25e128b5d3e"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-green-final/stream.log",
+      "bytes": 2184,
+      "sha256": "650d22ec075815106aef53ed05d8a410a0d14e9bb2ddb11ffa647f3eca02e3d0"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-green-final/summary.md",
+      "bytes": 476701,
+      "sha256": "42b5408a6fe19ad950157a9f6f23551c96fbb5a0780770bbe9a4931b938db9bc"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-green-final/test-output.log",
+      "bytes": 513,
+      "sha256": "fc9d3b2cff476984b0ec6369d7701720f54515f6c66dddfed18840e53e866887"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-green.log",
+      "bytes": 4655,
+      "sha256": "b1e2adaed819605381011ba729b295e9dfdf34c76a5e617555b7342d9fb220f3"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-green/results.json",
+      "bytes": 1144152,
+      "sha256": "0c85f38bdc106e1df1aac799c236f47566db2e5e420b9c496d9878116c06f78e"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-green/results.jsonl",
+      "bytes": 1102883,
+      "sha256": "ed9777739406306114fcdeab4ca1de6672785fbdfb6d620c57b08b9df6900b02"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-green/state.json",
+      "bytes": 610,
+      "sha256": "bcc59ed2266aab6c1ff8cacbd1ea53a85cb907917df04a351ab0bc749eb33d0c"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-green/stream.log",
+      "bytes": 2166,
+      "sha256": "201e36cb50255105afb40a25cfd207d8000d3946feeaad9ec7412600cc616818"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-green/summary.md",
+      "bytes": 476701,
+      "sha256": "46007eef9e65cacfa7e0777af8ffd345a1d1fe8983d27064956c87add6ef1eff"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-green/test-output.log",
+      "bytes": 513,
+      "sha256": "fc9d3b2cff476984b0ec6369d7701720f54515f6c66dddfed18840e53e866887"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-red-full.log",
+      "bytes": 12522,
+      "sha256": "dc306e18db649dfdb91058c99d4be37648f02290795b083516d3f24be027c660"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-red-full/results.json",
+      "bytes": 1168157,
+      "sha256": "11bc0474e8fd07b898e624bc5d69ed43f9b7b553d52b6936253d2c975018c0d2"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-red-full/results.jsonl",
+      "bytes": 1129957,
+      "sha256": "d2ab9fd6c0978c750bd675cdb75ff7666b090fa977de911c289176d9a7615e45"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-red-full/state.json",
+      "bytes": 336,
+      "sha256": "3069886bb0ad29242c3b7849c0e6db492a7a490e39ded549ee6226911cd13b02"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-red-full/stream.log",
+      "bytes": 5959,
+      "sha256": "0af95cb68b2ed59719ec44fd4360804b3b592169409e2b78cc0c4189d812113d"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-red-full/summary.md",
+      "bytes": 495079,
+      "sha256": "d92f4fb4f580acdca29416c999b1671dba9e17025edf17e88aa0ab3fccf0b3f3"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-red-full/test-output.log",
+      "bytes": 171,
+      "sha256": "141e34ba8484161fedef9ccd0c4641df78fa770079c8473dc4708a819e3ca6b5"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-red.log",
+      "bytes": 1262,
+      "sha256": "bb7299c34ab04fb189d6aa7c21477fe3f5bdb2f50a53702a38b957a684691a8a"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-red/results.json",
+      "bytes": 1055,
+      "sha256": "b1a60b1e8cd16b8709b8b318c55ec813551a880cebb2458230469a6f9f4548ae"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-red/stream.log",
+      "bytes": 544,
+      "sha256": "f8a314edd10e6a95e0172a70e2c84951ec0b3e9a7d37529cd88d47ea06046fce"
+    },
+    {
+      "path": "records/acquisition-repair/gaps-red/summary.md",
+      "bytes": 1270,
+      "sha256": "ad61f71c821f107b8b2dd3feab2f9fa9d8a8de384034bb6f7793c68b74651631"
+    },
+    {
+      "path": "records/acquisition-repair/helper-green.log",
+      "bytes": 364,
+      "sha256": "b8a88f8fa866f5c6f09238baa5b0f47b5b52e869b3225389a9afbaa25ffcbd4c"
+    },
+    {
+      "path": "records/acquisition-repair/input-frame.patch",
+      "bytes": 1528,
+      "sha256": "21a02cdc505ac2c53c449ec4908545d7a7eab6aa37436fc32449914bbe58d148"
+    },
+    {
+      "path": "records/acquisition-repair/input-frame.registered-red.ts",
+      "bytes": 9806,
+      "sha256": "a4b637e6d72291965caae6562b458b2c5c0c1a5cedafa23647cca72aa3201a51"
+    },
+    {
+      "path": "records/acquisition-repair/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/acquisition-repair/mutants/decorated-input-hardcoded.json",
+      "bytes": 1045,
+      "sha256": "93d4a352ce953c2bc745c8583205c4fc0d49a51c712d4335526f11470f7ab588"
+    },
+    {
+      "path": "records/acquisition-repair/mutants/decorated-input-wrong-engine.json",
+      "bytes": 337,
+      "sha256": "f825fba6dfba170a32483fe820ab91e00e0cfe2a4fa8ac890dbc3e8d029984e8"
+    },
+    {
+      "path": "records/acquisition-repair/mutants/input-frame-hardcoded.json",
+      "bytes": 1037,
+      "sha256": "57c2d7c7485e914808df0f6b44513b76f15d73a978de403a1cd2f72307deab19"
+    },
+    {
+      "path": "records/acquisition-repair/mutants/input-frame-wrong-engine.json",
+      "bytes": 329,
+      "sha256": "5a91c9f2f9f063b31b4066f8b1a83f918173745cb036266bdf117b9eeca6c8a9"
+    },
+    {
+      "path": "records/acquisition-repair/named-caller-probe.cjs",
+      "bytes": 5613,
+      "sha256": "91bf35871a6f9e0a5f56a00673dbf16d7d98bb453ff1fdea87b3c05c94262b21"
+    },
+    {
+      "path": "records/acquisition-repair/named-caller-probe.json",
+      "bytes": 31766,
+      "sha256": "a0c143f4891336e3363f96f92a8e8de2f0dcc6c31bf2067a2a043765f432a757"
+    },
+    {
+      "path": "records/acquisition-repair/named-caller-probe.log",
+      "bytes": 177,
+      "sha256": "c106e66ab1540ff3f7b34185b49269ac01b2ded968e85a884b7c38a485b54a10"
+    },
+    {
+      "path": "records/acquisition-repair/owned-mutant-results.json",
+      "bytes": 9167,
+      "sha256": "a8da6b5063c5cd9a00920428bce0b3899e6f5ba4e6a0f7f4ddd2dbfdc9c5d64f"
+    },
+    {
+      "path": "records/acquisition-repair/receiving-hash-interval.json",
+      "bytes": 1317,
+      "sha256": "3039d70701c3f0df6dba91c5b61bfadf75ae33805b7aa5eba7efda9c13953d50"
+    },
+    {
+      "path": "records/acquisition-repair/receiving-midrun-input-sha256.json",
+      "bytes": 649,
+      "sha256": "1fe568a5329e199256eb0b080af611db9a241cf9873d486888348d2f24b9074b"
+    },
+    {
+      "path": "records/acquisition-repair/registered-green-final.log",
+      "bytes": 398,
+      "sha256": "1f34bec92b1490973ea0556189ebb8d937f3c555640f58e0eab183ceea19aba3"
+    },
+    {
+      "path": "records/acquisition-repair/registered-green.log",
+      "bytes": 398,
+      "sha256": "7ad6958f9a0b619cd3dde38d2b9aa6ac65c70d3fb71510cfa743fecd793109a4"
+    },
+    {
+      "path": "records/acquisition-repair/registered-red.log",
+      "bytes": 75011,
+      "sha256": "39bc7e6a770789f97d3720dbba351bc8547f8e7bba69b6c08ac0ed3b39c12840"
+    },
+    {
+      "path": "records/acquisition-repair/review-controlled.json",
+      "bytes": 18131,
+      "sha256": "6e05b691ad4ec7ec214da95f41f2fc2adc078325ffd7f5a4b236e854b70ba78d"
+    },
+    {
+      "path": "records/acquisition-repair/review-firefox-pure.cjs",
+      "bytes": 5158,
+      "sha256": "8ddc9c93c1a4e03b341c6d2a097f839fec02d5c5d02f3bdddd1fd6c5d838e5ff"
+    },
+    {
+      "path": "records/acquisition-repair/review-firefox-pure.log",
+      "bytes": 6404,
+      "sha256": "e86416829a14d8964f3f95e03fe853ee5bacf0076f41b97a9f388a9d1ca4538a"
+    },
+    {
+      "path": "records/acquisition-repair/review-firefox-verification.json",
+      "bytes": 8766,
+      "sha256": "d499b40f6bf0c26b5616e9e77799e12c65b738ac8c8eb719d2539e1a5e494b00"
+    },
+    {
+      "path": "records/acquisition-repair/review-firefox.md",
+      "bytes": 11818,
+      "sha256": "052791dfd281689e8932a9863b131f564509e692fb57d5a30e6aced45dc5f578"
+    },
+    {
+      "path": "records/acquisition-repair/review-platform-verification.json",
+      "bytes": 8968,
+      "sha256": "e41ba6317a90b3eed3b503c31f8ebcfdf34c7c91b917ce615671ccaf03101e37"
+    },
+    {
+      "path": "records/acquisition-repair/review-platform-verify.cjs",
+      "bytes": 7860,
+      "sha256": "54c4d73a788e3ffc57ecc902bb8adae21e4457417e447e055749b27be11b9cc2"
+    },
+    {
+      "path": "records/acquisition-repair/review-platform.md",
+      "bytes": 13757,
+      "sha256": "cc777c1a7023d5dd63b676d3d34b4b223170d39dd461a3b12ad67fe2b7cb8923"
+    },
+    {
+      "path": "records/acquisition-repair/typecheck-all-changed.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/acquisition-repair/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/acquisition-repair/unchanged-caller-probe.cjs",
+      "bytes": 5459,
+      "sha256": "a40cc1c64008fbc8bcf4826382b828cc2097edc5ab43b8d0ccc7df92cecdfdee"
+    },
+    {
+      "path": "records/acquisition-repair/unchanged-caller-probe.json",
+      "bytes": 31738,
+      "sha256": "2bd175b27854ecd3183ccd9d4fd73c71995a3c1da9d5478964e8de38673c88d8"
+    },
+    {
+      "path": "records/acquisition-repair/unchanged-caller-probe.log",
+      "bytes": 177,
+      "sha256": "c106e66ab1540ff3f7b34185b49269ac01b2ded968e85a884b7c38a485b54a10"
+    },
+    {
+      "path": "records/acquisition-repair/webkit-decorated-input.log",
+      "bytes": 683,
+      "sha256": "dd51dfb4ebca0dc85a6c2b32bd840f4ad90b867506b5296815fcd914fc8e17ef"
+    },
+    {
+      "path": "records/acquisition-repair/webkit-input-frame.log",
+      "bytes": 592,
+      "sha256": "824b8f12f39e4f3ac484bb198ebab345b260171d713686602b8f3da05e077205"
+    },
+    {
+      "path": "reviewed-source/oracles/browser-launch.ts",
+      "bytes": 1680,
+      "sha256": "e5465b1692c609eb9abd08a6ce5079ed248660bf60b025b7e0106942861f2930"
+    },
+    {
+      "path": "reviewed-source/oracles/decorated-input.oracle.test.ts",
+      "bytes": 10258,
+      "sha256": "6c9a23c195c72a637ae06d9e99564dceab993634a8c5018f93b7d963ed2d73f2"
+    },
+    {
+      "path": "reviewed-source/oracles/input-acquisition-harness.ts",
+      "bytes": 2340,
+      "sha256": "2b810c52b90052c0ba5794fe184a6c6e2bd579a70431dc5c4a3cd83cff6ac096"
+    },
+    {
+      "path": "reviewed-source/oracles/input-acquisition.oracle.test.ts",
+      "bytes": 8918,
+      "sha256": "3d8b9bcbbc910877f20f30796f0149c3523c6dc205d7cb68812728fab0afb266"
+    },
+    {
+      "path": "reviewed-source/oracles/input-acquisition.vitest.config.ts",
+      "bytes": 283,
+      "sha256": "2145bbe48d56a61495bd7021886fa2f23fa54c8113eaaeccaaefc389ed86d27b"
+    },
+    {
+      "path": "reviewed-source/oracles/input-frame.oracle.test.ts",
+      "bytes": 9335,
+      "sha256": "3ff6694b8d747671f3089acb66c9e4270c9fbdda4e0c3f210add8b1b0fdfd3b1"
+    }
+  ],
+  "reviewedSourceSHA256": {
+    "oracles/input-frame.oracle.test.ts": "3ff6694b8d747671f3089acb66c9e4270c9fbdda4e0c3f210add8b1b0fdfd3b1",
+    "oracles/decorated-input.oracle.test.ts": "6c9a23c195c72a637ae06d9e99564dceab993634a8c5018f93b7d963ed2d73f2",
+    "oracles/input-acquisition.oracle.test.ts": "3d8b9bcbbc910877f20f30796f0149c3523c6dc205d7cb68812728fab0afb266",
+    "oracles/input-acquisition-harness.ts": "2b810c52b90052c0ba5794fe184a6c6e2bd579a70431dc5c4a3cd83cff6ac096",
+    "oracles/input-acquisition.vitest.config.ts": "2145bbe48d56a61495bd7021886fa2f23fa54c8113eaaeccaaefc389ed86d27b",
+    "oracles/browser-launch.ts": "e5465b1692c609eb9abd08a6ce5079ed248660bf60b025b7e0106942861f2930"
+  }
+}

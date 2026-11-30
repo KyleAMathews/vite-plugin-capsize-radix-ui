@@ -1,0 +1,14 @@
+{
+  "verifiedRawMembers": 1501,
+  "verifiedDirectFiles": 32,
+  "verifiedFinalSources": 9,
+  "receivedAssertions": 3322,
+  "packageChecks": 35,
+  "compatibility": {
+    "status": "RED",
+    "sheets": 23,
+    "findings": 1206
+  },
+  "productionChangedDuringPackaging": false,
+  "release": false
+}

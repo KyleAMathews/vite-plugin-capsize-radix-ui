@@ -1,0 +1,329 @@
+{
+  "acceptedWithinBounds": true,
+  "actualSelectedRootChecks": 415,
+  "freshRootReports": [
+    {
+      "file": "receiving.json",
+      "passed": 140,
+      "unrelatedSkippedArithmeticRegistrations": 144
+    },
+    {
+      "file": "recipe-neighbors.json",
+      "passed": 275,
+      "unrelatedSkippedArithmeticRegistrations": 0
+    }
+  ],
+  "freshChecksAreExactSubsetOfPaired1681": true,
+  "reusedCandidateIdentities": 1266,
+  "pairedDistinctPerArm": 1681,
+  "actualBeforeCode626ReusedFromBNotFreshlyRerun": true,
+  "packageEntryChecks": 35,
+  "commands": [
+    {
+      "name": "root-types",
+      "command": [
+        "pnpm",
+        "run",
+        "check"
+      ],
+      "exit": 0,
+      "seconds": 1.8525450229644775
+    },
+    {
+      "name": "targeted-lint",
+      "command": [
+        "pnpm",
+        "exec",
+        "eslint",
+        "src/typography/code-styles.ts",
+        "oracles/code-rendering.oracle.test.ts",
+        "oracles/scalar-inline-code.oracle.test.ts",
+        "oracles/responsive-code.oracle.test.ts"
+      ],
+      "exit": 0,
+      "seconds": 0.8547730445861816
+    },
+    {
+      "name": "scalar-types",
+      "command": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "--project",
+        "oracles/scalar-inline-code.tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": 0,
+      "seconds": 0.7903881072998047
+    },
+    {
+      "name": "responsive-types",
+      "command": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "--project",
+        "oracles/responsive-code.tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": 0,
+      "seconds": 1.1019480228424072
+    },
+    {
+      "name": "receiving",
+      "command": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "raw-evidence.tar.gz::final-current/receiving.vitest.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile.json=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/receiving.json"
+      ],
+      "exit": 0,
+      "seconds": 37.106993198394775
+    },
+    {
+      "name": "recipe-neighbors",
+      "command": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "oracles/recipe-receiving.vitest.config.ts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile.json=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/recipe-neighbors.json"
+      ],
+      "exit": 0,
+      "seconds": 51.37544226646423
+    },
+    {
+      "name": "package-build",
+      "command": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 3.116328001022339
+    },
+    {
+      "name": "package-entry",
+      "command": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "oracles/adapter-package.vitest.config.ts",
+        "--reporter=json",
+        "--outputFile=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/package-entry.json"
+      ],
+      "exit": 0,
+      "seconds": 0.8014698028564453
+    },
+    {
+      "name": "demo-build",
+      "command": [
+        "pnpm",
+        "run",
+        "demo:build"
+      ],
+      "exit": 0,
+      "seconds": 2.2857208251953125
+    },
+    {
+      "name": "size",
+      "command": [
+        "node",
+        "scripts/measure-typography-css.mjs",
+        "--out",
+        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/size"
+      ],
+      "exit": 0,
+      "seconds": 3.734391212463379
+    },
+    {
+      "name": "compatibility",
+      "command": [
+        "node",
+        "scripts/check-css-compat.mjs",
+        "--out",
+        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/compatibility"
+      ],
+      "exit": 1,
+      "seconds": 1.4068243503570557
+    }
+  ],
+  "canonicalPromotedSources": {
+    "src/typography/code-styles.ts": "0f0cfbc649598168d978a7f59885166e8d1a3263a5671ba549fcada75c9a5115",
+    "oracles/code-rendering.oracle.test.ts": "664776d4c9f398cff90d686dfff71446b46e6021705e0972ac5920baa22cd8eb",
+    "oracles/scalar-inline-code.oracle.test.ts": "27d70912e6d14fe621978819316239e21a4e213ce49aed72313e9e253ff33e13",
+    "oracles/responsive-code.oracle.test.ts": "200d3840e9a74615c1571caef8ab4b57e533f23df969de5393b1e0813a188321"
+  },
+  "prerequisites": {
+    "src/typography/stylesheet.ts": "d194bb381a09b71d19d8dde64fca066bd23692b2bbf8ec5665bad8ee9278d7f7",
+    "src/typography/stylesheet-groups.ts": "7f02ee9c119785187f2779f0db941a88a0f20fc9ed43aa05e683dfa404724e7e",
+    "src/typography/mui.ts": "a870fd537476710a2b85ed67d82a93155de821ab5ab4a3d55920c0e30106f382"
+  },
+  "candidateCurrentBinding": {
+    "byteIdenticalInputs": 1007,
+    "totalFrozenInputs": 1010,
+    "rebuiltDemoOutputs": [
+      {
+        "file": "prototype/dist/demo/assets/index-CBc_yKi-.js",
+        "candidateSha256": "5497fa11bb437c77e496fb33593f20678032ae69e6487cfd8491553d4d247387",
+        "currentSha256": null,
+        "reason": "generated demo rebuilt after promotion; not a receiving source/model/font input"
+      },
+      {
+        "file": "prototype/dist/demo/engine.js",
+        "candidateSha256": "2d26db6babe4c327204607302150617f03829ba98fb611c8c07361cad71de250",
+        "currentSha256": "42c2a6cd18001b5f8296bf1721417916ae25daa9c285f24db737154d17a020b7",
+        "reason": "generated demo rebuilt after promotion; not a receiving source/model/font input"
+      },
+      {
+        "file": "prototype/dist/demo/index.html",
+        "candidateSha256": "b5c5c348749ef521c21c908c261dee76b389f9603a57d88ce8a98b4aef46d2e5",
+        "currentSha256": "ff6d767110ba08d20ca531de154a057f97473fd1815cce551f69189ea2de6120",
+        "reason": "generated demo rebuilt after promotion; not a receiving source/model/font input"
+      }
+    ],
+    "typographySources": 41,
+    "oracleFiles": 483,
+    "exactFontInputs": 102,
+    "sharedDependencyEntries": 7,
+    "sourceAudit": "raw-evidence.tar.gz::final-current/closing-source-controls.json",
+    "closingAudit": "raw-evidence.tar.gz::final-current/closing-controls.json"
+  },
+  "size": {
+    "rows": [
+      {
+        "adapter": "radix",
+        "snapshots": 1,
+        "before": 107570,
+        "after": 103854,
+        "gzipBefore": 8051,
+        "gzipAfter": 7792,
+        "brotliBefore": 5768,
+        "brotliAfter": 5629,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "base-ui",
+        "snapshots": 1,
+        "before": 59653,
+        "after": 55919,
+        "gzipBefore": 5614,
+        "gzipAfter": 5182,
+        "brotliBefore": 4239,
+        "brotliAfter": 4163,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "shadcn",
+        "snapshots": 1,
+        "before": 153017,
+        "after": 149283,
+        "gzipBefore": 8728,
+        "gzipAfter": 8290,
+        "brotliBefore": 5389,
+        "brotliAfter": 5314,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "mui",
+        "snapshots": 1,
+        "before": 958683,
+        "after": 955037,
+        "gzipBefore": 32051,
+        "gzipAfter": 31373,
+        "brotliBefore": 14531,
+        "brotliAfter": 14535,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": false
+      },
+      {
+        "adapter": "radix",
+        "snapshots": 3,
+        "before": 229267,
+        "after": 201793,
+        "gzipBefore": 17897,
+        "gzipAfter": 16421,
+        "brotliBefore": 9646,
+        "brotliAfter": 9125,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "base-ui",
+        "snapshots": 3,
+        "before": 123135,
+        "after": 109108,
+        "gzipBefore": 10013,
+        "gzipAfter": 9031,
+        "brotliBefore": 6251,
+        "brotliAfter": 6059,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "shadcn",
+        "snapshots": 3,
+        "before": 461338,
+        "after": 450047,
+        "gzipBefore": 24782,
+        "gzipAfter": 23444,
+        "brotliBefore": 8752,
+        "brotliAfter": 8479,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": true
+      },
+      {
+        "adapter": "mui",
+        "snapshots": 3,
+        "before": 1889682,
+        "after": 1875654,
+        "gzipBefore": 83293,
+        "gzipAfter": 78776,
+        "brotliBefore": 22357,
+        "brotliAfter": 21722,
+        "matchesReceivedCandidate": true,
+        "nativeRolesUnchanged": false
+      }
+    ],
+    "allCandidateHashesMatch": true,
+    "targetsUnchanged": true
+  },
+  "allEightCandidateCssHashesMatch": true,
+  "muiScalarBrotliIncreaseBytes": 4,
+  "muiNativeRoleStringsAndHashesChanged": true,
+  "frozenStudyFiles": 63,
+  "frozenStudiesChanged": [],
+  "open": {
+    "candidateKilled": 27,
+    "candidateOpen": 28,
+    "originalQuotientFrameworkOpen": 7,
+    "numericalGuardReceivingOpen": 20,
+    "sharedM17": 1,
+    "untouchedFunctionSitesUnexecuted": 82,
+    "help008SHA256": "9153d570a09899234cddca534c849db91a3333bf0005ee1c2fed23d877191817"
+  },
+  "compatibility": {
+    "status": "RED",
+    "exit": 1,
+    "generatedFixtures": 23,
+    "findings": 1206,
+    "browserFloorPassing": false
+  },
+  "closingReview": "raw-evidence.tar.gz::final-current/closing-review.md",
+  "closingHashes": "raw-evidence.tar.gz::final-current/closing-hashes.json",
+  "zeroGapOrUniversalNumericOrFullOperatorOrFiftyTimesOrBrowserOSFallbackOrReleaseReadyClaim": false
+}

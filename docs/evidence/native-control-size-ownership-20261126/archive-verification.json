@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "directFiles": 24,
+  "uniqueTarObjects": 397,
+  "logicalRecords": 889,
+  "originalInputHashesRetained": 1063,
+  "notAllOriginalInputBytesBundled": true,
+  "productionGraphs": 8,
+  "flat42SourceManifestVerified": true,
+  "sixProductionAndFourOracleAdoptionVerified": true,
+  "cleanRED42Pass52Fail_GREEN94_Alias42Pass52Fail_RuntimeAuthoredKill1": true,
+  "original730InOverall984Pass111FailFullyAccounted": true,
+  "selected104With261SkipsAndCode626Bound": true,
+  "ordinaryCanonical94AndPackage35Bound": true,
+  "allEightSizeOutputsMatchParent": true,
+  "allNineteenGreenBatchPathsDeduplicateToOneObject": true,
+  "compatibilityRED23And1206_Study63Bound": true,
+  "noProductExecutionByArchiveVerifier": true,
+  "releaseClaim": false,
+  "scope": "Archive integrity and saved-data verification only; no product execution."
+}

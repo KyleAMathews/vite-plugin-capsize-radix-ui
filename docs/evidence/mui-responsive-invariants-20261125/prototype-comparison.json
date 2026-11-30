@@ -1,0 +1,66 @@
+{
+  "status": "prototype only; virtual MUI source. Not behavioral certification or canonical adoption",
+  "rows": [
+    {
+      "file": "radix-1.css",
+      "beforeRaw": 215674,
+      "afterRaw": 215674,
+      "identical": true
+    },
+    {
+      "file": "base-ui-1.css",
+      "beforeRaw": 108537,
+      "afterRaw": 108537,
+      "identical": true
+    },
+    {
+      "file": "shadcn-1.css",
+      "beforeRaw": 201901,
+      "afterRaw": 201901,
+      "identical": true
+    },
+    {
+      "file": "mui-1.css",
+      "beforeRaw": 1843076,
+      "afterRaw": 1843076,
+      "identical": true
+    },
+    {
+      "file": "radix-3.css",
+      "beforeRaw": 646526,
+      "afterRaw": 646526,
+      "identical": true
+    },
+    {
+      "file": "base-ui-3.css",
+      "beforeRaw": 323857,
+      "afterRaw": 323857,
+      "identical": true
+    },
+    {
+      "file": "shadcn-3.css",
+      "beforeRaw": 607400,
+      "afterRaw": 607400,
+      "identical": true
+    },
+    {
+      "file": "mui-3.css",
+      "beforeRaw": 5405005,
+      "afterRaw": 3802385,
+      "identical": false
+    }
+  ],
+  "prototype": {
+    "candidate-mui.ts": "a5398da6df7cc1d693ccdcafa64ada5f93d64967fdad02efe9b4d13202309abe",
+    "mui-role-invariants.ts": "20dd222b97c3db4c3b864e755b86d01386e41aae58a485b9902d7177ba660ab9",
+    "measure-candidate.mjs": "f2d18b65737f21fb1265dcef63710eda2217caf4491e5ba93fd3529c0935fae4"
+  },
+  "unchangedCurrentMui": "b11727b150444f335f4e34548ab1b3f5d1ae530afa71263511795cb7c66480d7",
+  "beforeReport": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/css-normalization-groups/final-size/results.json",
+  "projection": {
+    "path": "src/typography/mui.ts",
+    "actualSource": "candidate-mui.ts",
+    "actualSourceSHA256": "a5398da6df7cc1d693ccdcafa64ada5f93d64967fdad02efe9b4d13202309abe",
+    "note": "The generic prototype benchmark sourceSha256 originally read physical canonical files; this explicit substitution record corrects interpretation. Canonical after-size hashes independently match every prototype emitted CSS file."
+  }
+}

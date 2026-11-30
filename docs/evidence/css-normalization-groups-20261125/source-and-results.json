@@ -1,0 +1,67 @@
+{
+  "head": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "uncommitted working tree; content hashes identify reviewed source",
+  "sources": {
+    "src/typography/stylesheet.ts": "2b093c7f70c7de8bbfcc24817fb4e5093d1336c2f3d4c8443c112e2b7369d3b8",
+    "src/typography/stylesheet-groups.ts": "c99d2a9382d71664a3811460cb6d2f934b2909fb4a4a527f4f9572c10128808f",
+    "oracles/typography.oracle.test.ts": "89e86262dab39623426decd3ebf5b5814067ae0bd790304d9702cd64b572321f",
+    "oracles/facade-rendering.ts": "00861daf98ed629b077da8df8019ea55e472fe16b5b4991639665d89bb502f76",
+    "oracles/typography-surface.oracle.test.ts": "c316fd53d369a572d289c364a1c14fe1cb186822bf42802074d1170dd7f2ef09",
+    "oracles/utility-integration.oracle.test.ts": "924f619ace5e83ba1202ebdc8636a69279afddd7effaa4be4d931bbc7eb26d06",
+    "oracles/utility-integration-driver.ts": "40a58664cb9146c4f6a117cbf7190e031c28849f3055067acffab82c69af222d",
+    "oracles/utility-integration-fixture.tsx": "c1fdd3e5dce17423c7997a44e245b6848320ed29a80df2a624a3cdbfb48db96a",
+    "oracles/stylesheet-groups-gaps.vitest.config.ts": "19f30bfa9530a095c9a3380664956006e32c14bc021a25fe77eb42e162a9dde5",
+    "oracles/mutants/stylesheet-groups/faults.json": "81a176090c685e24a5b64977e754bc23f55485ba8a585a5d5365432781496934",
+    "scripts/measure-typography-css.mjs": "fce56a476090d097722d144a2755d4ac8248d6dc058030a61aa2bab883f36951"
+  },
+  "results": {
+    "before-oracles": {
+      "numTotalTests": 1210,
+      "numPassedTests": 1210,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "after-oracles": {
+      "numTotalTests": 1210,
+      "numPassedTests": 1210,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "before-recipes": {
+      "numTotalTests": 198,
+      "numPassedTests": 198,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "after-recipes": {
+      "numTotalTests": 198,
+      "numPassedTests": 198,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "behavior-before-boundary": {
+      "numTotalTests": 184,
+      "numPassedTests": 184,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "behavior-after-neighbors": {
+      "numTotalTests": 402,
+      "numPassedTests": 402,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "behavior-whitespace-boundary": {
+      "numTotalTests": 184,
+      "numPassedTests": 184,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "code-package-neighbors": {
+      "numTotalTests": 661,
+      "numPassedTests": 661,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    }
+  }
+}

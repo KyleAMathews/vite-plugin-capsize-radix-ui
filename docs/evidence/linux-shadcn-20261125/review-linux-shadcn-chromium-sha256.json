@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "frozen-final-chromium-review",
+  "files": [
+    {
+      "file": "review-linux-shadcn-chromium.md",
+      "sha256": "6b8ea9037ba83bef6d280f37ea1bfdaa2b9373d44587d0a86012538b5dde2cf8"
+    },
+    {
+      "file": "review-linux-shadcn-chromium-checks.cjs",
+      "sha256": "d144073b70b5480de4a6873c9c0f6993c789914c50eb7de63b57cdb5c6422ddc"
+    },
+    {
+      "file": "review-linux-shadcn-chromium-checks.json",
+      "sha256": "c4a574f52d6589b64e2d8ba36d57df67983ffb25574a1f9680481c70f45a6372"
+    },
+    {
+      "file": "review-linux-shadcn-firefox-sha256.json",
+      "sha256": "a06e93d1f8bd18300490546165b4fd47ff1e51c51038b62eb3c7b708f8ae9141"
+    },
+    {
+      "file": "review-expected-inventory.json",
+      "sha256": "b2fc82ca6541775ddb51c1aecdaf0b3d4085683e9074bceff747b37225192c8b"
+    },
+    {
+      "file": "chromium-diagnostic/setup.json",
+      "sha256": "63627693fcf9b9607ba7449af3e24e6a2d3a03c6a2c3910fc1cb09d7f8f9904a"
+    },
+    {
+      "file": "chromium-diagnostic/vitest.json",
+      "sha256": "7984b1c2de937e89a224903e38b96078b01c4b406e4dd4b8c84e826c6e374027"
+    },
+    {
+      "file": "chromium-diagnostic.lifecycle.json",
+      "sha256": "ad7d68b60ffc4a9ea0ecd278d31205e0e9a9b24d6616c447e55159746c6eb116"
+    },
+    {
+      "file": "chromium-diagnostic.log",
+      "sha256": "1567fa86c19d1c2ecc58fba8532194dabf5d1f84451c44c92e71e1a1415473b0"
+    },
+    {
+      "file": "preparation.json",
+      "sha256": "480df56af287de13723aff09607014efe22786ebb411f3218e221c73921fe6d9"
+    },
+    {
+      "file": "transport-result.json",
+      "sha256": "ddc16e33e08cf0769648258727b81ae9c6f650d768a39180b583358de7422a01"
+    },
+    {
+      "file": "run.cjs",
+      "sha256": "22216c2c98b8a42c3509b95de746672a7064d7f283982ece47ec21e786058c75"
+    },
+    {
+      "file": "receive.cjs",
+      "sha256": "3a568e7182ee4c4984fa3955d4df163a9f63472e18940fcead69c6b3948e3651"
+    },
+    {
+      "file": "diagnostic.config.mjs",
+      "sha256": "5ac82d18d0e0a26da021ef4a60788237855c3b6543736ce2ef6e51e267319f3d"
+    }
+  ]
+}

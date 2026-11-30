@@ -1,0 +1,18 @@
+{
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "Scratch mechanism experiment, NOT adopted production oracle or shipped repair.",
+  "fontInputs": "Original demo WOFF2 sources and independently audited unchanged SFNT decoding; source/derived hashes in review-metric-byte-audit.json.",
+  "sha256": {
+    "metric-table-probe-before-keyboard.cjs": "d836e13ec672023a5e00e969e6e6e3a15b75f0d67233263d73ce39f7605ee548",
+    "metric-table-probe.cjs": "e32baf3663e903a3e814415feba3cb25447ad81f1f8abbdde8347113969ff5e3",
+    "metric-css-gap-probe.cjs": "06224e9eb0b8419c111d1a394e29a5ae6a9ad97aa1d3e14637c4808b467507e6",
+    "review-metric-byte-audit.cjs": "bddbc04379d4b46bb8beb79da1bda9da63bf7ee4767fd491d95b3d2dfbc24428",
+    "metric-table-probe.json": "2112f0359ec8dac0dc9b0ef79a17f113d68d0cd75bb0837eeed495e69953a8ad",
+    "metric-table-small-carets.json": "17565ce384085e950b21668c4599cd23a62e5a0e1fb4b3a82577596448fb0982",
+    "metric-table-small-editing.json": "08ca8fe6988464d566a385f4b678f646eee1a98c5bfdbf9acf2928172ade5f85",
+    "metric-table-small-keyboard.json": "237946f1cc36619e637d72844c835352adae8706a5823bf243124ecbd8e16315",
+    "metric-css-gap-readback.json": "b254f2356b1d8c40bc8135fe46cafb235e73ee278e40cb410e8c76f4600d2a1c",
+    "review-metric-byte-audit.json": "4a9f5ed5602b7f59516148c5178486d0d8190d0f9e95f17b0b5721fb7bfa905f"
+  },
+  "productionNormalizerSha256": "c041516b7f9c7f2e63559f2767241e844b203458153a196a4a000e70fc7028d7"
+}

@@ -1,0 +1,84 @@
+{
+  "scope": "read-only independent source review, no execution",
+  "files": {
+    "/Users/kyle.mathews/programs/typography-next/src/typography/stylesheet-groups.ts": "c99d2a9382d71664a3811460cb6d2f934b2909fb4a4a527f4f9572c10128808f",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/stylesheet.ts": "2b093c7f70c7de8bbfcc24817fb4e5093d1336c2f3d4c8443c112e2b7369d3b8",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/code-styles.ts": "989d58a25f0fb2dcdb88560d769f4639a5c4ac393db05e67dab8d32d78e5d24a",
+    "/Users/kyle.mathews/programs/typography-next/src/typography/font-normalization.ts": "a982ff23fd91bfe87156d5911c3d9983ed4bcd868f210ffce9e12860c6da9ef7",
+    "/Users/kyle.mathews/programs/typography-next/oracles/code-rendering.oracle.test.ts": "b8049ea2d6b6be54803dd68ae5300e0e5082a2181ec0e3df68e234f092adbb25",
+    "/Users/kyle.mathews/programs/typography-next/oracles/code-orders.ts": "9b9601eb497074183f6d28b95ec1e6c106e375d9266ad31fd6acaf4cee000962",
+    "/Users/kyle.mathews/programs/typography-next/oracles/code-ratio-grouping-gaps.vitest.config.ts": "fb63adc09bc03741614bb7529b9732ef1d7ecd8f952aec2b63732cbd5a6873de",
+    "/Users/kyle.mathews/programs/typography-next/oracles/mutants/code-ratio-grouping/faults.json": "15c8f89a1ab6daa17811dc629be81ada0b8c6ae329ac6510b63995053b75d42d",
+    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/ordered-ratio-adoption/candidate-stylesheet-groups.ts": "3ea8c96e7232f7d9d4ba5ce98db573e914c59f4662417c17f6234a299fecd3e0"
+  },
+  "reviewedFaults": [
+    {
+      "source": "src/typography/stylesheet-groups.ts",
+      "author": "same-value ratio refactor behavioral challenge",
+      "id": "ratio-groups-merge-competing-values",
+      "find": "const key = JSON.stringify([feature, entries[index][1][property]])",
+      "replace": "const key = JSON.stringify([feature])",
+      "intent": "Give source and substituted code owners the same ratio despite different local denominators"
+    },
+    {
+      "source": "src/typography/stylesheet-groups.ts",
+      "author": "same-value ratio refactor behavioral challenge",
+      "id": "ratio-groups-code-source-denominator",
+      "find": "group.style[property] = entries[partition[0]][1][property]",
+      "replace": "group.style[property] = entries[partition[0]][1][property].replaceAll(`var(--type-code-scale)`, `var(--type-font-scale, 1)`)",
+      "intent": "Let original body-face em correction replace code em correction in nested code captures"
+    },
+    {
+      "source": "src/typography/stylesheet-groups.ts",
+      "author": "same-value ratio refactor behavioral challenge",
+      "id": "ratio-groups-drop-local-ratio",
+      "find": "indices.map((i) => entries[i][0]).join(`,\\n`),\n      style,",
+      "replace": "indices.map((i) => entries[i][0]).join(`,\\n`),\n      Object.fromEntries(Object.entries(style).filter(([property]) => !property.startsWith(`--type-sub-code-`))),",
+      "intent": "Delete the grouped original-element ratio bindings from emitted output while retaining original-rule removal"
+    },
+    {
+      "source": "src/typography/stylesheet-groups.ts",
+      "author": "same-value ratio refactor behavioral challenge",
+      "id": "ratio-groups-hoist-to-scope",
+      "find": "indices.map((i) => entries[i][0]).join(`,\\n`),",
+      "replace": "Object.keys(style).some((property) => property.startsWith(`--type-sub-code-`)) ? `:scope` : indices.map((i) => entries[i][0]).join(`,\\n`),",
+      "intent": "Evaluate ratio dependencies on the ancestor instead of original code/source elements"
+    }
+  ],
+  "revisedFaults": [
+    {
+      "source": "src/typography/stylesheet-groups.ts",
+      "author": "same-value ratio refactor behavioral challenge",
+      "id": "ratio-groups-merge-competing-values",
+      "find": "const key = JSON.stringify([feature, entries[index][1][property]])",
+      "replace": "const key = JSON.stringify([feature])",
+      "intent": "Give source and substituted code owners the same ratio despite different local denominators"
+    },
+    {
+      "source": "src/typography/stylesheet-groups.ts",
+      "author": "same-value ratio refactor behavioral challenge",
+      "id": "ratio-groups-code-source-denominator",
+      "find": "group.style[property] = entries[partition[0]][1][property]",
+      "replace": "group.style[property] = entries[partition[0]][1][property].replaceAll(`var(--type-code-scale)`, `var(--type-font-scale, 1)`)",
+      "intent": "Let original body-face em correction replace code em correction in nested code captures"
+    },
+    {
+      "source": "src/typography/stylesheet-groups.ts",
+      "author": "same-value ratio refactor behavioral challenge",
+      "id": "ratio-groups-drop-local-ratio",
+      "find": "indices.map((i) => entries[i][0]).join(`,\\n`),\n      style,",
+      "replace": "indices.map((i) => entries[i][0]).join(`,\\n`),\n      Object.fromEntries(Object.entries(style).filter(([property]) => !property.startsWith(`--type-sub-code-`))),",
+      "intent": "Delete the grouped original-element ratio bindings from emitted output while retaining original-rule removal"
+    },
+    {
+      "source": "src/typography/stylesheet-groups.ts",
+      "author": "same-value ratio refactor behavioral challenge",
+      "id": "ratio-groups-hoist-to-scope",
+      "find": "insertions[indices[0]].push([\n      indices.map((i) => entries[i][0]).join(`,\\n`),\n      style,\n    ])",
+      "replace": "const ratioEntries = Object.entries(style).filter(([property]) => property.startsWith(`--type-sub-code-`))\n    if (ratioEntries.length) insertions[indices[0]].push([`:scope`, Object.fromEntries(ratioEntries)])\n    insertions[indices[0]].push([\n      indices.map((i) => entries[i][0]).join(`,\\n`),\n      Object.fromEntries(Object.entries(style).filter(([property]) => !property.startsWith(`--type-sub-code-`))),\n    ])",
+      "intent": "Hoist only relative-code ratios to scope while preserving every other grouped normalization binding on original elements"
+    }
+  ],
+  "revisedFaultsSHA256": "47ea2c9a9f4475040f43059a8258fbf299e412c7ea3f82f1334bacba955e0d8d",
+  "canonicalFaultsAfterReviewSHA256": "47ea2c9a9f4475040f43059a8258fbf299e412c7ea3f82f1334bacba955e0d8d"
+}

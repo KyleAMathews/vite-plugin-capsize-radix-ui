@@ -1,0 +1,72 @@
+{
+  "browser": "157.0.8103.79",
+  "platform": "darwin",
+  "passed": true,
+  "limits": "Dedicated plain-HTML managed article fixture; not actual shadcn component/native paint/font loading certification.",
+  "observations": [
+    {
+      "width": 900,
+      "profiles": [
+        {
+          "profile": "compact",
+          "lineHeight": 26.1,
+          "baselineDistance": 44.0625,
+          "openingIndent": "0px",
+          "continuingIndent": "0px",
+          "afterListIndent": "0px",
+          "firstMarginEnd": "18.5734px"
+        },
+        {
+          "profile": "regular",
+          "lineHeight": 26.1,
+          "baselineDistance": 44.09375,
+          "openingIndent": "0px",
+          "continuingIndent": "0px",
+          "afterListIndent": "0px",
+          "firstMarginEnd": "16.6091px"
+        },
+        {
+          "profile": "extended",
+          "lineHeight": 26.1,
+          "baselineDistance": 44.078125,
+          "openingIndent": "0px",
+          "continuingIndent": "0px",
+          "afterListIndent": "0px",
+          "firstMarginEnd": "13.3352px"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "profiles": [
+        {
+          "profile": "compact",
+          "lineHeight": 26.1,
+          "baselineDistance": 26.0625,
+          "openingIndent": "0px",
+          "continuingIndent": "22.5px",
+          "afterListIndent": "0px",
+          "firstMarginEnd": "0.573438px"
+        },
+        {
+          "profile": "regular",
+          "lineHeight": 26.1,
+          "baselineDistance": 26.109375,
+          "openingIndent": "0px",
+          "continuingIndent": "22.5px",
+          "afterListIndent": "0px",
+          "firstMarginEnd": "-1.39092px"
+        },
+        {
+          "profile": "extended",
+          "lineHeight": 26.1,
+          "baselineDistance": 26.09375,
+          "openingIndent": "0px",
+          "continuingIndent": "22.5px",
+          "afterListIndent": "0px",
+          "firstMarginEnd": "-4.66484px"
+        }
+      ]
+    }
+  ]
+}

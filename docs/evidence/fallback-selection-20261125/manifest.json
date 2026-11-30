@@ -1,0 +1,94 @@
+{
+  "archive": {
+    "file": "records.tar.gz",
+    "bytes": 575193,
+    "sha256": "8e8261d75049cba7fa176293c41fd118bbf7fabb37d3470549abbcaba66c5a55"
+  },
+  "files": [
+    {
+      "file": "browser-receiving.json",
+      "bytes": 1312026,
+      "sha256": "c81e930c7727c6c4ff8d8efd5ee17da33f6e4012a188508840b15b443d9032bc"
+    },
+    {
+      "file": "fallback-selection.cjs",
+      "bytes": 12316,
+      "sha256": "85b40b2be1ddb788cad4cd86666dc1e5ac14c125ad21dd241eff9ded1af35322"
+    },
+    {
+      "file": "fallback-selection.md",
+      "bytes": 8635,
+      "sha256": "8c65805f52fd43e3504c188fce9c073f4792526bbb77301884a62096cce696f7"
+    },
+    {
+      "file": "frozen-plan.json",
+      "bytes": 2800,
+      "sha256": "28d3a8a70d64f6264946a26b4d5de8ffc6d2cc2297136d5ccb502678e5ad465c"
+    },
+    {
+      "file": "holdout-comparison.json",
+      "bytes": 12248,
+      "sha256": "865cb79cc8965b31537bd8e4529e9c2ee5ed60f5967fc888be5589646fb05328"
+    },
+    {
+      "file": "holdout-preview.png",
+      "bytes": 242366,
+      "sha256": "8843c7fde1031e3a068929e239b1aff69c6b95e7fc35babde306a78daeee810d"
+    },
+    {
+      "file": "initial-browser-receiving.json",
+      "bytes": 1312026,
+      "sha256": "c81e930c7727c6c4ff8d8efd5ee17da33f6e4012a188508840b15b443d9032bc"
+    },
+    {
+      "file": "initial-holdout-comparison.json",
+      "bytes": 12248,
+      "sha256": "865cb79cc8965b31537bd8e4529e9c2ee5ed60f5967fc888be5589646fb05328"
+    },
+    {
+      "file": "initial-holdout-preview.png",
+      "bytes": 223587,
+      "sha256": "eee45d438ddc239e0da6473dc3d9441e5fdf52f146ca4860614033803e73ff29"
+    },
+    {
+      "file": "initial-receive.log",
+      "bytes": 1700,
+      "sha256": "14f90fbf2677c34398f4121d1f7c9160a732a033dfd663f11ba35b0b5dc9afee"
+    },
+    {
+      "file": "prepare.log",
+      "bytes": 2887,
+      "sha256": "4f7f90d7380aac01541bec5643e63cf7160d0e4c4d111cc4c9b372ee23192adc"
+    },
+    {
+      "file": "receive.log",
+      "bytes": 1700,
+      "sha256": "14f90fbf2677c34398f4121d1f7c9160a732a033dfd663f11ba35b0b5dc9afee"
+    },
+    {
+      "file": "review-fallback-selection-hashes.json",
+      "bytes": 1554,
+      "sha256": "fbef5aaa617aa1d2c162e6ed218fbca1bdb9c58b7b2ff6e3d1e75f067a5efe96"
+    },
+    {
+      "file": "review-fallback-selection-results.json",
+      "bytes": 30299,
+      "sha256": "7ab1f4ead35969c9485a0418c8a22b501a8bd8ed42edd9d1d139c358bec4819f"
+    },
+    {
+      "file": "review-fallback-selection.cjs",
+      "bytes": 8034,
+      "sha256": "99d9053701dae5d550172e41c375c6e623e642f3d31d334de2ed7efdceaf205e"
+    },
+    {
+      "file": "review-fallback-selection.md",
+      "bytes": 8967,
+      "sha256": "68582c836cff5f0f4812ffaace8e3a106725f528c33a4974d72f5fcc6da4ccc4"
+    },
+    {
+      "file": "training-frozen.json",
+      "bytes": 11039,
+      "sha256": "ea4c5cf25d3798da3a5bf38ce05277e3bd6e33c1fd0420ad4fd4cec667c3acc3"
+    }
+  ]
+}

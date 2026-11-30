@@ -1,0 +1,47 @@
+{
+  "scope": "one source-grounded2rowvariant; fourcases/eightrows perengine; no production/API change",
+  "originalFilesUnchanged": {
+    "portable-baseline-wrapper-probe.cjs": true,
+    "portable-baseline-wrapper-probe.json": true,
+    "portable-baseline-wrapper-probe.md": true
+  },
+  "files": {
+    "portable-baseline-wrapper-v2.cjs": "1667583ec7a68310c41d927f4e35453c57b257657359da9542a5944282c0bbae",
+    "portable-baseline-wrapper-v2-chromium.json": "3f1dab0953e36f76e73abb6af1f4545e4482edc2c1b7aae516abe8d40e6bd72c",
+    "portable-baseline-wrapper-v2-firefox.json": "dae3c3601da590b1ca569fe70cbc648706b972353f916a40f8437e58fb8a4a40",
+    "portable-baseline-wrapper-v2-webkit.json": "3d076759c9d18456cc2f89c6c4e4306b7b5c87a6f869d31a8c74f72615f3a4a2",
+    "baseline-export-research.md": "9b8a0e3cda36c69f15918ea8f6f294e7e275ae593fb43d4d1085be47fd287ae7"
+  },
+  "engines": {
+    "chromium": {
+      "browser": "158.0.8127.38",
+      "node": "v24.19.0",
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "nativeTextBoxReferenceAvailable": true,
+      "candidateFailedCases": 0,
+      "maxAbsoluteFirstError": 0.0019375000000003695,
+      "maxAbsoluteDescentError": 0.010531249999999659,
+      "sensorChangedRows": 0
+    },
+    "firefox": {
+      "browser": "153.0",
+      "node": "v24.19.0",
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "nativeTextBoxReferenceAvailable": false,
+      "candidateFailedCases": 3,
+      "maxAbsoluteFirstError": 0.0060624999999987494,
+      "maxAbsoluteDescentError": 92.80528430175781,
+      "sensorChangedRows": 0
+    },
+    "webkit": {
+      "browser": "26.5",
+      "node": "v24.19.0",
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "nativeTextBoxReferenceAvailable": true,
+      "candidateFailedCases": 0,
+      "maxAbsoluteFirstError": 0.0019375000000003695,
+      "maxAbsoluteDescentError": 0.010531249999999659,
+      "sensorChangedRows": 0
+    }
+  }
+}

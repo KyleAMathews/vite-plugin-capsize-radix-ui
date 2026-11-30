@@ -1,0 +1,15 @@
+{
+  "oracles/prepared-input-refresh.oracle.test.ts": "f7d7c28fbb21c67bb72bc2dcbcbf28e0fbc954e6b3614d4ff9b6309a176b0589",
+  "oracles/prepared-input-refresh.vitest.config.ts": "817497ca33adf75f9071280a61204905b5f9343debfe3c656cd4bb385f533074",
+  "oracles/prepared-input-refresh.tsconfig.json": "cd077364b8f866f4fbf032a711f221ff90bb90b712acc72280d0ebcb9c50ca49",
+  "oracles/partial-font-refresh-driver.ts": "bfdbc1b17218dc464da037a360ab8ea7e6142343233bff2ecc8da431390ae322",
+  "oracles/partial-font-refresh-check.ts": "921bb9d5da381db1d8fe3f0415678513dcdb91ca1e96716cf25ae2c9dadd947a",
+  "oracles/partial-font-refresh.oracle.test.ts": "62c831895b98d6a3e14f822fa8b87bcab7a2040fdeee2d4b14c3ccf182f327b5",
+  "src/typography/native-inputs.ts": "6f5c4d24f037ac1eebdc3f6f65a05bcd54efef0371bd104ae8f0cf300b477e50",
+  "src/typography/static-font-asset.ts": "f4ddbb6351a0ad5edb9e694856f1eb01fff17110ce78aaa1560d11d6937b4887",
+  "src/typography/native-input-source.ts": "5542e2b60b4b80f48d133ef2777976e39aa3d2672141bb6bd5b857dc20b94e85",
+  "src/typography/font-normalization.ts": "30716d90effd6920c8f741d9ff2b5e06b89df2589191cee6fbe01edd0f8d9186",
+  "oracles/mutants/prepared-input-refresh/selected-face.json": "577f2b780a854c91c2a600378b1af32ae3c002806e0d6f80c2a33f30e23bc08a",
+  "oracles/mutants/prepared-input-refresh/disposal.json": "09cdae2d5b8f8016da3cb55845dca741b60d750854c723c56886ddff7654ae84",
+  "oracles/mutants/prepared-input-refresh/release.json": "85cf5bb4c18ef3700e0a7a05b9aab06f88bd0c2d458efa764206ef9711f78149"
+}

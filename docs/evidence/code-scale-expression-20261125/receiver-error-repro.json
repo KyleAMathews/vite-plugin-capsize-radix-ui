@@ -1,0 +1,58 @@
+{
+  "method": "unchanged transpiled renderCode; controlled initialized page; unchanged extracted check; violation call recorded, not a gap-check kill",
+  "driverSha256": "b7a90b6defcf4cf8271b0ef58e8b4a65909f94fd4d724e2edb8b272cef5ddc24",
+  "oracleSha256": "682e6908ea76a17f72e32269f5936ca37a572b6fbc66f2a6df71fe26080814bf",
+  "results": [
+    {
+      "mode": "evaluate",
+      "evaluations": 2,
+      "screenshots": 0,
+      "pngReads": 0,
+      "outcome": {
+        "results": [],
+        "errors": [],
+        "error": "Error: controlled post-init transport failure"
+      },
+      "verdict": {
+        "kind": "violation-call",
+        "checkpoint": "rendered",
+        "message": "code did not render: {\"results\":[],\"errors\":[],\"error\":\"Error: controlled post-init transport failure\"}",
+        "law": "lowercase matching"
+      }
+    },
+    {
+      "mode": "screenshot",
+      "evaluations": 2,
+      "screenshots": 1,
+      "pngReads": 0,
+      "outcome": {
+        "results": [],
+        "errors": [],
+        "error": "Error: controlled screenshot acquisition failure"
+      },
+      "verdict": {
+        "kind": "violation-call",
+        "checkpoint": "rendered",
+        "message": "code did not render: {\"results\":[],\"errors\":[],\"error\":\"Error: controlled screenshot acquisition failure\"}",
+        "law": "lowercase matching"
+      }
+    },
+    {
+      "mode": "png",
+      "evaluations": 2,
+      "screenshots": 1,
+      "pngReads": 1,
+      "outcome": {
+        "results": [],
+        "errors": [],
+        "error": "Error: controlled PNG decoding failure"
+      },
+      "verdict": {
+        "kind": "violation-call",
+        "checkpoint": "rendered",
+        "message": "code did not render: {\"results\":[],\"errors\":[],\"error\":\"Error: controlled PNG decoding failure\"}",
+        "law": "lowercase matching"
+      }
+    }
+  ]
+}

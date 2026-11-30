@@ -1,0 +1,17 @@
+{
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "Uncommitted reviewed working tree; no source commit or new preview implied.",
+  "oraclePin": "6d05f05",
+  "sha256": {
+    "src/typography/native-input-source.ts": "e580d3008a7177dfb31a801c4d049cf8950cd688d7dbd2516d9e24df71d160ee",
+    "src/typography/font-source-build.ts": "c1ca2e001fb808c3c123057902d58736e90896d1693d4e0656a5b88b6d8ba6f7",
+    "oracles/native-input-source.oracle.test.ts": "b61107a72aee5b00ea50b3e35dde9aff61bbc0c54f7aeafe26be94e327b08584",
+    "oracles/native-input-source-design.md": "5b92c3d3d73170783a8f97ace14e5fd244c5991859b8bd5fd07c53a723a75040",
+    "oracles/native-input-source.vitest.config.ts": "246b3239b0cafc81d00f0f31f8aa886d993f72365b834e4f7a5e34119b8af888",
+    "oracles/native-input-source-gaps.vitest.config.ts": "be9196990116e6c36ef13a5d52728c73f3d4c157d64df94bb5c590ad20d14c0d",
+    "oracles/native-input-source.tsconfig.json": "c65d7e9c13414ee2f6391720884b299472cf05b6b39c47a25959e6cc21bac66f",
+    "oracles/mutants/native-input-source/faults.json": "0f5343d68bfcbb6f6a4a28339c2933d39c2f8cff99ee92f55cf6af869483d09d",
+    "package.json": "32f3eb440e727360688d7006fe58495017e93d8ed537e9bb23d0a796f8b8ef03",
+    "pnpm-lock.yaml": "ae6f1f6afc01e49764bd85d34c28c3fcfe8d528434a9cfd1ad4f1120180bf71d"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "h": {
+    "font": "inter",
+    "base": 16,
+    "leading": 1.25,
+    "weight": 400,
+    "profile": "regular",
+    "override": 0,
+    "update": false
+  },
+  "uncachedDifferences": [],
+  "ok": [
+    {
+      "ok": true,
+      "errors": []
+    },
+    {
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "editing": [
+    [
+      [
+        {
+          "value": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345679",
+          "position": 98,
+          "scrolled": true
+        },
+        {
+          "value": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345679",
+          "position": 98,
+          "scrolled": true
+        },
+        {
+          "value": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345679",
+          "position": 98,
+          "scrolled": true
+        },
+        {
+          "value": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345679",
+          "position": 98,
+          "scrolled": true
+        },
+        {
+          "value": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345679",
+          "position": 98,
+          "scrolled": true
+        },
+        {
+          "value": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345679",
+          "position": 98,
+          "scrolled": true
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "value": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345679",
+          "position": 98,
+          "scrolled": true
+        },
+        {
+          "value": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345679",
+          "position": 98,
+          "scrolled": true
+        },
+        {
+          "value": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345679",
+          "position": 98,
+          "scrolled": true
+        },
+        {
+          "value": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345679",
+          "position": 98,
+          "scrolled": true
+        },
+        {
+          "value": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345679",
+          "position": 98,
+          "scrolled": true
+        },
+        {
+          "value": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345679",
+          "position": 98,
+          "scrolled": true
+        }
+      ]
+    ]
+  ],
+  "late": [
+    [
+      [
+        {
+          "family": "\"oracle-late\", monospace",
+          "measurement": {
+            "status": "unverified",
+            "resource": null,
+            "lowercase": null,
+            "atSizeLowercase": null
+          }
+        },
+        {
+          "family": "\"oracle-late\", monospace",
+          "measurement": {
+            "status": "unverified",
+            "resource": null,
+            "lowercase": null,
+            "atSizeLowercase": null
+          }
+        },
+        {
+          "family": "\"oracle-late\", monospace",
+          "measurement": {
+            "status": "unverified",
+            "resource": null,
+            "lowercase": null,
+            "atSizeLowercase": null
+          }
+        },
+        {
+          "family": "\"oracle-late\", monospace",
+          "measurement": {
+            "status": "unverified",
+            "resource": null,
+            "lowercase": null,
+            "atSizeLowercase": null
+          }
+        },
+        {
+          "family": "\"oracle-late\", monospace",
+          "measurement": {
+            "status": "unverified",
+            "resource": null,
+            "lowercase": null,
+            "atSizeLowercase": null
+          }
+        },
+        {
+          "family": "\"oracle-late\", monospace",
+          "measurement": {
+            "status": "unverified",
+            "resource": null,
+            "lowercase": null,
+            "atSizeLowercase": null
+          }
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "family": "\"oracle-late\", monospace",
+          "measurement": {
+            "status": "unverified",
+            "resource": null,
+            "lowercase": null,
+            "atSizeLowercase": null
+          }
+        },
+        {
+          "family": "\"oracle-late\", monospace",
+          "measurement": {
+            "status": "unverified",
+            "resource": null,
+            "lowercase": null,
+            "atSizeLowercase": null
+          }
+        },
+        {
+          "family": "\"oracle-late\", monospace",
+          "measurement": {
+            "status": "unverified",
+            "resource": null,
+            "lowercase": null,
+            "atSizeLowercase": null
+          }
+        },
+        {
+          "family": "\"oracle-late\", monospace",
+          "measurement": {
+            "status": "unverified",
+            "resource": null,
+            "lowercase": null,
+            "atSizeLowercase": null
+          }
+        },
+        {
+          "family": "\"oracle-late\", monospace",
+          "measurement": {
+            "status": "unverified",
+            "resource": null,
+            "lowercase": null,
+            "atSizeLowercase": null
+          }
+        },
+        {
+          "family": "\"oracle-late\", monospace",
+          "measurement": {
+            "status": "unverified",
+            "resource": null,
+            "lowercase": null,
+            "atSizeLowercase": null
+          }
+        }
+      ]
+    ]
+  ]
+}

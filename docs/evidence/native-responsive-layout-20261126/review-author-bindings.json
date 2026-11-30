@@ -1,0 +1,19 @@
+{
+  "final-source/source-sha256.json": "c7fca800c8e66ba7d40e6ca7fcc7904d48f56bfa73d1997e4d114533bf846ea5",
+  "candidate-source.json": "1a7fbea7c40dbf06ac04142ad8c18476752d467b28ed7f85e02ff3b00274cb01",
+  "role-layout.oracle.test.mjs": "1d98b31775f457ca170110f60353e2f7585bc4c012dd164b9e7e1c4e29480759",
+  "role-layout-driver.mjs": "2d14f6d6f2203de1eb9a18b0ecdad1f655614da277c8cd824d9332300df615de",
+  "role-layout-histories.mjs": "2e2903d59149bd1855c0f8778249c4f42c7406c594e493c6042360c2836fae96",
+  "role-layout-options.ts": "147194996d62830d86e3c8895c0413ccbae7f128ced614507e017e176b9595c8",
+  "DESIGN.md": "fc7f0bad176dfeb8750a67d0c31f9ad924cd13478a0b3701cd63214ab5d69e41",
+  "README.md": "b59db1d5001e90d8abcc2cff805c25c3a2775a6d9966be0213ac389e5ef39785",
+  "release-green.json": "b013eb6426f12b3c0821ff6a3e9f411d61c7fa7a4cf691d62338b74f1ea096fc",
+  "corrected-red/release-red.json": "5eb630112c67dc51c85132278a2b21175dc74d9ec39419f34a060821ef8af2a0",
+  "receiving/receiving-final.json": "1c52fd1f4b8656ef8a20acebc1557633c8f5e5dbf21a98f96c246128c8093772",
+  "neighbor-179.json": "db219453c7df4922b7920f0a07e26fe7a02e02f799cfff11db36cf876bb51779",
+  "promotion/manifest.json": "9dd075263f2d26a3ea8f140d2a3862b32c5a48b29573e3f0027b44f58fd91584",
+  "faults/index.json": "396b6f0cdabb88be17499e0e63f085020a76522e80c32c1fb00dad313feb0a50",
+  "verification.json": "24df7042464869afeb975daefddd247a85deec790977cb05f3a265629596251c",
+  "red.json": "1d117ef1ff0a093a40056ebc5031eb61d6553f71e3b4fe3179af88028a9a6c0c",
+  "green-final.json": "91c6d0c2cac1305c1dc91b8154f46dd79e10ba9a2de4df05eccbbf502826ae07"
+}

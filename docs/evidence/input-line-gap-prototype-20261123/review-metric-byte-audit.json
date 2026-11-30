@@ -1,0 +1,354 @@
+[
+  {
+    "family": "josefin-sans",
+    "weight": 400,
+    "mode": "typo-gap",
+    "sourceWoff2Sha": "242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+    "unchangedSfntSha": "3ba5d880132830b8992944302f1d6c3d1bb00c8fa902a86e6d2689f679540950",
+    "derivedSfntSha": "42ec4a13fae5364c59b1211ca0944c8bdf0d471bb4ef95da6d4dd972537617b5",
+    "numGlyphs": 246,
+    "roundTripGlyphDiffs": 0,
+    "glyphDiffs": 0,
+    "unexpectedByteOffsets": [],
+    "ascentDescentAndWinFieldsEqual": true,
+    "fsSelectionEqual": true,
+    "hheaGap": [
+      0,
+      0
+    ],
+    "typoGap": [
+      0,
+      1000
+    ],
+    "shaping": [
+      {
+        "text": "AV To office ffi fl 0123456789",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "Ågypqj",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "H",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "café naïve Zürich",
+        "sourceEqual": true,
+        "sfntEqual": true
+      }
+    ]
+  },
+  {
+    "family": "josefin-sans",
+    "weight": 400,
+    "mode": "both-gap",
+    "sourceWoff2Sha": "242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+    "unchangedSfntSha": "3ba5d880132830b8992944302f1d6c3d1bb00c8fa902a86e6d2689f679540950",
+    "derivedSfntSha": "dcf8ac0eb50b43c3ebd5603f25f3475a0f6100dc1c97587b3a3d9a47a5e73ef3",
+    "numGlyphs": 246,
+    "roundTripGlyphDiffs": 0,
+    "glyphDiffs": 0,
+    "unexpectedByteOffsets": [],
+    "ascentDescentAndWinFieldsEqual": true,
+    "fsSelectionEqual": true,
+    "hheaGap": [
+      0,
+      1000
+    ],
+    "typoGap": [
+      0,
+      1000
+    ],
+    "shaping": [
+      {
+        "text": "AV To office ffi fl 0123456789",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "Ågypqj",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "H",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "café naïve Zürich",
+        "sourceEqual": true,
+        "sfntEqual": true
+      }
+    ]
+  },
+  {
+    "family": "josefin-sans",
+    "weight": 700,
+    "mode": "typo-gap",
+    "sourceWoff2Sha": "a3c6a58cd814957f4d0f30bd99afae615e74cba87dbef88a276593bcb3b3568b",
+    "unchangedSfntSha": "dd4ed7e13ceaf8c9976f841f5819bc11b3241f6912631ab65950263906bd4b74",
+    "derivedSfntSha": "8c805f849644e37becf5099b49e7e33c3e1f9270ea60175e55fa0a1e08b2e59e",
+    "numGlyphs": 246,
+    "roundTripGlyphDiffs": 0,
+    "glyphDiffs": 0,
+    "unexpectedByteOffsets": [],
+    "ascentDescentAndWinFieldsEqual": true,
+    "fsSelectionEqual": true,
+    "hheaGap": [
+      0,
+      0
+    ],
+    "typoGap": [
+      0,
+      1000
+    ],
+    "shaping": [
+      {
+        "text": "AV To office ffi fl 0123456789",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "Ågypqj",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "H",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "café naïve Zürich",
+        "sourceEqual": true,
+        "sfntEqual": true
+      }
+    ]
+  },
+  {
+    "family": "josefin-sans",
+    "weight": 700,
+    "mode": "both-gap",
+    "sourceWoff2Sha": "a3c6a58cd814957f4d0f30bd99afae615e74cba87dbef88a276593bcb3b3568b",
+    "unchangedSfntSha": "dd4ed7e13ceaf8c9976f841f5819bc11b3241f6912631ab65950263906bd4b74",
+    "derivedSfntSha": "a7cf27b9bbc594e85717bdd463ff11a68db337f458cd5ee561a818b7b225a74a",
+    "numGlyphs": 246,
+    "roundTripGlyphDiffs": 0,
+    "glyphDiffs": 0,
+    "unexpectedByteOffsets": [],
+    "ascentDescentAndWinFieldsEqual": true,
+    "fsSelectionEqual": true,
+    "hheaGap": [
+      0,
+      1000
+    ],
+    "typoGap": [
+      0,
+      1000
+    ],
+    "shaping": [
+      {
+        "text": "AV To office ffi fl 0123456789",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "Ågypqj",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "H",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "café naïve Zürich",
+        "sourceEqual": true,
+        "sfntEqual": true
+      }
+    ]
+  },
+  {
+    "family": "epilogue",
+    "weight": 400,
+    "mode": "typo-gap",
+    "sourceWoff2Sha": "0af87aa515adb067ff9bb75a0086748d8f16b4a3d20cdfd27c069be07193e484",
+    "unchangedSfntSha": "4dbc87a82f614f358b81e967b98b78e36674c699435ebb92dcb049853bc142be",
+    "derivedSfntSha": "ceda0fb24735c22f976f3370e07d833ed3d67642045175c5bfc9a9b75affd7b9",
+    "numGlyphs": 301,
+    "roundTripGlyphDiffs": 0,
+    "glyphDiffs": 0,
+    "unexpectedByteOffsets": [],
+    "ascentDescentAndWinFieldsEqual": true,
+    "fsSelectionEqual": true,
+    "hheaGap": [
+      0,
+      0
+    ],
+    "typoGap": [
+      0,
+      1950
+    ],
+    "shaping": [
+      {
+        "text": "AV To office ffi fl 0123456789",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "Ågypqj",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "H",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "café naïve Zürich",
+        "sourceEqual": true,
+        "sfntEqual": true
+      }
+    ]
+  },
+  {
+    "family": "epilogue",
+    "weight": 400,
+    "mode": "both-gap",
+    "sourceWoff2Sha": "0af87aa515adb067ff9bb75a0086748d8f16b4a3d20cdfd27c069be07193e484",
+    "unchangedSfntSha": "4dbc87a82f614f358b81e967b98b78e36674c699435ebb92dcb049853bc142be",
+    "derivedSfntSha": "b28090925ec0cf7a6b8b35fcb2faef7c71cb8b338d6640893cbc3dd5320ed4f2",
+    "numGlyphs": 301,
+    "roundTripGlyphDiffs": 0,
+    "glyphDiffs": 0,
+    "unexpectedByteOffsets": [],
+    "ascentDescentAndWinFieldsEqual": true,
+    "fsSelectionEqual": true,
+    "hheaGap": [
+      0,
+      1950
+    ],
+    "typoGap": [
+      0,
+      1950
+    ],
+    "shaping": [
+      {
+        "text": "AV To office ffi fl 0123456789",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "Ågypqj",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "H",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "café naïve Zürich",
+        "sourceEqual": true,
+        "sfntEqual": true
+      }
+    ]
+  },
+  {
+    "family": "epilogue",
+    "weight": 700,
+    "mode": "typo-gap",
+    "sourceWoff2Sha": "7a2fc4c8568b0905c9f15d9aa8863400ee89e9d5f2130b7cbd3ffcc4716d8d95",
+    "unchangedSfntSha": "93432bdc1e80c07a85efdd40114485ec412cedd9365f91304720992547aefc23",
+    "derivedSfntSha": "b8e7a6bc788fb25f9f84a5b012b0ea698d90bf8d3b282ac534ad51cf48c8e35a",
+    "numGlyphs": 301,
+    "roundTripGlyphDiffs": 0,
+    "glyphDiffs": 0,
+    "unexpectedByteOffsets": [],
+    "ascentDescentAndWinFieldsEqual": true,
+    "fsSelectionEqual": true,
+    "hheaGap": [
+      0,
+      0
+    ],
+    "typoGap": [
+      0,
+      1950
+    ],
+    "shaping": [
+      {
+        "text": "AV To office ffi fl 0123456789",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "Ågypqj",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "H",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "café naïve Zürich",
+        "sourceEqual": true,
+        "sfntEqual": true
+      }
+    ]
+  },
+  {
+    "family": "epilogue",
+    "weight": 700,
+    "mode": "both-gap",
+    "sourceWoff2Sha": "7a2fc4c8568b0905c9f15d9aa8863400ee89e9d5f2130b7cbd3ffcc4716d8d95",
+    "unchangedSfntSha": "93432bdc1e80c07a85efdd40114485ec412cedd9365f91304720992547aefc23",
+    "derivedSfntSha": "3905d142a33e9bd69d1d985423100e28b3c077d25a365a5db4a9201c9aab2c71",
+    "numGlyphs": 301,
+    "roundTripGlyphDiffs": 0,
+    "glyphDiffs": 0,
+    "unexpectedByteOffsets": [],
+    "ascentDescentAndWinFieldsEqual": true,
+    "fsSelectionEqual": true,
+    "hheaGap": [
+      0,
+      1950
+    ],
+    "typoGap": [
+      0,
+      1950
+    ],
+    "shaping": [
+      {
+        "text": "AV To office ffi fl 0123456789",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "Ågypqj",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "H",
+        "sourceEqual": true,
+        "sfntEqual": true
+      },
+      {
+        "text": "café naïve Zürich",
+        "sourceEqual": true,
+        "sfntEqual": true
+      }
+    ]
+  }
+]

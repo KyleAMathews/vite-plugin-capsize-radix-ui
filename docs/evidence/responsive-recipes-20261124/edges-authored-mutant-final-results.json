@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ignore-selected-context",
+    "exitCode": 1,
+    "outcome": "assertion failure",
+    "firstDifference": "Difference: body:12 != 13"
+  },
+  {
+    "id": "ignore-context-schedule",
+    "exitCode": 1,
+    "outcome": "assertion failure",
+    "firstDifference": "Difference: body:15 != 13"
+  },
+  {
+    "id": "erase-with-undefined",
+    "exitCode": 1,
+    "outcome": "assertion failure",
+    "firstDifference": "Difference: family:Inter != Oracle A"
+  },
+  {
+    "id": "drop-exact-fonts",
+    "exitCode": 1,
+    "outcome": "assertion failure",
+    "firstDifference": "Difference: source:null != urn:oracle-source:0:Oracle A:400:normal"
+  },
+  {
+    "id": "drop-prepared-provenance",
+    "exitCode": 1,
+    "outcome": "assertion failure",
+    "firstDifference": "Difference: protectedFamily:null != oracle-input-0-0"
+  },
+  {
+    "id": "array-order-instead-of-minimum",
+    "exitCode": 1,
+    "outcome": "assertion failure",
+    "firstDifference": "Difference: body:15 != 16"
+  },
+  {
+    "id": "reverse-equal-minimum-priority",
+    "exitCode": 1,
+    "outcome": "assertion failure",
+    "firstDifference": "Difference: body:15 != 16"
+  },
+  {
+    "id": "exclusive-minimum",
+    "exitCode": 1,
+    "outcome": "assertion failure",
+    "firstDifference": "Difference: body:12 != 15"
+  },
+  {
+    "id": "ignore-responsive-reference-sizes",
+    "exitCode": 1,
+    "outcome": "assertion failure",
+    "firstDifference": "Difference: theme:{\"status\":\"ready\",\"missingSizes\":[]}"
+  }
+]

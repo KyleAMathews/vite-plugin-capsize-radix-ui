@@ -1,0 +1,26 @@
+{
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "status": "dirty uncommitted source snapshot",
+  "sha256": {
+    "src/typography/project-inspection.ts": "0a1f33afe70f21e6ed3df150329fe23eec0ba5b025988ef0c44010ebbaaace31",
+    "oracles/project-inspection.oracle.test.ts": "ac39ddfb8cbe384182459567afcf704ba407fa54666520c142b01e51b09bebd2",
+    "oracles/project-inspection.vitest.config.ts": "dede834b82c396232002193e7a5fd3ce672e09405e97b37fc47b7520103adb8e",
+    "oracles/project-inspection.tsconfig.json": "d767388cb9d80689aece267431aa0cc59acafaf252425248fb9c541cbf89ab36",
+    "oracles/mcp-server.oracle.test.ts": "1a9c20ef27e3ac94966eb1687e01d4046769859980ab0d7750859c618b04a8c8",
+    "oracles/mcp-schema.oracle.test.ts": "17e85cc66b96162aa9e97a62fc436f2cb3a9f1a8373842c9113152b57663365f",
+    "oracles/mcp-server.vitest.config.ts": "2735be5ce6bfec97fba5d57fae620da9171fa05187ddc0af5adc924ef1215b61",
+    "oracles/mcp-server.tsconfig.json": "be0b4f901a91c4a59dbad725897812416053a64e5cf1fecbbf9ac18f6ca22142",
+    "mcp/src/server.ts": "8597638d34c9d78538658c2c7780151cb0d943cf6376c030d501a9b8c72a8dff",
+    "mcp/src/schema.ts": "da30841d6f23ba05b8d5e6b9f9534282449124683127942715ed82e34770ccc1",
+    "mcp/src/cli.ts": "ab84bc78948144cafa323bbac3ed9c157fb316d485eef67e2e66ffba34dc8d25",
+    "mcp/package.json": "c7560e2541e0109a3b348bf6099a7f0159999395887b5f92b42f911c3692cef9",
+    "mcp/tsconfig.json": "48a8933fbe2d5515dbf105f295ddf722557658e08f1ec86c759efffcea3109bb",
+    "demo/main.tsx": "99e1fe0bc96bfb0884f35b4cab7ef8298934d1967463ac7da37b6b4239a394dc",
+    "docs/mcp.md": "334cfadafd650f9df5b26699c98d618c838654d9aad07a5360f95433c6713212",
+    "package.json": "cb09caafad75e9008bd36d281ad24792af466b803ac1a35e4ca2eda8158ad56f",
+    "pnpm-workspace.yaml": "cb28c9e5f84687bc5247abd3067985e86c7b45ce4c412004881b478d58c919a7",
+    "pnpm-lock.yaml": "db2879e8b27c6b64029cf62f8ba914d7d3d8eee90405d0c6ce95eceb2c4ffbdb",
+    "oracles/mutants/project-inspection/review-i1.json": "f6552cb47fdb7f729be6fbfe7e2df7d9549cf51964ec3797357b7d19a108b9dd",
+    "oracles/mutants/mcp-server/review.json": "c68f880262096e4a932a50a8051341fb775c253b57ca9bc84441e1809d60165c"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "Uncommitted working-tree snapshot. Hashes identify the reviewed files; preview tarball is immutable.",
+  "files": {
+    "src/typography/base-ui.ts": "b6d7c3562f64380c636f68684abec63e799bbebec6737a47aa0326480a2ac771",
+    "src/typography/typography.ts": "1555b2ac336f6138695c9aa1f7f385ae892ddbea18ec77dc04edfec4891935f0",
+    "src/typography/mui.ts": "815a7d8c5bdac1f6be84a27e01afbd4f3f5e339cfca797e909097aea0244a4f4",
+    "src/typography/shadcn.ts": "54598b1b5cb60b5ec3071a7000742bd2c5a824345d205809c7346a3c7d29001e",
+    "src/typography/integration-spacing.ts": "6a4fc26bc616abc4669d9684b74269f6a629cc17d6f0592279c1ea5e6c5dfc41",
+    "oracles/base-ui-spacing.oracle.test.ts": "902c08cb7c032ddee43f1d1b450cf7c68517500de4253a4a767174cfb0714ca7",
+    "oracles/base-ui-spacing.vitest.config.ts": "f3237c248a4ca770910d01e8344f1b8a914684cace9aaeb7258e68125f4644f9",
+    "oracles/base-ui-spacing.tsconfig.json": "d49a71a899778e20d25e86b29d2bb67164619596f7755dbbd75a4292e31ef145",
+    "docs/spacing-tokens.md": "3983661328765bc4c9fdb81c3ea988a8910fe555efae52b2e25e9497e5164889",
+    "docs/base-ui-spacing.md": "21e20b14509df3173d5fa458ffc4329e79d367352f626d5f518d16d7b3e879b3",
+    "skills/typography-theme/SKILL.md": "e8357970d22b0fa3db791ca682ba07cf661c7569943af8b893ed08cafdd3172b",
+    "package.json": "da7455dea77b861595c60877171cb96ea53c933e7905a79b3c1647efb1ec0f47"
+  },
+  "release": "https://github.com/KyleAMathews/vite-plugin-capsize-radix-ui/releases/tag/typography-next-preview-20261123-02",
+  "tarballSHA256": "8036ad42ebd8c3361fdd404a0dc6459e849d74b7299d5f9889995b109de2f0c0"
+}

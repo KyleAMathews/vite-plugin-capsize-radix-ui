@@ -1,0 +1,9 @@
+{
+  "kind": "independent-input-and-model-check-only-not-production-receiving",
+  "histories": 16,
+  "phases": 160,
+  "samples": 3200,
+  "modelSha256": "cbb6f5eeea1f796c8fddf2f877915576d38380c7d301b65563f5be3864e53c33",
+  "minAdvance": 21.23351846143372,
+  "maxAdvance": 129.9257227529869
+}

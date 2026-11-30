@@ -1,0 +1,32 @@
+{
+  "config": {
+    "title": "Existing project \u2014 representative fixture",
+    "baseFontSize": "16px",
+    "baseLineHeight": "normal",
+    "headerLineHeight": 1.1,
+    "scaleRatio": 2,
+    "bodyFontFamily": [
+      "Inter",
+      "sans-serif"
+    ],
+    "headerFontFamily": [
+      "Inter",
+      "sans-serif"
+    ],
+    "codeFontFamily": [
+      "Source Code Pro",
+      "monospace"
+    ],
+    "bodyWeight": 400,
+    "headerWeight": 700,
+    "boldWeight": 700,
+    "blockMarginBottom": 0.8,
+    "contexts": {
+      "ui": {},
+      "article": {
+        "baseFontSize": "18px",
+        "baseLineHeight": 1.5
+      }
+    }
+  }
+}

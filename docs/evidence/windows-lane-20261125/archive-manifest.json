@@ -1,0 +1,1089 @@
+{
+  "schema": 1,
+  "recordScope": "Bounded local evidence, not a release or full OS/browser certification. Local append-only review ledgers are excluded; original full reviews are included.",
+  "archive": {
+    "file": "records.tar.gz",
+    "bytes": 685067,
+    "sha256": "7190900c4dee9ae41e8292c0ef441ad845ab15f6925dbec5d86adca231a5a990"
+  },
+  "files": [
+    {
+      "path": "frozen-study-check.json",
+      "bytes": 62,
+      "sha256": "f29b498dc7d46fe69c32c98551e5967ce22a5ae91a19e00c90cce7b91f111e58"
+    },
+    {
+      "path": "records/windows-current-receiving/canonical-match.json",
+      "bytes": 105172,
+      "sha256": "8e867550b685132d786aa8bd08406eb97fa27ab6af0692d15290f5347332511d"
+    },
+    {
+      "path": "records/windows-current-receiving/snapshot-manifest.json",
+      "bytes": 168904,
+      "sha256": "067fd3eddb991499c56b698e37df9cec9f9e34a0120b03691c66fdf50ad4471d"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/01-snapshot-verify.log",
+      "bytes": 55,
+      "sha256": "97181376852444a054e3a7314958d5c5d11a9b36af488fd882cf25002d76ecb1"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/02-git-init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/03-git-owned-root.log",
+      "bytes": 340,
+      "sha256": "2eb511f2c0372a2f6cae0c651cf497fbdbcd9692b89987f8aa0e88919d2bbc7e"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/04-git-no-crlf.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/05-git-no-attributes.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/06-git-add-exact.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/07-git-index-identity.log",
+      "bytes": 63692,
+      "sha256": "0a50c04c64516432aa9e17ece5523b6550302d0b5b2037af2942c362baa315b9"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/08-git-snapshot-commit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/09-git-identity.log",
+      "bytes": 41,
+      "sha256": "95a0b9faf61b0ef58350159004a05d57b4f1c70ef36ae2f4b364ce99b71554ad"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/empty-gitconfig",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/font-inventory.json",
+      "bytes": 17298,
+      "sha256": "adb4c14b0fc6ccb91d99926f0f42e13d5aa309c761b75ab0171ad4a31bc963d8"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/outer-artifacts.sha256.json",
+      "bytes": 1748,
+      "sha256": "216b1c7db06268bd207e719b7149dd5495e3b0dd6965e0c5b4844d78abc78b29"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/run.json",
+      "bytes": 7861,
+      "sha256": "1e9c27ba8d2fc126054775e1cf5e31b35f875c737657c9af6eaefd6521f5b448"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/snapshot.json",
+      "bytes": 168904,
+      "sha256": "067fd3eddb991499c56b698e37df9cec9f9e34a0120b03691c66fdf50ad4471d"
+    },
+    {
+      "path": "records/windows-current-receiving/transport-evidence/source-paths.nul",
+      "bytes": 28642,
+      "sha256": "8e8a075b0568dc41bc65370412283641683e858905dc4ddb5bac8741988a92eb"
+    },
+    {
+      "path": "records/windows-current-receiving/windows-canonical-copy.json",
+      "bytes": 1844,
+      "sha256": "18fd3aa90fcd8b678c03f5e8ef7a54fc268c1ad251524aa00a23be0ba4f2219e"
+    },
+    {
+      "path": "records/windows-current-receiving/windows-current-export.json",
+      "bytes": 248,
+      "sha256": "349c21615c322609c7bb7993d0d19979450100104d4e1a12fcbfdca1e03f1db5"
+    },
+    {
+      "path": "records/windows-current-receiving/windows-current-handoff.json",
+      "bytes": 489,
+      "sha256": "a43539c798d86c20e336bf5090260f6479862bc7f88446df19399ae9baa23add"
+    },
+    {
+      "path": "records/windows-current-receiving/windows-current-transport.cjs",
+      "bytes": 752,
+      "sha256": "19b7ff5c6688f1e2705597568a9ec55882835c9fbada40b23a3b8ff489690df9"
+    },
+    {
+      "path": "records/windows-current-receiving/windows-current-transport.log",
+      "bytes": 8350,
+      "sha256": "18823900828070a01c1610dcabfd77aba090f7e09aad1e6e03c711a9225ec451"
+    },
+    {
+      "path": "records/windows-current-receiving/windows-oracle-tree.json",
+      "bytes": 98,
+      "sha256": "6c868667599bccee3ece93849083b7e2f93c36941e08639c9e4727fd16b80da4"
+    },
+    {
+      "path": "records/windows-lane/README.md",
+      "bytes": 15873,
+      "sha256": "86b03057c4c8cf7ff9e64e351488769224caefcbf0fb1b803e09b549864885a9"
+    },
+    {
+      "path": "records/windows-lane/action-pins.json",
+      "bytes": 1379,
+      "sha256": "c08b855f90810a6244c38808494ce49d6beeb3315b78bae3de40be4466de9a0e"
+    },
+    {
+      "path": "records/windows-lane/authority-and-validation.md",
+      "bytes": 3035,
+      "sha256": "349e2ab3db1d23c62d57326cc72d4dfe77d7a127a9d96741012885b279761e64"
+    },
+    {
+      "path": "records/windows-lane/check-mutants.cjs",
+      "bytes": 7293,
+      "sha256": "916ac9eb843cf92d0ce1a3213d871d20c270a8dbb164195c78697d3bc8976a1d"
+    },
+    {
+      "path": "records/windows-lane/child-grammar.cjs",
+      "bytes": 6295,
+      "sha256": "3a262382ee04ac5817f11bd4b1ceea46f661dde7fb569786891c745ed799d01d"
+    },
+    {
+      "path": "records/windows-lane/design-grammar-repair.md",
+      "bytes": 3970,
+      "sha256": "7ab0783d2bd5a46747974d0f4dfde7bdd375449d14cae02c55d7fcc1d5e2f3ad"
+    },
+    {
+      "path": "records/windows-lane/download-artifact-LICENSE.txt",
+      "bytes": 1097,
+      "sha256": "3e855ffa704114a51628ef8f0bf3aeb41728adf9d9070e263bf58aa5640b0eb5"
+    },
+    {
+      "path": "records/windows-lane/download-artifact-vendor-notice.json",
+      "bytes": 544,
+      "sha256": "92f88728e33266bd39c5601a1f53a7bd08d861a84efef7172d85bd2fb01471eb"
+    },
+    {
+      "path": "records/windows-lane/edge-metadata.ps1",
+      "bytes": 1714,
+      "sha256": "a2bb98b985690b1112cb884631b7e88c4f67a359f0218e7e85d5602f57e7741c"
+    },
+    {
+      "path": "records/windows-lane/fingerprint-package.cjs",
+      "bytes": 402,
+      "sha256": "a8b24a5839e4317319c382b88d313b1f5a3e8d65c187c68055f57169e8aeabf4"
+    },
+    {
+      "path": "records/windows-lane/fixtures/absolute.tar",
+      "bytes": 30720,
+      "sha256": "f329c5c3d9a45b1bf82e5be99ebfb30b70210789c984134e067f58d00ef857dd"
+    },
+    {
+      "path": "records/windows-lane/fixtures/ads.tar",
+      "bytes": 30720,
+      "sha256": "205355db45c783ba8e906b6b299e564362e4563c9833e91c3d9d39ee18069b32"
+    },
+    {
+      "path": "records/windows-lane/fixtures/backslash.tar",
+      "bytes": 30720,
+      "sha256": "b9dbe767a141698c8761e87c7d9aa31df948befc9d9b8425942ecf5f56f330dc"
+    },
+    {
+      "path": "records/windows-lane/fixtures/bad-manifest-sha.tar",
+      "bytes": 30720,
+      "sha256": "96cf079c9b07af5ff82df6b98602e1dbedd47bbf7b3849def2f35dbdb6cb63ef"
+    },
+    {
+      "path": "records/windows-lane/fixtures/bad-sha.tar",
+      "bytes": 30720,
+      "sha256": "96cf079c9b07af5ff82df6b98602e1dbedd47bbf7b3849def2f35dbdb6cb63ef"
+    },
+    {
+      "path": "records/windows-lane/fixtures/case-collision.tar",
+      "bytes": 30720,
+      "sha256": "1a30281e0312671b3b67a239870fd7ef5bc95f58a2b82bacbf14f8756c27aee0"
+    },
+    {
+      "path": "records/windows-lane/fixtures/checksum.tar",
+      "bytes": 30720,
+      "sha256": "4193bd01cf1a1986a66fcb7b4c285f4ffae1e6872bf296f5726de22d58ef5bc9"
+    },
+    {
+      "path": "records/windows-lane/fixtures/dependency-lower.tar",
+      "bytes": 30720,
+      "sha256": "24a381f0a3a2972bc7cd09be673e636d30ea7c305846cf03c66f2b27287de46e"
+    },
+    {
+      "path": "records/windows-lane/fixtures/dependency-mixed.tar",
+      "bytes": 30720,
+      "sha256": "d03bbb1bd03f8090482b5e83bdd0e6365da83482e77f5413f79cafc77ca6004f"
+    },
+    {
+      "path": "records/windows-lane/fixtures/dependency-neighbor.tar",
+      "bytes": 30720,
+      "sha256": "c820ed65f821b48f504f7d4becb43121a3b76fe58d4b4c1bb71319f07744c5c9"
+    },
+    {
+      "path": "records/windows-lane/fixtures/dependency-nested.tar",
+      "bytes": 30720,
+      "sha256": "9fbfe81f335841e7242eb8a1b9c2ad687a57ce409af55fc5563ac95955111ec1"
+    },
+    {
+      "path": "records/windows-lane/fixtures/dependency-upper.tar",
+      "bytes": 30720,
+      "sha256": "c116f2a47674c71a9e6390d3b18c96b20f7cbc96b03ab5b8beaca951380713c5"
+    },
+    {
+      "path": "records/windows-lane/fixtures/drive.tar",
+      "bytes": 30720,
+      "sha256": "c9121190688f7cf35a70eba86c3d2268fab3bc6727ec5f6b20beb0119ea75679"
+    },
+    {
+      "path": "records/windows-lane/fixtures/extra.tar",
+      "bytes": 30720,
+      "sha256": "a3e87126ee3e355e01ef654ed24419260dcb11ac5ee9d78ab3467e7ec9979ccd"
+    },
+    {
+      "path": "records/windows-lane/fixtures/font-inventory.tar",
+      "bytes": 30720,
+      "sha256": "858a6bd8bf98a14492754cb009b700d0b08f6db5dd8bf5d437446d58097cd4ac"
+    },
+    {
+      "path": "records/windows-lane/fixtures/font-license.tar",
+      "bytes": 30720,
+      "sha256": "3008dc3a55b3d1831f9d3811c1a374a30087783c0915e5c227a8afb56c8a33df"
+    },
+    {
+      "path": "records/windows-lane/fixtures/font-resource.tar",
+      "bytes": 30720,
+      "sha256": "833a605a3ac78f24e20887478cbbf0698eb52c7942279cf458240ccde330c2f4"
+    },
+    {
+      "path": "records/windows-lane/fixtures/hardlink.tar",
+      "bytes": 30720,
+      "sha256": "121fb0d889cd27baa708373f574b938a5c4f653912c5bb06b0036f973908471b"
+    },
+    {
+      "path": "records/windows-lane/fixtures/missing.tar",
+      "bytes": 30720,
+      "sha256": "94982bb8bb82e091a4951a6f9555e7cd3bbdea7d2b28e5957464363c06165cca"
+    },
+    {
+      "path": "records/windows-lane/fixtures/parent.tar",
+      "bytes": 30720,
+      "sha256": "1a2ff70cef70f51dc62ab3f1d94d1b02b3438934c8c1d98ff023f990fa4bcec3"
+    },
+    {
+      "path": "records/windows-lane/fixtures/pax.tar",
+      "bytes": 30720,
+      "sha256": "06db562db126369981a23b434ee832482c8a5d7d36c8ab3a292af04c6d98c9b7"
+    },
+    {
+      "path": "records/windows-lane/fixtures/plans.json",
+      "bytes": 44589,
+      "sha256": "056a9d998ec06845741db7e128fde132611bbfa85aa45c03a342294992f77d68"
+    },
+    {
+      "path": "records/windows-lane/fixtures/reserved.tar",
+      "bytes": 30720,
+      "sha256": "e2d3e82bf3e136cf6743934c27692d48594ba40e116855723f7950a63434164a"
+    },
+    {
+      "path": "records/windows-lane/fixtures/symlink.tar",
+      "bytes": 30720,
+      "sha256": "2dcf2335d5ea121530bbba0852202188c0644b87b236b88a023d4e8f7e934d9b"
+    },
+    {
+      "path": "records/windows-lane/fixtures/trailing.tar",
+      "bytes": 30720,
+      "sha256": "9674ad350dc61d7933b2f890eb8239b61f6bdbf57977b971943092223f262713"
+    },
+    {
+      "path": "records/windows-lane/fixtures/truncated.tar",
+      "bytes": 21504,
+      "sha256": "1ce67c5ec11e2f45f81286ecaf29f463b902324b1a4ac16129318d09b030b3d1"
+    },
+    {
+      "path": "records/windows-lane/fixtures/valid.tar",
+      "bytes": 30720,
+      "sha256": "96cf079c9b07af5ff82df6b98602e1dbedd47bbf7b3849def2f35dbdb6cb63ef"
+    },
+    {
+      "path": "records/windows-lane/format.log",
+      "bytes": 468,
+      "sha256": "4ea51b0d61b46eeeb904be16012c1a3e9bc40ae8ae7f93153b504252ac49de14"
+    },
+    {
+      "path": "records/windows-lane/implementation-verification.json",
+      "bytes": 3267,
+      "sha256": "bc52d33bbaf26ab32ac96ccaef0fa8d44ad3f414cd3d7be998454f9aa1b66a04"
+    },
+    {
+      "path": "records/windows-lane/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/windows-lane/make-fixtures.py",
+      "bytes": 4098,
+      "sha256": "14171473d2746a4186968dcd67dbc07ecf68c660c3e7742f388c6be40b0375d3"
+    },
+    {
+      "path": "records/windows-lane/mutant-accept-nonzero-child.cjs",
+      "bytes": 21703,
+      "sha256": "23a73ede6cc427dbe3895e7b876ab7cf9804af3d0a7df747a2d87836f184538d"
+    },
+    {
+      "path": "records/windows-lane/mutant-accept-nonzero-child.json",
+      "bytes": 82161,
+      "sha256": "ff5d9b3b5330e4b902160e24dc08c624e7779800d1cf791da833f88280518e7a"
+    },
+    {
+      "path": "records/windows-lane/mutant-accept-nonzero-child.log",
+      "bytes": 223,
+      "sha256": "c632062fa640c0f92992f25e7546b577047ac931bd5d5ddc27885550578a0591"
+    },
+    {
+      "path": "records/windows-lane/mutant-accept-wrong-archive-digest.cjs",
+      "bytes": 9120,
+      "sha256": "5281b211eaee004a33dca0f0ba7ad946d7de7048e006d5d803176a7ae2388fea"
+    },
+    {
+      "path": "records/windows-lane/mutant-accept-wrong-archive-digest.json",
+      "bytes": 84549,
+      "sha256": "a1c52edb77e3f06ed8567ef7cc7a0fa243ac7b7def8327749d2f8ec483799c26"
+    },
+    {
+      "path": "records/windows-lane/mutant-accept-wrong-archive-digest.log",
+      "bytes": 230,
+      "sha256": "65007ddb3bec3b9e07a26d47e87508f8435f839c6d3ed939ad97ad68b61e4c3d"
+    },
+    {
+      "path": "records/windows-lane/mutant-lose-primary-child-failure.cjs",
+      "bytes": 21712,
+      "sha256": "8718ebf4e2c3314b12646b4562107777bfa9d1a371f3c06e371f3860b12b271d"
+    },
+    {
+      "path": "records/windows-lane/mutant-lose-primary-child-failure.json",
+      "bytes": 89773,
+      "sha256": "f43e1b21bc8ee6f774933aad044d681ca1e879d1ed8bfd1f4a943473a7389e5f"
+    },
+    {
+      "path": "records/windows-lane/mutant-lose-primary-child-failure.log",
+      "bytes": 259,
+      "sha256": "5175486ee49ae65a04eb7a301c69b24a0971c5523fb496e861d63fd54f48e2ad"
+    },
+    {
+      "path": "records/windows-lane/mutant-lose-simultaneous-source-drift.cjs",
+      "bytes": 21649,
+      "sha256": "bc33e6e393cc9fce0582e7b3a3c9630fbbaa6da84ea789365bcd2405ad35f4ac"
+    },
+    {
+      "path": "records/windows-lane/mutant-lose-simultaneous-source-drift.json",
+      "bytes": 81117,
+      "sha256": "79523687ddf075facbad4262ec09df6f638ec2156cb0e7eee61357d95d2f1ee4"
+    },
+    {
+      "path": "records/windows-lane/mutant-lose-simultaneous-source-drift.log",
+      "bytes": 263,
+      "sha256": "e93c37fe1a8ec5e0da7312b5975a422cd008d5873639438592347c0a7e9318e6"
+    },
+    {
+      "path": "records/windows-lane/mutant-report.json",
+      "bytes": 24903,
+      "sha256": "de7288c8ad0cdecda3389c3c5c6a92b9d4d71ea61cd953629e35c694fce0bd93"
+    },
+    {
+      "path": "records/windows-lane/mutants-summary.log",
+      "bytes": 378,
+      "sha256": "0aba8a2e9f94059404bfd62fb49dd3882361a6eb908d2cf8b7533eec925a1543"
+    },
+    {
+      "path": "records/windows-lane/neighbor-late-interruption-red.json",
+      "bytes": 163362,
+      "sha256": "09e858e06ec72609474b4cf193e89d509dc5653e755a9d4b4740072787115c0d"
+    },
+    {
+      "path": "records/windows-lane/neighbor-late-interruption-red.log",
+      "bytes": 328,
+      "sha256": "14baf35c85cc60de9768563b50a77c18879dff805e5ad167ab047530b44e9e5a"
+    },
+    {
+      "path": "records/windows-lane/oracle-distribution-handoff.json",
+      "bytes": 98,
+      "sha256": "6c868667599bccee3ece93849083b7e2f93c36941e08639c9e4727fd16b80da4"
+    },
+    {
+      "path": "records/windows-lane/oracle-green.json",
+      "bytes": 80508,
+      "sha256": "90b2c289c8a5e13b1d8c8718bc247dc439598aed0748c7c8ef0eee02a65a9bab"
+    },
+    {
+      "path": "records/windows-lane/oracle-green.log",
+      "bytes": 459,
+      "sha256": "8f71385a4d4c88a9003dbaeb345d44622cde33356c0500a503bb5bb032b033e2"
+    },
+    {
+      "path": "records/windows-lane/pack-snapshot.cjs",
+      "bytes": 2104,
+      "sha256": "8719e5d259320874bcf884ac0e002432823bb4c501ff291a25f9d83f767c86b1"
+    },
+    {
+      "path": "records/windows-lane/portable-fault-preserved.json",
+      "bytes": 535,
+      "sha256": "d2d0ebb47b5e0d4e78e026b72282e70c5abff51c237fa6d87b78fae16b0fc0c2"
+    },
+    {
+      "path": "records/windows-lane/receiver.oracle.test.ts",
+      "bytes": 27471,
+      "sha256": "dfe782a51e9e4e31cbdba4776ca1e768486b69e681451cac6dd3ee03ffa2e577"
+    },
+    {
+      "path": "records/windows-lane/repair-before/additional-mutation-evidence-sha256.json",
+      "bytes": 2216,
+      "sha256": "c3e651c519cc27eacfec4a2d4304cd244bb1a8f26649d40c26ec9782965f14d5"
+    },
+    {
+      "path": "records/windows-lane/repair-before/check-mutants.cjs",
+      "bytes": 3004,
+      "sha256": "fb3d4861f2437840147c7919eee23bb50fcc13dcf8366da151ee9bb64d5c076d"
+    },
+    {
+      "path": "records/windows-lane/repair-before/edge-metadata.ps1",
+      "bytes": 1696,
+      "sha256": "9aefdcc928f4e60c06dd9e44967a8b1b6bddfccaa95fb94286bf28335bc5f964"
+    },
+    {
+      "path": "records/windows-lane/repair-before/implementation-verification.json",
+      "bytes": 3267,
+      "sha256": "bc52d33bbaf26ab32ac96ccaef0fa8d44ad3f414cd3d7be998454f9aa1b66a04"
+    },
+    {
+      "path": "records/windows-lane/repair-before/make-fixtures.py",
+      "bytes": 3629,
+      "sha256": "e3e9dd322756cf16004e1aeea5004a285c8d3407609fa10819cbe6487c18a6ef"
+    },
+    {
+      "path": "records/windows-lane/repair-before/mutant-accept-nonzero-child.cjs",
+      "bytes": 21703,
+      "sha256": "23a73ede6cc427dbe3895e7b876ab7cf9804af3d0a7df747a2d87836f184538d"
+    },
+    {
+      "path": "records/windows-lane/repair-before/mutant-accept-nonzero-child.json",
+      "bytes": 82161,
+      "sha256": "ff5d9b3b5330e4b902160e24dc08c624e7779800d1cf791da833f88280518e7a"
+    },
+    {
+      "path": "records/windows-lane/repair-before/mutant-accept-nonzero-child.log",
+      "bytes": 223,
+      "sha256": "c632062fa640c0f92992f25e7546b577047ac931bd5d5ddc27885550578a0591"
+    },
+    {
+      "path": "records/windows-lane/repair-before/mutant-accept-wrong-archive-digest.cjs",
+      "bytes": 9120,
+      "sha256": "5281b211eaee004a33dca0f0ba7ad946d7de7048e006d5d803176a7ae2388fea"
+    },
+    {
+      "path": "records/windows-lane/repair-before/mutant-accept-wrong-archive-digest.json",
+      "bytes": 84549,
+      "sha256": "a1c52edb77e3f06ed8567ef7cc7a0fa243ac7b7def8327749d2f8ec483799c26"
+    },
+    {
+      "path": "records/windows-lane/repair-before/mutant-accept-wrong-archive-digest.log",
+      "bytes": 230,
+      "sha256": "65007ddb3bec3b9e07a26d47e87508f8435f839c6d3ed939ad97ad68b61e4c3d"
+    },
+    {
+      "path": "records/windows-lane/repair-before/mutant-lose-primary-child-failure.cjs",
+      "bytes": 21712,
+      "sha256": "8718ebf4e2c3314b12646b4562107777bfa9d1a371f3c06e371f3860b12b271d"
+    },
+    {
+      "path": "records/windows-lane/repair-before/mutant-lose-primary-child-failure.json",
+      "bytes": 89773,
+      "sha256": "f43e1b21bc8ee6f774933aad044d681ca1e879d1ed8bfd1f4a943473a7389e5f"
+    },
+    {
+      "path": "records/windows-lane/repair-before/mutant-lose-primary-child-failure.log",
+      "bytes": 259,
+      "sha256": "5175486ee49ae65a04eb7a301c69b24a0971c5523fb496e861d63fd54f48e2ad"
+    },
+    {
+      "path": "records/windows-lane/repair-before/mutant-lose-simultaneous-source-drift.cjs",
+      "bytes": 21649,
+      "sha256": "bc33e6e393cc9fce0582e7b3a3c9630fbbaa6da84ea789365bcd2405ad35f4ac"
+    },
+    {
+      "path": "records/windows-lane/repair-before/mutant-lose-simultaneous-source-drift.json",
+      "bytes": 81117,
+      "sha256": "79523687ddf075facbad4262ec09df6f638ec2156cb0e7eee61357d95d2f1ee4"
+    },
+    {
+      "path": "records/windows-lane/repair-before/mutant-lose-simultaneous-source-drift.log",
+      "bytes": 263,
+      "sha256": "e93c37fe1a8ec5e0da7312b5975a422cd008d5873639438592347c0a7e9318e6"
+    },
+    {
+      "path": "records/windows-lane/repair-before/mutant-report.json",
+      "bytes": 24903,
+      "sha256": "de7288c8ad0cdecda3389c3c5c6a92b9d4d71ea61cd953629e35c694fce0bd93"
+    },
+    {
+      "path": "records/windows-lane/repair-before/mutants-summary.log",
+      "bytes": 378,
+      "sha256": "0aba8a2e9f94059404bfd62fb49dd3882361a6eb908d2cf8b7533eec925a1543"
+    },
+    {
+      "path": "records/windows-lane/repair-before/oracle-green.json",
+      "bytes": 80508,
+      "sha256": "90b2c289c8a5e13b1d8c8718bc247dc439598aed0748c7c8ef0eee02a65a9bab"
+    },
+    {
+      "path": "records/windows-lane/repair-before/receiver-before-late-interruption.cjs",
+      "bytes": 26063,
+      "sha256": "4a0c31867adcb10d81334aa7b2746ef043e170bb18983420fdb2282d93c3a7c9"
+    },
+    {
+      "path": "records/windows-lane/repair-before/receiver.oracle.test.ts",
+      "bytes": 16820,
+      "sha256": "4cf921e0050cadd9df82f2c4d30dc89d7531335c09628d7e45b637d2f4ccabf7"
+    },
+    {
+      "path": "records/windows-lane/repair-before/review-download-artifact-pinned.ts",
+      "bytes": 6425,
+      "sha256": "1c67eb1bb4f77a462522341189f433422c4d35a6999d0dea2a1846e6edfedd80"
+    },
+    {
+      "path": "records/windows-lane/repair-before/review-local-controls.json",
+      "bytes": 1372,
+      "sha256": "54c69acef7b1b9d2ab56bbebf00d4c83ff7486e9333877608b47116108d89aa4"
+    },
+    {
+      "path": "records/windows-lane/repair-before/review-platform.md",
+      "bytes": 13109,
+      "sha256": "b7ef221f1af73b6de4dac4b0c23f2853689715cab00b73929dee25873a5696b4"
+    },
+    {
+      "path": "records/windows-lane/repair-before/review-receiving-pure.json",
+      "bytes": 1379,
+      "sha256": "3e51b82f4094ce09ab6a88f57f782f035e6a40099001d7fd94ddd79006cfd13c"
+    },
+    {
+      "path": "records/windows-lane/repair-before/review-receiving.md",
+      "bytes": 10912,
+      "sha256": "86d950f9ba26f8248828e926f46e5081b194297028b7f8411425da9a5012e320"
+    },
+    {
+      "path": "records/windows-lane/repair-before/sha256.json",
+      "bytes": 1849,
+      "sha256": "24d85cdb85067f954fcf2cb6b8d6e09b38c2b032f3c998cbdc131ff279c5dabd"
+    },
+    {
+      "path": "records/windows-lane/repair-before/snapshot-archive.cjs",
+      "bytes": 9152,
+      "sha256": "c5d41409f0fdd73ca16423e9a26375abace0d98c63cd30fe329fff8fa16e5f73"
+    },
+    {
+      "path": "records/windows-lane/repair-before/windows-receive.cjs",
+      "bytes": 21721,
+      "sha256": "c0f437acf5370259d35faf3a65522f56fd6d302a3324619a49028fca6ee1780b"
+    },
+    {
+      "path": "records/windows-lane/repair-before/windows-receiving.workflow.yml",
+      "bytes": 4834,
+      "sha256": "996746b696b0bd8b0edaceccf4eee7208659ecca804e2f82d6ee5518dce58dbc"
+    },
+    {
+      "path": "records/windows-lane/repair-collaborators.cjs",
+      "bytes": 9680,
+      "sha256": "913143815dc092e2102b319aaf4f51c11f3467a6505a6807cd829e46c7fd952d"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-accept-nonzero-child.cjs",
+      "bytes": 27054,
+      "sha256": "dde59b1e77a7b4b2e94c12db6e062f1deac652b83f0ce2fb411b72c62876c521"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-accept-nonzero-child.json",
+      "bytes": 165293,
+      "sha256": "6ee48cf6df829ba73ef21c6f4feadebd5787969d518ff54e6a3cc849c93f3867"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-accept-nonzero-child.log",
+      "bytes": 231,
+      "sha256": "2a82ccea093addb73aeef05774e0d263b448f7899fcd9004920cd55381067531"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-accept-wrong-archive-digest.cjs",
+      "bytes": 9134,
+      "sha256": "86f399d67d66ac0aba358ea5ce12d98f7497966e10085a81af228b84b8a97b01"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-accept-wrong-archive-digest.json",
+      "bytes": 164846,
+      "sha256": "06413382ac6adcc879d8319270bc317d69a9227a3f689a83322b1f1b7274c2e6"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-accept-wrong-archive-digest.log",
+      "bytes": 237,
+      "sha256": "48fdb61f0d8f5680cacb28db424cfea94ac400b5ef088a1116b5df033fdbe78f"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-artifact-nested-original.json",
+      "bytes": 165770,
+      "sha256": "1964a45a7fa7b96c5b4aaf1af8a44aea53edcd6cb81955296ca85fb0e0712df8"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-artifact-nested-original.log",
+      "bytes": 239,
+      "sha256": "dd0b23fc381407d25285f0e9ba8857ba8ef21ff1756f79005342fab965d7d553"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-artifact-nested-original.yml",
+      "bytes": 4834,
+      "sha256": "996746b696b0bd8b0edaceccf4eee7208659ecca804e2f82d6ee5518dce58dbc"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-boolean-false-only-narrow-fix.cjs",
+      "bytes": 27116,
+      "sha256": "7cab2cec2e0168abe11135fc25929333f029fa245ccd3586659955017866b2f5"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-boolean-false-only-narrow-fix.json",
+      "bytes": 192155,
+      "sha256": "5e9d228342cf7323ebc13bb47a0d8dbf111047850301a355dd59b6b7de1dac3d"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-boolean-false-only-narrow-fix.log",
+      "bytes": 240,
+      "sha256": "961bb9ab420c1e7b6d396abd7dca08f093606839eb49e968f406c9f8cabc01dd"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-candidate-reported-active-module.cjs",
+      "bytes": 27074,
+      "sha256": "c3b795d05f6a403d9051b8a498aa0333462d28127fe736edeff10b4abeed646d"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-candidate-reported-active-module.json",
+      "bytes": 171425,
+      "sha256": "59b716cb7abb97238d22ef71b436d2c62f66be19d4673a2b0aa050611a84103e"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-candidate-reported-active-module.log",
+      "bytes": 260,
+      "sha256": "bcfc91e44f26462c1188be0459fe12684ea0f5ddb2584b47fb8683d96e3e634a"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-deadline-publish-without-bounded-finish.cjs",
+      "bytes": 26985,
+      "sha256": "21ef1a481a297f671737a7aa5ad2b4e5cbb0bb4f9e202da71d6a06fc0cabdb01"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-deadline-publish-without-bounded-finish.json",
+      "bytes": 176119,
+      "sha256": "33c28e4d86ab735ed8fbcfd484f7626d6287808402d04c7d748126ab6697fc31"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-deadline-publish-without-bounded-finish.log",
+      "bytes": 351,
+      "sha256": "d6fba123debd58ac1b18194215805e2233223e9221e8a5268792b8d21f046f6d"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-drop-interruption-during-cleanup.cjs",
+      "bytes": 27088,
+      "sha256": "495a239f983667418a77d2679a675fe579d3eafff2f2d0b3837eced6fe063c83"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-drop-interruption-during-cleanup.json",
+      "bytes": 163351,
+      "sha256": "42c6b5a7f8310291f159e95e50f135f9247e9825103e1de46f48526afb06dbf4"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-drop-interruption-during-cleanup.log",
+      "bytes": 344,
+      "sha256": "dea2a79b2a9d19a4d72a5b65456567f06dabe9e942baf533de1362844162fba5"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-git-dir-only-narrow-fix.cjs",
+      "bytes": 27079,
+      "sha256": "5b0d8404451f2358b7555285e0e071c6d49269606764d348bdf752c1b6a6b9ab"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-git-dir-only-narrow-fix.json",
+      "bytes": 176132,
+      "sha256": "015c5740a1b2e2312a4e75e4be3768acb9b8a066658738faa1635143631c9830"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-git-dir-only-narrow-fix.log",
+      "bytes": 264,
+      "sha256": "feea45bc4a264abc61c13435d43c7fc19b659cb932d7787491dc592e88bdbc7e"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-git-ownership-check-removed.cjs",
+      "bytes": 26853,
+      "sha256": "91eab5a36ac29b77d16bdc8890ef9edfc637665233cb1cbcebdf3c46f0c041c2"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-git-ownership-check-removed.json",
+      "bytes": 165907,
+      "sha256": "b27ebb105d3726725729caa62e01864a46dc0f18be47674c020d85e238ff6115"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-git-ownership-check-removed.log",
+      "bytes": 268,
+      "sha256": "46c34b7af6d2b4f235e6b2784a09589571ecccf80cb33056c493c5af52fb38e1"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-lose-primary-child-failure.cjs",
+      "bytes": 27067,
+      "sha256": "dd62be8e736930f1bd5c488503526f810165c30644399bc3f913085c9235c7f6"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-lose-primary-child-failure.json",
+      "bytes": 176443,
+      "sha256": "20f0776f83321fe79a3afdc032f080362c1bee3d3fb2a50285b0cb40d7bf25fc"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-lose-primary-child-failure.log",
+      "bytes": 267,
+      "sha256": "5e9c05c7d54e128cdc00942f52ef517842c16d167d424b725358b922041740b4"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-lose-simultaneous-source-drift.cjs",
+      "bytes": 27004,
+      "sha256": "7376d87fc98857bf15d94fb986eccb938a1455a132feeb0d206ffef747da150d"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-lose-simultaneous-source-drift.json",
+      "bytes": 161685,
+      "sha256": "801767faf91524d0fe7f59600cc68b33d79c4f8bece3ec1010fee4da714396cd"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-lose-simultaneous-source-drift.log",
+      "bytes": 271,
+      "sha256": "fed3bfa5aa0a9bcbda1778c1a65997b9a9f3341b1cc9ee39e3dd22be10a2e6d5"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-nested-status-only-original.cjs",
+      "bytes": 25491,
+      "sha256": "2cb2a42b2b367276c4509714b98f8dafc460fc8839f9828d8df2d8e8cb8b16e8"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-nested-status-only-original.json",
+      "bytes": 211748,
+      "sha256": "ee95c3ee324fa2df6c86400fb9e890ce5673d8bb811b198e5f16a29473df8d91"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-nested-status-only-original.log",
+      "bytes": 238,
+      "sha256": "73e5ae1d483ba9d76110787c31a25d7b73208a8739b15a8444e58a10067f423d"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-uppercase-only-dependency-narrow-fix.cjs",
+      "bytes": 9175,
+      "sha256": "ab719dc11556f76906573a3450aff50fe580c70ccafb9f6e7f8eaf32a153295e"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-uppercase-only-dependency-narrow-fix.json",
+      "bytes": 170280,
+      "sha256": "0efef14ae7bf0d4962ab868df92205ffa4f1726c6d98d21f59bacd3711a3efc8"
+    },
+    {
+      "path": "records/windows-lane/repair-mutant-uppercase-only-dependency-narrow-fix.log",
+      "bytes": 246,
+      "sha256": "8bab5314df4e42257bcdffd04b40b945f8704aa16df878616f434e606e6d55e1"
+    },
+    {
+      "path": "records/windows-lane/repair-plan.md",
+      "bytes": 2424,
+      "sha256": "7ca840ca56e7a86a7d33853b35d50d59b3100b39f7d828ce23e480eae40cd1c2"
+    },
+    {
+      "path": "records/windows-lane/resolve-action-pins.py",
+      "bytes": 1297,
+      "sha256": "573f058d5d8a508aef4b5da2d236a8c68c8538b81bb637a2440bc3c44be56aee"
+    },
+    {
+      "path": "records/windows-lane/review-download-artifact-pinned.ts",
+      "bytes": 6425,
+      "sha256": "1c67eb1bb4f77a462522341189f433422c4d35a6999d0dea2a1846e6edfedd80"
+    },
+    {
+      "path": "records/windows-lane/review-integration-verification.json",
+      "bytes": 1049,
+      "sha256": "909b10706c92767ab84cf66f0b69eb8d84893f2f0ffc743c4c6e8af2c220ce47"
+    },
+    {
+      "path": "records/windows-lane/review-local-controls.json",
+      "bytes": 1372,
+      "sha256": "54c69acef7b1b9d2ab56bbebf00d4c83ff7486e9333877608b47116108d89aa4"
+    },
+    {
+      "path": "records/windows-lane/review-platform-verification.json",
+      "bytes": 6175,
+      "sha256": "0fc6c77ccf0f52252af2a6be4081635c30dfa2e37006633de44d4bd9a3bdfb08"
+    },
+    {
+      "path": "records/windows-lane/review-platform.md",
+      "bytes": 13109,
+      "sha256": "b7ef221f1af73b6de4dac4b0c23f2853689715cab00b73929dee25873a5696b4"
+    },
+    {
+      "path": "records/windows-lane/review-receiving-pure.cjs",
+      "bytes": 2356,
+      "sha256": "b1e0432e1fb6c7501e24d9035dda23a60ecacb44fb10f92f60752b6feb310dbe"
+    },
+    {
+      "path": "records/windows-lane/review-receiving-pure.json",
+      "bytes": 1379,
+      "sha256": "3e51b82f4094ce09ab6a88f57f782f035e6a40099001d7fd94ddd79006cfd13c"
+    },
+    {
+      "path": "records/windows-lane/review-receiving.md",
+      "bytes": 10912,
+      "sha256": "86d950f9ba26f8248828e926f46e5081b194297028b7f8411425da9a5012e320"
+    },
+    {
+      "path": "records/windows-lane/review-repair-authored-faults.json",
+      "bytes": 207578,
+      "sha256": "4d1aa750184d9ffeae9493f12550866d5e837fd32258767d0a3843a969a4d168"
+    },
+    {
+      "path": "records/windows-lane/review-repair-authored-faults.log",
+      "bytes": 1456,
+      "sha256": "18e738f6cd20b30011bc65d7033d6668e57d81ea4f92492ff9f4c3261935a24a"
+    },
+    {
+      "path": "records/windows-lane/review-repair-format.log",
+      "bytes": 417,
+      "sha256": "0181518e872af22e9028937218b0a9179dc2385052ba7141fe5c084bf1d7d566"
+    },
+    {
+      "path": "records/windows-lane/review-repair-green.json",
+      "bytes": 164589,
+      "sha256": "2131609e7cc61326b5e3e0f9b4ac860213c6919d2a63036654fb91baf928d00c"
+    },
+    {
+      "path": "records/windows-lane/review-repair-green.log",
+      "bytes": 818,
+      "sha256": "0f9c2797d9cfbee2e602ab457c4085151d4aa78e232967b61a91ff9713ecae5b"
+    },
+    {
+      "path": "records/windows-lane/review-repair-historical-transport.json",
+      "bytes": 350,
+      "sha256": "584ed0fcc276456254de075607abb1f5ed94b2d1978906a3b4fa7e449ef25c73"
+    },
+    {
+      "path": "records/windows-lane/review-repair-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/windows-lane/review-repair-loss-audit.md",
+      "bytes": 9606,
+      "sha256": "6397be2bcbbd4dd77601cbf375ce30fa9f2546f5e5b9d9982b2ce6e7cadd7f1a"
+    },
+    {
+      "path": "records/windows-lane/review-repair-original-history-preservation.json",
+      "bytes": 7574,
+      "sha256": "5015ba5928a57af27ae5c53c5be133eaa38509cd3db5f4253ac234aa6c61a15a"
+    },
+    {
+      "path": "records/windows-lane/review-repair-platform-controls.json",
+      "bytes": 2493,
+      "sha256": "8881ff292c301049432c985a7206577c8182fbbe012fc82d2b912ef5c7d1cf0c"
+    },
+    {
+      "path": "records/windows-lane/review-repair-platform-run.json",
+      "bytes": 164663,
+      "sha256": "13c70c8959bd2a990f81fa7e274b824aaf5f2309a15f5d4d0679ad22f4c32241"
+    },
+    {
+      "path": "records/windows-lane/review-repair-platform-sha256.json",
+      "bytes": 975,
+      "sha256": "b78608f072b9d45e4a69132ecbf58757e867649125a6d86ab51cea8b93e838f5"
+    },
+    {
+      "path": "records/windows-lane/review-repair-platform-verification.json",
+      "bytes": 88029,
+      "sha256": "7b1406b53ec03818072c2fcde6b4aea5ab5a3c9d7f41b5cce2680ba01a435a0d"
+    },
+    {
+      "path": "records/windows-lane/review-repair-platform-verify.cjs",
+      "bytes": 13220,
+      "sha256": "6f2b7e8a24b4f26229dcab8d18af530fff6fb847dd9fe4f48673015a75b556f7"
+    },
+    {
+      "path": "records/windows-lane/review-repair-platform.md",
+      "bytes": 12851,
+      "sha256": "34f769eb05df432db2b0451a8b3172cf40ab967a1b7da9355fd6b16af7949a25"
+    },
+    {
+      "path": "records/windows-lane/review-repair-receiving-checks.json",
+      "bytes": 18591,
+      "sha256": "93284a52283b5a61f07a74c8c3c8bd9a08e346af3b00ecf12a77a78d8017672f"
+    },
+    {
+      "path": "records/windows-lane/review-repair-receiving-checks.log",
+      "bytes": 750,
+      "sha256": "9d4faee750b83b4a0cc2f92ade5ed9764f52777ec6ec9a036aadf74b498257ad"
+    },
+    {
+      "path": "records/windows-lane/review-repair-receiving-checks.py",
+      "bytes": 4546,
+      "sha256": "9dfc0d130e8eec23b67bb70987f59f73afc2d88d7c568619beaab91eeb550dc9"
+    },
+    {
+      "path": "records/windows-lane/review-repair-receiving-green.json",
+      "bytes": 164609,
+      "sha256": "ffddcec8565fb46fe8c3ed3bcd8fdf6f06ae3b548b1396184f99f720c3a313ab"
+    },
+    {
+      "path": "records/windows-lane/review-repair-receiving-green.log",
+      "bytes": 828,
+      "sha256": "64f860f246c47a6b33a7bc29f75ff58204edcb89f299535fdf5e458599a39f3a"
+    },
+    {
+      "path": "records/windows-lane/review-repair-receiving-pure.cjs",
+      "bytes": 2363,
+      "sha256": "a10455f80fd4f4d8f31b8d85fdea2b947c1a4fbdbba3d2778b6f1856cdbacf1c"
+    },
+    {
+      "path": "records/windows-lane/review-repair-receiving-pure.json",
+      "bytes": 1540,
+      "sha256": "62353fea7c24447caa216e7707ba99e35cd248db4eee71d3a893f3c67b825f25"
+    },
+    {
+      "path": "records/windows-lane/review-repair-receiving-pure.log",
+      "bytes": 1541,
+      "sha256": "86b0f5bb7d28232def50a407931222f977189dcd5abebbf356f6fe74337068d4"
+    },
+    {
+      "path": "records/windows-lane/review-repair-receiving.md",
+      "bytes": 9914,
+      "sha256": "6539b98e78d12e2cb756f73d48ca32e8cf4ff50ab37886a532859b2b2fea0879"
+    },
+    {
+      "path": "records/windows-lane/review-repair-receiving.sha256",
+      "bytes": 697,
+      "sha256": "9a90ec0429852faa3c0e11a0dd9a1eb3c177f6447052ca479b1d349f83cac2af"
+    },
+    {
+      "path": "records/windows-lane/review-repair-red-final-grammar.json",
+      "bytes": 362094,
+      "sha256": "b1106a2def259b3cdc8ee2fbcdf23336e1f3c6a45824db8b4b124670dd004a1c"
+    },
+    {
+      "path": "records/windows-lane/review-repair-red-final-grammar.log",
+      "bytes": 830,
+      "sha256": "5c91492e66e948bcb6428918ccd5ebc8d217cc883b04b32b5cb0386cb207a279"
+    },
+    {
+      "path": "records/windows-lane/review-repair-red-summary.json",
+      "bytes": 212530,
+      "sha256": "1aa53473ba4318e880ca0888e3596f86f557fce711e47e8c8b3a3d6b825acfb4"
+    },
+    {
+      "path": "records/windows-lane/review-repair-red.json",
+      "bytes": 343813,
+      "sha256": "c56d4029d96098574c1c2071f06765a118f392605a057a504705d8be6dd747cf"
+    },
+    {
+      "path": "records/windows-lane/review-repair-red.log",
+      "bytes": 760,
+      "sha256": "ce252a3e95db5484e92d95aca165dd5122b5b4d0a8c2d0769144665c0740e7be"
+    },
+    {
+      "path": "records/windows-lane/review-repair-verification.json",
+      "bytes": 8376,
+      "sha256": "9b5b9a794158277eec2b951c4889a89941a24f60ca530e5c47608aeccefa2a1b"
+    },
+    {
+      "path": "records/windows-lane/review-repair-workflow-validation.json",
+      "bytes": 144,
+      "sha256": "44559c1c2fabbe4c0b8ceea4ec357d9d47daa781a6c422c27a8d5caef514796c"
+    },
+    {
+      "path": "records/windows-lane/review-windows-receive-before.cjs",
+      "bytes": 21721,
+      "sha256": "c0f437acf5370259d35faf3a65522f56fd6d302a3324619a49028fca6ee1780b"
+    },
+    {
+      "path": "records/windows-lane/review-windows-workflow-before.yml",
+      "bytes": 4834,
+      "sha256": "996746b696b0bd8b0edaceccf4eee7208659ecca804e2f82d6ee5518dce58dbc"
+    },
+    {
+      "path": "records/windows-lane/snapshot-archive.cjs",
+      "bytes": 9166,
+      "sha256": "94cf7ed44085670cd897d42c8a81d4c56a0d81d3f21be277521b363dfa17ea1f"
+    },
+    {
+      "path": "records/windows-lane/snapshot-v2-handoff.json",
+      "bytes": 497,
+      "sha256": "b2ab518e571f3e472ae92ac8f9aecb19b8886ddb4d6815f15c187ade030ef447"
+    },
+    {
+      "path": "records/windows-lane/vitest.config.mjs",
+      "bytes": 201,
+      "sha256": "273c40669450229bb1534f39ce506db61ba7f4fc52130243d96ca5f7146bfef5"
+    },
+    {
+      "path": "records/windows-lane/windows-receive.cjs",
+      "bytes": 27076,
+      "sha256": "e2921fb6abfc1099b7a06d082b2b0c36b50f52934ae0b502f52214e648b70d60"
+    },
+    {
+      "path": "records/windows-lane/windows-receiving.workflow.yml",
+      "bytes": 4865,
+      "sha256": "59f03a03b8acbddc1109296a1ad88b3b786871052c11b09c49e1ff4cf7a5d776"
+    },
+    {
+      "path": "records/windows-lane/workflow-validation.json",
+      "bytes": 287,
+      "sha256": "6bdb65dbfa65e59962ef73ec5c949eafe692c4083c58771d003eb6f84285a831"
+    },
+    {
+      "path": "reviewed-source/docs/windows-receiving/windows-receiving.workflow.yml",
+      "bytes": 4865,
+      "sha256": "59f03a03b8acbddc1109296a1ad88b3b786871052c11b09c49e1ff4cf7a5d776"
+    },
+    {
+      "path": "reviewed-source/tools/windows-receiving/edge-metadata.ps1",
+      "bytes": 1714,
+      "sha256": "a2bb98b985690b1112cb884631b7e88c4f67a359f0218e7e85d5602f57e7741c"
+    },
+    {
+      "path": "reviewed-source/tools/windows-receiving/fingerprint-package.cjs",
+      "bytes": 402,
+      "sha256": "a8b24a5839e4317319c382b88d313b1f5a3e8d65c187c68055f57169e8aeabf4"
+    },
+    {
+      "path": "reviewed-source/tools/windows-receiving/pack-snapshot.cjs",
+      "bytes": 2104,
+      "sha256": "8719e5d259320874bcf884ac0e002432823bb4c501ff291a25f9d83f767c86b1"
+    },
+    {
+      "path": "reviewed-source/tools/windows-receiving/snapshot-archive.cjs",
+      "bytes": 9166,
+      "sha256": "94cf7ed44085670cd897d42c8a81d4c56a0d81d3f21be277521b363dfa17ea1f"
+    },
+    {
+      "path": "reviewed-source/tools/windows-receiving/windows-receive.cjs",
+      "bytes": 27076,
+      "sha256": "e2921fb6abfc1099b7a06d082b2b0c36b50f52934ae0b502f52214e648b70d60"
+    }
+  ],
+  "reviewedSourceSHA256": {
+    "tools/windows-receiving/windows-receive.cjs": "e2921fb6abfc1099b7a06d082b2b0c36b50f52934ae0b502f52214e648b70d60",
+    "tools/windows-receiving/snapshot-archive.cjs": "94cf7ed44085670cd897d42c8a81d4c56a0d81d3f21be277521b363dfa17ea1f",
+    "tools/windows-receiving/pack-snapshot.cjs": "8719e5d259320874bcf884ac0e002432823bb4c501ff291a25f9d83f767c86b1",
+    "tools/windows-receiving/fingerprint-package.cjs": "a8b24a5839e4317319c382b88d313b1f5a3e8d65c187c68055f57169e8aeabf4",
+    "tools/windows-receiving/edge-metadata.ps1": "a2bb98b985690b1112cb884631b7e88c4f67a359f0218e7e85d5602f57e7741c",
+    "docs/windows-receiving/windows-receiving.workflow.yml": "59f03a03b8acbddc1109296a1ad88b3b786871052c11b09c49e1ff4cf7a5d776"
+  }
+}

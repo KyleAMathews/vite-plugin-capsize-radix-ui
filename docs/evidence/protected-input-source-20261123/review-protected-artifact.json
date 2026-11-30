@@ -1,0 +1,219 @@
+[
+  {
+    "family": "josefin-sans",
+    "weight": 400,
+    "container": "woff2",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 246,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "josefin-sans",
+    "weight": 400,
+    "container": "sfnt",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 246,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "josefin-sans",
+    "weight": 700,
+    "container": "woff2",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 246,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "josefin-sans",
+    "weight": 700,
+    "container": "sfnt",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 246,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "epilogue",
+    "weight": 400,
+    "container": "woff2",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 301,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "epilogue",
+    "weight": 400,
+    "container": "sfnt",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 301,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "epilogue",
+    "weight": 700,
+    "container": "woff2",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 301,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "epilogue",
+    "weight": 700,
+    "container": "sfnt",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 301,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "merriweather",
+    "weight": 400,
+    "container": "woff2",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 290,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "merriweather",
+    "weight": 400,
+    "container": "sfnt",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 290,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "merriweather",
+    "weight": 700,
+    "container": "woff2",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 290,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "merriweather",
+    "weight": 700,
+    "container": "sfnt",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 290,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "inter",
+    "weight": 400,
+    "container": "woff2",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 518,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "inter",
+    "weight": 400,
+    "container": "sfnt",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 518,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "inter",
+    "weight": 700,
+    "container": "woff2",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 518,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "family": "inter",
+    "weight": 700,
+    "container": "sfnt",
+    "status": "ready",
+    "sourceImmutable": true,
+    "unexpected": 0,
+    "glyphs": 518,
+    "glyphDiff": [],
+    "shaped": []
+  },
+  {
+    "probe": "wrong-positive-cap",
+    "status": "ready",
+    "measurement": {
+      "family": "epilogue",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:0af87aa515adb067ff9bb75a0086748d8f16b4a3d20cdfd27c069be07193e484",
+      "synthesis": "none",
+      "xHeight": 1062,
+      "capHeight": 2212.5,
+      "unitsPerEm": 2000
+    },
+    "css": "@font-face {\n  font-family: \"type-input-fcdc23fe5665d0db95e6e93d80c3df1183c19aa20dd43bd1eb49728d3c6dabb7\";\n  src: url(\"d"
+  },
+  {
+    "probe": "positive-wrong-x",
+    "status": "unverified",
+    "reason": "Outline measurements do not match the supplied font",
+    "css": ""
+  },
+  {
+    "probe": "unicode-ranges",
+    "status": "ready",
+    "measurement": {
+      "family": "epilogue",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:0af87aa515adb067ff9bb75a0086748d8f16b4a3d20cdfd27c069be07193e484",
+      "synthesis": "none",
+      "xHeight": 1062,
+      "capHeight": 1475,
+      "unitsPerEm": 2000
+    },
+    "css": "@font-face {\n  font-family: \"type-input-3d02cce1c4954bdfa0fb6f1cb17333ea7dcf924affc77c90f45790e8cd1a86ca\";\n  src: url(\"d"
+  },
+  {
+    "probe": "overlapping-metric-tables",
+    "status": "unverified",
+    "reason": "Source font could not be prepared: Error: Overlapping font tables cannot be prepared safely"
+  }
+]

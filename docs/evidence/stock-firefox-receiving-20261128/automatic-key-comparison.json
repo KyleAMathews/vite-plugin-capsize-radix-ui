@@ -1,0 +1,181 @@
+{
+  "oldRun": {
+    "id": "345997beb73d",
+    "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed (none), pool threads"
+  },
+  "newRun": {
+    "id": "7ad4571b11c6",
+    "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed (none), pool threads"
+  },
+  "oldMutants": 36,
+  "newMutants": 40,
+  "sharedKeys": 26,
+  "sharedPreviouslyKilled": 23,
+  "sharedStillKilled": 23,
+  "sharedOutcomeChanges": [],
+  "introducedKeys": [
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:binary-swap:if ( channel && ! ( engine === `chromium` ? [ `chrome` , `msedge` ] . includes ( channel ) : engine === `firefox` && channel === `moz-firefox` ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)",
+      "id": "oracles/browser-launch.ts:M11",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:binary-swap:if ( channel && ! ( engine === `chromium` ? [ `chrome` , `msedge` ] . includes ( channel ) : engine === `firefox` && channel === `moz-firefox` ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)~2",
+      "id": "oracles/browser-launch.ts:M13",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:binary-swap:if ( channel && ! ( engine === `chromium` ? [ `chrome` , `msedge` ] . includes ( channel ) : engine === `firefox` && channel === `moz-firefox` ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)~3",
+      "id": "oracles/browser-launch.ts:M15",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:binary-swap:if ( channel && ! ( engine === `chromium` ? [ `chrome` , `msedge` ] . includes ( channel ) : engine === `firefox` && channel === `moz-firefox` ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)~4",
+      "id": "oracles/browser-launch.ts:M16",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:binary-swap:if ( channel && ! ( engine === `chromium` ? [ `chrome` , `msedge` ] . includes ( channel ) : engine === `firefox` && channel === `moz-firefox` ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)~5",
+      "id": "oracles/browser-launch.ts:M17",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:binary-swap:if ( executablePath && channel && engine === `chromium` ) throw Error ( `Choose a receiving executable or product channel, not both` )",
+      "id": "oracles/browser-launch.ts:M21",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:binary-swap:if ( executablePath && channel && engine === `chromium` ) throw Error ( `Choose a receiving executable or product channel, not both` )~2",
+      "id": "oracles/browser-launch.ts:M22",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:binary-swap:if ( executablePath && channel && engine === `chromium` ) throw Error ( `Choose a receiving executable or product channel, not both` )~3",
+      "id": "oracles/browser-launch.ts:M23",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:drop-not:if ( channel && ! ( engine === `chromium` ? [ `chrome` , `msedge` ] . includes ( channel ) : engine === `firefox` && channel === `moz-firefox` ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)",
+      "id": "oracles/browser-launch.ts:M12",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:if-false:if ( channel && ! ( engine === `chromium` ? [ `chrome` , `msedge` ] . includes ( channel ) : engine === `firefox` && channel === `moz-firefox` ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)",
+      "id": "oracles/browser-launch.ts:M10",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:if-false:if ( executablePath && channel && engine === `chromium` ) throw Error ( `Choose a receiving executable or product channel, not both` )",
+      "id": "oracles/browser-launch.ts:M20",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:if-true:if ( channel && ! ( engine === `chromium` ? [ `chrome` , `msedge` ] . includes ( channel ) : engine === `firefox` && channel === `moz-firefox` ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)",
+      "id": "oracles/browser-launch.ts:M9",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:if-true:if ( executablePath && channel && engine === `chromium` ) throw Error ( `Choose a receiving executable or product channel, not both` )",
+      "id": "oracles/browser-launch.ts:M19",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:value-undefined:if ( channel && ! ( engine === `chromium` ? [ `chrome` , `msedge` ] . includes ( channel ) : engine === `firefox` && channel === `moz-firefox` ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)",
+      "id": "oracles/browser-launch.ts:M14",
+      "outcome": "killed"
+    }
+  ],
+  "removedKeys": [
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:binary-swap:if ( channel && ( engine !== `chromium` || ! [ `chrome` , `msedge` ] . includes ( channel ) ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)",
+      "id": "oracles/browser-launch.ts:M11",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:binary-swap:if ( channel && ( engine !== `chromium` || ! [ `chrome` , `msedge` ] . includes ( channel ) ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)~2",
+      "id": "oracles/browser-launch.ts:M12",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:binary-swap:if ( channel && ( engine !== `chromium` || ! [ `chrome` , `msedge` ] . includes ( channel ) ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)~3",
+      "id": "oracles/browser-launch.ts:M13",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:binary-swap:if ( executablePath && channel ) throw Error ( `Choose a receiving executable or product channel, not both` )",
+      "id": "oracles/browser-launch.ts:M19",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:drop-not:if ( channel && ( engine !== `chromium` || ! [ `chrome` , `msedge` ] . includes ( channel ) ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)",
+      "id": "oracles/browser-launch.ts:M14",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:if-false:if ( channel && ( engine !== `chromium` || ! [ `chrome` , `msedge` ] . includes ( channel ) ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)",
+      "id": "oracles/browser-launch.ts:M10",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:if-false:if ( executablePath && channel ) throw Error ( `Choose a receiving executable or product channel, not both` )",
+      "id": "oracles/browser-launch.ts:M18",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:if-true:if ( channel && ( engine !== `chromium` || ! [ `chrome` , `msedge` ] . includes ( channel ) ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)",
+      "id": "oracles/browser-launch.ts:M9",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:if-true:if ( executablePath && channel ) throw Error ( `Choose a receiving executable or product channel, not both` )",
+      "id": "oracles/browser-launch.ts:M17",
+      "outcome": "killed"
+    },
+    {
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:value-undefined:if ( channel && ( engine !== `chromium` || ! [ `chrome` , `msedge` ] . includes ( channel ) ) ) throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)",
+      "id": "oracles/browser-launch.ts:M15",
+      "outcome": "killed"
+    }
+  ],
+  "newGaps": [
+    {
+      "id": "oracles/browser-launch.ts:M6",
+      "source": "oracles/browser-launch.ts",
+      "line": 14,
+      "operator": "value-undefined",
+      "original": "Error(`Unsupported receiving engine: ${requested}`)",
+      "replacement": "undefined",
+      "function": "receivingBrowserChoice",
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:value-undefined:throw Error ( `Unsupported receiving engine: ${ requested } `)",
+      "outcome": "survived",
+      "class": "not-judged",
+      "changedTestCount": 253
+    },
+    {
+      "id": "oracles/browser-launch.ts:M18",
+      "source": "oracles/browser-launch.ts",
+      "line": 25,
+      "operator": "value-undefined",
+      "original": "Error(`Unsupported receiving product ${channel} for ${engine}`)",
+      "replacement": "undefined",
+      "function": "receivingBrowserChoice",
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:value-undefined:throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)",
+      "outcome": "survived",
+      "class": "not-judged",
+      "changedTestCount": 565
+    },
+    {
+      "id": "oracles/browser-launch.ts:M24",
+      "source": "oracles/browser-launch.ts",
+      "line": 29,
+      "operator": "value-undefined",
+      "original": "Error(`Choose a receiving executable or product channel, not both`)",
+      "replacement": "undefined",
+      "function": "receivingBrowserChoice",
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:value-undefined:throw Error ( `Choose a receiving executable or product channel, not both` )",
+      "outcome": "survived",
+      "class": "not-judged",
+      "changedTestCount": 57
+    }
+  ]
+}

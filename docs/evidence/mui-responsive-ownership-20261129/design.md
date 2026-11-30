@@ -1,0 +1,11 @@
+# Native MUI decoration across responsive roles
+
+The integration keeps native component contrast and decoration while supplying authored typography. MUI spreads role objects into different native slots in different orders: Button applies its own palette color after the role; FormLabel applies its palette color before body1. Emotion can also serialize nested responsive copies after ordinary native declarations. A flat role color therefore has no consistent ownership, and a later responsive line-height copy overrides InputLabel's native leading.
+
+Authored role color should be a `@layer type-mui-role` rule in the complete native role packet. A direct native declaration wins regardless of object spread order. Typography, DialogTitle and `sx={{ typography: 'body1' }}` still receive authored colors when they do not declare their own. `Typography color` and same-element sx retain direct priority. The browser interprets CSS-wide colors and application custom properties on the actual receiving element; no keyword encoding or palette substitution is needed.
+
+Responsive role leading should be bound once at the base to a role-local custom property. Queries change that custom property and do not reassert ordinary line-height. Native InputLabel's own declaration retains priority; Button and Typography still receive responsive authored leading. InputBase keeps its explicit body-leading slot override. Scalar leading remains unchanged.
+
+Both changes retain full standalone packets, normalization, source/code fields and native size props. The representation of authored role color changes from a flat field to a nested CSS declaration. Responsive role lineHeight becomes a CSS var expression, with its complete numeric CSS value defined in the same packet. These are CSS style objects consumed by native MUI; no serialized object snapshot is an observable promise.
+
+The receiving oracle compares native controls to real native MUI under the same independently supplied palette. It checks authored roles separately against recipe inputs and includes exact/neighbor breakpoint widths, returns, stable fixture input packets/sheets, generated CSSOM diagnostics, recipe updates, options-only ThemeProviders, mounted semantic CSS, nested distinct themes, CSS-wide and application-variable colors, Typography color props and sx.
