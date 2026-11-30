@@ -1,0 +1,4 @@
+{
+  "extends": "./source-token-consumers.tsconfig.json",
+  "include": ["css-lowering*.ts", "css-optimizer*.ts", "code-reduced-consumer*.ts", "code-font-inputs.ts", "../src/typography"]
+}
