@@ -1,0 +1,90 @@
+[
+  {
+    "id": "input-source-restores-overlap",
+    "source": "src/typography/native-input-source.ts",
+    "find": "if (occupied[i].offset < occupied[i - 1].offset + occupied[i - 1].length)",
+    "replace": "if (false)",
+    "intent": "Restore the reviewed acceptance of overlapping font tables, allowing leading writes to affect unrelated fields.",
+    "author": "Codex; self-generated from adopted preservation laws and independent review"
+  },
+  {
+    "id": "input-source-drops-reserve",
+    "source": "src/typography/native-input-source.ts",
+    "find": "bytes.writeInt16BE(gap, table.offset + gapAt)",
+    "replace": "void gap",
+    "intent": "Retain the original clipping reserve while claiming a prepared input asset.",
+    "author": "Codex; self-generated from adopted preservation laws and independent review"
+  },
+  {
+    "id": "input-source-changes-ascent",
+    "source": "src/typography/native-input-source.ts",
+    "find": "bytes.writeUInt32BE(0, head.offset + 8)",
+    "replace": "bytes.writeInt16BE(bytes.readInt16BE(hhea.offset + 4) + 1, hhea.offset + 4); bytes.writeUInt32BE(0, head.offset + 8)",
+    "intent": "Change an ascender while recomputing valid checksums, despite the source-preservation law.",
+    "author": "Codex; self-generated from adopted preservation laws and independent review"
+  },
+  {
+    "id": "input-source-changes-advance",
+    "source": "src/typography/native-input-source.ts",
+    "find": "bytes.writeUInt32BE(0, head.offset + 8)",
+    "replace": "bytes[entries.get(`hmtx`)!.offset + 1] ^= 1; bytes.writeUInt32BE(0, head.offset + 8)",
+    "intent": "Change a horizontal advance without changing the declared provenance or measured envelope.",
+    "author": "Codex; self-generated from adopted preservation laws and independent review"
+  },
+  {
+    "id": "input-source-wrong-css-weight",
+    "source": "src/typography/native-input-source.ts",
+    "find": "`font-weight: ${asset.weight}`",
+    "replace": "`font-weight: 400`",
+    "intent": "Replay the reviewed metadata survivor: every face is emitted as400.",
+    "author": "Codex; self-generated from adopted preservation laws and independent review"
+  },
+  {
+    "id": "input-source-wrong-css-style",
+    "source": "src/typography/native-input-source.ts",
+    "find": "`font-style: ${asset.style}`",
+    "replace": "`font-style: normal`",
+    "intent": "Discard the requested italic face descriptor while preserving font bytes.",
+    "author": "Codex; self-generated from adopted preservation laws and independent review"
+  },
+  {
+    "id": "input-source-derived-provenance",
+    "source": "src/typography/native-input-source.ts",
+    "find": "provenance: requested,",
+    "replace": "provenance: { ...requested, resource },",
+    "intent": "Replace original source identity with the derived resource.",
+    "author": "Codex; self-generated from adopted preservation laws and independent review"
+  },
+  {
+    "id": "input-source-mutates-original",
+    "source": "src/typography/native-input-source.ts",
+    "find": "const resource = digest(bytes)",
+    "replace": "asset.bytes[asset.bytes.length - 1] ^= 1; const resource = digest(bytes)",
+    "intent": "Mutate caller-owned source bytes after preparing the isolated copy.",
+    "author": "Codex; self-generated from adopted preservation laws and independent review"
+  },
+  {
+    "id": "input-source-loses-rejection-identity",
+    "source": "src/typography/native-input-source.ts",
+    "find": "    requested,\n  })",
+    "replace": "    requested: { ...requested, resource: `lost` },\n  })",
+    "intent": "Return an unrelated requested identity on unverified results.",
+    "author": "Codex; self-generated from adopted preservation laws and independent review"
+  },
+  {
+    "id": "input-source-module-local-decoder-queue",
+    "source": "src/typography/native-input-source.ts",
+    "find": "const decoderQueueKey: unique symbol = Symbol.for(",
+    "replace": "const decoderQueueKey: unique symbol = Symbol(",
+    "intent": "Give compiler copies separate queues even when they share pooled decoder memory.",
+    "author": "Codex; reviewed source-ownership concurrency defect"
+  },
+  {
+    "id": "input-source-drops-browser-floor",
+    "source": "src/typography/native-input-source.ts",
+    "find": "2 * font.unitsPerEm - ascent - descent,",
+    "replace": "0,",
+    "intent": "Restore the original measured-envelope-only reserve that clipped the Epilogue MUI witness.",
+    "author": "Codex; retained original receiving fault"
+  }
+]

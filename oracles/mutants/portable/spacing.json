@@ -1,0 +1,10 @@
+[
+  {
+    "id": "portable-spacing-freeze",
+    "source": "src/typography/integration-spacing.ts",
+    "find": "return (rhythm * density) / 16",
+    "replace": "return density",
+    "intent": "Freeze native gaps at their default rhythm; the existing shared spacing law must reject this on each receiving platform.",
+    "author": "Portable receiving witness,2026-11-23"
+  }
+]

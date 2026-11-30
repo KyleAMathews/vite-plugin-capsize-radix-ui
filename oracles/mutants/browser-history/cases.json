@@ -1,0 +1,66 @@
+[
+  {
+    "id": "history-no-cancellation-settlement",
+    "source": "oracles/browser-history.ts",
+    "find": "      rejectAbort(signal!.reason)",
+    "replace": "      ;",
+    "intent": "Allow held cancellation to wait for old work.",
+    "author": "Codex, reviewed timeout/resource defect family, 2026-11-22"
+  },
+  {
+    "id": "history-late-resource-unclosed",
+    "source": "oracles/browser-history.ts",
+    "find": "          await closeResource(session, resource)",
+    "replace": "          void resource",
+    "intent": "Drop immediate closure of cancelled late registration.",
+    "author": "Codex, reviewed timeout/resource defect family, 2026-11-22"
+  },
+  {
+    "id": "history-retain-closed-sessions",
+    "source": "oracles/browser-history.ts",
+    "find": "      sessions.delete(session)",
+    "replace": "      void session",
+    "intent": "Retain all disposed sessions and resolved pages.",
+    "author": "Codex, reviewed timeout/resource defect family, 2026-11-22"
+  },
+  {
+    "id": "history-skip-final-initializer-drain",
+    "source": "oracles/browser-history.ts",
+    "find": "    await Promise.allSettled(captured.map((session) => session.ready))",
+    "replace": "    void captured",
+    "intent": "Let final teardown report before late initialization settles.",
+    "author": "Codex, reviewed timeout/resource defect family, 2026-11-22"
+  },
+  {
+    "id": "history-discard-undefined-cleanup",
+    "source": "oracles/browser-history.ts",
+    "find": "    const failures = cleanupFailures(session)",
+    "replace": "    const failures = cleanupFailures(session).filter((error) => error !== undefined)",
+    "intent": "Restore undefined-as-no-failure defect.",
+    "author": "Codex, reviewed timeout/resource defect family, 2026-11-22"
+  },
+  {
+    "id": "history-cleanup-erases-primary",
+    "source": "oracles/browser-history.ts",
+    "find": "    if (`error` in outcome) throw combinedFailure(outcome.error, error)",
+    "replace": "    if (`error` in outcome) throw error",
+    "intent": "Cleanup erases the primary error.",
+    "author": "Codex, reviewed timeout/resource defect family, 2026-11-22"
+  },
+  {
+    "id": "history-host-close-omitted",
+    "source": "oracles/browser-history.ts",
+    "find": "      if (captured) await (await captured).close()",
+    "replace": "      if (captured) await captured",
+    "intent": "Leave the acquired browser process open.",
+    "author": "Codex, reviewed timeout/resource defect family, 2026-11-22"
+  },
+  {
+    "id": "history-cleanup-loses-result",
+    "source": "oracles/browser-history.ts",
+    "find": "  return outcome.value\n}",
+    "replace": "  return undefined as T\n}",
+    "intent": "Lose the successful authored return value.",
+    "author": "Codex, reviewed timeout/resource defect family, 2026-11-22"
+  }
+]

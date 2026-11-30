@@ -1,0 +1,8 @@
+{
+  "id": "native-code-pre-root-is-inline",
+  "source": "src/typography/code-styles.ts",
+  "find": "const code = `:is(code,kbd,samp,.rt-Code):where(:not(pre))`,",
+  "replace": "const code = `:is(code,kbd,samp,.rt-Code)`,",
+  "intent": "Restore RCP08: native Radix Code renders pre root with inline matching and leading.",
+  "author": "Codex self-generated from adopted laws and independent review findings"
+}

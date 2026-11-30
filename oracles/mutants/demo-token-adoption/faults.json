@@ -1,0 +1,172 @@
+[
+  {
+    "id": "comparison-double-normalized",
+    "source": "demo/main.tsx",
+    "find": "fontSizeAdjust: `none`,",
+    "replace": "fontSizeAdjust: `cap-height ${1490 / 2048}`,",
+    "pattern": "demo-reference-normalization.*\"font\":\"work-sans\",\"size\":16,\"width\":390,\"leading\":1.37",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "comparison double normalized",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "comparison-mobile-raw14",
+    "source": "demo/styles.css",
+    "find": "/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "replace": "@media(max-width:540px){.reference-target{font-size:14px!important}}\n/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "pattern": "demo-reference-normalization.*\"font\":\"work-sans\",\"size\":16,\"width\":390,\"leading\":1.37",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "comparison mobile raw14",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "comparison-wrong-weight",
+    "source": "demo/styles.css",
+    "find": "/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "replace": ".reference-target{font-weight:700!important}\n/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "pattern": "demo-reference-normalization.*\"font\":\"work-sans\",\"size\":16,\"width\":390,\"leading\":1.37",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "comparison wrong weight",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "comparison-raw-normal-leading",
+    "source": "demo/styles.css",
+    "find": "/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "replace": ".plain-inter{line-height:2!important}\n/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "pattern": "demo-reference-normalization.*\"font\":\"work-sans\",\"size\":16,\"width\":390,\"leading\":\"normal\"",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "comparison raw normal leading",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "spacing-fixed-card",
+    "source": "demo/styles.css",
+    "find": "/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "replace": ".stat-card{padding:18px 17px 16px!important}\n/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "pattern": "demo-app-spacing.*\"host\":\"radix\",\"size\":16,\"density\":1.5,\"font\":\"work-sans\"",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "spacing fixed card",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "native-action-wrong-weight",
+    "source": "demo/styles.css",
+    "find": "/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "replace": ".project-actions>button{font-weight:400!important}\n/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "pattern": "demo-app-roles.*\"host\":\"radix\",\"size\":16,\"density\":1,\"font\":\"work-sans\"",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "native action wrong weight",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "base-badge-raw-size",
+    "source": "demo/styles.css",
+    "find": "/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "replace": ".demo-base-badge{font-size:var(--type-size-1)!important}\n/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "pattern": "demo-app-roles.*\"host\":\"base-ui\",\"size\":16,\"density\":1,\"font\":\"work-sans\"",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "base badge raw size",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "base-table-raw-size",
+    "source": "demo/styles.css",
+    "find": "/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "replace": ".demo-base-table{font-size:var(--type-size-2)!important}\n/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "pattern": "demo-app-roles.*\"host\":\"base-ui\",\"size\":16,\"density\":1,\"font\":\"work-sans\"",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "base table raw size",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "project-unmanaged-margin",
+    "source": "demo/styles.css",
+    "find": "/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "replace": ".project-description>p{margin-block-end:4px!important}\n/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "pattern": "demo-app-composition.*\"host\":\"radix\",\"size\":16,\"density\":1,\"font\":\"work-sans\"",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "project unmanaged margin",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "table-missing-body-source",
+    "source": "src/typography/prose-styles.ts",
+    "find": "      ...bodyFontStyle,",
+    "replace": "      /* removed body source packet */",
+    "pattern": "demo-app-vanilla.*\"host\":\"radix\",\"size\":16,\"density\":1,\"font\":\"work-sans\"",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "table missing body source",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "plain-abbr-omitted",
+    "source": "src/typography/prose-styles.ts",
+    "find": ":where(abbr, acronym)",
+    "replace": ":where(abbr[title], acronym)",
+    "pattern": "demo-app-vanilla.*\"host\":\"radix\",\"size\":16,\"density\":1,\"font\":\"work-sans\"",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "plain abbr omitted",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "wrapped-terminal-gap",
+    "source": "src/typography/prose-styles.ts",
+    "find": ":where(blockquote, li, dd, figure) :last-child",
+    "replace": ":where(blockquote, li, dd, figure) > :last-child",
+    "pattern": "demo-app-vanilla.*\"host\":\"radix\",\"size\":16,\"density\":1,\"font\":\"work-sans\"",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "wrapped terminal gap",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "th-code-wrong-family",
+    "source": "demo/styles.css",
+    "find": "/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "replace": ".app-preview .type-prose th code{font-family:Inter!important}\n/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "pattern": "demo-app-vanilla.*\"host\":\"radix\",\"size\":16,\"density\":1,\"font\":\"work-sans\"",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "th code wrong family",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "dt-code-wrong-weight",
+    "source": "demo/styles.css",
+    "find": "/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "replace": ".app-preview .type-prose dt code{font-weight:400!important}\n/* The editor and its portalled menus have their own fixed Radix typography. */",
+    "pattern": "demo-app-vanilla.*\"host\":\"radix\",\"size\":16,\"density\":1,\"font\":\"work-sans\"",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "dt code wrong weight",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "mui-explicit-italic-code",
+    "source": "demo/components.tsx",
+    "find": "\"--type-code-italic-size\": `var(--type-code-${p.weight}-italic-size)`,",
+    "replace": "\"--type-code-italic-size\": `var(--type-code-normal-size)`,",
+    "pattern": "demo-mui-inline-code.*fixed seed 20261123: mui real italic explicit update",
+    "config": "oracles/demo-mui-reference.vitest.config.ts",
+    "intent": "mui explicit italic code",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "mui-explicit-normal-code",
+    "source": "demo/components.tsx",
+    "find": "\"--type-code-normal-size\": `var(--type-code-${p.weight}-size)`,",
+    "replace": "\"--type-code-normal-size\": `var(--type-code-regular-size)`,",
+    "pattern": "demo-mui-inline-code.*fixed seed 20261123: mui mixed step update",
+    "config": "oracles/demo-mui-reference.vitest.config.ts",
+    "intent": "mui explicit normal code",
+    "author": "Codex; adopted-law regression and review fault"
+  },
+  {
+    "id": "shadcn-medium-source",
+    "source": "src/typography/shadcn.ts",
+    "find": ":scope :where(.font-medium)",
+    "replace": ":scope :where(.font-never)",
+    "pattern": "demo-app-roles.*\"host\":\"shadcn\",\"size\":16,\"density\":1,\"font\":\"work-sans\"",
+    "config": "oracles/demo-support.vitest.config.ts",
+    "intent": "shadcn medium source",
+    "author": "Codex; adopted-law regression and review fault"
+  }
+]

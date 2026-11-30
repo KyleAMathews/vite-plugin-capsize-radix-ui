@@ -1,0 +1,8 @@
+{
+  "id": "wrong-source-fingerprint",
+  "source": "oracles/partial-font-refresh-driver.ts",
+  "find": "sourceSHA256: digest(readFileSync(production)),",
+  "replace": "sourceSHA256: digest(receivedNativeInputs),",
+  "intent": "Confuse original disk source identity with the separately projected receiving source.",
+  "author": "/root"
+}

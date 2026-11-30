@@ -1,0 +1,7 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "font-source-build.oracle.test.ts",
+    "../src/typography/font-source-build.ts"
+  ]
+}

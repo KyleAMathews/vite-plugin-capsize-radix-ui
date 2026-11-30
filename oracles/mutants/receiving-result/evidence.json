@@ -1,0 +1,90 @@
+[
+  {
+    "id": "receiving-ignore-fault-id",
+    "source": "oracles/receiving-result.ts",
+    "find": "fault.id === selected.id &&",
+    "replace": "true &&",
+    "intent": "Reject misleading or lost completed-child evidence under the adopted receiving law.",
+    "author": "Receiving foundations2026-11-24"
+  },
+  {
+    "id": "receiving-ignore-source",
+    "source": "oracles/receiving-result.ts",
+    "find": "fault.source === selected.source &&",
+    "replace": "true &&",
+    "intent": "Reject misleading or lost completed-child evidence under the adopted receiving law.",
+    "author": "Receiving foundations2026-11-24"
+  },
+  {
+    "id": "receiving-ignore-exit",
+    "source": "oracles/receiving-result.ts",
+    "find": "exit.code === 0 &&",
+    "replace": "true &&",
+    "intent": "Reject misleading or lost completed-child evidence under the adopted receiving law.",
+    "author": "Receiving foundations2026-11-24"
+  },
+  {
+    "id": "receiving-ignore-signal",
+    "source": "oracles/receiving-result.ts",
+    "find": "!exit.signal &&",
+    "replace": "true &&",
+    "intent": "Reject misleading or lost completed-child evidence under the adopted receiving law.",
+    "author": "Receiving foundations2026-11-24"
+  },
+  {
+    "id": "receiving-ignore-provisional",
+    "source": "oracles/receiving-result.ts",
+    "find": "!result.provisional &&",
+    "replace": "true &&",
+    "intent": "Reject misleading or lost completed-child evidence under the adopted receiving law.",
+    "author": "Receiving foundations2026-11-24"
+  },
+  {
+    "id": "receiving-ignore-nondeterminism",
+    "source": "oracles/receiving-result.ts",
+    "find": "result.nondeterministic.length === 0",
+    "replace": "true",
+    "intent": "Reject misleading or lost completed-child evidence under the adopted receiving law.",
+    "author": "Receiving foundations2026-11-24"
+  },
+  {
+    "id": "receiving-ignore-baseline-failures",
+    "source": "oracles/receiving-result.ts",
+    "find": "row.failed === 0",
+    "replace": "true",
+    "intent": "Reject misleading or lost completed-child evidence under the adopted receiving law.",
+    "author": "Receiving foundations2026-11-24"
+  },
+  {
+    "id": "receiving-drop-diagnostic",
+    "source": "oracles/receiving-result.ts",
+    "find": "record.frameworkError = readFileSync(\n      path.join(directory, `error.log`),\n      `utf8`\n    )",
+    "replace": "record.frameworkError = undefined",
+    "intent": "Reject misleading or lost completed-child evidence under the adopted receiving law.",
+    "author": "Receiving foundations2026-11-24"
+  },
+  {
+    "id": "receiving-fractional-count",
+    "source": "oracles/receiving-result.ts",
+    "find": "Number.isInteger(row.passed) &&",
+    "replace": "true &&",
+    "intent": "Reject incomplete or corrupted retained receiving evidence.",
+    "author": "Review controls2026-11-24"
+  },
+  {
+    "id": "receiving-missing-provisional",
+    "source": "oracles/receiving-result.ts",
+    "find": "typeof result.provisional !== `boolean` ||",
+    "replace": "false ||",
+    "intent": "Reject incomplete or corrupted retained receiving evidence.",
+    "author": "Review controls2026-11-24"
+  },
+  {
+    "id": "receiving-lost-baseline",
+    "source": "oracles/receiving-result.ts",
+    "find": "record.baseline = result.baseline",
+    "replace": "record.baseline = []",
+    "intent": "Reject incomplete or corrupted retained receiving evidence.",
+    "author": "Review controls2026-11-24"
+  }
+]

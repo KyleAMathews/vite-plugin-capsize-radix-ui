@@ -1,0 +1,74 @@
+[
+  {
+    "id": "leading-uses-css-em",
+    "source": "src/typography/line-spacing.ts",
+    "find": "const cap = measure.fontSize * (inter.capHeight / inter.unitsPerEm)",
+    "replace": "const cap = measure.fontSize",
+    "intent": "Compare font-size ems instead of normalized Inter reference capital height.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "leading-largest-face-sum",
+    "source": "src/typography/line-spacing.ts",
+    "find": "const minimumAdvance = cap * (above + below)",
+    "replace": "const minimumAdvance = cap * Math.max(...faces.map((face) => face.above + face.below))",
+    "intent": "Miss cross-face overlap when ascent and descent extrema belong to different faces.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "leading-known-subset",
+    "source": "src/typography/line-spacing.ts",
+    "find": "faces.some((face) => !face.known)",
+    "replace": "faces.every((face) => !face.known)",
+    "intent": "Certify partly unknown measurements.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "leading-empty-is-clear",
+    "source": "src/typography/line-spacing.ts",
+    "find": "return { status: `unverified` }",
+    "replace": "return { status: `no-envelope-overlap`, minimumAdvance: 0, clearance: measure.lineHeight }",
+    "intent": "Certify missing or incomplete measurements as clear.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "leading-single-line-judged",
+    "source": "src/typography/line-spacing.ts",
+    "find": "if (!multiline) return { status: `not-applicable` }",
+    "replace": "if (!multiline) return { status: `unverified` }",
+    "intent": "Treat single-line text as unknown rather than inapplicable.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "leading-touches-warn",
+    "source": "src/typography/line-spacing.ts",
+    "find": "status: clearance < 0",
+    "replace": "status: clearance <= 0",
+    "intent": "Warn on an exact touching envelope.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "leading-rounds-away-overlap",
+    "source": "src/typography/line-spacing.ts",
+    "find": "status: clearance < 0",
+    "replace": "status: Math.round(clearance) < 0",
+    "intent": "Hide small but negative clearance.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "leading-clamps-clearance",
+    "source": "src/typography/line-spacing.ts",
+    "find": "const clearance = measure.lineHeight - minimumAdvance",
+    "replace": "const clearance = Math.max(0, measure.lineHeight - minimumAdvance)",
+    "intent": "Clamp measured overlap away.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "leading-advance-as-ratio",
+    "source": "src/typography/line-spacing.ts",
+    "find": "const clearance = measure.lineHeight - minimumAdvance",
+    "replace": "const clearance = measure.fontSize * measure.lineHeight - minimumAdvance",
+    "intent": "Treat an absolute baseline advance as a ratio.",
+    "author": "Codex; self-generated after reading the oracle"
+  }
+]

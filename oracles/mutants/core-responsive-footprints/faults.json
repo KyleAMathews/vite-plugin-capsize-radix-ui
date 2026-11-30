@@ -1,0 +1,18 @@
+[
+  {
+    "id": "core-ignore-footprint-values",
+    "source": "src/typography/responsive-invariants.ts",
+    "find": "patch[index][1] === value",
+    "replace": "true",
+    "intent": "Treat changing custom-property values as invariant across responsive snapshots",
+    "author": "core footprint behavioral challenges"
+  },
+  {
+    "id": "core-corrupt-query-reference",
+    "source": "src/typography/responsive-invariants.ts",
+    "find": "Object.entries(style).filter(",
+    "replace": "Object.entries(style).map(([property,value]) => [property,property === `--type-reference-size` ? `1px` : value]).filter(",
+    "intent": "Keep query branches but publish an incorrect local reference size",
+    "author": "core footprint behavioral challenges"
+  }
+]

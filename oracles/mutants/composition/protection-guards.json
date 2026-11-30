@@ -1,0 +1,18 @@
+[
+  {
+    "id": "literal-cap-size",
+    "source": "src/typography/text-style.ts",
+    "find": "const referenceRatio = inter.capHeight / inter.unitsPerEm",
+    "replace": "const referenceRatio = 1",
+    "intent": "Treat a familiar 16px input as 16px of capital height.",
+    "author": "Codex; self-generated after reading the oracles"
+  },
+  {
+    "id": "descender-space-lost",
+    "source": "src/typography/text-style.ts",
+    "find": "profile.below * cap + profile.bleed",
+    "replace": "0",
+    "intent": "Restore the original cap-to-baseline clipping failure by omitting descender reserves.",
+    "author": "Codex; self-generated after reading the oracles"
+  }
+]

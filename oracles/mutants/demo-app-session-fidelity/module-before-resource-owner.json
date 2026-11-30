@@ -1,0 +1,8 @@
+{
+  "id": "module-before-resource-owner",
+  "source": "oracles/demo-app-source.ts",
+  "find": "  try {\n    const { build } = require(`../demo/build.cjs`)",
+  "replace": "  const { build } = require(`../demo/build.cjs`)\n  try {",
+  "intent": "Restore builder-module acquisition outside the already-owned temp output cleanup.",
+  "author": "/root"
+}

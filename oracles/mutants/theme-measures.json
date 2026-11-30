@@ -1,0 +1,130 @@
+[
+  {
+    "id": "theme-fractional-base-truncated",
+    "source": "src/typography/theme-measures.ts",
+    "find": "Number.parseFloat(options.baseFontSize ?? `16px`)",
+    "replace": "Number.parseInt(options.baseFontSize ?? `16px`, 10)",
+    "intent": "Restore the legacy main-entry fractional-size truncation.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-scale-truncates-base-only",
+    "source": "src/typography/theme-measures.ts",
+    "find": "baseFontSize * scaleRatio ** step",
+    "replace": "Math.trunc(baseFontSize) * scaleRatio ** step",
+    "intent": "Keep the declared fractional base but truncate it inside scale, matching the legacy entry-point inconsistency.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-base-default-changed",
+    "source": "src/typography/theme-measures.ts",
+    "find": "options.baseFontSize ?? `16px`",
+    "replace": "options.baseFontSize ?? `18px`",
+    "intent": "Change the familiar omitted base size.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-body-default-changed",
+    "source": "src/typography/theme-measures.ts",
+    "find": "options.baseLineHeight ?? 1.45",
+    "replace": "options.baseLineHeight ?? 1.5",
+    "intent": "Substitute a conventional default for the adopted body leading.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-heading-default-changed",
+    "source": "src/typography/theme-measures.ts",
+    "find": "options.headerLineHeight ?? 1.1",
+    "replace": "options.headerLineHeight ?? 1.2",
+    "intent": "Change the omitted heading leading.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-ratio-default-changed",
+    "source": "src/typography/theme-measures.ts",
+    "find": "options.scaleRatio ?? 2",
+    "replace": "options.scaleRatio ?? 1.618",
+    "intent": "Change the omitted theme scale to a golden ratio.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-scale-step-rounded",
+    "source": "src/typography/theme-measures.ts",
+    "find": "scaleRatio ** step",
+    "replace": "scaleRatio ** Math.round(step)",
+    "intent": "Erase fractional scale positions, including intermediate headings.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-negative-scale-sign-lost",
+    "source": "src/typography/theme-measures.ts",
+    "find": "scaleRatio ** step",
+    "replace": "scaleRatio ** Math.abs(step)",
+    "intent": "Make negative scale positions enlarge text instead of shrinking it.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-default-scale-step-changed",
+    "source": "src/typography/theme-measures.ts",
+    "find": "const scale = (step = 0)",
+    "replace": "const scale = (step = 1)",
+    "intent": "Make scale() return the first heading rather than the base size.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-negative-rhythm-sign-lost",
+    "source": "src/typography/theme-measures.ts",
+    "find": "multiplier * baseFontSize",
+    "replace": "Math.abs(multiplier) * baseFontSize",
+    "intent": "Turn negative rhythm spacing into positive spacing.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-rhythm-rounded-to-pixels",
+    "source": "src/typography/theme-measures.ts",
+    "find": "multiplier * baseFontSize",
+    "replace": "Math.round(multiplier * baseFontSize)",
+    "intent": "Round away fractional rhythm spacing.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-rhythm-uses-heading-leading",
+    "source": "src/typography/theme-measures.ts",
+    "find": "multiplier * baseFontSize",
+    "replace": "multiplier * baseFontSize * headerLineHeight",
+    "intent": "Bind page spacing to heading leading instead of the body baseline.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-default-rhythm-multiplier-changed",
+    "source": "src/typography/theme-measures.ts",
+    "find": "rhythm: (multiplier = 1)",
+    "replace": "rhythm: (multiplier = 0)",
+    "intent": "Make rhythm() collapse spacing instead of using one body baseline.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-heading-uses-body-leading",
+    "source": "src/typography/theme-measures.ts",
+    "find": "lineHeight: fontSize * headerLineHeight",
+    "replace": "lineHeight: fontSize * baseLineHeight",
+    "intent": "Ignore the independently selected heading leading.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-heading-leading-snapped",
+    "source": "src/typography/theme-measures.ts",
+    "find": "lineHeight: fontSize * headerLineHeight",
+    "replace": "lineHeight: Math.ceil(fontSize / (baseFontSize * baseLineHeight)) * baseFontSize * baseLineHeight",
+    "intent": "Silently snap heading leading onto the body rhythm grid.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-omitted-options-throw",
+    "source": "src/typography/theme-measures.ts",
+    "find": "options: ThemeMeasureOptions = {}",
+    "replace": "options: ThemeMeasureOptions",
+    "intent": "Break the valid no-argument resolver call.",
+    "author": "Codex; self-generated after reading the oracle"
+  }
+]

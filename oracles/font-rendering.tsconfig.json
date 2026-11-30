@@ -1,0 +1,8 @@
+{
+  "extends": "./integration.tsconfig.json",
+  "include": [
+    "font-rendering*.ts",
+    "normalization-premise.oracle.test.ts",
+    "../src/typography"
+  ]
+}

@@ -1,0 +1,862 @@
+{
+  "slice": "named-contexts-and-authored-quantities",
+  "date": "2026-11-21",
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "local uncommitted working tree; source hashes define reviewed snapshot",
+  "oraclesPackagePin": "6d05f05",
+  "authority": "Kyle Mathews (KyleAMathews), approved context/quantity implementation plan on 2026-11-21",
+  "laws": [
+    "shared authored inheritance before defaults",
+    "explicit quantity dependencies",
+    "context/profile isolation",
+    "scoped CSS and missing-evidence handoff"
+  ],
+  "newApi": [
+    "TypographyConfig.contexts",
+    "Typography.context(name)",
+    "Typography.resolve(quantity,step=0)",
+    "bodySize(n=1)",
+    "roleSize(n=1)",
+    "rhythm(n=1)",
+    "px(n)"
+  ],
+  "sourceSha256": {
+    "src/typography/quantities.ts": "a2a754812f5393016ec00f3786df42ca91957c3829271f632b9b1b5639bb7120",
+    "src/typography/theme-context.ts": "82a52d2f231b87dd8804892a485de6f771c87b3531458fd32efff47f8c4bacc5",
+    "src/typography/typography.ts": "b64d4b52b6d5321e612f7c07f52c557eaaa34a70c87784eaa69f6ce493928daf",
+    "src/typography/index.ts": "913b7a7d3298007b8bad40018824714bcdcabdd5f341b1bafb66920bbd5f5567",
+    "oracles/context-quantities.oracle.test.ts": "c77db8657dc615a6e7c95cd89b5c0442a9534da48caaa59cb4e0d4ac4b9c7607",
+    "oracles/context-rendering.oracle.test.ts": "c5cb7e41869b9bf979251950386f38dcdf60285475db121b36c5407df2a48e36",
+    "oracles/composition-browser-driver.ts": "987df02afd0eb4fe304c4453603a28fc5728d900fccb00ba1d9517770f3e62bf",
+    "oracles/context-quantities.vitest.config.ts": "b6ca24250af8e4437eed585ea29c358597d8d7d1975909ed74f5e0eb5c4bafc9",
+    "oracles/context-receiving.vitest.config.ts": "0228df690d587764fe709c41bb1b45fd85168f6e88be698ce5c6d6f91aa84dcb",
+    "oracles/context-quantities-design.md": "5d5fe78d4110a796eab3aecf174c3115c781d4d766da02a280420b624fd9821d",
+    "oracles/mutants/contexts/context-quantities.json": "21f01927006d9789f614ecb0d77aab8da6e12a1e65a075dc2af86ebbe1dbb2e8",
+    "demo/context-specimen.tsx": "ded522db96e81d92ce2d8b348a314bdac3d4a0ded8f322514033a68d3836a4a5",
+    "demo/main.tsx": "67df63852b3383419f4f4d92d5959fd61ac88a79e5fff46f9ce4e4b1a8d577b5",
+    "demo/styles.css": "0c85e3854be14ec069f3bac6be6728b1351c9cddc5dbf403ffccd87f2c776e2e",
+    "docs/typography-engine.md": "ad8bfbcdaafdc7f626a4d007ca68d38f4b1c84213dc181b6008dd2bb1fa1f262",
+    "TODO.md": "fc392844214c592c26f807f0d51f445dca4d90a3940310a069adb26e04fb2d63"
+  },
+  "newCapabilityRed": {
+    "kind": "new capability absent; not an existing-production defect claim",
+    "report": {
+      "numTotalTests": 240,
+      "numPassedTests": 84,
+      "numFailedTests": 156,
+      "numPendingTests": 0,
+      "success": false
+    }
+  },
+  "pureAndNeighboringCampaigns": {
+    "numTotalTests": 732,
+    "numPassedTests": 732,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "success": true
+  },
+  "receivingCampaigns": {
+    "chromium": {
+      "numTotalTests": 45,
+      "numPassedTests": 45,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "success": true
+    },
+    "firefox": {
+      "numTotalTests": 45,
+      "numPassedTests": 45,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "success": true
+    },
+    "webkit": {
+      "numTotalTests": 45,
+      "numPassedTests": 45,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "success": true
+    }
+  },
+  "reach": {
+    "review-green.log": {
+      "context-inheritance": {
+        "basis-body": 109,
+        "basis-px": 57,
+        "basis-rhythm": 60,
+        "basis-role": 52,
+        "body-only": 56,
+        "default-arguments": 47,
+        "defaults": 9,
+        "fallback-stacks": 100,
+        "heading-fallback": 74,
+        "lookup-absent": 75,
+        "lookup-defined": 120,
+        "lookup-empty": 83,
+        "missing-body": 21,
+        "missing-px": 22,
+        "missing-rhythm": 18,
+        "missing-role": 19,
+        "negative": 48,
+        "normal-complete": 16,
+        "normal-missing": 80,
+        "other-size-only": 51,
+        "override": 224,
+        "own-__proto__": 51,
+        "own-constructor": 48,
+        "own-toString": 59,
+        "shared-heading": 23,
+        "zero": 4
+      },
+      "quantity-basis": {
+        "basis-body": 104,
+        "basis-px": 58,
+        "basis-rhythm": 66,
+        "basis-role": 50,
+        "body-only": 66,
+        "default-arguments": 58,
+        "defaults": 10,
+        "fallback-stacks": 112,
+        "heading-fallback": 73,
+        "lookup-absent": 86,
+        "lookup-defined": 118,
+        "lookup-empty": 74,
+        "missing-body": 21,
+        "missing-px": 20,
+        "missing-rhythm": 20,
+        "missing-role": 19,
+        "negative": 42,
+        "normal-complete": 17,
+        "normal-missing": 80,
+        "other-size-only": 49,
+        "override": 204,
+        "own-__proto__": 47,
+        "own-constructor": 44,
+        "own-toString": 61,
+        "shared-heading": 27,
+        "zero": 3
+      },
+      "context-profile-isolation": {
+        "basis-body": 104,
+        "basis-px": 58,
+        "basis-rhythm": 61,
+        "basis-role": 55,
+        "body-only": 63,
+        "default-arguments": 53,
+        "defaults": 10,
+        "fallback-stacks": 113,
+        "heading-fallback": 79,
+        "lookup-absent": 86,
+        "lookup-defined": 131,
+        "lookup-empty": 61,
+        "missing-body": 22,
+        "missing-px": 19,
+        "missing-rhythm": 17,
+        "missing-role": 19,
+        "negative": 49,
+        "normal-complete": 22,
+        "normal-missing": 77,
+        "other-size-only": 43,
+        "override": 215,
+        "own-__proto__": 51,
+        "own-constructor": 52,
+        "own-toString": 49,
+        "shared-heading": 24,
+        "zero": 3
+      },
+      "context-css-handoff": {
+        "basis-body": 95,
+        "basis-px": 55,
+        "basis-rhythm": 65,
+        "basis-role": 63,
+        "body-only": 60,
+        "default-arguments": 52,
+        "defaults": 8,
+        "fallback-stacks": 106,
+        "heading-fallback": 72,
+        "lookup-absent": 79,
+        "lookup-defined": 122,
+        "lookup-empty": 77,
+        "missing-body": 18,
+        "missing-px": 19,
+        "missing-rhythm": 28,
+        "missing-role": 24,
+        "negative": 48,
+        "normal-complete": 17,
+        "normal-missing": 89,
+        "other-size-only": 57,
+        "override": 212,
+        "own-__proto__": 56,
+        "own-constructor": 42,
+        "own-toString": 57,
+        "shared-heading": 27,
+        "zero": 4
+      },
+      "typography-reference-scale": {
+        "css": 104,
+        "deep": 2,
+        "defaults": 103,
+        "fractional": 222,
+        "identity": 6,
+        "missing": 48,
+        "missing-base": 7,
+        "mixed": 69,
+        "negative-rhythm": 106,
+        "no-reference": 104,
+        "normal": 100,
+        "numeric": 21,
+        "radix": 120,
+        "zero-rhythm": 4
+      },
+      "typography-line-height": {
+        "css": 105,
+        "deep": 2,
+        "defaults": 91,
+        "fractional": 221,
+        "identity": 6,
+        "missing": 50,
+        "missing-base": 6,
+        "mixed": 73,
+        "negative-rhythm": 106,
+        "no-reference": 106,
+        "normal": 101,
+        "numeric": 32,
+        "radix": 119,
+        "zero-rhythm": 3
+      },
+      "typography-rhythm": {
+        "css": 95,
+        "deep": 2,
+        "defaults": 94,
+        "fractional": 219,
+        "identity": 4,
+        "missing": 44,
+        "missing-base": 7,
+        "mixed": 73,
+        "negative-rhythm": 101,
+        "no-reference": 98,
+        "normal": 101,
+        "numeric": 29,
+        "radix": 129,
+        "zero-rhythm": 4
+      },
+      "typography-css-handoff": {
+        "css": 103,
+        "deep": 2,
+        "defaults": 105,
+        "fractional": 220,
+        "identity": 6,
+        "missing": 44,
+        "missing-base": 7,
+        "mixed": 68,
+        "negative-rhythm": 100,
+        "no-reference": 105,
+        "normal": 95,
+        "numeric": 24,
+        "radix": 121,
+        "zero-rhythm": 6
+      },
+      "typography-public-css-handoff": {
+        "css": 150,
+        "custom-scope": 102,
+        "default-styles": 104,
+        "defaults": 11,
+        "existing": 62,
+        "fresh": 106,
+        "generic": 142,
+        "radix": 94,
+        "server": 76,
+        "undefined-baseFontSize": 23,
+        "undefined-baseLineHeight": 18,
+        "undefined-blockMarginBottom": 8,
+        "undefined-bodyColor": 11,
+        "undefined-bodyFontFamily": 17,
+        "undefined-bodyWeight": 11,
+        "undefined-boldWeight": 14,
+        "undefined-codeFontFamily": 9,
+        "undefined-headerColor": 18,
+        "undefined-headerFontFamily": 14,
+        "undefined-headerLineHeight": 13,
+        "undefined-headerWeight": 11,
+        "undefined-profile": 14,
+        "undefined-scaleRatio": 12,
+        "undefined-title": 17
+      }
+    },
+    "final-chromium.log": {
+      "context-quantity-rendering": {
+        "article": 50,
+        "body": 31,
+        "compact": 43,
+        "deep": 31,
+        "inter": 36,
+        "lato": 18,
+        "px": 13,
+        "rhythm": 12,
+        "role": 18,
+        "ui": 24,
+        "work-sans": 20
+      }
+    },
+    "final-firefox.log": {
+      "context-quantity-rendering": {
+        "article": 49,
+        "body": 27,
+        "compact": 49,
+        "deep": 25,
+        "inter": 39,
+        "lato": 17,
+        "px": 14,
+        "rhythm": 15,
+        "role": 18,
+        "ui": 25,
+        "work-sans": 18
+      }
+    },
+    "final-webkit.log": {
+      "context-quantity-rendering": {
+        "article": 50,
+        "body": 30,
+        "compact": 44,
+        "deep": 30,
+        "inter": 36,
+        "lato": 20,
+        "px": 12,
+        "rhythm": 15,
+        "role": 17,
+        "ui": 24,
+        "work-sans": 18
+      }
+    }
+  },
+  "mutants": {
+    "automatic": 27,
+    "authored": 9,
+    "killed": 36,
+    "gaps": 0,
+    "results": [
+      {
+        "id": "typography/theme-context.ts:M1",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "typography/theme-context.ts:M2",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "typography/theme-context.ts:M3",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "typography/theme-context.ts:M4",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "typography/theme-context.ts:M5",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "typography/theme-context.ts:M6",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "typography/theme-context.ts:M7",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: local settings"
+        ]
+      },
+      {
+        "id": "typography/theme-context.ts:M8",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: local settings"
+        ]
+      },
+      {
+        "id": "typography/theme-context.ts:M9",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "typography/theme-context.ts:M10",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "typography/theme-context.ts:M11",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "typography/theme-context.ts:M12",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: local settings"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M1",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M2",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M3",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M4",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: basis role"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M5",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: basis role"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M6",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: basis role"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M7",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: basis rhythm"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M8",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: basis rhythm"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M9",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: basis rhythm"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M10",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: basis px"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M11",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: basis px"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M12",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: basis px"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M13",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: basis px"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M14",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "typography/quantities.ts:M15",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "authored:review-context-inherited-name",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: lookup defined constructor"
+        ]
+      },
+      {
+        "id": "authored:review-context-truncate-font-stacks",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: fallback stacks"
+        ]
+      },
+      {
+        "id": "authored:review-rhythm-requires-entire-table",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: partial evidence body-only"
+        ]
+      },
+      {
+        "id": "authored:context-preserves-authored-defaults",
+        "outcome": "killed",
+        "laws": [
+          "context inheritance"
+        ],
+        "by": [
+          "context-inheritance > fixed seed 20261121: local settings"
+        ]
+      },
+      {
+        "id": "authored:quantity-role-step-rounded",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: basis role"
+        ]
+      },
+      {
+        "id": "authored:quantity-wrong-body-basis",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: defaults"
+        ]
+      },
+      {
+        "id": "authored:quantity-wrong-role-basis",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: basis role"
+        ]
+      },
+      {
+        "id": "authored:quantity-wrong-rhythm-basis",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: basis rhythm"
+        ]
+      },
+      {
+        "id": "authored:quantity-wrong-px-basis",
+        "outcome": "killed",
+        "laws": [
+          "quantity basis"
+        ],
+        "by": [
+          "quantity-basis > fixed seed 20261121: basis px"
+        ]
+      }
+    ]
+  },
+  "review": {
+    "agents": 3,
+    "ledgerItems": 10,
+    "fixedNow": 9,
+    "duplicate": 1,
+    "confirmedOpenInNewSlice": 0,
+    "records": {
+      "review-context-laws.md": "e49d0e98ddbc8d84d97f4822f9abe25478fd7986a87ec80b38a0b27649987ae3",
+      "review-enforcement.md": "62c6fc8c47a1407438ef8809a53ae3100f18334547bcb13263ecd4b9ec84f765",
+      "review-enforcement-addendum.md": "ada0261359374434c43ffff65e47537c3f83f86ec2028a739d7306e31bf4b316",
+      "review-rendering.md": "abfdb3e2b279cd3dc34aa2d6d789293c7db110262216a01cac2ce556d26bfa33",
+      "review-rendering-addendum.md": "492437a3872b08c287951c0a7b5334ae7c536cf91e0ca74beeb43959f1f0cad1",
+      "review-rendering-webkit-closure.md": "f7d5546db8e8eda7f6c03bb28908461f3848be19cd11c5cc306eac93700f1ac4"
+    },
+    "nonfiniteCheckRed": {
+      "numTotalTests": 45,
+      "numPassedTests": 0,
+      "numFailedTests": 1,
+      "numPendingTests": 44,
+      "success": false
+    }
+  },
+  "demo": {
+    "contextMeasurements": 24,
+    "exportedSetupExecuted": true,
+    "pageErrors": [],
+    "existingSmoke": {
+      "engines": 3,
+      "geometryRowsPerEngine": 156,
+      "controlPaintPairsPerEngine": 312,
+      "interactionsAndMobile": "pass"
+    }
+  },
+  "staticChecks": [
+    "source TypeScript",
+    "demo TypeScript",
+    "oracle TypeScript",
+    "changed-file ESLint",
+    "code Prettier",
+    "package build",
+    "demo build"
+  ],
+  "precision": {
+    "localCssPixels": 0.12,
+    "twoBlockTotalHeightCssPixels": 0.171875,
+    "reason": "independent WebKit primitive quantization and90-case sweep; no production geometry change"
+  },
+  "broaderUnchangedFacadeAudit": {
+    "initialAutomaticMutants": 269,
+    "initialKilled": 234,
+    "initialGaps": 35,
+    "receivingFollowupSelected": 35,
+    "receivingFollowupKilled": 24,
+    "remaining": [
+      {
+        "id": "typography/typography.ts:M134",
+        "source": "src/typography/typography.ts",
+        "function": "Typography.toJSON",
+        "line": 259,
+        "outcome": "survived",
+        "original": "\"flex-shrink\": `0`"
+      },
+      {
+        "id": "typography/typography.ts:M162",
+        "source": "src/typography/typography.ts",
+        "function": "Typography.toJSON",
+        "line": 286,
+        "outcome": "survived",
+        "original": "+"
+      },
+      {
+        "id": "typography/typography.ts:M163",
+        "source": "src/typography/typography.ts",
+        "function": "Typography.toJSON",
+        "line": 288,
+        "outcome": "survived",
+        "original": "block(tokens[index], true)"
+      },
+      {
+        "id": "typography/typography.ts:M164",
+        "source": "src/typography/typography.ts",
+        "function": "Typography.toJSON",
+        "line": 288,
+        "outcome": "survived",
+        "original": "true"
+      },
+      {
+        "id": "typography/typography.ts:M165",
+        "source": "src/typography/typography.ts",
+        "function": "Typography.toJSON",
+        "line": 289,
+        "outcome": "survived",
+        "original": "color: o.headerColor"
+      },
+      {
+        "id": "typography/typography.ts:M169",
+        "source": "src/typography/typography.ts",
+        "function": "Typography.toJSON",
+        "line": 298,
+        "outcome": "survived",
+        "original": "\"flex-shrink\": `0`"
+      },
+      {
+        "id": "typography/typography.ts:M171",
+        "source": "src/typography/typography.ts",
+        "function": "Typography.toJSON",
+        "line": 301,
+        "outcome": "survived",
+        "original": "<="
+      },
+      {
+        "id": "typography/typography.ts:M175",
+        "source": "src/typography/typography.ts",
+        "function": "Typography.toJSON",
+        "line": 307,
+        "outcome": "timeout",
+        "original": "\"margin-block-end\": `var(--type-after-offset, 0px)`"
+      },
+      {
+        "id": "typography/typography.ts:M218",
+        "source": "src/typography/typography.ts",
+        "function": "Typography.toJSON",
+        "line": 346,
+        "outcome": "survived",
+        "original": "\"--margin-top\": `0px`"
+      },
+      {
+        "id": "typography/typography.ts:M219",
+        "source": "src/typography/typography.ts",
+        "function": "Typography.toJSON",
+        "line": 347,
+        "outcome": "survived",
+        "original": "\"--margin-bottom\": `0px`"
+      },
+      {
+        "id": "typography/typography.ts:M222",
+        "source": "src/typography/typography.ts",
+        "function": "Typography.toJSON",
+        "line": 354,
+        "outcome": "survived",
+        "original": "\"flex-shrink\": `0`"
+      }
+    ],
+    "terminalMarginReplay": "capture timeout persists; not a kill",
+    "status": "open follow-up in TODO; no whole-facade mutation-closure claim"
+  },
+  "limits": [
+    "one-level contexts; no mutation after construction",
+    "bounded numeric domains, not all possible settings",
+    "three font fixture IDs, explicit two-line Latin receiving samples",
+    "partial normal evidence uses controlled inputs; live demo exercises actual normal",
+    "no new responsive, semantic paragraph-mode, generalized-role or control-box API yet",
+    "unchanged toJSON audit retains ten unjudged mutations and one capture timeout"
+  ],
+  "reproduce": [
+    "pnpm exec vitest run --config oracles/context-quantities.vitest.config.ts",
+    "COMPOSITION_BROWSER=chromium pnpm exec vitest run oracles/context-rendering.oracle.test.ts",
+    "COMPOSITION_BROWSER=firefox pnpm exec vitest run oracles/context-rendering.oracle.test.ts",
+    "COMPOSITION_BROWSER=webkit pnpm exec vitest run oracles/context-rendering.oracle.test.ts",
+    "pnpm exec oracle-gaps --package \"$PWD\" --source src/typography/theme-context.ts,src/typography/quantities.ts --mutants oracles/mutants/contexts --config oracles/context-quantities.vitest.config.ts --seed 20261121 --out /tmp/context-quantities-gaps",
+    "pnpm demo:test"
+  ]
+}

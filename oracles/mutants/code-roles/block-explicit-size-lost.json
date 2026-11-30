@@ -1,0 +1,8 @@
+{
+  "id": "block-explicit-size-lost",
+  "source": "src/typography/code-styles.ts",
+  "find": "blockSize = Number.parseFloat(theme.options.codeBlockFontSize),",
+  "replace": "blockSize = Number.parseFloat(theme.options.baseFontSize) * 0.85,",
+  "intent": "Ignore independent authored code-block size.",
+  "author": "Codex self-generated from adopted laws and independent review findings"
+}

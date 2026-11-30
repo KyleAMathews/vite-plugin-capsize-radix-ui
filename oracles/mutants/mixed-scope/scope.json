@@ -1,0 +1,98 @@
+[
+  {
+    "id": "scope-no-lower-bound",
+    "source": "src/typography/scope-styles.ts",
+    "find": "@scope (${scope}) to ([data-typography-scope])",
+    "replace": "@scope (${scope})",
+    "intent": "Outer scoped prose can select a nested marked paragraph root.",
+    "author": "Scope repair,2026-11-23; self-generated after oracle design"
+  },
+  {
+    "id": "scope-wrong-root",
+    "source": "src/typography/scope-styles.ts",
+    "find": "@scope (${scope})",
+    "replace": "@scope (.missing-scope)",
+    "intent": "Ignore requested root selector.",
+    "author": "Scope repair,2026-11-23; self-generated after oracle design"
+  },
+  {
+    "id": "radix-rootProps-unmarked",
+    "source": "src/typography/radix.ts",
+    "find": "rootProps: { className, \"data-typography-scope\": `` }",
+    "replace": "rootProps: { className }",
+    "intent": "Drop shared boundary from radix rootProps.",
+    "author": "Scope repair,2026-11-23; self-generated after oracle design"
+  },
+  {
+    "id": "radix-portalProps-unmarked",
+    "source": "src/typography/radix.ts",
+    "find": "portalProps: { className, \"data-typography-scope\": `` }",
+    "replace": "portalProps: { className }",
+    "intent": "Drop shared boundary from radix portalProps.",
+    "author": "Scope repair,2026-11-23; self-generated after oracle design"
+  },
+  {
+    "id": "base-ui-rootProps-unmarked",
+    "source": "src/typography/base-ui.ts",
+    "find": "rootProps: { className, \"data-typography-scope\": `` }",
+    "replace": "rootProps: { className }",
+    "intent": "Drop shared boundary from base-ui rootProps.",
+    "author": "Scope repair,2026-11-23; self-generated after oracle design"
+  },
+  {
+    "id": "base-ui-portalProps-unmarked",
+    "source": "src/typography/base-ui.ts",
+    "find": "portalProps: { className, \"data-typography-scope\": `` }",
+    "replace": "portalProps: { className }",
+    "intent": "Drop shared boundary from base-ui portalProps.",
+    "author": "Scope repair,2026-11-23; self-generated after oracle design"
+  },
+  {
+    "id": "mui-rootProps-unmarked",
+    "source": "src/typography/mui.ts",
+    "find": "rootProps: { className, \"data-typography-scope\": `` }",
+    "replace": "rootProps: { className }",
+    "intent": "Drop shared boundary from mui rootProps.",
+    "author": "Scope repair,2026-11-23; self-generated after oracle design"
+  },
+  {
+    "id": "mui-portalProps-unmarked",
+    "source": "src/typography/mui.ts",
+    "find": "portalProps: { className, \"data-typography-scope\": `` }",
+    "replace": "portalProps: { className }",
+    "intent": "Drop shared boundary from mui portalProps.",
+    "author": "Scope repair,2026-11-23; self-generated after oracle design"
+  },
+  {
+    "id": "raw-original-flat-emitter",
+    "source": "src/typography/typography.ts",
+    "find": "const css = Object.entries(this.toJSON({ ...options, scope: `:scope` }))",
+    "replace": "const css = Object.entries(this.toJSON(options))",
+    "intent": "Use pre-repair flat root selectors inside scope, losing root settings.",
+    "author": "Scope repair,2026-11-23; self-generated after oracle design"
+  },
+  {
+    "id": "mui-popup-label-leak",
+    "source": "src/typography/mui.ts",
+    "find": "`& .type-control-label:not(& [data-typography-scope], & [data-typography-scope] .type-control-label)`",
+    "replace": "`& .type-control-label`",
+    "intent": "Original native Dialog/Menu descendant label leak across foreign marked themes.",
+    "author": "Scope repair,2026-11-23; self-generated after oracle design"
+  },
+  {
+    "id": "mui-popup-loses-body-color",
+    "source": "src/typography/mui.ts",
+    "find": "MuiPaper: { styleOverrides: { root: { color: o.bodyColor } } },",
+    "replace": "MuiPaper: {},",
+    "intent": "Native popup Paper overwrites authored semantic body color.",
+    "author": "Scope repair,2026-11-23; self-generated after oracle design"
+  },
+  {
+    "id": "mui-invalid-palette-css-color",
+    "source": "src/typography/mui.ts",
+    "find": "  const options = {",
+    "replace": "  const options = { palette: {text: {primary: o.bodyColor}},",
+    "intent": "Reintroduce unsupported inherit/variable color into MUI palette state functions.",
+    "author": "Demo receiving review,2026-11-23"
+  }
+]

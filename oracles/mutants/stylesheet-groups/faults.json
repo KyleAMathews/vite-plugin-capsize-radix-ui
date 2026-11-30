@@ -1,0 +1,34 @@
+[
+  {
+    "id": "normalization-at-root-only",
+    "source": "src/typography/stylesheet-groups.ts",
+    "find": "indices.map((i) => entries[i][0]).join(`,\\n`)",
+    "replace": "`:scope`",
+    "intent": "Wrongly inherit root-computed normalization through local source/weight changes",
+    "author": "self-generated from independent normalization grouping design review"
+  },
+  {
+    "id": "unit-scale-instead-of-active-expression",
+    "source": "src/typography/stylesheet-groups.ts",
+    "find": "group.style[property] = entries[partition[0]][1][property]",
+    "replace": "group.style[property] = property === `--type-font-scale` ? `1` : entries[partition[0]][1][property]",
+    "intent": "Discard local face correction while retaining original matching selectors",
+    "author": "self-generated from independent normalization grouping design review"
+  },
+  {
+    "id": "omit-strong-contributor",
+    "source": "src/typography/stylesheet-groups.ts",
+    "find": "indices.map((i) => entries[i][0]).join(`,\\n`)",
+    "replace": "indices.map((i) => entries[i][0]).filter((selector) => !selector.includes(`strong`)).join(`,\\n`)",
+    "intent": "Lose normalized native sizes at emphasis contributor boundaries while deleting original declarations",
+    "author": "self-generated from independent normalization grouping design review"
+  },
+  {
+    "id": "over-delete-source-weight-flags",
+    "source": "src/typography/stylesheet-groups.ts",
+    "find": "for (const property of Object.keys(style))",
+    "replace": "for (const property of Object.keys(remaining[index][1]).filter((key) => key.startsWith(`--type-font-`) || Object.prototype.hasOwnProperty.call(style, key)))",
+    "intent": "Delete source and native weight flags alongside grouped scale properties",
+    "author": "self-generated from independent normalization grouping design review"
+  }
+]

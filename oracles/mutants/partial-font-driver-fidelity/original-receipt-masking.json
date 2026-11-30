@@ -1,0 +1,8 @@
+{
+  "id": "original-receipt-masking",
+  "source": "oracles/partial-font-refresh-driver.ts",
+  "find": "try {\n      if (bridgeEvidence) {\n        mkdirSync(bridgeEvidence, { recursive: true })\n        writeFileSync(\n          path.join(\n            bridgeEvidence,\n            `${evidenceIdentity!.invocation}-bridge.json`\n          ),\n          JSON.stringify(\n            { ...evidenceIdentity, kind: `bridge`, ...bridge.stats() },\n            null,\n            2\n          ) + `\\n`,\n          { flag: `wx` }\n        )\n      }\n    } catch (error) {\n      cleanup.push(`evidence:${String(error)}`)\n    }",
+  "replace": "{\n      if (bridgeEvidence) {\n        mkdirSync(bridgeEvidence, { recursive: true })\n        writeFileSync(\n          path.join(\n            bridgeEvidence,\n            `${evidenceIdentity!.invocation}-bridge.json`\n          ),\n          JSON.stringify(\n            { ...evidenceIdentity, kind: `bridge`, ...bridge.stats() },\n            null,\n            2\n          ) + `\\n`,\n          { flag: `wx` }\n        )\n      }\n    }",
+  "intent": "Restore the original unguarded bridge evidence write, masking the primary failure and skipping the independent font writer.",
+  "author": "/root"
+}

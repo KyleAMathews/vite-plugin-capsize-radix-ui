@@ -1,0 +1,26 @@
+[
+  {
+    "id": "nested-edge-cap-0",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} li > :where(ul, ol)`]: {\n      \"margin-block-start\": half,\n      \"margin-block-end\": half,\n      \"padding-block\": `0`,\n      \"text-box-trim\": `none`,\n      \"text-box-edge\": `ex alphabetic`",
+    "replace": "[`${prose} li > :where(ul, ol)`]: {\n      \"margin-block-start\": half,\n      \"margin-block-end\": half,\n      \"padding-block\": `0`,\n      \"text-box-trim\": `none`,\n      \"text-box-edge\": `cap alphabetic`",
+    "intent": "Restore the original capital-edge metadata under a lowercase-trimmed container and displace nested baselines.",
+    "author": "Codex; original defect from rendered RED; authored after reading the oracle"
+  },
+  {
+    "id": "nested-edge-cap-1",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(li, blockquote, dd) p`]: {\n      \"padding-block\": `0`,\n      \"text-box-trim\": `none`,\n      \"text-box-edge\": `ex alphabetic`",
+    "replace": "[`${prose} :where(li, blockquote, dd) p`]: {\n      \"padding-block\": `0`,\n      \"text-box-trim\": `none`,\n      \"text-box-edge\": `cap alphabetic`",
+    "intent": "Restore the original capital-edge metadata under a lowercase-trimmed container and displace nested baselines.",
+    "author": "Codex; original defect from rendered RED; authored after reading the oracle"
+  },
+  {
+    "id": "nested-edge-cap-2",
+    "source": "src/typography/prose-styles.ts",
+    "find": "    [`${prose} :where(ul, ol, blockquote) :where(ul, ol), ${prose} :where(ul, ol, blockquote) blockquote`]:\n      {\n        \"padding-block\": `0`,\n        \"text-box-trim\": `none`,\n      }",
+    "replace": "    [`${prose} :where(ul, ol, blockquote) :where(ul, ol), ${prose} :where(ul, ol, blockquote) blockquote`]:\n      {\n        \"padding-block\": `0`,\n        \"text-box-trim\": `none`,\n        \"text-box-edge\": `cap alphabetic`,\n      }",
+    "intent": "Restore the original capital-edge override on a nested direct-text container; the existing shorthand supplies the correct lowercase edge without a redundant longhand.",
+    "author": "Codex; original defect from rendered RED; authored after reading the oracle"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "scalar-stylesheet-local-symbol",
+    "source": "src/typography/stylesheet.ts",
+    "find": "Symbol.for(\n  `typography.js.internal.scalar-stylesheet.v1`\n)",
+    "replace": "Symbol(`typography.scalarStylesheet`)",
+    "intent": "Restore per-bundle capability identity; separate core/adapter entries cannot service the public ready packet call",
+    "author": "self-generated from independent packaging review"
+  }
+]

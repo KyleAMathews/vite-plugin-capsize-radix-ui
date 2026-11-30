@@ -1,0 +1,8 @@
+{
+  "id": "block-normalization-lost",
+  "source": "src/typography/code-styles.ts",
+  "find": "      \"font-size\": `${blockRole.physicalFontSize ?? blockSize}px`,",
+  "replace": "      \"font-size\": `${blockSize}px`,",
+  "intent": "Ignore the code font physical em needed for its independent reference size.",
+  "author": "Codex self-generated from adopted laws and independent review findings"
+}

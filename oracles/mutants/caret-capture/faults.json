@@ -1,0 +1,10 @@
+[
+  {
+    "id": "hide-native-caret",
+    "source": "src/typography/native-inputs.ts",
+    "find": "    const style = getComputedStyle(input)",
+    "replace": "    input.style.setProperty(`caret-color`, `transparent`, `important`)\n    const style = getComputedStyle(input)",
+    "intent": "Remove native caret while preserving editing and frame geometry; the compositor receiving law must reject it.",
+    "author": "Compatibility receiving witness,2026-11-24"
+  }
+]

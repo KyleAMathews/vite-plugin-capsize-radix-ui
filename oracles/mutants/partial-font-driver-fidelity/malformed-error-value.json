@@ -1,0 +1,8 @@
+{
+  "id": "malformed-error-value",
+  "source": "oracles/partial-font-refresh-driver.ts",
+  "find": "trace: receipt",
+  "replace": "trace: [{ checkpoint: `driver error`, value: { toString: 0 } }]",
+  "intent": "Write valid JSON with a malformed error value; the check must reject it without invoking arbitrary coercion.",
+  "author": "/root"
+}

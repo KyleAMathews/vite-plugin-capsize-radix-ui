@@ -1,0 +1,26 @@
+[
+  {
+    "id": "stock-control-bypassed",
+    "source": "oracles/source-token-receiver.ts",
+    "find": "render(M.createTheme())",
+    "replace": "void render",
+    "intent": "Credit a broken receiving host as a product failure",
+    "author": "native handoff review follow-up"
+  },
+  {
+    "id": "product-handoff-hidden",
+    "source": "oracles/source-token-receiver.ts",
+    "find": "} catch (primary) {",
+    "replace": "} catch (primary) {\n    throw primary",
+    "intent": "Hide unusable generated native options as acquisition",
+    "author": "native handoff review follow-up"
+  },
+  {
+    "id": "primary-handoff-lost",
+    "source": "oracles/source-token-receiver.ts",
+    "find": "[primary, control]",
+    "replace": "[control]",
+    "intent": "Erase primary native rejection when the stock host also fails",
+    "author": "native handoff review follow-up"
+  }
+]

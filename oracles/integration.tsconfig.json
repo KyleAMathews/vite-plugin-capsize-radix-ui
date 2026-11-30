@@ -1,0 +1,13 @@
+{
+  "extends": "../demo/tsconfig.json",
+  "include": [
+    "integration*.ts",
+    "integration*.tsx",
+    "demo-editor-stage.ts",
+    "font-fixtures.ts",
+    "../src/typography"
+  ],
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  }
+}

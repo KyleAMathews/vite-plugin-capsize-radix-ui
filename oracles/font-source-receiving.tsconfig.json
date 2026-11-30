@@ -1,0 +1,9 @@
+{
+  "extends": "./integration.tsconfig.json",
+  "include": [
+    "font-source-receiving.oracle.test.ts",
+    "code-font-inputs.ts",
+    "browser-history.ts",
+    "../src/typography"
+  ]
+}

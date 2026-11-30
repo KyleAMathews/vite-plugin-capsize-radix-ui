@@ -1,0 +1,26 @@
+[
+  {
+    "id": "native-drop-dynamic-customs",
+    "source": "src/typography/mui-role-invariants.ts",
+    "find": "invariant.has(key) &&\n          Object.prototype.hasOwnProperty.call(witness, key) &&\n          witness[key] === value",
+    "replace": "key.startsWith(`--`)",
+    "intent": "Remove changing role data as though it were invariant, retaining a stale base source/reference size",
+    "author": "native custom-property pruning behavioral challenges"
+  },
+  {
+    "id": "native-corrupt-query-code-capture",
+    "source": "src/typography/mui-role-invariants.ts",
+    "find": "Object.entries(patch).flatMap(([key, value]) => {",
+    "replace": "Object.entries(patch).flatMap(([key, value]) => {\n        if(key.startsWith(`--type-sub-code-`)) return [[key, `1`]]",
+    "intent": "Publish a wrong relative-code ratio at the active source before sub/sup/code capture",
+    "author": "native custom-property pruning behavioral challenges"
+  },
+  {
+    "id": "native-ignore-container-name",
+    "source": "src/typography/responsive.ts",
+    "find": "`@container ${container}`",
+    "replace": "`@container`",
+    "intent": "Select the nearest unrelated container instead of the named outer container",
+    "author": "native custom-property pruning behavioral challenges"
+  }
+]

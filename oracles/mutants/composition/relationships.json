@@ -1,0 +1,82 @@
+[
+  {
+    "id": "composition-flow-collapses",
+    "source": "src/typography/prose-styles.ts",
+    "find": "display: `flex`,",
+    "replace": "display: `block`,",
+    "intent": "Restore collapsing prose margins so profile offsets no longer add correctly.",
+    "author": "Codex; approved composition-law regression"
+  },
+  {
+    "id": "composition-nested-quote-double-protection",
+    "source": "src/typography/prose-styles.ts",
+    "find": "${prose} :where(ul, ol, blockquote) blockquote`",
+    "replace": "${prose} .oracle-no-nested-quote`",
+    "intent": "Lose the nested quote padding reset found by the deep recursive case.",
+    "author": "Codex; approved composition-law regression"
+  },
+  {
+    "id": "composition-nested-edge-metadata-lost",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(li, blockquote, dd) p`]: {\n      \"padding-block\": `0`,\n      \"text-box-trim\": `none`,\n      \"text-box-edge\": `cap alphabetic`,",
+    "replace": "[`${prose} :where(li, blockquote, dd) p`]: {\n      \"padding-block\": `0`,\n      \"text-box\": `normal`,",
+    "intent": "Restore the edge reset that blocks the container trim from reaching nested text.",
+    "author": "Codex; approved composition-law regression"
+  },
+  {
+    "id": "composition-plain-flow-role-lost",
+    "source": "src/typography/typography.ts",
+    "find": "${scope} .type-flow > :where(p:not(.rt-Text):not(.MuiTypography-root))",
+    "replace": "${scope} .oracle-no-plain-flow-role",
+    "intent": "Stop normalizing and protecting semantic paragraphs in managed flow.",
+    "author": "Codex; approved composition-law regression"
+  },
+  {
+    "id": "composition-prose-offsets-lost",
+    "source": "src/typography/typography.ts",
+    "find": "${scope} .type-prose > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)",
+    "replace": "${scope} .oracle-no-prose-offsets",
+    "intent": "Restore profile padding on top of authored paragraph/list gaps.",
+    "author": "Codex; approved composition-law regression"
+  },
+  {
+    "id": "composition-prose-trailing-space",
+    "source": "src/typography/typography.ts",
+    "find": "${scope} .type-prose > :last-child",
+    "replace": "${scope} .oracle-no-trailing-cleanup",
+    "intent": "Add an unwanted final paragraph gap to the reference frame.",
+    "author": "Codex; approved composition-law regression"
+  },
+  {
+    "id": "composition-radix-parent-lost",
+    "source": "src/typography/typography.ts",
+    "find": "${scope} :where(.rt-Flex, .rt-Grid, .type-flow) > :where(p.rt-Text, div.rt-Text, .rt-Heading)",
+    "replace": "${scope} .oracle-no-radix-parent",
+    "intent": "Restore protected-box spacing in native Radix stacks.",
+    "author": "Codex; approved composition-law regression"
+  },
+  {
+    "id": "composition-radix-native-margin-lost",
+    "source": "src/typography/typography.ts",
+    "find": "calc(var(--margin-bottom, 0px) + var(--type-after-offset, 0px))",
+    "replace": "var(--type-after-offset, 0px)",
+    "intent": "Discard a native signed Radix margin when applying compensation.",
+    "author": "Codex; approved composition-law regression"
+  },
+  {
+    "id": "composition-mui-parent-lost",
+    "source": "src/typography/mui.ts",
+    "find": ".MuiStack-root > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div), .type-flow > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)",
+    "replace": ".oracle-no-mui-parent > &",
+    "intent": "Restore the MUI parent selector failure found by the native composition oracle.",
+    "author": "Codex; approved composition-law regression"
+  },
+  {
+    "id": "composition-mui-gutter-lost",
+    "source": "src/typography/mui.ts",
+    "find": "calc(0.35em + var(--type-after-offset))",
+    "replace": "var(--type-after-offset)",
+    "intent": "Discard native MUI gutterBottom while applying reference spacing.",
+    "author": "Codex; approved composition-law regression"
+  }
+]

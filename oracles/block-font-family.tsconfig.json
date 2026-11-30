@@ -1,0 +1,9 @@
+{
+  "extends": "./static-font-family.tsconfig.json",
+  "compilerOptions": { "module": "ESNext", "target": "ES2022" },
+  "include": [
+    "block-font-*.ts",
+    "../src/typography/**/*.ts",
+    "../mcp/src/schema.ts"
+  ]
+}

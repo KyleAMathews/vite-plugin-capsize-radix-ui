@@ -1,0 +1,74 @@
+[
+  {
+    "id": "drops-prefix",
+    "source": "oracles/code-browser-driver.ts",
+    "find": "partialResults: results",
+    "replace": "partialResults: []",
+    "intent": "Discard completed observations after acquisition fails",
+    "author": "failure-fidelity review follow-up"
+  },
+  {
+    "id": "drops-page-errors",
+    "source": "oracles/code-browser-driver.ts",
+    "find": "productErrors: errors",
+    "replace": "productErrors: []",
+    "intent": "Erase previously observed product errors on capture failure",
+    "author": "failure-fidelity review follow-up"
+  },
+  {
+    "id": "drops-cause",
+    "source": "oracles/code-browser-driver.ts",
+    "find": "cause: error",
+    "replace": "cause: new Error(`discarded`)",
+    "intent": "Replace original acquisition cause",
+    "author": "failure-fidelity review follow-up"
+  },
+  {
+    "id": "empty-reset-ignored",
+    "source": "oracles/code-browser-driver.ts",
+    "find": "if (reset && `productError` in reset)",
+    "replace": "if (reset?.productError)",
+    "intent": "Treat an empty reset error as success",
+    "author": "failure-fidelity review follow-up"
+  },
+  {
+    "id": "listener-leak",
+    "source": "oracles/code-browser-driver.ts",
+    "find": "p.off(`pageerror`, onError)",
+    "replace": "void onError",
+    "intent": "Leave receiving listener installed",
+    "author": "failure-fidelity review follow-up"
+  },
+  {
+    "id": "prefix-payload-lost",
+    "source": "oracles/code-browser-driver.ts",
+    "find": "partialResults: results",
+    "replace": "partialResults: results.map(({ sourceWeight }) => ({ sourceWeight }))",
+    "intent": "Keep row IDs but drop complete observation payload",
+    "author": "independent fidelity review"
+  },
+  {
+    "id": "cause-metadata-lost",
+    "source": "oracles/code-browser-driver.ts",
+    "find": "cause: error",
+    "replace": "cause: new Error((error as Error).message)",
+    "intent": "Keep cause message but discard original structured diagnostics",
+    "author": "independent fidelity review"
+  },
+  {
+    "id": "wrong-cleanup-event",
+    "source": "oracles/code-browser-driver.ts",
+    "find": "p.off(`pageerror`, onError)",
+    "replace": "p.off(`wrong-event`, onError)",
+    "intent": "Remove listener from wrong event",
+    "author": "independent fidelity review"
+  },
+  {
+    "id": "wrong-cleanup-callback",
+    "source": "oracles/code-browser-driver.ts",
+    "find": "p.off(`pageerror`, onError)",
+    "replace": "p.off(`pageerror`, () => {})",
+    "intent": "Leave original handler while removing a different callback",
+    "author": "independent fidelity review"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "outline-ratio-lost",
+    "source": "src/typography/font-normalization.ts",
+    "find": "interXRatio / (font!.xHeight / font!.unitsPerEm)",
+    "replace": "interXRatio",
+    "intent": "Lose the exact measured outline correction while retaining a finite ratio.",
+    "author": "Codex, oracle-first normalization repair 2026-11-23"
+  },
+  {
+    "id": "nonfinite-ratio-admitted",
+    "source": "src/typography/font-normalization.ts",
+    "find": "return Number.isFinite(ratio) && ratio > 0 ? ratio : undefined",
+    "replace": "return ratio",
+    "intent": "Admit overflowing/underflowing measurement corrections.",
+    "author": "Codex, oracle-first normalization repair 2026-11-23"
+  }
+]

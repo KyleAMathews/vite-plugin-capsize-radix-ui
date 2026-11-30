@@ -1,0 +1,13 @@
+{
+  "extends": "../demo/tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "target": "ES2022"
+  },
+  "include": [
+    "demo-editor-paint*.ts",
+    "demo-editor-stage.ts",
+    "shadcn-editor.vitest.config.ts"
+  ]
+}

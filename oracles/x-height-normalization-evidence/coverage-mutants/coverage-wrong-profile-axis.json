@@ -1,0 +1,8 @@
+{
+  "source": "src/typography/font-coverage.ts",
+  "author": "Codex coverage-profile reviewer; self-generated from reviewed semantic findings",
+  "id": "coverage-wrong-profile-axis",
+  "find": "profile.below >= below",
+  "replace": "profile.above >= below",
+  "intent": "Compare descenders against ascent capacity and recommend an insufficient asymmetric profile."
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "unescaped-responsive-utility-prefix",
+    "source": "src/typography/shadcn.ts",
+    "find": "prefix.replace(/^[0-9]/, (digit) => `\\\\3${digit} `)",
+    "replace": "prefix",
+    "intent": "Restore unescaped leading digit in2xlutility selectors; nested emphasis loses normalized native reference metadata",
+    "author": "self-generated from independent esbuild syntax warning"
+  }
+]

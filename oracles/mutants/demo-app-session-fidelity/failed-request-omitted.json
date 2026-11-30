@@ -1,0 +1,8 @@
+{
+  "id": "failed-request-omitted",
+  "source": "oracles/demo-app-source.ts",
+  "find": "      requestFailures.push(failed)",
+  "replace": "      void failed",
+  "intent": "Drop raw failed-before-response events from the receipt while preserving critical error recording.",
+  "author": "/root"
+}

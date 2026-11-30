@@ -1,0 +1,1 @@
+{"extends":"../demo/tsconfig.json","compilerOptions":{"lib":["ES2022","DOM","DOM.Iterable"]},"include":["browser*.ts","composition-browser-driver.ts","code-browser-driver.ts","integration-browser-driver.ts","integration-prose-driver.ts","native-input-driver.ts"]}

@@ -1,0 +1,8 @@
+{
+  "id": "source-weight-reset-lost",
+  "source": "src/typography/code-styles.ts",
+  "find": "  const result: Record<string, string> = {\n    \"--type-code-is-bold\": `0`,",
+  "replace": "  const result: Record<string, string> = {\n    \"--type-code-is-bold\": `inherit`,",
+  "intent": "Allow ancestor bold state across a fresh native source-role boundary.",
+  "author": "Codex self-generated from adopted laws and independent review findings"
+}

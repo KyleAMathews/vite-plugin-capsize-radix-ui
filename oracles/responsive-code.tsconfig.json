@@ -1,0 +1,4 @@
+{
+  "extends": "./source-token-consumers.tsconfig.json",
+  "include": ["responsive-code*.ts", "../src/typography"]
+}

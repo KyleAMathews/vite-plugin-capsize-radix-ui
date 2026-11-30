@@ -1,0 +1,8 @@
+{
+  "id": "acquisition-cause-lost",
+  "source": "oracles/demo-app-source.ts",
+  "find": "        `App page acquisition and cleanup failed`,\n        { cause: error }",
+  "replace": "        `App page acquisition and cleanup failed`",
+  "intent": "Keep error strings but discard original acquisition cause identity.",
+  "author": "/root"
+}

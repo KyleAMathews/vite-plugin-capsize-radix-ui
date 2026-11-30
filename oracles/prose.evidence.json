@@ -1,0 +1,183 @@
+{
+  "date": "2026-11-21T18:47:24.737759+00:00",
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "Uncommitted working snapshot; hashes bind evidence to these files.",
+  "pin": "6d05f05",
+  "authority": {
+    "user": "Kyle Mathews (KyleAMathews)",
+    "date": "2026-11-21",
+    "instruction": "Copy the tested typography.js content CSS tweaks and correct unequal list spacing.",
+    "source": "https://github.com/KyleAMathews/typography.js/blob/497b7128fa4d00b2a9db3a473b8096d11f3fa85f/packages/typography/src/utils/createStyles.js"
+  },
+  "sourceHashes": {
+    "src/typography/typography.ts": "6b1e1f665c0dce7fe024e9eb606c6b6928b1dd3e2f3beed1759ff64a0bb7f9c0",
+    "src/typography/prose-styles.ts": "ac0a32237f98506775c6656bd6ca9395cbe5449aeed143c7847f9a1bbea99571",
+    "oracles/prose.oracle.test.ts": "be39eb1cc5c2d6f8f65c52ac1f3b3a07404f57e0d1f37d920adfaa176aa302b6",
+    "oracles/typography-surface.oracle.test.ts": "f62555fbdd6dfe5ce201a1c62399892cc5a5b066e9192239c8f6168ad5f33e4a",
+    "oracles/mutants/prose.json": "3c7360c21cb75bc823bc3bc48c1355b414d9948263b119cf7d1e3c98b15de48c",
+    "demo/test-prose.cjs": "9f6fb654eec808204bea2189a9e531c5f8689d3d01a290e0af862637f74bd96a",
+    "demo/styles.css": "dae6ebbaf36b6d0f04f8acf0771aeaa42850f22a5948e5ffb6ff99daaccfa32a",
+    "docs/legacy-prose-port.md": "cd043b624771863bcc9235249447a6493813a1588bfb69f4721a88eb88b481cb"
+  },
+  "designGrammar": {
+    "triggers": [
+      "Existing CSS-handoff model changed",
+      "Initial helper run exposed six missing observations or repeated declarations"
+    ],
+    "preservation": "Sourced prose relationships at public CSS handoff and measured browser flow. One reset supplies margins; role styles supply geometry.",
+    "reduction": "Removed duplicated p/group margin declarations because the shared reset supplies those same values. Added the surface oracle as helper owner for observations it already covers.",
+    "notes": "docs/legacy-prose-port.md"
+  },
+  "red": {
+    "directory": "/private/tmp/typography-prose-red",
+    "failedFile": "oracles/prose.oracle.test.ts",
+    "failures": 7,
+    "neighboringOraclesPassed": 9,
+    "witness": "Original compiler lacks source-derived block/list reset. Chrome probe: heading bottom margin10px, list bottom margin20px at body rhythm20px."
+  },
+  "markerRed": {
+    "directory": "/private/tmp/typography-marker-red",
+    "witness": "Firefox Inter16px with requested20px line height: list baseline spacing20.5px. Marker line-height0 restores20px. New marker declaration oracle failed before its repair."
+  },
+  "green": {
+    "run": {
+      "id": "e6ccf0cb0302",
+      "inputs": "2 source files, 10 oracle files, 1 ordinary test files, 105 authored mutants, seed (none), pool threads"
+    },
+    "directory": "/private/tmp/typography-prose-release",
+    "baseline": [
+      {
+        "file": "oracles/font-envelope.oracle.test.ts",
+        "ordinary": false,
+        "passed": 87,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "file": "oracles/geometry.oracle.test.ts",
+        "ordinary": false,
+        "passed": 821,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "file": "oracles/line-spacing.oracle.test.ts",
+        "ordinary": false,
+        "passed": 222,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "file": "oracles/profile.oracle.test.ts",
+        "ordinary": false,
+        "passed": 96,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "file": "oracles/prose.oracle.test.ts",
+        "ordinary": false,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "file": "oracles/theme-inspection.oracle.test.ts",
+        "ordinary": false,
+        "passed": 924,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "file": "oracles/theme-measures.oracle.test.ts",
+        "ordinary": false,
+        "passed": 310,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "file": "oracles/theme-style.oracle.test.ts",
+        "ordinary": false,
+        "passed": 1028,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "file": "oracles/typography-surface.oracle.test.ts",
+        "ordinary": false,
+        "passed": 72,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "file": "oracles/typography.oracle.test.ts",
+        "ordinary": false,
+        "passed": 168,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "file": "tests/plugin.test.ts",
+        "ordinary": true,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      }
+    ],
+    "outcomes": {
+      "killed": 389
+    },
+    "resultHash": "e943ada1cba9ac2d26e429b7ca5ffa962eec511f32776cc5387d09138d806bef",
+    "originalDefectMutants": [
+      {
+        "id": "authored:prose-list-original-geometry-defect",
+        "outcome": "killed",
+        "laws": [
+          "prose relationships"
+        ]
+      },
+      {
+        "id": "authored:prose-heading-original-spacing-defect",
+        "outcome": "killed",
+        "laws": [
+          "CSS handoff"
+        ]
+      },
+      {
+        "id": "authored:prose-marker-line-height-defect",
+        "outcome": "killed",
+        "laws": [
+          "prose relationships"
+        ]
+      }
+    ]
+  },
+  "browser": {
+    "report": "prose-spacing.json",
+    "rows": 216,
+    "errors": [],
+    "matrix": "3 engines \u00d7 6 presets \u00d7 2 sizes \u00d7 2 viewport widths \u00d7 3 block-spacing multipliers",
+    "versions": {
+      "chromium": "157.0.8103.79",
+      "firefox": "157.0",
+      "webkit": "26.5"
+    },
+    "positiveControl": "Removing normalization changes the first-baseline exterior by >1px in every row.",
+    "minimumControlDelta": 1.453125
+  },
+  "checks": [
+    "Public ESM/CJS/declaration build",
+    "Root and demo TypeScript",
+    "Changed source/oracle ESLint",
+    "Changed-file Prettier",
+    "Browser harness syntax",
+    "git diff --check"
+  ],
+  "limits": [
+    "Declaration schema oracle constrains the emitted form, not all algebraically equivalent CSS.",
+    "Finite Latin text and six preset font pairings; DPR1 geometry checks. Screenshot captured separately atDPR2.",
+    "Flow checks do not establish universal glyph, fallback, arbitrary combining-mark or vertical-writing safety.",
+    "Original heading scale, global normalize.css, legacy plugins and override callbacks are outside this prose-spacing port.",
+    "Earlier complete browser audit remains a historical snapshot; this report describes the current prose changes."
+  ]
+}

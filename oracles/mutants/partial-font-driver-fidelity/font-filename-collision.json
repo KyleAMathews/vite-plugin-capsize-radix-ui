@@ -1,0 +1,8 @@
+{
+  "id": "font-filename-collision",
+  "source": "oracles/partial-font-refresh-driver.ts",
+  "find": "`${evidenceIdentity!.invocation}-font.json`",
+  "replace": "`font.json`",
+  "intent": "Reuse the font receipt filename across invocations; the provenance check must judge the missing pair.",
+  "author": "/root"
+}

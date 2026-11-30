@@ -1,0 +1,10 @@
+[
+  {
+    "id": "devtools-mutate-preset-metadata",
+    "source": "src/devtools/state.ts",
+    "find": "  return {\n    ...settings,",
+    "replace": "  if (preset.body !== preset.heading) preset.title = `Selected theme`;\n  return {\n    ...settings,",
+    "intent": "Corrupt the caller's target preset title on selection. Model predictions must not alias mutable preset input.",
+    "author": "Independent oracle review, self-generated metadata-alias fault, 2026-11-23"
+  }
+]

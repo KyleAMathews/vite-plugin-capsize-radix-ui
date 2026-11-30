@@ -1,0 +1,8 @@
+{
+  "id": "unused-font-overclassified",
+  "source": "oracles/demo-app-source.ts",
+  "find": "[`document`, `script`, `stylesheet`].includes(failed.type)",
+  "replace": "[`document`, `script`, `stylesheet`, `font`].includes(failed.type)",
+  "intent": "Misclassify a known-unused canceled font as demanded App acquisition.",
+  "author": "/root"
+}

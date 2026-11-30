@@ -1,0 +1,34 @@
+[
+  {
+    "id": "lost-frame-outline",
+    "source": "src/typography/control-focus.ts",
+    "find": "export function controlFocusStyles(): string {\n  return `/* The nearest same-scope frame owns focus paint; the editor owns text/caret. */\n:scope :where(.type-control-frame:has(input.type-control-input:focus-visible):not(:has(.type-control-frame input.type-control-input:focus-visible, [data-typography-scope] input.type-control-input:focus-visible))) {\n  outline: auto;\n}\n:scope :where(input.type-control-input:focus-visible) {\n  outline: auto;\n}\n:scope :where(.type-control-frame) :where(input.type-control-input:focus-visible) {\n  outline: none;\n}`\n}\n",
+    "replace": "export function controlFocusStyles(): string {\n  return `/* The nearest same-scope frame owns focus paint; the editor owns text/caret. */\n:scope :where(.type-control-frame:has(input.type-control-input:focus-visible):not(:has(.type-control-frame input.type-control-input:focus-visible, [data-typography-scope] input.type-control-input:focus-visible))) {\n  outline: none;\n}\n:scope :where(input.type-control-input:focus-visible) {\n  outline: auto;\n}\n:scope :where(.type-control-frame) :where(input.type-control-input:focus-visible) {\n  outline: none;\n}`\n}\n",
+    "intent": "Remove the headless frame focus indicator.",
+    "author": "Focus frame law, Kyle Mathews,2026-11-24"
+  },
+  {
+    "id": "duplicate-inner-outline",
+    "source": "src/typography/control-focus.ts",
+    "find": "export function controlFocusStyles(): string {\n  return `/* The nearest same-scope frame owns focus paint; the editor owns text/caret. */\n:scope :where(.type-control-frame:has(input.type-control-input:focus-visible):not(:has(.type-control-frame input.type-control-input:focus-visible, [data-typography-scope] input.type-control-input:focus-visible))) {\n  outline: auto;\n}\n:scope :where(input.type-control-input:focus-visible) {\n  outline: auto;\n}\n:scope :where(.type-control-frame) :where(input.type-control-input:focus-visible) {\n  outline: none;\n}`\n}\n",
+    "replace": "export function controlFocusStyles(): string {\n  return `/* The nearest same-scope frame owns focus paint; the editor owns text/caret. */\n:scope :where(.type-control-frame:has(input.type-control-input:focus-visible):not(:has(.type-control-frame input.type-control-input:focus-visible, [data-typography-scope] input.type-control-input:focus-visible))) {\n  outline: auto;\n}\n:scope :where(input.type-control-input:focus-visible) {\n  outline: auto;\n}\n:scope :where(.type-control-frame) :where(input.type-control-input:focus-visible) {\n  outline: auto;\n}`\n}\n",
+    "intent": "Paint focus on both frame and shifted editor.",
+    "author": "Focus frame law, Kyle Mathews,2026-11-24"
+  },
+  {
+    "id": "lost-nearest-owner",
+    "source": "src/typography/control-focus.ts",
+    "find": "export function controlFocusStyles(): string {\n  return `/* The nearest same-scope frame owns focus paint; the editor owns text/caret. */\n:scope :where(.type-control-frame:has(input.type-control-input:focus-visible):not(:has(.type-control-frame input.type-control-input:focus-visible, [data-typography-scope] input.type-control-input:focus-visible))) {\n  outline: auto;\n}\n:scope :where(input.type-control-input:focus-visible) {\n  outline: auto;\n}\n:scope :where(.type-control-frame) :where(input.type-control-input:focus-visible) {\n  outline: none;\n}`\n}\n",
+    "replace": "export function controlFocusStyles(): string {\n  return `/* The nearest same-scope frame owns focus paint; the editor owns text/caret. */\n:scope :where(.type-control-frame:has(input.type-control-input:focus-visible)) {\n  outline: auto;\n}\n:scope :where(input.type-control-input:focus-visible) {\n  outline: auto;\n}\n:scope :where(.type-control-frame) :where(input.type-control-input:focus-visible) {\n  outline: none;\n}`\n}\n",
+    "intent": "Leak a child focus state to outer or foreign frames.",
+    "author": "Focus frame law, Kyle Mathews,2026-11-24"
+  },
+  {
+    "id": "lost-unframed-fallback",
+    "source": "src/typography/control-focus.ts",
+    "find": "export function controlFocusStyles(): string {\n  return `/* The nearest same-scope frame owns focus paint; the editor owns text/caret. */\n:scope :where(.type-control-frame:has(input.type-control-input:focus-visible):not(:has(.type-control-frame input.type-control-input:focus-visible, [data-typography-scope] input.type-control-input:focus-visible))) {\n  outline: auto;\n}\n:scope :where(input.type-control-input:focus-visible) {\n  outline: auto;\n}\n:scope :where(.type-control-frame) :where(input.type-control-input:focus-visible) {\n  outline: none;\n}`\n}\n",
+    "replace": "export function controlFocusStyles(): string {\n  return `/* The nearest same-scope frame owns focus paint; the editor owns text/caret. */\n:scope :where(.type-control-frame:has(input.type-control-input:focus-visible):not(:has(.type-control-frame input.type-control-input:focus-visible, [data-typography-scope] input.type-control-input:focus-visible))) {\n  outline: auto;\n}\n:scope :where(input.type-control-input:focus-visible) {\n  outline: none;\n}\n:scope :where(.type-control-frame) :where(input.type-control-input:focus-visible) {\n  outline: none;\n}`\n}\n",
+    "intent": "Lose native focus when no same-scope frame owns the editor.",
+    "author": "Focus frame law, Kyle Mathews,2026-11-24"
+  }
+]

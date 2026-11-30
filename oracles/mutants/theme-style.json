@@ -1,0 +1,58 @@
+[
+  {
+    "id": "theme-style-absolute-leading-as-ratio",
+    "source": "src/typography/theme-style.ts",
+    "find": "measure.lineHeight / measure.fontSize",
+    "replace": "measure.lineHeight",
+    "intent": "Pass an absolute pixel advance to an API expecting a ratio.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-style-ratio-inverted",
+    "source": "src/typography/theme-style.ts",
+    "find": "measure.lineHeight / measure.fontSize",
+    "replace": "measure.fontSize / measure.lineHeight",
+    "intent": "Invert the measure-to-leading conversion.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-style-custom-settings-lost",
+    "source": "src/typography/theme-style.ts",
+    "find": "resolveThemeMeasures(options.theme)",
+    "replace": "resolveThemeMeasures()",
+    "intent": "Ignore the authored theme and compile defaults instead.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-style-heading-step-lost",
+    "source": "src/typography/theme-style.ts",
+    "find": "theme.heading(options.step)",
+    "replace": "theme.heading(0)",
+    "intent": "Compile every heading at the base scale step.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-style-profile-ignored",
+    "source": "src/typography/theme-style.ts",
+    "find": "profile: options.profile",
+    "replace": "profile: { above: 1, below: 0, bleed: 0 }",
+    "intent": "Discard the caller's exterior ink profile while retaining font size and leading.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-style-descent-reserve-lost",
+    "source": "src/typography/theme-style.ts",
+    "find": "profile: options.profile",
+    "replace": "profile: { ...options.profile, below: 0 }",
+    "intent": "Lose only the descender reserve at the composition boundary.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "theme-style-profile-adds-leading",
+    "source": "src/typography/theme-style.ts",
+    "find": "measure.lineHeight / measure.fontSize",
+    "replace": "measure.lineHeight / measure.fontSize + options.profile.below",
+    "intent": "Let exterior descender reserves enlarge baseline spacing.",
+    "author": "Codex; self-generated after reading the oracle"
+  }
+]

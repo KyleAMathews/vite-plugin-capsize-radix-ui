@@ -1,0 +1,8 @@
+{
+  "id": "raw-request-metadata-lost",
+  "source": "oracles/demo-app-source.ts",
+  "find": "requestFailures.push(failed)",
+  "replace": "requestFailures.push({})",
+  "intent": "Preserve a raw record count while dropping required identity/phase/failure fields.",
+  "author": "/root"
+}

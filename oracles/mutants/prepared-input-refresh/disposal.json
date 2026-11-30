@@ -1,0 +1,8 @@
+{
+  "id": "prepared-input-keep-disposed-active",
+  "source": "src/typography/native-inputs.ts",
+  "find": "active = false\n    owners.delete(owner)",
+  "replace": "active = true\n    owners.delete(owner)",
+  "intent": "Allow a pending protected face callback to restore correction after observer disposal.",
+  "author": "self-generated from existing native-input disposal law"
+}

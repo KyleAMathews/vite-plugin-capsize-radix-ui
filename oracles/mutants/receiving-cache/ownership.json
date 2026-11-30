@@ -1,0 +1,90 @@
+[
+  {
+    "id": "receiving-cache-no-disposal",
+    "source": "oracles/receiving-cache.ts",
+    "find": "dispose(owned.value)",
+    "replace": "void owned.value",
+    "intent": "Restore retained style resources by omitting disposal.",
+    "author": "Native harness cache review,2026-11-23"
+  },
+  {
+    "id": "receiving-cache-retained-inserted-map",
+    "source": "oracles/receiving-cache.ts",
+    "find": "slot = undefined",
+    "replace": "void slot",
+    "intent": "Dispose a sheet but retain its inserted-cache identity across clear.",
+    "author": "Native harness cache review,2026-11-23"
+  },
+  {
+    "id": "receiving-cache-per-update",
+    "source": "oracles/receiving-cache.ts",
+    "find": "slot ??= { value: create() }",
+    "replace": "slot = { value: create() }",
+    "intent": "Allocate on each update and release only the latest style cache.",
+    "author": "Native harness cache review,2026-11-23"
+  },
+  {
+    "id": "receiving-cache-truthy-value",
+    "source": "oracles/receiving-cache.ts",
+    "find": "if (owned)",
+    "replace": "if (owned?.value)",
+    "intent": "Treat a successfully acquired undefined/falsy cache value as unowned.",
+    "author": "Native harness cache review,2026-11-23"
+  },
+  {
+    "id": "receiving-cache-drop-primary",
+    "source": "oracles/receiving-cache.ts",
+    "find": "unmount()\n      } catch (error) {\n        errors.push(error)",
+    "replace": "unmount()\n      } catch (error) {\n        void error",
+    "intent": "Drop the original unmount fault while allowing disposal to run.",
+    "author": "Native harness cache review,2026-11-23"
+  },
+  {
+    "id": "receiving-cache-wrong-cause",
+    "source": "oracles/receiving-cache.ts",
+    "find": "cause: errors[0]",
+    "replace": "cause: errors[1]",
+    "intent": "Keep both faults but change primary error identity.",
+    "author": "Native harness cache review,2026-11-23"
+  },
+  {
+    "id": "receiving-cache-wrong-disposal-value",
+    "source": "oracles/receiving-cache.ts",
+    "find": "dispose(owned.value)",
+    "replace": "dispose(undefined as C)",
+    "intent": "Dispose a different value while preserving callback order.",
+    "author": "Independent ownership review,2026-11-23"
+  },
+  {
+    "id": "receiving-cache-undefined-becomes-null",
+    "source": "oracles/receiving-cache.ts",
+    "find": "dispose(owned.value)",
+    "replace": "dispose(owned.value === undefined ? null as C : owned.value)",
+    "intent": "Change a valid undefined acquired cache into null on disposal.",
+    "author": "Independent ownership review,2026-11-23"
+  },
+  {
+    "id": "receiving-cache-cloned-object",
+    "source": "oracles/receiving-cache.ts",
+    "find": "return slot.value",
+    "replace": "return structuredClone(slot.value)",
+    "intent": "Return structural copies rather than the supplied opaque cache object.",
+    "author": "Independent ownership review,2026-11-23"
+  },
+  {
+    "id": "receiving-cache-drops-falsy-fault",
+    "source": "oracles/receiving-cache.ts",
+    "find": "unmount()\n      } catch (error) {\n        errors.push(error)",
+    "replace": "unmount()\n      } catch (error) {\n        if (error) errors.push(error)",
+    "intent": "Lose a legal falsy thrown callback value while preserving Error objects.",
+    "author": "Independent ownership review,2026-11-23"
+  },
+  {
+    "id": "receiving-cache-nullish-primary",
+    "source": "oracles/receiving-cache.ts",
+    "find": "cause: errors[0]",
+    "replace": "cause: errors[0] ?? errors[1]",
+    "intent": "Replace a valid nullish primary cause with the different cleanup fault.",
+    "author": "Independent ownership review,2026-11-23"
+  }
+]

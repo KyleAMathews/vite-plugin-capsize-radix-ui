@@ -1,0 +1,8 @@
+{
+  "id": "block-native-weight-erased",
+  "source": "src/typography/code-styles.ts",
+  "find": "  return rules\n",
+  "replace": "  rules[`${scope} pre :is(.rt-Text,.rt-Heading)[class]`] = { \"font-weight\": `400` }\n  return rules\n",
+  "intent": "Erase an explicit native block descendant weight while preserving block size and leading.",
+  "author": "Codex self-generated from adopted laws and independent review findings"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "build-cause-lost",
+  "source": "oracles/demo-app-source.ts",
+  "find": "        `App build and cleanup failed`,\n        { cause: error }",
+  "replace": "        `App build and cleanup failed`",
+  "intent": "Keep error strings but discard original build error cause identity.",
+  "author": "/root"
+}

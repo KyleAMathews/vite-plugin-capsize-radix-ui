@@ -1,0 +1,82 @@
+[
+  {
+    "id": "headless-raw-em",
+    "source": "demo/headless-components.tsx",
+    "find": "...theme.fontStyle(heading, token.fontSize),",
+    "replace": "...theme.fontStyle(heading, token.fontSize), \"font-size\": `${token.fontSize}px`,",
+    "intent": "Replace selected physical em with raw nominal pixels.",
+    "author": "Codex; self-generated adopted relationship fault"
+  },
+  {
+    "id": "headless-base-reference",
+    "source": "demo/headless-components.tsx",
+    "find": "...theme.fontStyle(heading, token.fontSize),",
+    "replace": "...theme.fontStyle(heading, theme.tokens[2].fontSize),",
+    "intent": "Retain base metadata rather than selected step.",
+    "author": "Codex; self-generated adopted relationship fault"
+  },
+  {
+    "id": "headless-base-code",
+    "source": "demo/headless-components.tsx",
+    "find": "...codeSourceStyle(theme, token.fontSize, heading),",
+    "replace": "...codeSourceStyle(theme, theme.tokens[2].fontSize, heading),",
+    "intent": "Leave inline code at body size.",
+    "author": "Codex; self-generated adopted relationship fault"
+  },
+  {
+    "id": "headless-variant-offset",
+    "source": "demo/headless-components.tsx",
+    "find": "...createReferenceLayout(text),",
+    "replace": "...createReferenceLayout({ ...text, fontSize: theme.tokens[heading ? 6 : 2].fontSize }),",
+    "intent": "Retain native semantic variant offsets after step request.",
+    "author": "Codex; self-generated adopted relationship fault"
+  },
+  {
+    "id": "headless-ignore-step",
+    "source": "demo/headless-components.tsx",
+    "find": "const token = theme.tokens[Number(index) - 1]",
+    "replace": "const token = theme.tokens[2]",
+    "intent": "Ignore selected step.",
+    "author": "Codex; self-generated adopted relationship fault"
+  },
+  {
+    "id": "headless-no-top-reserve",
+    "source": "demo/headless-components.tsx",
+    "find": "\"padding-block-start\": geometry[`padding-block-start`]",
+    "replace": "\"padding-block-start\": `0px`",
+    "intent": "Drop selected profile top reserve.",
+    "author": "Codex; self-generated adopted relationship fault"
+  },
+  {
+    "id": "headless-explicit-weight-ratio",
+    "source": "demo/headless-components.tsx",
+    "find": "`var(--type-font-${p.weight}-ratio)`",
+    "replace": "`var(--type-font-regular-ratio)`",
+    "intent": "Use regular outline correction for explicit bold/light/medium.",
+    "author": "Codex; self-generated adopted relationship fault"
+  },
+  {
+    "id": "headless-heading-borrows-body-code",
+    "source": "demo/headless-components.tsx",
+    "find": "...codeSourceStyle(theme, token.fontSize, heading),",
+    "replace": "...codeSourceStyle(theme, token.fontSize, false),",
+    "intent": "Use body source-code ratios at heading boundaries, including standalone headings.",
+    "author": "Codex; self-generated reviewed context defect"
+  },
+  {
+    "id": "headless-explicit-code-weight",
+    "source": "demo/headless-components.tsx",
+    "find": "`var(--type-code-${p.weight}-size)`",
+    "replace": "`var(--type-code-regular-size)`",
+    "intent": "Keep regular code size under explicit bold roles.",
+    "author": "Codex; self-generated explicit-weight neighbor"
+  },
+  {
+    "id": "headless-explicit-italic-code-weight",
+    "source": "demo/headless-components.tsx",
+    "find": "`var(--type-code-${p.weight}-italic-size)`",
+    "replace": "`var(--type-code-regular-italic-size)`",
+    "intent": "Borrow regular italic code sizing under explicit bold role.",
+    "author": "Codex; reviewed weight/slant neighbor"
+  }
+]

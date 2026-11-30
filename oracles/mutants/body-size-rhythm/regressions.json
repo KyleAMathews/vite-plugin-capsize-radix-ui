@@ -1,0 +1,90 @@
+[
+  {
+    "id": "rhythm-old-measures",
+    "source": "src/typography/theme-measures.ts",
+    "find": "rhythm: (multiplier = 1) => multiplier * baseFontSize",
+    "replace": "rhythm: (multiplier = 1) => multiplier * baseFontSize * baseLineHeight",
+    "intent": "Restore old leading-dependent numeric helper.",
+    "author": "Codex; self-generated after reading the oracle,2026-11-23"
+  },
+  {
+    "id": "rhythm-old-facade",
+    "source": "src/typography/typography.ts",
+    "find": "return `${this.measures.rhythm(multiplier)}px`",
+    "replace": "return `${multiplier * this.resolveLineHeight(this.measures.baseFontSize, this.options.baseLineHeight)!}px`",
+    "intent": "Restore old leading-dependent facade helper.",
+    "author": "Codex; self-generated after reading the oracle,2026-11-23"
+  },
+  {
+    "id": "rhythm-missing-null",
+    "source": "src/typography/typography.ts",
+    "find": "return `${this.measures.rhythm(multiplier)}px`",
+    "replace": "return this.referenceStatus.status === `unverified` ? null! : `${this.measures.rhythm(multiplier)}px`",
+    "intent": "Incorrectly block spacing when reference measurements are absent.",
+    "author": "Codex; self-generated after reading the oracle,2026-11-23"
+  },
+  {
+    "id": "rhythm-old-quantity",
+    "source": "src/typography/typography.ts",
+    "find": "rhythm: this.measures.baseFontSize,",
+    "replace": "rhythm: this.resolveLineHeight(this.measures.baseFontSize, this.options.baseLineHeight),",
+    "intent": "Restore old leading-dependent quantity basis.",
+    "author": "Codex; self-generated after reading the oracle,2026-11-23"
+  },
+  {
+    "id": "rhythm-old-shared-tokens",
+    "source": "src/typography/typography.ts",
+    "find": "typographySpacing(body.fontSize, o.blockMarginBottom, density)",
+    "replace": "typographySpacing(body.bodyLineHeight!, o.blockMarginBottom, density)",
+    "intent": "Keep shared spacing tokens tied to leading.",
+    "author": "Codex; self-generated after reading the oracle,2026-11-23"
+  },
+  {
+    "id": "rhythm-old-radix-tokens",
+    "source": "src/typography/typography.ts",
+    "find": "radixSpacing(body.fontSize, density)",
+    "replace": "radixSpacing(body.bodyLineHeight!, density)",
+    "intent": "Keep native Radix/Base UI tokens tied to leading.",
+    "author": "Codex; self-generated after reading the oracle,2026-11-23"
+  },
+  {
+    "id": "rhythm-old-list-inset",
+    "source": "src/typography/prose-styles.ts",
+    "find": "\"margin-inline-start\": `${1.5 * rhythm}px`",
+    "replace": "\"margin-inline-start\": `${rhythm}px`",
+    "intent": "Lose deliberate list marker clearance.",
+    "author": "Codex; self-generated after reading the oracle,2026-11-23"
+  },
+  {
+    "id": "rhythm-old-table-padding",
+    "source": "src/typography/prose-styles.ts",
+    "find": "\"padding-block-start\": `${0.75 * rhythm}px`",
+    "replace": "\"padding-block-start\": `${rhythm / 2}px`",
+    "intent": "Lose deliberate table padding.",
+    "author": "Codex; self-generated after reading the oracle,2026-11-23"
+  },
+  {
+    "id": "rhythm-replaces-real-leading",
+    "source": "src/typography/typography.ts",
+    "find": "\"line-height\": `${body.bodyLineHeight}px`,",
+    "replace": "\"line-height\": `${body.fontSize}px`,",
+    "intent": "Accidentally use spacing rhythm for actual text leading.",
+    "author": "Codex; self-generated after reading the oracle,2026-11-23"
+  },
+  {
+    "id": "leading-old-ssr-wait",
+    "source": "src/typography/typography.ts",
+    "find": "(size * (inter.ascent - inter.descent + inter.lineGap)) /\n          inter.unitsPerEm",
+    "replace": "null",
+    "intent": "Restore absent-snapshot runtime wait.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "leading-loses-descent",
+    "source": "src/typography/typography.ts",
+    "find": "inter.ascent - inter.descent + inter.lineGap",
+    "replace": "inter.ascent + inter.lineGap",
+    "intent": "Drop the Inter descent from reference normal leading.",
+    "author": "Codex; self-generated after reading the oracle"
+  }
+]

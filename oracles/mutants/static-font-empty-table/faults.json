@@ -1,0 +1,10 @@
+[
+  {
+    "id": "prior-empty-span-counts-as-occupied",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "a < b && length > 0 && start < b && start + length > a",
+    "replace": "length > 0 && start < b && start + length > a",
+    "intent": "Restore refusal of a valid empty optional table before occupied glyph data.",
+    "author": "Codex, original valid-source defect, 2026-11-29"
+  }
+]

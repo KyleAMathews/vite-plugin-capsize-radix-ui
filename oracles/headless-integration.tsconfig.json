@@ -1,0 +1,18 @@
+{
+  "extends": "../demo/tsconfig.json",
+  "include": [
+    "headless-integration*.ts",
+    "headless-integration*.tsx",
+    "../src/typography"
+  ],
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "paths": {
+      "react": ["example/node_modules/@types/react"],
+      "react/*": ["example/node_modules/@types/react/*"],
+      "react-dom": ["example/node_modules/@types/react-dom"],
+      "react-dom/*": ["example/node_modules/@types/react-dom/*"],
+      "@base-ui/react/*": ["example/node_modules/@base-ui/react/*"]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "source-scale-omitted",
+    "source": "src/typography/font-source-build.ts",
+    "find": "const scale = (1118 / 2048) * (face.unitsPerEm / face.xHeight)",
+    "replace": "const scale = 1",
+    "intent": "Omit the intended visual correction.",
+    "author": "Codex; approved exact-source laws and independent review,2026-11-23"
+  },
+  {
+    "id": "source-scale-doubled",
+    "source": "src/typography/font-source-build.ts",
+    "find": "const scale = (1118 / 2048) * (face.unitsPerEm / face.xHeight)",
+    "replace": "const scale = ((1118 / 2048) * (face.unitsPerEm / face.xHeight)) ** 2",
+    "intent": "Apply normalization twice.",
+    "author": "Codex; approved exact-source laws and independent review,2026-11-23"
+  },
+  {
+    "id": "source-scale-unitless",
+    "source": "src/typography/font-source-build.ts",
+    "find": "[`size-adjust`, `${percentage}%`]",
+    "replace": "[`size-adjust`, `${percentage}`]",
+    "intent": "Emit unusable unitless correction while retaining its numeric prefix.",
+    "author": "Codex; approved exact-source laws and independent review,2026-11-23"
+  },
+  {
+    "id": "source-range-start-zero",
+    "source": "src/typography/font-source-build.ts",
+    "find": "r.start.toString(16).toUpperCase()",
+    "replace": "(0).toString(16).toUpperCase()",
+    "intent": "Lose positive range starts while preserving all other descriptors.",
+    "author": "Codex; approved exact-source laws and independent review,2026-11-23"
+  },
+  {
+    "id": "source-range-first-only",
+    "source": "src/typography/font-source-build.ts",
+    "find": "      ranges\n        .map(",
+    "replace": "      ranges.slice(0, 1)\n        .map(",
+    "intent": "Lose all source Unicode ranges after the first.",
+    "author": "Codex; approved exact-source laws and independent review,2026-11-23"
+  },
+  {
+    "id": "source-overrides-coupled",
+    "source": "src/typography/font-source-build.ts",
+    "find": "if (overrides[i] !== undefined)",
+    "replace": "if (overrides[i] !== undefined && overrides.every((n) => n !== undefined))",
+    "intent": "Lose independently supplied metric overrides.",
+    "author": "Codex; approved exact-source laws and independent review,2026-11-23"
+  },
+  {
+    "id": "source-gap-forced-zero",
+    "source": "src/typography/font-source-build.ts",
+    "find": "declarations.push([name, `${overrides[i]}%`])",
+    "replace": "declarations.push([name, `${i === 2 ? 0 : overrides[i]}%`])",
+    "intent": "Preserve omission but lose a positive source line-gap override.",
+    "author": "Codex; approved exact-source laws and independent review,2026-11-23"
+  },
+  {
+    "id": "source-metrics-identity-lost",
+    "source": "src/typography/font-source-build.ts",
+    "find": "JSON.stringify([asset.resource, declarations])",
+    "replace": "JSON.stringify([asset.resource, declarations.filter(([name]) => !name.endsWith(`-override`))])",
+    "intent": "Reuse an alias for incompatible metric override descriptors.",
+    "author": "Codex; approved exact-source laws and independent review,2026-11-23"
+  },
+  {
+    "id": "source-bytes-truncated",
+    "source": "src/typography/font-source-build.ts",
+    "find": "Buffer.from(asset.bytes).toString(`base64`)",
+    "replace": "Buffer.from(asset.bytes.subarray(1)).toString(`base64`)",
+    "intent": "Alter exact source bytes in the emitted payload.",
+    "author": "Codex; approved exact-source laws and independent review,2026-11-23"
+  },
+  {
+    "id": "source-css-double-adjustment",
+    "source": "src/typography/font-source-build.ts",
+    "find": "fontSizeAdjust: `none`,",
+    "replace": "fontSizeAdjust: `ex-height 0.5458984375` as `none`,",
+    "intent": "Allow a second CSS correction on the already adjusted source.",
+    "author": "Codex; approved exact-source laws and independent review,2026-11-23"
+  }
+]

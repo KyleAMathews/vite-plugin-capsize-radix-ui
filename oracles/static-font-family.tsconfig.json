@@ -1,0 +1,7 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "static-font-family*.ts",
+    "../src/typography/static-font-family.ts"
+  ]
+}

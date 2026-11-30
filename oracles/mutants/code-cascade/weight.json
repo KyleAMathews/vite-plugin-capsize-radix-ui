@@ -1,0 +1,82 @@
+[
+  {
+    "id": "native-code-block-body-adjustment",
+    "source": "src/typography/font-normalization.ts",
+    "find": ".rt-r-weight-${name}${bodyText}",
+    "replace": ".rt-r-weight-${name}",
+    "intent": "Restore original weighted native source adjustment on code block descendants and merged roots.",
+    "author": "Native code cascade review,2026-11-23"
+  },
+  {
+    "id": "native-code-descendant-only",
+    "source": "src/typography/font-normalization.ts",
+    "find": ".rt-r-weight-${name}${bodyText}",
+    "replace": ".rt-r-weight-${name}:where(:not(pre *))",
+    "intent": "Partial first repair misses pre/code roots merged with native roles.",
+    "author": "Independent code review,2026-11-23"
+  },
+  {
+    "id": "native-emphasis-code-adjustment",
+    "source": "src/typography/font-normalization.ts",
+    "find": ".rt-Strong)${bodyText}",
+    "replace": ".rt-Strong)",
+    "intent": "Source emphasis merged onto code receives body adjustment again.",
+    "author": "Independent code review,2026-11-23"
+  },
+  {
+    "id": "native-italic-code-adjustment",
+    "source": "src/typography/font-normalization.ts",
+    "find": ":is(em,i,.rt-Em)${bodyText}",
+    "replace": ":is(em,i,.rt-Em)",
+    "intent": "Italic source body adjustment runs on merged code element.",
+    "author": "Native code cascade review,2026-11-23"
+  },
+  {
+    "id": "native-merged-code-italic-lost",
+    "source": "src/typography/code-styles.ts",
+    "find": ":is(pre,code,kbd,samp,.rt-Code):is(em,i,.rt-Em)",
+    "replace": "pre:is(em,i,.rt-Em)",
+    "intent": "Restore native Em asChild code losing explicit italic to inline code inheritance.",
+    "author": "Expanded native-root oracle,2026-11-23"
+  },
+  {
+    "id": "native-block-merged-italic-lost",
+    "source": "src/typography/code-styles.ts",
+    "find": ":is(pre,code,kbd,samp,.rt-Code):is(em,i,.rt-Em)",
+    "replace": ":is(code,kbd,samp,.rt-Code):is(em,i,.rt-Em)",
+    "intent": "Restore explicit italic merged onto pre being lost, while inline emphasis stays correct.",
+    "author": "Independent native root review,2026-11-23"
+  },
+  {
+    "id": "native-inline-inverse-role-unsubstituted",
+    "source": "src/typography/code-styles.ts",
+    "find": "${code} :where(strong,b,em,i,.rt-Strong,.rt-Em,.rt-Text,.rt-Heading,.MuiTypography-root)",
+    "replace": "${code} :where(strong,b,em,i,.rt-Strong,.rt-Em)",
+    "intent": "Restore native Text/Heading inside inline code bypassing substitution.",
+    "author": "Independent integration review,2026-11-23"
+  },
+  {
+    "id": "foreign-code-ancestor-suppresses-source",
+    "source": "src/typography/font-normalization.ts",
+    "find": "const codeOwner = `${scope} :is(pre,code,kbd,samp,.rt-Code)`",
+    "replace": "const codeOwner = `:is(pre,code,kbd,samp,.rt-Code)`",
+    "intent": "Restore body normalizer seeing code ancestors outside its active marked scope.",
+    "author": "Independent history review,2026-11-23"
+  },
+  {
+    "id": "inline-native-reset-overrides-block",
+    "source": "src/typography/code-styles.ts",
+    "find": "${code} :where(strong,b,em,i,.rt-Strong,.rt-Em,.rt-Text,.rt-Heading,.MuiTypography-root)",
+    "replace": "${code} :is(strong,b,em,i,.rt-Strong,.rt-Em,.rt-Text,.rt-Heading,.MuiTypography-root)",
+    "intent": "Over-specific inline native-role reset overrides independent pre block physical size.",
+    "author": "Neighbor law feedback,2026-11-23"
+  },
+  {
+    "id": "native-mui-inverse-role-unsubstituted",
+    "source": "src/typography/code-styles.ts",
+    "find": "${code} :where(strong,b,em,i,.rt-Strong,.rt-Em,.rt-Text,.rt-Heading,.MuiTypography-root)",
+    "replace": "${code} :where(strong,b,em,i,.rt-Strong,.rt-Em,.rt-Text,.rt-Heading)",
+    "intent": "Restore missing shared code substitution for native MUI Typography inside code/kbd/samp.",
+    "author": "Independent MUI inverse-wrapper review,2026-11-23"
+  }
+]

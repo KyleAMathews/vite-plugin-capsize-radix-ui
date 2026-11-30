@@ -1,0 +1,8 @@
+{
+  "id": "mui-gutter-physical-em",
+  "source": "src/typography/mui.ts",
+  "find": "? `calc(var(--type-reference-size) * 0.35)`",
+  "replace": "? `0.35em`",
+  "intent": "Restore physical-em gutterBottom so normalized font swaps change native reference spacing.",
+  "author": "Codex, retained production defect, 2026-11-24"
+}

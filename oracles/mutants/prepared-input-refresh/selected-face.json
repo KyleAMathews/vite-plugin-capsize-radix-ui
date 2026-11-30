@@ -1,0 +1,8 @@
+{
+  "id": "prepared-input-drop-selected-completion",
+  "source": "src/typography/native-inputs.ts",
+  "find": "void face.loaded.then(fontSettled, fontSettled)",
+  "replace": "void face.loaded",
+  "intent": "Wait for document completion by losing the selected face callback; an unrelated held face must expose stale alignment.",
+  "author": "self-generated from existing lifecycle law and original-defect investigation"
+}

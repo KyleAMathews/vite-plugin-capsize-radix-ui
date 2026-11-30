@@ -1,0 +1,26 @@
+[
+  {
+    "id": "demo-explicit-face",
+    "source": "demo/headless-components.tsx",
+    "find": "    ...(typeof p.weight === `string`\n      ? {\n          \"--type-font-is-bold\": `0`,\n          \"--type-font-normal-ratio\": `var(--type-font-${p.weight}-ratio)`,\n          \"--type-font-italic-ratio\": `var(--type-font-${p.weight}-italic-ratio)`,\n        }\n      : {}),\n",
+    "replace": "    /* explicit weight leaves default source ratio */\n",
+    "intent": "Original review defect: explicit weight retains default face ratio.",
+    "author": "Review witness,2026-11-23"
+  },
+  {
+    "id": "demo-double-label",
+    "source": "demo/headless-components.tsx",
+    "find": "  const label = React.Children.map(p.children, (child) =>\n    typeof child === `string` || typeof child === `number` ? (\n      <span {...packet.labelProps}>{child}</span>\n    ) : (\n      child\n    )\n  )\n",
+    "replace": "  const label = <span {...packet.labelProps}>{p.children}</span>\n",
+    "intent": "Original review defect: wrap all native children in another protected block.",
+    "author": "Review witness,2026-11-23"
+  },
+  {
+    "id": "demo-unregistered-palette",
+    "source": "demo/tailwind-preview.ts",
+    "find": "@theme {\n  --color-primary: #a84d34;\n  --color-primary-foreground: #fff;\n  --color-foreground: #282b29;\n  --color-background: #fffefa;\n  --color-muted: #f1f1eb;\n  --color-muted-foreground: #646d5c;\n  --color-secondary: #f1f1eb;\n  --color-secondary-foreground: #454b40;\n  --color-accent: #f1f1eb;\n  --color-accent-foreground: #454b40;\n  --color-input: #7b8472;\n  --color-border: #deded5;\n  --color-ring: #a84d34;\n  --color-destructive: #aa3131;\n}",
+    "replace": "/* semantic palette is not registered */\n",
+    "intent": "Original review defect: compile without semantic palette names.",
+    "author": "Review witness,2026-11-23"
+  }
+]

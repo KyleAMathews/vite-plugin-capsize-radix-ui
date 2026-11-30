@@ -1,0 +1,8 @@
+{
+  "id": "build-primary-masked",
+  "source": "oracles/demo-app-source.ts",
+  "find": "    try {\n      await fs.rm(out, { recursive: true, force: true })\n    } catch (cleanup) {\n      throw new AggregateError(\n        [error, cleanup],\n        `App build and cleanup failed`,\n        { cause: error }\n      )\n    }",
+  "replace": "    await fs.rm(out, {recursive:true,force:true})",
+  "intent": "Restore rm masking of original build/module failure.",
+  "author": "/root"
+}

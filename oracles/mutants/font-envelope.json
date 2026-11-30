@@ -1,0 +1,74 @@
+[
+  {
+    "id": "envelope-unit-normalization",
+    "source": "src/typography/font-envelope.ts",
+    "find": "bounds.above / capHeight",
+    "replace": "bounds.above",
+    "intent": "Keep source design units instead of normalized capital units.",
+    "author": "Codex; self-generated after oracle design"
+  },
+  {
+    "id": "envelope-no-descent",
+    "source": "src/typography/font-envelope.ts",
+    "find": "bounds.below / capHeight",
+    "replace": "0",
+    "intent": "Discard descenders.",
+    "author": "Codex; self-generated after oracle design"
+  },
+  {
+    "id": "envelope-source-identity",
+    "source": "src/typography/font-envelope.ts",
+    "find": "    identity,\n    above,",
+    "replace": "    identity: `other-resource`,\n    above,",
+    "intent": "Relabel an envelope as a different resource.",
+    "author": "Codex; self-generated after oracle design"
+  },
+  {
+    "id": "envelope-scope-inflation",
+    "source": "src/typography/font-envelope.ts",
+    "find": "samples: [...samples]",
+    "replace": "samples: []",
+    "intent": "Lose sample scope while retaining successful status.",
+    "author": "Codex; self-generated after oracle design"
+  },
+  {
+    "id": "envelope-missing-sequences",
+    "source": "src/typography/font-envelope.ts",
+    "find": "missing.push(text)",
+    "replace": "missing.push(``)",
+    "intent": "Hide the sequence that failed measurement.",
+    "author": "Codex; self-generated after oracle design"
+  },
+  {
+    "id": "envelope-empty-certification",
+    "source": "src/typography/font-envelope.ts",
+    "find": "samples.length > 0 && missing.length === 0",
+    "replace": "missing.length === 0",
+    "intent": "Certify an empty request.",
+    "author": "Codex; self-generated after oracle design"
+  },
+  {
+    "id": "envelope-partial-certification",
+    "source": "src/typography/font-envelope.ts",
+    "find": "samples.length > 0 && missing.length === 0",
+    "replace": "samples.length > 0",
+    "intent": "Certify a request with missing evidence.",
+    "author": "Codex; self-generated after oracle design"
+  },
+  {
+    "id": "envelope-only-first-sample",
+    "source": "src/typography/font-envelope.ts",
+    "find": "for (const text of samples)",
+    "replace": "for (const text of samples.slice(0, 1))",
+    "intent": "Omit later glyph and sequence extrema.",
+    "author": "Codex; self-generated after oracle design"
+  },
+  {
+    "id": "envelope-absolute-signed-ink",
+    "source": "src/typography/font-envelope.ts",
+    "find": "Math.max(above, bounds.above / capHeight)",
+    "replace": "Math.max(above, Math.abs(bounds.above) / capHeight)",
+    "intent": "Treat negative above-baseline extent as extra ink above.",
+    "author": "Codex; self-generated after oracle design"
+  }
+]

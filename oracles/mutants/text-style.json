@@ -1,0 +1,74 @@
+[
+  {
+    "id": "literal-cap-size",
+    "source": "src/typography/text-style.ts",
+    "find": "const referenceRatio = inter.capHeight / inter.unitsPerEm",
+    "replace": "const referenceRatio = 1",
+    "intent": "Treat a familiar 16px input as 16px of capital height.",
+    "author": "Codex; self-generated after reading the oracles"
+  },
+  {
+    "id": "double-adjust-font-size",
+    "source": "src/typography/text-style.ts",
+    "find": "\"font-size\": `${fontSize}px`",
+    "replace": "\"font-size\": `${fontSize / referenceRatio}px`",
+    "intent": "Apply normalization twice by expanding the conventional CSS size.",
+    "author": "Codex; self-generated after reading the oracles"
+  },
+  {
+    "id": "cap-based-leading",
+    "source": "src/typography/text-style.ts",
+    "find": "\"line-height\": `${fontSize * lineHeight}px`",
+    "replace": "\"line-height\": `${cap * lineHeight}px`",
+    "intent": "Compute advance from internal capital height instead of the public reference size.",
+    "author": "Codex; self-generated after reading the oracles"
+  },
+  {
+    "id": "profile-increases-leading",
+    "source": "src/typography/text-style.ts",
+    "find": "\"line-height\": `${fontSize * lineHeight}px`",
+    "replace": "\"line-height\": `${Math.max(fontSize * lineHeight, (profile.above + profile.below) * cap)}px`",
+    "intent": "Let profile bounds silently enlarge user-selected baseline spacing.",
+    "author": "Codex; self-generated after reading the oracles"
+  },
+  {
+    "id": "above-profile-ignored",
+    "source": "src/typography/text-style.ts",
+    "find": "profile.above * cap + profile.bleed",
+    "replace": "cap + profile.bleed",
+    "intent": "Ignore the space needed for ascenders and accents above cap height.",
+    "author": "Codex; self-generated after reading the oracles"
+  },
+  {
+    "id": "top-bleed-lost",
+    "source": "src/typography/text-style.ts",
+    "find": "profile.above * cap + profile.bleed",
+    "replace": "profile.above * cap",
+    "intent": "Forget raster protection above the first line.",
+    "author": "Codex; self-generated after reading the oracles"
+  },
+  {
+    "id": "bottom-bleed-lost",
+    "source": "src/typography/text-style.ts",
+    "find": "profile.below * cap + profile.bleed",
+    "replace": "profile.below * cap",
+    "intent": "Forget raster protection below the last line.",
+    "author": "Codex; self-generated after reading the oracles"
+  },
+  {
+    "id": "descender-space-lost",
+    "source": "src/typography/text-style.ts",
+    "find": "profile.below * cap + profile.bleed",
+    "replace": "0",
+    "intent": "Restore the original cap-to-baseline clipping failure by omitting descender reserves.",
+    "author": "Codex; self-generated after reading the oracles"
+  },
+  {
+    "id": "wrong-trim-edge",
+    "source": "src/typography/text-style.ts",
+    "find": "trim-both cap alphabetic",
+    "replace": "trim-both cap text",
+    "intent": "Trim to the font's text bottom instead of the alphabetic baseline.",
+    "author": "Codex; self-generated after reading the oracles"
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "shadcn-native-sm-ratio",
+    "source": "src/typography/shadcn.ts",
+    "find": "sm: 0.875",
+    "replace": "sm: 1",
+    "intent": "Lose Tailwind native sm relationship.",
+    "author": "Self-generated semantic fault design,2026-11-22"
+  },
+  {
+    "id": "shadcn-density",
+    "source": "src/typography/shadcn.ts",
+    "find": "* density) / 4",
+    "replace": "* 1) / 4",
+    "intent": "Lose authored spacing density.",
+    "author": "Self-generated semantic fault design,2026-11-22"
+  },
+  {
+    "id": "shadcn-native-reference-requests",
+    "source": "src/typography/shadcn.ts",
+    "find": "...requests\n        .filter(",
+    "replace": "...requests.slice(0, 0)\n        .filter(",
+    "intent": "Drop extra native normal line-height requests beyond semantic scale.",
+    "author": "Self-generated semantic fault design,2026-11-22"
+  },
+  {
+    "id": "shadcn-heading-source",
+    "source": "src/typography/shadcn.ts",
+    "find": "...typography.fontStyle(true)",
+    "replace": "...typography.fontStyle(false)",
+    "intent": "Use body normalization for native dialog heading.",
+    "author": "Self-generated semantic fault design,2026-11-22"
+  },
+  {
+    "id": "shadcn-heading-weight",
+    "source": "src/typography/shadcn.ts",
+    "find": "String(typography.options.headerWeight)",
+    "replace": "String(typography.options.bodyWeight)",
+    "intent": "Use body weight for heading role.",
+    "author": "Self-generated semantic fault design,2026-11-22"
+  },
+  {
+    "id": "shadcn-label-props",
+    "source": "src/typography/shadcn.ts",
+    "find": "labelProps: core.labelProps",
+    "replace": "labelProps: {className: `lost-label`}",
+    "intent": "Disconnect protected button label placement.",
+    "author": "Self-generated semantic fault design,2026-11-22"
+  },
+  {
+    "id": "shadcn-input-certified",
+    "source": "src/typography/shadcn.ts",
+    "find": "status: `unverified` as const,\n      reason:",
+    "replace": "status: `ready` as const,\n      reason:",
+    "intent": "Falsely certify decorated native editor geometry.",
+    "author": "Self-generated semantic fault design,2026-11-22"
+  },
+  {
+    "id": "shadcn-native-scope",
+    "source": "src/typography/shadcn.ts",
+    "find": "to ([data-typography-scope])",
+    "replace": "to (.unreachable-scope-boundary)",
+    "intent": "Allow outer native role rules into nested scopes.",
+    "author": "Self-generated semantic fault design,2026-11-22"
+  },
+  {
+    "id": "shadcn-input-weight",
+    "source": "src/typography/shadcn.ts",
+    "find": ":scope :where(input[data-slot=\"input\"]) {",
+    "replace": ":scope :where(input[data-slot=\"input\"]) {\n  font-weight: 400;",
+    "intent": "Replace native inherited input weight with400.",
+    "author": "Original review defect,2026-11-22"
+  },
+  {
+    "id": "shadcn-heading-color",
+    "source": "src/typography/shadcn.ts",
+    "find": "color: typography.options.headerColor,",
+    "replace": "color: typography.options.bodyColor,",
+    "intent": "Lose authored heading color.",
+    "author": "Original review defect,2026-11-22"
+  },
+  {
+    "id": "shadcn-portal-props",
+    "source": "src/typography/shadcn.ts",
+    "find": "portalProps: core.portalProps,",
+    "replace": "portalProps: {className:core.portalProps.className},",
+    "intent": "Lose marked portal boundary inside ancestor prose.",
+    "author": "Review premise distinction,2026-11-22"
+  }
+]

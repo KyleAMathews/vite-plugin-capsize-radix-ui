@@ -1,0 +1,8 @@
+{
+  "id": "context-font-evidence-lost",
+  "source": "src/typography/typography.ts",
+  "find": "      fonts: this.fonts,",
+  "replace": "      fonts: [],",
+  "intent": "Drop exact font evidence when selecting a named context.",
+  "author": "Codex self-generated from adopted laws and independent review findings"
+}

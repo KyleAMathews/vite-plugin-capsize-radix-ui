@@ -1,0 +1,7 @@
+{
+  "extends": "../demo/tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "include": ["devtools-state*.ts", "../src/devtools", "../src/typography"]
+}

@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-21",
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "uncommitted working snapshot",
+  "pin": "6d05f05",
+  "sourceHashes": {
+    "src/typography/text-style.ts": "3eb3a8dd38cf2d5d53b15016cd58264b20b72604796e170e23ff5f97c0834e37",
+    "src/typography/theme-measures.ts": "cba1408cf123de4dc008952496a085a348d45ee3edf875b9e1df2147fa8caf08",
+    "oracles/browser-driver.ts": "e990e8489a58ae0e22154fdf74086fd6dc98f6b744ebb432fc5db6bd693aa239",
+    "oracles/geometry.oracle.test.ts": "245cccc3b2dba06e9cea327250eadf8976a89f0859c8fed53cb91b11322b6cf0",
+    "prototype/profiles.js": "4ba8c484249382fe99d483fb3409ce4a6c4e17472324c040cadb8bad5eed0637",
+    "prototype/profiles.html": "54ec8e9bf6c0e3d690d914f7f571712fac72bc0a4884728735429fad8af0bbdf",
+    "prototype/profiles.css": "8b0c38cfed244c5583fc92f89f17b9d89761da32fb208170566247fe47ff93f2",
+    "prototype/test-profiles.cjs": "83e441b8d4d3e9cf6493d1a84c771897d3c2ead1416ff6eb466859c1a1ed7974",
+    "oracles/inter-reference-design.md": "3d5f7103c6670ca38deab313b32c3832adc5f2ef04312407c7a1bf25d5206ed0"
+  },
+  "fixtureHash": "58f113496ac0a61f9d55194ffa1f440a396fdcc21a1c293f06d2747130f7f6a3",
+  "browserAuditHash": "eab92e3ba491b26e034f6b3363f9b1a91cccbb0a109fa57b649011182b0e1623",
+  "inAppProbeHash": "04c85936d83bcd113ccdcf427326b79c83ff227ab714d805dc863176dfd5df2d",
+  "oracleRun": {
+    "id": "4b27e8ac702d",
+    "inputs": "1 source files, 7 oracle files, 1 ordinary test files, 69 authored mutants, seed (none), pool threads"
+  },
+  "oracleChecks": 3488,
+  "ordinaryTests": 9,
+  "mutants": {
+    "rejected": 76,
+    "total": 76,
+    "gaps": 0
+  },
+  "geometryRows": 624,
+  "maximumDeltaPx": {
+    "normalResolver": 0,
+    "capitalScale": 0.015625,
+    "explicitLineHeight": 0.015625,
+    "normalLineHeight": 0
+  },
+  "pixelBatches": 28,
+  "missingPixels": 0,
+  "changedPixels": 0,
+  "inAppObservations": {
+    "normalInterAt32": 38.5,
+    "priorDemoAt32": 46.4,
+    "current36Normal": {
+      "Inter": 43.5,
+      "Playfair Display": 43.5,
+      "Raleway": 43.5
+    },
+    "custom36At1_07": {
+      "Inter": 38.515625,
+      "Playfair Display": 38.5234375,
+      "Raleway": 38.5234375
+    }
+  },
+  "designGrammar": "No trigger: existing laws/model/domain/budget unchanged; a new independent receiving control, zero gaps.",
+  "requirements": {
+    "ORC-001": "Existing adopted Inter reference-scale and authored line-height laws reused; no law/default change to the numeric engine.",
+    "ORC-002": "Native Inter browser geometry is an independent control in addition to the unchanged metric/size model.",
+    "ORC-003": "Geometry opening prose and adjacent driver explain the added control. Separate design record explains the demo-only default change.",
+    "ORC-004": "Existing grammar, fixed histories, seeds and run budgets unchanged. No legal histories removed.",
+    "ORC-005": "Real createTextStyle output still renders; raw Inter control has independent requested size/style/line height and no normalized declarations.",
+    "ORC-006": "Existing bound calibrations pass; 76/76 generated/authored mutants rejected through law assertions, zero gap/crash/timeout kills.",
+    "ORC-007": "Unchanged fixed seed and unseeded campaign configuration. Test-name-controlled randomness is not claimed as fresh per-capture entropy.",
+    "ORC-008": "Not applicable: no stateful model change.",
+    "ORC-009": "Existing geometry vocabulary retained. native is an ordinary Inter receiving control, not a second engine implementation.",
+    "ORC-010": "Raw control is owned by the same disposable root; existing cleanup and primary-error preservation remain in force.",
+    "ORC-011": "Untouched Inter is a second formulation; the standalone audit additionally uses half the height of two plain Inter lines without markers or helper code.",
+    "ORC-012": "This versioned record ties exact source/fixture hashes, run and comparison results to the base commit; earlier records keep their original snapshots.",
+    "ORC-013": "Same size/style/explicit leading as Inter, including tight/fractional histories; direct comparison is additional enforcement of existing reference boundaries.",
+    "ORC-014": "Loaded real Inter WOFF2 supplies raw geometry. Native normal values measured in both Chrome and the actual in-app browser differ by renderer and are not conflated.",
+    "ORC-015": "Declared states and constructed witnesses unchanged; reach remains enforced in both campaigns.",
+    "ORC-016": "No ordinary unit tests added to the oracle file; standalone browser regression remains separate from mutation-kill claims."
+  },
+  "limits": [
+    "The numeric engine and typography.js measure defaults remain unchanged; browser-default resolution is currently in the demo adapter.",
+    "Browser normal line height is measured from Inter per renderer and size; no universal numeric ratio is claimed.",
+    "Capital height and line spacing match, not glyph widths, lowercase x-height, contours or wrapping.",
+    "The explicit numeric control source is Inter at the requested style; raw normal in the demo uses regular Inter as its shared reference.",
+    "Chrome automated audit covers sizes16/48, DPR1/2 and all four styles; in-app probe covers sizes16/32/34/36/48 and normal/1.07/1.17/1.3/1.45.",
+    "Exterior profile padding intentionally changes block bounds; it does not change line spacing."
+  ]
+}

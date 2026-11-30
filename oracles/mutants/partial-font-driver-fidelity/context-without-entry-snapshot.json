@@ -1,0 +1,8 @@
+{
+  "id": "context-without-entry-snapshot",
+  "source": "oracles/partial-font-refresh-driver.ts",
+  "find": "context: structuredClone(context ?? null),",
+  "replace": "context: context ?? null,",
+  "intent": "Retain a mutable runtime context that can change during an await.",
+  "author": "/root"
+}

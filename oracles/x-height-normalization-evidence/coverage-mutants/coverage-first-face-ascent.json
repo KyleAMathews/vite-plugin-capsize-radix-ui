@@ -1,0 +1,8 @@
+{
+  "source": "src/typography/font-coverage.ts",
+  "author": "Codex coverage-profile reviewer; self-generated from reviewed semantic findings",
+  "id": "coverage-first-face-ascent",
+  "find": "Math.max(0, ...measured.map((face) => face.above))",
+  "replace": "measured[0]?.above ?? 0",
+  "intent": "Ignore a taller ascent from a later font style."
+}

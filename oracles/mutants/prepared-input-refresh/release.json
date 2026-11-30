@@ -1,0 +1,8 @@
+{
+  "id": "prepared-input-omit-disposal-release",
+  "source": "src/typography/native-inputs.ts",
+  "find": "for (const input of owner.inputs) releaseInput(input)\n    owner.inputs.clear()",
+  "replace": "owner.inputs.clear()",
+  "intent": "Drop removal of observer-owned corrections when stopping; immediate disposal must expose the retained offset.",
+  "author": "self-generated from the adopted removal-of-correction law"
+}

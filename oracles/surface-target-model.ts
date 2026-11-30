@@ -1,0 +1,94 @@
+import { model, type History } from "./surface-input-model"
+const steps = [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2]
+const ancestorColor = `rgb(9, 83, 137)`
+const generics = new Set([
+  `serif`,
+  `sans-serif`,
+  `monospace`,
+  `cursive`,
+  `fantasy`,
+  `system-ui`,
+  `ui-serif`,
+  `ui-sans-serif`,
+  `ui-monospace`,
+  `ui-rounded`,
+  `emoji`,
+  `math`,
+  `fangsong`,
+])
+const stack = (names: readonly string[]) =>
+  names
+    .map((n) => (generics.has(n.toLowerCase()) ? n : JSON.stringify(n)))
+    .join(`, `)
+const weight = (n: number | string) =>
+  n === `normal` ? 400 : n === `bold` ? 700 : Number(n)
+export function plan(h: History) {
+  const m = model(h),
+    bodyColor = m.o.bodyColor === `inherit` ? ancestorColor : m.o.bodyColor,
+    headingColor = m.o.headerColor === `inherit` ? bodyColor : m.o.headerColor
+  const role = (
+    id: string,
+    kind: string,
+    context: string,
+    heading: boolean,
+    step: number,
+    nativeSize?: number
+  ) => ({
+    id,
+    kind,
+    context,
+    heading,
+    step,
+    nativeSize,
+    size: m.size(step),
+    line: heading ? m.heading(step) : m.body(step),
+    family: stack(heading ? m.o.headerFontFamily : m.o.bodyFontFamily),
+    families: heading ? m.o.headerFontFamily : m.o.bodyFontFamily,
+    weight: weight(heading ? m.o.headerWeight : m.o.bodyWeight),
+    color: heading ? headingColor : bodyColor,
+  })
+  const targets = [role(`plain`, `plain`, `root`, false, 0)]
+  for (const context of [`flow`, `prose`]) {
+    targets.push(
+      role(context + `-body`, `bare-body`, context, false, 0),
+      role(context + `-h6`, `bare-h6`, context, true, -0.25)
+    )
+    if (m.adapter === `radix`)
+      for (let n = 1; n <= 9; n++)
+        targets.push(
+          role(
+            context + `-native-body-` + n,
+            `native-body`,
+            context,
+            false,
+            steps[n - 1],
+            n
+          ),
+          role(
+            context + `-native-heading-` + n,
+            `native-heading`,
+            context,
+            true,
+            steps[n - 1],
+            n
+          )
+        )
+  }
+  targets.push({
+    id: `outside`,
+    kind: `outside`,
+    context: `outside`,
+    heading: false,
+    step: 0,
+    nativeSize: undefined,
+    size: 27,
+    line: 27 * 2.3,
+    family: `monospace`,
+    families: [`monospace`],
+    weight: 400,
+    color: ancestorColor,
+  })
+  return { scope: m.scope, adapter: m.adapter, targets }
+}
+
+export { generics, ancestorColor }

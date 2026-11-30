@@ -1,0 +1,8 @@
+{
+  "id": "semantic-block-wraps-at-spaces",
+  "source": "src/typography/code-styles.ts",
+  "find": "  return rules\n",
+  "replace": "  rules[`${scope} pre:not(.rt-Text,.rt-Code,.MuiTypography-root)`] = { \"white-space\": `pre-wrap` }\n  return rules\n",
+  "intent": "Break the approved no-soft-wrap law only on semantic pre, where long unbroken words concealed the difference.",
+  "author": "Codex self-generated from adopted laws and independent review findings"
+}

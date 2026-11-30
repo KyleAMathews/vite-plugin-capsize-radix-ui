@@ -1,0 +1,10 @@
+[
+  {
+    "id": "composition-managed-read-wrong-root",
+    "source": "oracles/composition-browser-driver.ts",
+    "find": "document.querySelector(`#managed article`)",
+    "replace": "document.getElementById(`control`)",
+    "intent": "Return complete ordinary control geometry in place of managed profile-protected geometry.",
+    "author": "Codex; independent receiving review plan and adopted reference/protection laws,2026-11-23"
+  }
+]

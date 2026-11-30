@@ -1,0 +1,26 @@
+[
+  {
+    "id": "drop-responsive-font-family",
+    "source": "src/typography/mui-role-invariants.ts",
+    "find": "invariant.has(key) &&\n          Object.prototype.hasOwnProperty.call(witness, key) &&\n          witness[key] === value",
+    "replace": "(key === `fontFamily` && Object.prototype.hasOwnProperty.call(witness, key)) ||\n          (invariant.has(key) &&\n          Object.prototype.hasOwnProperty.call(witness, key) &&\n          witness[key] === value)",
+    "intent": "Wrongly treat changing native source family as invariant; the queried role keeps an earlier font",
+    "author": "self-generated from native responsive source-boundary design and independent review"
+  },
+  {
+    "id": "drop-responsive-face-correction",
+    "source": "src/typography/mui-role-invariants.ts",
+    "find": "invariant.has(key) &&\n          Object.prototype.hasOwnProperty.call(witness, key) &&\n          witness[key] === value",
+    "replace": "(key === `--type-font-normal-ratio` && Object.prototype.hasOwnProperty.call(witness, key)) ||\n          (invariant.has(key) &&\n          Object.prototype.hasOwnProperty.call(witness, key) &&\n          witness[key] === value)",
+    "intent": "Wrongly omit changing source-face correction; font identity changes but glyph scale retains the earlier face",
+    "author": "self-generated from native responsive source-boundary design and independent review"
+  },
+  {
+    "id": "drop-responsive-line-height",
+    "source": "src/typography/mui-role-invariants.ts",
+    "find": "invariant.has(key) &&\n          Object.prototype.hasOwnProperty.call(witness, key) &&\n          witness[key] === value",
+    "replace": "(key === `lineHeight` && Object.prototype.hasOwnProperty.call(witness, key)) ||\n          (invariant.has(key) &&\n          Object.prototype.hasOwnProperty.call(witness, key) &&\n          witness[key] === value)",
+    "intent": "Wrongly treat authored line height as invariant across reference size changes",
+    "author": "self-generated from native responsive source-boundary design and independent review"
+  }
+]

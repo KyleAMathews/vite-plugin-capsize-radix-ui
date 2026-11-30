@@ -1,0 +1,4 @@
+{
+  "extends": "../tsconfig.json",
+  "include": ["static-font-asset*.ts", "../src/typography/static-font-asset.ts"]
+}

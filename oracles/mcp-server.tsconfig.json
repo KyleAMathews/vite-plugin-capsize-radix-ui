@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "moduleResolution": "Bundler",
+    "module": "ESNext"
+  },
+  "include": [
+    "mcp-server*.ts",
+    "mcp-schema*.ts",
+    "mcp-source-schema*.ts",
+    "../mcp/src",
+    "../src/typography"
+  ]
+}

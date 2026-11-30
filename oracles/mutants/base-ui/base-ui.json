@@ -1,0 +1,58 @@
+[
+  {
+    "id": "base-ui-visible-normalization",
+    "source": "src/typography/base-ui.ts",
+    "find": "font-size-adjust: inherit;",
+    "replace": "font-size-adjust: none;",
+    "intent": "Lose actual apparent size while preserving nominal font-size.",
+    "author": "Independent review and authored semantic faults,2026-11-22"
+  },
+  {
+    "id": "base-ui-frame-alignment",
+    "source": "src/typography/base-ui.ts",
+    "find": "align-items: center;",
+    "replace": "align-items: start;",
+    "intent": "Lose native editor centering.",
+    "author": "Independent review and authored semantic faults,2026-11-22"
+  },
+  {
+    "id": "base-ui-scope-boundary",
+    "source": "src/typography/base-ui.ts",
+    "find": "to ([data-typography-scope])",
+    "replace": "to (.unreachable-scope-boundary)",
+    "intent": "Allow outer prose to cross a nested scope.",
+    "author": "Independent review and authored semantic faults,2026-11-22"
+  },
+  {
+    "id": "base-ui-missing-sizes",
+    "source": "src/typography/base-ui.ts",
+    "find": "missingSizes: typography.referenceStatus.missingSizes",
+    "replace": "missingSizes: typography.referenceStatus.missingSizes.map(() => 999)",
+    "intent": "Hide the actual unresolved reference requests.",
+    "author": "Independent review and authored semantic faults,2026-11-22"
+  },
+  {
+    "id": "base-ui-control-color",
+    "source": "src/typography/base-ui.ts",
+    "find": "  color: inherit;",
+    "replace": "  color: red;",
+    "intent": "Lose authored control color.",
+    "author": "Independent review and authored semantic faults,2026-11-22"
+  },
+  {
+    "id": "base-ui-input-props",
+    "source": "src/typography/base-ui.ts",
+    "find": "type-control type-control-input",
+    "replace": "type-control",
+    "intent": "Disconnect the native editor geometry.",
+    "author": "Independent review and authored semantic faults,2026-11-22"
+  },
+  {
+    "id": "base-ui-label-props",
+    "source": "src/typography/base-ui.ts",
+    "find": "className: `type-control-label`",
+    "replace": "className: `lost-label`",
+    "intent": "Disconnect protected label geometry.",
+    "author": "Independent review and authored semantic faults,2026-11-22"
+  }
+]

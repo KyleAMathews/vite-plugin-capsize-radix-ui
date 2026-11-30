@@ -1,0 +1,5 @@
+{
+  "extends": "../demo/tsconfig.json",
+  "compilerOptions": { "lib": ["ES2022", "DOM", "DOM.Iterable"] },
+  "include": ["integration-focus*.ts", "demo-editor-stage.ts"]
+}

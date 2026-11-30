@@ -1,0 +1,4 @@
+{
+  "extends": "./integration.tsconfig.json",
+  "include": ["code-*.ts", "code-fixture.tsx", "../src/typography"]
+}

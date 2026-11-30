@@ -1,0 +1,8 @@
+{
+  "id": "document-failure-hidden",
+  "source": "oracles/demo-app-source.ts",
+  "find": "[`document`, `script`, `stylesheet`].includes(failed.type)",
+  "replace": "[`script`, `stylesheet`].includes(failed.type)",
+  "intent": "Retain a raw document failure without failing demanded resource acquisition.",
+  "author": "/root"
+}

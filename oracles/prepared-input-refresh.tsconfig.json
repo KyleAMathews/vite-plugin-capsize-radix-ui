@@ -1,0 +1,4 @@
+{
+  "extends": "./partial-font-refresh.tsconfig.json",
+  "include": ["prepared-input-refresh*.ts", "partial-font-*.ts"]
+}

@@ -1,0 +1,223 @@
+{
+  "checked": "2026-11-22T22:39:57.557Z",
+  "count": 12,
+  "rows": [
+    {
+      "integration": "radix",
+      "id": "workday",
+      "body": "Inter",
+      "heading": "Inter",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "radix",
+      "id": "field-notes",
+      "body": "Work Sans",
+      "heading": "Fraunces",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "radix",
+      "id": "press-room",
+      "body": "Source Sans 3",
+      "heading": "Playfair Display",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "radix",
+      "id": "studio",
+      "body": "Instrument Sans",
+      "heading": "Instrument Serif",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "radix",
+      "id": "reading-room",
+      "body": "Lato",
+      "heading": "Newsreader",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "radix",
+      "id": "blueprint",
+      "body": "Atkinson Hyperlegible",
+      "heading": "Space Grotesk",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "radix",
+      "id": "twin-peaks",
+      "body": "Crimson Text",
+      "heading": "Rosario",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "radix",
+      "id": "grand-view",
+      "body": "Arvo",
+      "heading": "Montserrat",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "radix",
+      "id": "parnassus",
+      "body": "Merriweather",
+      "heading": "Merriweather Sans",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "radix",
+      "id": "de-young",
+      "body": "Alegreya",
+      "heading": "Alegreya Sans",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "radix",
+      "id": "elk-glen",
+      "body": "PT Sans",
+      "heading": "Oswald",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "radix",
+      "id": "lawton",
+      "body": "Libre Baskerville",
+      "heading": "Raleway",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "mui",
+      "id": "workday",
+      "body": "Inter",
+      "heading": "Inter",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "mui",
+      "id": "field-notes",
+      "body": "Work Sans",
+      "heading": "Fraunces",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "mui",
+      "id": "press-room",
+      "body": "Source Sans 3",
+      "heading": "Playfair Display",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "mui",
+      "id": "studio",
+      "body": "Instrument Sans",
+      "heading": "Instrument Serif",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "mui",
+      "id": "reading-room",
+      "body": "Lato",
+      "heading": "Newsreader",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "mui",
+      "id": "blueprint",
+      "body": "Atkinson Hyperlegible",
+      "heading": "Space Grotesk",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "mui",
+      "id": "twin-peaks",
+      "body": "Crimson Text",
+      "heading": "Rosario",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "mui",
+      "id": "grand-view",
+      "body": "Arvo",
+      "heading": "Montserrat",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "mui",
+      "id": "parnassus",
+      "body": "Merriweather",
+      "heading": "Merriweather Sans",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "mui",
+      "id": "de-young",
+      "body": "Alegreya",
+      "heading": "Alegreya Sans",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "mui",
+      "id": "elk-glen",
+      "body": "PT Sans",
+      "heading": "Oswald",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    },
+    {
+      "integration": "mui",
+      "id": "lawton",
+      "body": "Libre Baskerville",
+      "heading": "Raleway",
+      "bodyLoaded": true,
+      "headingLoaded": true,
+      "reference": "ready"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "preview-only-size-title",
+    "source": "src/typography/project-inspection.ts",
+    "find": "proposed: inspectTypographyProject({ ...project, config: proposed }),",
+    "replace": "proposed: inspectTypographyProject({ ...project, config: { ...project.config, baseFontSize: proposed.baseFontSize, title: proposed.title } }),",
+    "intent": "Apply only the proposed size and title, incorrectly retaining old font, leading, profile, coverage and contexts despite a complete replacement proposal.",
+    "author": "Independent oracle review, 2026-11-23"
+  }
+]

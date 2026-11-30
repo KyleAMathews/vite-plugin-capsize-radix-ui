@@ -1,0 +1,8 @@
+{
+  "id": "emphasis-reduction-transfer-lost",
+  "source": "src/typography/code-styles.ts",
+  "find": "      \"font-size-adjust\": `none`,\n      ...codeSubRatios(),",
+  "replace": "      \"font-size-adjust\": `none`,",
+  "intent": "Restore C12: emphasis changes code em without recomputing subsequent reduction ratios.",
+  "author": "Codex self-generated from adopted laws and independent review findings"
+}

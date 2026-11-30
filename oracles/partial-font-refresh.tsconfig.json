@@ -1,0 +1,8 @@
+{
+  "extends": "../demo/tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext"
+  },
+  "include": ["partial-font-*.ts"]
+}

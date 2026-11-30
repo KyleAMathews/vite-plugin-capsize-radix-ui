@@ -1,0 +1,1 @@
+{"extends":"../tsconfig.json","compilerOptions":{"module":"ESNext"},"include":["native-input-family.oracle.test.ts","ink-transport.oracle.test.ts"]}

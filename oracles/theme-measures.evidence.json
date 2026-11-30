@@ -1,0 +1,2536 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/Denver",
+  "scope": "Approved numeric theme laws and their receiving theme-to-CSS/browser composition; combined with existing geometry/profile oracles.",
+  "revision": {
+    "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+    "state": "Uncommitted working snapshot, identified by exact hashes; no new commit or PR.",
+    "sha256": {
+      "src/typography/text-style.ts": "3eb3a8dd38cf2d5d53b15016cd58264b20b72604796e170e23ff5f97c0834e37",
+      "src/typography/vertical-profile.ts": "c28bf368079be2012e25d8f88454b8c013ff37981d3b21d0ccbce3d6b90f6548",
+      "src/typography/theme-measures.ts": "cba1408cf123de4dc008952496a085a348d45ee3edf875b9e1df2147fa8caf08",
+      "src/typography/theme-style.ts": "25ac2460d721588e4a74f2100406c158f6a93c13a9da1c32267dd756ee55a599",
+      "oracles/geometry.oracle.test.ts": "198b22c50a34bd211e22de0c4e919aa8b0d0a3d33ea1d26b92b66568ef875b2e",
+      "oracles/profile.oracle.test.ts": "1fe00ea51c3887d7f2b443de3648bf5b45acb97d182a0400b1094f400c453336",
+      "oracles/theme-measures.oracle.test.ts": "ef3ae276aa72ba1fe938e86be085519c62e2155ba3143ddcb30e8b4ee2fabf2d",
+      "oracles/theme-style.oracle.test.ts": "016a4378ce01e97d92d9e26b4372692f5f5aa055a66886bf8ace59f7b3c918c8",
+      "oracles/browser-driver.ts": "bdb65192d64e65daaaad2668e28038df0f40a5cdc19f3f91eac113bea8fd940d",
+      "oracles/font-fixtures.ts": "5f3fb91c4e2b04b02c40d8265aaba83ef54897277a04869cfe1571bffcbb6cf0",
+      "oracles/mutants/text-style.json": "8cebf5521e64b3123bab5a647707b8e8cd72fa841c07bc321e9e477ff5bdbc0d",
+      "oracles/mutants/theme-measures.json": "995ee9e7bb24308fff829a21a87a32f7c5e7fe8187fb0c0c0a4b7da63efa39ab",
+      "oracles/mutants/theme-style.json": "3fb4ba1d5d2d38d6f2ebe6c3c39b8744d3908604ad3566eed65c7dc363f8f4c3",
+      "oracles/theme-composition-design.md": "c050e17823c24b7afc4683d6f825d3ba9bb9bce1174707a4fcb740f7405c9b2e",
+      "oracles/README.md": "96e8ffb0032b630f7d28e22cf9c9bbceb887d0a536f432e5360dbdb9dc467697",
+      "package.json": "e66443f7e094d72c0e1267e2a69c97d01a5533170d73336b942a6098fb1b0984",
+      "pnpm-lock.yaml": "6c0933b3b93ca104551a1c84b5242cf24cf258c7451165675f6309398de4dbf5"
+    }
+  },
+  "tools": {
+    "oraclesPin": "6d05f05",
+    "vitest": "4.1.12",
+    "fastCheck": "4.10.2",
+    "dependencyChangesThisSlice": false
+  },
+  "browser": "Google Chrome 157.0.8103.79",
+  "laws": {
+    "authority": "Kyle Mathews (GitHub KyleAMathews), 2026-11-20; explicit-leading approval in this conversation.",
+    "new": [
+      "Omitted settings retain base 16px, body leading 1.45, heading leading 1.1 and ratio 2; explicit values are retained.",
+      "Scale is B*R^step, preserving fractional sizes; default step zero.",
+      "Rhythm is multiplier*B*bodyLeading, including zero/negative spacing; default multiplier one.",
+      "Body and heading advance use their respective selected leading, without automatic rhythm snapping.",
+      "Valid bounded settings and helper calls return finite numbers without throwing."
+    ],
+    "reusedAtReceivingBoundary": [
+      "Rendered capital reference matches Inter at the authored body/heading reference size.",
+      "Actual baseline advance follows the selected measure independently of font or profile.",
+      "The exterior profile determines first/last-line reserves and bleed, independently of advance.",
+      "Valid composition returns and renders without throwing."
+    ],
+    "unchanged": "Historical first geometry/profile evidence remains in oracles/evidence.json."
+  },
+  "order": "Each new oracle file preceded its production primitive. The exterior-profile refinement changed only the oracle over correct production; no product RED or defect fix is claimed. The design-grammar analysis preceded that model edit.",
+  "run": {
+    "id": "6150e3309f8a",
+    "inputs": "4 source files, 4 oracle files, 1 ordinary test files, 32 authored mutants, seed 20261120, pool threads"
+  },
+  "command": "pnpm exec oracle-gaps --package \"$PWD\" --source src/typography/text-style.ts,src/typography/vertical-profile.ts,src/typography/theme-measures.ts,src/typography/theme-style.ts --mutants oracles/mutants --seed 20261120 --out /private/tmp/typography-theme-composition-20261120-final",
+  "baseline": [
+    {
+      "file": "oracles/geometry.oracle.test.ts",
+      "ordinary": false,
+      "passed": 796,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "oracles/profile.oracle.test.ts",
+      "ordinary": false,
+      "passed": 72,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "oracles/theme-measures.oracle.test.ts",
+      "ordinary": false,
+      "passed": 255,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "oracles/theme-style.oracle.test.ts",
+      "ordinary": false,
+      "passed": 636,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tests/plugin.test.ts",
+      "ordinary": true,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "nondeterministic": [],
+  "mutations": {
+    "total": 85,
+    "generated": 53,
+    "authored": 32,
+    "killed": 85,
+    "gaps": 0,
+    "classification": "Killed entries are registered-law assertion failures; setup failures, runtime failures outside checks and timeouts are not counted as kills.",
+    "results": [
+      {
+        "key": "src/typography/text-style.ts#createTextStyle:return-undefined:return { \"font-size\" : `${ fontSize } px `,\n    \"font-size-adjust\": ` cap - height $ { referenceRatio } `,\n    \"line-height\": ` $ { fontSize * lineHeight } px `,\n    \"text-box\": ` trim - both cap alphabetic `,\n    \"padding-block-start\": ` calc ( $ { profile . above * cap + profile . bleed } px - 1 cap ) `,\n    \"padding-block-end\": ` $ { profile . below * cap + profile . bleed } px `,\n  }",
+        "outcome": "killed",
+        "laws": ["valid return"],
+        "by": ["text-valid-return > fixed seed 20261120: normalization witness"]
+      },
+      {
+        "key": "src/typography/text-style.ts#createTextStyle:field-drop:return { \"font-size\" : `${ fontSize } px `,\n    \"font-size-adjust\": ` cap - height $ { referenceRatio } `,\n    \"line-height\": ` $ { fontSize * lineHeight } px `,\n    \"text-box\": ` trim - both cap alphabetic `,\n    \"padding-block-start\": ` calc ( $ { profile . above * cap + profile . bleed } px - 1 cap ) `,\n    \"padding-block-end\": ` $ { profile . below * cap + profile . bleed } px `,\n  }",
+        "outcome": "killed",
+        "laws": ["reference scale"],
+        "by": ["text-reference-scale > fixed seed 20261120: fractional size"]
+      },
+      {
+        "key": "src/typography/text-style.ts#createTextStyle:field-drop:return { \"font-size\" : `${ fontSize } px `,\n    \"font-size-adjust\": ` cap - height $ { referenceRatio } `,\n    \"line-height\": ` $ { fontSize * lineHeight } px `,\n    \"text-box\": ` trim - both cap alphabetic `,\n    \"padding-block-start\": ` calc ( $ { profile . above * cap + profile . bleed } px - 1 cap ) `,\n    \"padding-block-end\": ` $ { profile . below * cap + profile . bleed } px `,\n  }~2",
+        "outcome": "killed",
+        "laws": ["reference scale"],
+        "by": [
+          "text-reference-scale > fixed seed 20261120: normalization witness"
+        ]
+      },
+      {
+        "key": "src/typography/text-style.ts#createTextStyle:field-drop:return { \"font-size\" : `${ fontSize } px `,\n    \"font-size-adjust\": ` cap - height $ { referenceRatio } `,\n    \"line-height\": ` $ { fontSize * lineHeight } px `,\n    \"text-box\": ` trim - both cap alphabetic `,\n    \"padding-block-start\": ` calc ( $ { profile . above * cap + profile . bleed } px - 1 cap ) `,\n    \"padding-block-end\": ` $ { profile . below * cap + profile . bleed } px `,\n  }~3",
+        "outcome": "killed",
+        "laws": ["user advance"],
+        "by": ["text-user-advance > fixed seed 20261120: normalization witness"]
+      },
+      {
+        "key": "src/typography/text-style.ts#createTextStyle:field-drop:return { \"font-size\" : `${ fontSize } px `,\n    \"font-size-adjust\": ` cap - height $ { referenceRatio } `,\n    \"line-height\": ` $ { fontSize * lineHeight } px `,\n    \"text-box\": ` trim - both cap alphabetic `,\n    \"padding-block-start\": ` calc ( $ { profile . above * cap + profile . bleed } px - 1 cap ) `,\n    \"padding-block-end\": ` $ { profile . below * cap + profile . bleed } px `,\n  }~4",
+        "outcome": "killed",
+        "laws": ["exterior profile"],
+        "by": [
+          "text-exterior-profile > fixed seed 20261120: normalization witness"
+        ]
+      },
+      {
+        "key": "src/typography/text-style.ts#createTextStyle:field-drop:return { \"font-size\" : `${ fontSize } px `,\n    \"font-size-adjust\": ` cap - height $ { referenceRatio } `,\n    \"line-height\": ` $ { fontSize * lineHeight } px `,\n    \"text-box\": ` trim - both cap alphabetic `,\n    \"padding-block-start\": ` calc ( $ { profile . above * cap + profile . bleed } px - 1 cap ) `,\n    \"padding-block-end\": ` $ { profile . below * cap + profile . bleed } px `,\n  }~5",
+        "outcome": "killed",
+        "laws": ["exterior profile"],
+        "by": [
+          "text-exterior-profile > fixed seed 20261120: normalization witness"
+        ]
+      },
+      {
+        "key": "src/typography/text-style.ts#createTextStyle:field-drop:return { \"font-size\" : `${ fontSize } px `,\n    \"font-size-adjust\": ` cap - height $ { referenceRatio } `,\n    \"line-height\": ` $ { fontSize * lineHeight } px `,\n    \"text-box\": ` trim - both cap alphabetic `,\n    \"padding-block-start\": ` calc ( $ { profile . above * cap + profile . bleed } px - 1 cap ) `,\n    \"padding-block-end\": ` $ { profile . below * cap + profile . bleed } px `,\n  }~6",
+        "outcome": "killed",
+        "laws": ["exterior profile"],
+        "by": [
+          "text-exterior-profile > fixed seed 20261120: normalization witness"
+        ]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:if-true:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
+        "outcome": "killed",
+        "laws": ["known containment"],
+        "by": ["profile-known-containment > fixed seed 20261120: exact edges"]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:if-false:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
+        "outcome": "killed",
+        "laws": ["incomplete evidence"],
+        "by": [
+          "profile-incomplete-evidence > fixed seed 20261120: missing evidence"
+        ]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:binary-swap:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
+        "outcome": "killed",
+        "laws": ["incomplete evidence"],
+        "by": [
+          "profile-incomplete-evidence > fixed seed 20261120: missing evidence"
+        ]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:drop-not:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
+        "outcome": "killed",
+        "laws": ["known containment"],
+        "by": ["profile-known-containment > fixed seed 20261120: exact edges"]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:value-undefined:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
+        "outcome": "killed",
+        "laws": ["incomplete evidence"],
+        "by": [
+          "profile-incomplete-evidence > fixed seed 20261120: missing evidence"
+        ]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:drop-not:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }~2",
+        "outcome": "killed",
+        "laws": ["known containment"],
+        "by": ["profile-known-containment > fixed seed 20261120: exact edges"]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:return-undefined:return { status : `unverified` }",
+        "outcome": "killed",
+        "laws": ["incomplete evidence"],
+        "by": [
+          "profile-incomplete-evidence > fixed seed 20261120: missing evidence"
+        ]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:field-drop:return { status : `unverified` }",
+        "outcome": "killed",
+        "laws": ["incomplete evidence"],
+        "by": [
+          "profile-incomplete-evidence > fixed seed 20261120: missing evidence"
+        ]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:if-true:if ( faces . some ( ( face ) => face . above > profile . above || face . below > profile . below ) ) { return { status : `requires-larger-profile` } }",
+        "outcome": "killed",
+        "laws": ["known containment"],
+        "by": ["profile-known-containment > fixed seed 20261120: exact edges"]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:if-false:if ( faces . some ( ( face ) => face . above > profile . above || face . below > profile . below ) ) { return { status : `requires-larger-profile` } }",
+        "outcome": "killed",
+        "laws": ["known containment"],
+        "by": ["profile-known-containment > fixed seed 20261120: above only"]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:value-undefined:if ( faces . some ( ( face ) => face . above > profile . above || face . below > profile . below ) ) { return { status : `requires-larger-profile` } }",
+        "outcome": "killed",
+        "laws": ["known containment"],
+        "by": ["profile-known-containment > fixed seed 20261120: above only"]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:binary-swap:if ( faces . some ( ( face ) => face . above > profile . above || face . below > profile . below ) ) { return { status : `requires-larger-profile` } }",
+        "outcome": "killed",
+        "laws": ["known containment"],
+        "by": ["profile-known-containment > fixed seed 20261120: above only"]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:binary-swap:if ( faces . some ( ( face ) => face . above > profile . above || face . below > profile . below ) ) { return { status : `requires-larger-profile` } }~2",
+        "outcome": "killed",
+        "laws": ["known containment"],
+        "by": ["profile-known-containment > fixed seed 20261120: exact edges"]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:binary-swap:if ( faces . some ( ( face ) => face . above > profile . above || face . below > profile . below ) ) { return { status : `requires-larger-profile` } }~3",
+        "outcome": "killed",
+        "laws": ["known containment"],
+        "by": ["profile-known-containment > fixed seed 20261120: exact edges"]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:return-undefined:return { status : `requires-larger-profile` }",
+        "outcome": "killed",
+        "laws": ["known containment"],
+        "by": ["profile-known-containment > fixed seed 20261120: above only"]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:field-drop:return { status : `requires-larger-profile` }",
+        "outcome": "killed",
+        "laws": ["known containment"],
+        "by": ["profile-known-containment > fixed seed 20261120: above only"]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:return-undefined:return { status : `compatible` }",
+        "outcome": "killed",
+        "laws": ["known containment"],
+        "by": ["profile-known-containment > fixed seed 20261120: exact edges"]
+      },
+      {
+        "key": "src/typography/vertical-profile.ts#assessVerticalProfile:field-drop:return { status : `compatible` }",
+        "outcome": "killed",
+        "laws": ["known containment"],
+        "by": ["profile-known-containment > fixed seed 20261120: exact edges"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#resolveThemeMeasures:value-undefined:const baseFontSize = Number . parseFloat ( options . baseFontSize ?? `16px` )",
+        "outcome": "killed",
+        "laws": ["settings"],
+        "by": ["theme-settings > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#resolveThemeMeasures:binary-swap:const baseFontSize = Number . parseFloat ( options . baseFontSize ?? `16px` )",
+        "outcome": "killed",
+        "laws": ["settings"],
+        "by": ["theme-settings > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#resolveThemeMeasures:binary-swap:const baseLineHeight = options . baseLineHeight ?? 1.45",
+        "outcome": "killed",
+        "laws": ["settings"],
+        "by": ["theme-settings > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#resolveThemeMeasures:binary-swap:const headerLineHeight = options . headerLineHeight ?? 1.1",
+        "outcome": "killed",
+        "laws": ["settings"],
+        "by": ["theme-settings > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#resolveThemeMeasures:binary-swap:const scaleRatio = options . scaleRatio ?? 2",
+        "outcome": "killed",
+        "laws": ["settings"],
+        "by": ["theme-settings > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#resolveThemeMeasures:return-undefined:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }",
+        "outcome": "killed",
+        "laws": ["finite return"],
+        "by": ["theme-finite-return > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }",
+        "outcome": "killed",
+        "laws": ["settings"],
+        "by": ["theme-settings > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }~2",
+        "outcome": "killed",
+        "laws": ["settings"],
+        "by": ["theme-settings > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }~3",
+        "outcome": "killed",
+        "laws": ["settings"],
+        "by": ["theme-settings > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }~4",
+        "outcome": "killed",
+        "laws": ["settings"],
+        "by": ["theme-settings > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }~5",
+        "outcome": "killed",
+        "laws": ["settings"],
+        "by": ["theme-settings > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }~6",
+        "outcome": "killed",
+        "laws": ["settings"],
+        "by": ["theme-settings > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }~7",
+        "outcome": "killed",
+        "laws": ["explicit leading"],
+        "by": ["theme-explicit-leading > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }~8",
+        "outcome": "killed",
+        "laws": ["finite return"],
+        "by": ["theme-finite-return > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#rhythm:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }",
+        "outcome": "killed",
+        "laws": ["finite return"],
+        "by": ["theme-finite-return > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#heading:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }",
+        "outcome": "killed",
+        "laws": ["finite return"],
+        "by": ["theme-finite-return > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#heading:value-undefined:const fontSize = scale ( step )",
+        "outcome": "killed",
+        "laws": ["scale"],
+        "by": ["theme-scale > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#heading:return-undefined:return { fontSize , lineHeight : fontSize * headerLineHeight }",
+        "outcome": "killed",
+        "laws": ["scale"],
+        "by": ["theme-scale > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#heading:field-drop:return { fontSize , lineHeight : fontSize * headerLineHeight }",
+        "outcome": "killed",
+        "laws": ["scale"],
+        "by": ["theme-scale > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-measures.ts#heading:field-drop:return { fontSize , lineHeight : fontSize * headerLineHeight }~2",
+        "outcome": "killed",
+        "laws": ["explicit leading"],
+        "by": ["theme-explicit-leading > fixed seed 20261120: no configuration"]
+      },
+      {
+        "key": "src/typography/theme-style.ts#createThemeTextStyle:value-undefined:const theme = resolveThemeMeasures ( options . theme )",
+        "outcome": "killed",
+        "laws": ["valid return"],
+        "by": [
+          "theme-render-valid-return > fixed seed 20261120: custom heading"
+        ]
+      },
+      {
+        "key": "src/typography/theme-style.ts#createThemeTextStyle:binary-swap:const measure = options . role === `body` ? theme . body : theme . heading ( options . step )",
+        "outcome": "killed",
+        "laws": ["reference scale"],
+        "by": ["theme-render-reference > fixed seed 20261120: custom heading"]
+      },
+      {
+        "key": "src/typography/theme-style.ts#createThemeTextStyle:value-undefined:const measure = options . role === `body` ? theme . body : theme . heading ( options . step )",
+        "outcome": "killed",
+        "laws": ["valid return"],
+        "by": [
+          "theme-render-valid-return > fixed seed 20261120: custom heading"
+        ]
+      },
+      {
+        "key": "src/typography/theme-style.ts#createThemeTextStyle:return-undefined:return createTextStyle ( { fontSize : measure . fontSize , lineHeight : measure . lineHeight / measure . fontSize , profile : options . profile , } )",
+        "outcome": "killed",
+        "laws": ["valid return"],
+        "by": [
+          "theme-render-valid-return > fixed seed 20261120: custom heading"
+        ]
+      },
+      {
+        "key": "src/typography/theme-style.ts#createThemeTextStyle:value-undefined:return createTextStyle ( { fontSize : measure . fontSize , lineHeight : measure . lineHeight / measure . fontSize , profile : options . profile , } )",
+        "outcome": "killed",
+        "laws": ["valid return"],
+        "by": [
+          "theme-render-valid-return > fixed seed 20261120: custom heading"
+        ]
+      },
+      {
+        "key": "src/typography/theme-style.ts#createThemeTextStyle:field-drop:return createTextStyle ( { fontSize : measure . fontSize , lineHeight : measure . lineHeight / measure . fontSize , profile : options . profile , } )",
+        "outcome": "killed",
+        "laws": ["reference scale"],
+        "by": ["theme-render-reference > fixed seed 20261120: custom heading"]
+      },
+      {
+        "key": "src/typography/theme-style.ts#createThemeTextStyle:field-drop:return createTextStyle ( { fontSize : measure . fontSize , lineHeight : measure . lineHeight / measure . fontSize , profile : options . profile , } )~2",
+        "outcome": "killed",
+        "laws": ["user advance"],
+        "by": ["theme-render-advance > fixed seed 20261120: custom heading"]
+      },
+      {
+        "key": "src/typography/theme-style.ts#createThemeTextStyle:field-drop:return createTextStyle ( { fontSize : measure . fontSize , lineHeight : measure . lineHeight / measure . fontSize , profile : options . profile , } )~3",
+        "outcome": "killed",
+        "laws": ["valid return"],
+        "by": [
+          "theme-render-valid-return > fixed seed 20261120: custom heading"
+        ]
+      },
+      {
+        "key": "src/typography/text-style.ts#authored:literal-cap-size",
+        "outcome": "killed",
+        "laws": ["reference scale"],
+        "by": [
+          "text-reference-scale > fixed seed 20261120: normalization witness",
+          "theme-render-reference > fixed seed 20261120: custom heading"
+        ],
+        "intent": "Treat a familiar 16px input as 16px of capital height."
+      },
+      {
+        "key": "src/typography/text-style.ts#authored:double-adjust-font-size",
+        "outcome": "killed",
+        "laws": ["reference scale"],
+        "by": [
+          "text-reference-scale > fixed seed 20261120: normalization witness",
+          "theme-render-reference > fixed seed 20261120: custom heading"
+        ],
+        "intent": "Apply normalization twice by expanding the conventional CSS size."
+      },
+      {
+        "key": "src/typography/text-style.ts#authored:cap-based-leading",
+        "outcome": "killed",
+        "laws": ["user advance"],
+        "by": [
+          "text-user-advance > fixed seed 20261120: normalization witness",
+          "theme-render-advance > fixed seed 20261120: custom heading"
+        ],
+        "intent": "Compute advance from internal capital height instead of the public reference size."
+      },
+      {
+        "key": "src/typography/text-style.ts#authored:profile-increases-leading",
+        "outcome": "killed",
+        "laws": ["user advance"],
+        "by": [
+          "text-user-advance > fixed seed 20261120: normalization witness",
+          "theme-render-advance > fixed seed 20261120: custom heading"
+        ],
+        "intent": "Let profile bounds silently enlarge user-selected baseline spacing."
+      },
+      {
+        "key": "src/typography/text-style.ts#authored:above-profile-ignored",
+        "outcome": "killed",
+        "laws": ["exterior profile"],
+        "by": [
+          "text-exterior-profile > fixed seed 20261120: normalization witness",
+          "theme-render-exterior > fixed seed 20261120: custom heading"
+        ],
+        "intent": "Ignore the space needed for ascenders and accents above cap height."
+      },
+      {
+        "key": "src/typography/text-style.ts#authored:top-bleed-lost",
+        "outcome": "killed",
+        "laws": ["exterior profile"],
+        "by": [
+          "text-exterior-profile > fixed seed 20261120: normalization witness"
+        ],
+        "intent": "Forget raster protection above the first line."
+      },
+      {
+        "key": "src/typography/text-style.ts#authored:bottom-bleed-lost",
+        "outcome": "killed",
+        "laws": ["exterior profile"],
+        "by": [
+          "text-exterior-profile > fixed seed 20261120: normalization witness"
+        ],
+        "intent": "Forget raster protection below the last line."
+      },
+      {
+        "key": "src/typography/text-style.ts#authored:descender-space-lost",
+        "outcome": "killed",
+        "laws": ["exterior profile"],
+        "by": [
+          "text-exterior-profile > fixed seed 20261120: normalization witness",
+          "theme-render-exterior > fixed seed 20261120: custom heading"
+        ],
+        "intent": "Restore the original cap-to-baseline clipping failure by omitting descender reserves."
+      },
+      {
+        "key": "src/typography/text-style.ts#authored:wrong-trim-edge",
+        "outcome": "killed",
+        "laws": ["exterior profile"],
+        "by": [
+          "text-exterior-profile > fixed seed 20261120: normalization witness",
+          "theme-render-exterior > fixed seed 20261120: custom heading"
+        ],
+        "intent": "Trim to the font's text bottom instead of the alphabetic baseline."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-fractional-base-truncated",
+        "outcome": "killed",
+        "laws": ["settings", "reference scale"],
+        "by": [
+          "theme-settings > fixed seed 20261120: fractional base",
+          "theme-render-reference > fixed seed 20261120: custom heading"
+        ],
+        "intent": "Restore the legacy main-entry fractional-size truncation."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-scale-truncates-base-only",
+        "outcome": "killed",
+        "laws": ["scale", "reference scale"],
+        "by": [
+          "theme-scale > fixed seed 20261120: fractional base",
+          "theme-render-reference > fixed seed 20261120: custom heading"
+        ],
+        "intent": "Keep the declared fractional base but truncate it inside scale, matching the legacy entry-point inconsistency."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-base-default-changed",
+        "outcome": "killed",
+        "laws": ["settings", "reference scale"],
+        "by": [
+          "theme-settings > fixed seed 20261120: no configuration",
+          "theme-render-reference > fixed seed 20261120: default heading"
+        ],
+        "intent": "Change the familiar omitted base size."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-body-default-changed",
+        "outcome": "killed",
+        "laws": ["settings", "user advance"],
+        "by": [
+          "theme-settings > fixed seed 20261120: no configuration",
+          "theme-render-advance > fixed seed 20261120: default body"
+        ],
+        "intent": "Substitute a conventional default for the adopted body leading."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-heading-default-changed",
+        "outcome": "killed",
+        "laws": ["settings", "user advance"],
+        "by": [
+          "theme-settings > fixed seed 20261120: no configuration",
+          "theme-render-advance > fixed seed 20261120: default heading"
+        ],
+        "intent": "Change the omitted heading leading."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-ratio-default-changed",
+        "outcome": "killed",
+        "laws": ["settings", "reference scale"],
+        "by": [
+          "theme-settings > fixed seed 20261120: no configuration",
+          "theme-render-reference > fixed seed 20261120: default heading"
+        ],
+        "intent": "Change the omitted theme scale to a golden ratio."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-scale-step-rounded",
+        "outcome": "killed",
+        "laws": ["scale"],
+        "by": ["theme-scale > fixed seed 20261120: negative step and rhythm"],
+        "intent": "Erase fractional scale positions, including intermediate headings."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-negative-scale-sign-lost",
+        "outcome": "killed",
+        "laws": ["scale"],
+        "by": ["theme-scale > fixed seed 20261120: negative step and rhythm"],
+        "intent": "Make negative scale positions enlarge text instead of shrinking it."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-default-scale-step-changed",
+        "outcome": "killed",
+        "laws": ["scale"],
+        "by": ["theme-scale > fixed seed 20261120: no configuration"],
+        "intent": "Make scale() return the first heading rather than the base size."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-negative-rhythm-sign-lost",
+        "outcome": "killed",
+        "laws": ["rhythm"],
+        "by": ["theme-rhythm > fixed seed 20261120: negative step and rhythm"],
+        "intent": "Turn negative rhythm spacing into positive spacing."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-rhythm-rounded-to-pixels",
+        "outcome": "killed",
+        "laws": ["rhythm"],
+        "by": ["theme-rhythm > fixed seed 20261120: no configuration"],
+        "intent": "Round away fractional rhythm spacing."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-rhythm-uses-heading-leading",
+        "outcome": "killed",
+        "laws": ["rhythm"],
+        "by": ["theme-rhythm > fixed seed 20261120: no configuration"],
+        "intent": "Bind page spacing to heading leading instead of the body baseline."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-default-rhythm-multiplier-changed",
+        "outcome": "killed",
+        "laws": ["rhythm"],
+        "by": ["theme-rhythm > fixed seed 20261120: no configuration"],
+        "intent": "Make rhythm() collapse spacing instead of using one body baseline."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-heading-uses-body-leading",
+        "outcome": "killed",
+        "laws": ["explicit leading", "user advance"],
+        "by": [
+          "theme-explicit-leading > fixed seed 20261120: no configuration",
+          "theme-render-advance > fixed seed 20261120: custom heading"
+        ],
+        "intent": "Ignore the independently selected heading leading."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-heading-leading-snapped",
+        "outcome": "killed",
+        "laws": ["explicit leading", "user advance"],
+        "by": [
+          "theme-explicit-leading > fixed seed 20261120: no configuration",
+          "theme-render-advance > fixed seed 20261120: custom heading"
+        ],
+        "intent": "Silently snap heading leading onto the body rhythm grid."
+      },
+      {
+        "key": "src/typography/theme-measures.ts#authored:theme-omitted-options-throw",
+        "outcome": "killed",
+        "laws": ["finite return", "valid return"],
+        "by": [
+          "theme-finite-return > fixed seed 20261120: no configuration",
+          "theme-render-valid-return > fixed seed 20261120: default heading"
+        ],
+        "intent": "Break the valid no-argument resolver call."
+      },
+      {
+        "key": "src/typography/theme-style.ts#authored:theme-style-absolute-leading-as-ratio",
+        "outcome": "killed",
+        "laws": ["user advance"],
+        "by": ["theme-render-advance > fixed seed 20261120: custom heading"],
+        "intent": "Pass an absolute pixel advance to an API expecting a ratio."
+      },
+      {
+        "key": "src/typography/theme-style.ts#authored:theme-style-ratio-inverted",
+        "outcome": "killed",
+        "laws": ["user advance"],
+        "by": ["theme-render-advance > fixed seed 20261120: custom heading"],
+        "intent": "Invert the measure-to-leading conversion."
+      },
+      {
+        "key": "src/typography/theme-style.ts#authored:theme-style-custom-settings-lost",
+        "outcome": "killed",
+        "laws": ["reference scale"],
+        "by": ["theme-render-reference > fixed seed 20261120: custom heading"],
+        "intent": "Ignore the authored theme and compile defaults instead."
+      },
+      {
+        "key": "src/typography/theme-style.ts#authored:theme-style-heading-step-lost",
+        "outcome": "killed",
+        "laws": ["reference scale"],
+        "by": ["theme-render-reference > fixed seed 20261120: custom heading"],
+        "intent": "Compile every heading at the base scale step."
+      },
+      {
+        "key": "src/typography/theme-style.ts#authored:theme-style-profile-ignored",
+        "outcome": "killed",
+        "laws": ["exterior profile"],
+        "by": ["theme-render-exterior > fixed seed 20261120: custom heading"],
+        "intent": "Discard the caller's exterior ink profile while retaining font size and leading."
+      },
+      {
+        "key": "src/typography/theme-style.ts#authored:theme-style-descent-reserve-lost",
+        "outcome": "killed",
+        "laws": ["exterior profile"],
+        "by": ["theme-render-exterior > fixed seed 20261120: custom heading"],
+        "intent": "Lose only the descender reserve at the composition boundary."
+      },
+      {
+        "key": "src/typography/theme-style.ts#authored:theme-style-profile-adds-leading",
+        "outcome": "killed",
+        "laws": ["user advance"],
+        "by": ["theme-render-advance > fixed seed 20261120: custom heading"],
+        "intent": "Let exterior descender reserves enlarge baseline spacing."
+      }
+    ]
+  },
+  "calibrations": {
+    "new": 9,
+    "combined": 18,
+    "numeric": "Five bound corrupted traces challenge defaults, fractional scale, signed spacing, automatic grid snapping and valid return.",
+    "receiving": "Four bound corrupted traces challenge scale, baseline advance, exterior height and valid return."
+  },
+  "enforcementReview": {
+    "type": "Self-review, not an independent reviewer verdict.",
+    "finding": "The original composition oracle observed exterior geometry but judged only scale and advance, allowing wrong profile forwarding.",
+    "causalFamily": "For any authored exterior profile differing from a forwarded one, the rendered outside edges must expose the difference, even when size and advance agree.",
+    "before": {
+      "run": {
+        "id": "c8f1c8c23daf",
+        "inputs": "1 source files, 4 oracle files, 1 ordinary test files, 32 authored mutants, seed 20261120, pool threads; a partial run (--only or --sample)"
+      },
+      "baseline": [
+        {
+          "file": "oracles/theme-style.oracle.test.ts",
+          "ordinary": false,
+          "passed": 477,
+          "failed": 0,
+          "skipped": 0
+        }
+      ],
+      "outcomes": [
+        {
+          "key": "src/typography/theme-style.ts#authored:theme-style-profile-ignored",
+          "outcome": "survived"
+        }
+      ]
+    },
+    "after": {
+      "run": {
+        "id": "3accd199f0b5",
+        "inputs": "1 source files, 4 oracle files, 1 ordinary test files, 32 authored mutants, seed 20261120, pool threads; a partial run (--only or --sample)"
+      },
+      "baseline": [
+        {
+          "file": "oracles/theme-style.oracle.test.ts",
+          "ordinary": false,
+          "passed": 636,
+          "failed": 0,
+          "skipped": 0
+        }
+      ],
+      "outcomes": [
+        {
+          "key": "src/typography/theme-style.ts#authored:theme-style-profile-ignored",
+          "outcome": "killed",
+          "laws": ["exterior profile"],
+          "by": ["theme-render-exterior > fixed seed 20261120: custom heading"]
+        }
+      ]
+    },
+    "neighbors": "Full run includes descent-only reserve loss and profile-driven leading inflation; shallow/deep profiles remain legal and passing.",
+    "disposition": "fixed-now: missing exterior comparison added without production or history-domain changes.",
+    "ledgerTotals": {
+      "raw": 1,
+      "fixedNow": 1,
+      "confirmedOpen": 0
+    },
+    "lastingValue": "Receiving composition must preserve caller profiles as well as size and advance."
+  },
+  "designGrammar": {
+    "trigger": "Change to the composition model.",
+    "analysis": "oracles/theme-composition-design.md",
+    "preservation": "Named adopted laws at the rendered checkpoint; unchanged histories, seed, budgets and edge tolerances.",
+    "comparison": "Enforcement strengthening: adds derived exterior expectations. Existing scale/advance checks unchanged. No new law, weakened check, narrowed grammar or allowed input removed.",
+    "alternatives": "Independent geometry model; geometry-oracle theme driver with inverse mapping; comparison against production primitive (shared-fault risk). Selected independent model as oracle implementation choice.",
+    "formalCheck": "Not applicable: pure bounded arithmetic, no state/concurrency/lifecycle claim."
+  },
+  "grammar": {
+    "numeric": {
+      "base": [9, 72],
+      "leading": [0.5, 2.5],
+      "ratio": [1, 3],
+      "step": [-2, 2],
+      "rhythm": [-4, 4],
+      "runs": 100,
+      "bases": 1,
+      "constructed": 15,
+      "requiredStates": 18
+    },
+    "receiving": {
+      "base": [9, 36],
+      "leading": [0.5, 2.5],
+      "ratio": [1, 2],
+      "step": [0, 1],
+      "resultingReferenceSize": [9, 72],
+      "above": [1, 1.75],
+      "below": [0, 0.75],
+      "bleed": [0, 4],
+      "dpr": [1, 2],
+      "runs": 25,
+      "bases": 1,
+      "explicitLines": 2
+    },
+    "reconstruction": "Primitive record arbitraries take back every constructed history. No filters, chained arbitraries or removed fixed seeds.",
+    "ablation": "Numeric axes distinguish default substitution, fractions and sign loss, step/multiplier defaults, independent leading and identity ratio. Receiving role/settings distinguish measure selection; font/style/DPR native layout; profile above/below/bleed exterior preservation.",
+    "exclusion": "Nearby invalid base 0, ratio 0, NaN and negative profile-below cannot enter these bounded grammars; handling them is not established.",
+    "reachCounting": "First observed baseline count for each property/campaign/history; duplicate output from determinism/mutant runs is not summed again."
+  },
+  "reach": {
+    "profile-known-containment": {
+      "fixed seed 20261120": {
+        "above-only": 5,
+        "below-only": 52,
+        "empty": 20,
+        "equality": 2,
+        "later-overflow": 27,
+        "unknown-overflow": 6
+      },
+      "random seed": {
+        "above-only": 5,
+        "below-only": 52,
+        "empty": 20,
+        "equality": 2,
+        "later-overflow": 27,
+        "unknown-overflow": 6
+      }
+    },
+    "theme-settings": {
+      "fixed seed 20261120": {
+        "decimal-padding": 33,
+        "distinct-leading": 86,
+        "empty": 1,
+        "explicit": 42,
+        "fractional-base": 70,
+        "fractional-rhythm": 109,
+        "fractional-step": 103,
+        "identity-ratio": 2,
+        "lower-bounds": 1,
+        "mixed": 44,
+        "negative-rhythm": 45,
+        "negative-step": 46,
+        "no-argument": 27,
+        "tight-leading": 2,
+        "undefined-fields": 30,
+        "upper-bounds": 1,
+        "zero-rhythm": 4,
+        "zero-step": 2
+      },
+      "random seed": {
+        "decimal-padding": 33,
+        "distinct-leading": 86,
+        "empty": 1,
+        "explicit": 42,
+        "fractional-base": 70,
+        "fractional-rhythm": 109,
+        "fractional-step": 103,
+        "identity-ratio": 2,
+        "lower-bounds": 1,
+        "mixed": 44,
+        "negative-rhythm": 45,
+        "negative-step": 46,
+        "no-argument": 27,
+        "tight-leading": 2,
+        "undefined-fields": 30,
+        "upper-bounds": 1,
+        "zero-rhythm": 4,
+        "zero-step": 2
+      }
+    },
+    "profile-incomplete-evidence": {
+      "fixed seed 20261120": {
+        "above-only": 5,
+        "below-only": 52,
+        "empty": 20,
+        "equality": 2,
+        "later-overflow": 27,
+        "unknown-overflow": 6
+      },
+      "random seed": {
+        "above-only": 5,
+        "below-only": 52,
+        "empty": 20,
+        "equality": 2,
+        "later-overflow": 27,
+        "unknown-overflow": 6
+      }
+    },
+    "profile-valid-return": {
+      "fixed seed 20261120": {
+        "above-only": 5,
+        "below-only": 52,
+        "empty": 20,
+        "equality": 2,
+        "later-overflow": 27,
+        "unknown-overflow": 6
+      },
+      "random seed": {
+        "above-only": 5,
+        "below-only": 52,
+        "empty": 20,
+        "equality": 2,
+        "later-overflow": 27,
+        "unknown-overflow": 6
+      }
+    },
+    "theme-scale": {
+      "fixed seed 20261120": {
+        "decimal-padding": 33,
+        "distinct-leading": 86,
+        "empty": 1,
+        "explicit": 42,
+        "fractional-base": 70,
+        "fractional-rhythm": 109,
+        "fractional-step": 103,
+        "identity-ratio": 2,
+        "lower-bounds": 1,
+        "mixed": 44,
+        "negative-rhythm": 45,
+        "negative-step": 46,
+        "no-argument": 27,
+        "tight-leading": 2,
+        "undefined-fields": 30,
+        "upper-bounds": 1,
+        "zero-rhythm": 4,
+        "zero-step": 2
+      },
+      "random seed": {
+        "decimal-padding": 33,
+        "distinct-leading": 86,
+        "empty": 1,
+        "explicit": 42,
+        "fractional-base": 70,
+        "fractional-rhythm": 109,
+        "fractional-step": 103,
+        "identity-ratio": 2,
+        "lower-bounds": 1,
+        "mixed": 44,
+        "negative-rhythm": 45,
+        "negative-step": 46,
+        "no-argument": 27,
+        "tight-leading": 2,
+        "undefined-fields": 30,
+        "upper-bounds": 1,
+        "zero-rhythm": 4,
+        "zero-step": 2
+      }
+    },
+    "theme-rhythm": {
+      "fixed seed 20261120": {
+        "decimal-padding": 33,
+        "distinct-leading": 86,
+        "empty": 1,
+        "explicit": 42,
+        "fractional-base": 70,
+        "fractional-rhythm": 109,
+        "fractional-step": 103,
+        "identity-ratio": 2,
+        "lower-bounds": 1,
+        "mixed": 44,
+        "negative-rhythm": 45,
+        "negative-step": 46,
+        "no-argument": 27,
+        "tight-leading": 2,
+        "undefined-fields": 30,
+        "upper-bounds": 1,
+        "zero-rhythm": 4,
+        "zero-step": 2
+      },
+      "random seed": {
+        "decimal-padding": 33,
+        "distinct-leading": 86,
+        "empty": 1,
+        "explicit": 42,
+        "fractional-base": 70,
+        "fractional-rhythm": 109,
+        "fractional-step": 103,
+        "identity-ratio": 2,
+        "lower-bounds": 1,
+        "mixed": 44,
+        "negative-rhythm": 45,
+        "negative-step": 46,
+        "no-argument": 27,
+        "tight-leading": 2,
+        "undefined-fields": 30,
+        "upper-bounds": 1,
+        "zero-rhythm": 4,
+        "zero-step": 2
+      }
+    },
+    "theme-explicit-leading": {
+      "fixed seed 20261120": {
+        "decimal-padding": 33,
+        "distinct-leading": 86,
+        "empty": 1,
+        "explicit": 42,
+        "fractional-base": 70,
+        "fractional-rhythm": 109,
+        "fractional-step": 103,
+        "identity-ratio": 2,
+        "lower-bounds": 1,
+        "mixed": 44,
+        "negative-rhythm": 45,
+        "negative-step": 46,
+        "no-argument": 27,
+        "tight-leading": 2,
+        "undefined-fields": 30,
+        "upper-bounds": 1,
+        "zero-rhythm": 4,
+        "zero-step": 2
+      },
+      "random seed": {
+        "decimal-padding": 33,
+        "distinct-leading": 86,
+        "empty": 1,
+        "explicit": 42,
+        "fractional-base": 70,
+        "fractional-rhythm": 109,
+        "fractional-step": 103,
+        "identity-ratio": 2,
+        "lower-bounds": 1,
+        "mixed": 44,
+        "negative-rhythm": 45,
+        "negative-step": 46,
+        "no-argument": 27,
+        "tight-leading": 2,
+        "undefined-fields": 30,
+        "upper-bounds": 1,
+        "zero-rhythm": 4,
+        "zero-step": 2
+      }
+    },
+    "theme-finite-return": {
+      "fixed seed 20261120": {
+        "decimal-padding": 33,
+        "distinct-leading": 86,
+        "empty": 1,
+        "explicit": 42,
+        "fractional-base": 70,
+        "fractional-rhythm": 109,
+        "fractional-step": 103,
+        "identity-ratio": 2,
+        "lower-bounds": 1,
+        "mixed": 44,
+        "negative-rhythm": 45,
+        "negative-step": 46,
+        "no-argument": 27,
+        "tight-leading": 2,
+        "undefined-fields": 30,
+        "upper-bounds": 1,
+        "zero-rhythm": 4,
+        "zero-step": 2
+      },
+      "random seed": {
+        "decimal-padding": 33,
+        "distinct-leading": 86,
+        "empty": 1,
+        "explicit": 42,
+        "fractional-base": 70,
+        "fractional-rhythm": 109,
+        "fractional-step": 103,
+        "identity-ratio": 2,
+        "lower-bounds": 1,
+        "mixed": 44,
+        "negative-rhythm": 45,
+        "negative-step": 46,
+        "no-argument": 27,
+        "tight-leading": 2,
+        "undefined-fields": 30,
+        "upper-bounds": 1,
+        "zero-rhythm": 4,
+        "zero-step": 2
+      }
+    },
+    "theme-render-reference": {
+      "fixed seed 20261120": {
+        "body-custom": 9,
+        "body-default": 5,
+        "deep": 1,
+        "dpr-1": 65,
+        "dpr-2": 11,
+        "font-alegreya": 1,
+        "font-alegreya-sans": 1,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 1,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 1,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 3,
+        "font-epilogue": 2,
+        "font-figtree": 1,
+        "font-fira-sans": 2,
+        "font-fraunces": 1,
+        "font-instrument-sans": 2,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 2,
+        "font-lato": 13,
+        "font-libre-baskerville": 2,
+        "font-literata": 1,
+        "font-manrope": 1,
+        "font-merriweather": 2,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 1,
+        "font-outfit": 2,
+        "font-playfair-display": 1,
+        "font-plus-jakarta-sans": 2,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 2,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 1,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 3,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional-base": 65,
+        "heading-custom": 56,
+        "heading-default": 6,
+        "shallow": 1,
+        "style-bold": 7,
+        "style-bold-italic": 5,
+        "style-italic": 12,
+        "style-regular": 52,
+        "tight-leading": 6
+      },
+      "random seed": {
+        "body-custom": 9,
+        "body-default": 5,
+        "deep": 1,
+        "dpr-1": 65,
+        "dpr-2": 11,
+        "font-alegreya": 1,
+        "font-alegreya-sans": 1,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 1,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 1,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 3,
+        "font-epilogue": 2,
+        "font-figtree": 1,
+        "font-fira-sans": 2,
+        "font-fraunces": 1,
+        "font-instrument-sans": 2,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 2,
+        "font-lato": 13,
+        "font-libre-baskerville": 2,
+        "font-literata": 1,
+        "font-manrope": 1,
+        "font-merriweather": 2,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 1,
+        "font-outfit": 2,
+        "font-playfair-display": 1,
+        "font-plus-jakarta-sans": 2,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 2,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 1,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 3,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional-base": 65,
+        "heading-custom": 56,
+        "heading-default": 6,
+        "shallow": 1,
+        "style-bold": 7,
+        "style-bold-italic": 5,
+        "style-italic": 12,
+        "style-regular": 52,
+        "tight-leading": 6
+      }
+    },
+    "text-reference-scale": {
+      "fixed seed 20261120": {
+        "alternate": 73,
+        "ancestor": 11,
+        "certified": 49,
+        "dpr-1": 63,
+        "dpr-2": 13,
+        "font-alegreya": 2,
+        "font-alegreya-sans": 2,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 2,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 2,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 1,
+        "font-epilogue": 2,
+        "font-figtree": 2,
+        "font-fira-sans": 1,
+        "font-fraunces": 1,
+        "font-instrument-sans": 1,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 1,
+        "font-lato": 12,
+        "font-libre-baskerville": 2,
+        "font-literata": 2,
+        "font-manrope": 2,
+        "font-merriweather": 1,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 2,
+        "font-outfit": 1,
+        "font-playfair-display": 2,
+        "font-plus-jakarta-sans": 1,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 3,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 2,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 1,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional": 27,
+        "multiline": 19,
+        "reference": 3,
+        "self": 65,
+        "style-bold": 5,
+        "style-bold-italic": 8,
+        "style-italic": 7,
+        "style-regular": 56,
+        "tight-leading": 14,
+        "zero-bleed": 2
+      },
+      "random seed": {
+        "alternate": 73,
+        "ancestor": 11,
+        "certified": 49,
+        "dpr-1": 63,
+        "dpr-2": 13,
+        "font-alegreya": 2,
+        "font-alegreya-sans": 2,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 2,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 2,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 1,
+        "font-epilogue": 2,
+        "font-figtree": 2,
+        "font-fira-sans": 1,
+        "font-fraunces": 1,
+        "font-instrument-sans": 1,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 1,
+        "font-lato": 12,
+        "font-libre-baskerville": 2,
+        "font-literata": 2,
+        "font-manrope": 2,
+        "font-merriweather": 1,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 2,
+        "font-outfit": 1,
+        "font-playfair-display": 2,
+        "font-plus-jakarta-sans": 1,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 3,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 2,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 1,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional": 27,
+        "multiline": 19,
+        "reference": 3,
+        "self": 65,
+        "style-bold": 5,
+        "style-bold-italic": 8,
+        "style-italic": 7,
+        "style-regular": 56,
+        "tight-leading": 14,
+        "zero-bleed": 2
+      }
+    },
+    "theme-render-advance": {
+      "fixed seed 20261120": {
+        "body-custom": 9,
+        "body-default": 5,
+        "deep": 1,
+        "dpr-1": 65,
+        "dpr-2": 11,
+        "font-alegreya": 1,
+        "font-alegreya-sans": 1,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 1,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 1,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 3,
+        "font-epilogue": 2,
+        "font-figtree": 1,
+        "font-fira-sans": 2,
+        "font-fraunces": 1,
+        "font-instrument-sans": 2,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 2,
+        "font-lato": 13,
+        "font-libre-baskerville": 2,
+        "font-literata": 1,
+        "font-manrope": 1,
+        "font-merriweather": 2,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 1,
+        "font-outfit": 2,
+        "font-playfair-display": 1,
+        "font-plus-jakarta-sans": 2,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 2,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 1,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 3,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional-base": 65,
+        "heading-custom": 56,
+        "heading-default": 6,
+        "shallow": 1,
+        "style-bold": 7,
+        "style-bold-italic": 5,
+        "style-italic": 12,
+        "style-regular": 52,
+        "tight-leading": 6
+      },
+      "random seed": {
+        "body-custom": 9,
+        "body-default": 5,
+        "deep": 1,
+        "dpr-1": 65,
+        "dpr-2": 11,
+        "font-alegreya": 1,
+        "font-alegreya-sans": 1,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 1,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 1,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 3,
+        "font-epilogue": 2,
+        "font-figtree": 1,
+        "font-fira-sans": 2,
+        "font-fraunces": 1,
+        "font-instrument-sans": 2,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 2,
+        "font-lato": 13,
+        "font-libre-baskerville": 2,
+        "font-literata": 1,
+        "font-manrope": 1,
+        "font-merriweather": 2,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 1,
+        "font-outfit": 2,
+        "font-playfair-display": 1,
+        "font-plus-jakarta-sans": 2,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 2,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 1,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 3,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional-base": 65,
+        "heading-custom": 56,
+        "heading-default": 6,
+        "shallow": 1,
+        "style-bold": 7,
+        "style-bold-italic": 5,
+        "style-italic": 12,
+        "style-regular": 52,
+        "tight-leading": 6
+      }
+    },
+    "text-user-advance": {
+      "fixed seed 20261120": {
+        "alternate": 73,
+        "ancestor": 11,
+        "certified": 49,
+        "dpr-1": 63,
+        "dpr-2": 13,
+        "font-alegreya": 2,
+        "font-alegreya-sans": 2,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 2,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 2,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 1,
+        "font-epilogue": 2,
+        "font-figtree": 2,
+        "font-fira-sans": 1,
+        "font-fraunces": 1,
+        "font-instrument-sans": 1,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 1,
+        "font-lato": 12,
+        "font-libre-baskerville": 2,
+        "font-literata": 2,
+        "font-manrope": 2,
+        "font-merriweather": 1,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 2,
+        "font-outfit": 1,
+        "font-playfair-display": 2,
+        "font-plus-jakarta-sans": 1,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 3,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 2,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 1,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional": 27,
+        "multiline": 19,
+        "reference": 3,
+        "self": 65,
+        "style-bold": 5,
+        "style-bold-italic": 8,
+        "style-italic": 7,
+        "style-regular": 56,
+        "tight-leading": 14,
+        "zero-bleed": 2
+      },
+      "random seed": {
+        "alternate": 73,
+        "ancestor": 11,
+        "certified": 49,
+        "dpr-1": 63,
+        "dpr-2": 13,
+        "font-alegreya": 2,
+        "font-alegreya-sans": 2,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 2,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 2,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 1,
+        "font-epilogue": 2,
+        "font-figtree": 2,
+        "font-fira-sans": 1,
+        "font-fraunces": 1,
+        "font-instrument-sans": 1,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 1,
+        "font-lato": 12,
+        "font-libre-baskerville": 2,
+        "font-literata": 2,
+        "font-manrope": 2,
+        "font-merriweather": 1,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 2,
+        "font-outfit": 1,
+        "font-playfair-display": 2,
+        "font-plus-jakarta-sans": 1,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 3,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 2,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 1,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional": 27,
+        "multiline": 19,
+        "reference": 3,
+        "self": 65,
+        "style-bold": 5,
+        "style-bold-italic": 8,
+        "style-italic": 7,
+        "style-regular": 56,
+        "tight-leading": 14,
+        "zero-bleed": 2
+      }
+    },
+    "theme-render-exterior": {
+      "fixed seed 20261120": {
+        "body-custom": 9,
+        "body-default": 5,
+        "deep": 1,
+        "dpr-1": 65,
+        "dpr-2": 11,
+        "font-alegreya": 1,
+        "font-alegreya-sans": 1,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 1,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 1,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 3,
+        "font-epilogue": 2,
+        "font-figtree": 1,
+        "font-fira-sans": 2,
+        "font-fraunces": 1,
+        "font-instrument-sans": 2,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 2,
+        "font-lato": 13,
+        "font-libre-baskerville": 2,
+        "font-literata": 1,
+        "font-manrope": 1,
+        "font-merriweather": 2,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 1,
+        "font-outfit": 2,
+        "font-playfair-display": 1,
+        "font-plus-jakarta-sans": 2,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 2,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 1,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 3,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional-base": 65,
+        "heading-custom": 56,
+        "heading-default": 6,
+        "shallow": 1,
+        "style-bold": 7,
+        "style-bold-italic": 5,
+        "style-italic": 12,
+        "style-regular": 52,
+        "tight-leading": 6
+      },
+      "random seed": {
+        "body-custom": 9,
+        "body-default": 5,
+        "deep": 1,
+        "dpr-1": 65,
+        "dpr-2": 11,
+        "font-alegreya": 1,
+        "font-alegreya-sans": 1,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 1,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 1,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 3,
+        "font-epilogue": 2,
+        "font-figtree": 1,
+        "font-fira-sans": 2,
+        "font-fraunces": 1,
+        "font-instrument-sans": 2,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 2,
+        "font-lato": 13,
+        "font-libre-baskerville": 2,
+        "font-literata": 1,
+        "font-manrope": 1,
+        "font-merriweather": 2,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 1,
+        "font-outfit": 2,
+        "font-playfair-display": 1,
+        "font-plus-jakarta-sans": 2,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 2,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 1,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 3,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional-base": 65,
+        "heading-custom": 56,
+        "heading-default": 6,
+        "shallow": 1,
+        "style-bold": 7,
+        "style-bold-italic": 5,
+        "style-italic": 12,
+        "style-regular": 52,
+        "tight-leading": 6
+      }
+    },
+    "text-exterior-profile": {
+      "fixed seed 20261120": {
+        "alternate": 73,
+        "ancestor": 11,
+        "certified": 49,
+        "dpr-1": 63,
+        "dpr-2": 13,
+        "font-alegreya": 2,
+        "font-alegreya-sans": 2,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 2,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 2,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 1,
+        "font-epilogue": 2,
+        "font-figtree": 2,
+        "font-fira-sans": 1,
+        "font-fraunces": 1,
+        "font-instrument-sans": 1,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 1,
+        "font-lato": 12,
+        "font-libre-baskerville": 2,
+        "font-literata": 2,
+        "font-manrope": 2,
+        "font-merriweather": 1,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 2,
+        "font-outfit": 1,
+        "font-playfair-display": 2,
+        "font-plus-jakarta-sans": 1,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 3,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 2,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 1,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional": 27,
+        "multiline": 19,
+        "reference": 3,
+        "self": 65,
+        "style-bold": 5,
+        "style-bold-italic": 8,
+        "style-italic": 7,
+        "style-regular": 56,
+        "tight-leading": 14,
+        "zero-bleed": 2
+      },
+      "random seed": {
+        "alternate": 73,
+        "ancestor": 11,
+        "certified": 49,
+        "dpr-1": 63,
+        "dpr-2": 13,
+        "font-alegreya": 2,
+        "font-alegreya-sans": 2,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 2,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 2,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 1,
+        "font-epilogue": 2,
+        "font-figtree": 2,
+        "font-fira-sans": 1,
+        "font-fraunces": 1,
+        "font-instrument-sans": 1,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 1,
+        "font-lato": 12,
+        "font-libre-baskerville": 2,
+        "font-literata": 2,
+        "font-manrope": 2,
+        "font-merriweather": 1,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 2,
+        "font-outfit": 1,
+        "font-playfair-display": 2,
+        "font-plus-jakarta-sans": 1,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 3,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 2,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 1,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional": 27,
+        "multiline": 19,
+        "reference": 3,
+        "self": 65,
+        "style-bold": 5,
+        "style-bold-italic": 8,
+        "style-italic": 7,
+        "style-regular": 56,
+        "tight-leading": 14,
+        "zero-bleed": 2
+      }
+    },
+    "theme-render-valid-return": {
+      "fixed seed 20261120": {
+        "body-custom": 9,
+        "body-default": 5,
+        "deep": 1,
+        "dpr-1": 65,
+        "dpr-2": 11,
+        "font-alegreya": 1,
+        "font-alegreya-sans": 1,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 1,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 1,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 3,
+        "font-epilogue": 2,
+        "font-figtree": 1,
+        "font-fira-sans": 2,
+        "font-fraunces": 1,
+        "font-instrument-sans": 2,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 2,
+        "font-lato": 13,
+        "font-libre-baskerville": 2,
+        "font-literata": 1,
+        "font-manrope": 1,
+        "font-merriweather": 2,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 1,
+        "font-outfit": 2,
+        "font-playfair-display": 1,
+        "font-plus-jakarta-sans": 2,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 2,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 1,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 3,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional-base": 65,
+        "heading-custom": 56,
+        "heading-default": 6,
+        "shallow": 1,
+        "style-bold": 7,
+        "style-bold-italic": 5,
+        "style-italic": 12,
+        "style-regular": 52,
+        "tight-leading": 6
+      },
+      "random seed": {
+        "body-custom": 9,
+        "body-default": 5,
+        "deep": 1,
+        "dpr-1": 65,
+        "dpr-2": 11,
+        "font-alegreya": 1,
+        "font-alegreya-sans": 1,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 1,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 1,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 3,
+        "font-epilogue": 2,
+        "font-figtree": 1,
+        "font-fira-sans": 2,
+        "font-fraunces": 1,
+        "font-instrument-sans": 2,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 2,
+        "font-lato": 13,
+        "font-libre-baskerville": 2,
+        "font-literata": 1,
+        "font-manrope": 1,
+        "font-merriweather": 2,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 1,
+        "font-outfit": 2,
+        "font-playfair-display": 1,
+        "font-plus-jakarta-sans": 2,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 2,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 1,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 3,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional-base": 65,
+        "heading-custom": 56,
+        "heading-default": 6,
+        "shallow": 1,
+        "style-bold": 7,
+        "style-bold-italic": 5,
+        "style-italic": 12,
+        "style-regular": 52,
+        "tight-leading": 6
+      }
+    },
+    "text-contained-paint": {
+      "fixed seed 20261120": {
+        "alternate": 73,
+        "ancestor": 11,
+        "certified": 49,
+        "dpr-1": 63,
+        "dpr-2": 13,
+        "font-alegreya": 2,
+        "font-alegreya-sans": 2,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 2,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 2,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 1,
+        "font-epilogue": 2,
+        "font-figtree": 2,
+        "font-fira-sans": 1,
+        "font-fraunces": 1,
+        "font-instrument-sans": 1,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 1,
+        "font-lato": 12,
+        "font-libre-baskerville": 2,
+        "font-literata": 2,
+        "font-manrope": 2,
+        "font-merriweather": 1,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 2,
+        "font-outfit": 1,
+        "font-playfair-display": 2,
+        "font-plus-jakarta-sans": 1,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 3,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 2,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 1,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional": 27,
+        "multiline": 19,
+        "reference": 3,
+        "self": 65,
+        "style-bold": 5,
+        "style-bold-italic": 8,
+        "style-italic": 7,
+        "style-regular": 56,
+        "tight-leading": 14,
+        "zero-bleed": 2
+      },
+      "random seed": {
+        "alternate": 73,
+        "ancestor": 11,
+        "certified": 49,
+        "dpr-1": 63,
+        "dpr-2": 13,
+        "font-alegreya": 2,
+        "font-alegreya-sans": 2,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 2,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 2,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 1,
+        "font-epilogue": 2,
+        "font-figtree": 2,
+        "font-fira-sans": 1,
+        "font-fraunces": 1,
+        "font-instrument-sans": 1,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 1,
+        "font-lato": 12,
+        "font-libre-baskerville": 2,
+        "font-literata": 2,
+        "font-manrope": 2,
+        "font-merriweather": 1,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 2,
+        "font-outfit": 1,
+        "font-playfair-display": 2,
+        "font-plus-jakarta-sans": 1,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 3,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 2,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 1,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional": 27,
+        "multiline": 19,
+        "reference": 3,
+        "self": 65,
+        "style-bold": 5,
+        "style-bold-italic": 8,
+        "style-italic": 7,
+        "style-regular": 56,
+        "tight-leading": 14,
+        "zero-bleed": 2
+      }
+    },
+    "text-valid-return": {
+      "fixed seed 20261120": {
+        "alternate": 73,
+        "ancestor": 11,
+        "certified": 49,
+        "dpr-1": 63,
+        "dpr-2": 13,
+        "font-alegreya": 2,
+        "font-alegreya-sans": 2,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 2,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 2,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 1,
+        "font-epilogue": 2,
+        "font-figtree": 2,
+        "font-fira-sans": 1,
+        "font-fraunces": 1,
+        "font-instrument-sans": 1,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 1,
+        "font-lato": 12,
+        "font-libre-baskerville": 2,
+        "font-literata": 2,
+        "font-manrope": 2,
+        "font-merriweather": 1,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 2,
+        "font-outfit": 1,
+        "font-playfair-display": 2,
+        "font-plus-jakarta-sans": 1,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 3,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 2,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 1,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional": 27,
+        "multiline": 19,
+        "reference": 3,
+        "self": 65,
+        "style-bold": 5,
+        "style-bold-italic": 8,
+        "style-italic": 7,
+        "style-regular": 56,
+        "tight-leading": 14,
+        "zero-bleed": 2
+      },
+      "random seed": {
+        "alternate": 73,
+        "ancestor": 11,
+        "certified": 49,
+        "dpr-1": 63,
+        "dpr-2": 13,
+        "font-alegreya": 2,
+        "font-alegreya-sans": 2,
+        "font-arvo": 2,
+        "font-atkinson-hyperlegible": 2,
+        "font-bodoni-moda": 2,
+        "font-crimson-pro": 1,
+        "font-crimson-text": 2,
+        "font-dm-sans": 1,
+        "font-dm-serif-display": 1,
+        "font-epilogue": 2,
+        "font-figtree": 2,
+        "font-fira-sans": 1,
+        "font-fraunces": 1,
+        "font-instrument-sans": 1,
+        "font-instrument-serif": 2,
+        "font-inter": 3,
+        "font-josefin-sans": 1,
+        "font-lato": 12,
+        "font-libre-baskerville": 2,
+        "font-literata": 2,
+        "font-manrope": 2,
+        "font-merriweather": 1,
+        "font-merriweather-sans": 1,
+        "font-montserrat": 2,
+        "font-newsreader": 2,
+        "font-oswald": 2,
+        "font-outfit": 1,
+        "font-playfair-display": 2,
+        "font-plus-jakarta-sans": 1,
+        "font-pt-sans": 1,
+        "font-quattrocento-sans": 3,
+        "font-raleway": 2,
+        "font-rosario": 1,
+        "font-source-code-pro": 2,
+        "font-source-sans-3": 2,
+        "font-source-serif-4": 3,
+        "font-space-grotesk": 1,
+        "font-space-mono": 2,
+        "font-work-sans": 1,
+        "fractional": 27,
+        "multiline": 19,
+        "reference": 3,
+        "self": 65,
+        "style-bold": 5,
+        "style-bold-italic": 8,
+        "style-italic": 7,
+        "style-regular": 56,
+        "tight-leading": 14,
+        "zero-bleed": 2
+      }
+    }
+  },
+  "fixtures": {
+    "manifestSHA256": "3293c1bacecc5b831a95a14fae5391d1458ee7e7e5a53a1f191769f8bd8e7588",
+    "families": 39,
+    "files": [
+      {
+        "family": "inter",
+        "file": "assets/inter-400-normal.woff2",
+        "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+      },
+      {
+        "family": "inter",
+        "file": "assets/inter-700-normal.woff2",
+        "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491"
+      },
+      {
+        "family": "work-sans",
+        "file": "assets/work-sans-400-normal.woff2",
+        "sha256": "418b06936717d2e9b6c7a1fb61acb7e2f40030be4b230452f96505230e7b6b41"
+      },
+      {
+        "family": "work-sans",
+        "file": "assets/work-sans-700-normal.woff2",
+        "sha256": "c1e51267967030c3d8893931aa3b2e087b9caf44332cf7c384f4f4c22da0dadc"
+      },
+      {
+        "family": "josefin-sans",
+        "file": "assets/josefin-sans-400-normal.woff2",
+        "sha256": "242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a"
+      },
+      {
+        "family": "josefin-sans",
+        "file": "assets/josefin-sans-700-normal.woff2",
+        "sha256": "a3c6a58cd814957f4d0f30bd99afae615e74cba87dbef88a276593bcb3b3568b"
+      },
+      {
+        "family": "source-serif-4",
+        "file": "assets/source-serif-4-400-normal.woff2",
+        "sha256": "02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95"
+      },
+      {
+        "family": "source-serif-4",
+        "file": "assets/source-serif-4-700-normal.woff2",
+        "sha256": "7691c51bc286a9014db0048277d2c3f2ad0a90b533dc8adfb16cb22a95390d39"
+      },
+      {
+        "family": "source-sans-3",
+        "file": "assets/source-sans-3-400-normal.woff2",
+        "sha256": "0f73f35e08cde0a2f10c109c6e01d71459d97e4099ecd9a50f1b6c0209e4de2b"
+      },
+      {
+        "family": "source-sans-3",
+        "file": "assets/source-sans-3-700-normal.woff2",
+        "sha256": "ae35266f2ab0d5314ff9a04127931eb26c793e4f1269bb240046d4d2db4b7bb1"
+      },
+      {
+        "family": "rosario",
+        "file": "assets/rosario-400-normal.woff2",
+        "sha256": "1b47c59783dc081625ba9d8c2049603027b19ceec6ecac9175b9ad8a7c179b68"
+      },
+      {
+        "family": "rosario",
+        "file": "assets/rosario-700-normal.woff2",
+        "sha256": "2620559be5feacf55d5f1aa59b80e1f2e3c26aa6b4bebc1ebcea8c4a35cefc03"
+      },
+      {
+        "family": "crimson-text",
+        "file": "assets/crimson-text-400-normal.woff2",
+        "sha256": "538c7067580f457dd3dd98ebaabeb19405c12bdd01674d3db8fd9948ee73c862"
+      },
+      {
+        "family": "crimson-text",
+        "file": "assets/crimson-text-700-normal.woff2",
+        "sha256": "60b9b9640fc716abd752df41f38ad81052f4905e42be2ff3c1f78e851863aee0"
+      },
+      {
+        "family": "crimson-pro",
+        "file": "assets/crimson-pro-400-normal.woff2",
+        "sha256": "d2a3a146387d91b8d476d508849dd1d93a3cbde85d1e0d303e3d5c970726a703"
+      },
+      {
+        "family": "crimson-pro",
+        "file": "assets/crimson-pro-700-normal.woff2",
+        "sha256": "e34581dd821e87e007f5525f03b45f90207539a6c79132851217b5c1a0616c68"
+      },
+      {
+        "family": "montserrat",
+        "file": "assets/montserrat-400-normal.woff2",
+        "sha256": "e66bcd2761ab6924b25ce70dafe10e57a39193c4fea1516730bd9cb5240af6c8"
+      },
+      {
+        "family": "montserrat",
+        "file": "assets/montserrat-700-normal.woff2",
+        "sha256": "f9d9e65b15372cebcafc3acd1e664a564c5c4b23278de4d5760de9a13c530371"
+      },
+      {
+        "family": "arvo",
+        "file": "assets/arvo-400-normal.woff2",
+        "sha256": "b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521"
+      },
+      {
+        "family": "arvo",
+        "file": "assets/arvo-700-normal.woff2",
+        "sha256": "3d908a2c04ec4c59d26d1454008b2d6744480654663a5f88e439f6483976bd37"
+      },
+      {
+        "family": "alegreya",
+        "file": "assets/alegreya-400-normal.woff2",
+        "sha256": "fe33a80f1e2f7200d22980bb3838c168f1e7a36262a3e51ff73f47242e79c21f"
+      },
+      {
+        "family": "alegreya",
+        "file": "assets/alegreya-700-normal.woff2",
+        "sha256": "9625138569ede683bc9d5b92b5c304bd2f5a106dadb2ba6ad757b792b79932bc"
+      },
+      {
+        "family": "alegreya-sans",
+        "file": "assets/alegreya-sans-400-normal.woff2",
+        "sha256": "efc0ba5184e11b9496b0263a1051f778bb1a77c74705a604b9fbd9d58dcffcbb"
+      },
+      {
+        "family": "alegreya-sans",
+        "file": "assets/alegreya-sans-700-normal.woff2",
+        "sha256": "a41d23387ab51efbcf75c14cfb801c235b541a0668f9f882b3ff0fd0537f1628"
+      },
+      {
+        "family": "playfair-display",
+        "file": "assets/playfair-display-400-normal.woff2",
+        "sha256": "1fe9ad5d8b2ebd8ecb8fbd05bed1e3fdfa52dae3f1a04e1c219918442fe9394d"
+      },
+      {
+        "family": "playfair-display",
+        "file": "assets/playfair-display-700-normal.woff2",
+        "sha256": "28453852ea165c47b5a941be00e418402e1407002ed87507f062a1e316328fe6"
+      },
+      {
+        "family": "fira-sans",
+        "file": "assets/fira-sans-400-normal.woff2",
+        "sha256": "3e38d8c01fe97529fbf0a086bf958d724b723ca7fc8be77b4ba5745f6259b6ca"
+      },
+      {
+        "family": "fira-sans",
+        "file": "assets/fira-sans-700-normal.woff2",
+        "sha256": "c753d7153cac2cfeb877264d18f11197ca672d3e04ba1472154a54777a4e354d"
+      },
+      {
+        "family": "quattrocento-sans",
+        "file": "assets/quattrocento-sans-400-normal.woff2",
+        "sha256": "9742ba604632724eab83dd0c2ad080a4cfe1db955a1b0259b1d9e5ef9924365a"
+      },
+      {
+        "family": "quattrocento-sans",
+        "file": "assets/quattrocento-sans-700-normal.woff2",
+        "sha256": "9bf602c966640f4beffed2f1533812323f1d0ae572b8d4572db96d2660b0b8fc"
+      },
+      {
+        "family": "libre-baskerville",
+        "file": "assets/libre-baskerville-400-normal.woff2",
+        "sha256": "3eb80fbca70498126925ce16ff5c20b2fa35e67ae7123ddb46302d2778dfbf0e"
+      },
+      {
+        "family": "libre-baskerville",
+        "file": "assets/libre-baskerville-700-normal.woff2",
+        "sha256": "96fa63376eed93029fa2514a02f5cb80276b016e239426858787de6e794d8619"
+      },
+      {
+        "family": "raleway",
+        "file": "assets/raleway-400-normal.woff2",
+        "sha256": "2318962e7930f55b45907ee85a6b6165ca3bba437b05ca17068a5c876d3de18b"
+      },
+      {
+        "family": "raleway",
+        "file": "assets/raleway-700-normal.woff2",
+        "sha256": "05844cd75b25917a8463edbffc9a952205d327775c54a6697745ababb14a10d7"
+      },
+      {
+        "family": "lato",
+        "file": "assets/lato-400-normal.woff2",
+        "sha256": "918b7dc3e2e2d015c16ce08b57bcb64d2253bafc1707658f361e72865498e537"
+      },
+      {
+        "family": "lato",
+        "file": "assets/lato-700-normal.woff2",
+        "sha256": "c447dd7677b419db7b21dbdfc6277c7816a913ffda76fd2e52702df538de0e49"
+      },
+      {
+        "family": "pt-sans",
+        "file": "assets/pt-sans-400-normal.woff2",
+        "sha256": "2dea6190c113af617923c6b71f7f10ffbdf72074556f79963610254fe40e49be"
+      },
+      {
+        "family": "pt-sans",
+        "file": "assets/pt-sans-700-normal.woff2",
+        "sha256": "05ea99a48ece3c624fd9df15f5cf4e1d94703bde9ed2b384495900f55e28befe"
+      },
+      {
+        "family": "oswald",
+        "file": "assets/oswald-400-normal.woff2",
+        "sha256": "e902b779e43944c300cf8ae5e4a1affa68cb8a823fd263dd2f479c4cdfbd213c"
+      },
+      {
+        "family": "oswald",
+        "file": "assets/oswald-700-normal.woff2",
+        "sha256": "aae665c75af89ea7cb7d8ccc8b0911ea72267442ebcd84f6e3efa041ad3b3c16"
+      },
+      {
+        "family": "merriweather",
+        "file": "assets/merriweather-400-normal.woff2",
+        "sha256": "66f5bd22d738a801a9e58d71920559743b0baaced04be299e3c4feca3dce3556"
+      },
+      {
+        "family": "merriweather",
+        "file": "assets/merriweather-700-normal.woff2",
+        "sha256": "4e1ab49396c02be0d9a2a25eed7bc73781c047d85fcb5dfc2889873eaf992b09"
+      },
+      {
+        "family": "merriweather-sans",
+        "file": "assets/merriweather-sans-400-normal.woff2",
+        "sha256": "283718899a0070a86c04eae7972abb4df8bf7a7a255fa61f5dfb4b99307ff9a3"
+      },
+      {
+        "family": "merriweather-sans",
+        "file": "assets/merriweather-sans-700-normal.woff2",
+        "sha256": "015ba915e162cbaade9ace294e9601f9d7dbd165db4f3a2d400b0240a52cb18c"
+      },
+      {
+        "family": "source-code-pro",
+        "file": "assets/source-code-pro-400-normal.woff2",
+        "sha256": "75aa8cacfd459d58d7c093f3ff0ab8745cc878dfc93c5d4cda052791aeace878"
+      },
+      {
+        "family": "source-code-pro",
+        "file": "assets/source-code-pro-700-normal.woff2",
+        "sha256": "34faf509fa4130733093f36100f76670ff7d93d4889746de11a62a0fe8d82084"
+      },
+      {
+        "family": "instrument-serif",
+        "file": "assets/instrument-serif-400-normal.woff2",
+        "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31"
+      },
+      {
+        "family": "instrument-sans",
+        "file": "assets/instrument-sans-400-normal.woff2",
+        "sha256": "9a91efaa3599a6ef01b2f49e9ec670e3a2f39baeef09c73198f1052cf3bb0850"
+      },
+      {
+        "family": "instrument-sans",
+        "file": "assets/instrument-sans-700-normal.woff2",
+        "sha256": "bcf650536cae57403741af193e1e237c245f8929b936f03601279079a64fd699"
+      },
+      {
+        "family": "dm-serif-display",
+        "file": "assets/dm-serif-display-400-normal.woff2",
+        "sha256": "fdf61e20fd2c0108e0ea28da4daca0035205b4b7fc031a3974b865b704de160a"
+      },
+      {
+        "family": "dm-sans",
+        "file": "assets/dm-sans-400-normal.woff2",
+        "sha256": "4ab51eb2cd7305d177187908d6397474d4520663f6c6e572feb0a64f4fa80006"
+      },
+      {
+        "family": "dm-sans",
+        "file": "assets/dm-sans-700-normal.woff2",
+        "sha256": "35c5efa0e5daa52ee5c6500f5be354bf751fb65c4e49e1d6806c6eb5883e8fe9"
+      },
+      {
+        "family": "fraunces",
+        "file": "assets/fraunces-400-normal.woff2",
+        "sha256": "e558f39453a9c611908be04294b50dea5f21ae6c49b41c6e47f4115e91f90209"
+      },
+      {
+        "family": "fraunces",
+        "file": "assets/fraunces-700-normal.woff2",
+        "sha256": "c38570d224b830056e69484bb9e768e1d3fa7ba4755c8891a3c6d366194d2ff3"
+      },
+      {
+        "family": "epilogue",
+        "file": "assets/epilogue-400-normal.woff2",
+        "sha256": "0af87aa515adb067ff9bb75a0086748d8f16b4a3d20cdfd27c069be07193e484"
+      },
+      {
+        "family": "epilogue",
+        "file": "assets/epilogue-700-normal.woff2",
+        "sha256": "7a2fc4c8568b0905c9f15d9aa8863400ee89e9d5f2130b7cbd3ffcc4716d8d95"
+      },
+      {
+        "family": "plus-jakarta-sans",
+        "file": "assets/plus-jakarta-sans-400-normal.woff2",
+        "sha256": "221a4135d06a4b33abbd535e9a0da4e565d19545ddd9267c4e678a916d54d9b6"
+      },
+      {
+        "family": "plus-jakarta-sans",
+        "file": "assets/plus-jakarta-sans-700-normal.woff2",
+        "sha256": "2050755bf475817c96ac7d914c7f07cc3c2d11ff4b3fb4747b8d41de584aad17"
+      },
+      {
+        "family": "space-grotesk",
+        "file": "assets/space-grotesk-400-normal.woff2",
+        "sha256": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673"
+      },
+      {
+        "family": "space-grotesk",
+        "file": "assets/space-grotesk-700-normal.woff2",
+        "sha256": "35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55"
+      },
+      {
+        "family": "space-mono",
+        "file": "assets/space-mono-400-normal.woff2",
+        "sha256": "fb4a81a2d0a893e5c38c394a7e716a1cef0b24610a0af49c96f6d529bd66bf2b"
+      },
+      {
+        "family": "space-mono",
+        "file": "assets/space-mono-700-normal.woff2",
+        "sha256": "2d46bd159b53f55c41167a4f1540a074649464194fd1e416f5b4694a6c0f282c"
+      },
+      {
+        "family": "newsreader",
+        "file": "assets/newsreader-400-normal.woff2",
+        "sha256": "e66067814f1c672d33a457e4f4d102c818b481420e2234cf685ebdbf2f443904"
+      },
+      {
+        "family": "newsreader",
+        "file": "assets/newsreader-700-normal.woff2",
+        "sha256": "8b5c3b65cbda1d79ed371d23df3ef1fe194e590558965cf9942042441480ec61"
+      },
+      {
+        "family": "figtree",
+        "file": "assets/figtree-400-normal.woff2",
+        "sha256": "8f98dd642986f1fa39c45b89665a57372897c235b36028e0e4a136e43dc5f8ab"
+      },
+      {
+        "family": "figtree",
+        "file": "assets/figtree-700-normal.woff2",
+        "sha256": "7ec4f08d09f91d349917dd6592f6aaae66d8fe1bbd58fa24707961e79236616e"
+      },
+      {
+        "family": "bodoni-moda",
+        "file": "assets/bodoni-moda-400-normal.woff2",
+        "sha256": "e2863d3bbe2e094f1ce98053ee3c6200cfa35f82b9f4cc6fd95fbaead4125d4f"
+      },
+      {
+        "family": "bodoni-moda",
+        "file": "assets/bodoni-moda-700-normal.woff2",
+        "sha256": "595d28347ea02f9adccab277f49a122f04212fd220e972ce0c80fe933c915541"
+      },
+      {
+        "family": "outfit",
+        "file": "assets/outfit-400-normal.woff2",
+        "sha256": "71f028fd2349990b3f8aa643abe767e82e0f596be407ae66f0004ff164121bdb"
+      },
+      {
+        "family": "outfit",
+        "file": "assets/outfit-700-normal.woff2",
+        "sha256": "5d5e3734089a74707292ce8a3e186def34cd63e33879f9ac3689a8d8da9d0706"
+      },
+      {
+        "family": "manrope",
+        "file": "assets/manrope-400-normal.woff2",
+        "sha256": "849290ef12a2eeb9af5c11924120d11aa4ae8b435ed3347d7fc8bc240c293ca3"
+      },
+      {
+        "family": "manrope",
+        "file": "assets/manrope-700-normal.woff2",
+        "sha256": "d2a12c85a831e4b5db341767d0347fa3d1361d22a1fcb3e361a16b6c90080f71"
+      },
+      {
+        "family": "atkinson-hyperlegible",
+        "file": "assets/atkinson-hyperlegible-400-normal.woff2",
+        "sha256": "d64ba838ef5472bba248620ec4fd8b5aa7cf0db2908e0bb230600caf279ba7bc"
+      },
+      {
+        "family": "atkinson-hyperlegible",
+        "file": "assets/atkinson-hyperlegible-700-normal.woff2",
+        "sha256": "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0"
+      },
+      {
+        "family": "literata",
+        "file": "assets/literata-400-normal.woff2",
+        "sha256": "a60c193b55766b68b922e2327e15c2d8c145532f283a27c3411b9c47a8583d18"
+      },
+      {
+        "family": "literata",
+        "file": "assets/literata-700-normal.woff2",
+        "sha256": "1f2985e0fc368aac76f95b847cd05ef6ec4bac2733a648098c62edf990756cf5"
+      }
+    ],
+    "note": "Four requested styles may include browser-synthesized styles. Counts are not a full Cartesian product."
+  },
+  "verification": [
+    "pnpm lint",
+    "pnpm check",
+    "pnpm exec eslint oracles --ext .ts",
+    "pnpm exec tsc --noEmit --target ES2020 --module ES2020 --moduleResolution Bundler --esModuleInterop --resolveJsonModule --skipLibCheck --strict --lib ES2020,DOM,DOM.Iterable oracles/*.ts",
+    "pnpm exec prettier --check oracles src/typography",
+    "git diff --check"
+  ],
+  "checklistVersion": 1,
+  "selfReview": {
+    "ORC-001": "Five approved numeric laws and four reused receiving laws with explicit authority, numeric domains and limits.",
+    "ORC-002": "Input-derived model imports no production semantics. Log/exponential scale differs from production exponentiation; rendering is independently measured in Chrome.",
+    "ORC-003": "Opening law blocks and inline prose distinguish contract, model, grammar, driver, observations and checks; exterior prose updated with code.",
+    "ORC-004": "Reconstruction, ablation, bounds and exclusion recorded above; framework validates every constructed history. No grammar weakening.",
+    "ORC-005": "Drivers call resolveThemeMeasures and createThemeTextStyle respectively; only production performs measure-to-ratio conversion. Returned numeric data and actual DOM geometry are checked.",
+    "ORC-006": "Nine new bound calibrations and generated/authored semantic mutants, including the demonstrated survivor-then-kill exterior challenge.",
+    "ORC-007": "Fixed seed 20261120 plus random campaigns, same budgets and direct framework replay; no raw fc.assert/check.",
+    "ORC-008": "Not applicable: no mutable stateful model; all expectations are pure functions of authored settings.",
+    "ORC-009": "Public size is Inter-reference CSS px; TextMeasure.lineHeight is absolute baseline advance, primitive input is a ratio; profile extents are normalized cap multiples plus pixel bleed.",
+    "ORC-010": "Errors recorded as observations, missing output safely judged, browser fixtures released in finally and browsers closed afterAll; framework preserves shrinking failure.",
+    "ORC-011": "Absolute-versus-ratio shared-fault concern addressed by real baseline measurements from independent authored-number expectations. Remaining optical/fallback claims explicitly limited.",
+    "ORC-012": "Self-review against all checklist entries, base commit and exact uncommitted hashes; no claim of independent approval or a newly reviewed commit.",
+    "ORC-013": "Fractional base versus integer parser, signed versus absolute rhythm, distinct body/header leading, grid-snap boundaries and shallow/deep reserve witnesses distinguish wrong rules.",
+    "ORC-014": "Receiving composition uses real local Chrome and WOFF2 files; no mocks supply the normalization or baseline premises. Components and other browsers unresolved.",
+    "ORC-015": "All required states constructed in fixed/random campaigns; exact per-property counts recorded in reach.",
+    "ORC-016": "Only oracleProperty registration; no example unit tests or standalone campaigns in oracle files."
+  },
+  "limits": [
+    "Finite valid numeric domains only; malformed inputs, other CSS units, responsive ratios and mutation after resolution are not covered.",
+    "Inter cap-ratio normalization equalizes reference capital height, not optical appearance, x-height or width.",
+    "macOS Chrome, local demo WOFF2, DPR1/2 and explicit lines; no arbitrary Unicode/fallback, soft-wrap, other browser or component-cascade guarantee.",
+    "Author-selected tight leading may collide. Profile changes expand only exterior bounds and do not enlarge baseline spacing.",
+    "Composition establishes geometry; the existing direct geometry oracle separately certifies bounded paint specimens with fitting outlines and raster bleed.",
+    "New primitives remain internal; full typography.js facade, component adapters, devtools, theme demo, warnings and MCP are not implemented by this slice."
+  ]
+}

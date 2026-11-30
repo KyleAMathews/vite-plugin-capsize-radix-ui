@@ -1,0 +1,8 @@
+{
+  "id": "block-normal-acquisition-lost",
+  "source": "src/typography/typography.ts",
+  "find": "              ? [Number.parseFloat(this.options.codeBlockFontSize)]",
+  "replace": "              ? []",
+  "intent": "Restore C11: omit exact Inter-normal size needed for the independent block.",
+  "author": "Codex self-generated from adopted laws and independent review findings"
+}

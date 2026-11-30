@@ -1,0 +1,66 @@
+[
+  {
+    "id": "theme-px-parser-decimal-only",
+    "source": "src/typography/theme-measures.ts",
+    "find": "Number.parseFloat(options.baseFontSize ?? `16px`)",
+    "replace": "Number.parseFloat((options.baseFontSize ?? `16px`).replace(/[^\\d.]/g, ``))",
+    "intent": "A decimal-only unit stripper fails exponent-form CSS px numbers while preserving all canonical and trailing-zero strings the existing grammar emits.",
+    "author": "Independent reviewer; self-generated after reading oracle"
+  },
+  {
+    "id": "review-returned-clearance-sign",
+    "source": "src/typography/line-spacing.ts",
+    "find": "    clearance,",
+    "replace": "    clearance: clearance - 5e-11,",
+    "intent": "Expose negative clearance at touching while retaining the original no-overlap status; numeric-only tolerance must not conceal sign contradiction.",
+    "author": "Independent spacing reviewer; parent serialized exact proposed rival before edits."
+  },
+  {
+    "id": "review-profile-minimum-one",
+    "source": "src/typography/vertical-profile.ts",
+    "find": "  if (!faces.length",
+    "replace": "  if (profile.above < 1) return { status: `unverified` }\n  if (!faces.length",
+    "intent": "Wrongly exclude valid zero/sub-cap measurement profiles.",
+    "author": "Independent profile reviewer; parent serialized exact proposed rival before edits."
+  },
+  {
+    "id": "composition-style-drops-partial-theme",
+    "source": "src/typography/theme-style.ts",
+    "find": "resolveThemeMeasures(options.theme)",
+    "replace": "resolveThemeMeasures(options.theme && [options.theme.baseFontSize, options.theme.baseLineHeight, options.theme.headerLineHeight, options.theme.scaleRatio].some(value => value === undefined) ? undefined : options.theme)",
+    "intent": "Discard a legal partial theme object while keeping omitted themes and complete explicit themes correct.",
+    "author": "Independent composition reviewer; after reading source and adopted theme/default laws."
+  },
+  {
+    "id": "composition-inspection-drops-partial-theme",
+    "source": "src/typography/theme-inspection.ts",
+    "find": "resolveThemeMeasures(options.theme)",
+    "replace": "resolveThemeMeasures(options.theme && [options.theme.baseFontSize, options.theme.baseLineHeight, options.theme.headerLineHeight, options.theme.scaleRatio].some(value => value === undefined) ? undefined : options.theme)",
+    "intent": "Discard a legal partial theme object while keeping omitted themes and complete explicit themes correct.",
+    "author": "Independent composition reviewer; after reading source and adopted theme/default laws."
+  },
+  {
+    "id": "composition-inspection-mutates-face-premise",
+    "source": "src/typography/theme-inspection.ts",
+    "find": "  return {\n    measure,",
+    "replace": "  for (const face of options.faces) {\n    if (options.profile.bleed > 0 && face.above > 0) {\n      face.above = Math.max(face.above, options.profile.above)\n    }\n  }\n  return {\n    measure,",
+    "intent": "Clamp supplied ink to a profile when bleed is used, mutating the aliased input that the model later reads and wrongly making leading diagnosis depend on exterior profile.",
+    "author": "Independent composition reviewer; self-generated after reading source, oracle, and framework model sequencing."
+  },
+  {
+    "id": "geometry-review-max-height400",
+    "source": "src/typography/text-style.ts",
+    "find": "\"font-size\": `${fontSize}px`,",
+    "replace": "\"font-size\": `${fontSize}px`,\n    \"max-height\": `400px`,",
+    "intent": "Silently cap longer explicit-line blocks while preserving all current one/two-line geometry observations.",
+    "author": "Independent review; self-generated after reading the oracle"
+  },
+  {
+    "id": "review-returned-clearance-positive",
+    "source": "src/typography/line-spacing.ts",
+    "find": "    clearance,",
+    "replace": "    clearance: clearance + 5e-11,",
+    "intent": "Expose positive clearance with an overlap warning for a tiny real negative clearance; test both directions of public sign consistency.",
+    "author": "Parent follow-up neighbor of independent spacing review."
+  }
+]

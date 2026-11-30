@@ -1,0 +1,98 @@
+[
+  {
+    "id": "input-family-broad-selector",
+    "source": "src/typography/typography.ts",
+    "find": "input.rt-TextFieldInput,input.MuiInputBase-input,input.type-control-input",
+    "replace": "*",
+    "intent": "Apply the protected family to ordinary descendants, replaying the consumer survivor.",
+    "author": "Codex; protected input-family review counterexamples"
+  },
+  {
+    "id": "input-family-loses-channel",
+    "source": "src/typography/typography.ts",
+    "find": "? JSON.stringify(binding.family)",
+    "replace": "? `initial`",
+    "intent": "Register ready faces while preventing input selection, replaying the consumer survivor.",
+    "author": "Codex; protected input-family review counterexamples"
+  },
+  {
+    "id": "input-family-changes-ordinary-root",
+    "source": "src/typography/typography.ts",
+    "find": "    return rules\n  }\n\n  private inputFaceStyles",
+    "replace": "    const chosen = this.inputSourceBindings.find(b=>b.status===`ready`)\n    if(chosen?.status===`ready`) rules[scope][`font-family`]=JSON.stringify(chosen.family)\n    return rules\n  }\n\n  private inputFaceStyles",
+    "intent": "Select the modified source for ordinary root text, replaying the contract survivor.",
+    "author": "Codex; protected input-family review counterexamples"
+  },
+  {
+    "id": "input-family-hides-emitted-faces",
+    "source": "src/typography/typography.ts",
+    "find": "? [binding.css] : []",
+    "replace": "? [`@media not all {${binding.css}}`] : []",
+    "intent": "Hide emitted prepared faces inside an inactive condition while retaining their rule count.",
+    "author": "Codex; protected input-family review counterexamples"
+  },
+  {
+    "id": "input-family-changes-subset",
+    "source": "src/typography/native-input-family-build.ts",
+    "find": "f.css.replace(JSON.stringify(f.family), JSON.stringify(family))",
+    "replace": "f.css.replace(JSON.stringify(f.family), JSON.stringify(family)).replace(/unicode-range:[^;]+;/g, `unicode-range: U+10FFFF;`)",
+    "intent": "Replace the requested subset with unrelated coverage, replaying the contract survivor.",
+    "author": "Codex; protected input-family review counterexamples"
+  },
+  {
+    "id": "input-family-certifies-partial",
+    "source": "src/typography/native-input-family.ts",
+    "find": "  if (\n    missing.length ||\n    source.faces.length !== known.length ||\n    source.faces.some((f) => known.filter((a) => exact(f, a)).length !== 1)\n  )",
+    "replace": "  if (false)",
+    "intent": "Allow a partial or conflicting prepared family to silently substitute a nearby face.",
+    "author": "Codex; protected input-family review counterexamples"
+  },
+  {
+    "id": "input-family-loses-context-metadata",
+    "source": "src/typography/typography.ts",
+    "find": "inputSources: this.inputSources,",
+    "replace": "inputSources: [],",
+    "intent": "Discard prepared metadata while selecting a named typography context.",
+    "author": "Codex; protected input-family review counterexamples"
+  },
+  {
+    "id": "input-family-derived-provenance",
+    "source": "src/typography/native-input-family-build.ts",
+    "find": "      provenance,",
+    "replace": "      provenance: {...provenance,resource},",
+    "intent": "Replace original source identity with the derived artifact resource.",
+    "author": "Codex; protected input-family review counterexamples"
+  },
+  {
+    "id": "input-family-invalid-prelude",
+    "source": "src/typography/native-input-family-build.ts",
+    "find": "f.css.replace(JSON.stringify(f.family), JSON.stringify(family))",
+    "replace": "f.css.replace(JSON.stringify(f.family), JSON.stringify(family)).replace(`@font-face {`, `@font-face invalid {`)",
+    "intent": "Emit a font-face prelude that browsers discard.",
+    "author": "Codex; independent assembly validity review"
+  },
+  {
+    "id": "input-family-important-weight",
+    "source": "src/typography/native-input-family-build.ts",
+    "find": "f.css.replace(JSON.stringify(f.family), JSON.stringify(family))",
+    "replace": "f.css.replace(JSON.stringify(f.family), JSON.stringify(family)).replace(/font-weight: ([0-9]+);/g, `font-weight: $1 !important;`)",
+    "intent": "Invalidate the face weight with an important descriptor.",
+    "author": "Codex; independent assembly validity review"
+  },
+  {
+    "id": "input-family-wrong-format",
+    "source": "src/typography/native-input-family-build.ts",
+    "find": "f.css.replace(JSON.stringify(f.family), JSON.stringify(family))",
+    "replace": "f.css.replace(JSON.stringify(f.family), JSON.stringify(family)).replace(`format(\"truetype\")`, `format(\"woff2\")`)",
+    "intent": "Mislabel TrueType bytes as a compressed WOFF2 source.",
+    "author": "Codex; independent assembly validity review"
+  },
+  {
+    "id": "input-family-first-entry-only",
+    "source": "src/typography/typography.ts",
+    "find": "resolveInputSource(family, this.inputSources, this.fonts)",
+    "replace": "resolveInputSource(family, this.inputSources.slice(0,1), this.fonts)",
+    "intent": "Hide second ready families and duplicate registrations, replaying the catalogue review witness.",
+    "author": "Codex; independent catalogue review"
+  }
+]

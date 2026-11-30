@@ -1,0 +1,8 @@
+{
+  "id": "response-blocks-release",
+  "source": "oracles/demo-app-source.ts",
+  "find": "      const closingBridge = Promise.resolve()\n        .then(() => bridge.close())\n        .catch((e) => {\n          errors.push(`bridge close:${e}`)\n        })\n      await Promise.all([join(), closingBridge])",
+  "replace": "      await join()\n      try { await bridge.close() }\n      catch(e) { errors.push(`bridge close:${e}`) }",
+  "intent": "Restore the review defect: pending response evidence prevents independent bridge release.",
+  "author": "/root"
+}

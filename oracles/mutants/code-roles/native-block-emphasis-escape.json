@@ -1,0 +1,8 @@
+{
+  "id": "native-block-emphasis-escape",
+  "source": "src/typography/code-styles.ts",
+  "find": "${scope} pre :is(strong,b,em,i,.rt-Strong,.rt-Em,.rt-Text,.rt-Heading,.MuiTypography-root), ",
+  "replace": " ",
+  "intent": "Restore RCP06: implicit native block emphasis restores body family/leading without a code wrapper.",
+  "author": "Codex self-generated from adopted laws and independent review findings"
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "demo-text-browser-margins",
+    "source": "demo/headless-components.tsx",
+    "find": "export function Text(p: React.ComponentPropsWithoutRef<typeof R.Text>) {\n  const preview = usePreview()\n  return React.createElement(\n    p.as ?? `span`,\n    {\n      ...attributes(p),\n      className: `demo-headless-text ${p.className ?? ``}`,\n      style: { ...textStyle(p, preview), ...p.style },\n    },\n    p.children\n  )\n}\n",
+    "replace": "export function Text(p: React.ComponentPropsWithoutRef<typeof R.Text>) {\n  const preview = usePreview()\n  return React.createElement(\n    p.as ?? `span`,\n    {\n      ...attributes(p),\n      className: p.className,\n      style: { ...textStyle(p, preview), ...p.style },\n    },\n    p.children\n  )\n}\n",
+    "intent": "Restore browser default block margins by removing the wrapper reset class.",
+    "author": "Codex; actual demo screenshot regression,2026-11-23"
+  },
+  {
+    "id": "demo-heading-browser-margins",
+    "source": "demo/headless-components.tsx",
+    "find": "export function Heading(p: React.ComponentPropsWithoutRef<typeof R.Heading>) {\n  const preview = usePreview()\n  return React.createElement(\n    p.as ?? `h2`,\n    {\n      ...attributes(p),\n      className: `demo-headless-text ${p.className ?? ``}`,\n      style: { ...textStyle(p, preview, true), ...p.style },\n    },\n    p.children\n  )\n}\n",
+    "replace": "export function Heading(p: React.ComponentPropsWithoutRef<typeof R.Heading>) {\n  const preview = usePreview()\n  return React.createElement(\n    p.as ?? `h2`,\n    {\n      ...attributes(p),\n      className: p.className,\n      style: { ...textStyle(p, preview, true), ...p.style },\n    },\n    p.children\n  )\n}\n",
+    "intent": "Restore browser default block margins by removing the wrapper reset class.",
+    "author": "Codex; actual demo screenshot regression,2026-11-23"
+  },
+  {
+    "id": "demo-badge-dot-top",
+    "source": "demo/headless-components.tsx",
+    "find": "alignItems: `center`, gap: space(1)",
+    "replace": "alignItems: `flex-start`, gap: space(1)",
+    "intent": "Restore status dot at the top of the badge.",
+    "author": "Codex; actual screenshot regression,2026-11-23"
+  },
+  {
+    "id": "demo-badge-gap-lost",
+    "source": "demo/headless-components.tsx",
+    "find": "alignItems: `center`, gap: space(1)",
+    "replace": "alignItems: `center`, gap: `0px`",
+    "intent": "Remove rhythm separation between dot and label.",
+    "author": "Codex; actual screenshot regression,2026-11-23"
+  },
+  {
+    "id": "demo-text-authored-margin-lost",
+    "source": "demo/headless-components.tsx",
+    "find": "export function Text(p: React.ComponentPropsWithoutRef<typeof R.Text>) {\n  const preview = usePreview()\n  return React.createElement(\n    p.as ?? `span`,\n    {\n      ...attributes(p),\n      className: `demo-headless-text ${p.className ?? ``}`,\n      style: { ...textStyle(p, preview), ...p.style },\n    },\n    p.children\n  )\n}\n",
+    "replace": "export function Text(p: React.ComponentPropsWithoutRef<typeof R.Text>) {\n  const preview = usePreview()\n  return React.createElement(\n    p.as ?? `span`,\n    {\n      ...attributes(p),\n      className: `demo-headless-text ${p.className ?? ``}`,\n      style: { ...textStyle(p, preview), ...p.style, margin: 0 },\n    },\n    p.children\n  )\n}\n",
+    "intent": "A blanket reset overrides authored spacing on Text.",
+    "author": "Independent oracle review,2026-11-23"
+  },
+  {
+    "id": "demo-heading-authored-margin-lost",
+    "source": "demo/headless-components.tsx",
+    "find": "export function Heading(p: React.ComponentPropsWithoutRef<typeof R.Heading>) {\n  const preview = usePreview()\n  return React.createElement(\n    p.as ?? `h2`,\n    {\n      ...attributes(p),\n      className: `demo-headless-text ${p.className ?? ``}`,\n      style: { ...textStyle(p, preview, true), ...p.style },\n    },\n    p.children\n  )\n}\n",
+    "replace": "export function Heading(p: React.ComponentPropsWithoutRef<typeof R.Heading>) {\n  const preview = usePreview()\n  return React.createElement(\n    p.as ?? `h2`,\n    {\n      ...attributes(p),\n      className: `demo-headless-text ${p.className ?? ``}`,\n      style: { ...textStyle(p, preview, true), ...p.style, margin: 0 },\n    },\n    p.children\n  )\n}\n",
+    "intent": "A blanket reset overrides authored spacing on Heading.",
+    "author": "Independent oracle review,2026-11-23"
+  },
+  {
+    "id": "demo-badge-authored-style-lost",
+    "source": "demo/headless-components.tsx",
+    "find": "style={{ alignItems: `center`, gap: space(1), ...p.style }}",
+    "replace": "style={{ ...p.style, alignItems: `center`, gap: space(1) }}",
+    "intent": "Badge default styling overrides explicit alignment and gap.",
+    "author": "Independent oracle review,2026-11-23"
+  },
+  {
+    "id": "demo-text-my-bottom-lost",
+    "source": "demo/headless-components.tsx",
+    "find": "export function Text(p: React.ComponentPropsWithoutRef<typeof R.Text>) {\n  const preview = usePreview()\n  return React.createElement(\n    p.as ?? `span`,\n    {\n      ...attributes(p),\n      className: `demo-headless-text ${p.className ?? ``}`,\n      style: { ...textStyle(p, preview), ...p.style },\n    },\n    p.children\n  )\n}\n",
+    "replace": "export function Text(p: React.ComponentPropsWithoutRef<typeof R.Text>) {\n  const preview = usePreview()\n  return React.createElement(\n    p.as ?? `span`,\n    {\n      ...attributes(p),\n      className: `demo-headless-text ${p.className ?? ``}`,\n      style: { ...textStyle({ ...p, mt: p.my ?? p.mt, my: undefined }, preview), ...p.style },\n    },\n    p.children\n  )\n}\n",
+    "intent": "Treat vertical margin as top-only and lose unmasked bottom spacing.",
+    "author": "Independent oracle review,2026-11-23"
+  },
+  {
+    "id": "demo-heading-my-bottom-lost",
+    "source": "demo/headless-components.tsx",
+    "find": "export function Heading(p: React.ComponentPropsWithoutRef<typeof R.Heading>) {\n  const preview = usePreview()\n  return React.createElement(\n    p.as ?? `h2`,\n    {\n      ...attributes(p),\n      className: `demo-headless-text ${p.className ?? ``}`,\n      style: { ...textStyle(p, preview, true), ...p.style },\n    },\n    p.children\n  )\n}\n",
+    "replace": "export function Heading(p: React.ComponentPropsWithoutRef<typeof R.Heading>) {\n  const preview = usePreview()\n  return React.createElement(\n    p.as ?? `h2`,\n    {\n      ...attributes(p),\n      className: `demo-headless-text ${p.className ?? ``}`,\n      style: { ...textStyle({ ...p, mt: p.my ?? p.mt, my: undefined }, preview, true), ...p.style },\n    },\n    p.children\n  )\n}\n",
+    "intent": "Treat vertical margin as top-only and lose unmasked bottom spacing.",
+    "author": "Independent oracle review,2026-11-23"
+  },
+  {
+    "id": "demo-badge-partial-defaults-lost",
+    "source": "demo/headless-components.tsx",
+    "find": "style={{ alignItems: `center`, gap: space(1), ...p.style }}",
+    "replace": "style={p.style ?? { alignItems: `center`, gap: space(1) }}",
+    "intent": "Partial style override drops the other badge default.",
+    "author": "Independent oracle review,2026-11-23"
+  }
+]

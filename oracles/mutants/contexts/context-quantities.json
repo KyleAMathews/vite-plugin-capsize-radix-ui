@@ -1,0 +1,74 @@
+[
+  {
+    "id": "review-context-inherited-name",
+    "source": "src/typography/theme-context.ts",
+    "find": "!Object.prototype.hasOwnProperty.call(contexts, name)",
+    "replace": "!contexts[name]",
+    "intent": "Treat inherited prototype property names as authored contexts when absent from the context dictionary.",
+    "author": "Independent oracle-review agent; self-generated after reading oracle"
+  },
+  {
+    "id": "review-context-truncate-font-stacks",
+    "source": "src/typography/theme-context.ts",
+    "find": "[...Object.entries(shared), ...Object.entries(contexts[name])].filter(",
+    "replace": "[...Object.entries(shared), ...Object.entries(contexts[name])].map(([key, value]) => [key, Array.isArray(value) ? value.slice(0, 1) : value]).filter(",
+    "intent": "Drop every fallback family while retaining the first family on context selection.",
+    "author": "Independent oracle-review agent; self-generated after reading oracle"
+  },
+  {
+    "id": "review-rhythm-requires-entire-table",
+    "source": "src/typography/typography.ts",
+    "find": "    return resolveQuantity(quantity, {",
+    "replace": "    if (quantity.basis === `rhythm` && this.options.baseLineHeight === `normal` && this.referenceStatus.status !== `ready`) return null\n    return resolveQuantity(quantity, {",
+    "intent": "Require complete normal evidence for all theme sizes before resolving a rhythm whose exact body measurement may already be available.",
+    "author": "Independent review_quantity_enforcement agent"
+  },
+  {
+    "id": "context-preserves-authored-defaults",
+    "source": "src/typography/typography.ts",
+    "find": "selectContext(this.config, name)",
+    "replace": "selectContext({ ...this.options, contexts: this.config.contexts }, name)",
+    "intent": "Merge already-resolved root defaults and incorrectly pin the heading family.",
+    "author": "Codex self-generated after reading the oracle"
+  },
+  {
+    "id": "quantity-role-step-rounded",
+    "source": "src/typography/typography.ts",
+    "find": "role: this.measures.scale(step)",
+    "replace": "role: this.measures.scale(Math.round(step))",
+    "intent": "Ignore fractional selected-role steps.",
+    "author": "Codex self-generated after reading the oracle"
+  },
+  {
+    "id": "quantity-wrong-body-basis",
+    "source": "src/typography/quantities.ts",
+    "find": "return { basis: `body`, value }",
+    "replace": "return { basis: `role`, value }",
+    "intent": "Send the body quantity through an unrelated dependency.",
+    "author": "Codex self-generated after reading the oracle"
+  },
+  {
+    "id": "quantity-wrong-role-basis",
+    "source": "src/typography/quantities.ts",
+    "find": "return { basis: `role`, value }",
+    "replace": "return { basis: `body`, value }",
+    "intent": "Send the role quantity through an unrelated dependency.",
+    "author": "Codex self-generated after reading the oracle"
+  },
+  {
+    "id": "quantity-wrong-rhythm-basis",
+    "source": "src/typography/quantities.ts",
+    "find": "return { basis: `rhythm`, value }",
+    "replace": "return { basis: `body`, value }",
+    "intent": "Send the rhythm quantity through an unrelated dependency.",
+    "author": "Codex self-generated after reading the oracle"
+  },
+  {
+    "id": "quantity-wrong-px-basis",
+    "source": "src/typography/quantities.ts",
+    "find": "return { basis: `px`, value }",
+    "replace": "return { basis: `rhythm`, value }",
+    "intent": "Send the px quantity through an unrelated dependency.",
+    "author": "Codex self-generated after reading the oracle"
+  }
+]

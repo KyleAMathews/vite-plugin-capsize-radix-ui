@@ -1,0 +1,8 @@
+{
+  "id": "anchor-provenance-corrupted",
+  "source": "src/typography/code-roles.ts",
+  "find": "    source: { ...source },",
+  "replace": "    source: { ...source, capHeight: source.capHeight + 1 },",
+  "intent": "Return corrupted source outline provenance despite correct computed geometry.",
+  "author": "Codex self-generated from adopted laws and independent review findings"
+}

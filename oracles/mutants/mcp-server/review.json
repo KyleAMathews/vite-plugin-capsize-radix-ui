@@ -1,0 +1,26 @@
+[
+  {
+    "id": "drop-own-context-keys",
+    "source": "mcp/src/schema.ts",
+    "find": "contexts: ownRecord(optionsSchema).optional(),",
+    "replace": "contexts: z.record(z.string(), optionsSchema).optional(),",
+    "intent": "Original review defect: silently drop and skip validation of own __proto__ context.",
+    "author": "Independent MCP review,2026-11-23"
+  },
+  {
+    "id": "drop-own-reference-keys",
+    "source": "mcp/src/schema.ts",
+    "find": "lineHeights: ownRecord(positive),",
+    "replace": "lineHeights: z.record(z.string(), positive),",
+    "intent": "Original record defect in reference evidence: drop own keys and skip validation.",
+    "author": "Independent MCP review,2026-11-23"
+  },
+  {
+    "id": "reject-scientific-pixels",
+    "source": "mcp/src/schema.ts",
+    "find": ".regex(/^\\+?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?px$/)",
+    "replace": ".regex(/^(?:\\d+(?:\\.\\d*)?|\\.\\d+)px$/)",
+    "intent": "Reject positive finite CSS exponent pixel notation accepted by the engine.",
+    "author": "Independent MCP review,2026-11-23"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "id": "required-request-hidden",
+  "source": "oracles/demo-app-source.ts",
+  "find": "        errors.push(`request:${JSON.stringify(failed)}`)",
+  "replace": "        void failed",
+  "intent": "Retain raw failed request but allow demanded resource acquisition failure to look semantic.",
+  "author": "/root"
+}

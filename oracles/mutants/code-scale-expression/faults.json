@@ -1,0 +1,26 @@
+[
+  {
+    "id": "code-denominator-unit-scale",
+    "replace": "\"--type-code-scale\": `1`",
+    "intent": "Ignore the current code-em adjustment when sizing reduced nested code",
+    "source": "src/typography/code-styles.ts",
+    "find": "\"--type-code-scale\": activeRatio",
+    "author": "self-generated from local-code denominator design and independent dependency review"
+  },
+  {
+    "id": "code-denominator-source-scale",
+    "replace": "\"--type-code-scale\": `var(--type-font-scale, 1)`",
+    "intent": "Use surrounding source em correction after code has substituted its own differently scaled face",
+    "source": "src/typography/code-styles.ts",
+    "find": "\"--type-code-scale\": activeRatio",
+    "author": "self-generated from local-code denominator design and independent dependency review"
+  },
+  {
+    "id": "code-denominator-loses-italic",
+    "replace": "\"--type-code-scale\": `calc(var(--type-source-code-normal-ratio) * (1 - var(--type-code-is-bold, 0)) + var(--type-source-code-bold-ratio) * var(--type-code-is-bold, 0))`",
+    "intent": "Lose the active italic/bold-italic source ratio while retaining normal/bold behavior",
+    "source": "src/typography/code-styles.ts",
+    "find": "\"--type-code-scale\": activeRatio",
+    "author": "self-generated from local-code denominator design and independent dependency review"
+  }
+]

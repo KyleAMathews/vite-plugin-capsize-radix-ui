@@ -1,0 +1,58 @@
+[
+  {
+    "id": "native-sx-original",
+    "find": "      if (key === `fontSize`)\n        return [\n          {\n            \"&&&\": {\n              fontSize: request,\n            },\n          },\n        ]\n",
+    "replace": " ",
+    "intent": "Remove explicit same-element font-size priority and restore original defect",
+    "source": "src/typography/mui.ts",
+    "author": "native-sx behavioral challenges"
+  },
+  {
+    "id": "native-sx-ignore-zero",
+    "find": "if (key === `fontSize`)",
+    "replace": "if (key === `fontSize` && Number.parseFloat(String(request)) !== 0)",
+    "intent": "Treat a resolved zero size as omitted",
+    "source": "src/typography/mui.ts",
+    "author": "native-sx behavioral challenges"
+  },
+  {
+    "id": "native-sx-flatten-media",
+    "find": "        return nativeTypographyRequests(request).map((style) => ({\n          [key]: style,\n        }))",
+    "replace": "        return nativeTypographyRequests(request)",
+    "intent": "Publish responsive native sizes without their media conditions",
+    "source": "src/typography/mui.ts",
+    "author": "native-sx behavioral challenges"
+  },
+  {
+    "id": "native-sx-default-override",
+    "find": "  if (!value || typeof value !== `object`) return []",
+    "replace": "  if (!value || typeof value !== `object`) return []\n  if (!Object.prototype.hasOwnProperty.call(value, `fontSize`) && !Object.keys(value).some(key => key.startsWith(`@media`))) return [{ \"&&&\": { fontSize: 11 } }]",
+    "intent": "Override native defaults even when no font size was requested",
+    "source": "src/typography/mui.ts",
+    "author": "native-sx behavioral challenges"
+  },
+  {
+    "id": "native-sx-weak-priority",
+    "find": "\"&&&\"",
+    "replace": "\"&\"",
+    "intent": "Let semantic normalization replace an explicit native raw size",
+    "source": "src/typography/mui.ts",
+    "author": "native-sx behavioral challenges"
+  },
+  {
+    "id": "native-sx-omit-strings",
+    "find": "if (key === `fontSize`)",
+    "replace": "if (key === `fontSize` && typeof request === `number`)",
+    "intent": "Ignore string-valued native font sizes",
+    "source": "src/typography/mui.ts",
+    "author": "native-sx behavioral challenges"
+  },
+  {
+    "id": "native-sx-rem-becomes-px",
+    "find": "            fontSize: request,",
+    "replace": "            fontSize: typeof request === `string` ? request.replace(`rem`, `px`) : request,",
+    "intent": "Treat a rem request as a px request",
+    "source": "src/typography/mui.ts",
+    "author": "native-sx behavioral challenges"
+  }
+]

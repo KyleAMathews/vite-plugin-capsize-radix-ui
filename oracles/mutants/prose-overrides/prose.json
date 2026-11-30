@@ -1,0 +1,106 @@
+[
+  {
+    "id": "prose-mui-ignore-native",
+    "source": "src/typography/mui.ts",
+    "find": "...marginRequests(\n              theme.unstable_sx((ownerState.sx || {}) as never)\n            ),",
+    "replace": "...[],",
+    "intent": "Original defect: ignore all native authored margins in managed composition.",
+    "author": "Codex, self-generated semantic fault, 2026-11-22"
+  },
+  {
+    "id": "prose-mui-zero-is-omitted",
+    "source": "src/typography/mui.ts",
+    "find": "return [{ \"--type-margin-end\": terms[0] }]",
+    "replace": "return [{ \"--type-margin-end\": terms[0] === `0px` ? `initial` : terms[0] }]",
+    "intent": "Treat an explicit end zero as absence.",
+    "author": "Codex, self-generated semantic fault, 2026-11-22"
+  },
+  {
+    "id": "prose-mui-erase-terminal",
+    "source": "src/typography/mui.ts",
+    "find": "marginBlockEnd: `calc(var(--type-margin-end, 0px) + var(--type-after-offset))`,\n        },",
+    "replace": "marginBlockEnd: `var(--type-after-offset)`,\n        },",
+    "intent": "Original terminal defect: remove explicit and implicit end values alike.",
+    "author": "Codex, self-generated semantic fault, 2026-11-22"
+  },
+  {
+    "id": "prose-mui-no-local-reset",
+    "source": "src/typography/mui.ts",
+    "find": "\"--type-margin-end\": ownerState.gutterBottom\n                ? `0.35em`\n                : `initial`",
+    "replace": "\"--type-margin-end\": ownerState.gutterBottom\n                ? `0.35em`\n                : `inherit`",
+    "intent": "Let ancestor native end spacing leak into an omitted descendant.",
+    "author": "Codex, self-generated semantic fault, 2026-11-22"
+  },
+  {
+    "id": "prose-mui-reverse-order",
+    "source": "src/typography/mui.ts",
+    "find": "if (Array.isArray(value)) return value.flatMap(marginRequests)",
+    "replace": "if (Array.isArray(value)) return [...value].reverse().flatMap(marginRequests)",
+    "intent": "Reverse native sx array precedence.",
+    "author": "Codex, self-generated semantic fault, 2026-11-22"
+  },
+  {
+    "id": "prose-mui-skip-responsive",
+    "source": "src/typography/mui.ts",
+    "find": "return marginRequests(request).map((style) => ({ [key]: style }))",
+    "replace": "return []",
+    "intent": "Ignore active native responsive margins.",
+    "author": "Codex, self-generated semantic fault, 2026-11-22"
+  },
+  {
+    "id": "prose-mui-shorthand-end",
+    "source": "src/typography/mui.ts",
+    "find": "\"--type-margin-end\": terms[2] ?? terms[0]",
+    "replace": "\"--type-margin-end\": terms[0]",
+    "intent": "Use the top term for the end of a three/four-term shorthand.",
+    "author": "Codex, self-generated semantic fault, 2026-11-22"
+  },
+  {
+    "id": "prose-mui-break-calc",
+    "source": "src/typography/mui.ts",
+    "find": "if (/\\s/.test(char) && depth === 0)",
+    "replace": "if (/\\s/.test(char))",
+    "intent": "Split a finite nested calc length on its internal whitespace.",
+    "author": "Codex, self-generated semantic fault, 2026-11-22"
+  },
+  {
+    "id": "prose-radix-absence-is-zero",
+    "source": "src/typography/typography.ts",
+    "find": "\"--margin-bottom\": `initial`",
+    "replace": "\"--margin-bottom\": `0px`",
+    "intent": "Original reset defect: make omitted native margin indistinguishable from explicit zero.",
+    "author": "Codex, self-generated semantic fault, 2026-11-22"
+  },
+  {
+    "id": "prose-radix-erase-terminal",
+    "source": "src/typography/typography.ts",
+    "find": "\"margin-block-end\": `calc(var(--margin-bottom, 0px) + var(--type-after-offset, 0px))`,\n      }\n      rules[\n        `${scope} :where(.rt-TextFieldRoot",
+    "replace": "\"margin-block-end\": `var(--type-after-offset, 0px)`,\n      }\n      rules[\n        `${scope} :where(.rt-TextFieldRoot",
+    "intent": "Original terminal defect: erase explicit terminal end spacing.",
+    "author": "Codex, self-generated semantic fault, 2026-11-22"
+  },
+  {
+    "id": "prose-radix-drop-correction",
+    "source": "src/typography/typography.ts",
+    "find": "\"margin-block-end\": `calc(var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)}) + var(--type-after-offset, 0px))`",
+    "replace": "\"margin-block-end\": `var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)})`",
+    "intent": "Let authored end requests replace profile correction as well as the contextual gap.",
+    "author": "Codex, self-generated semantic fault, 2026-11-22"
+  },
+  {
+    "id": "prose-radix-body-ignores-native",
+    "source": "src/typography/typography.ts",
+    "find": "`${scope} .type-prose > :is(p.rt-Text, div.rt-Text, .rt-Heading)`",
+    "replace": "`${scope} .type-prose > :is(.rt-Heading)`",
+    "intent": "Body-only original defect: preserve heading overrides while prose body margins remain ignored.",
+    "author": "Codex, self-generated semantic fault, 2026-11-22"
+  },
+  {
+    "id": "prose-mui-logical-shorthand-end",
+    "source": "src/typography/mui.ts",
+    "find": "\"--type-margin-end\": terms[1] ?? terms[0]",
+    "replace": "\"--type-margin-end\": terms[0]",
+    "intent": "Use the start term for the end of a two-term native logical margin shorthand.",
+    "author": "Codex, self-generated semantic fault, 2026-11-22"
+  }
+]

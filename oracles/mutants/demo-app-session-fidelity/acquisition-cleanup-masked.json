@@ -1,0 +1,8 @@
+{
+  "id": "acquisition-cleanup-masked",
+  "source": "oracles/demo-app-source.ts",
+  "find": "    if (cleanup.length)",
+  "replace": "    if (false)",
+  "intent": "Restore the review defect: later cleanup errors are absent from the thrown acquisition error inventory.",
+  "author": "/root"
+}

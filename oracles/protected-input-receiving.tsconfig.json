@@ -1,0 +1,1 @@
+{"extends":"./native-input.tsconfig.json","include":["protected-input-receiving.oracle.test.ts","native-input-driver.ts","native-input-fixture.tsx"]}

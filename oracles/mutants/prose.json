@@ -1,0 +1,234 @@
+[
+  {
+    "id": "prose-lost-rule-0",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, iframe, img, hr, address)`]",
+    "replace": "[`${prose} .oracle-missing-0`]",
+    "intent": "Drop the receiving rule for :where(h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, iframe, img, hr, address)",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-1",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} p`]",
+    "replace": "[`${prose} .oracle-missing-1`]",
+    "intent": "Drop the receiving rule for p",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-2",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(ul, ol)`]",
+    "replace": "[`${prose} .oracle-missing-2`]",
+    "intent": "Drop the receiving rule for :where(ul, ol)",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-3",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} li`]",
+    "replace": "[`${prose} .oracle-missing-3`]",
+    "intent": "Drop the receiving rule for li",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-4",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(li + li)`]",
+    "replace": "[`${prose} .oracle-missing-4`]",
+    "intent": "Drop the receiving rule for :where(li + li)",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-5",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} li > :where(ul, ol)`]",
+    "replace": "[`${prose} .oracle-missing-5`]",
+    "intent": "Drop the receiving rule for li > :where(ul, ol)",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-6",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} blockquote`]",
+    "replace": "[`${prose} .oracle-missing-6`]",
+    "intent": "Drop the receiving rule for blockquote",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-7",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(li, blockquote, dd) p`]",
+    "replace": "[`${prose} .oracle-missing-7`]",
+    "intent": "Drop the receiving rule for :where(li, blockquote, dd) p",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-8",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} li > p`]",
+    "replace": "[`${prose} .oracle-missing-8`]",
+    "intent": "Drop the receiving rule for li > p",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-9",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(blockquote, li, dd, figure) > :last-child`]",
+    "replace": "[`${prose} .oracle-missing-9`]",
+    "intent": "Drop the receiving rule for :where(blockquote, li, dd, figure) > :last-child",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-10",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} li:last-child`]",
+    "replace": "[`${prose} .oracle-missing-10`]",
+    "intent": "Drop the receiving rule for li:last-child",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-11",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(strong, b, dt, th)`]",
+    "replace": "[`${prose} .oracle-missing-11`]",
+    "intent": "Drop the receiving rule for :where(strong, b, dt, th)",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-12",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(code, pre, kbd, samp)`]",
+    "replace": "[`${prose} .oracle-missing-12`]",
+    "intent": "Drop the receiving rule for :where(code, pre, kbd, samp)",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-13",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(code, kbd, samp)`]",
+    "replace": "[`${prose} .oracle-missing-13`]",
+    "intent": "Drop the receiving rule for :where(code, kbd, samp)",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-14",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} pre`]",
+    "replace": "[`${prose} .oracle-missing-14`]",
+    "intent": "Drop the receiving rule for pre",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-15",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} pre :where(code, kbd, samp)`]",
+    "replace": "[`${prose} .oracle-missing-15`]",
+    "intent": "Drop the receiving rule for pre :where(code, kbd, samp)",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-16",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} img`]",
+    "replace": "[`${prose} .oracle-missing-16`]",
+    "intent": "Drop the receiving rule for img",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-17",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} hr`]",
+    "replace": "[`${prose} .oracle-missing-17`]",
+    "intent": "Drop the receiving rule for hr",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-18",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} table`]",
+    "replace": "[`${prose} .oracle-missing-18`]",
+    "intent": "Drop the receiving rule for table",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-19",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(td, th)`]",
+    "replace": "[`${prose} .oracle-missing-19`]",
+    "intent": "Drop the receiving rule for :where(td, th)",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-20",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(th, td):first-child`]",
+    "replace": "[`${prose} .oracle-missing-20`]",
+    "intent": "Drop the receiving rule for :where(th, td):first-child",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-21",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(th, td):last-child`]",
+    "replace": "[`${prose} .oracle-missing-21`]",
+    "intent": "Drop the receiving rule for :where(th, td):last-child",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-22",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(abbr[title], acronym)`]",
+    "replace": "[`${prose} .oracle-missing-22`]",
+    "intent": "Drop the receiving rule for :where(abbr[title], acronym)",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-23",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(sub, sup)`]",
+    "replace": "[`${prose} .oracle-missing-23`]",
+    "intent": "Drop the receiving rule for :where(sub, sup)",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-24",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} sub`]",
+    "replace": "[`${prose} .oracle-missing-24`]",
+    "intent": "Drop the receiving rule for sub",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-lost-rule-25",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} sup`]",
+    "replace": "[`${prose} .oracle-missing-25`]",
+    "intent": "Drop the receiving rule for sup",
+    "author": "Codex; source-derived boundary loss, authored after reading the oracle"
+  },
+  {
+    "id": "prose-list-original-geometry-defect",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} :where(ul, ol)`]: {\n      ...bodyStyle,",
+    "replace": "[`${prose} :where(ul, ol)`]: {",
+    "intent": "Restore the original unnormalized list exterior.",
+    "author": "Codex; original defect after oracle design"
+  },
+  {
+    "id": "prose-heading-original-spacing-defect",
+    "source": "src/typography/typography.ts",
+    "find": "\"margin-block\": `0 ${this.rhythm(o.blockMarginBottom)}`,",
+    "replace": "\"margin-block\": `${this.rhythm(1.5)} ${this.rhythm(0.5)}`,",
+    "intent": "Restore half-rhythm below headings versus full rhythm below lists.",
+    "author": "Codex; original defect after oracle design"
+  },
+  {
+    "id": "prose-marker-line-height-defect",
+    "source": "src/typography/prose-styles.ts",
+    "find": "[`${prose} li::marker`]: { \"line-height\": `0` },",
+    "replace": "[`${prose} li::marker`]: { \"line-height\": `inherit` },",
+    "intent": "Restore the Firefox marker strut that increases actual list line height.",
+    "author": "Codex; browser-derived defect, oracle RED before repair"
+  }
+]

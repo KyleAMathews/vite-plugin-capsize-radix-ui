@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "target": "ES2022", "lib": ["ES2022", "DOM", "DOM.Iterable"] },
+  "include": ["responsive-edges.oracle.test.ts", "responsive-edges.vitest.config.ts"]
+}

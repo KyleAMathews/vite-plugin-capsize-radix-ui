@@ -1,0 +1,8 @@
+{
+  "source": "src/typography/font-coverage.ts",
+  "author": "Codex coverage-profile reviewer; self-generated from reviewed semantic findings",
+  "id": "coverage-unclamped-above-limiter",
+  "find": "Math.max(0, bounds.above / face.referenceCapHeight)",
+  "replace": "bounds.above / face.referenceCapHeight",
+  "intent": "Leak a negative ascent into a descent-limiting sample instead of retaining a baseline-containing interval."
+}

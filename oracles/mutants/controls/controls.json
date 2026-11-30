@@ -1,0 +1,82 @@
+[
+  {
+    "id": "control-omit-padding-block-start",
+    "source": "src/typography/control-layout.ts",
+    "find": "    \"padding-block-start\": `max(0px, calc(${above} - 1cap))`,",
+    "replace": "    \"padding-block-start\": `0px`,",
+    "intent": "Remove padding-block-start from the shared control label packet.",
+    "author": "Codex, semantic fault for native controls, 2026-11-22"
+  },
+  {
+    "id": "control-omit-padding-block-end",
+    "source": "src/typography/control-layout.ts",
+    "find": "    \"padding-block-end\": below,",
+    "replace": "    \"padding-block-end\": `0px`,",
+    "intent": "Remove padding-block-end from the shared control label packet.",
+    "author": "Codex, semantic fault for native controls, 2026-11-22"
+  },
+  {
+    "id": "control-omit-margin-block-start",
+    "source": "src/typography/control-layout.ts",
+    "find": "    \"margin-block-start\": `calc((1lh + ${cap}em) / 2 - max(1cap, ${above}))`,",
+    "replace": "    \"margin-block-start\": `0px`,",
+    "intent": "Remove margin-block-start from the shared control label packet.",
+    "author": "Codex, semantic fault for native controls, 2026-11-22"
+  },
+  {
+    "id": "control-omit-margin-block-end",
+    "source": "src/typography/control-layout.ts",
+    "find": "    \"margin-block-end\": `calc((1lh - ${cap}em) / 2 - ${below})`,",
+    "replace": "    \"margin-block-end\": `0px`,",
+    "intent": "Remove margin-block-end from the shared control label packet.",
+    "author": "Codex, semantic fault for native controls, 2026-11-22"
+  },
+  {
+    "id": "control-wrong-reference-cap",
+    "source": "src/typography/control-layout.ts",
+    "find": "const cap = inter.capHeight / inter.unitsPerEm",
+    "replace": "const cap = .5",
+    "intent": "Normalize control reference placement against the wrong cap ratio.",
+    "author": "Codex, semantic fault for native controls, 2026-11-22"
+  },
+  {
+    "id": "control-font-derived-minimum",
+    "source": "src/typography/control-layout.ts",
+    "find": "* ${inter.capHeight / inter.unitsPerEm}em",
+    "replace": "* 1cap",
+    "intent": "Original font-dependent minimum-height defect, particularly visible in Firefox.",
+    "author": "Codex, semantic fault for native controls, 2026-11-22"
+  },
+  {
+    "id": "control-no-minimum-inset",
+    "source": "src/typography/control-layout.ts",
+    "find": "+ ${inset}px",
+    "replace": "+ 0px",
+    "intent": "Lose the adapter-authored exterior inset from its profile minimum.",
+    "author": "Codex, semantic fault for native controls, 2026-11-22"
+  },
+  {
+    "id": "control-unscoped-select-centering",
+    "source": "src/typography/mui.ts",
+    "find": "\"&:has(> .type-control-label)\":",
+    "replace": "\"&\":",
+    "intent": "Center ordinary selects too, disrupting their native truncation layout.",
+    "author": "Codex, semantic fault for native controls, 2026-11-22"
+  },
+  {
+    "id": "control-select-without-centering",
+    "source": "src/typography/mui.ts",
+    "find": "display: `flex`,",
+    "replace": "display: `block`,",
+    "intent": "Lose the explicit protected select slot centering.",
+    "author": "Codex, semantic fault for native controls, 2026-11-22"
+  },
+  {
+    "id": "control-lost-local-profile",
+    "source": "src/typography/mui.ts",
+    "find": "\"--type-profile-above\": String(o.profile.above)",
+    "replace": "\"--type-profile-above\": `1`",
+    "intent": "Lose the MUI theme-local profile in protected label receivers.",
+    "author": "Codex, semantic fault for native controls, 2026-11-22"
+  }
+]

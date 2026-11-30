@@ -1,0 +1,5 @@
+{
+  "extends": "../demo/tsconfig.json",
+  "compilerOptions": { "lib": ["ES2022", "DOM", "DOM.Iterable"] },
+  "include": ["mixed-scope*.ts", "mixed-scope*.tsx", "../src/typography"]
+}

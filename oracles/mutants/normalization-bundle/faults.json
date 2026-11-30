@@ -1,0 +1,34 @@
+[
+  {
+    "id": "local-source-scale-lost",
+    "source": "src/typography/font-normalization.ts",
+    "find": "...nativeFontSizeTokens(),\n      \"font-size-adjust\": `none`,\n      \"font-size\": activeFontSize,",
+    "replace": "...nativeFontSizeTokens(),\n      \"--type-font-scale\": `1`,\n      \"font-size-adjust\": `none`,\n      \"font-size\": activeFontSize,",
+    "intent": "Discard local face correction at emphasis/weight boundaries",
+    "author": "behavioral normalization grouping review"
+  },
+  {
+    "id": "local-aliases-lost",
+    "source": "src/typography/font-normalization.ts",
+    "find": "...nativeFontSizeTokens(),\n      \"font-size-adjust\": `none`,\n      \"font-size\": activeFontSize,",
+    "replace": "...Object.fromEntries(Object.entries(nativeFontSizeTokens()).filter(([key]) => !/^--(?:font-size-|text-|leading-)/.test(key))),\n      \"font-size-adjust\": `none`,\n      \"font-size\": activeFontSize,",
+    "intent": "Inherit stale ancestor aliases instead of local weight/slant values",
+    "author": "behavioral normalization grouping review"
+  },
+  {
+    "id": "reference-leading-lost",
+    "source": "src/typography/font-normalization.ts",
+    "find": "`calc(${ratio} / var(--type-font-scale))`",
+    "replace": "`${ratio}`",
+    "intent": "Let physical face scaling change requested reference line spacing",
+    "author": "behavioral normalization grouping review"
+  },
+  {
+    "id": "code-exclusion-lost",
+    "source": "src/typography/font-normalization.ts",
+    "find": "const bodyText = `:where(:not(${codeOwner},${codeOwner} *))`",
+    "replace": "const bodyText = ``",
+    "intent": "Let body normalization overwrite code and block roles",
+    "author": "behavioral normalization grouping review"
+  }
+]

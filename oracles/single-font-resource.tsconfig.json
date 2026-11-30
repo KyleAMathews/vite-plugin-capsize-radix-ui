@@ -1,0 +1,10 @@
+{
+  "extends": "./prepared-font-binding.tsconfig.json",
+  "include": [
+    "single-font-resource*.ts",
+    "shared-input-view*.ts",
+    "prepared-font-app*.ts",
+    "../src/typography/**/*.ts",
+    "../mcp/src/schema.ts"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "malformed-font-record",
+  "source": "oracles/partial-font-refresh-driver.ts",
+  "find": "{ ...evidenceIdentity, kind: `font`, trace: receipt }",
+  "replace": "undefined",
+  "intent": "Write invalid JSON bytes for the font receipt; the provenance oracle must judge the malformed output instead of throwing in its parser.",
+  "author": "/root"
+}

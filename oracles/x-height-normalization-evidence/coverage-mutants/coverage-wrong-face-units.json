@@ -1,0 +1,8 @@
+{
+  "source": "src/typography/font-coverage.ts",
+  "author": "Codex coverage-profile reviewer; self-generated from reviewed semantic findings",
+  "id": "coverage-wrong-face-units",
+  "find": "capHeight: face.referenceCapHeight,",
+  "replace": "capHeight: faces[0].referenceCapHeight,",
+  "intent": "Use the first face reference unit when normalizing another face with different provider units."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "native-strong-source-weight-lost",
+  "source": "src/typography/code-styles.ts",
+  "find": "strong:not(.MuiTypography-root),b:not(.MuiTypography-root)",
+  "replace": "strong,b",
+  "intent": "Restore C22: generic semantic bold state overrides an explicit MUI typography variant weight.",
+  "author": "Codex self-generated from adopted native source precedence and independent review findings"
+}

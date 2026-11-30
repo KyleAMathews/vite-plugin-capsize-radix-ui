@@ -1,0 +1,10 @@
+[
+  {
+    "id": "ink-forgets-rerouting",
+    "source": "oracles/ink-transport.ts",
+    "find": "graph[edge.to][edge.reverse].capacity += flow",
+    "replace": "void flow",
+    "intent": "Remove reverse capacity so a greedy first pairing cannot be reassigned to retain all lawful ink.",
+    "author": "Codex; independent instrument review competition witness"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "native-inherit-original",
+    "find": "  // Native inherit uses the parent's face even on em/i. Keep its normalization\n  // state inherited too; explicit code/emphasis mergers still own their slant.\n  Object.assign(result.options.components.MuiTypography.styleOverrides, {\n    inherit: {\n      \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\": {\n        \"--type-font-is-italic\": `inherit`,\n        \"--type-code-is-italic\": `inherit`,\n      },\n    },\n  })\n",
+    "replace": " ",
+    "intent": "Restore normal inherited face with freshly italic normalization metrics",
+    "source": "src/typography/mui.ts",
+    "author": "native-inheritance behavioral challenges"
+  },
+  {
+    "id": "native-inherit-body-only",
+    "find": "        \"--type-code-is-italic\": `inherit`,",
+    "replace": " ",
+    "intent": "Preserve source metrics but leave code metrics freshly italic",
+    "source": "src/typography/mui.ts",
+    "author": "native-inheritance behavioral challenges"
+  },
+  {
+    "id": "native-inherit-code-only",
+    "find": "        \"--type-font-is-italic\": `inherit`,",
+    "replace": " ",
+    "intent": "Preserve code metrics but leave source metrics freshly italic",
+    "source": "src/typography/mui.ts",
+    "author": "native-inheritance behavioral challenges"
+  },
+  {
+    "id": "native-inherit-force-normal",
+    "find": "  // Native inherit uses the parent's face even on em/i. Keep its normalization\n  // state inherited too; explicit code/emphasis mergers still own their slant.\n  Object.assign(result.options.components.MuiTypography.styleOverrides, {\n    inherit: {\n      \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\": {\n        \"--type-font-is-italic\": `inherit`,\n        \"--type-code-is-italic\": `inherit`,\n      },\n    },\n  })\n",
+    "replace": "  // Native inherit uses the parent's face even on em/i. Keep its normalization\n  // state inherited too; explicit code/emphasis mergers still own their slant.\n  Object.assign(result.options.components.MuiTypography.styleOverrides, {\n    inherit: {\n      \"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\": {\n        \"--type-font-is-italic\": `0`,\n        \"--type-code-is-italic\": `0`,\n      },\n    },\n  })\n",
+    "intent": "Force normal correction even below actual italic parents",
+    "source": "src/typography/mui.ts",
+    "author": "native-inheritance behavioral challenges"
+  },
+  {
+    "id": "native-inherit-unguarded-merger",
+    "find": "\"&&&:not(:where(pre,code,kbd,samp,.rt-Code))\"",
+    "replace": "\"&&&\"",
+    "intent": "Inherit source flags even when a native Code/Em merger explicitly selects italic",
+    "source": "src/typography/mui.ts",
+    "author": "native-inheritance behavioral challenges"
+  }
+]

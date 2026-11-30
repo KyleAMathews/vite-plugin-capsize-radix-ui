@@ -1,0 +1,10 @@
+{
+  "extends": "../demo/tsconfig.json",
+  "compilerOptions": { "lib": ["ES2022", "DOM", "DOM.Iterable"] },
+  "include": [
+    "demo-receiving*.ts",
+    "demo-receiving*.tsx",
+    "../demo",
+    "../src/typography"
+  ]
+}

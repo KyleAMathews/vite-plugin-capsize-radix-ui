@@ -1,0 +1,8 @@
+{
+  "id": "bridge-filename-collision",
+  "source": "oracles/partial-font-refresh-driver.ts",
+  "find": "`${evidenceIdentity!.invocation}-bridge.json`",
+  "replace": "`bridge.json`",
+  "intent": "Reuse the bridge filename across invocations; exclusive writes expose missing evidence rather than silently replacing it.",
+  "author": "/root"
+}

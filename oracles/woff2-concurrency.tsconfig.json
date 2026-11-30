@@ -1,0 +1,8 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "woff2-*.ts",
+    "codec-receiving-entry.ts",
+    "../src/typography/woff2-owned.ts"
+  ]
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "binding-use-original",
+    "source": "src/typography/typography.ts",
+    "find": "this.fonts = this.preparedBinding.fonts",
+    "replace": "this.fonts = this.originalFonts",
+    "intent": "Use stale measurements.",
+    "author": "Codex; self-generated after reading the oracles; selected semantic challenges only"
+  },
+  {
+    "id": "binding-keep-original-slots",
+    "source": "src/typography/prepared-font-family.ts",
+    "find": "const fonts = original.filter((font) => !families.has(name(font.family)))",
+    "replace": "const fonts = [...original]",
+    "intent": "Borrow original faces under a prepared family.",
+    "author": "Codex; self-generated after reading the oracles; selected semantic challenges only"
+  },
+  {
+    "id": "binding-oblique-copy-normal",
+    "source": "src/typography/prepared-font-family.ts",
+    "find": "          ...originalFace,",
+    "replace": "          ...originalFace,\n          appearance: parent.measurement.appearance,",
+    "intent": "Lose synthetic width evidence.",
+    "author": "Codex; self-generated after reading the oracles; selected semantic challenges only"
+  },
+  {
+    "id": "binding-oblique-orphan",
+    "source": "src/typography/prepared-font-family.ts",
+    "find": "face.source.resource === originalFace.resource &&",
+    "replace": "true &&",
+    "intent": "Accept orphan synthetic lineage.",
+    "author": "Codex; self-generated after reading the oracles; selected semantic challenges only"
+  },
+  {
+    "id": "binding-accept-wrong-final",
+    "source": "src/typography/prepared-font-family.ts",
+    "find": "m.resource !== face.resource ||",
+    "replace": "false ||",
+    "intent": "Accept measurements for different final bytes.",
+    "author": "Codex; self-generated after reading the oracles; selected semantic challenges only"
+  },
+  {
+    "id": "binding-family-original",
+    "source": "src/typography/typography.ts",
+    "find": ".map((name) => {\n        const alias = this.preparedBinding.families.get(name.toLowerCase())\n        return alias === undefined ? family([name]) : JSON.stringify(alias)\n      })",
+    "replace": ".map((name) => family([name]))",
+    "intent": "Lose registration alias.",
+    "author": "Codex; self-generated after reading the oracles; selected semantic challenges only"
+  },
+  {
+    "id": "binding-alias-generic",
+    "source": "src/typography/typography.ts",
+    "find": "return alias === undefined ? family([name]) : JSON.stringify(alias)",
+    "replace": "return family([alias ?? name])",
+    "intent": "Interpret a named alias as generic CSS.",
+    "author": "Codex; self-generated after reading the oracles; selected semantic challenges only"
+  },
+  {
+    "id": "binding-source-provenance",
+    "source": "src/typography/static-font-family.ts",
+    "find": "resource: face.provenance.resource,",
+    "replace": "resource: face.asset.resource,",
+    "intent": "Report final bytes as source bytes.",
+    "author": "Codex; self-generated after reading the oracles; selected semantic challenges only"
+  },
+  {
+    "id": "binding-inspection-hidden",
+    "source": "src/typography/project-inspection.ts",
+    "find": "preparedSourceStatus: theme.preparedSourceStatus,",
+    "replace": "preparedSourceStatus: [],",
+    "intent": "Hide source inspection.",
+    "author": "Codex; self-generated after reading the oracles; selected semantic challenges only"
+  },
+  {
+    "id": "binding-schema-dropped",
+    "source": "mcp/src/schema.ts",
+    "find": "preparedSources: z.array(preparedSourceSchema).optional(),",
+    "replace": "preparedSources: z.array(preparedSourceSchema).optional().transform(() => undefined),",
+    "intent": "Lose source metadata at MCP JSON handoff.",
+    "author": "Codex; self-generated after reading the oracles; selected semantic challenges only"
+  },
+  {
+    "id": "binding-context-dropped",
+    "source": "src/typography/typography.ts",
+    "find": "return new Typography(selectContext(this.config, name), {\n      reference: this.reference,\n      fonts: this.originalFonts,\n      preparedSources: this.preparedSources,",
+    "replace": "return new Typography(selectContext(this.config, name), {\n      reference: this.reference,\n      fonts: this.originalFonts,\n      preparedSources: [],",
+    "intent": "Lose prepared source metadata at reconstruction.",
+    "author": "Codex; self-generated after reading the oracles; selected semantic challenges only"
+  },
+  {
+    "id": "binding-snapshot-dropped",
+    "source": "src/typography/typography.ts",
+    "find": "return new Typography(options, {\n      reference: this.reference,\n      fonts: this.originalFonts,\n      preparedSources: this.preparedSources,",
+    "replace": "return new Typography(options, {\n      reference: this.reference,\n      fonts: this.originalFonts,\n      preparedSources: [],",
+    "intent": "Lose prepared source metadata at reconstruction.",
+    "author": "Codex; self-generated after reading the oracles; selected semantic challenges only"
+  },
+  {
+    "id": "binding-ignore-shared-metrics",
+    "source": "src/typography/prepared-font-family.ts",
+    "find": "!sameMeasurements(a.measurement, b.measurement)",
+    "replace": "false",
+    "intent": "Accept contradictory measured geometry for one final registered face.",
+    "author": "Codex; reviewer-motivated challenge"
+  },
+  {
+    "id": "binding-inspection-empty-facts",
+    "source": "src/typography/project-inspection.ts",
+    "find": "preparedSourceStatus: theme.preparedSourceStatus,",
+    "replace": "preparedSourceStatus: theme.preparedSourceStatus.map((s) => s.status === `ready` ? { ...s, faces: [] } : { ...s, requested: [] }),",
+    "intent": "Preserve source record count while discarding the promised provenance.",
+    "author": "Codex; reviewer-motivated challenge"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "extends": "../demo/tsconfig.json",
+  "include": [
+    "demo-support.oracle.test.ts",
+    "code-font-inputs.ts",
+    "apparent-size-model.ts"
+  ],
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "paths": {
+      "react": ["example/node_modules/@types/react"],
+      "react/*": ["example/node_modules/@types/react/*"],
+      "@mui/material": ["example/node_modules/@mui/material"],
+      "@radix-ui/themes": ["example/node_modules/@radix-ui/themes"],
+      "react-dom": ["example/node_modules/@types/react-dom"],
+      "react-dom/*": ["example/node_modules/@types/react-dom/*"]
+    }
+  },
+  "include": [
+    "../src",
+    "./mui-responsive-ownership*.ts",
+    "./mui-responsive-ownership-fixture.tsx"
+  ]
+}

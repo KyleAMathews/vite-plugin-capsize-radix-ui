@@ -1,0 +1,8 @@
+{
+  "id": "finish-context-close-omitted",
+  "source": "oracles/demo-app-source.ts",
+  "find": "        try {\n          await page.context().close()\n        } catch (e) {",
+  "replace": "        try {\n          void page\n        } catch (e) {",
+  "intent": "Do not attempt owned-context fallback after failed final page close.",
+  "author": "/root"
+}

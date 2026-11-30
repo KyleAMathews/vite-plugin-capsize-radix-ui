@@ -1,0 +1,42 @@
+[
+  {
+    "id": "integration-fixed-gap",
+    "source": "src/typography/integration-spacing.ts",
+    "find": "return (rhythm * density) / 16",
+    "replace": "return density",
+    "intent": "Original defect: fixed native spacing ignores body rhythm.",
+    "author": "Codex, self-generated semantic fault, 2026-11-21"
+  },
+  {
+    "id": "integration-flat-radix",
+    "source": "src/typography/integration-spacing.ts",
+    "find": "[4, 8, 12, 16, 24, 32, 40, 48, 64]",
+    "replace": "[4, 8, 12, 16, 20, 24, 28, 32, 36]",
+    "intent": "Flatten Radix's nonlinear steps after its16px anchor.",
+    "author": "Codex, self-generated semantic fault, 2026-11-21"
+  },
+  {
+    "id": "integration-wrong-mui-unit",
+    "source": "src/typography/mui.ts",
+    "find": "8 * integrationSpacingUnit(",
+    "replace": "4 * integrationSpacingUnit(",
+    "intent": "Give MUI Radix's smallest coefficient instead of its own8px spacing unit.",
+    "author": "Codex, self-generated semantic fault, 2026-11-21"
+  },
+  {
+    "id": "integration-lost-portal-scope",
+    "source": "src/typography/radix.ts",
+    "find": "portalProps: { className }",
+    "replace": "portalProps: { className: `unscoped-portal` }",
+    "intent": "Lose active Radix typography in portalled content.",
+    "author": "Codex, self-generated semantic fault, 2026-11-21"
+  },
+  {
+    "id": "integration-font-derived-reserve",
+    "source": "src/typography/mui.ts",
+    "find": "paddingBlockStart: block.paddingBlockStart",
+    "replace": "paddingBlockStart: `calc((${o.profile.above} - 1) * 1cap + ${o.profile.bleed}px)`",
+    "intent": "Reintroduce font-derived exterior padding instead of the Inter reference, exposing the Bodoni Moda discrepancy.",
+    "author": "Codex, self-generated semantic fault, 2026-11-21"
+  }
+]

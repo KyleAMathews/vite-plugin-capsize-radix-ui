@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "module": "ESNext" },
+  "include": [
+    "native-input-source.oracle.test.ts",
+    "../src/typography/font-source-build.ts",
+    "../src/typography/font-tools.d.ts"
+  ]
+}

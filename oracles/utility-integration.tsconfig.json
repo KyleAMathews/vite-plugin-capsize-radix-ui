@@ -1,0 +1,24 @@
+{
+  "extends": "./headless-integration.tsconfig.json",
+  "include": [
+    "utility-integration*.ts",
+    "utility-integration*.tsx",
+    "../src/typography",
+    "../demo/shadcn"
+  ],
+  "compilerOptions": {
+    "paths": {
+      "react": ["example/node_modules/@types/react"],
+      "react/*": ["example/node_modules/@types/react/*"],
+      "react-dom": ["example/node_modules/@types/react-dom"],
+      "react-dom/*": ["example/node_modules/@types/react-dom/*"],
+      "class-variance-authority": [
+        "example/node_modules/class-variance-authority"
+      ],
+      "clsx": ["example/node_modules/clsx"],
+      "tailwind-merge": ["example/node_modules/tailwind-merge"],
+      "lucide-react": ["example/node_modules/lucide-react"],
+      "radix-ui": ["example/node_modules/radix-ui"]
+    }
+  }
+}

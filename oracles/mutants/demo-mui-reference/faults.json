@@ -1,0 +1,34 @@
+[
+  {
+    "id": "demo-mui-restores-raw-em",
+    "source": "demo/components.tsx",
+    "find": "...typography.fontStyle(heading, token.fontSize),",
+    "replace": "...typography.fontStyle(heading, token.fontSize), \"font-size\": `${token.fontSize}px`,",
+    "intent": "Use a raw reference token as the physical CSS em, retaining the other reference metadata.",
+    "author": "Codex; self-generated original-defect replay"
+  },
+  {
+    "id": "demo-mui-code-retains-body-size",
+    "source": "demo/components.tsx",
+    "find": "...codeSourceStyle(typography, token.fontSize, heading),",
+    "replace": "...codeSourceStyle(typography, typography.tokens[2].fontSize, heading),",
+    "intent": "Leave inline code at the body base when the native size prop changes.",
+    "author": "Codex; self-generated source/code handoff fault"
+  },
+  {
+    "id": "demo-mui-retains-variant-offsets",
+    "source": "demo/components.tsx",
+    "find": "...createReferenceLayout(text),",
+    "replace": "...createReferenceLayout({ ...text, fontSize: typography.tokens[heading ? 6 : 2].fontSize }),",
+    "intent": "Retain body1/native h1 geometry after selecting another size prop.",
+    "author": "Codex; retained independently reviewed composition defect"
+  },
+  {
+    "id": "demo-mui-ignores-size-step",
+    "source": "demo/components.tsx",
+    "find": "const token = typography.tokens[index - 1]",
+    "replace": "const token = typography.tokens[2]",
+    "intent": "Ignore native size-step props while keeping the theme body reference size valid.",
+    "author": "Codex; self-generated live size-step fault"
+  }
+]

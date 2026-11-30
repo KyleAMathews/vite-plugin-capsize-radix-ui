@@ -1,0 +1,26 @@
+[
+  {
+    "id": "devtools-panel-reset-submit",
+    "find": "            type=\"button\"\n",
+    "replace": "            type=\"submit\"\n",
+    "intent": "Original review defect: Reset submits its enclosing form.",
+    "source": "src/devtools/panel.tsx",
+    "author": "Independent panel review witnesses,2026-11-23"
+  },
+  {
+    "id": "devtools-panel-default-label",
+    "find": "label: defaultHeadingLabel",
+    "replace": "label: `Theme default \u00b7 1.1\u00d7`",
+    "intent": "Original review defect: default label ignores supplied heading leading.",
+    "source": "src/devtools/panel.tsx",
+    "author": "Independent panel review witnesses,2026-11-23"
+  },
+  {
+    "id": "devtools-panel-missing-reference",
+    "find": "id={controlId(`body-leading`)}\n              disabled={bodyRatio === undefined}",
+    "replace": "id={controlId(`body-leading`)}\n              disabled={!ready}",
+    "intent": "Original review defect: ready=true with no compiled theme enables a fabricated zero reference transition.",
+    "source": "src/devtools/panel.tsx",
+    "author": "Independent panel review witnesses,2026-11-23"
+  }
+]

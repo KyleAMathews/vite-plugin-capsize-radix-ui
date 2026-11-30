@@ -1,0 +1,90 @@
+[
+  {
+    "id": "inspection-drops-theme",
+    "source": "src/typography/theme-inspection.ts",
+    "find": "resolveThemeMeasures(options.theme)",
+    "replace": "resolveThemeMeasures()",
+    "intent": "Ignore authored numeric theme settings.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "inspection-heading-at-base",
+    "source": "src/typography/theme-inspection.ts",
+    "find": "theme.heading(options.step)",
+    "replace": "theme.heading(0)",
+    "intent": "Ignore selected heading scale step.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "inspection-first-face-only",
+    "source": "src/typography/theme-inspection.ts",
+    "find": "assessVerticalProfile(options.faces, options.profile)",
+    "replace": "assessVerticalProfile(options.faces.slice(0, 1), options.profile)",
+    "intent": "Ignore a later requested face overflowing the profile.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "inspection-drop-unknown",
+    "source": "src/typography/theme-inspection.ts",
+    "find": "assessVerticalProfile(options.faces, options.profile)",
+    "replace": "assessVerticalProfile(options.faces.filter((face) => face.known), options.profile)",
+    "intent": "Certify only the known subset of faces.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "inspection-bleed-qualifies",
+    "source": "src/typography/theme-inspection.ts",
+    "find": "assessVerticalProfile(options.faces, options.profile)",
+    "replace": "assessVerticalProfile(options.faces, { above: options.profile.above + options.profile.bleed, below: options.profile.below + options.profile.bleed })",
+    "intent": "Use raster bleed to qualify outlines for a smaller profile.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "inspection-profile-lost",
+    "source": "src/typography/theme-inspection.ts",
+    "find": "assessVerticalProfile(options.faces, options.profile)",
+    "replace": "assessVerticalProfile(options.faces, { above: 1, below: 0 })",
+    "intent": "Replace the chosen profile at inspection.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "inspection-leading-uses-body",
+    "source": "src/typography/theme-inspection.ts",
+    "find": "leadingAssessment: assessLineSpacing({\n      measure,",
+    "replace": "leadingAssessment: assessLineSpacing({\n      measure: theme.body,",
+    "intent": "Inspect headings using body measures.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "inspection-leading-replaced-by-profile",
+    "source": "src/typography/theme-inspection.ts",
+    "find": "faces: options.faces,",
+    "replace": "faces: [{ above: options.profile.above, below: options.profile.below, known: true }],",
+    "intent": "Use exterior profile reserves as measured line ink.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "inspection-always-multiline",
+    "source": "src/typography/theme-inspection.ts",
+    "find": "multiline: options.multiline",
+    "replace": "multiline: true",
+    "intent": "Diagnose overlap even for single-line text.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "inspection-leading-ignores-later-face",
+    "source": "src/typography/theme-inspection.ts",
+    "find": "faces: options.faces,",
+    "replace": "faces: options.faces.slice(0, 1),",
+    "intent": "Ignore later-face evidence at the leading boundary.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "inspection-repairs-author-leading",
+    "source": "src/typography/theme-inspection.ts",
+    "find": "  return {\n    measure,",
+    "replace": "  measure.lineHeight = Math.max(measure.lineHeight, 100)\n  return {\n    measure,",
+    "intent": "Silently enlarge authored baseline advance during inspection.",
+    "author": "Codex; self-generated after reading the oracle"
+  }
+]

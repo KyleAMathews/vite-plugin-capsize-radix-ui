@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-21T22:21:12.115604+00:00",
+  "state": "Local uncommitted working snapshot. No publish or commit.",
+  "oraclePin": "6d05f05",
+  "lawAuthority": "Kyle Mathews (KyleAMathews), 2026-11-21: profiles consume authored surrounding space; preserve font scale, line height and rhythm; diagnose insufficient space without automatic changes.",
+  "sourceHashes": {
+    "src/typography/reference-layout.ts": "a98fb8aab8ca0c2c704c09e14c5a2d199de0127a266598eb2b6f3b44a295f9bb",
+    "src/typography/text-style.ts": "3eb3a8dd38cf2d5d53b15016cd58264b20b72604796e170e23ff5f97c0834e37",
+    "src/typography/typography.ts": "953ef68309cc249cbaad2567293298022252ea9016cfe67db18b1d71214aad8b",
+    "src/typography/prose-styles.ts": "0b8487f338a55f0863201d24fa1e80a4e43bebc91f1429cfce17c836f5079925",
+    "src/typography/mui.ts": "0583de524cc01bce46a99387566ff7276eb3f85a36f06cb3005aa367a06e3ce4",
+    "src/typography/index.ts": "e3f81342a46c7e654dbf42ae52ab95f547b3c943bb1841069145a35b4e360048",
+    "oracles/reference-composition.oracle.test.ts": "f234434c87203904505ec3cea592f1a86aa90fb0fc2d7c673cc109171ba11894",
+    "oracles/spacing-budget.oracle.test.ts": "c32fe2d6843a474862495d6820a17f4590e1056cbeafcb278ebb4c6a035995c4",
+    "oracles/integration-composition.oracle.test.ts": "fc003d560ed231faa435202a6f45c9f22ddd837beb4fa98511006e9b125d76bd",
+    "oracles/composition-browser-driver.ts": "fcfad5c5306cbd9cb494820dd1b8b837de98cd424b457aceebe57c72e9651d53",
+    "oracles/integration-fixture.tsx": "b0e82ea95eb6a10520de13ab174d42bdca684a4a6f3b70448da3c10b78aa9e9a",
+    "oracles/prose.oracle.test.ts": "d4db1801b160ed68ad942b853ff68bafb05e1eb92f834b7d74f983aad5abd321",
+    "oracles/mutants/composition/relationships.json": "a6baee4e96e81cf10367baf1d772777c648236f52fcbcfb664d5e356d90781ae",
+    "oracles/mutants/composition/protection-guards.json": "4fa2a0dd152ecd8beabfb15577f1db40a9dce2544feca2b6094a854452f1694d",
+    "demo/test-reference-spacing.cjs": "b0379997ba2538673c9db6aa4791f226a306d337390c0a878acc11246d7c5588",
+    "demo/test-prose.cjs": "032ddbc122fbe6e92c08e062d1c78ec70a1dcfde404fcc00971eba8f29d8452b",
+    "package.json": "4ab3bbfdac7d378961e443515e35c597badd81b7aa19366f143b38bd77ddb54e",
+    "demo/styles.css": "bf8680b62dda33f0660931baff71262beb4a4363df28fffffd6a7c375d730559",
+    "demo/main.tsx": "b9b9f3439d75f297d6cddbe0328bfada32c788fda1db1ce86a2c97d2f5418d57"
+  },
+  "runs": {
+    "system": {
+      "run": {
+        "id": "a95937837584",
+        "inputs": "5 source files, 16 oracle files, 1 ordinary test files, 12 authored mutants, seed 20261121, pool threads; a partial run (--only or --sample)"
+      },
+      "checks": 3444,
+      "mutations": 31,
+      "gaps": 0,
+      "nondeterministicTraceCount": 12
+    },
+    "chromium": {
+      "run": {
+        "id": "529c4b395e78",
+        "inputs": "1 source files, 2 oracle files, 0 ordinary test files, 0 authored mutants, seed 20261121, pool threads"
+      },
+      "checks": 161,
+      "mutations": 19,
+      "gaps": 0,
+      "nondeterministicTraceCount": 0
+    },
+    "firefox": {
+      "run": {
+        "id": "206c2285fe62",
+        "inputs": "1 source files, 2 oracle files, 0 ordinary test files, 0 authored mutants, seed 20261121, pool threads"
+      },
+      "checks": 161,
+      "mutations": 19,
+      "gaps": 0,
+      "nondeterministicTraceCount": 0
+    },
+    "webkit": {
+      "run": {
+        "id": "206c2285fe62",
+        "inputs": "1 source files, 2 oracle files, 0 ordinary test files, 0 authored mutants, seed 20261121, pool threads"
+      },
+      "checks": 161,
+      "mutations": 19,
+      "gaps": 0,
+      "nondeterministicTraceCount": 0
+    }
+  },
+  "coverage": {
+    "generatedMutationSet": "Complete 19-mutant generated set for src/typography/reference-layout.ts, in all three browser engines.",
+    "systemMutationSet": "19 generated layout mutations +10 targeted composition regressions +2 standalone protection guards. This is selected coverage, not every generated mutation in the five source files.",
+    "recursiveGrammar": "Random branching paragraph/list/quote trees through depth4; reversible generated alternating ladders through20; constructed depth16 regression.",
+    "fonts": 39,
+    "profiles": ["compact", "regular", "extended"],
+    "browserCases": 351,
+    "proseFlowCases": 216,
+    "caption": "At16/20, last-to-first paragraph baseline distance remains40px within renderer precision."
+  },
+  "red": {
+    "originalCode": "/tmp/reference-composition-corrected-red",
+    "missingDiagnostic": "/tmp/spacing-budget-red",
+    "note": "The initial fixture accidentally put the scope and prose class on the same node. It was corrected, and original composition source was temporarily restored and tested before retaining the implementation. Earlier invalid-scope output is not used as defect evidence."
+  },
+  "checks": [
+    "Root/demo/oracle strict TypeScript",
+    "Changed-file ESLint and Prettier",
+    "Public ESM/CJS/declarations build",
+    "Demo build",
+    "Three-browser reference-spacing and prose harnesses",
+    "git diff --check"
+  ],
+  "limits": [
+    "Finite font files, explicit Latin specimens and bounded recursive trees; not infinite-depth proof or universal Unicode/fallback safety.",
+    "Spacing diagnostics compare supplied metric envelopes, not actual glyph contour intersections. Clipped ancestors require sufficient authored inset.",
+    "Broad system run flags12 varying traces in the pre-existing generated integration histories, while all their law comparisons pass. New isolated composition runs flag0.",
+    "The first broad attempt had one mutation execution timeout; the unchanged-law rerun with a180s mutant budget killed31/31.",
+    "Oracle opening comments were aligned with existing enforcement after the system run; the final core run includes those comments. No enforcement or production changes followed the system run.",
+    "The demo specimen rows still use custom layout parents. Migrate them to managed native layouts and align the preview MUI size overrides with native variants before claiming profile-stable composition there."
+  ],
+  "demoRefinements": {
+    "articleSpacing": "Deck keeps the reference after-offset; the byline has no duplicate top margin in noncollapsing prose. Nine browser/profile cases match reference placement within .02px.",
+    "proseRerun": "216/216 checks passed after the demo-only correction.",
+    "visualReview": "Chromium full-page journal screenshot inspected."
+  }
+}

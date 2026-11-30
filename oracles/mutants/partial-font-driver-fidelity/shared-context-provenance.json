@@ -1,0 +1,8 @@
+{
+  "id": "shared-context-provenance",
+  "source": "oracles/partial-font-refresh-driver.ts",
+  "find": "(inject as (key: string) => unknown)(`oracleGaps`)",
+  "replace": "JSON.parse(readFileSync(process.env.ORACLE_GAPS_STATE!, `utf8`))",
+  "intent": "Infer invocation identity from the shared diagnostic file instead of the context-local provider.",
+  "author": "/root"
+}

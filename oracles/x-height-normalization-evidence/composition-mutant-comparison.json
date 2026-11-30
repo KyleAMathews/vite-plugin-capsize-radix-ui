@@ -1,0 +1,156 @@
+{
+  "beforeMutants": 109,
+  "afterMutants": 108,
+  "sharedKeys": 22,
+  "sharedPreviouslyKilled": 22,
+  "sharedKeyRegressions": [],
+  "sharedExactEdits": 91,
+  "sharedExactPreviouslyKilled": 90,
+  "sharedExactRegressions": [],
+  "beforeAuthored": [
+    {
+      "id": "authored:nested-edge-cap-0",
+      "authored": true,
+      "authoredId": "nested-edge-cap-0",
+      "source": "src/typography/prose-styles.ts",
+      "key": "src/typography/prose-styles.ts#authored:nested-edge-cap-0",
+      "operator": "authored",
+      "function": "createProseStyles",
+      "intent": "Restore the original capital-edge metadata under a lowercase-trimmed container and displace nested baselines.",
+      "author": "Codex; original defect from rendered RED; authored after reading the oracle",
+      "original": "[`${prose} li > :where(ul, ol)`]: {\n      \"margin-block-start\": half,\n      \"margin-block-end\": half,\n      \"padding-block\": `0`,\n      \"text-box-trim\": `none`,\n      \"text-box-edge\": `ex alphabetic`",
+      "replacement": "[`${prose} li > :where(ul, ol)`]: {\n      \"margin-block-start\": half,\n      \"margin-block-end\": half,\n      \"padding-block\": `0`,\n      \"text-box-trim\": `none`,\n      \"text-box-edge\": `cap alphabetic`",
+      "line": 52,
+      "outcome": "killed",
+      "by": [
+        "typography-prose-relationships > fixed seed 20261121: zero block spacing"
+      ],
+      "laws": [
+        "prose relationships"
+      ],
+      "randomAlso": false,
+      "seconds": 3.8521285840000017
+    },
+    {
+      "id": "authored:nested-edge-cap-1",
+      "authored": true,
+      "authoredId": "nested-edge-cap-1",
+      "source": "src/typography/prose-styles.ts",
+      "key": "src/typography/prose-styles.ts#authored:nested-edge-cap-1",
+      "operator": "authored",
+      "function": "createProseStyles",
+      "intent": "Restore the original capital-edge metadata under a lowercase-trimmed container and displace nested baselines.",
+      "author": "Codex; original defect from rendered RED; authored after reading the oracle",
+      "original": "[`${prose} :where(li, blockquote, dd) p`]: {\n      \"padding-block\": `0`,\n      \"text-box-trim\": `none`,\n      \"text-box-edge\": `ex alphabetic`",
+      "replacement": "[`${prose} :where(li, blockquote, dd) p`]: {\n      \"padding-block\": `0`,\n      \"text-box-trim\": `none`,\n      \"text-box-edge\": `cap alphabetic`",
+      "line": 63,
+      "outcome": "killed",
+      "by": [
+        "typography-prose-relationships > fixed seed 20261121: zero block spacing",
+        "reference-composition > fixed seed 20261121: depth16 alternating containers"
+      ],
+      "laws": [
+        "prose relationships",
+        "reference composition"
+      ],
+      "randomAlso": false,
+      "seconds": 2.6558977080000004
+    },
+    {
+      "id": "authored:nested-edge-cap-2",
+      "authored": true,
+      "authoredId": "nested-edge-cap-2",
+      "source": "src/typography/prose-styles.ts",
+      "key": "src/typography/prose-styles.ts#authored:nested-edge-cap-2",
+      "operator": "authored",
+      "function": "createProseStyles",
+      "intent": "Restore the original capital-edge metadata under a lowercase-trimmed container and displace nested baselines.",
+      "author": "Codex; original defect from rendered RED; authored after reading the oracle",
+      "original": "[`${prose} :where(ul, ol, blockquote) :where(ul, ol), ${prose} :where(ul, ol, blockquote) blockquote`]:\n      {\n        \"padding-block\": `0`,\n        \"text-box-trim\": `none`,\n        \"text-box-edge\": `ex alphabetic`",
+      "replacement": "[`${prose} :where(ul, ol, blockquote) :where(ul, ol), ${prose} :where(ul, ol, blockquote) blockquote`]:\n      {\n        \"padding-block\": `0`,\n        \"text-box-trim\": `none`,\n        \"text-box-edge\": `cap alphabetic`",
+      "line": 68,
+      "outcome": "killed",
+      "by": [
+        "reference-composition > fixed seed 20261121: nested bare-quote"
+      ],
+      "laws": [
+        "reference composition"
+      ],
+      "randomAlso": false,
+      "seconds": 3.137672958999996
+    }
+  ],
+  "afterAuthored": [
+    {
+      "id": "authored:nested-edge-cap-0",
+      "authored": true,
+      "authoredId": "nested-edge-cap-0",
+      "source": "src/typography/prose-styles.ts",
+      "key": "src/typography/prose-styles.ts#authored:nested-edge-cap-0",
+      "operator": "authored",
+      "function": "createProseStyles",
+      "intent": "Restore the original capital-edge metadata under a lowercase-trimmed container and displace nested baselines.",
+      "author": "Codex; original defect from rendered RED; authored after reading the oracle",
+      "original": "[`${prose} li > :where(ul, ol)`]: {\n      \"margin-block-start\": half,\n      \"margin-block-end\": half,\n      \"padding-block\": `0`,\n      \"text-box-trim\": `none`,\n      \"text-box-edge\": `ex alphabetic`",
+      "replacement": "[`${prose} li > :where(ul, ol)`]: {\n      \"margin-block-start\": half,\n      \"margin-block-end\": half,\n      \"padding-block\": `0`,\n      \"text-box-trim\": `none`,\n      \"text-box-edge\": `cap alphabetic`",
+      "line": 52,
+      "outcome": "killed",
+      "by": [
+        "typography-prose-relationships > fixed seed 20261121: zero block spacing"
+      ],
+      "laws": [
+        "prose relationships"
+      ],
+      "randomAlso": false,
+      "seconds": 4.002232624999997
+    },
+    {
+      "id": "authored:nested-edge-cap-1",
+      "authored": true,
+      "authoredId": "nested-edge-cap-1",
+      "source": "src/typography/prose-styles.ts",
+      "key": "src/typography/prose-styles.ts#authored:nested-edge-cap-1",
+      "operator": "authored",
+      "function": "createProseStyles",
+      "intent": "Restore the original capital-edge metadata under a lowercase-trimmed container and displace nested baselines.",
+      "author": "Codex; original defect from rendered RED; authored after reading the oracle",
+      "original": "[`${prose} :where(li, blockquote, dd) p`]: {\n      \"padding-block\": `0`,\n      \"text-box-trim\": `none`,\n      \"text-box-edge\": `ex alphabetic`",
+      "replacement": "[`${prose} :where(li, blockquote, dd) p`]: {\n      \"padding-block\": `0`,\n      \"text-box-trim\": `none`,\n      \"text-box-edge\": `cap alphabetic`",
+      "line": 63,
+      "outcome": "killed",
+      "by": [
+        "typography-prose-relationships > fixed seed 20261121: zero block spacing",
+        "reference-composition > fixed seed 20261121: depth16 alternating containers"
+      ],
+      "laws": [
+        "prose relationships",
+        "reference composition"
+      ],
+      "randomAlso": false,
+      "seconds": 2.726508874999996
+    },
+    {
+      "id": "authored:nested-edge-cap-2",
+      "authored": true,
+      "authoredId": "nested-edge-cap-2",
+      "source": "src/typography/prose-styles.ts",
+      "key": "src/typography/prose-styles.ts#authored:nested-edge-cap-2",
+      "operator": "authored",
+      "function": "createProseStyles",
+      "intent": "Restore the original capital-edge override on a nested direct-text container; the existing shorthand supplies the correct lowercase edge without a redundant longhand.",
+      "author": "Codex; original defect from rendered RED; authored after reading the oracle",
+      "original": "    [`${prose} :where(ul, ol, blockquote) :where(ul, ol), ${prose} :where(ul, ol, blockquote) blockquote`]:\n      {\n        \"padding-block\": `0`,\n        \"text-box-trim\": `none`,\n      }",
+      "replacement": "    [`${prose} :where(ul, ol, blockquote) :where(ul, ol), ${prose} :where(ul, ol, blockquote) blockquote`]:\n      {\n        \"padding-block\": `0`,\n        \"text-box-trim\": `none`,\n        \"text-box-edge\": `cap alphabetic`,\n      }",
+      "line": 68,
+      "outcome": "killed",
+      "by": [
+        "reference-composition > fixed seed 20261121: nested bare-quote"
+      ],
+      "laws": [
+        "reference composition"
+      ],
+      "randomAlso": false,
+      "seconds": 3.1953750839999993
+    }
+  ]
+}

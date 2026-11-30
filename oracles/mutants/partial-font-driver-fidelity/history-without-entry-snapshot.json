@@ -1,0 +1,8 @@
+{
+  "id": "history-without-entry-snapshot",
+  "source": "oracles/partial-font-refresh-driver.ts",
+  "find": "history: structuredClone(h),",
+  "replace": "history: h,",
+  "intent": "Retain a mutable history reference until evidence writing rather than recording entry history.",
+  "author": "/root"
+}

@@ -1,0 +1,52 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "react": [
+        "example/node_modules/@types/react"
+      ],
+      "react/*": [
+        "example/node_modules/@types/react/*"
+      ]
+    }
+  },
+  "include": [
+    "oracles/browser-history.ts",
+    "oracles/lifecycle-plan.ts",
+    "oracles/surface-target-model.ts",
+    "oracles/browser-launch.ts",
+    "oracles/browser-source-plugin.ts",
+    "oracles/font-receiving.ts",
+    "oracles/lifecycle-check.ts",
+    "oracles/lifecycle-receiver.ts",
+    "oracles/surface-input-model.ts",
+    "oracles/lifecycle-types.ts",
+    "oracles/browser-source-bridge.mjs",
+    "oracles/browser-source-bridge.d.mts",
+    "oracles/lifecycle-fixture.ts",
+    "oracles/surface-inputs.ts",
+    "oracles/surface-receiver.ts",
+    "oracles/capture-verdict.ts",
+    "oracles/receipt-store.ts",
+    "oracles/browser-test-scope.ts",
+    "oracles/source-controls.ts",
+    "oracles/behavior-law.ts",
+    "oracles/lifecycle-observations.ts",
+    "oracles/public-api-receiver.ts",
+    "oracles/browser-test-setup.ts",
+    "oracles/typography-surface.oracle.test.ts",
+    "oracles/prior-surface.oracle.test.ts",
+    "oracles/oracle-owning-source.ts",
+    "oracles/typography-lifecycle.vitest.config.ts",
+    "oracles/reference-all.vitest.config.ts"
+  ]
+}

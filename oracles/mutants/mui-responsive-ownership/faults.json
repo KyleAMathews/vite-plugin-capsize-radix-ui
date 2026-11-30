@@ -1,0 +1,34 @@
+[
+  {
+    "id": "original-flat-role-color",
+    "source": "src/typography/mui.ts",
+    "find": "\"@layer type-mui-role\": { color: heading ? o.headerColor : o.bodyColor },",
+    "replace": "color: heading ? o.headerColor : o.bodyColor,",
+    "intent": "Restore original flat role color; FormLabel body1 overrides native palette before the first breakpoint.",
+    "author": "self-generated from original source and native declaration-order probe"
+  },
+  {
+    "id": "original-query-color-order",
+    "source": "src/typography/mui.ts",
+    "find": "            ...patch,\n            ...(lineHeight === undefined",
+    "replace": "            ...patch,\n            color: ((style as Styles)[`@layer type-mui-role`] as Styles).color,\n            ...(lineHeight === undefined",
+    "intent": "Restore original unlayered responsive role color after native controls and sx declarations.",
+    "author": "self-generated from original source responsive Emotion witness"
+  },
+  {
+    "id": "original-query-leading-order",
+    "source": "src/typography/mui.ts",
+    "find": "            ...patch,\n            ...(lineHeight === undefined",
+    "replace": "            ...patch,\n            lineHeight,\n            ...(lineHeight === undefined",
+    "intent": "Restore original ordinary responsive role leading after native InputLabel and explicit sx leading.",
+    "author": "self-generated from original source responsive Emotion witness"
+  },
+  {
+    "id": "stale-responsive-role-color",
+    "source": "src/typography/mui.ts",
+    "find": "            ...patch,\n            ...(lineHeight === undefined",
+    "replace": "            ...patch,\n            \"@layer type-mui-role\": (baseRoles[name] as Styles)[`@layer type-mui-role`],\n            ...(lineHeight === undefined",
+    "intent": "Keep initial role color at all responsive breakpoints while native control contrast remains correct.",
+    "author": "self-generated adjacent wrong repair dropping changing authored role colors"
+  }
+]

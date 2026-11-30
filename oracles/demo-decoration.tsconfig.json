@@ -1,0 +1,11 @@
+{
+  "extends": "./demo-receiving.tsconfig.json",
+  "include": [
+    "demo-decoration*.ts",
+    "demo-decoration*.tsx",
+    "demo-receiving*.ts",
+    "demo-receiving*.tsx",
+    "../demo",
+    "../src/typography"
+  ]
+}

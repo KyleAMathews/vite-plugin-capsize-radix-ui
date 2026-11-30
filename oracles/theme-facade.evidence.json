@@ -1,0 +1,5917 @@
+{
+  "date": "2026-11-21T18:22:14.465621+00:00",
+  "baseCommit": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "state": "uncommitted working snapshot; this new record is intended for version control with the implementation",
+  "pin": "6d05f05",
+  "sourceHashes": {
+    "package.json": "9fce35b46502c1bdabef64ca36999285c6f7475d84f821958b48f07cd4dcee2c",
+    "src/typography/typography.ts": "0cdf8a731e05bd6cf9c2e9d5b696a678ff1acc3b793d7113e9318dd92f2825b1",
+    "src/typography/browser.ts": "b1a3ab8fbe66cfd14a83e3bfb7677c8b125db091f7f114d9526be08373072be8",
+    "src/typography/index.ts": "63de3e2a2f68a695fe5efacd8c10bf628ea690e84b05ea44545c231c23f9b20f",
+    "src/typography/text-style.ts": "3eb3a8dd38cf2d5d53b15016cd58264b20b72604796e170e23ff5f97c0834e37",
+    "src/typography/theme-measures.ts": "cba1408cf123de4dc008952496a085a348d45ee3edf875b9e1df2147fa8caf08",
+    "oracles/typography.oracle.test.ts": "2dbde2a8ff71bd2b9fdc24de4d505c2ef6b75efa77598e8da6b0558cf33b3277",
+    "oracles/typography-surface.oracle.test.ts": "cf17ab4116bba0eedf0e339f8edc3b5c2fc55b7c385ee1004adc6dde66e3e91c",
+    "oracles/mutants/typography.json": "2682a4b2c10fc97f94b03d97d5dc81c477656d3346f3074e0652fca04cf374a6",
+    "demo/main.tsx": "0cba61538a4129dd74a8ae50335857b28cd60ac3283a0c4b02b997e1df3258e9",
+    "demo/styles.css": "ce4ed15086b938836251a9c5af5c62f8f354f7f550407df3405ceb5501c23c85",
+    "demo/font-evidence.ts": "23c258df20c2e66b25a7b5260e9b7a0c48916182c3994bf2f4cf599ee106d7c9",
+    "demo/test-demo.cjs": "e3010b4486f1563d2d33330be757ff38f5084598a72ed8312f2c29344ac27f16",
+    "demo/build.cjs": "ead21a7a52535e3254910690cac14aebfcbe9efc0cb55251f0c69a5a2d72212b",
+    "demo/vite.config.ts": "a3fd178312e7bbab7620813a912317998178596699c1ff957581f5a90f208530",
+    "docs/typography-engine.md": "31d821fe3edde79ea5611261b273c04bb1cb9cba5d355d24e1547c694873363e",
+    "docs/theme-facade-grammar.md": "1814827a64f19b5cdfe9d8989efd740c9e6de65de24d050e409241cff873f70b",
+    "docs/theme-milestone-design.md": "088c3924077a4a24007371146fd3a47b957da5536b6029a360e076f3fc508a63"
+  },
+  "fixtureHashes": {
+    "manifest.json": "58f113496ac0a61f9d55194ffa1f440a396fdcc21a1c293f06d2747130f7f6a3",
+    "fonts.css": "ed66808b6ebeb39fbfeeeb142589499a3698ad231c78f199387b0499210f2030",
+    "envelopes.json": "bb41890b3ea9b073779466a2a9491698a789858206cf559f0fbe8f0fdefbdbae"
+  },
+  "bundleHashes": {
+    "prototype/dist/demo/engine.js": "c3527365725be9285445dae50e2a33a4b03494e1a97afb7760605304db1fd1d3",
+    "prototype/dist/demo/browser.js": "2eb30cffc69f0d0593d7017eb7f452cc04a3ff39e36bb015b00ffa62445aff62",
+    "prototype/dist/demo/assets/index-BNv2t_1l.js": "0b8a99578e52ec78725959eac560248fae28f531fa82fb783e0831eebce0bc71"
+  },
+  "oracleRun": {
+    "id": "74cac08c1525",
+    "inputs": "1 source files, 9 oracle files, 1 ordinary test files, 76 authored mutants, seed (none), pool threads"
+  },
+  "oracleCommand": "pnpm exec oracle-gaps --package \"$PWD\" --source src/typography/typography.ts --mutants oracles/mutants --contexts 2 --out <out>",
+  "runDirectory": "/var/folders/zy/zxh2j5n97vq2tt8d8q7_1t5r0000gp/T/typography-release-final.01CPD1Utnt",
+  "oracleResultsHash": "549d3a6b087aae0a366b47222214249818bd95ddcaf44044a8c2537e4cdeabd1",
+  "baseline": [
+    {
+      "file": "oracles/font-envelope.oracle.test.ts",
+      "ordinary": false,
+      "passed": 87,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "oracles/geometry.oracle.test.ts",
+      "ordinary": false,
+      "passed": 821,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "oracles/line-spacing.oracle.test.ts",
+      "ordinary": false,
+      "passed": 222,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "oracles/profile.oracle.test.ts",
+      "ordinary": false,
+      "passed": 96,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "oracles/theme-inspection.oracle.test.ts",
+      "ordinary": false,
+      "passed": 924,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "oracles/theme-measures.oracle.test.ts",
+      "ordinary": false,
+      "passed": 310,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "oracles/theme-style.oracle.test.ts",
+      "ordinary": false,
+      "passed": 1028,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "oracles/typography-surface.oracle.test.ts",
+      "ordinary": false,
+      "passed": 72,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "oracles/typography.oracle.test.ts",
+      "ordinary": false,
+      "passed": 168,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tests/plugin.test.ts",
+      "ordinary": true,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "oracleChecks": 3728,
+  "ordinaryTests": 9,
+  "mutants": {
+    "total": 279,
+    "outcomes": {
+      "killed": 279
+    },
+    "gaps": 0,
+    "authored": 76,
+    "generated": 203
+  },
+  "mutantJudgments": [
+    {
+      "id": "typography/typography.ts:M1",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M2",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M3",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M4",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M5",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M6",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M7",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M8",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M9",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M10",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M11",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M12",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M13",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M14",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M15",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M16",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M17",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M18",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M19",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M20",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M21",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M22",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M23",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M24",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M25",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M26",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M27",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined headerFontFamily"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M28",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M29",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M30",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M31",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M32",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M33",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M34",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M35",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined profile"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M36",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M37",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M38",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M39",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M40",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M41",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["line height"],
+      "by": ["typography-line-height > fixed seed 20261121: normal"]
+    },
+    {
+      "id": "typography/typography.ts:M42",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["reference scale"],
+      "by": [
+        "typography-reference-scale > fixed seed 20261121: no reference snapshot"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M43",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["line height"],
+      "by": ["typography-line-height > fixed seed 20261121: normal"]
+    },
+    {
+      "id": "typography/typography.ts:M44",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M45",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M46",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M47",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M48",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["reference scale"],
+      "by": ["typography-reference-scale > fixed seed 20261121: defaults"]
+    },
+    {
+      "id": "typography/typography.ts:M49",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M50",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M51",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M52",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M53",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M54",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["line height"],
+      "by": ["typography-line-height > fixed seed 20261121: normal"]
+    },
+    {
+      "id": "typography/typography.ts:M55",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M56",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["line height"],
+      "by": ["typography-line-height > fixed seed 20261121: mixed"]
+    },
+    {
+      "id": "typography/typography.ts:M57",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M58",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M59",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M60",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["reference scale"],
+      "by": ["typography-reference-scale > fixed seed 20261121: normal"]
+    },
+    {
+      "id": "typography/typography.ts:M61",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["line height"],
+      "by": ["typography-line-height > fixed seed 20261121: normal"]
+    },
+    {
+      "id": "typography/typography.ts:M62",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["line height"],
+      "by": ["typography-line-height > fixed seed 20261121: normal"]
+    },
+    {
+      "id": "typography/typography.ts:M63",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M64",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["line height"],
+      "by": ["typography-line-height > fixed seed 20261121: normal"]
+    },
+    {
+      "id": "typography/typography.ts:M65",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["reference scale"],
+      "by": [
+        "typography-reference-scale > fixed seed 20261121: no reference snapshot"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M66",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["line height"],
+      "by": ["typography-line-height > fixed seed 20261121: normal"]
+    },
+    {
+      "id": "typography/typography.ts:M67",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M68",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["line height"],
+      "by": ["typography-line-height > fixed seed 20261121: defaults"]
+    },
+    {
+      "id": "typography/typography.ts:M69",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["reference scale"],
+      "by": ["typography-reference-scale > fixed seed 20261121: defaults"]
+    },
+    {
+      "id": "typography/typography.ts:M70",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M71",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M72",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["reference scale"],
+      "by": ["typography-reference-scale > fixed seed 20261121: defaults"]
+    },
+    {
+      "id": "typography/typography.ts:M73",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M74",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M75",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M76",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M77",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M78",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M79",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M80",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["line height"],
+      "by": ["typography-line-height > fixed seed 20261121: missing"]
+    },
+    {
+      "id": "typography/typography.ts:M81",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M82",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["reference scale"],
+      "by": ["typography-reference-scale > fixed seed 20261121: missing"]
+    },
+    {
+      "id": "typography/typography.ts:M83",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M84",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M85",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M86",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M87",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M88",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M89",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M90",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M91",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M92",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M93",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M94",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M95",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M96",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M97",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M98",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M99",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M100",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M101",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M102",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M103",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M104",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M105",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M106",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M107",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M108",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M109",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M110",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M111",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M112",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M113",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M114",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M115",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M116",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M117",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M118",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M119",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M120",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M121",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M122",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M123",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M124",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M125",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M126",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M127",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M128",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M129",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M130",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M131",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M132",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M133",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M134",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M135",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M136",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M137",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M138",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M139",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M140",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M141",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M142",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M143",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["css handoff"],
+      "by": ["typography-css-handoff > fixed seed 20261121: semantic css"]
+    },
+    {
+      "id": "typography/typography.ts:M144",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M145",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M146",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M147",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M148",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M149",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M150",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M151",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M152",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M153",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M154",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M155",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M156",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M157",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M158",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M159",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M160",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M161",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M162",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M163",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M164",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M165",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M166",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M167",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M168",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M169",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M170",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M171",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M172",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M173",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M174",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M175",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M176",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M177",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M178",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M179",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M180",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M181",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M182",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M183",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M184",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M185",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M186",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M187",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["line height"],
+      "by": ["typography-line-height > fixed seed 20261121: missing"]
+    },
+    {
+      "id": "typography/typography.ts:M188",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["line height"],
+      "by": ["typography-line-height > fixed seed 20261121: missing"]
+    },
+    {
+      "id": "typography/typography.ts:M189",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M190",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["css handoff"],
+      "by": ["typography-css-handoff > fixed seed 20261121: defaults"]
+    },
+    {
+      "id": "typography/typography.ts:M191",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M192",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M193",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M194",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: document server"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M195",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M196",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: document existing"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M197",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M198",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M199",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M200",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: document existing"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M201",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M202",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "typography/typography.ts:M203",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "authored:envelope-unit-normalization",
+      "source": "src/typography/font-envelope.ts",
+      "outcome": "killed",
+      "laws": ["measured ink"],
+      "by": ["font-envelope-ink > fixed seed 20261121: separate extrema"]
+    },
+    {
+      "id": "authored:envelope-no-descent",
+      "source": "src/typography/font-envelope.ts",
+      "outcome": "killed",
+      "laws": ["measured ink"],
+      "by": ["font-envelope-ink > fixed seed 20261121: separate extrema"]
+    },
+    {
+      "id": "authored:envelope-source-identity",
+      "source": "src/typography/font-envelope.ts",
+      "outcome": "killed",
+      "laws": ["measurement scope"],
+      "by": ["font-envelope-scope > fixed seed 20261121: separate extrema"]
+    },
+    {
+      "id": "authored:envelope-scope-inflation",
+      "source": "src/typography/font-envelope.ts",
+      "outcome": "killed",
+      "laws": ["measurement scope"],
+      "by": ["font-envelope-scope > fixed seed 20261121: separate extrema"]
+    },
+    {
+      "id": "authored:envelope-missing-sequences",
+      "source": "src/typography/font-envelope.ts",
+      "outcome": "killed",
+      "laws": ["measurement scope"],
+      "by": [
+        "font-envelope-scope > fixed seed 20261121: missing combining sequence"
+      ]
+    },
+    {
+      "id": "authored:envelope-empty-certification",
+      "source": "src/typography/font-envelope.ts",
+      "outcome": "killed",
+      "laws": ["measurement scope"],
+      "by": ["font-envelope-scope > fixed seed 20261121: no samples"]
+    },
+    {
+      "id": "authored:envelope-partial-certification",
+      "source": "src/typography/font-envelope.ts",
+      "outcome": "killed",
+      "laws": ["measurement scope"],
+      "by": [
+        "font-envelope-scope > fixed seed 20261121: missing combining sequence"
+      ]
+    },
+    {
+      "id": "authored:envelope-only-first-sample",
+      "source": "src/typography/font-envelope.ts",
+      "outcome": "killed",
+      "laws": ["measured ink"],
+      "by": ["font-envelope-ink > fixed seed 20261121: separate extrema"]
+    },
+    {
+      "id": "authored:envelope-absolute-signed-ink",
+      "source": "src/typography/font-envelope.ts",
+      "outcome": "killed",
+      "laws": ["measured ink"],
+      "by": ["font-envelope-ink > fixed seed 20261121: baseline only"]
+    },
+    {
+      "id": "authored:leading-uses-css-em",
+      "source": "src/typography/line-spacing.ts",
+      "outcome": "killed",
+      "laws": ["envelope geometry", "leading assessment"],
+      "by": [
+        "leading-envelope > fixed seed 20261121: exactly touching",
+        "inspection-leading-assessment > fixed seed 20261121: touching line envelope"
+      ]
+    },
+    {
+      "id": "authored:leading-largest-face-sum",
+      "source": "src/typography/line-spacing.ts",
+      "outcome": "killed",
+      "laws": ["envelope geometry", "leading assessment"],
+      "by": [
+        "leading-envelope > fixed seed 20261121: opposing face extremes",
+        "inspection-leading-assessment > fixed seed 20261121: cross face line envelope"
+      ]
+    },
+    {
+      "id": "authored:leading-known-subset",
+      "source": "src/typography/line-spacing.ts",
+      "outcome": "killed",
+      "laws": ["leading assessment"],
+      "by": [
+        "leading-incomplete > fixed seed 20261121: partially known measurements",
+        "inspection-leading-assessment > fixed seed 20261121: known overflow mixed with unknown"
+      ]
+    },
+    {
+      "id": "authored:leading-empty-is-clear",
+      "source": "src/typography/line-spacing.ts",
+      "outcome": "killed",
+      "laws": ["leading assessment"],
+      "by": [
+        "leading-incomplete > fixed seed 20261121: no measurements",
+        "inspection-leading-assessment > fixed seed 20261121: no evidence"
+      ]
+    },
+    {
+      "id": "authored:leading-single-line-judged",
+      "source": "src/typography/line-spacing.ts",
+      "outcome": "killed",
+      "laws": ["leading assessment"],
+      "by": [
+        "leading-applicability > fixed seed 20261121: single line",
+        "inspection-leading-assessment > fixed seed 20261121: single line without evidence"
+      ]
+    },
+    {
+      "id": "authored:leading-touches-warn",
+      "source": "src/typography/line-spacing.ts",
+      "outcome": "killed",
+      "laws": ["overlap boundary", "leading assessment"],
+      "by": [
+        "leading-overlap-boundary > fixed seed 20261121: exactly touching",
+        "inspection-leading-assessment > fixed seed 20261121: touching line envelope"
+      ]
+    },
+    {
+      "id": "authored:leading-rounds-away-overlap",
+      "source": "src/typography/line-spacing.ts",
+      "outcome": "killed",
+      "laws": ["overlap boundary", "leading assessment"],
+      "by": [
+        "leading-overlap-boundary > fixed seed 20261121: epsilon tighter",
+        "inspection-leading-assessment > fixed seed 20261121: generated"
+      ]
+    },
+    {
+      "id": "authored:leading-clamps-clearance",
+      "source": "src/typography/line-spacing.ts",
+      "outcome": "killed",
+      "laws": ["envelope geometry", "leading assessment"],
+      "by": [
+        "leading-envelope > fixed seed 20261121: epsilon tighter",
+        "inspection-leading-assessment > fixed seed 20261121: cross face line envelope"
+      ]
+    },
+    {
+      "id": "authored:leading-advance-as-ratio",
+      "source": "src/typography/line-spacing.ts",
+      "outcome": "killed",
+      "laws": ["envelope geometry", "leading assessment"],
+      "by": [
+        "leading-envelope > fixed seed 20261121: exactly touching",
+        "inspection-leading-assessment > fixed seed 20261121: touching line envelope"
+      ]
+    },
+    {
+      "id": "authored:theme-px-parser-decimal-only",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["settings"],
+      "by": [
+        "theme-settings > fixed seed 20261120: body leading alone defaults"
+      ]
+    },
+    {
+      "id": "authored:review-returned-clearance-sign",
+      "source": "src/typography/line-spacing.ts",
+      "outcome": "killed",
+      "laws": ["overlap boundary", "leading assessment"],
+      "by": [
+        "leading-overlap-boundary > fixed seed 20261121: exactly touching",
+        "inspection-leading-assessment > fixed seed 20261121: touching line envelope"
+      ]
+    },
+    {
+      "id": "authored:review-profile-minimum-one",
+      "source": "src/typography/vertical-profile.ts",
+      "outcome": "killed",
+      "laws": ["known containment"],
+      "by": [
+        "profile-known-containment > fixed seed 20261120: sub-cap exact fit"
+      ]
+    },
+    {
+      "id": "authored:composition-style-drops-partial-theme",
+      "source": "src/typography/theme-style.ts",
+      "outcome": "killed",
+      "laws": ["reference scale"],
+      "by": [
+        "theme-render-reference > fixed seed 20261120: settings subset 1 body"
+      ]
+    },
+    {
+      "id": "authored:composition-inspection-drops-partial-theme",
+      "source": "src/typography/theme-inspection.ts",
+      "outcome": "killed",
+      "laws": ["reference size"],
+      "by": [
+        "inspection-reference-size > fixed seed 20261121: settings subset 1 body"
+      ]
+    },
+    {
+      "id": "authored:composition-inspection-mutates-face-premise",
+      "source": "src/typography/theme-inspection.ts",
+      "outcome": "killed",
+      "laws": ["leading assessment"],
+      "by": [
+        "inspection-leading-assessment > fixed seed 20261121: independent face premise with bleed"
+      ]
+    },
+    {
+      "id": "authored:geometry-review-max-height400",
+      "source": "src/typography/text-style.ts",
+      "outcome": "killed",
+      "laws": ["exterior profile"],
+      "by": ["text-exterior-profile > fixed seed 20261120: long explicit block"]
+    },
+    {
+      "id": "authored:review-returned-clearance-positive",
+      "source": "src/typography/line-spacing.ts",
+      "outcome": "killed",
+      "laws": ["overlap boundary"],
+      "by": ["leading-overlap-boundary > fixed seed 20261121: tiny overlap"]
+    },
+    {
+      "id": "authored:literal-cap-size",
+      "source": "src/typography/text-style.ts",
+      "outcome": "killed",
+      "laws": ["reference scale"],
+      "by": [
+        "text-reference-scale > fixed seed 20261120: normalization witness",
+        "theme-render-reference > fixed seed 20261120: custom heading"
+      ]
+    },
+    {
+      "id": "authored:double-adjust-font-size",
+      "source": "src/typography/text-style.ts",
+      "outcome": "killed",
+      "laws": ["reference scale"],
+      "by": [
+        "text-reference-scale > fixed seed 20261120: normalization witness",
+        "theme-render-reference > fixed seed 20261120: custom heading"
+      ]
+    },
+    {
+      "id": "authored:cap-based-leading",
+      "source": "src/typography/text-style.ts",
+      "outcome": "killed",
+      "laws": ["user advance"],
+      "by": [
+        "text-user-advance > fixed seed 20261120: normalization witness",
+        "theme-render-advance > fixed seed 20261120: custom heading"
+      ]
+    },
+    {
+      "id": "authored:profile-increases-leading",
+      "source": "src/typography/text-style.ts",
+      "outcome": "killed",
+      "laws": ["user advance"],
+      "by": [
+        "text-user-advance > fixed seed 20261120: normalization witness",
+        "theme-render-advance > fixed seed 20261120: custom heading"
+      ]
+    },
+    {
+      "id": "authored:above-profile-ignored",
+      "source": "src/typography/text-style.ts",
+      "outcome": "killed",
+      "laws": ["exterior profile"],
+      "by": [
+        "text-exterior-profile > fixed seed 20261120: normalization witness",
+        "theme-render-exterior > fixed seed 20261120: custom heading"
+      ]
+    },
+    {
+      "id": "authored:top-bleed-lost",
+      "source": "src/typography/text-style.ts",
+      "outcome": "killed",
+      "laws": ["exterior profile"],
+      "by": [
+        "text-exterior-profile > fixed seed 20261120: normalization witness",
+        "theme-render-exterior > fixed seed 20261120: custom heading"
+      ]
+    },
+    {
+      "id": "authored:bottom-bleed-lost",
+      "source": "src/typography/text-style.ts",
+      "outcome": "killed",
+      "laws": ["exterior profile"],
+      "by": [
+        "text-exterior-profile > fixed seed 20261120: normalization witness",
+        "theme-render-exterior > fixed seed 20261120: custom heading"
+      ]
+    },
+    {
+      "id": "authored:descender-space-lost",
+      "source": "src/typography/text-style.ts",
+      "outcome": "killed",
+      "laws": ["exterior profile"],
+      "by": [
+        "text-exterior-profile > fixed seed 20261120: normalization witness",
+        "theme-render-exterior > fixed seed 20261120: custom heading"
+      ]
+    },
+    {
+      "id": "authored:wrong-trim-edge",
+      "source": "src/typography/text-style.ts",
+      "outcome": "killed",
+      "laws": ["exterior profile"],
+      "by": [
+        "text-exterior-profile > fixed seed 20261120: normalization witness",
+        "theme-render-exterior > fixed seed 20261120: custom heading"
+      ]
+    },
+    {
+      "id": "authored:inspection-drops-theme",
+      "source": "src/typography/theme-inspection.ts",
+      "outcome": "killed",
+      "laws": ["reference size"],
+      "by": [
+        "inspection-reference-size > fixed seed 20261121: single line without evidence"
+      ]
+    },
+    {
+      "id": "authored:inspection-heading-at-base",
+      "source": "src/typography/theme-inspection.ts",
+      "outcome": "killed",
+      "laws": ["reference size"],
+      "by": [
+        "inspection-reference-size > fixed seed 20261121: single line without evidence"
+      ]
+    },
+    {
+      "id": "authored:inspection-first-face-only",
+      "source": "src/typography/theme-inspection.ts",
+      "outcome": "killed",
+      "laws": ["known profile"],
+      "by": [
+        "inspection-known-profile > fixed seed 20261121: later face overflows"
+      ]
+    },
+    {
+      "id": "authored:inspection-drop-unknown",
+      "source": "src/typography/theme-inspection.ts",
+      "outcome": "killed",
+      "laws": ["incomplete profile"],
+      "by": [
+        "inspection-incomplete-profile > fixed seed 20261121: known overflow mixed with unknown"
+      ]
+    },
+    {
+      "id": "authored:inspection-bleed-qualifies",
+      "source": "src/typography/theme-inspection.ts",
+      "outcome": "killed",
+      "laws": ["known profile"],
+      "by": [
+        "inspection-known-profile > fixed seed 20261121: bleed cannot qualify outlines"
+      ]
+    },
+    {
+      "id": "authored:inspection-profile-lost",
+      "source": "src/typography/theme-inspection.ts",
+      "outcome": "killed",
+      "laws": ["known profile"],
+      "by": [
+        "inspection-known-profile > fixed seed 20261121: fractional custom heading"
+      ]
+    },
+    {
+      "id": "authored:inspection-leading-uses-body",
+      "source": "src/typography/theme-inspection.ts",
+      "outcome": "killed",
+      "laws": ["leading assessment"],
+      "by": [
+        "inspection-leading-assessment > fixed seed 20261121: fractional custom heading"
+      ]
+    },
+    {
+      "id": "authored:inspection-leading-replaced-by-profile",
+      "source": "src/typography/theme-inspection.ts",
+      "outcome": "killed",
+      "laws": ["leading assessment"],
+      "by": [
+        "inspection-leading-assessment > fixed seed 20261121: touching line envelope"
+      ]
+    },
+    {
+      "id": "authored:inspection-always-multiline",
+      "source": "src/typography/theme-inspection.ts",
+      "outcome": "killed",
+      "laws": ["leading assessment"],
+      "by": [
+        "inspection-leading-assessment > fixed seed 20261121: single line without evidence"
+      ]
+    },
+    {
+      "id": "authored:inspection-leading-ignores-later-face",
+      "source": "src/typography/theme-inspection.ts",
+      "outcome": "killed",
+      "laws": ["leading assessment"],
+      "by": [
+        "inspection-leading-assessment > fixed seed 20261121: cross face line envelope"
+      ]
+    },
+    {
+      "id": "authored:inspection-repairs-author-leading",
+      "source": "src/typography/theme-inspection.ts",
+      "outcome": "killed",
+      "laws": ["explicit advance"],
+      "by": [
+        "inspection-explicit-advance > fixed seed 20261121: touching line envelope"
+      ]
+    },
+    {
+      "id": "authored:theme-fractional-base-truncated",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["reference size", "settings", "reference scale"],
+      "by": [
+        "inspection-reference-size > fixed seed 20261121: single line without evidence",
+        "theme-settings > fixed seed 20261120: fractional base",
+        "theme-render-reference > fixed seed 20261120: custom heading"
+      ]
+    },
+    {
+      "id": "authored:theme-scale-truncates-base-only",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["reference size", "scale", "reference scale"],
+      "by": [
+        "inspection-reference-size > fixed seed 20261121: single line without evidence",
+        "theme-scale > fixed seed 20261120: fractional base",
+        "theme-render-reference > fixed seed 20261120: custom heading"
+      ]
+    },
+    {
+      "id": "authored:theme-base-default-changed",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["reference size", "settings", "reference scale"],
+      "by": [
+        "inspection-reference-size > fixed seed 20261121: default heading",
+        "theme-settings > fixed seed 20261120: no configuration",
+        "theme-render-reference > fixed seed 20261120: default heading"
+      ]
+    },
+    {
+      "id": "authored:theme-body-default-changed",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["explicit advance", "settings", "user advance"],
+      "by": [
+        "inspection-explicit-advance > fixed seed 20261121: default body",
+        "theme-settings > fixed seed 20261120: no configuration",
+        "theme-render-advance > fixed seed 20261120: default body"
+      ]
+    },
+    {
+      "id": "authored:theme-heading-default-changed",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["explicit advance", "settings", "user advance"],
+      "by": [
+        "inspection-explicit-advance > fixed seed 20261121: default heading",
+        "theme-settings > fixed seed 20261120: no configuration",
+        "theme-render-advance > fixed seed 20261120: default heading"
+      ]
+    },
+    {
+      "id": "authored:theme-ratio-default-changed",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["reference size", "settings", "reference scale"],
+      "by": [
+        "inspection-reference-size > fixed seed 20261121: default heading",
+        "theme-settings > fixed seed 20261120: no configuration",
+        "theme-render-reference > fixed seed 20261120: default heading"
+      ]
+    },
+    {
+      "id": "authored:theme-scale-step-rounded",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["reference size", "scale"],
+      "by": [
+        "inspection-reference-size > fixed seed 20261121: generated",
+        "theme-scale > fixed seed 20261120: negative step and rhythm"
+      ]
+    },
+    {
+      "id": "authored:theme-negative-scale-sign-lost",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["reference size", "scale"],
+      "by": [
+        "inspection-reference-size > fixed seed 20261121: generated",
+        "theme-scale > fixed seed 20261120: negative step and rhythm"
+      ]
+    },
+    {
+      "id": "authored:theme-default-scale-step-changed",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["scale"],
+      "by": ["theme-scale > fixed seed 20261120: no configuration"]
+    },
+    {
+      "id": "authored:theme-negative-rhythm-sign-lost",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["rhythm"],
+      "by": ["theme-rhythm > fixed seed 20261120: negative step and rhythm"]
+    },
+    {
+      "id": "authored:theme-rhythm-rounded-to-pixels",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["rhythm"],
+      "by": ["theme-rhythm > fixed seed 20261120: no configuration"]
+    },
+    {
+      "id": "authored:theme-rhythm-uses-heading-leading",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["rhythm"],
+      "by": ["theme-rhythm > fixed seed 20261120: no configuration"]
+    },
+    {
+      "id": "authored:theme-default-rhythm-multiplier-changed",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["rhythm"],
+      "by": ["theme-rhythm > fixed seed 20261120: no configuration"]
+    },
+    {
+      "id": "authored:theme-heading-uses-body-leading",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["explicit advance", "explicit leading", "user advance"],
+      "by": [
+        "inspection-explicit-advance > fixed seed 20261121: single line without evidence",
+        "theme-explicit-leading > fixed seed 20261120: no configuration",
+        "theme-render-advance > fixed seed 20261120: custom heading"
+      ]
+    },
+    {
+      "id": "authored:theme-heading-leading-snapped",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["explicit advance", "explicit leading", "user advance"],
+      "by": [
+        "inspection-explicit-advance > fixed seed 20261121: single line without evidence",
+        "theme-explicit-leading > fixed seed 20261120: no configuration",
+        "theme-render-advance > fixed seed 20261120: custom heading"
+      ]
+    },
+    {
+      "id": "authored:theme-omitted-options-throw",
+      "source": "src/typography/theme-measures.ts",
+      "outcome": "killed",
+      "laws": ["valid return", "finite return"],
+      "by": [
+        "inspection-valid-return > fixed seed 20261121: default heading",
+        "theme-finite-return > fixed seed 20261120: no configuration",
+        "theme-render-valid-return > fixed seed 20261120: default heading"
+      ]
+    },
+    {
+      "id": "authored:theme-style-absolute-leading-as-ratio",
+      "source": "src/typography/theme-style.ts",
+      "outcome": "killed",
+      "laws": ["user advance"],
+      "by": ["theme-render-advance > fixed seed 20261120: custom heading"]
+    },
+    {
+      "id": "authored:theme-style-ratio-inverted",
+      "source": "src/typography/theme-style.ts",
+      "outcome": "killed",
+      "laws": ["user advance"],
+      "by": ["theme-render-advance > fixed seed 20261120: custom heading"]
+    },
+    {
+      "id": "authored:theme-style-custom-settings-lost",
+      "source": "src/typography/theme-style.ts",
+      "outcome": "killed",
+      "laws": ["reference scale"],
+      "by": ["theme-render-reference > fixed seed 20261120: custom heading"]
+    },
+    {
+      "id": "authored:theme-style-heading-step-lost",
+      "source": "src/typography/theme-style.ts",
+      "outcome": "killed",
+      "laws": ["reference scale"],
+      "by": ["theme-render-reference > fixed seed 20261120: custom heading"]
+    },
+    {
+      "id": "authored:theme-style-profile-ignored",
+      "source": "src/typography/theme-style.ts",
+      "outcome": "killed",
+      "laws": ["exterior profile"],
+      "by": ["theme-render-exterior > fixed seed 20261120: custom heading"]
+    },
+    {
+      "id": "authored:theme-style-descent-reserve-lost",
+      "source": "src/typography/theme-style.ts",
+      "outcome": "killed",
+      "laws": ["exterior profile"],
+      "by": ["theme-render-exterior > fixed seed 20261120: custom heading"]
+    },
+    {
+      "id": "authored:theme-style-profile-adds-leading",
+      "source": "src/typography/theme-style.ts",
+      "outcome": "killed",
+      "laws": ["user advance"],
+      "by": ["theme-render-advance > fixed seed 20261120: custom heading"]
+    },
+    {
+      "id": "authored:facade-undefined-options-defect",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "authored:facade-generic-font-defect",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "authored:facade-single-normal-size",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["line height"],
+      "by": ["typography-line-height > fixed seed 20261121: normal"]
+    },
+    {
+      "id": "authored:facade-radix-heading-body-size",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "authored:facade-radix-strong-weight-defect",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "authored:facade-radix-heading-color-defect",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    },
+    {
+      "id": "authored:facade-radix-global-bold-defect",
+      "source": "src/typography/typography.ts",
+      "outcome": "killed",
+      "laws": ["CSS handoff"],
+      "by": [
+        "typography-public-css-handoff > fixed seed 20261121: undefined title"
+      ]
+    }
+  ],
+  "earlierSeededRun": {
+    "id": "beae57731339",
+    "seed": 20261121,
+    "mutantsKilled": 278,
+    "gaps": 0,
+    "note": "Before final general-bold extension; do not substitute this earlier snapshot for the final run."
+  },
+  "redCaptures": [
+    {
+      "defect": "generic-family",
+      "reason": "Literal quoted generic family loses CSS generic semantics.",
+      "runDirectory": "/var/folders/zy/zxh2j5n97vq2tt8d8q7_1t5r0000gp/T/typography-facade-red-5jozxg55",
+      "logHash": "874a96582c1e9154521657d129b95b525f908967463a746bbd048bfe1e48e826",
+      "failure": "  counterexample: ` {\"undefinedField\":\"defaults\",\"base\":9,\"ratio\":1,\"bodyLeading\":0.5,\"headingLeading\":0.5,\"spacing\":0,\"body\":[\"Inter\"],\"heading\":[\"Raleway\"],\"code\":[\"Source Code Pro\"],\"weight\":400,\"headerWeight\":400,\"boldWeight\":600,\"bodyColor\":\"inherit\",\"headerColor\":\"inherit\",\"above\":1,\"below\":0,\"bleed\":0,\"adapter\":\"css\",\"scope\":\".typography\",\"defaultStyles\":false,\"document\":\"server\",\"customId\":false} `",
+      "baselineFailure": "oracle-gaps: baseline fail oracles/typography-surface.oracle.test.ts: 47 of 72 tests failed"
+    },
+    {
+      "defect": "undefined-defaults",
+      "reason": "Explicit undefined erases defaults; numeric measures become NaN or throw.",
+      "runDirectory": "/var/folders/zy/zxh2j5n97vq2tt8d8q7_1t5r0000gp/T/typography-undefined-red-nkwd2w44",
+      "logHash": "d0c569719b5b943e4541f86a05e4955033f7a24d9d71c3b427c9b7373f9a54f3",
+      "failure": "  counterexample: ` {\"undefinedField\":\"title\",\"base\":9,\"ratio\":1,\"bodyLeading\":0.5,\"headingLeading\":0.5,\"spacing\":0,\"body\":[\"Inter\"],\"heading\":[\"Raleway\"],\"code\":[\"Source Code Pro\"],\"weight\":400,\"headerWeight\":400,\"boldWeight\":600,\"bodyColor\":\"inherit\",\"headerColor\":\"inherit\",\"above\":1,\"below\":0,\"bleed\":0,\"adapter\":\"css\",\"scope\":\".typography\",\"defaultStyles\":false,\"document\":\"server\",\"customId\":false} `",
+      "baselineFailure": "oracle-gaps: baseline fail oracles/typography-surface.oracle.test.ts: 32 of 72 tests failed"
+    },
+    {
+      "defect": "strong-weight",
+      "reason": "Strong emphasis loses boldWeight when headerWeight differs.",
+      "runDirectory": "/var/folders/zy/zxh2j5n97vq2tt8d8q7_1t5r0000gp/T/typography-radix-options-red.mEZC5PzeK5",
+      "logHash": "b3cec7f24ea90ed7b0fcac4ec909b81c4e8d2cded039c2cf86e5a1458278b054",
+      "failure": "  counterexample: ` {\"undefinedField\":\"defaults\",\"base\":9,\"ratio\":1,\"bodyLeading\":0.5,\"headingLeading\":0.5,\"spacing\":0,\"body\":[\"Inter\"],\"heading\":[\"Raleway\"],\"code\":[\"Source Code Pro\"],\"weight\":400,\"headerWeight\":400,\"boldWeight\":600,\"bodyColor\":\"inherit\",\"headerColor\":\"inherit\",\"above\":1,\"below\":0,\"bleed\":0,\"adapter\":\"radix\",\"scope\":\".typography\",\"defaultStyles\":false,\"document\":\"server\",\"customId\":false} `",
+      "baselineFailure": "oracle-gaps: baseline fail oracles/typography-surface.oracle.test.ts: 43 of 72 tests failed"
+    },
+    {
+      "defect": "heading-color",
+      "reason": "Radix heading selector omits headerColor.",
+      "runDirectory": "/var/folders/zy/zxh2j5n97vq2tt8d8q7_1t5r0000gp/T/typography-radix-color-red.y2h7iyU979",
+      "logHash": "821cb97678945e9d1c3bdc77e7aa97a360030fa7f68f5f4e6032cbbf708e3371",
+      "failure": "  counterexample: ` {\"undefinedField\":\"defaults\",\"base\":9,\"ratio\":1,\"bodyLeading\":0.5,\"headingLeading\":0.5,\"spacing\":0,\"body\":[\"Inter\"],\"heading\":[\"Raleway\"],\"code\":[\"Source Code Pro\"],\"weight\":400,\"headerWeight\":400,\"boldWeight\":600,\"bodyColor\":\"inherit\",\"headerColor\":\"inherit\",\"above\":1,\"below\":0,\"bleed\":0,\"adapter\":\"radix\",\"scope\":\".typography\",\"defaultStyles\":false,\"document\":\"server\",\"customId\":false} `",
+      "baselineFailure": "oracle-gaps: baseline fail oracles/typography-surface.oracle.test.ts: 43 of 72 tests failed"
+    },
+    {
+      "defect": "global-bold-weight",
+      "reason": "Radix bold Text receives headerWeight rather than boldWeight.",
+      "runDirectory": "/var/folders/zy/zxh2j5n97vq2tt8d8q7_1t5r0000gp/T/typography-bold-red.lfTmYG4a9k",
+      "logHash": "bbb508c81a82903d2b256a184c9233c59fa0f0a178d7b9cbfaababa2f6642726",
+      "failure": "  counterexample: ` {\"undefinedField\":\"title\",\"base\":9,\"ratio\":1,\"bodyLeading\":0.5,\"headingLeading\":0.5,\"spacing\":0,\"body\":[\"Inter\"],\"heading\":[\"Raleway\"],\"code\":[\"Source Code Pro\"],\"weight\":400,\"headerWeight\":400,\"boldWeight\":600,\"bodyColor\":\"inherit\",\"headerColor\":\"inherit\",\"above\":1,\"below\":0,\"bleed\":0,\"adapter\":\"radix\",\"scope\":\".typography\",\"defaultStyles\":false,\"document\":\"server\",\"customId\":false} `",
+      "baselineFailure": "oracle-gaps: baseline fail oracles/typography-surface.oracle.test.ts: 41 of 72 tests failed"
+    }
+  ],
+  "reach": {
+    "typography-reference-scale fixed seed 20261121: defaults": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 1,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale fixed seed 20261121: numeric": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 1,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale fixed seed 20261121: normal": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale fixed seed 20261121: mixed": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale fixed seed 20261121: missing": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale fixed seed 20261121: missing body": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 1,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale fixed seed 20261121: no reference snapshot": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 1,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale fixed seed 20261121: identity": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 1,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale fixed seed 20261121: negative rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 1,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale fixed seed 20261121: zero rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 1
+    },
+    "typography-reference-scale fixed seed 20261121: semantic css": {
+      "css": 1,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 0,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale fixed seed 20261121: deep exterior": {
+      "css": 0,
+      "deep": 1,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale fixed seed 20261121: generated": {
+      "css": 46,
+      "deep": 0,
+      "defaults": 45,
+      "fractional": 98,
+      "identity": 2,
+      "missing": 22,
+      "missing-base": 2,
+      "mixed": 28,
+      "negative-rhythm": 54,
+      "no-reference": 48,
+      "normal": 43,
+      "numeric": 12,
+      "radix": 54,
+      "zero-rhythm": 1
+    },
+    "typography-reference-scale random seed: defaults": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 1,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale random seed: numeric": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 1,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale random seed: normal": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale random seed: mixed": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale random seed: missing": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale random seed: missing body": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 1,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale random seed: no reference snapshot": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 1,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale random seed: identity": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 1,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale random seed: negative rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 1,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale random seed: zero rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 1
+    },
+    "typography-reference-scale random seed: semantic css": {
+      "css": 1,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 0,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale random seed: deep exterior": {
+      "css": 0,
+      "deep": 1,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-reference-scale random seed: generated": {
+      "css": 51,
+      "deep": 0,
+      "defaults": 49,
+      "fractional": 98,
+      "identity": 1,
+      "missing": 23,
+      "missing-base": 3,
+      "mixed": 21,
+      "negative-rhythm": 54,
+      "no-reference": 51,
+      "normal": 34,
+      "numeric": 17,
+      "radix": 49,
+      "zero-rhythm": 1
+    },
+    "typography-line-height fixed seed 20261121: defaults": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 1,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height fixed seed 20261121: numeric": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 1,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height fixed seed 20261121: normal": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height fixed seed 20261121: mixed": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height fixed seed 20261121: missing": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height fixed seed 20261121: missing body": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 1,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height fixed seed 20261121: no reference snapshot": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 1,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height fixed seed 20261121: identity": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 1,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height fixed seed 20261121: negative rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 1,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height fixed seed 20261121: zero rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 1
+    },
+    "typography-line-height fixed seed 20261121: semantic css": {
+      "css": 1,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 0,
+      "zero-rhythm": 0
+    },
+    "typography-line-height fixed seed 20261121: deep exterior": {
+      "css": 0,
+      "deep": 1,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height fixed seed 20261121: generated": {
+      "css": 46,
+      "deep": 0,
+      "defaults": 45,
+      "fractional": 98,
+      "identity": 2,
+      "missing": 22,
+      "missing-base": 2,
+      "mixed": 28,
+      "negative-rhythm": 54,
+      "no-reference": 48,
+      "normal": 43,
+      "numeric": 12,
+      "radix": 54,
+      "zero-rhythm": 1
+    },
+    "typography-line-height random seed: defaults": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 1,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height random seed: numeric": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 1,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height random seed: normal": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height random seed: mixed": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height random seed: missing": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height random seed: missing body": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 1,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height random seed: no reference snapshot": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 1,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height random seed: identity": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 1,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height random seed: negative rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 1,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height random seed: zero rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 1
+    },
+    "typography-line-height random seed: semantic css": {
+      "css": 1,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 0,
+      "zero-rhythm": 0
+    },
+    "typography-line-height random seed: deep exterior": {
+      "css": 0,
+      "deep": 1,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-line-height random seed: generated": {
+      "css": 52,
+      "deep": 0,
+      "defaults": 49,
+      "fractional": 99,
+      "identity": 2,
+      "missing": 19,
+      "missing-base": 0,
+      "mixed": 25,
+      "negative-rhythm": 55,
+      "no-reference": 38,
+      "normal": 35,
+      "numeric": 16,
+      "radix": 48,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm fixed seed 20261121: defaults": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 1,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm fixed seed 20261121: numeric": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 1,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm fixed seed 20261121: normal": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm fixed seed 20261121: mixed": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm fixed seed 20261121: missing": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm fixed seed 20261121: missing body": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 1,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm fixed seed 20261121: no reference snapshot": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 1,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm fixed seed 20261121: identity": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 1,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm fixed seed 20261121: negative rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 1,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm fixed seed 20261121: zero rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 1
+    },
+    "typography-rhythm fixed seed 20261121: semantic css": {
+      "css": 1,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 0,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm fixed seed 20261121: deep exterior": {
+      "css": 0,
+      "deep": 1,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm fixed seed 20261121: generated": {
+      "css": 46,
+      "deep": 0,
+      "defaults": 45,
+      "fractional": 98,
+      "identity": 2,
+      "missing": 22,
+      "missing-base": 2,
+      "mixed": 28,
+      "negative-rhythm": 54,
+      "no-reference": 48,
+      "normal": 43,
+      "numeric": 12,
+      "radix": 54,
+      "zero-rhythm": 1
+    },
+    "typography-rhythm random seed: defaults": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 1,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm random seed: numeric": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 1,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm random seed: normal": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm random seed: mixed": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm random seed: missing": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm random seed: missing body": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 1,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm random seed: no reference snapshot": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 1,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm random seed: identity": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 1,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm random seed: negative rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 1,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm random seed: zero rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 1
+    },
+    "typography-rhythm random seed: semantic css": {
+      "css": 1,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 0,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm random seed: deep exterior": {
+      "css": 0,
+      "deep": 1,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-rhythm random seed: generated": {
+      "css": 55,
+      "deep": 0,
+      "defaults": 42,
+      "fractional": 98,
+      "identity": 2,
+      "missing": 27,
+      "missing-base": 4,
+      "mixed": 19,
+      "negative-rhythm": 45,
+      "no-reference": 43,
+      "normal": 41,
+      "numeric": 17,
+      "radix": 45,
+      "zero-rhythm": 2
+    },
+    "typography-css-handoff fixed seed 20261121: defaults": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 1,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff fixed seed 20261121: numeric": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 1,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff fixed seed 20261121: normal": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff fixed seed 20261121: mixed": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff fixed seed 20261121: missing": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff fixed seed 20261121: missing body": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 1,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff fixed seed 20261121: no reference snapshot": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 1,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff fixed seed 20261121: identity": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 1,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff fixed seed 20261121: negative rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 1,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff fixed seed 20261121: zero rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 1
+    },
+    "typography-css-handoff fixed seed 20261121: semantic css": {
+      "css": 1,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 0,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff fixed seed 20261121: deep exterior": {
+      "css": 0,
+      "deep": 1,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff fixed seed 20261121: generated": {
+      "css": 46,
+      "deep": 0,
+      "defaults": 45,
+      "fractional": 98,
+      "identity": 2,
+      "missing": 22,
+      "missing-base": 2,
+      "mixed": 28,
+      "negative-rhythm": 54,
+      "no-reference": 48,
+      "normal": 43,
+      "numeric": 12,
+      "radix": 54,
+      "zero-rhythm": 1
+    },
+    "typography-css-handoff random seed: defaults": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 1,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff random seed: numeric": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 0,
+      "numeric": 1,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff random seed: normal": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 0,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff random seed: mixed": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff random seed: missing": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff random seed: missing body": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 1,
+      "missing-base": 1,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff random seed: no reference snapshot": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 1,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff random seed: identity": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 1,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff random seed: negative rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 1,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff random seed: zero rhythm": {
+      "css": 0,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 1
+    },
+    "typography-css-handoff random seed: semantic css": {
+      "css": 1,
+      "deep": 0,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 0,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff random seed: deep exterior": {
+      "css": 0,
+      "deep": 1,
+      "defaults": 0,
+      "fractional": 1,
+      "identity": 0,
+      "missing": 0,
+      "missing-base": 0,
+      "mixed": 1,
+      "negative-rhythm": 0,
+      "no-reference": 0,
+      "normal": 1,
+      "numeric": 0,
+      "radix": 1,
+      "zero-rhythm": 0
+    },
+    "typography-css-handoff random seed: generated": {
+      "css": 44,
+      "deep": 0,
+      "defaults": 47,
+      "fractional": 97,
+      "identity": 1,
+      "missing": 23,
+      "missing-base": 1,
+      "mixed": 29,
+      "negative-rhythm": 45,
+      "no-reference": 44,
+      "normal": 41,
+      "numeric": 12,
+      "radix": 56,
+      "zero-rhythm": 2
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined title": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 1
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined baseFontSize": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 1,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined baseLineHeight": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 1,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined headerLineHeight": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 1,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined scaleRatio": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 1,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined bodyFontFamily": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 1,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined headerFontFamily": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 1,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined codeFontFamily": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 1,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined bodyWeight": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 1,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined headerWeight": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 1,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined boldWeight": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 1,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined bodyColor": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 1,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined headerColor": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 1,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined blockMarginBottom": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 1,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: undefined profile": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 1,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: all defaults": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 1,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: generic stacks": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: semantic": {
+      "css": 1,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 0,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: document server": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 0,
+      "generic": 1,
+      "radix": 1,
+      "server": 1,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: document fresh": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: document existing": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 1,
+      "fresh": 0,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: default stylesheet arguments": {
+      "css": 1,
+      "custom-scope": 0,
+      "default-styles": 1,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 0,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff fixed seed 20261121: generated": {
+      "css": 73,
+      "custom-scope": 30,
+      "default-styles": 51,
+      "defaults": 4,
+      "existing": 31,
+      "fresh": 30,
+      "generic": 46,
+      "radix": 27,
+      "server": 39,
+      "undefined-baseFontSize": 15,
+      "undefined-baseLineHeight": 8,
+      "undefined-blockMarginBottom": 2,
+      "undefined-bodyColor": 2,
+      "undefined-bodyFontFamily": 8,
+      "undefined-bodyWeight": 5,
+      "undefined-boldWeight": 5,
+      "undefined-codeFontFamily": 1,
+      "undefined-headerColor": 13,
+      "undefined-headerFontFamily": 4,
+      "undefined-headerLineHeight": 7,
+      "undefined-headerWeight": 4,
+      "undefined-profile": 6,
+      "undefined-scaleRatio": 3,
+      "undefined-title": 5
+    },
+    "typography-public-css-handoff random seed: undefined title": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 1
+    },
+    "typography-public-css-handoff random seed: undefined baseFontSize": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 1,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: undefined baseLineHeight": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 1,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: undefined headerLineHeight": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 1,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: undefined scaleRatio": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 1,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: undefined bodyFontFamily": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 1,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: undefined headerFontFamily": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 1,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: undefined codeFontFamily": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 1,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: undefined bodyWeight": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 1,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: undefined headerWeight": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 1,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: undefined boldWeight": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 1,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: undefined bodyColor": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 1,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: undefined headerColor": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 1,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: undefined blockMarginBottom": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 1,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: undefined profile": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 1,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: all defaults": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 1,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: generic stacks": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: semantic": {
+      "css": 1,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 0,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: document server": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 0,
+      "generic": 1,
+      "radix": 1,
+      "server": 1,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: document fresh": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: document existing": {
+      "css": 0,
+      "custom-scope": 1,
+      "default-styles": 0,
+      "defaults": 0,
+      "existing": 1,
+      "fresh": 0,
+      "generic": 1,
+      "radix": 1,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: default stylesheet arguments": {
+      "css": 1,
+      "custom-scope": 0,
+      "default-styles": 1,
+      "defaults": 0,
+      "existing": 0,
+      "fresh": 1,
+      "generic": 1,
+      "radix": 0,
+      "server": 0,
+      "undefined-baseFontSize": 0,
+      "undefined-baseLineHeight": 0,
+      "undefined-blockMarginBottom": 0,
+      "undefined-bodyColor": 0,
+      "undefined-bodyFontFamily": 0,
+      "undefined-bodyWeight": 0,
+      "undefined-boldWeight": 0,
+      "undefined-codeFontFamily": 0,
+      "undefined-headerColor": 0,
+      "undefined-headerFontFamily": 0,
+      "undefined-headerLineHeight": 0,
+      "undefined-headerWeight": 0,
+      "undefined-profile": 0,
+      "undefined-scaleRatio": 0,
+      "undefined-title": 0
+    },
+    "typography-public-css-handoff random seed: generated": {
+      "css": 69,
+      "custom-scope": 43,
+      "default-styles": 44,
+      "defaults": 2,
+      "existing": 31,
+      "fresh": 28,
+      "generic": 53,
+      "radix": 31,
+      "server": 41,
+      "undefined-baseFontSize": 5,
+      "undefined-baseLineHeight": 4,
+      "undefined-blockMarginBottom": 9,
+      "undefined-bodyColor": 10,
+      "undefined-bodyFontFamily": 9,
+      "undefined-bodyWeight": 8,
+      "undefined-boldWeight": 4,
+      "undefined-codeFontFamily": 5,
+      "undefined-headerColor": 8,
+      "undefined-headerFontFamily": 6,
+      "undefined-headerLineHeight": 4,
+      "undefined-headerWeight": 6,
+      "undefined-profile": 6,
+      "undefined-scaleRatio": 9,
+      "undefined-title": 3
+    }
+  },
+  "browserAudit": {
+    "reportHash": "472aa81d077b2224730ee8911d6ec044af43d522a7a1b0735ec6d984dc9ab51f",
+    "date": "2026-11-21T18:19:53.915Z",
+    "engines": [
+      {
+        "name": "chromium",
+        "version": "157.0.8103.79",
+        "support": {
+          "capHeight": true,
+          "textBox": true
+        },
+        "handoff": {
+          "reference": {
+            "status": "ready",
+            "reference": {
+              "family": "Inter",
+              "context": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36; dpr=1; regular 400; line-height:normal",
+              "lineHeights": {
+                "16": 20,
+                "31": 37,
+                "32": 39,
+                "18.5": 22
+              }
+            },
+            "missingSizes": []
+          },
+          "receiving": {
+            "boldTextWeight": "700",
+            "strongWeight": "700",
+            "headingColor": "rgb(34, 68, 51)"
+          },
+          "missing": {
+            "status": "unverified",
+            "reference": {
+              "family": "Unavailable-Inter-Reference",
+              "context": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36; dpr=1; regular 400; line-height:normal",
+              "lineHeights": {}
+            },
+            "missingSizes": [16, 31],
+            "reason": "The reference font did not load"
+          },
+          "widths": [48.609375, 48.609375],
+          "styleNodes": 1
+        },
+        "inputPositiveControl": {
+          "ink": 886,
+          "missing": 828,
+          "changed": 900,
+          "height": 47.0625
+        },
+        "buttonPositiveControl": {
+          "ink": 828,
+          "missing": 802,
+          "changed": 857,
+          "height": 47.0625
+        }
+      },
+      {
+        "name": "firefox",
+        "version": "157.0",
+        "support": {
+          "capHeight": true,
+          "textBox": true
+        },
+        "handoff": {
+          "reference": {
+            "status": "ready",
+            "reference": {
+              "family": "Inter",
+              "context": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:157.0) Gecko/20100101 Firefox/157.0; dpr=1; regular 400; line-height:normal",
+              "lineHeights": {
+                "16": 20,
+                "31": 39,
+                "32": 39,
+                "18.5": 23
+              }
+            },
+            "missingSizes": []
+          },
+          "receiving": {
+            "boldTextWeight": "700",
+            "strongWeight": "700",
+            "headingColor": "rgb(34, 68, 51)"
+          },
+          "missing": {
+            "status": "unverified",
+            "reference": {
+              "family": "Unavailable-Inter-Reference",
+              "context": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:157.0) Gecko/20100101 Firefox/157.0; dpr=1; regular 400; line-height:normal",
+              "lineHeights": {}
+            },
+            "missingSizes": [16, 31],
+            "reason": "The reference font did not load"
+          },
+          "widths": [41.899993896484375, 41.899993896484375],
+          "styleNodes": 1
+        },
+        "inputPositiveControl": {
+          "ink": 856,
+          "missing": 802,
+          "changed": 859,
+          "height": 46.76666259765625
+        },
+        "buttonPositiveControl": {
+          "ink": 827,
+          "missing": 799,
+          "changed": 858,
+          "height": 46.76666259765625
+        }
+      },
+      {
+        "name": "webkit",
+        "version": "26.5",
+        "support": {
+          "capHeight": true,
+          "textBox": true
+        },
+        "handoff": {
+          "reference": {
+            "status": "ready",
+            "reference": {
+              "family": "Inter",
+              "context": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15; dpr=1; regular 400; line-height:normal",
+              "lineHeights": {
+                "16": 20,
+                "31": 37,
+                "32": 39,
+                "18.5": 22
+              }
+            },
+            "missingSizes": []
+          },
+          "receiving": {
+            "boldTextWeight": "700",
+            "strongWeight": "700",
+            "headingColor": "rgb(34, 68, 51)"
+          },
+          "missing": {
+            "status": "unverified",
+            "reference": {
+              "family": "Unavailable-Inter-Reference",
+              "context": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15; dpr=1; regular 400; line-height:normal",
+              "lineHeights": {}
+            },
+            "missingSizes": [16, 31],
+            "reason": "The reference font did not load"
+          },
+          "widths": [40.841796875, 40.841796875],
+          "styleNodes": 1
+        },
+        "inputPositiveControl": {
+          "ink": 882,
+          "missing": 826,
+          "changed": 894,
+          "height": 47.078125
+        },
+        "buttonPositiveControl": {
+          "ink": 810,
+          "missing": 786,
+          "changed": 852,
+          "height": 47.078125
+        }
+      }
+    ],
+    "geometryRows": 468,
+    "controlPaintPairs": 936,
+    "missingPixels": 0,
+    "changedPixels": 0,
+    "strictCapDeviations": 1352,
+    "maximumCapDeviationPx": 0.4000091552734375,
+    "deviationsByEngine": {
+      "firefox": 1352
+    },
+    "interactions": [
+      {
+        "browser": "chromium",
+        "projectCreate": true,
+        "search": true,
+        "selection": true,
+        "cssExport": true,
+        "journal": true
+      },
+      {
+        "browser": "firefox",
+        "projectCreate": true,
+        "search": true,
+        "selection": true,
+        "cssExport": true,
+        "journal": true
+      },
+      {
+        "browser": "webkit",
+        "projectCreate": true,
+        "search": true,
+        "selection": true,
+        "cssExport": true,
+        "journal": true
+      }
+    ],
+    "mobileWidths": [390, 780],
+    "scope": [
+      "Control paint covers extended profiles at DPR1; no universal glyph guarantee.",
+      "Firefox cap-height font-size-adjust quantizes adjusted sizes; strict .06px deviations remain recorded, with a separate .55px receiving bound."
+    ]
+  },
+  "readyAudit": {
+    "snapshots": 18,
+    "ready": 9,
+    "stale": []
+  },
+  "staticChecks": [
+    "pnpm check",
+    "pnpm demo:check",
+    "ESLint selected source/oracles:0errors",
+    "Demo ESLint:0errors,6React Fast Refresh entrypoint warnings",
+    "standalone oracle tsc: strict ES2022 Bundler",
+    "pnpm build:ESM/CJS/declarations",
+    "Public ESM and CommonJS package export smoke tests",
+    "pnpm demo:build",
+    "Prettier selected files",
+    "git diff --check"
+  ],
+  "designGrammar": "90initial gaps and reference-key identity repair triggered design grammar; preservation, dimensions, witnesses and alternate forms documented in docs/theme-facade-grammar.md. Existing seven oracle files and their histories remain unchanged.",
+  "requirements": {
+    "ORC-001": "Existing adopted reference scale, role line-height/evidence, linear rhythm and CSS handoff relationships, with Kyle Mathews (KyleAMathews) 2026-11-21 direction and typography.js API authority. Bounds and exclusions remain explicit.",
+    "ORC-002": "Expected settings and measures come from public inputs and exp/log sizing, controlled non-proportional reference tables and independent receiving schema. Trusted base: external Inter cap metadata. Review found copied strong/color mappings; repaired against actual Radix CSS, not output snapshots.",
+    "ORC-003": "Both new oracle files have opening contract prose and adjacent model/history/driver/check explanations. Added observations enforce the existing CSS handoff law; no law narrowed.",
+    "ORC-004": "Reference grammar: base9..24, ratio1..2, leading.5..2.5, custom steps-1..2, rhythm-4..4, exact reference identities, missing snapshots/sizes, profiles, adapters and named families. Surface grammar adds each optional field undefined independently, scopes, generic stacks and document states. Constructed histories reconstruct through the arbitrary. NaN and malformed selectors are nearby exclusions. Each axis has witnesses in the design-grammar record; no legal histories removed.",
+    "ORC-005": "Real public Typography constructor, tokens, options, reference requests/status, default/custom scale and rhythm, stylesheet maps/serialization/alias and injection are observed. Missing normal inputs are judged at the immediate checkpoint, not after later measurement.",
+    "ORC-006": "Registered corruption calibrations distinguish each facade law and missing semantic role. All final generated/authored mutants killed by law assertions; no timeout, setup, outside-comparison runtime or survival outcome accepted. Original defects have RED captures and retained authored mutants.",
+    "ORC-007": "Each property runs fixed seed20261121 and random campaigns with100 generated histories per campaign plus constructed histories. Final CLI invocation has no --seed; an earlier seeded invocation is retained. Test-name-controlled random captures are not claimed as fresh entropy on every repeat.",
+    "ORC-008": "Not applicable: no stateful model introduced or merged. Pure input-to-result models and disposable injection host, with distinguishing dimensions recorded in docs/theme-facade-grammar.md.",
+    "ORC-009": "Model names distinguish reference input table, exact missing-size identities, effective settings and receiving roles. Driver checkpoint names match public boundaries; no internal production cache or queue copied.",
+    "ORC-010": "Controlled document descriptor is restored in finally. Browser reference fixtures, cloned controls and pages/browsers are released in finally. Browser failures retain a partial report plus the original stack; source shrinking preserves the original law/checkpoint.",
+    "ORC-011": "Actual raw Inter with independent zero-height baseline markers supplies a second measurement formulation; production normal adapter divides a reset two-line block by2. Actual Radix CSS exposes copied-schema faults and verifies distinct header/bold weights and colors. Symmetric paint checks have loss and extra-ink calibrations plus deliberately undersized controls.",
+    "ORC-012": "This record identifies base commit, exact source/fixture/bundle hashes, RED histories, final oracle results, reach and separate browser evidence. Review dispositions are recorded in this versioned summary; full raw local ledger remains uncommitted.",
+    "ORC-013": "Wrong rules rejected include reusing base normal for every size, collapsing near-but-distinct reference keys, default loss for undefined, quoted generic families, body-sized headings and conflated header/bold roles. Constructed identity/missing-body/missing-other/mixed-normal and explicit nearby numeric settings distinguish boundaries.",
+    "ORC-014": "Controlled document/reference premises are matched by real style-node injection, loaded local Inter, generic monospace widths, real Radix CSS, computed selected families, exact-size raw Inter and actual clipped control paint. Browser audit is a separate receiving driver because it controls installed browsers/paint; it is not counted as an oracle mutation kill. No universal font, portal or responsive-prop claim.",
+    "ORC-015": "All declared states have constructed histories; fixed/random reach outputs from the final baseline are retained below. No required state relies only on random chance.",
+    "ORC-016": "The two oracle files contain only registered law properties/calibrations, no example unit tests. Standalone browser regression and export smoke tests are reported separately, never counted as mutation kills."
+  },
+  "reviewDispositions": [
+    {
+      "id": "R1",
+      "rawClaim": "Preserve typography.js helper shapes: scale returns a CSS style object; options, toJSON, toString, createStyles and injectStyles are public.",
+      "disposition": "accepted-design",
+      "action": "Original typography.js source inspected; facade shape retained.",
+      "lastingValue": "oracle boundary and receiving coverage"
+    },
+    {
+      "id": "R2",
+      "rawClaim": "Resolve normal at every exact role size; a single measured ratio cannot preserve renderer rounding.",
+      "disposition": "fixed-now",
+      "action": "Exact reference identities and per-size inputs enforced by both facade oracles; independent raw Inter baseline markers verify normal at every tested size in three engines.",
+      "lastingValue": "oracle boundary and receiving coverage"
+    },
+    {
+      "id": "R3",
+      "rawClaim": "Connect rhythm to the resolved body line height; at38.5px, rhythm(.5) corresponds to19.25px.",
+      "disposition": "accepted-design",
+      "action": "Linear rhythm is already adopted; oracle includes non-proportional reference inputs.",
+      "lastingValue": "oracle boundary and receiving coverage"
+    },
+    {
+      "id": "R4",
+      "rawClaim": "Test actual Radix headings and controls: separate heading variables and fixed-height controls need receiving paint checks.",
+      "disposition": "fixed-now",
+      "action": "Actual Radix headings have computed and physical two-line baseline/exterior checks. Both control types have symmetric clipped paint comparisons and undersized positive controls.",
+      "lastingValue": "oracle boundary and receiving coverage"
+    },
+    {
+      "id": "R5",
+      "rawClaim": "Keep missing glyph-envelope evidence separate from missing Inter normal reference data.",
+      "disposition": "accepted-design",
+      "action": "Facade reports unverified and withholds resolved stylesheet only for missing normal reference.",
+      "lastingValue": "oracle boundary and receiving coverage"
+    },
+    {
+      "id": "R6",
+      "rawClaim": "Whole-file ownership exceeds observations: getReferenceSizes, injectStyles, default helpers, options, token.step, scope, weights/colors/code fonts/block spacing unobserved.",
+      "disposition": "fixed-now",
+      "action": "Public options, token steps, exact requests/status, default/custom helpers, scopes, all semantic and nine Radix mappings and injection lifecycle are observed; final mutation report has zero gaps.",
+      "lastingValue": "oracle boundary and receiving coverage"
+    },
+    {
+      "id": "R7",
+      "rawClaim": "CSS handoff does not independently check h2-h6 or Radix component mappings; serialization agreement only proves both outputs agree.",
+      "disposition": "fixed-now",
+      "action": "Independent semantic h1-h6 and Radix1-9 schema expectations plus actual receiving CSS/font/paint evidence replace serialization-only agreement.",
+      "lastingValue": "oracle boundary and receiving coverage"
+    },
+    {
+      "id": "R8",
+      "rawClaim": "Optional undefined defeats defaults: baseLineHeight undefined returns NaNpx; profile/bodyFontFamily undefined throw.",
+      "disposition": "fixed-now",
+      "action": "Per-field undefined histories produced RED before filtered option merging. Original spread-options defect mutant is killed by final law assertions.",
+      "lastingValue": "oracle boundary and receiving coverage"
+    },
+    {
+      "id": "R9",
+      "rawClaim": "Generic family serializer quotes monospace as literal; Canvas iiii/WWWW become proportional.",
+      "disposition": "fixed-now",
+      "action": "Generic histories produced RED before keyword-aware serialization; actual monospace thin/wide widths agree in all three browsers. Original quote-all mutant is killed.",
+      "lastingValue": "oracle boundary and receiving coverage"
+    },
+    {
+      "id": "R10",
+      "rawClaim": "Missing reference sizes are lookup identities; near() can accept a neighboring wrong key.",
+      "disposition": "fixed-now",
+      "action": "Reference identity comparisons use exact String(number) keys; numeric tolerance is reserved for geometry. Complete and missing reference histories pass without narrowing.",
+      "lastingValue": "oracle boundary and receiving coverage"
+    },
+    {
+      "id": "R11",
+      "rawClaim": "Paragraph padding regex still constrains calc spelling; use real receiving geometry to establish alternate expressions.",
+      "disposition": "fixed-now",
+      "action": "Pure CSS expression-form limit retained explicitly; all tested actual two-line body/heading edges match independent browser geometry.",
+      "lastingValue": "oracle boundary and receiving coverage"
+    },
+    {
+      "id": "R12",
+      "rawClaim": "Radix Strong loses boldWeight when headerWeight differs; --font-weight-bold assigned headerWeight and --strong-font-weight absent. Set strong override.",
+      "disposition": "fixed-now",
+      "action": "Strong weight has an independent boldWeight token; RED before repair and an authored original-defect mutant. Actual Radix Strong computes700 with headerWeight400 in all three engines; R21 expands the same cause to general bold text.",
+      "lastingValue": "receiving integration and mutation regression"
+    },
+    {
+      "id": "R13",
+      "rawClaim": "Radix Heading loses headerColor; actual computed heading color equals bodyColor. Emit headerColor on the Radix heading selector.",
+      "disposition": "fixed-now",
+      "action": "Heading color received its own independent option expectation; isolated RED before repair and an authored defect mutant. Actual Radix Heading computes the distinct header color in all three engines.",
+      "lastingValue": "receiving integration and mutation regression"
+    },
+    {
+      "id": "R14",
+      "rawClaim": "Heading exterior check only asserts when measured height is near expected and heading line height reads computed style only.",
+      "disposition": "fixed-now",
+      "action": "Replaced conditional exterior assertion with forced two-line clones of all nine mounted heading sizes. Both exterior edges and physical line height are checked unconditionally.",
+      "lastingValue": "receiving evidence"
+    },
+    {
+      "id": "R15",
+      "rawClaim": "Matrix does not verify selected font actually renders.",
+      "disposition": "fixed-now",
+      "action": "Every geometry row verifies computed selected family plus loaded FontFace evidence, instead of relying only on requested settings.",
+      "lastingValue": "receiving evidence"
+    },
+    {
+      "id": "R16",
+      "rawClaim": "Control paint does not explicitly turn on control clipping.",
+      "disposition": "fixed-now",
+      "action": "Both tall reference and candidate control clip their own bounds; all 936 paint pairs match and deliberately 2px controls lose ink in all three engines.",
+      "lastingValue": "receiving evidence"
+    },
+    {
+      "id": "R17",
+      "rawClaim": "Browser measurement sample option permits multiline sample so height/2 doubles normal.",
+      "disposition": "fixed-now",
+      "action": "Removed unnecessary arbitrary sample option; reference measurement uses fixed single-line Hg. Default adapter matched independently measured exact Inter sizes in all three engines.",
+      "lastingValue": "receiving evidence"
+    },
+    {
+      "id": "R18",
+      "rawClaim": "Ready:true can expose new settings with old theme options.",
+      "disposition": "fixed-now",
+      "action": "Applied-options identity gates ready. Instrumented8 size transitions produced18 snapshots, 9 ready, 0 stale.",
+      "lastingValue": "browser receiving coverage"
+    },
+    {
+      "id": "R19",
+      "rawClaim": "Pixel comparison ignores extra candidate ink in reference-white areas.",
+      "disposition": "fixed-now",
+      "action": "Every pixel is compared symmetrically; added-ink and lost-ink one-pixel calibrations and real undersized controls are rejected.",
+      "lastingValue": "browser receiving coverage"
+    },
+    {
+      "id": "R20",
+      "rawClaim": "Control paint was bounded to final18.5/custom/extended/DPR1.",
+      "disposition": "fixed-now",
+      "action": "Expanded control paint to2 sizes \u00d7 2 leading modes \u00d7 39 families \u00d7 2 controls \u00d7 3 browsers = 936 pairs. Extended-profile and DPR1 limits retained.",
+      "lastingValue": "browser receiving coverage"
+    },
+    {
+      "id": "R21",
+      "rawClaim": "Global Radix --font-weight-bold still takes headerWeight, so Text weight=bold loses boldWeight even after the Strong-specific repair.",
+      "disposition": "fixed-now",
+      "action": "Extended oracle RED and actual Radix bold Text400vs700 captured; repaired token and retained defect mutant. Final CSS handoff and all three receiving engines verify700 independently of400 heading weight.",
+      "lastingValue": "bold/header role independence"
+    }
+  ],
+  "reviewTotals": {
+    "accepted-design": 3,
+    "fixed-now": 18
+  },
+  "reviewerAssessment": {
+    "accuracy": "High: independently reproduced option handoff defects and a normal-measurement boundary defect; all accepted findings confirmed.",
+    "depth": "High: inspected real receiving CSS/paint and exposed omissions despite a zero-gap mutation report.",
+    "signal": "Each finding led to stronger observations, a concrete repair or an explicit bounded claim.",
+    "recommendation": "Would use this reviewer again for integration and oracle work."
+  },
+  "limits": [
+    "Pure oracles own typography.ts, not browser.ts; browser loading/measurement receives real-browser checks rather than mutation coverage.",
+    "CSS schema oracle checks the documented emitted declaration form, not every algebraically equivalent CSS expression.",
+    "No complete typography.js compatibility, override callbacks, automatic font fetching, responsive Radix variants or portal integration claim. Per-component font/weight/color overrides need further adapter work.",
+    "Native CSS requires cap-height font-size-adjust and text-box trimming. Same capital scale does not mean matching lowercase proportions, width, wrap points or glyph contours.",
+    "Normal snapshots are browser/context-specific. Missing reference data withholds resolved CSS; missing glyph-envelope evidence alone does not block CSS.",
+    "Firefox native font-size-adjust quantization produces strict capital-scale deviations; max observed below. These remain visible and are not corrected by changing requested size or line height.",
+    "New receiving paint covers native inputs/protected button labels, extended profile,16/18.5px, normal/custom leading, DPR1 and finite Latin samples. No universal glyph envelope, arbitrary combining sequence, fallback, variable instance, compact/regular clipping or DPR2 claim.",
+    "Current live devtools are the demo panel. Reusable devtools, MCP server, theme-design skill and other component adapters remain subsequent work."
+  ]
+}

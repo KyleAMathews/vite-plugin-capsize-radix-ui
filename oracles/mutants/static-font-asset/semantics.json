@@ -1,0 +1,162 @@
+[
+  {
+    "id": "upm-unchanged",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "head.writeUInt16BE(upm, 18)",
+    "replace": "head.writeUInt16BE(measured.measurement.unitsPerEm, 18)",
+    "intent": "Keep original UPM, omitting the selected artifact scale.",
+    "author": "Codex; self-generated authored source faults for approved asset laws, 2026-11-28"
+  },
+  {
+    "id": "vertical-ascent-zero",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "hhea.writeInt16BE(ascent, 4)",
+    "replace": "hhea.writeInt16BE(0, 4)",
+    "intent": "Lose the Inter ascent while retaining UPM.",
+    "author": "Codex; self-generated authored source faults for approved asset laws, 2026-11-28"
+  },
+  {
+    "id": "typo-gap-positive",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "os2.writeInt16BE(0, 72)",
+    "replace": "os2.writeInt16BE(9, 72)",
+    "intent": "Introduce unintended OS/2 line gap.",
+    "author": "Codex; self-generated authored source faults for approved asset laws, 2026-11-28"
+  },
+  {
+    "id": "windows-reserve-clamped",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "Math.max(os2.readUInt16BE(74), Math.ceil((2269 * upm) / 2048))",
+    "replace": "Math.ceil((2269 * upm) / 2048)",
+    "intent": "Discard a larger original Windows ascent reserve.",
+    "author": "Codex; self-generated authored source faults for approved asset laws, 2026-11-28"
+  },
+  {
+    "id": "original-names-retained",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "tables.set(\n      `name`,\n      privateNames(tables.get(`name`)!, family, asset.weight, asset.style)\n    )",
+    "replace": "tables.set(`name`, tables.get(`name`)!)",
+    "intent": "Keep original internal identity in modified font bytes.",
+    "author": "Codex; self-generated authored source faults for approved asset laws, 2026-11-28"
+  },
+  {
+    "id": "signature-retained",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "tables.delete(`DSIG`)",
+    "replace": "tables.has(`DSIG`)",
+    "intent": "Retain a signature that no longer authenticates modified bytes.",
+    "author": "Codex; self-generated authored source faults for approved asset laws, 2026-11-28"
+  },
+  {
+    "id": "hint-table-dropped",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "tables.delete(`DSIG`)",
+    "replace": "tables.delete(`DSIG`)\n    tables.delete(`prep`)",
+    "intent": "Drop TrueType hint program data.",
+    "author": "Codex; self-generated authored source faults for approved asset laws, 2026-11-28"
+  },
+  {
+    "id": "residual-forced-one",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "residualCorrection: fontScale(finalMeasurement.measurement)!,",
+    "replace": "residualCorrection: 1,",
+    "intent": "Suppress the final asset residual correction.",
+    "author": "Codex; self-generated authored source faults for approved asset laws, 2026-11-28"
+  },
+  {
+    "id": "borrowed-original-evidence",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "measurement: finalMeasurement.measurement,",
+    "replace": "measurement: measured.measurement,",
+    "intent": "Return original resource evidence for modified final bytes.",
+    "author": "Codex; self-generated authored source faults for approved asset laws, 2026-11-28"
+  },
+  {
+    "id": "original-count-for-output",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "prepared: finalBytes.length",
+    "replace": "prepared: bytes.length",
+    "intent": "Count original font bytes as prepared bytes.",
+    "author": "Codex; self-generated authored source faults for approved asset laws, 2026-11-28"
+  },
+  {
+    "id": "provenance-alias-lost",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "...requested,\n        embeddedFamily: parsed.familyName,",
+    "replace": "...requested, family: family,\n        embeddedFamily: parsed.familyName,",
+    "intent": "Lose original authored family provenance.",
+    "author": "Codex; self-generated authored source faults for approved asset laws, 2026-11-28"
+  },
+  {
+    "id": "weight-check-skipped",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "os2.readUInt16BE(4) !== asset.weight ||",
+    "replace": "false ||",
+    "intent": "Accept a mismatched requested static weight.",
+    "author": "Codex; self-generated authored source faults for approved asset laws, 2026-11-28"
+  },
+  {
+    "id": "private-identity-collision",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "const family = `TypeAsset-${hash(JSON.stringify([asset.resource, asset.weight, asset.style, options.strategy])).slice(0, 24)}`",
+    "replace": "const family = `TypeAsset-same-for-every-source`",
+    "intent": "Collide private family and PostScript identity across distinct sources.",
+    "author": "Codex; self-generated authored source faults for approved asset laws, 2026-11-28"
+  },
+  {
+    "id": "call-snapshot-omitted",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "  const asset: FontSourceAsset = {\n    ...input,\n    bytes: input.bytes ? Buffer.from(input.bytes) : undefined,\n    descriptors: input.descriptors\n      ? {\n          ...input.descriptors,\n          unicodeRanges: input.descriptors.unicodeRanges?.map((range) => ({\n            ...range,\n          })),\n        }\n      : undefined,\n  }\n",
+    "replace": "  const asset = input\n",
+    "intent": "Restore old mixed-source async behavior.",
+    "author": "Codex; parent-identified exact-source/artifact-validity defects, 2026-11-28"
+  },
+  {
+    "id": "strategy-snapshot-omitted",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "options = { ...options }",
+    "replace": "options = options",
+    "intent": "Read caller-mutated strategy after awaits.",
+    "author": "Codex; parent-identified exact-source/artifact-validity defects, 2026-11-28"
+  },
+  {
+    "id": "range-snapshot-shallow",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "unicodeRanges: input.descriptors.unicodeRanges?.map((range) => ({\n            ...range,\n          }))",
+    "replace": "unicodeRanges: input.descriptors.unicodeRanges",
+    "intent": "Share nested range records with caller storage.",
+    "author": "Codex; parent-identified exact-source/artifact-validity defects, 2026-11-28"
+  },
+  {
+    "id": "descriptor-snapshot-omitted",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "    descriptors: input.descriptors\n      ? {\n          ...input.descriptors,\n          unicodeRanges: input.descriptors.unicodeRanges?.map((range) => ({\n            ...range,\n          })),\n        }\n      : undefined,",
+    "replace": "    descriptors: input.descriptors,",
+    "intent": "Share descriptor storage with caller after invocation.",
+    "author": "Codex; parent-identified exact-source/artifact-validity defects, 2026-11-28"
+  },
+  {
+    "id": "name-order-unsorted",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "  records.sort((a, b) =>\n    Buffer.compare(a.header.subarray(0, 8), b.header.subarray(0, 8))\n  )\n",
+    "replace": "  records.slice()\n",
+    "intent": "Restore unsorted mandatory name-record appends.",
+    "author": "Codex; parent-identified exact-source/artifact-validity defects, 2026-11-28"
+  },
+  {
+    "id": "mandatory-structure-omitted",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "  // Mandatory static TrueType relationships are not established by the sizing\n  // corpus parser: malformed counts can otherwise survive a WOFF2 round trip.\n  const hhea = result.get(`hhea`)!,\n    maxp = result.get(`maxp`)!,\n    os2 = result.get(`OS/2`)!\n  const glyphs = maxp.readUInt16BE(4),\n    metrics = hhea.readUInt16BE(34)\n  const locaFormat = head.readInt16BE(50)\n  if (\n    head.readUInt32BE(0) !== 0x00010000 ||\n    head.readInt16BE(52) !== 0 ||\n    hhea.readUInt32BE(0) !== 0x00010000 ||\n    hhea.readInt16BE(32) !== 0 ||\n    [24, 26, 28, 30].some((at) => hhea.readInt16BE(at) !== 0) ||\n    maxp.readUInt32BE(0) !== 0x00010000 ||\n    ![0, 1].includes(locaFormat)\n  )\n    throw Error(`Unsupported mandatory TrueType version or data format`)\n  if (\n    !glyphs ||\n    !metrics ||\n    metrics > glyphs ||\n    result.get(`hmtx`)!.length < metrics * 4 + (glyphs - metrics) * 2\n  )\n    throw Error(\n      `Inconsistent TrueType glyph and horizontal metric counts/lengths`\n    )\n  const loca = result.get(`loca`)!,\n    glyf = result.get(`glyf`)!,\n    width = locaFormat === 0 ? 2 : 4\n  if (loca.length < (glyphs + 1) * width)\n    throw Error(`Incomplete TrueType glyph locations`)\n  let previous = 0\n  for (let i = 0; i <= glyphs; i++) {\n    const offset =\n      locaFormat === 0 ? loca.readUInt16BE(i * 2) * 2 : loca.readUInt32BE(i * 4)\n    if (offset < previous || offset > glyf.length)\n      throw Error(`Invalid TrueType glyph location bounds/order`)\n    previous = offset\n  }\n  const os2Version = os2.readUInt16BE(0),\n    os2Lengths = [78, 86, 96, 96, 96, 100]\n  if (os2Version >= os2Lengths.length || os2.length < os2Lengths[os2Version])\n    throw Error(`Unsupported or truncated OS/2 version`)\n",
+    "replace": "  // Review control: omit mandatory structural predicates.\n",
+    "intent": "Restore reviewed malformed-source acceptance class.",
+    "author": "Codex; independent review R003/R004 regressions, 2026-11-28"
+  },
+  {
+    "id": "private-unique-id-constant",
+    "source": "src/typography/static-font-asset.ts",
+    "find": "3: `${family};experimental-upm-v1`,",
+    "replace": "3: `constant private unique identifier`,",
+    "intent": "Share nameID3 across different exact resources while retaining private family/PostScript names.",
+    "author": "Codex; independent review R003/R004 regressions, 2026-11-28"
+  }
+]

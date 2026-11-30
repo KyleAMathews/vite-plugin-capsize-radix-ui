@@ -1,0 +1,4 @@
+{
+  "extends": "./source-token-consumers.tsconfig.json",
+  "include": ["scalar-inline-code*.ts", "../src/typography"]
+}

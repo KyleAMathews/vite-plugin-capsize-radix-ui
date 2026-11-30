@@ -1,0 +1,4 @@
+{
+  "extends": "./recipes.tsconfig.json",
+  "include": ["source-token-*.ts", "../src/typography"]
+}

@@ -1,0 +1,9 @@
+{
+  "extends": "./devtools-state.tsconfig.json",
+  "include": [
+    "devtools-panel*.ts",
+    "devtools-panel*.tsx",
+    "../src/devtools",
+    "../src/typography"
+  ]
+}

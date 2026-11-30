@@ -1,0 +1,5 @@
+{
+ "extends":"./integration.tsconfig.json",
+ "compilerOptions":{"noUnusedParameters":false},
+ "include":["composition*.ts","reference-composition.oracle.test.ts","spacing-budget.oracle.test.ts","font-fixtures.ts","../src/typography"]
+}

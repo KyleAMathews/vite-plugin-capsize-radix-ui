@@ -1,0 +1,8 @@
+{
+  "id": "native-block-role-precedence-lost",
+  "source": "src/typography/code-styles.ts",
+  "find": ".rt-Strong,.rt-Em,.rt-Text,.rt-Heading,.MuiTypography-root)",
+  "replace": ".rt-Strong,.rt-Em)",
+  "intent": "Restore nested managed native text-role sizes/adjustments escaping the independent block boundary.",
+  "author": "Codex self-generated from adopted laws and independent review findings"
+}

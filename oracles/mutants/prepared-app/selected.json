@@ -1,0 +1,18 @@
+[
+  {
+    "id": "binding-use-original",
+    "source": "src/typography/typography.ts",
+    "find": "this.fonts = this.preparedBinding.fonts",
+    "replace": "this.fonts = this.originalFonts",
+    "intent": "Use stale measurements.",
+    "author": "Codex; self-generated after reading the oracles; selected semantic challenges only"
+  },
+  {
+    "id": "binding-family-original",
+    "source": "src/typography/typography.ts",
+    "find": ".map((name) => {\n        const alias = this.preparedBinding.families.get(name.toLowerCase())\n        return alias === undefined ? family([name]) : JSON.stringify(alias)\n      })",
+    "replace": ".map((name) => family([name]))",
+    "intent": "Lose registration alias.",
+    "author": "Codex; self-generated after reading the oracles; selected semantic challenges only"
+  }
+]

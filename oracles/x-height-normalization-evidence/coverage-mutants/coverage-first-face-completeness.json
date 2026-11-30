@@ -1,0 +1,8 @@
+{
+  "source": "src/typography/font-coverage.ts",
+  "author": "Codex coverage-profile reviewer; self-generated from reviewed semantic findings",
+  "id": "coverage-first-face-completeness",
+  "find": "measured.every((face) => face.known)",
+  "replace": "measured[0].known",
+  "intent": "Certify a request whose first face is complete but a later requested face is missing samples."
+}

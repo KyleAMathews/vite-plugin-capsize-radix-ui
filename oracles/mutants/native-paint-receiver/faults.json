@@ -1,0 +1,18 @@
+[
+  {
+    "id": "native-input-crops-upper-paint",
+    "source": "src/typography/native-inputs.ts",
+    "find": "const value = `${offset}px`",
+    "replace": "input.style.clipPath ||= `inset(40% 0 0)`; const value = `${offset}px`",
+    "intent": "Crop the upper40% of native editor paint while preserving its center hit target, baseline, font size and frame.",
+    "author": "Codex; self-generated after reviewing paint comparisons"
+  },
+  {
+    "id": "native-input-loses-responsive-refresh",
+    "source": "src/typography/native-inputs.ts",
+    "find": "view.addEventListener(`resize`, refresh)",
+    "replace": "void view",
+    "intent": "Leave fixed-root native inputs with stale correction when viewport CSS changes.",
+    "author": "Codex; review-generated lifecycle fault"
+  }
+]

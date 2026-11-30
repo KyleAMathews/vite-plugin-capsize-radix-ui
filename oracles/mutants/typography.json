@@ -1,0 +1,58 @@
+[
+  {
+    "id": "facade-undefined-options-defect",
+    "source": "src/typography/typography.ts",
+    "find": "...supplied,",
+    "replace": "...options,",
+    "intent": "Restore the original defect where explicit undefined erases a valid default.",
+    "author": "Codex; review-motivated, after reading the oracles"
+  },
+  {
+    "id": "facade-generic-font-defect",
+    "source": "src/typography/typography.ts",
+    "find": "genericFamilies.has(name.toLowerCase()) ? name : JSON.stringify(name)",
+    "replace": "JSON.stringify(name)",
+    "intent": "Restore quoted generic families, making monospace a literal proportional fallback.",
+    "author": "Codex; review-motivated, after reading the oracles"
+  },
+  {
+    "id": "facade-single-normal-size",
+    "source": "src/typography/typography.ts",
+    "find": "this.reference?.lineHeights[String(size)] ?? null",
+    "replace": "this.reference?.lineHeights[String(this.measures.baseFontSize)] ?? null",
+    "intent": "Reuse one Inter normal observation for all token sizes.",
+    "author": "Codex; review-motivated, after reading the oracles"
+  },
+  {
+    "id": "facade-radix-heading-body-size",
+    "source": "src/typography/typography.ts",
+    "find": "...block(t, true),",
+    "replace": "...block(body, true),",
+    "intent": "Compile every Radix heading with the body size.",
+    "author": "Codex; review-motivated, after reading the oracles"
+  },
+  {
+    "id": "facade-radix-strong-weight-defect",
+    "source": "src/typography/typography.ts",
+    "find": "\"--strong-font-weight\": String(o.boldWeight),",
+    "replace": "\"--strong-font-weight\": String(o.headerWeight),",
+    "intent": "Restore lost boldWeight when heading and bold weights differ.",
+    "author": "Codex; review-motivated, after reading the oracles"
+  },
+  {
+    "id": "facade-radix-heading-color-defect",
+    "source": "src/typography/typography.ts",
+    "find": "...block(t, true),\n          color: o.headerColor,",
+    "replace": "...block(t, true),\n          color: o.bodyColor,",
+    "intent": "Restore lost headerColor on Radix headings.",
+    "author": "Codex; review-motivated, after reading the oracles"
+  },
+  {
+    "id": "facade-radix-global-bold-defect",
+    "source": "src/typography/typography.ts",
+    "find": "\"--font-weight-bold\": String(o.boldWeight),",
+    "replace": "\"--font-weight-bold\": String(o.headerWeight),",
+    "intent": "Restore heading weight on every bold interface Text.",
+    "author": "Codex; follow-up to the review finding, after reading the oracles"
+  }
+]

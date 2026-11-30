@@ -1,0 +1,50 @@
+[
+  {
+    "id": "input-restores-physical-reference",
+    "source": "src/typography/native-inputs.ts",
+    "find": "Number.parseFloat(style.fontSize) /\n          Number.parseFloat(getComputedStyle(probe).flexGrow)",
+    "replace": "Number.parseFloat(style.fontSize)",
+    "intent": "Restore physical-size control alignment after font normalization.",
+    "author": "Codex; original defect retained after oracle RED"
+  },
+  {
+    "id": "input-loses-offset",
+    "source": "src/typography/native-inputs.ts",
+    "find": "const value = `${offset}px`",
+    "replace": "const value = `0px`",
+    "intent": "Drop native baseline correction while preserving text scale and frames.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "headless-double-source-normalization",
+    "source": "src/typography/font-normalization.ts",
+    "find": "const physical = size * (interXRatio / (font!.xHeight / font!.unitsPerEm))",
+    "replace": "const physical = size * (interXRatio / (font!.xHeight / font!.unitsPerEm)) ** 2",
+    "intent": "Normalize physical source size twice while retaining reference line-height metadata.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "headless-regular-face-for-bold",
+    "source": "src/typography/font-normalization.ts",
+    "find": "font.weight === weight &&",
+    "replace": "font.weight === 400 &&",
+    "intent": "Use regular-face geometry for authored bold roles, retaining actual bold font selection.",
+    "author": "Codex; self-generated after reading the oracle"
+  },
+  {
+    "id": "input-inherits-body-reference",
+    "source": "src/typography/native-inputs.ts",
+    "find": "Number.parseFloat(style.fontSize) /\n          Number.parseFloat(getComputedStyle(probe).flexGrow)",
+    "replace": "Number.parseFloat(style.getPropertyValue(`--type-reference-size`) || style.fontSize)",
+    "intent": "Use inherited body metadata rather than the selected native role.",
+    "author": "Codex; retained reviewed defect"
+  },
+  {
+    "id": "input-loses-ordinary-fallback",
+    "source": "src/typography/native-inputs.ts",
+    "find": "style.getPropertyValue(`--type-font-scale`) || `1`",
+    "replace": "style.getPropertyValue(`--type-font-scale`) || `2`",
+    "intent": "Normalize an unscoped ordinary input despite no selected source correction.",
+    "author": "Codex; review-generated"
+  }
+]
