@@ -130,3 +130,12 @@ dist
 .pnp.*
 .DS_Store
 .claude/
+
+# Local typography development files
+.scratch-vite/
+.pnpm-store/
+oracles-feedback.md
+
+# Bulk generated validation records stay local. Selected summaries and the
+# reviewed shared-font evidence capsule are explicitly tracked.
+docs/evidence/
