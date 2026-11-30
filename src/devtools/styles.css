@@ -1,0 +1,161 @@
+/* Panel overrides; published bundles include the Radix vendor styles. */
+.typography-devtools-theme {
+  --default-font-family: Inter, system-ui, sans-serif;
+  --default-font-size: 12px;
+  --default-line-height: 1.5;
+  --heading-font-family: Inter, system-ui, sans-serif;
+  --layout-unit: 1px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12px;
+  font-size-adjust: none;
+  line-height: 1.5;
+}
+.typography-devtools {
+  --devtools-muted: #646d5c;
+  --devtools-border: #7b8472;
+  color: #282b29;
+  padding: 22px;
+  border: 1px solid #ddded3;
+  border-radius: 9px;
+  background: #fafaf6;
+}
+.typography-devtools,
+.typography-devtools * {
+  box-sizing: border-box;
+}
+.typography-devtools :where(button, input, textarea) {
+  font: inherit;
+}
+.typography-devtools button {
+  cursor: pointer;
+}
+.typography-devtools button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.typography-devtools .text-button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #646d5c;
+  font-size: 10px;
+}
+.typography-devtools textarea {
+  inline-size: 100%;
+  resize: vertical;
+}
+.typography-devtools :where(button, input, textarea):focus-visible {
+  outline: 2px solid #657652;
+  outline-offset: 3px;
+}
+.typography-devtools .devtools-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--layout-unit, 1px) * 10);
+  align-items: center;
+}
+.typography-devtools .devtools-heading > div {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--layout-unit, 1px) * 9);
+}
+.typography-devtools h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+}
+.typography-devtools .devtools-intro {
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--devtools-muted);
+  margin: 9px 0 2px;
+}
+.typography-devtools .control-section {
+  padding: 20px 0;
+  border-bottom: 1px solid #e5e6dc;
+}
+.typography-devtools .control-field > label,
+.typography-devtools .range-control > label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #6c7463;
+  margin: 0;
+}
+.typography-devtools .control-hint {
+  min-block-size: 3.4em;
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--devtools-muted);
+  margin: 0;
+}
+.typography-devtools .section-kicker {
+  display: flex;
+  gap: calc(var(--layout-unit, 1px) * 11);
+  font-size: 9px;
+  color: var(--devtools-muted);
+  margin: 0;
+  align-items: center;
+}
+.typography-devtools .section-kicker > span {
+  font-size: 10px;
+  color: #505d45;
+}
+.typography-devtools .range-control output {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: #5e6c50;
+}
+.typography-devtools .range-control output > span {
+  font-size: 9px;
+  color: var(--devtools-muted);
+  margin-left: 3px;
+}
+.typography-devtools .range-control input {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin: 0;
+  accent-color: #788766;
+  cursor: pointer;
+}
+.typography-devtools .range-control input:disabled {
+  cursor: default;
+}
+.typography-devtools .profile-diagram {
+  block-size: 112px;
+  align-content: center;
+  margin-top: 0;
+  padding: 12px 10px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: calc(var(--layout-unit, 1px) * 8);
+  text-align: center;
+  background: #f0f2e9;
+  border-radius: 3px;
+}
+.typography-devtools .profile-diagram > span {
+  outline: 1px solid var(--devtools-border);
+  display: block;
+  font-weight: 400;
+  color: var(--devtools-muted);
+  background: #e5e8dc;
+}
+.typography-devtools .profile-diagram > i {
+  display: block;
+  height: 0;
+  border-top: 1px dashed var(--devtools-border);
+}
+.typography-devtools .profile-caption {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--devtools-muted);
+}
+
+.typography-devtools .recipe-breakpoint {
+  border-inline-start: 2px solid #deded5;
+  padding-inline-start: 12px;
+}
