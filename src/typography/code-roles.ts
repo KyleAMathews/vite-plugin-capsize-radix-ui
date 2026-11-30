@@ -1,0 +1,114 @@
+import {
+  physicalFontSize as normalizedFontSize,
+  selectFontAnchor,
+  fontScale,
+  type FontAppearance,
+} from "./font-normalization"
+
+/** Actual shaped x bounds from the exact font resource/instance used by CSS. */
+export interface CodeFontAnchor {
+  family: string
+  weight: number
+  style: `normal` | `italic`
+  /** Oblique records describe synthetic slant, not a separate italic file. */
+  synthesis: `none` | `oblique`
+  resource: string
+  capHeight: number
+  unitsPerEm: number
+  xHeight: number
+  appearance?: FontAppearance
+}
+export interface CodeFontRequest {
+  family: string
+  weight: number
+  style: `normal` | `italic`
+}
+export interface CodeRoleRequest {
+  /** Familiar Inter-reference size of the surrounding text. */
+  fontSize: number
+  source: CodeFontRequest
+  code: CodeFontRequest
+  /** Blocks use their own reference size; inline code follows surrounding x. */
+  codeBlock?: boolean
+}
+export type CodeRole =
+  | {
+      status: `ready`
+      fontSize: number
+      xHeight: number
+      physicalFontSize: number
+      source: CodeFontAnchor
+      code: CodeFontAnchor
+    }
+  | {
+      status: `unverified`
+      fontSize: number | null
+      physicalFontSize: number | null
+      reason: string
+      missing: readonly (`source` | `code`)[]
+    }
+
+/** No arbitrary reduction is applied when exact outline evidence is absent. */
+export function resolveCodeRole(
+  request: CodeRoleRequest,
+  fonts: readonly CodeFontAnchor[] = []
+): CodeRole {
+  const { fontSize } = request
+  if (!Number.isFinite(fontSize) || fontSize <= 0)
+    return {
+      status: `unverified`,
+      fontSize: null,
+      physicalFontSize: null,
+      reason: `Source size must be finite and positive`,
+      missing: [],
+    }
+  const find = (r: CodeFontRequest) =>
+    selectFontAnchor(fonts, r.family, r.weight, r.style)
+  const source = find(request.source),
+    code = find(request.code)
+  if (!source || !code) {
+    const fallback = code ? normalizedFontSize(fontSize, code) : null
+    return {
+      status: `unverified`,
+      fontSize,
+      physicalFontSize:
+        fallback !== null && Number.isFinite(fallback) && fallback > 0
+          ? fallback
+          : null,
+      reason: `Missing, ambiguous or invalid exact-face lowercase anchor`,
+      missing: [
+        ...(!source ? [`source` as const] : []),
+        ...(!code ? [`code` as const] : []),
+      ],
+    }
+  }
+  const target = request.codeBlock ? code : source
+  const xHeight =
+    2 **
+    (Math.log2(fontSize) +
+      Math.log2(fontScale(target)!) +
+      Math.log2(target.xHeight) -
+      Math.log2(target.unitsPerEm))
+  const size = fontSize
+  const physicalFontSize =
+    2 **
+    (Math.log2(xHeight) + Math.log2(code.unitsPerEm) - Math.log2(code.xHeight))
+  if (
+    ![size, xHeight, physicalFontSize].every((n) => Number.isFinite(n) && n > 0)
+  )
+    return {
+      status: `unverified`,
+      fontSize,
+      physicalFontSize: null,
+      reason: `Resolved lowercase geometry is outside the finite range`,
+      missing: [],
+    }
+  return {
+    status: `ready`,
+    fontSize: size,
+    xHeight,
+    physicalFontSize,
+    source: { ...source },
+    code: { ...code },
+  }
+}

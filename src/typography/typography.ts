@@ -1,0 +1,886 @@
+import { radixButtonSourceRules } from "./native-control-source"
+import { blockFontFamilies, type BlockFontFamilies } from "./portable-block"
+import {
+  resolvePreparedFontSources,
+  resolvePreparedInputView,
+  type PreparedFontFamily,
+} from "./prepared-font-family"
+import {
+  resolveInputSource,
+  type NativeInputFamily,
+} from "./native-input-family"
+import {
+  paragraphTokens,
+  paragraphStyles,
+  type ParagraphSeparation,
+} from "./paragraphs"
+import { responsivePatches, responsiveQuery } from "./responsive"
+import {
+  scalarStylesheet,
+  renderScalarStylesheet,
+  renderStylesheetSnapshots,
+} from "./stylesheet"
+import {
+  createControlLabelStyle,
+  controlMinimumHeight,
+  referenceEm,
+} from "./control-layout"
+import type { FontCoverage } from "./font-coverage"
+import { resolveCodeRole, type CodeFontAnchor } from "./code-roles"
+import {
+  codeSourceStyle,
+  createCodeStyles,
+  resizedCodeSourceStyle,
+  nativeCodeWeightStyles,
+} from "./code-styles"
+import { createTextStyle, type VerticalProfile } from "./text-style"
+import { createReferenceLayout } from "./reference-layout"
+import { resolveThemeMeasures } from "./theme-measures"
+import { createProseStyles } from "./prose-styles"
+import { selectContext, type TypographyConfig } from "./theme-context"
+import { resolveQuantity, type Quantity } from "./quantities"
+import { radixSpacing, typographySpacing } from "./integration-spacing"
+import inter from "@capsizecss/metrics/inter/regular"
+import {
+  fontSourceStyle,
+  sourceWeightContext,
+  physicalFontSize,
+  activeFontSize,
+  fontNormalizationRules,
+  selectFontAnchor,
+} from "./font-normalization"
+
+export type Leading = number | `normal`
+export interface InterReference {
+  /** Loaded Inter family and rendering context, retained with the snapshot. */
+  family: string
+  context: string
+  /** Absolute normal line heights keyed by exact reference size in CSS px. */
+  lineHeights: Readonly<Record<string, number>>
+}
+export interface TypographyOptions {
+  title?: string
+  baseFontSize?: `${number}px`
+  baseLineHeight?: Leading
+  headerLineHeight?: Leading
+  scaleRatio?: number
+  bodyFontFamily?: readonly string[]
+  headerFontFamily?: readonly string[]
+  codeFontFamily?: readonly string[]
+  codeBlockFontSize?: `${number}px`
+  codeBlockLineHeight?: Leading | `body`
+  bodyWeight?: number | `normal` | `bold`
+  headerWeight?: number | `normal` | `bold`
+  boldWeight?: number | `normal` | `bold`
+  bodyColor?: string
+  headerColor?: string
+  /** Paragraph/block gap as a multiple of normalized body size. */
+  blockMarginBottom?: number
+  paragraphSeparation?: ParagraphSeparation
+  profile?: VerticalProfile
+  coverage?: FontCoverage
+}
+export interface StylesheetOptions {
+  adapter?: `css` | `radix` | `base-ui`
+  /** Valid root selector. Mark nested roots with data-typography-scope. */
+  scope?: string
+  /** Scale layout spacing; 1 maps native 16px to the normalized body size. */
+  density?: number
+}
+export interface TypographyToken {
+  step: number
+  fontSize: number
+  bodyLineHeight: number | null
+  headingLineHeight: number | null
+}
+export type Stylesheet = Record<string, Record<string, string>>
+export const typographySteps = [
+  -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2,
+] as const
+export const verticalProfiles = {
+  compact: { above: 1.3, below: 0.3, bleed: 2 },
+  regular: { above: 1.5, below: 0.45, bleed: 2 },
+  extended: { above: 2.4, below: 0.7, bleed: 2 },
+} satisfies Record<string, VerticalProfile>
+
+const genericFamilies = new Set([
+  `serif`,
+  `sans-serif`,
+  `monospace`,
+  `cursive`,
+  `fantasy`,
+  `system-ui`,
+  `ui-serif`,
+  `ui-sans-serif`,
+  `ui-monospace`,
+  `ui-rounded`,
+  `emoji`,
+  `math`,
+  `fangsong`,
+])
+const family = (names: readonly string[]) =>
+  names
+    .map((name) =>
+      genericFamilies.has(name.toLowerCase()) ? name : JSON.stringify(name)
+    )
+    .join(`, `)
+
+/** A typography.js-shaped theme with Inter-reference geometry and scoped CSS. */
+export class Typography {
+  readonly options: Required<TypographyOptions>
+  private readonly config: TypographyConfig
+  private readonly reference?: InterReference
+  private readonly inputSources: readonly NativeInputFamily[]
+  private readonly fonts: readonly CodeFontAnchor[]
+  private readonly originalFonts: readonly CodeFontAnchor[]
+  private readonly preparedSources: readonly PreparedFontFamily[]
+  private readonly preparedBinding: ReturnType<
+    typeof resolvePreparedFontSources
+  >
+  private readonly measures: ReturnType<typeof resolveThemeMeasures>
+
+  constructor(
+    options: TypographyConfig = {},
+    context: {
+      reference?: InterReference
+      fonts?: readonly CodeFontAnchor[]
+      inputSources?: readonly NativeInputFamily[]
+      preparedSources?: readonly PreparedFontFamily[]
+    } = {}
+  ) {
+    responsivePatches(options.responsive)
+    this.config = options
+    const supplied = this.authoredOptions
+    this.options = {
+      title: `Untitled`,
+      baseFontSize: `16px`,
+      baseLineHeight: 1.45,
+      headerLineHeight: 1.1,
+      scaleRatio: 2,
+      bodyFontFamily: [`Inter`],
+      headerFontFamily: supplied.bodyFontFamily ?? [`Inter`],
+      codeFontFamily: [`monospace`],
+      codeBlockFontSize: `${Number.parseFloat(supplied.baseFontSize ?? `16px`) * 0.85}px`,
+      codeBlockLineHeight: `body`,
+      bodyWeight: `normal`,
+      headerWeight: `bold`,
+      boldWeight: `bold`,
+      bodyColor: `inherit`,
+      headerColor: `inherit`,
+      blockMarginBottom: 1,
+      paragraphSeparation: { mode: `gap` },
+      profile: verticalProfiles.regular,
+      coverage: { sets: [`basic-latin`], samples: [] },
+      ...supplied,
+    }
+    this.originalFonts = context.fonts ?? []
+    this.preparedSources = context.preparedSources ?? []
+    this.preparedBinding = resolvePreparedFontSources(
+      this.originalFonts,
+      this.preparedSources
+    )
+    this.fonts = this.preparedBinding.fonts
+    const suppliedInputs = (context.inputSources ?? []).map((input) => {
+      const prepared = this.preparedBinding.status.find(
+        (s) =>
+          s.status === `ready` &&
+          s.sourceFamily.toLowerCase() === input.sourceFamily.toLowerCase()
+      )
+      return prepared?.status === `ready`
+        ? resolvePreparedInputView({ ...prepared, input })
+        : input
+    })
+    this.inputSources = [
+      ...suppliedInputs,
+      ...this.preparedBinding.status.flatMap((s) =>
+        s.status === `ready` &&
+        s.input &&
+        !suppliedInputs.some(
+          (i) => i.sourceFamily.toLowerCase() === s.sourceFamily.toLowerCase()
+        )
+          ? [s.input]
+          : []
+      ),
+    ]
+    this.reference = context.reference
+    this.measures = resolveThemeMeasures({
+      baseFontSize: this.options.baseFontSize,
+      scaleRatio: this.options.scaleRatio,
+    })
+  }
+
+  /** Select a recipe without changing this theme or its other contexts. */
+  context(name: string): Typography {
+    return new Typography(selectContext(this.config, name), {
+      reference: this.reference,
+      fonts: this.originalFonts,
+      preparedSources: this.preparedSources,
+      inputSources: this.inputSources,
+    })
+  }
+
+  /** Resolve an explicit environment for diagnostics; the original stays scalar. */
+  atWidth(width: number): Typography {
+    if (!Number.isFinite(width) || width < 0)
+      throw new RangeError(`Expected a finite nonnegative width`)
+    let options = this.authoredOptions
+    for (const patch of responsivePatches(this.config.responsive))
+      if (width >= patch.minWidth)
+        options = this.mergeOptions(options, patch.options)
+    return this.snapshot(options)
+  }
+
+  private get authoredOptions(): TypographyOptions {
+    return Object.fromEntries(
+      Object.entries(this.config).filter(
+        ([key, value]) =>
+          key !== `contexts` && key !== `responsive` && value !== undefined
+      )
+    )
+  }
+
+  private mergeOptions(
+    base: TypographyOptions,
+    patch: TypographyOptions
+  ): TypographyOptions {
+    return {
+      ...base,
+      ...Object.fromEntries(
+        Object.entries(patch).filter(([, v]) => v !== undefined)
+      ),
+    }
+  }
+  private snapshot(options: TypographyOptions): Typography {
+    return new Typography(options, {
+      reference: this.reference,
+      fonts: this.originalFonts,
+      preparedSources: this.preparedSources,
+      inputSources: this.inputSources,
+    })
+  }
+  /** Complete scalar themes in CSS cascade order, retaining source evidence. */
+  get responsiveVariants() {
+    let options = this.authoredOptions
+    return responsivePatches(this.config.responsive).map((patch) => {
+      options = this.mergeOptions(options, patch.options)
+      return {
+        minWidth: patch.minWidth,
+        query: responsiveQuery(
+          patch.minWidth,
+          this.config.responsive?.container
+        ),
+        theme: this.snapshot(options),
+      }
+    })
+  }
+
+  private get inputSourceBindings() {
+    return [
+      this.options.bodyFontFamily[0],
+      this.options.headerFontFamily[0],
+    ].map((family) => resolveInputSource(family, this.inputSources, this.fonts))
+  }
+
+  /** Artifact binding evidence only; browser paint remains separately verified. */
+  get inputSourceStatus() {
+    return this.inputSourceBindings.map((binding) => {
+      if (binding.status !== `ready`) return binding
+      return {
+        status: binding.status,
+        sourceFamily: binding.sourceFamily,
+        family: binding.family,
+        faces: binding.faces,
+      }
+    })
+  }
+
+  /** Resolve an authored length in CSS pixels at a selected scale step. */
+  resolve(quantity: Quantity, step = 0): number | null {
+    return resolveQuantity(quantity, {
+      body: this.measures.baseFontSize,
+      role: this.measures.scale(step),
+      rhythm: this.measures.baseFontSize,
+    })
+  }
+
+  resolveLineHeight(size: number, leading: Leading): number | null {
+    if (leading !== `normal`) return size * leading
+    // The default reference is fixed font-file geometry, usable during SSR.
+    // A supplied browser snapshot is an explicit alternative with exact keys.
+    return this.reference
+      ? (this.reference.lineHeights[String(size)] ?? null)
+      : (size * (inter.ascent - inter.descent + inter.lineGap)) /
+          inter.unitsPerEm
+  }
+
+  /** Source-face normalization; native regular weight is independent of headings. */
+  fontStyle(
+    heading = false,
+    size = this.measures.baseFontSize
+  ): Record<string, string> {
+    const o = this.options
+    const numeric = (w: number | `normal` | `bold`) =>
+      w === `normal` ? 400 : w === `bold` ? 700 : w
+    return {
+      ...sourceWeightContext(heading ? `heading` : undefined),
+      ...fontSourceStyle(
+        this.fonts,
+        (heading ? o.headerFontFamily : o.bodyFontFamily)[0],
+        numeric(heading ? o.headerWeight : o.bodyWeight),
+        numeric(o.boldWeight),
+        numeric(o.bodyWeight),
+        numeric(o.headerWeight)
+      ),
+      "--type-input-family": (() => {
+        const binding = this.inputSourceBindings[heading ? 1 : 0]
+        return binding.status === `ready`
+          ? JSON.stringify(binding.family)
+          : `initial`
+      })(),
+      "--type-reference-size": `${size}px`,
+      "--type-block-family":
+        this[blockFontFamilies]()?.[heading ? `heading` : `body`] ??
+        this.fontFamily(heading ? `heading` : `body`),
+      "--type-ordinary-family": this.fontFamily(heading ? `heading` : `body`),
+      "font-size": this.fonts.length ? activeFontSize : `${size}px`,
+    }
+  }
+
+  /** Artifact evidence for the separate managed-block channel; not download state. */
+  get blockSourceStatus() {
+    return this.preparedBinding.blockStatus
+  }
+
+  get normalizationStatus() {
+    return [false, true].map((heading) => {
+      const o = this.options
+      const family = (heading ? o.headerFontFamily : o.bodyFontFamily)[0]
+      const normal = heading ? o.headerWeight : o.bodyWeight
+      const faces = [normal, o.boldWeight].flatMap((w) =>
+        [`normal`, `italic`].map((style) => {
+          const weight = w === `normal` ? 400 : w === `bold` ? 700 : w
+          const anchor = selectFontAnchor(
+            this.fonts,
+            family,
+            weight,
+            style as `normal` | `italic`
+          )
+          return {
+            weight,
+            style,
+            status: anchor ? (`ready` as const) : (`unverified` as const),
+            resource: anchor?.resource ?? null,
+          }
+        })
+      )
+      return {
+        role: heading ? `heading` : `body`,
+        family,
+        status: faces.every((f) => f.status === `ready`)
+          ? (`ready` as const)
+          : (`unverified` as const),
+        faces,
+      }
+    })
+  }
+
+  get codeFamily(): string {
+    return this.fontFamily(`code`)
+  }
+
+  /** Rendering stack; authored options and labels retain their original names. */
+  fontFamily(role: `body` | `heading` | `code` = `body`): string {
+    const names =
+      role === `heading`
+        ? this.options.headerFontFamily
+        : role === `code`
+          ? this.options.codeFontFamily
+          : this.options.bodyFontFamily
+    return names
+      .map((name) => {
+        const alias = this.preparedBinding.families.get(name.toLowerCase())
+        return alias === undefined ? family([name]) : JSON.stringify(alias)
+      })
+      .join(`, `)
+  }
+
+  /** Package-private rendering channel; missing role variants stay ordinary. */
+  [blockFontFamilies](): BlockFontFamilies | undefined {
+    const result = {} as BlockFontFamilies
+    for (const role of [`body`, `heading`, `code`] as const) {
+      const names =
+        role === `body`
+          ? this.options.bodyFontFamily
+          : role === `heading`
+            ? this.options.headerFontFamily
+            : this.options.codeFontFamily
+      if (!this.preparedBinding.blocks.has(names[0].toLowerCase())) return
+      const stack: string[] = []
+      for (const name of names) {
+        const alias = this.preparedBinding.blocks.get(name.toLowerCase())
+        if (!alias && !genericFamilies.has(name.toLowerCase())) return
+        stack.push(alias ? JSON.stringify(alias) : family([name]))
+      }
+      result[role] = stack.join(`, `)
+    }
+    return result
+  }
+
+  /** Query the exact active face; absent or ambiguous evidence stays absent. */
+  fontFace(
+    role: `body` | `heading` | `code` = `body`,
+    request: {
+      weight?: number | `normal` | `bold`
+      style?: `normal` | `italic`
+    } = {}
+  ): CodeFontAnchor | undefined {
+    const names =
+      role === `heading`
+        ? this.options.headerFontFamily
+        : role === `code`
+          ? this.options.codeFontFamily
+          : this.options.bodyFontFamily
+    const weight =
+      request.weight ??
+      (role === `heading` ? this.options.headerWeight : this.options.bodyWeight)
+    const found = selectFontAnchor(
+      this.fonts,
+      names[0],
+      weight === `normal` ? 400 : weight === `bold` ? 700 : weight,
+      request.style ?? `normal`
+    )
+    return found
+      ? {
+          ...found,
+          ...(found.appearance ? { appearance: { ...found.appearance } } : {}),
+        }
+      : undefined
+  }
+
+  /** Source/alias provenance; ready describes binding, not loaded font paint. */
+  get preparedSourceStatus(): readonly PreparedFontFamily[] {
+    return this.preparedBinding.status
+  }
+
+  /** Resolve inline code from a source role; missing anchors remain visible. */
+  codeRole({
+    fontSize = this.measures.baseFontSize,
+    heading = false,
+    codeBlock = false,
+    weight,
+    style = `normal`,
+  }: {
+    fontSize?: number
+    heading?: boolean
+    codeBlock?: boolean
+    weight?: number | `normal` | `bold`
+    style?: `normal` | `italic`
+  } = {}) {
+    const w =
+      weight ?? (heading ? this.options.headerWeight : this.options.bodyWeight)
+    const numeric = w === `normal` ? 400 : w === `bold` ? 700 : w
+    return resolveCodeRole(
+      {
+        // Normalize exact outlines, then keep inline code visually subordinate.
+        // Blocks have a separately authored size and bypass this role scale.
+        fontSize: codeBlock ? fontSize : fontSize * 0.92,
+        codeBlock,
+        source: {
+          family: (codeBlock
+            ? this.options.codeFontFamily
+            : heading
+              ? this.options.headerFontFamily
+              : this.options.bodyFontFamily)[0],
+          weight: numeric,
+          style,
+        },
+        code: {
+          family: this.options.codeFontFamily[0],
+          weight: numeric,
+          style,
+        },
+      },
+      this.fonts
+    )
+  }
+
+  get codeStatus() {
+    const roles = [false, true].flatMap((heading) =>
+      [undefined, this.options.boldWeight].flatMap((weight) =>
+        [`normal`, `italic`].map((style) =>
+          this.codeRole({
+            heading,
+            weight,
+            style: style as `normal` | `italic`,
+          })
+        )
+      )
+    )
+    return {
+      status: roles.every((r) => r.status === `ready`)
+        ? (`ready` as const)
+        : (`unverified` as const),
+      roles,
+    }
+  }
+
+  get tokens(): TypographyToken[] {
+    return typographySteps.map((step) => {
+      const fontSize = this.measures.scale(step)
+      return {
+        step,
+        fontSize,
+        bodyLineHeight: this.resolveLineHeight(
+          fontSize,
+          this.options.baseLineHeight
+        ),
+        headingLineHeight: this.resolveLineHeight(
+          fontSize,
+          this.options.headerLineHeight
+        ),
+      }
+    })
+  }
+
+  /** Optional browser-snapshot sizes; ordinary compilation needs no measurement. */
+  getReferenceSizes(extraSteps: readonly number[] = []): number[] {
+    const own =
+      this.options.baseLineHeight !== `normal` &&
+      this.options.headerLineHeight !== `normal` &&
+      this.options.codeBlockLineHeight !== `normal`
+        ? []
+        : [...typographySteps, ...extraSteps]
+            .map((step) => this.measures.scale(step))
+            .concat(
+              this.options.codeBlockLineHeight === `normal`
+                ? [Number.parseFloat(this.options.codeBlockFontSize)]
+                : []
+            )
+    return [
+      ...new Set([
+        ...own,
+        ...this.responsiveVariants.flatMap(({ theme }) =>
+          theme.getReferenceSizes(extraSteps)
+        ),
+      ]),
+    ]
+  }
+
+  get referenceStatus(): {
+    status: `ready` | `unverified`
+    missingSizes: number[]
+  } {
+    const missingSizes = this.reference
+      ? this.getReferenceSizes().filter(
+          (size) => this.reference!.lineHeights[String(size)] === undefined
+        )
+      : []
+    return {
+      status: missingSizes.length ? `unverified` : `ready`,
+      missingSizes,
+    }
+  }
+
+  /** CSS style object, matching the familiar typography.js helper shape. */
+  scale(step = 0): {
+    fontSize: string
+    lineHeight?: string
+    [key: string]: string | undefined
+  } {
+    const fontSize = this.measures.scale(step),
+      lineHeight = this.resolveLineHeight(fontSize, this.options.baseLineHeight)
+    return {
+      ...codeSourceStyle(this, fontSize),
+      "--type-reference-size": `${fontSize}px`,
+      fontSize: `${physicalFontSize(fontSize, selectFontAnchor(this.fonts, this.options.bodyFontFamily[0], this.options.bodyWeight === `normal` ? 400 : this.options.bodyWeight === `bold` ? 700 : this.options.bodyWeight, `normal`))}px`,
+      ...(lineHeight === null ? {} : { lineHeight: `${lineHeight}px` }),
+    }
+  }
+
+  /** General spacing in normalized body-size units, independent of leading. */
+  rhythm(multiplier = 1): string {
+    return `${this.measures.rhythm(multiplier)}px`
+  }
+
+  toJSON({
+    adapter = `css`,
+    scope = `.typography`,
+    density = 1,
+  }: StylesheetOptions = {}): Stylesheet {
+    if (this.referenceStatus.status === `unverified`) return {}
+    const { options: o } = this,
+      tokens = this.tokens,
+      body = tokens[2]
+    const bodyFontStyle: Record<string, string> = {
+      ...codeSourceStyle(this, body.fontSize),
+      "font-family": this.fontFamily(),
+      "font-size": `${body.fontSize}px`,
+      ...this.fontStyle(),
+      "line-height": `${body.bodyLineHeight}px`,
+      "font-weight": String(o.bodyWeight),
+    }
+    const root: Record<string, string> = {
+      ...bodyFontStyle,
+      color: o.bodyColor,
+      ...typographySpacing(body.fontSize, o.blockMarginBottom, density),
+      ...paragraphTokens(this),
+      "--type-profile-above": String(o.profile.above),
+      "--type-profile-below": String(o.profile.below),
+      "--type-profile-bleed": `${o.profile.bleed}px`,
+    }
+    for (const [i, t] of tokens.entries()) {
+      root[`--type-size-${i + 1}`] = `${t.fontSize}px`
+      root[`--type-line-height-${i + 1}`] = `${t.bodyLineHeight}px`
+      root[`--type-heading-line-height-${i + 1}`] = `${t.headingLineHeight}px`
+    }
+    const block = (token: TypographyToken, heading = false) => ({
+      ...codeSourceStyle(this, token.fontSize, heading),
+      ...createTextStyle({
+        fontSize: token.fontSize,
+        lineHeight:
+          (heading ? token.headingLineHeight! : token.bodyLineHeight!) /
+          token.fontSize,
+        profile: o.profile,
+      }),
+      ...this.fontStyle(heading, token.fontSize),
+      ...createReferenceLayout({
+        fontSize: token.fontSize,
+        lineHeight:
+          (heading ? token.headingLineHeight! : token.bodyLineHeight!) /
+          token.fontSize,
+        profile: o.profile,
+      }),
+      "font-family": this.fontFamily(heading ? `heading` : `body`),
+      "font-weight": String(heading ? o.headerWeight : o.bodyWeight),
+    })
+    const rules: Stylesheet = {
+      [scope]: root,
+      [`${scope} .type-flow`]: { display: `flex`, "flex-direction": `column` },
+      [`${scope} .type-flow > :where(p, h1, h2, h3, h4, h5, h6)`]: {
+        "margin-block-start": `var(--type-before-offset, 0px)`,
+        "margin-block-end": `var(--type-after-offset, 0px)`,
+        "flex-shrink": `0`,
+      },
+      [`${scope} .type-flow > :where(p:not(.rt-Text):not(.MuiTypography-root))`]:
+        block(body),
+      ...createProseStyles({
+        scope,
+        rhythm: this.measures.rhythm(),
+        blockMarginBottom: o.blockMarginBottom,
+        bodyStyle: block(body),
+        bodyFontStyle,
+        codeFamily: this.codeFamily,
+        boldWeight: String(o.boldWeight),
+      }),
+      [`${scope} .type-control-label`]: createControlLabelStyle(),
+    }
+    for (const [i, index] of [6, 5, 4, 3, 2, 1].entries())
+      rules[
+        `${scope} .type-prose h${i + 1}:where(:not(.rt-Heading):not(.MuiTypography-root))`
+      ] = {
+        ...block(tokens[index], true),
+        color: o.headerColor,
+        "margin-block": `0 ${this.rhythm(o.blockMarginBottom)}`,
+      }
+    for (const [i, index] of [6, 5, 4, 3, 2, 1].entries())
+      rules[
+        `${scope} .type-flow > :where(h${i + 1}:not(.rt-Heading):not(.MuiTypography-root))`
+      ] = {
+        ...block(tokens[index], true),
+        color: o.headerColor,
+      }
+    // A noncollapsing parent makes both profile corrections additive. The
+    // heading reset above remains the authored margin outside managed flow.
+    rules[
+      `${scope} .type-prose > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)`
+    ] = {
+      "margin-block-start": `var(--type-before-offset, 0px)`,
+      "margin-block-end": `calc(${this.rhythm(o.blockMarginBottom)} + var(--type-after-offset, 0px))`,
+      "flex-shrink": `0`,
+    }
+    // Match the heading selector specificity while keeping this rule last.
+    for (let i = 1; i <= 6; i++)
+      rules[`${scope} .type-prose > h${i}`] = {
+        "margin-block-start": `var(--type-before-offset, 0px)`,
+        "margin-block-end": `calc(${this.rhythm(o.blockMarginBottom)} + var(--type-after-offset, 0px))`,
+      }
+    rules[`${scope} .type-prose > :last-child`] = {
+      "margin-block-end": `var(--type-after-offset, 0px)`,
+    }
+    if (adapter === `radix` || adapter === `base-ui`)
+      Object.assign(root, radixSpacing(body.fontSize, density))
+    if (adapter === `radix`) {
+      Object.assign(root, {
+        "--default-font-family": this.fontFamily(),
+        "--heading-font-family": this.fontFamily(`heading`),
+        "--code-font-family": this.codeFamily,
+        "--em-font-family": this.fontFamily(),
+        "--quote-font-family": this.fontFamily(),
+        "--heading-font-size-adjust": `1`,
+        "--code-font-size-adjust": `1`,
+        "--em-font-size-adjust": `1`,
+        "--quote-font-size-adjust": `1`,
+        "--strong-font-size-adjust": `1`,
+        "--default-font-size": `${body.fontSize}px`,
+        "--default-line-height": `${body.bodyLineHeight}px`,
+        "--font-weight-regular": String(o.bodyWeight),
+        "--font-weight-bold": String(o.boldWeight),
+        "--strong-font-weight": String(o.boldWeight),
+      })
+      // Native leading-trim pseudo-elements would trim a second time beside
+      // text-box and change the protected bounds (Dialog.Title enables it).
+      rules[
+        `${scope} :where(.rt-Text, .rt-Heading)::before, ${scope} :where(.rt-Text, .rt-Heading)::after`
+      ] = { content: `none` }
+      // Omitted Radix Text size inherits the surrounding native role. Reserve
+      // its actual cap/line box without forcing it back to the body token.
+      const inheritedCap = `calc(${inter.capHeight / inter.unitsPerEm} * ${referenceEm})`
+      rules[`${scope} :where(p.rt-Text, div.rt-Text)`] = {
+        "text-box": `trim-both ex alphabetic`,
+        "padding-block-start": `calc(var(--type-profile-above) * ${inheritedCap} + var(--type-profile-bleed) - 1ex)`,
+        "padding-block-end": `calc(var(--type-profile-below) * ${inheritedCap} + var(--type-profile-bleed))`,
+        "--type-before-offset": `calc((1lh + ${inheritedCap}) / 2 - max(1ex, var(--type-profile-above) * ${inheritedCap} + var(--type-profile-bleed)))`,
+        "--type-after-offset": `calc((1lh - ${inheritedCap}) / 2 - var(--type-profile-below) * ${inheritedCap} - var(--type-profile-bleed))`,
+      }
+      for (const [i, t] of tokens.entries()) {
+        root[`--font-size-${i + 1}`] ??= `${t.fontSize}px`
+        root[`--line-height-${i + 1}`] = `${t.bodyLineHeight}px`
+        root[`--heading-line-height-${i + 1}`] = `${t.headingLineHeight}px`
+        rules[`${scope} :where(.rt-Text.rt-r-size-${i + 1})`] = {
+          ...resizedCodeSourceStyle(t.fontSize, t.bodyLineHeight!),
+          "--type-reference-size": `${t.fontSize}px`,
+          "font-size": this.fonts.length ? activeFontSize : `${t.fontSize}px`,
+          "line-height": `${t.bodyLineHeight}px`,
+        }
+        rules[`${scope} :where(.rt-Heading.rt-r-size-${i + 1})`] = {
+          ...block(t, true),
+          color: o.headerColor,
+        }
+        rules[
+          `${scope} :where(p.rt-Text.rt-r-size-${i + 1}, div.rt-Text.rt-r-size-${i + 1})`
+        ] = block(t)
+      }
+      // Reset inherited native margin variables at zero specificity so the
+      // library's own responsive margin classes continue to win locally.
+      rules[`:where(${scope} .rt-Text, ${scope} .rt-Heading)`] = {
+        "--margin-top": `initial`,
+        "--margin-bottom": `initial`,
+      }
+      rules[
+        `${scope} :is(.rt-Flex, .rt-Grid, .type-flow) > :where(p.rt-Text, div.rt-Text, .rt-Heading)`
+      ] = {
+        "margin-block-start": `calc(var(--margin-top, 0px) + var(--type-before-offset, 0px))`,
+        "margin-block-end": `calc(var(--margin-bottom, 0px) + var(--type-after-offset, 0px))`,
+        "flex-shrink": `0`,
+      }
+      // Native margin presence stays distinct from zero at each breakpoint.
+      // A terminal child discards only the implicit prose gap.
+      rules[`${scope} .type-prose > :is(p.rt-Text, div.rt-Text, .rt-Heading)`] =
+        {
+          "margin-block-start": `calc(var(--margin-top, 0px) + var(--type-before-offset, 0px))`,
+          "margin-block-end": `calc(var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)}) + var(--type-after-offset, 0px))`,
+          "flex-shrink": `0`,
+        }
+      rules[
+        `${scope} .type-prose > :is(p.rt-Text, div.rt-Text, .rt-Heading):last-child`
+      ] = {
+        "margin-block-end": `calc(var(--margin-bottom, 0px) + var(--type-after-offset, 0px))`,
+      }
+      rules[
+        `${scope} :where(.rt-TextFieldRoot, .rt-BaseButton, .rt-SelectTrigger)`
+      ] = {
+        "min-height": controlMinimumHeight(8),
+      }
+      rules[`${scope} :where(.rt-TextFieldInput)`] = {
+        "font-size-adjust": root[`font-size-adjust`],
+      }
+      rules[
+        `${scope} :where(input.rt-TextFieldInput:is(:not([type]),[type="text"]))`
+      ] = {
+        "line-height": `normal`,
+        position: `relative`,
+        top: `var(--type-input-offset, 0px)`,
+      }
+    }
+    Object.assign(rules, createCodeStyles(this, scope))
+    if (adapter === `radix`) {
+      for (const [i, t] of tokens.entries())
+        rules[`${scope} .rt-Code.rt-r-size-${i + 1}`] = resizedCodeSourceStyle(
+          t.fontSize,
+          t.bodyLineHeight!
+        )
+      Object.assign(rules, nativeCodeWeightStyles(this, scope))
+    }
+    for (const [selector, style] of Object.entries(
+      fontNormalizationRules(scope)
+    ))
+      rules[selector] = { ...rules[selector], ...style }
+    if (this.inputSourceBindings.some((binding) => binding.status === `ready`))
+      rules[
+        `${scope} :where(input.rt-TextFieldInput,input.MuiInputBase-input,input.type-control-input):is(:not([type]),[type="text"]):not(pre *,code *,kbd *,samp *,.rt-Code *,pre,code,kbd,samp,.rt-Code)`
+      ] = {
+        "font-family": `var(--type-input-family, inherit)`,
+      }
+    if (adapter === `radix`)
+      Object.assign(rules, radixButtonSourceRules(this, scope))
+    Object.assign(rules, paragraphStyles(this, scope))
+    return rules
+  }
+
+  private inputFaceStyles(themes: readonly Typography[]): string[] {
+    return [
+      ...new Set(
+        themes.flatMap((theme) =>
+          theme.inputSourceBindings.flatMap((binding) =>
+            binding.status === `ready` && binding.css.trim()
+              ? [binding.css]
+              : []
+          )
+        )
+      ),
+    ]
+  }
+
+  /** Package-private scalar emission retains its normal prepared-source prelude. */
+  [scalarStylesheet](options?: StylesheetOptions): string {
+    return [
+      ...this.inputFaceStyles([
+        this,
+        ...this.responsiveVariants.map((v) => v.theme),
+      ]),
+      renderScalarStylesheet(this, options),
+    ].join(`\n\n`)
+  }
+
+  toString(options?: StylesheetOptions): string {
+    const variants = this.responsiveVariants
+    const faces = this.inputFaceStyles([this, ...variants.map((v) => v.theme)])
+    const snapshots = renderStylesheetSnapshots(
+      [this, ...variants.map((v) => v.theme)],
+      options
+    )
+    return [
+      ...faces,
+      snapshots[0],
+      ...variants.map(
+        (variant, index) => `${variant.query} {\n${snapshots[index + 1]}\n}`
+      ),
+    ].join(`\n\n`)
+  }
+
+  createStyles(options?: StylesheetOptions): string {
+    return this.toString(options)
+  }
+
+  /** Replace this instance's stylesheet without adding duplicate style nodes. */
+  injectStyles(options?: StylesheetOptions, id = `typography.js`): void {
+    if (typeof document === `undefined`) return
+    const existing = document.getElementById(id),
+      node = existing ?? document.createElement(`style`)
+    node.id = id
+    node.textContent = this.toString(options)
+    if (!existing) document.head.append(node)
+  }
+}
+
+export default Typography

@@ -1,0 +1,60 @@
+import type { Quantity } from "./quantities"
+import type { Typography, Stylesheet } from "./typography"
+
+/** Structural block spacing stays separate from paragraph separation. */
+export type ParagraphSeparation =
+  | { mode: `gap` }
+  | { mode: `indent`; indent?: Quantity }
+
+export function paragraphTokens(theme: Typography): Record<string, string> {
+  const recipe = theme.options.paragraphSeparation
+  const indent =
+    recipe.mode === `indent`
+      ? theme.resolve(recipe.indent ?? { basis: `body`, value: 1 })!
+      : 0
+  return {
+    "--type-paragraph-gap":
+      recipe.mode === `gap`
+        ? theme.rhythm(theme.options.blockMarginBottom)
+        : `0px`,
+    "--type-paragraph-indent": `${indent}px`,
+  }
+}
+
+/** Only the implicit end gap of an immediately preceding paragraph is spent. */
+export function paragraphStyles(theme: Typography, scope: string): Stylesheet {
+  const prose = `${scope} .type-prose`
+  const rules: Stylesheet = {
+    [`${prose} p`]: { "text-indent": `0px` },
+    [`${prose} p + p`]: { "text-indent": `var(--type-paragraph-indent)` },
+  }
+  const gap =
+    theme.options.paragraphSeparation.mode === `indent`
+      ? `0px`
+      : theme.rhythm(theme.options.blockMarginBottom)
+  Object.assign(rules, {
+    [`${prose} p:has(+ p)`]: { "--type-prose-gap": gap },
+    [`${prose} > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]: {
+      "margin-block-end": `calc(${gap} + var(--type-after-offset, 0px))`,
+    },
+    [`${prose} > p.rt-Text:has(+ p)`]: {
+      "margin-block-end": `calc(var(--margin-bottom, ${gap}) + var(--type-after-offset, 0px))`,
+    },
+    [`${prose} > p.MuiTypography-root:has(+ p)`]: {
+      "margin-block-end": `calc(var(--type-margin-end, ${gap}) + var(--type-after-offset, 0px))`,
+    },
+    [`${prose} li > p:is(.rt-Text,.MuiTypography-root):has(+ p)`]: {
+      "margin-block-end": `var(--type-margin-end, var(--margin-bottom, ${theme.options.paragraphSeparation.mode === `indent` ? `0px` : theme.rhythm(theme.options.blockMarginBottom / 2)}))`,
+    },
+    [`${prose} :where(blockquote, dd) > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]:
+      { "margin-block-end": gap },
+    [`${prose} li > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]:
+      {
+        "margin-block-end":
+          theme.options.paragraphSeparation.mode === `indent`
+            ? `0px`
+            : theme.rhythm(theme.options.blockMarginBottom / 2),
+      },
+  })
+  return rules
+}
