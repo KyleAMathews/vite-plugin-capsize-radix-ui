@@ -1,0 +1,130 @@
+{
+  "registryStyle": "new-york-v4",
+  "backend": "radix-ui",
+  "versionPin": "Dated official registry source content, SHA256 below; no Git commit asserted",
+  "license": "LICENSE.md",
+  "components": [
+    {
+      "source": "https://ui.shadcn.com/r/styles/new-york-v4/button.json",
+      "retrieved": "2026-11-22",
+      "originalCodeSha256": "79dd6f75f8136394442202d6b8b922fb269eaad0a5dba579397c9d5b41f893bb",
+      "localFiles": [
+        "button.tsx",
+        "button-variants.ts"
+      ],
+      "changes": [
+        "Local import paths",
+        "Repository formatting",
+        "Move CVA definition to button-variants.ts for repository Fast Refresh lint"
+      ]
+    },
+    {
+      "source": "https://ui.shadcn.com/r/styles/new-york-v4/dialog.json",
+      "retrieved": "2026-11-22",
+      "originalCodeSha256": "2ade6074e5fad0a4eb171ead44c43d3301a3c83d186d7236fb1fdbea80ee556b",
+      "localFiles": [
+        "dialog.tsx"
+      ],
+      "changes": [
+        "Local import paths",
+        "Repository formatting"
+      ]
+    },
+    {
+      "source": "https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/v4/registry/new-york-v4/ui/input.tsx",
+      "retrieved": "2026-11-22",
+      "originalCodeSha256": "664935bc91e4d6f95882c6d1d2fb73a6a99fdd6de1304cb8697772f51012b817",
+      "localFiles": [
+        "input.tsx"
+      ],
+      "changes": [
+        "Local import paths",
+        "Repository formatting"
+      ]
+    },
+    {
+      "source": "https://ui.shadcn.com/r/styles/new-york-v4/tabs.json",
+      "retrieved": "2026-11-22",
+      "originalCodeSha256": "e1df6e2f95ece373ca909c1d54b8ba8cf4c47dd425c1784bbb9a01c38dd0936b",
+      "localFiles": [
+        "tabs.tsx",
+        "tabs-variants.ts"
+      ],
+      "changes": [
+        "Local imports",
+        "Repository formatting",
+        "Move CVA style constant to adjacent module for refresh lint"
+      ]
+    },
+    {
+      "source": "https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/v4/registry/new-york-v4/ui/switch.tsx",
+      "retrieved": "2026-11-22",
+      "originalCodeSha256": "1536625d4e7ac3c904547f0233d4e90d639ca1560eebf24155abecab0b4bb9cf",
+      "localFiles": [
+        "switch.tsx"
+      ],
+      "changes": [
+        "Local imports",
+        "Repository formatting"
+      ]
+    },
+    {
+      "source": "https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/v4/registry/new-york-v4/ui/badge.tsx",
+      "retrieved": "2026-11-22",
+      "originalCodeSha256": "da667e2496c52e22212c216530fe14f710fda0e78de45f5ec38979b9d47eb9c6",
+      "localFiles": [
+        "badge.tsx",
+        "badge-variants.ts"
+      ],
+      "changes": [
+        "Local imports",
+        "Repository formatting",
+        "Move CVA style constant to adjacent module for refresh lint"
+      ]
+    },
+    {
+      "source": "https://ui.shadcn.com/r/styles/new-york-v4/table.json",
+      "retrieved": "2026-11-22",
+      "originalCodeSha256": "bd1a9fc83a5a2149e504038e274bb7e5a0351af59f6896df52ac4d5b439695ac",
+      "localFiles": [
+        "table.tsx"
+      ],
+      "changes": [
+        "Local imports",
+        "Repository formatting"
+      ]
+    },
+    {
+      "source": "https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/v4/registry/new-york-v4/ui/separator.tsx",
+      "retrieved": "2026-11-22",
+      "originalCodeSha256": "a2e540d852bd47d5f16cdd4ac8619349741746ef7f3aa834facbb16b7bd30f9e",
+      "localFiles": [
+        "separator.tsx"
+      ],
+      "changes": [
+        "Local imports",
+        "Repository formatting"
+      ]
+    },
+    {
+      "source": "https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/v4/registry/new-york-v4/ui/checkbox.tsx",
+      "retrieved": "2026-11-22",
+      "originalCodeSha256": "afd5080062cd8a1f8693bd63a56d5fcd2473cc349af7ddbec93b5c4297aba8c7",
+      "localFiles": [
+        "checkbox.tsx"
+      ],
+      "changes": [
+        "Local imports",
+        "Repository formatting"
+      ]
+    }
+  ],
+  "dependencies": {
+    "tailwindcss": "4.3.3",
+    "radix-ui": "1.1.3",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.5.0",
+    "lucide-react": "1.49.0"
+  }
+}

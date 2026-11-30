@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <title>Type Foundry — one theme, everywhere</title>
+    <script>
+      document.write(
+        '<link id="typography-font-names" rel="stylesheet" href="' +
+          (new URLSearchParams(location.search).get("normalization") === "asset"
+            ? "./prepared-font-names.css"
+            : "./fonts.css") +
+          '">'
+      )
+    </script>
+    <link rel="stylesheet" href="./prepared-fonts.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

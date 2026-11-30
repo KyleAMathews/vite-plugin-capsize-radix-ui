@@ -1,0 +1,82 @@
+.profile-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.profile-well {
+  padding: 32px 12px;
+  background: white;
+  overflow: auto;
+  min-height: 180px;
+}
+.profile-well .measured-text {
+  background: #eef0df;
+  outline: 1px solid #b5beab;
+}
+.profile-well .baseline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  border-top: 1px solid #a83e2e;
+}
+.profile-well .baseline {
+  position: relative;
+}
+.diagnostic {
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 42px;
+}
+.profile-comparison pre {
+  font:
+    12px/1.6 "Source Code Pro",
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 16px;
+  background: #e8e9dd;
+}
+.profile-comparison .controls {
+  min-height: 85px;
+  padding-top: 10px;
+}
+.profile-comparison .measurements {
+  font-size: 11px;
+}
+.controls input[type="range"] {
+  width: 210px;
+}
+footer #scope-description {
+  max-width: 100ch;
+  line-height: 1.5;
+}
+@media (max-width: 850px) {
+  .profile-comparison {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile-comparison > article {
+  min-width: 0;
+}
+
+.reference-comparison {
+  margin: 24px 0;
+}
+.reference-well {
+  padding: 24px 60px;
+  background: white;
+  overflow: auto;
+}
+.reference-comparison .section-title {
+  font-size: 12px;
+}
+.controls input:disabled {
+  opacity: 0.45;
+}
+
+#custom-line-height-control[hidden] {
+  display: none;
+}

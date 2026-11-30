@@ -1,0 +1,36 @@
+/* The original font family, font size, tracking and line height stay in force. */
+.specimen[data-mode="preserve"],
+.specimen[data-mode="cap"] {
+  text-box: trim-both cap alphabetic;
+  /* The first term establishes a shared baseline; 1cap removes each face's
+     own cap metric. The padding reserves ink space inside clipping bounds. */
+  padding-block-start: max(
+    0px,
+    calc(var(--over) * var(--unit) - 1cap + var(--bleed))
+  );
+  padding-block-end: calc(var(--under) * var(--unit) + var(--bleed));
+  /* Italic side bearings and antialiasing can also cross the inline edge. */
+  padding-inline-start: calc(
+    var(--original-inline-start) + var(--left) * var(--unit) + var(--bleed)
+  );
+  padding-inline-end: calc(
+    var(--original-inline-end) + var(--right) * var(--unit) + var(--bleed)
+  );
+}
+.specimen[data-mode="preserve"]::before,
+.specimen[data-mode="preserve"]::after,
+.specimen[data-mode="cap"]::before,
+.specimen[data-mode="cap"]::after {
+  content: none !important;
+  display: none !important;
+}
+.specimen[data-mode="cap"] {
+  font-size: var(--unit) !important;
+  font-size-adjust: cap-height 1;
+}
+.specimen[data-safe-leading="true"] {
+  line-height: max(
+    var(--original-leading),
+    calc((var(--over) + var(--under)) * var(--unit) + 2 * var(--bleed))
+  ) !important;
+}

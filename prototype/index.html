@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Type / common ground</title>
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="edition">
+          TYPE RESEARCH / 01 <span id="coverage">Loading font collection…</span>
+        </div>
+        <h1>Common ground.</h1>
+        <p class="intro">
+          Same glyphs. Shared boundaries. Room for the tails.
+          <a href="profiles.html">Try shared sizing and profiles ↗</a>
+        </p>
+      </header>
+      <section class="controls" aria-label="Comparison controls">
+        <label>Font pairing<select id="theme"></select></label>
+        <label
+          >Role<select id="role">
+            <option value="heading">Heading</option>
+            <option value="body">Body</option>
+            <option value="code">Code</option>
+          </select></label
+        >
+        <label>Size<select id="size"></select></label>
+        <label>Face<select id="variant"></select></label>
+        <label>Specimen<select id="sample"></select></label>
+        <label
+          >Clipping<select id="clipping">
+            <option value="self">Text box</option>
+            <option value="ancestor">Parent box</option>
+            <option value="none">Visible overflow</option>
+          </select></label
+        >
+        <label class="check"
+          ><input id="leading" type="checkbox" /> Enforce safe line
+          spacing</label
+        >
+      </section>
+      <p id="context" class="context" role="status">
+        Loading the demo's actual font files and generated CSS…
+      </p>
+      <section
+        id="comparison"
+        class="comparison"
+        aria-label="Rendering comparison"
+      ></section>
+      <section class="explanation">
+        <p>
+          <strong>Preserve appearance</strong> retains the current generator's
+          font size, family, tracking, and baseline spacing. Native trimming
+          plus a shared padding allowance keeps accents and descenders inside
+          the box.
+        </p>
+        <p>
+          <strong>Normalize cap size</strong> also applies
+          <code>font-size-adjust: cap-height 1</code>. This corrects differences
+          in actual cap size, including the current heading/body metric
+          mismatch. Width and wrapping can change.
+        </p>
+      </section>
+      <section class="results">
+        <div class="section-title">
+          <h2>Collection audit</h2>
+          <a href="results/report.md">Read test report ↗</a>
+        </div>
+        <p id="summary">
+          The audit runs against the same engine as this comparison. Run the
+          browser harness to generate results.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Font pairing</th>
+                <th>Role</th>
+                <th>Face</th>
+                <th>Current clip</th>
+                <th>Preserved clip</th>
+                <th>Cap-normalized clip</th>
+              </tr>
+            </thead>
+            <tbody id="audit"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>
+        <span id="envelope"></span
+        ><span
+          >Original CSS generated directly from the repository source. Font
+          files served locally.</span
+        >
+      </footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

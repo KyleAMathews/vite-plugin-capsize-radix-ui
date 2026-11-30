@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Common ground / profiles</title>
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="profiles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="edition">
+          TYPE RESEARCH / 02
+          <a href="index.html">Original generator comparison ↗</a>
+        </div>
+        <h1>One scale. More room.</h1>
+        <p class="intro">
+          Swap the font. Keep the size and the distance between baselines.
+        </p>
+      </header>
+      <section class="controls" aria-label="Typography controls">
+        <label
+          >Font size
+          <input
+            id="reference-size"
+            type="range"
+            min="12"
+            max="72"
+            step="1"
+            value="32" /><output id="size-label"></output
+        ></label>
+        <label
+          >Line height<select id="line-height-mode">
+            <option value="normal" selected>Inter browser default</option>
+            <option value="custom">Custom</option></select
+          ><output id="leading-label"></output
+        ></label>
+        <label id="custom-line-height-control" hidden
+          >Line height ratio
+          <input
+            id="baseline-ratio"
+            type="range"
+            min="0.8"
+            max="2.4"
+            step="0.01"
+            value="1.45"
+        /></label>
+        <label
+          >Exterior profile
+          <select id="profile">
+            <option value="compact">Compact · 1.30 / .30</option>
+            <option value="regular" selected>Regular · 1.50 / .45</option>
+            <option value="extended">Extended · 2.40 / .70</option>
+          </select></label
+        >
+        <label
+          >Measured scope
+          <select id="repertoire"></select
+        ></label>
+        <label
+          >Text specimen
+          <select id="specimen">
+            <option value="standard">Accents and descenders</option>
+            <option value="decomposed">Decomposed accents</option>
+            <option value="stacked">Stacked accents</option>
+          </select></label
+        >
+      </section>
+      <p class="context" id="profile-context" role="status">
+        Loading exact font resources and native outline measurements…
+      </p>
+      <section
+        class="reference-comparison"
+        aria-label="Untouched Inter reference"
+      >
+        <div class="section-title">
+          <h2>Untouched Inter</h2>
+          <span>Browser reference</span>
+        </div>
+        <div id="render-reference" class="reference-well"></div>
+        <p id="reference-details" class="context"></p>
+      </section>
+      <section class="profile-comparison" aria-label="Font comparison">
+        <article>
+          <div class="controls">
+            <label>Font A<select id="font-a"></select></label
+            ><label>Face<select id="variant-a"></select></label>
+          </div>
+          <div id="render-a" class="profile-well"></div>
+          <div id="details-a"></div>
+        </article>
+        <article>
+          <div class="controls">
+            <label>Font B<select id="font-b"></select></label
+            ><label>Face<select id="variant-b"></select></label>
+          </div>
+          <div id="render-b" class="profile-well"></div>
+          <div id="details-b"></div>
+        </article>
+      </section>
+      <section class="explanation">
+        <p>
+          Size uses <strong>Inter at the same CSS size</strong> as its
+          reference. Other fonts match its capital scale. The default line
+          height is measured from untouched Inter in this browser and shared by
+          every font. Choose Custom to set a familiar unitless line height.
+          Profiles reserve room above and below the outside baselines; they do
+          not alter scale or line height. These profiles are illustrative,
+          editable starting points.
+        </p>
+        <p>
+          Measurements cover
+          <strong>individual characters and listed shaped sequences</strong>. A
+          character map cannot certify every combination. The browser measures
+          synthesized styles itself. Font resource hashes, native outline
+          results and missing samples stay available in
+          <a href="envelopes.json">measurement data</a>.
+        </p>
+      </section>
+      <footer>
+        <span id="scope-description"></span><span>Native CSS typography</span>
+      </footer>
+    </main>
+    <script type="module" src="profiles.js"></script>
+  </body>
+</html>
