@@ -1,0 +1,188 @@
+{
+  "verified": true,
+  "scope": "Parent independent artifact hashes, immutable binary tables and symmetric metrics; no new oracle or platform certification",
+  "faces": [
+    {
+      "id": "inter",
+      "changedTables": [
+        "OS/2",
+        "head",
+        "hhea"
+      ],
+      "immutableTablesChecked": [
+        "glyf",
+        "loca",
+        "hmtx",
+        "GPOS",
+        "GSUB",
+        "cmap",
+        "prep"
+      ],
+      "symmetricMetricPairs": true
+    },
+    {
+      "id": "bodoni-moda",
+      "changedTables": [
+        "OS/2",
+        "head",
+        "hhea"
+      ],
+      "immutableTablesChecked": [
+        "glyf",
+        "loca",
+        "hmtx",
+        "GPOS",
+        "GSUB",
+        "cmap",
+        "prep"
+      ],
+      "symmetricMetricPairs": true
+    },
+    {
+      "id": "arvo",
+      "changedTables": [
+        "OS/2",
+        "head",
+        "hhea"
+      ],
+      "immutableTablesChecked": [
+        "glyf",
+        "loca",
+        "hmtx",
+        "cmap",
+        "fpgm",
+        "prep",
+        "cvt "
+      ],
+      "symmetricMetricPairs": true
+    },
+    {
+      "id": "josefin-sans",
+      "changedTables": [
+        "OS/2",
+        "head",
+        "hhea"
+      ],
+      "immutableTablesChecked": [
+        "glyf",
+        "loca",
+        "hmtx",
+        "GPOS",
+        "GSUB",
+        "cmap",
+        "prep"
+      ],
+      "symmetricMetricPairs": true
+    },
+    {
+      "id": "source-code-pro",
+      "changedTables": [
+        "OS/2",
+        "head",
+        "hhea"
+      ],
+      "immutableTablesChecked": [
+        "glyf",
+        "loca",
+        "hmtx",
+        "GPOS",
+        "GSUB",
+        "cmap",
+        "prep"
+      ],
+      "symmetricMetricPairs": true
+    },
+    {
+      "id": "playfair-display",
+      "changedTables": [
+        "OS/2",
+        "head",
+        "hhea"
+      ],
+      "immutableTablesChecked": [
+        "glyf",
+        "loca",
+        "hmtx",
+        "GPOS",
+        "GSUB",
+        "cmap",
+        "prep"
+      ],
+      "symmetricMetricPairs": true
+    },
+    {
+      "id": "merriweather",
+      "changedTables": [
+        "OS/2",
+        "head",
+        "hhea"
+      ],
+      "immutableTablesChecked": [
+        "glyf",
+        "loca",
+        "hmtx",
+        "GPOS",
+        "GSUB",
+        "cmap",
+        "prep"
+      ],
+      "symmetricMetricPairs": true
+    },
+    {
+      "id": "lato",
+      "changedTables": [
+        "OS/2",
+        "head",
+        "hhea"
+      ],
+      "immutableTablesChecked": [
+        "glyf",
+        "loca",
+        "hmtx",
+        "GPOS",
+        "GSUB",
+        "cmap",
+        "fpgm",
+        "prep",
+        "cvt "
+      ],
+      "symmetricMetricPairs": true
+    },
+    {
+      "id": "source-serif-4",
+      "changedTables": [
+        "OS/2",
+        "head",
+        "hhea"
+      ],
+      "immutableTablesChecked": [
+        "glyf",
+        "loca",
+        "hmtx",
+        "GPOS",
+        "GSUB",
+        "cmap",
+        "prep"
+      ],
+      "symmetricMetricPairs": true
+    },
+    {
+      "id": "inter",
+      "changedTables": [
+        "OS/2",
+        "head",
+        "hhea"
+      ],
+      "immutableTablesChecked": [
+        "glyf",
+        "loca",
+        "hmtx",
+        "GPOS",
+        "GSUB",
+        "cmap",
+        "prep"
+      ],
+      "symmetricMetricPairs": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "capsize-issue42.json": "https://api.github.com/repos/seek-oss/capsize/issues/42",
+  "capsize-issue42-comments.json": "https://api.github.com/repos/seek-oss/capsize/issues/42/comments",
+  "capsize-issue26.json": "https://api.github.com/repos/seek-oss/capsize/issues/26",
+  "capsize-issue26-comments.json": "https://api.github.com/repos/seek-oss/capsize/issues/26/comments",
+  "bcd-text-box.json": "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/properties/text-box.json",
+  "bcd-length.json": "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/types/length.json"
+}

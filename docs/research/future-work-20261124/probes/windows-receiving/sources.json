@@ -1,0 +1,89 @@
+[
+  {
+    "name": "runner-images-head",
+    "url": "https://api.github.com/repos/actions/runner-images/commits/main",
+    "fetchedAt": "2026-11-24T22:41:44.142848+00:00",
+    "status": 200,
+    "resolvedURL": "https://api.github.com/repos/actions/runner-images/commits/main",
+    "sha256": "4f1e0e5642ebb55e2a93ff874e086de0a2de48d56a2b0357d822aad108f8303e",
+    "bytes": 7402
+  },
+  {
+    "name": "windows2025-image",
+    "url": "https://raw.githubusercontent.com/actions/runner-images/main/images/windows/Windows2025-Readme.md",
+    "fetchedAt": "2026-11-24T22:41:44.307466+00:00",
+    "status": 200,
+    "resolvedURL": "https://raw.githubusercontent.com/actions/runner-images/main/images/windows/Windows2025-Readme.md",
+    "sha256": "af7621a27ad87d8a61c96f7751a336d23802a2311c877738ef361733d4561e74",
+    "bytes": 36723
+  },
+  {
+    "name": "playwright-browsers",
+    "url": "https://raw.githubusercontent.com/microsoft/playwright/main/docs/src/browsers.md",
+    "fetchedAt": "2026-11-24T22:41:44.432041+00:00",
+    "status": 200,
+    "resolvedURL": "https://raw.githubusercontent.com/microsoft/playwright/main/docs/src/browsers.md",
+    "sha256": "5ced381f22f3c8017688150d0a09849192f2ae65dea6d98d77c57726d6f55e8b",
+    "bytes": 37990
+  },
+  {
+    "name": "playwright-host-platform",
+    "url": "https://raw.githubusercontent.com/microsoft/playwright/main/packages/playwright-core/src/server/utils/hostPlatform.ts",
+    "fetchedAt": "2026-11-24T22:41:44.662423+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "playwright-registry",
+    "url": "https://raw.githubusercontent.com/microsoft/playwright/main/packages/playwright-core/src/server/registry/index.ts",
+    "fetchedAt": "2026-11-24T22:41:44.759649+00:00",
+    "status": 200,
+    "resolvedURL": "https://raw.githubusercontent.com/microsoft/playwright/main/packages/playwright-core/src/server/registry/index.ts",
+    "sha256": "5c93e88dbdc3d106b1c0292332ddcb8a088062456ead547ef951625a2dfeb3f3",
+    "bytes": 60231
+  },
+  {
+    "name": "playwright-arm-issue",
+    "url": "https://api.github.com/repos/microsoft/playwright/issues/40202",
+    "fetchedAt": "2026-11-24T22:41:45.005745+00:00",
+    "status": 200,
+    "resolvedURL": "https://api.github.com/repos/microsoft/playwright/issues/40202",
+    "sha256": "680d5701ebc298cdd8569731eb6b3b4d85e2b27728cfc266ae25942abc5f1a16",
+    "bytes": 4530
+  },
+  {
+    "name": "utm-windows",
+    "url": "https://raw.githubusercontent.com/utmapp/docs.getutm.app/main/guest-support/windows.md",
+    "fetchedAt": "2026-11-24T22:41:45.105738+00:00",
+    "status": 200,
+    "resolvedURL": "https://raw.githubusercontent.com/utmapp/docs.getutm.app/main/guest-support/windows.md",
+    "sha256": "3d6ae1534a39d1c557e7cfe35e697bfb0d1d0ef12710a459e5ddc2b59dfaebeb",
+    "bytes": 4024
+  },
+  {
+    "name": "utm-windows-guide",
+    "url": "https://raw.githubusercontent.com/utmapp/docs.getutm.app/main/guides/windows.md",
+    "fetchedAt": "2026-11-24T22:41:45.206168+00:00",
+    "status": 200,
+    "resolvedURL": "https://raw.githubusercontent.com/utmapp/docs.getutm.app/main/guides/windows.md",
+    "sha256": "bd1e6d0648280421e9df1b796c45b856949c65579867ea69ad5ddf7f59a9d8e0",
+    "bytes": 6717
+  },
+  {
+    "name": "github-upload-artifact",
+    "url": "https://raw.githubusercontent.com/actions/upload-artifact/main/README.md",
+    "fetchedAt": "2026-11-24T22:41:45.364657+00:00",
+    "status": 200,
+    "resolvedURL": "https://raw.githubusercontent.com/actions/upload-artifact/main/README.md",
+    "sha256": "82e3d7226dabea938b107b93e015aa816150d6894fff631064aa2884c26771f7",
+    "bytes": 18601
+  },
+  {
+    "name": "github-download-artifact",
+    "url": "https://raw.githubusercontent.com/actions/download-artifact/main/README.md",
+    "fetchedAt": "2026-11-24T22:41:45.558300+00:00",
+    "status": 200,
+    "resolvedURL": "https://raw.githubusercontent.com/actions/download-artifact/main/README.md",
+    "sha256": "3c2ed3a17c8d87820ba42981b9703be715a8ce99984a1926d4e144bc0afffb41",
+    "bytes": 11492
+  }
+]

@@ -1,0 +1,128 @@
+// Prototype: a separate internal artifact, NOT compileFontSource. Outlines,
+// advances, hints, shaping and names stay byte-identical; only hhea/OS2
+// vertical metric fields and checksum bookkeeping change. Mirrors the parsing
+// approach of src/typography/native-input-source.ts.
+import { createHash } from "node:crypto"
+
+export interface SymmetricMetricResult {
+  bytes: Buffer
+  resource: string
+  /** Half content height, in design units, written to every metric set. */
+  half: number
+  win: number
+  unitsPerEm: number
+  original: {
+    hhea: [number, number, number]
+    typo: [number, number, number]
+    win: [number, number]
+    useTypoMetrics: boolean
+  }
+  changedOffsets: number[]
+}
+
+const digest = (b: Uint8Array) =>
+  `sha256:${createHash(`sha256`).update(b).digest(`hex`)}`
+
+function tables(bytes: Buffer) {
+  if (![0x00010000, 0x4f54544f].includes(bytes.readUInt32BE(0)))
+    throw Error(`A static TrueType or OpenType face is required`)
+  const count = bytes.readUInt16BE(4)
+  const entries = new Map<
+    string,
+    { directory: number; offset: number; length: number }
+  >()
+  for (let i = 0; i < count; i++) {
+    const at = 12 + 16 * i
+    entries.set(bytes.toString(`ascii`, at, at + 4), {
+      directory: at,
+      offset: bytes.readUInt32BE(at + 8),
+      length: bytes.readUInt32BE(at + 12),
+    })
+  }
+  return entries
+}
+function checksum(bytes: Uint8Array) {
+  let sum = 0
+  for (let at = 0; at < bytes.length; at += 4)
+    sum =
+      (sum +
+        (bytes[at] || 0) * 0x1000000 +
+        (bytes[at + 1] || 0) * 0x10000 +
+        (bytes[at + 2] || 0) * 0x100 +
+        (bytes[at + 3] || 0)) >>>
+      0
+  return sum
+}
+
+/**
+ * Write ascent == |descent| == half and zero line gaps into hhea, OS/2 typo
+ * and a symmetric (never smaller) pair into OS/2 win. Every engine/platform metric-selection policy then sees the
+ * same symmetric pair, so the baseline sits at the center of each line box
+ * independently of per-side metric rounding. `half` defaults to the source's
+ * effective ascent so the top of inline content areas does not move.
+ */
+export function symmetricMetricSource(
+  sfnt: Uint8Array,
+  options: { half?: number } = {}
+): SymmetricMetricResult {
+  const source = Buffer.from(sfnt)
+  const bytes = Buffer.from(source)
+  const t = tables(bytes)
+  const head = t.get(`head`)!,
+    hhea = t.get(`hhea`)!,
+    os2 = t.get(`OS/2`)!
+  if (!head || !hhea || !os2 || os2.length < 78)
+    throw Error(`head/hhea/OS2 tables are required`)
+  if (t.has(`fvar`)) throw Error(`Static instances only`)
+  const s16 = (o: number) => bytes.readInt16BE(o)
+  const u16 = (o: number) => bytes.readUInt16BE(o)
+  const original = {
+    hhea: [s16(hhea.offset + 4), s16(hhea.offset + 6), s16(hhea.offset + 8)] as [
+      number,
+      number,
+      number,
+    ],
+    typo: [s16(os2.offset + 68), s16(os2.offset + 70), s16(os2.offset + 72)] as [
+      number,
+      number,
+      number,
+    ],
+    win: [u16(os2.offset + 74), u16(os2.offset + 76)] as [number, number],
+    useTypoMetrics: (u16(os2.offset + 62) & 128) !== 0,
+  }
+  const half =
+    options.half ??
+    (original.useTypoMetrics ? original.typo[0] : original.hhea[0])
+  if (!Number.isInteger(half) || half <= 0 || half > 32767)
+    throw Error(`Invalid symmetric half height`)
+  bytes.writeInt16BE(half, hhea.offset + 4)
+  bytes.writeInt16BE(-half, hhea.offset + 6)
+  bytes.writeInt16BE(0, hhea.offset + 8)
+  bytes.writeInt16BE(half, os2.offset + 68)
+  bytes.writeInt16BE(-half, os2.offset + 70)
+  bytes.writeInt16BE(0, os2.offset + 72)
+  // Win metrics also clip GDI raster on Windows. Keep them symmetric but never
+  // smaller than either original side, so no previously visible ink is clipped.
+  const win = Math.max(half, original.win[0], original.win[1])
+  bytes.writeUInt16BE(win, os2.offset + 74)
+  bytes.writeUInt16BE(win, os2.offset + 76)
+  bytes.writeUInt32BE(0, head.offset + 8)
+  for (const e of t.values())
+    bytes.writeUInt32BE(
+      checksum(bytes.subarray(e.offset, e.offset + e.length)),
+      e.directory + 4
+    )
+  bytes.writeUInt32BE((0xb1b0afba - checksum(bytes)) >>> 0, head.offset + 8)
+  const changedOffsets: number[] = []
+  for (let i = 0; i < bytes.length; i++)
+    if (bytes[i] !== source[i]) changedOffsets.push(i)
+  return {
+    bytes,
+    resource: digest(bytes),
+    half,
+    win,
+    unitsPerEm: u16(head.offset + 18),
+    original,
+    changedOffsets,
+  }
+}

@@ -1,0 +1,9 @@
+from pathlib import Path
+import subprocess,json
+base=Path(__file__).resolve().parent
+for name in ['leaf','integrations','scale','clipping']:
+ stem='integration' if name=='integrations' else name
+ with (base/(stem+'.log')).open('w') as out,(base/(stem+'.stderr')).open('w') as err:
+  r=subprocess.run(['node',str(base/('probe-'+name+'.cjs'))],cwd=base,stdout=out,stderr=err)
+ print(json.dumps({'probe':name,'exitCode':r.returncode}),flush=True)
+ if r.returncode:raise SystemExit(r.returncode)

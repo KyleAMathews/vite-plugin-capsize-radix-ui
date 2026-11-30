@@ -1,0 +1,166 @@
+{
+  "date": "2026-11-24",
+  "scope": "source-read identity; project dirty changes preserved",
+  "files": [
+    {
+      "tree": "project",
+      "file": "oracles/integration-plan.ts",
+      "sha256": "318eda4d47bdf20e7d284b72357ae85bb1291811384e2d56e817f573ebbf0fb9"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/integration-compiler.ts",
+      "sha256": "10bfed57080a7c45f44d1e1dd6114ce3ead644394699170980c128a8915d2337"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/integration-browser-driver.ts",
+      "sha256": "b4e5020f8b31382cc2967eeedb829579a2d91ce135bf97578d8ebeedee0cc500"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/integration.oracle.test.ts",
+      "sha256": "8d3e431815d4dc5f23c31d08bb56b57c7283d7ca25c29b4146c4f9a78c51e395"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/integration-controls.oracle.test.ts",
+      "sha256": "1c01e0f88983fa245422623a6ebfcfefaec49f313db62a7838f05cb655a01503"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/integration-composition.oracle.test.ts",
+      "sha256": "9b457ae7291abd1821f3070dab30ab6054aa691c4a0941cd2daa46826811b09b"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/integration-native-fixtures.tsx",
+      "sha256": "70914451a0090edd4a027a0b44726c408cf2ba7f1d1a7ffbb6aa82d7c50d49a8"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/integration-fixture-resources.oracle.test.ts",
+      "sha256": "38cc0aaca14767a46afdee7cda7e8541a6a06fae91112908baab5b84164db4c8"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/native-input-driver.ts",
+      "sha256": "f8f349fa61ce1525bb5717aa1b58d6bdbefa2a44c30597580f91e9f5cf4d679c"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/integration-config.oracle.test.ts",
+      "sha256": "5f68cd86ecfda4cfdd043c93493feb89126be1a5ae69444f4e71ca984723f840"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/integration-spacing.oracle.test.ts",
+      "sha256": "014a07f6fa4f51423fd0b15e8781bd6fd59d2ba4131af851f14d3137665dc410"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/base-ui-spacing.oracle.test.ts",
+      "sha256": "5a37590171c96bdcdc84469fdc4f9c005c9a13f6853e3878db90cd9eb4f647bf"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/headless-integration-driver.ts",
+      "sha256": "114d7bd90ba8fde45d2cde758d79c0ebd97d27c6e2a456e1a6f481c9891eff20"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/utility-integration.oracle.test.ts",
+      "sha256": "f1a66e6219900a2165f4294f2856dc6a3020b8c918d8b3c878d2d7ae2bd83a1b"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/utility-integration-driver.ts",
+      "sha256": "40a58664cb9146c4f6a117cbf7190e031c28849f3055067acffab82c69af222d"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/demo-editor-paint.oracle.test.ts",
+      "sha256": "b1d9f4af0c38b9f9d0004160a18391c997f553bfb71372d440093d0d6b29dafb"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/demo-support.oracle.test.ts",
+      "sha256": "85bdac0af1e4a086cde1fe59e00b8e2e3f895b56847b88dbec31b3e26a572f16"
+    },
+    {
+      "tree": "project",
+      "file": "oracles/portable-platform.cjs",
+      "sha256": "a2ffc38043d441419bb82f237db0c2d510724ccdc2b79dbcffb08a5dcf28ff32"
+    },
+    {
+      "tree": "project",
+      "file": "demo/build.cjs",
+      "sha256": "ead21a7a52535e3254910690cac14aebfcbe9efc0cb55251f0c69a5a2d72212b"
+    },
+    {
+      "tree": "project",
+      "file": "demo/vite.config.ts",
+      "sha256": "162e5d7ce5446020007cab98dd831c6e9063eddc795bbd8c1ba71113b593b9fd"
+    },
+    {
+      "tree": "project",
+      "file": "demo/protected-input-fonts.ts",
+      "sha256": "87c17a3bfa815622e9cf66eb26b946333f7d22386abc15e6d29c3a30d3b45843"
+    },
+    {
+      "tree": "project",
+      "file": "demo/tailwind-preview.ts",
+      "sha256": "68d1195bc7857307111fff7e7c9d9cd0b019d3ca8ea1bfa8150af222512d9208"
+    },
+    {
+      "tree": "project",
+      "file": "src/typography/typography.ts",
+      "sha256": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963"
+    },
+    {
+      "tree": "project",
+      "file": "src/typography/native-inputs.ts",
+      "sha256": "e629f3b37aa839eb2e2be5b84fd27ba87e2a4faac1a6194268619b67e8c03714"
+    },
+    {
+      "tree": "project",
+      "file": "package.json",
+      "sha256": "a5f548adc25e75a0a6770b09df2dcd2681d9b4ee456834d3eb4a4227b48de8ac"
+    },
+    {
+      "tree": "project",
+      "file": "pnpm-lock.yaml",
+      "sha256": "ae6f1f6afc01e49764bd85d34c28c3fcfe8d528434a9cfd1ad4f1120180bf71d"
+    },
+    {
+      "tree": "installed-oracles@6d05f05",
+      "file": "package.json",
+      "sha256": "249ec9afc63e7b98864ac8512be8aa631ed741e59445571c78640cd67f99af08"
+    },
+    {
+      "tree": "installed-oracles@6d05f05",
+      "file": "oracle-gaps/check.mjs",
+      "sha256": "9fc9c66cd58d976c3595777b3b2557fed1ff9a2f4906550525443827972dad70"
+    },
+    {
+      "tree": "installed-oracles@6d05f05",
+      "file": "oracle-gaps/index.mjs",
+      "sha256": "ad266bad0f4c2c2d3e91f86e4513f43f0185bd181c73e0236551c101f89562a2"
+    },
+    {
+      "tree": "installed-oracles@6d05f05",
+      "file": "oracle-gaps/classify.mjs",
+      "sha256": "02262a07a7afdde0280975312c58ecb8b9add971f569eba4f0c68d14b0fc2922"
+    },
+    {
+      "tree": "installed-oracles@6d05f05",
+      "file": "oracle-gaps/args.mjs",
+      "sha256": "0ff3bfded506eb0720bb963d3d33e34806a5b658481e9c12677f96be7a115e4f"
+    },
+    {
+      "tree": "installed-oracles@6d05f05",
+      "file": "src/oracle-route.ts",
+      "sha256": "6e039c53936dca45411f43028e972ce6e8522033e90319393f30daa987f5b76c"
+    }
+  ]
+}

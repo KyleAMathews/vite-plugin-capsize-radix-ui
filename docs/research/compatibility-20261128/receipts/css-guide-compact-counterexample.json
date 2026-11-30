@@ -1,0 +1,133 @@
+{
+  "engine": "firefox",
+  "version": "153.0",
+  "scope": "Counterexample check, not canonical oracle or new law; compiled source unchanged",
+  "rows": [
+    {
+      "family": "inter",
+      "profile": "compact",
+      "expected": {
+        "first": 17.1328125,
+        "below": 5.4921875,
+        "height": 45.825
+      },
+      "observed": {
+        "first": 17.599990844726562,
+        "last": 40.79998779296875,
+        "height": 46.399993896484375,
+        "sensorHeightDelta": 0
+      },
+      "error": {
+        "first": 0.4671783447265625,
+        "below": 0.107818603515625,
+        "height": 0.5749938964843757
+      },
+      "guideWindowCanExist": false
+    },
+    {
+      "family": "inter",
+      "profile": "regular",
+      "expected": {
+        "first": 19.4609375,
+        "below": 7.23828125,
+        "height": 49.89921875
+      },
+      "observed": {
+        "first": 19.4666748046875,
+        "last": 42.66667175292969,
+        "height": 49.90000915527344,
+        "sensorHeightDelta": 0
+      },
+      "error": {
+        "first": 0.0057373046875,
+        "below": -0.00494384765625,
+        "height": 0.0007904052734382105
+      },
+      "guideWindowCanExist": true
+    },
+    {
+      "family": "josefin-sans",
+      "profile": "compact",
+      "expected": {
+        "first": 17.1328125,
+        "below": 5.4921875,
+        "height": 45.825
+      },
+      "observed": {
+        "first": 17.133331298828125,
+        "last": 40.33332824707031,
+        "height": 46.933319091796875,
+        "sensorHeightDelta": 0
+      },
+      "error": {
+        "first": 0.000518798828125,
+        "below": 1.1078033447265625,
+        "height": 1.1083190917968757
+      },
+      "guideWindowCanExist": false
+    },
+    {
+      "family": "josefin-sans",
+      "profile": "regular",
+      "expected": {
+        "first": 19.4609375,
+        "below": 7.23828125,
+        "height": 49.89921875
+      },
+      "observed": {
+        "first": 19.4666748046875,
+        "last": 42.66667175292969,
+        "height": 49.90000915527344,
+        "sensorHeightDelta": 0
+      },
+      "error": {
+        "first": 0.0057373046875,
+        "below": -0.00494384765625,
+        "height": 0.0007904052734382105
+      },
+      "guideWindowCanExist": true
+    },
+    {
+      "family": "arvo",
+      "profile": "compact",
+      "expected": {
+        "first": 17.1328125,
+        "below": 5.4921875,
+        "height": 45.825
+      },
+      "observed": {
+        "first": 17.133331298828125,
+        "last": 40.33332824707031,
+        "height": 46.433319091796875,
+        "sensorHeightDelta": 0
+      },
+      "error": {
+        "first": 0.000518798828125,
+        "below": 0.6078033447265625,
+        "height": 0.6083190917968757
+      },
+      "guideWindowCanExist": false
+    },
+    {
+      "family": "arvo",
+      "profile": "regular",
+      "expected": {
+        "first": 19.4609375,
+        "below": 7.23828125,
+        "height": 49.89921875
+      },
+      "observed": {
+        "first": 19.4666748046875,
+        "last": 42.66667175292969,
+        "height": 49.90000915527344,
+        "sensorHeightDelta": 0
+      },
+      "error": {
+        "first": 0.0057373046875,
+        "below": -0.00494384765625,
+        "height": 0.0007904052734382105
+      },
+      "guideWindowCanExist": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+from pathlib import Path
+import json,hashlib,math
+from fontTools.ttLib import TTFont
+base=Path(__file__).resolve().parent
+prior=base.parents[2]/'implementation-20261125/baked-normalization-uvx'
+# Fall back to the explicitly retained research directory, independent of cwd.
+prior=Path('/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx')
+old=json.loads((prior/'manifest.json').read_text())
+sha=lambda b:hashlib.sha256(b).hexdigest()
+assets=base/'assets';assets.mkdir(exist_ok=False)
+manifest={'scope':'Private alternative: adjust integer UPM plus Inter layout metrics, preserving all glyph/advance/shaping/hint table bytes. Approximate appearance scale due to integer UPM; not an adopted backend or fidelity law.','faces':[]}
+for f in old['faces']:
+ src=prior/f['files']['sfnt'];assert sha(src.read_bytes())==f['fileSHA256']['sfnt']
+ font=TTFont(src,lazy=True,recalcBBoxes=False,recalcTimestamp=False)
+ original_u=font['head'].unitsPerEm
+ target_u=round(original_u/f['correction'])
+ assert 16<=target_u<=16384
+ font['head'].unitsPerEm=target_u
+ # Glyph, advance, kerning, shaping and hint coordinates remain untouched.
+ h=font['hhea'];h.ascent=round(1984*target_u/2048);h.descent=round(-494*target_u/2048);h.lineGap=0
+ o=font['OS/2'];o.sTypoAscender=h.ascent;o.sTypoDescender=h.descent;o.sTypoLineGap=0
+ o.usWinAscent=max(o.usWinAscent,math.ceil(2269*target_u/2048));o.usWinDescent=max(o.usWinDescent,math.ceil(660*target_u/2048))
+ output=assets/(f['family']+'.upm.ttf');font.save(output)
+ a=TTFont(src,lazy=True,recalcTimestamp=False);b=TTFont(output,lazy=True,recalcTimestamp=False)
+ changed=[tag for tag in a.reader.keys() if a.reader[tag]!=b.reader[tag]]
+ assert set(changed)<=set(['head','hhea','OS/2'])
+ row={**{k:f[k] for k in ['family','source','sourceSha256','correction','files','fileSHA256']},'originalU':original_u,'destinationU':target_u,'effectiveScale':original_u/target_u,'relativeScaleError':original_u/target_u/f['correction']-1,'unchangedGlyphAdvanceShapingHintTables':True,'changedTables':changed}
+ # The existing raster probe's three resource forms remain usable.
+ for kind in ['woff2','sfnt']:
+  p=assets/Path(f['files'][kind]).name;p.write_bytes((prior/f['files'][kind]).read_bytes());row['files']={**row['files'],kind:str(p.relative_to(base))}
+ row['files']={**row['files'],'baked':str(output.relative_to(base))}
+ row['fileSHA256']={key:sha((base/file).read_bytes()) for key,file in row['files'].items()}
+ manifest['faces'].append(row)
+(base/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+print(json.dumps([{'family':f['family'],'U':f['destinationU'],'relativeScaleError':f['relativeScaleError'],'changedTables':f['changedTables']} for f in manifest['faces']],indent=2))

@@ -1,0 +1,33 @@
+const fs=require('node:fs'),Module=require('node:module');
+const repo='/Users/kyle.mathews/programs/typography-next',rq=Module.createRequire(repo+'/package.json'),pw=rq('playwright'),fk=rq('fontkit'),{PNG}=rq('pngjs');
+const {createTextStyle}=require('./load-engine.cjs')();
+const faces=JSON.parse(fs.readFileSync(__dirname+'/faces.json','utf8')).filter(f=>f.id!=='source-code-pro');
+const profiles={compact:{above:1.3,below:.3,bleed:2},extended:{above:2.4,below:.7,bleed:2}};
+const plans=[];
+for(const face of faces)for(const [profileName,profile] of Object.entries(profiles))for(const text of ['Agypqj','ÅÉÎÑ Hgjpqy']){
+ const size=28,leading=1.1,F=face.kind==='asset'?size:size*face.sourceScale,font=fk.create(fs.readFileSync(face.file)),run=font.layout(text);
+ const maxY=Math.max(...run.glyphs.map((g,i)=>g.bbox.maxY+run.positions[i].yOffset)),minY=Math.min(...run.glyphs.map((g,i)=>g.bbox.minY+run.positions[i].yOffset));
+ const A=profile.above*size*1490/2048+2,D=profile.below*size*1490/2048+2;
+ plans.push({id:plans.length,family:face.anchor.family,face:face.id,kind:face.kind,size,leading,profileName,text,css:Object.entries(createTextStyle({fontSize:size,lineHeight:leading,profile,font:face.anchor})).map(([p,v])=>p+':'+v).join(';'),A,D,outline:{above:maxY*F/font.unitsPerEm,below:-minY*F/font.unitsPerEm,known:run.glyphs.every(g=>g.id!==0)},certified:run.glyphs.every(g=>g.id!==0)&&maxY*F/font.unitsPerEm<=A-2&&-minY*F/font.unitsPerEm<=D-2});
+}
+function difference(a,b){const A=PNG.sync.read(a),B=PNG.sync.read(b);let lost=0,changed=0,originalInk=0,maxLoss=0;for(let i=0;i<A.data.length;i+=4){const original=255-Math.min(...A.data.subarray(i,i+3)),clipped=255-Math.min(...B.data.subarray(i,i+3)),loss=original-clipped;if(original>32)originalInk++;if(original>32&&loss>16)lost++;if(Math.abs(original-clipped)>16)changed++;maxLoss=Math.max(maxLoss,loss)}return {lostPixels:lost,changedPixels:changed,originalInk,maxLoss}}
+;(async()=>{
+const results=[];for(const engine of ['chromium','webkit','firefox-stock']){
+const browser=await pw[engine==='firefox-stock'?'firefox':engine].launch(engine==='firefox-stock'?{channel:'moz-firefox',executablePath:'/Applications/Firefox.app/Contents/MacOS/firefox',headless:true}:{headless:true});
+try{
+ const page=await browser.newPage({viewport:{width:1000,height:400},deviceScaleFactor:1});await page.setContent('<!doctype html><style>body{margin:0;background:white;color:black}.t{position:absolute;left:40px;top:80px;white-space:pre;width:max-content;padding-inline:64px;margin:0;border:0;font-weight:400;font-synthesis:none}</style><div id=host></div>');
+ await page.evaluate(async fonts=>{for(const f of fonts)document.fonts.add(await new FontFace(f.family,`url(data:font/${f.format};base64,${f.data})`,{weight:'400',style:'normal'}).load());await document.fonts.ready},faces.map(f=>({family:f.anchor.family,format:f.file.endsWith('.woff2')?'woff2':'ttf',data:fs.readFileSync(f.file).toString('base64')})));
+ for(const plan of plans){
+ const geometries=[];const pngs=[];
+ for(const clip of [false,true]){
+ geometries.push(await page.evaluate(({p,clip})=>{const el=document.createElement('p');el.className='t';el.style.cssText='font-family:'+p.family+';'+p.css+';overflow:'+(clip?'hidden':'visible');el.textContent=[p.text,p.text,p.text].join('\n');document.getElementById('host').replaceChildren(el);const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}}, {p:plan,clip}));
+ pngs.push(await page.screenshot({animations:'disabled'}));
+ }
+ const diff=difference(...pngs);if(plan.face==='josefin-sans'&&plan.kind==='asset'&&plan.profileName==='compact'&&plan.text.startsWith('Å')){for(let i=0;i<2;i++)fs.writeFileSync(__dirname+'/'+engine+'-josefin-compact-'+(i?'clipped':'unclipped')+'.png',pngs[i])}
+ results.push({...plan,css:undefined,engine,version:browser.version(),...diff,geometries,geometryUnchanged:JSON.stringify(geometries[0])===JSON.stringify(geometries[1]),certifiedClipPass:plan.certified?diff.lostPixels===0:null});
+ }
+ console.log(JSON.stringify({engine,cases:plans.length,certified:results.filter(r=>r.engine===engine&&r.certified).length,certifiedClipFailures:results.filter(r=>r.engine===engine&&r.certified&&!r.certifiedClipPass).length,nonfittingLoss:results.filter(r=>r.engine===engine&&!r.certified&&r.lostPixels>0).length}));await page.close();
+}finally{await browser.close()}
+fs.writeFileSync(__dirname+'/clipping-results.json',JSON.stringify({scope:'Original-vs-clipped glyph paint for finite known specimens; only fitting samples can certify protection; no interline collision or native-control guarantee',results},null,2)+'\n');
+}
+})().catch(e=>{console.error(e);process.exitCode=1});

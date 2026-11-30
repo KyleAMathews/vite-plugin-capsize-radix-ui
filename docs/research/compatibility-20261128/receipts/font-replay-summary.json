@@ -1,0 +1,30 @@
+{
+  "scope": "Parent replay of agent prototype driver and emitter; independent binary table audit separate; not a canonical oracle or actual-app certification",
+  "engine": "firefox",
+  "version": "153.0",
+  "rows": 144,
+  "passesUnderExistingPerLineHeightBudget": 144,
+  "flatTotalHeight005Passes": 136,
+  "composition": [
+    {
+      "name": "nested",
+      "h": 168.43333435058594,
+      "first": 32.21665954589844,
+      "last": 157.63333129882812,
+      "lineCount": 125,
+      "errFirst": 0.009237670898443184,
+      "errLast": -0.010494995117186434,
+      "baselineSpanOverL": 4.999667998920857
+    },
+    {
+      "name": "paragraph",
+      "h": 93.18333435058594,
+      "first": 32.21665954589844,
+      "last": 82.38333129882812,
+      "lineCount": 50,
+      "errFirst": 0.009237670898443184,
+      "errLast": -0.010494995117186434,
+      "baselineSpanOverL": 1.9998673212250224
+    }
+  ]
+}

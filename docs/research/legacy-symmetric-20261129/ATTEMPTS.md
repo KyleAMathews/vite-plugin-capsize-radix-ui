@@ -1,0 +1,2 @@
+1. `probe.cjs`, `*-first.json`: reused shifted baseline sensor. Firefox candidate96/96passes; Chrome removal controls failed, so Chrome geometry was not received.
+2. `probe-unshifted.cjs`, `*-unshifted-first.json`: zero-size unshifted marker, with baseline arithmetic adjusted accordingly. Both engines pass all removal controls. Firefox candidate96/96passes; Chrome candidate retains96endpoint counterexamples while native-ex passes96/96. No thresholds or production changed.

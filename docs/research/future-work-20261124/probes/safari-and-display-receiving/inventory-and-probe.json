@@ -1,0 +1,40 @@
+{
+  "kind": "read-only-installed-identities-not-receiving",
+  "recorded": "2026-11-24T22:42:57.089Z",
+  "safari": "Included with Safari 27.0 (21625.1.29.18.28)",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.1\nBuildVersion:\t\t25G241\n",
+  "playwright": "1.62.1",
+  "webkitDeclared": {
+    "name": "webkit",
+    "revision": "2336",
+    "installByDefault": true,
+    "revisionOverrides": {
+      "mac14": "2251",
+      "mac14-arm64": "2251",
+      "ubuntu20.04-x64": "2092",
+      "ubuntu20.04-arm64": "2092"
+    },
+    "browserVersion": "26.5",
+    "title": "WebKit"
+  },
+  "webkitExecutable": "/Users/kyle.mathews/Library/Caches/ms-playwright/webkit-2336/pw_run.sh",
+  "webkitLauncherSHA256": "a85baad3d8c07173ac387a59b41500c382b21ed692afe0964d29aac247ccc63b",
+  "simulatorProbe": {
+    "command": "xcrun --find simctl",
+    "observed": "unable to find utility simctl, not a developer tool or in PATH"
+  },
+  "toolInventory": {
+    "playkit": "No matching enabled tool metadata, executable on PATH, obvious package or supplied skill. This is current-session availability only; it does not establish absence on the machine.",
+    "safaridriverHelpAdvertises": [
+      "--mcp",
+      "--bidi",
+      "--enable (changes configuration; not executed)"
+    ]
+  },
+  "isolatedWebkitProbe": {
+    "command": "node webkit-display-sensor.cjs",
+    "result": "Target page, context or browser has been closed",
+    "processExit": 134,
+    "detail": "pw_run.sh Abort trap:6 before any page; no typography/DPR/caret observations; cause not diagnosed; possible execution environment restriction, not a browser defect conclusion"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-24",
+  "kind": "historical-research-not-test-expectations",
+  "files": [
+    {
+      "file": "fallback-lifecycle/local-source-hashes.json",
+      "bytes": 849,
+      "sha256": "844d1a5d7b70ca096014d05673b6d0a648aada58e934691e3a5df2f985f76f65"
+    },
+    {
+      "file": "fallback-lifecycle/partial-order-probe.cjs",
+      "bytes": 3904,
+      "sha256": "30ca23fca2958c6e50dc96b2b87fad0418bc4154c20c3f7522e802ce42926f9c"
+    },
+    {
+      "file": "fallback-lifecycle/partial-order-probe.json",
+      "bytes": 6859,
+      "sha256": "f6833ebe5668a99c16337ce87e415fa2b63cfb66d6efd8ab7b44c3e1c7301889"
+    },
+    {
+      "file": "fallback-lifecycle/sources.json",
+      "bytes": 4442,
+      "sha256": "1f391b432c20094104a013febb44b7790201cb19f06c3474af4726ef9d87fac5"
+    },
+    {
+      "file": "oracle-foundations/prior-evidence-summary.json",
+      "bytes": 4354,
+      "sha256": "ba9ea57de7bee175bad8629148814e1e426ebc7dfc5c040c2e4e2c8694d63c29"
+    },
+    {
+      "file": "oracle-foundations/runner-classification-probe.json",
+      "bytes": 3366,
+      "sha256": "d075683c3414c076ca403e1f68c51ada04434f096eb78c30bfafecb8aefe8a65"
+    },
+    {
+      "file": "oracle-foundations/runner-classification-probe.mjs",
+      "bytes": 2921,
+      "sha256": "6bc5abcbe598116795608cc8b87277ef05731d8e22df8e32b8659d70195a41d9"
+    },
+    {
+      "file": "oracle-foundations/source-sha256.json",
+      "bytes": 5637,
+      "sha256": "a214e9327e098ff3b5064f4fe13f60b71967a92e861c9af66a499d4251f8f0e8"
+    },
+    {
+      "file": "portable-scope-code/bcd-extract.json",
+      "bytes": 32751,
+      "sha256": "6a61c13eb5cf5393671488f3a7405ca9d1181184845a8ca5da7667ffda3dee9b"
+    },
+    {
+      "file": "portable-scope-code/bounded-probe.cjs",
+      "bytes": 4872,
+      "sha256": "b48881223303f73f4170bff875a656b37a4b7a5bc855b2fec4d2c9ca69e4a47b"
+    },
+    {
+      "file": "portable-scope-code/bounded-probe.json",
+      "bytes": 1381,
+      "sha256": "e0f59b08dbbb84b8c5fcdcc9dcc1544f3a61ec053f2582448d330acf9bbea078"
+    },
+    {
+      "file": "portable-text-geometry/leaf-probe.cjs",
+      "bytes": 4107,
+      "sha256": "2fedd6d3a4e69765e91aa880c91c5d8486bad03ca416534310bd05992e8b72a4"
+    },
+    {
+      "file": "portable-text-geometry/leaf-probe.json",
+      "bytes": 54238,
+      "sha256": "563e1ba62052ebced388e46c3e63f8bae5bfb3d01f73cbbc3e4971f6bb199bea"
+    },
+    {
+      "file": "portable-text-geometry/quantization-candidate.json",
+      "bytes": 8811,
+      "sha256": "37ca5a73e1cf35a2cd7f185aa74fb0d438c63d354656e3cc98a9c4698779d564"
+    },
+    {
+      "file": "portable-text-geometry/source-metrics.cjs",
+      "bytes": 3839,
+      "sha256": "2c8e62bc8eaef5062c224a9192676dc2b20fe8ed8a52f87af5179116246cdee4"
+    },
+    {
+      "file": "portable-text-geometry/source-metrics.json",
+      "bytes": 68583,
+      "sha256": "12640d7a09a939921b3468d042aaa2d1bf599cf97d8f3e014e94c9745e1c32e8"
+    },
+    {
+      "file": "portable-text-geometry/source-urls.json",
+      "bytes": 606,
+      "sha256": "5d56d349a1ab791557d5356db948939ed900096e015be1df0d9b5dd6d1359a9c"
+    },
+    {
+      "file": "safari-and-display-receiving/inventory-and-probe.json",
+      "bytes": 1631,
+      "sha256": "c870fd5b9c88febc1811433f515f35505aaf7ae8e18b092525874aeb5b2bc1b4"
+    },
+    {
+      "file": "safari-and-display-receiving/webkit-display-sensor.cjs",
+      "bytes": 3370,
+      "sha256": "c2f8a3a2152cede3365bc5ea8d7584d057bc1b171f7c5476048ad7f3fd416d43"
+    },
+    {
+      "file": "windows-receiving/audit_snapshot.py",
+      "bytes": 1568,
+      "sha256": "d92edbe40475be16694b85c23f232e9de246a31bc746598940c6e36ba2f7c4f4"
+    },
+    {
+      "file": "windows-receiving/snapshot-audit.json",
+      "bytes": 706,
+      "sha256": "c0cd66fe566fc64c2dbab5f4f9dceeb011fb3f9af2454c807f944dc9a5413c57"
+    },
+    {
+      "file": "windows-receiving/sources.json",
+      "bytes": 4017,
+      "sha256": "97bc53aadf9c8d718320f603bc32a77fd0d1808b560e0fd1864aacaf53cf2bd9"
+    }
+  ]
+}

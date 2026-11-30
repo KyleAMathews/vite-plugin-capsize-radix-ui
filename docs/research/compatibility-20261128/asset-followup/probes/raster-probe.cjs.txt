@@ -1,0 +1,228 @@
+// Bounded raster/shaped-width probe: original font @ CSS R*correction vs baked font @ CSS R.
+// Read-only use of canonical repo node_modules and prior evidence. Writes only into this directory.
+'use strict';
+const { createRequire } = require('module');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const REPO = '/Users/kyle.mathews/programs/typography-next';
+const rq = createRequire(path.join(REPO, 'package.json'));
+const pw = rq('playwright');
+const { PNG } = rq('pngjs');
+
+const OUT = __dirname;
+const ASSET_DIR = '/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx';
+const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
+const manifestBytes = fs.readFileSync(path.join(ASSET_DIR, 'manifest.json'));
+const manifest = JSON.parse(manifestBytes);
+
+// ---- hash gate ----
+const faces = [];
+const hashChecks = [];
+for (const f of manifest.faces) {
+  const files = {};
+  for (const k of ['woff2', 'sfnt', 'baked']) {
+    const p = path.join(ASSET_DIR, f.files[k]);
+    const b = fs.readFileSync(p);
+    const h = sha(b);
+    hashChecks.push({ family: f.family, kind: k, path: p, sha256: h, expected: f.fileSHA256[k], ok: h === f.fileSHA256[k] });
+    files[k] = b;
+  }
+  const src = fs.readFileSync(f.source);
+  const sh = sha(src);
+  hashChecks.push({ family: f.family, kind: 'canonical-source', path: f.source, sha256: sh, expected: f.sourceSha256, ok: sh === f.sourceSha256 && sh === f.fileSHA256.woff2 });
+  faces.push({ family: f.family, correction: f.correction, files });
+}
+if (!hashChecks.every((c) => c.ok)) {
+  fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify({ aborted: 'hash mismatch', hashChecks }, null, 1));
+  console.error('HASH MISMATCH; aborting'); process.exit(2);
+}
+
+const SIZES = [16, 17.3, 24];
+const SAMPLES = {
+  prose: 'Save changes. New project. Last updated Nov 22, 2026.',
+  accent: 'Hgypqj Åçéñ þÿ õß gjpqy ÉÑÇ',
+};
+const WRONG = 1.05; // deliberate wrong scale applied to baked
+const BASELINE_Y = 80; // CSS px, integer target baseline
+const LEFT_X = 20; // CSS px
+const ROI = { x: 0, y: 0, width: 1000, height: 130 }; // CSS px, generous fixed glyph ROI (whole text row)
+const DPRS = [1, 2];
+const BROWSERS = ['chromium', 'firefox', 'webkit'];
+
+// variant -> [fontKey, sizeMultiplierOfR]
+function variants(face) {
+  return {
+    orig: ['woff2', face.correction],
+    orig_repeat: ['woff2', face.correction], // identity control: fresh render of same thing
+    decoded: ['sfnt', face.correction], // container control (woff2 vs decoded TTF)
+    baked: ['baked', 1],
+    wrong: ['baked', WRONG], // deliberate wrong scale (baked @ R*1.05)
+  };
+}
+const PAIRS = [
+  ['identity', 'orig', 'orig_repeat'],
+  ['container', 'orig', 'decoded'],
+  ['baked', 'orig', 'baked'],
+  ['wrongScale', 'orig', 'wrong'],
+];
+
+const PAGE = `<!doctype html><html><head><style>
+html,body{margin:0;background:#fff;}
+#t{position:absolute;left:${LEFT_X}px;top:0;white-space:pre;color:#000;font-synthesis:none;font-kerning:normal;
+ font-weight:400;font-style:normal;line-height:normal;font-variant-ligatures:normal;text-rendering:auto;}
+#m{display:inline-block;width:0;height:0;vertical-align:baseline;}
+</style></head><body><div id="t"></div></body></html>`;
+
+function decode(buf) { return PNG.sync.read(buf); }
+function analyze(png) {
+  const { width: w, height: h, data } = png;
+  let minX = w, minY = h, maxX = -1, maxY = -1, ink = 0, inkPx = 0, cx = 0, cy = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4;
+    const v = 255 - Math.min(data[i], data[i + 1], data[i + 2]);
+    if (v > 0) {
+      inkPx++; ink += v; cx += x * v; cy += y * v;
+      if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y;
+    }
+  }
+  const touchesEdge = inkPx > 0 && (minX === 0 || minY === 0 || maxX === w - 1 || maxY === h - 1);
+  return { w, h, inkPx, ink, bounds: inkPx ? { minX, minY, maxX, maxY } : null, centroid: ink ? [cx / ink, cy / ink] : null, touchesEdge };
+}
+function diff(a, b, wantImage) {
+  if (a.width !== b.width || a.height !== b.height) throw new Error('size mismatch');
+  const n = a.width * a.height;
+  let changed = 0, sumAbs = 0, maxAbs = 0, unionInk = 0, inkA = 0;
+  const img = wantImage ? new PNG({ width: a.width, height: a.height }) : null;
+  for (let p = 0; p < n; p++) {
+    const i = p * 4;
+    const va = 255 - Math.min(a.data[i], a.data[i + 1], a.data[i + 2]);
+    const vb = 255 - Math.min(b.data[i], b.data[i + 1], b.data[i + 2]);
+    let chMax = 0;
+    for (let c = 0; c < 3; c++) chMax = Math.max(chMax, Math.abs(a.data[i + c] - b.data[i + c]));
+    if (va > 0 || vb > 0) unionInk++;
+    inkA += va;
+    if (chMax > 0) changed++;
+    sumAbs += Math.abs(va - vb);
+    if (chMax > maxAbs) maxAbs = chMax;
+    if (img) { // red = ink only in A (original), blue = ink only in B, gray = shared
+      img.data[i] = 255 - vb; img.data[i + 1] = 255 - Math.max(va, vb); img.data[i + 2] = 255 - va;
+      img.data[i + 3] = 255;
+    }
+  }
+  return { changedPx: changed, unionInkPx: unionInk, changedFracOfUnionInk: unionInk ? changed / unionInk : null,
+    sumAbsInkDiff: sumAbs, relL1: inkA ? sumAbs / inkA : null, maxChannelDiff: maxAbs, img };
+}
+
+async function setup(page, face) {
+  const fams = {};
+  for (const k of ['woff2', 'sfnt', 'baked']) fams[k] = `probe-${face.family}-${k}`;
+  const payload = Object.fromEntries(Object.entries(fams).map(([k, name]) => [k, { name, b64: face.files[k].toString('base64') }]));
+  return page.evaluate(async (payload) => {
+    const out = {};
+    for (const [k, { name, b64 }] of Object.entries(payload)) {
+      const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      const ff = new FontFace(name, bin.buffer, { weight: '400', style: 'normal' });
+      await ff.load();
+      document.fonts.add(ff);
+      out[k] = { name, status: ff.status };
+    }
+    await document.fonts.ready;
+    return out;
+  }, payload);
+}
+
+async function render(page, family, cssSize, text) {
+  return page.evaluate(async ({ family, cssSize, text, BASELINE_Y }) => {
+    const t = document.getElementById('t');
+    t.style.fontFamily = `"${family}"`;
+    t.style.fontSize = cssSize + 'px';
+    t.style.top = '0px';
+    t.textContent = '';
+    const tn = document.createTextNode(text);
+    const m = document.createElement('span'); m.id = 'm';
+    t.append(tn, m);
+    const loadedFaces = [...document.fonts].filter((f) => f.family.replace(/"/g, '') === family && f.status === 'loaded').length;
+    const check = document.fonts.check(`${cssSize}px "${family}"`, text);
+    const r0 = t.getBoundingClientRect();
+    const mb0 = m.getBoundingClientRect().bottom - r0.top; // baseline offset within container
+    t.style.top = (BASELINE_Y - mb0) + 'px';
+    const raf = () => new Promise((r) => requestAnimationFrame(() => r()));
+    await raf();
+    const range = document.createRange(); range.selectNodeContents(tn);
+    const withMarker = { baseline: m.getBoundingClientRect().bottom, rangeW: range.getBoundingClientRect().width, rangeTop: range.getBoundingClientRect().top };
+    m.remove(); // marker removed before paint capture
+    await raf(); await raf();
+    const rr = range.getBoundingClientRect();
+    const markerless = { rangeW: rr.width, rangeTop: rr.top, rangeLeft: rr.left };
+    // fallback-detection sensor (no paint): width of the same text in a fallback-only stack
+    const cv = document.createElement('canvas').getContext('2d');
+    cv.font = `${cssSize}px "${family}"`; const wFace = cv.measureText(text).width;
+    cv.font = `${cssSize}px monospace`; const wMono = cv.measureText(text).width;
+    return { cssSize, top: BASELINE_Y - mb0, baselineOffset: mb0, withMarker, markerless, loadedFaces, check, canvasW: wFace, canvasMonoW: wMono, markerPerturbW: markerless.rangeW - withMarker.rangeW, markerPerturbTop: markerless.rangeTop - withMarker.rangeTop };
+  }, { family, cssSize, text, BASELINE_Y });
+}
+
+(async () => {
+  const t0 = Date.now();
+  const results = { manifest: { path: path.join(ASSET_DIR, 'manifest.json'), sha256: sha(manifestBytes) }, hashChecks,
+    config: { SIZES, SAMPLES, WRONG, BASELINE_Y, LEFT_X, ROI, DPRS, BROWSERS, playwright: rq('playwright/package.json').version, platform: process.platform, os: require('os').release() },
+    browsers: {}, rows: [], errors: [] };
+  fs.mkdirSync(path.join(OUT, 'diffs'), { recursive: true });
+  const keepDiffs = new Set(['chromium|2|17.3|accent|josefin-sans', 'webkit|2|17.3|accent|josefin-sans', 'firefox|2|17.3|accent|josefin-sans',
+    'chromium|1|16|prose|source-serif-4', 'webkit|2|16|prose|source-serif-4', 'chromium|2|24|accent|source-serif-4']);
+  for (const bname of BROWSERS) {
+    let browser;
+    try { browser = await pw[bname].launch(); } catch (e) { results.errors.push({ browser: bname, launch: String(e).slice(0, 400) }); continue; }
+    results.browsers[bname] = { version: browser.version(), executable: pw[bname].executablePath() };
+    for (const dpr of DPRS) {
+      const ctx = await browser.newContext({ viewport: { width: 1000, height: 300 }, deviceScaleFactor: dpr });
+      const page = await ctx.newPage();
+      await page.setContent(PAGE);
+      for (const face of faces) {
+        const fams = await setup(page, face);
+        for (const size of SIZES) for (const [sname, text] of Object.entries(SAMPLES)) {
+          const key = `${bname}|${dpr}|${size}|${sname}|${face.family}`;
+          try {
+            const shots = {}, meta = {};
+            for (const [vname, [fk, mult]] of Object.entries(variants(face))) {
+              const m = await render(page, fams[fk].name, size * mult, text);
+              const buf = await page.screenshot({ clip: ROI, animations: 'disabled', caret: 'hide' });
+              const png = decode(buf);
+              shots[vname] = { png, buf };
+              meta[vname] = { ...m, fontKey: fk, sizeMult: mult, status: fams[fk].status, analysis: analyze(png), pngSha256: sha(png.data) };
+            }
+            const pairs = {};
+            for (const [pname, a, b] of PAIRS) {
+              const want = keepDiffs.has(key) && pname !== 'container';
+              const d = diff(shots[a].png, shots[b].png, want);
+              const A = meta[a].analysis, B = meta[b].analysis;
+              const bd = A.bounds && B.bounds ? { dMinX: B.bounds.minX - A.bounds.minX, dMaxX: B.bounds.maxX - A.bounds.maxX, dMinY: B.bounds.minY - A.bounds.minY, dMaxY: B.bounds.maxY - A.bounds.maxY } : null;
+              if (d.img) {
+                const base = `${key.replace(/\|/g, '_')}_${pname}`;
+                fs.writeFileSync(path.join(OUT, 'diffs', base + '.diff.png'), PNG.sync.write(d.img));
+                fs.writeFileSync(path.join(OUT, 'diffs', base + '.A.png'), shots[a].buf);
+                fs.writeFileSync(path.join(OUT, 'diffs', base + '.B.png'), shots[b].buf);
+              }
+              delete d.img;
+              pairs[pname] = { ...d, widthA: meta[a].markerless.rangeW, widthB: meta[b].markerless.rangeW,
+                dWidthCss: meta[b].markerless.rangeW - meta[a].markerless.rangeW,
+                relWidth: meta[b].markerless.rangeW / meta[a].markerless.rangeW - 1,
+                dCanvasW: meta[b].canvasW - meta[a].canvasW,
+                inkRatio: A.ink ? B.ink / A.ink : null, inkBoundsDeltaDevPx: bd,
+                centroidDeltaDevPx: A.centroid && B.centroid ? [B.centroid[0] - A.centroid[0], B.centroid[1] - A.centroid[1]] : null,
+                baselineDeltaCss: meta[b].withMarker.baseline - meta[a].withMarker.baseline };
+            }
+            const valid = Object.values(meta).every((m) => m.analysis.inkPx > 50 && !m.analysis.touchesEdge && m.check && m.loadedFaces >= 1 && Math.abs(m.canvasW - m.canvasMonoW) > 1 && m.status === 'loaded');
+            results.rows.push({ key, browser: bname, dpr, size, sample: sname, family: face.family, correction: face.correction, valid, meta: Object.fromEntries(Object.entries(meta)), pairs });
+          } catch (e) { results.errors.push({ key, error: String(e).slice(0, 400) }); }
+        }
+      }
+      await ctx.close();
+    }
+    await browser.close();
+  }
+  results.elapsedMs = Date.now() - t0;
+  fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(results, null, 1));
+  console.log('rows', results.rows.length, 'errors', results.errors.length, 'ms', results.elapsedMs);
+})().catch((e) => { console.error(e); process.exit(1); });

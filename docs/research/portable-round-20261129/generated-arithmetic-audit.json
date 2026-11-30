@@ -1,0 +1,1756 @@
+{
+  "counts": {
+    "blocks": 576,
+    "firstInset": 144,
+    "adjacent": 432,
+    "codeRelationship": 144
+  },
+  "failures": [],
+  "metrics": {
+    "inter": {
+      "resource": "sha256:4ee69647ac24a5b78caacda745a547a9fe4d6a3c0e440c670fb3cab71d99e4dd",
+      "x": 1118,
+      "u": 2048
+    },
+    "josefin-sans": {
+      "resource": "sha256:45a4b79fa164c340eca71fa34020ce0142dd4a692b1f8e20d1bb030bf9b1c993",
+      "x": 414,
+      "u": 813
+    },
+    "source-serif-4": {
+      "resource": "sha256:3bc18d7454dc46b02ea69f1f5bff09c8a7502203bcb45fc6d69c85f830021233",
+      "x": 492,
+      "u": 971
+    }
+  },
+  "rows": [
+    {
+      "engine": "chrome125",
+      "plan": 0,
+      "host": "semantic",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome125",
+      "plan": 0,
+      "host": "radix",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome125",
+      "plan": 0,
+      "host": "mui",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome125",
+      "plan": 1,
+      "host": "semantic",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome125",
+      "plan": 1,
+      "host": "radix",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome125",
+      "plan": 1,
+      "host": "mui",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome125",
+      "plan": 2,
+      "host": "semantic",
+      "firstInsetError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome125",
+      "plan": 2,
+      "host": "radix",
+      "firstInsetError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome125",
+      "plan": 2,
+      "host": "mui",
+      "firstInsetError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome125",
+      "plan": 3,
+      "host": "semantic",
+      "firstInsetError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome125",
+      "plan": 3,
+      "host": "radix",
+      "firstInsetError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome125",
+      "plan": 3,
+      "host": "mui",
+      "firstInsetError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome125",
+      "plan": 4,
+      "host": "semantic",
+      "firstInsetError": -0.0062988281250007105,
+      "adjacentErrors": [
+        -0.006250000000001421,
+        -0.006250000000001421,
+        -0.006250000000001421
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome125",
+      "plan": 4,
+      "host": "radix",
+      "firstInsetError": -0.0062988281250007105,
+      "adjacentErrors": [
+        -0.006250000000001421,
+        -0.006250000000001421,
+        -0.006250000000001421
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome125",
+      "plan": 4,
+      "host": "mui",
+      "firstInsetError": -0.0062988281250007105,
+      "adjacentErrors": [
+        -0.006250000000001421,
+        -0.006250000000001421,
+        -0.006250000000001421
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome125",
+      "plan": 5,
+      "host": "semantic",
+      "firstInsetError": -0.0062988281250007105,
+      "adjacentErrors": [
+        -0.006250000000001421,
+        -0.006250000000001421,
+        -0.006250000000001421
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome125",
+      "plan": 5,
+      "host": "radix",
+      "firstInsetError": -0.0062988281250007105,
+      "adjacentErrors": [
+        -0.006250000000001421,
+        -0.006250000000001421,
+        -0.006250000000001421
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome125",
+      "plan": 5,
+      "host": "mui",
+      "firstInsetError": -0.0062988281250007105,
+      "adjacentErrors": [
+        -0.006250000000001421,
+        -0.006250000000001421,
+        -0.006250000000001421
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome125",
+      "plan": 6,
+      "host": "semantic",
+      "firstInsetError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.020312500000002842,
+        -0.020312500000002842,
+        -0.020312500000002842
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome125",
+      "plan": 6,
+      "host": "radix",
+      "firstInsetError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.020312500000002842,
+        -0.020312500000002842,
+        -0.020312500000002842
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome125",
+      "plan": 6,
+      "host": "mui",
+      "firstInsetError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.020312500000002842,
+        -0.020312500000002842,
+        -0.020312500000002842
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome125",
+      "plan": 7,
+      "host": "semantic",
+      "firstInsetError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome125",
+      "plan": 7,
+      "host": "radix",
+      "firstInsetError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome125",
+      "plan": 7,
+      "host": "mui",
+      "firstInsetError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome125",
+      "plan": 8,
+      "host": "semantic",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome125",
+      "plan": 8,
+      "host": "radix",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome125",
+      "plan": 8,
+      "host": "mui",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome125",
+      "plan": 9,
+      "host": "semantic",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome125",
+      "plan": 9,
+      "host": "radix",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome125",
+      "plan": 9,
+      "host": "mui",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome125",
+      "plan": 10,
+      "host": "semantic",
+      "firstInsetError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome125",
+      "plan": 10,
+      "host": "radix",
+      "firstInsetError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome125",
+      "plan": 10,
+      "host": "mui",
+      "firstInsetError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome125",
+      "plan": 11,
+      "host": "semantic",
+      "firstInsetError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome125",
+      "plan": 11,
+      "host": "radix",
+      "firstInsetError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome125",
+      "plan": 11,
+      "host": "mui",
+      "firstInsetError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome125",
+      "plan": 12,
+      "host": "semantic",
+      "firstInsetError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome125",
+      "plan": 12,
+      "host": "radix",
+      "firstInsetError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome125",
+      "plan": 12,
+      "host": "mui",
+      "firstInsetError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome125",
+      "plan": 13,
+      "host": "semantic",
+      "firstInsetError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome125",
+      "plan": 13,
+      "host": "radix",
+      "firstInsetError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome125",
+      "plan": 13,
+      "host": "mui",
+      "firstInsetError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome125",
+      "plan": 14,
+      "host": "semantic",
+      "firstInsetError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.020312500000002842,
+        -0.020312500000002842,
+        -0.020312500000002842
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome125",
+      "plan": 14,
+      "host": "radix",
+      "firstInsetError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.020312500000002842,
+        -0.020312500000002842,
+        -0.020312500000002842
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome125",
+      "plan": 14,
+      "host": "mui",
+      "firstInsetError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.020312500000002842,
+        -0.020312500000002842,
+        -0.020312500000002842
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome125",
+      "plan": 15,
+      "host": "semantic",
+      "firstInsetError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome125",
+      "plan": 15,
+      "host": "radix",
+      "firstInsetError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome125",
+      "plan": 15,
+      "host": "mui",
+      "firstInsetError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome132",
+      "plan": 0,
+      "host": "semantic",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.01718749999999858,
+        0.01718749999999858,
+        0.01718749999999858
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome132",
+      "plan": 0,
+      "host": "radix",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.01718749999999858,
+        0.01718749999999858,
+        0.01718749999999858
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome132",
+      "plan": 0,
+      "host": "mui",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.01718749999999858,
+        0.01718749999999858,
+        0.01718749999999858
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome132",
+      "plan": 1,
+      "host": "semantic",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome132",
+      "plan": 1,
+      "host": "radix",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome132",
+      "plan": 1,
+      "host": "mui",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome132",
+      "plan": 2,
+      "host": "semantic",
+      "firstInsetError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.004687500000002842,
+        -0.004687500000002842,
+        -0.004687500000002842
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome132",
+      "plan": 2,
+      "host": "radix",
+      "firstInsetError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.004687500000002842,
+        -0.004687500000002842,
+        -0.004687500000002842
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome132",
+      "plan": 2,
+      "host": "mui",
+      "firstInsetError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.004687500000002842,
+        -0.004687500000002842,
+        -0.004687500000002842
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome132",
+      "plan": 3,
+      "host": "semantic",
+      "firstInsetError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome132",
+      "plan": 3,
+      "host": "radix",
+      "firstInsetError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome132",
+      "plan": 3,
+      "host": "mui",
+      "firstInsetError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "chrome132",
+      "plan": 4,
+      "host": "semantic",
+      "firstInsetError": -0.0062988281250007105,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome132",
+      "plan": 4,
+      "host": "radix",
+      "firstInsetError": -0.0062988281250007105,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome132",
+      "plan": 4,
+      "host": "mui",
+      "firstInsetError": -0.0062988281250007105,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome132",
+      "plan": 5,
+      "host": "semantic",
+      "firstInsetError": -0.0062988281250007105,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome132",
+      "plan": 5,
+      "host": "radix",
+      "firstInsetError": -0.0062988281250007105,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome132",
+      "plan": 5,
+      "host": "mui",
+      "firstInsetError": -0.0062988281250007105,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome132",
+      "plan": 6,
+      "host": "semantic",
+      "firstInsetError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome132",
+      "plan": 6,
+      "host": "radix",
+      "firstInsetError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome132",
+      "plan": 6,
+      "host": "mui",
+      "firstInsetError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome132",
+      "plan": 7,
+      "host": "semantic",
+      "firstInsetError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome132",
+      "plan": 7,
+      "host": "radix",
+      "firstInsetError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome132",
+      "plan": 7,
+      "host": "mui",
+      "firstInsetError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "chrome132",
+      "plan": 8,
+      "host": "semantic",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.01718749999999858,
+        0.01718749999999858,
+        0.01718749999999858
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome132",
+      "plan": 8,
+      "host": "radix",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.01718749999999858,
+        0.01718749999999858,
+        0.01718749999999858
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome132",
+      "plan": 8,
+      "host": "mui",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.01718749999999858,
+        0.01718749999999858,
+        0.01718749999999858
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome132",
+      "plan": 9,
+      "host": "semantic",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome132",
+      "plan": 9,
+      "host": "radix",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome132",
+      "plan": 9,
+      "host": "mui",
+      "firstInsetError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome132",
+      "plan": 10,
+      "host": "semantic",
+      "firstInsetError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.004687500000002842,
+        -0.004687500000002842,
+        -0.004687500000002842
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome132",
+      "plan": 10,
+      "host": "radix",
+      "firstInsetError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.004687500000002842,
+        -0.004687500000002842,
+        -0.004687500000002842
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome132",
+      "plan": 10,
+      "host": "mui",
+      "firstInsetError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.004687500000002842,
+        -0.004687500000002842,
+        -0.004687500000002842
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome132",
+      "plan": 11,
+      "host": "semantic",
+      "firstInsetError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome132",
+      "plan": 11,
+      "host": "radix",
+      "firstInsetError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome132",
+      "plan": 11,
+      "host": "mui",
+      "firstInsetError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "chrome132",
+      "plan": 12,
+      "host": "semantic",
+      "firstInsetError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome132",
+      "plan": 12,
+      "host": "radix",
+      "firstInsetError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome132",
+      "plan": 12,
+      "host": "mui",
+      "firstInsetError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome132",
+      "plan": 13,
+      "host": "semantic",
+      "firstInsetError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome132",
+      "plan": 13,
+      "host": "radix",
+      "firstInsetError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome132",
+      "plan": 13,
+      "host": "mui",
+      "firstInsetError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome132",
+      "plan": 14,
+      "host": "semantic",
+      "firstInsetError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome132",
+      "plan": 14,
+      "host": "radix",
+      "firstInsetError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome132",
+      "plan": 14,
+      "host": "mui",
+      "firstInsetError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome132",
+      "plan": 15,
+      "host": "semantic",
+      "firstInsetError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome132",
+      "plan": 15,
+      "host": "radix",
+      "firstInsetError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "chrome132",
+      "plan": 15,
+      "host": "mui",
+      "firstInsetError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "firefox153",
+      "plan": 0,
+      "host": "semantic",
+      "firstInsetError": -0.0036437988281257105,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        -0.000009155273438921085,
+        -0.000009155273438921085
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "firefox153",
+      "plan": 0,
+      "host": "radix",
+      "firstInsetError": -0.0036437988281257105,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        -0.000009155273438921085,
+        -0.000009155273438921085
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "firefox153",
+      "plan": 0,
+      "host": "mui",
+      "firstInsetError": -0.0036437988281257105,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        -0.000009155273438921085,
+        -0.000009155273438921085
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "firefox153",
+      "plan": 1,
+      "host": "semantic",
+      "firstInsetError": 0.01301879882812429,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        0.0000061035156235789145,
+        0.0000061035156235789145
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "firefox153",
+      "plan": 1,
+      "host": "radix",
+      "firstInsetError": 0.01301879882812429,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        0.0000061035156235789145,
+        0.0000061035156235789145
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "firefox153",
+      "plan": 1,
+      "host": "mui",
+      "firstInsetError": 0.01301879882812429,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        0.0000061035156235789145,
+        0.0000061035156235789145
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "firefox153",
+      "plan": 2,
+      "host": "semantic",
+      "firstInsetError": -0.003640747070313921,
+      "adjacentErrors": [
+        -0.000003051757815342171,
+        -0.000003051757815342171,
+        0.000012207031247157829
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "firefox153",
+      "plan": 2,
+      "host": "radix",
+      "firstInsetError": -0.003640747070313921,
+      "adjacentErrors": [
+        -0.000003051757815342171,
+        -0.000003051757815342171,
+        0.000012207031247157829
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "firefox153",
+      "plan": 2,
+      "host": "mui",
+      "firstInsetError": -0.003640747070313921,
+      "adjacentErrors": [
+        -0.000003051757815342171,
+        -0.000003051757815342171,
+        0.000012207031247157829
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "firefox153",
+      "plan": 3,
+      "host": "semantic",
+      "firstInsetError": 0.013021850585936079,
+      "adjacentErrors": [
+        0.000012207031247157829,
+        -0.000003051757815342171,
+        -0.000003051757815342171
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "firefox153",
+      "plan": 3,
+      "host": "radix",
+      "firstInsetError": 0.013021850585936079,
+      "adjacentErrors": [
+        0.000012207031247157829,
+        -0.000003051757815342171,
+        -0.000003051757815342171
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "firefox153",
+      "plan": 3,
+      "host": "mui",
+      "firstInsetError": 0.013021850585936079,
+      "adjacentErrors": [
+        0.000012207031247157829,
+        -0.000003051757815342171,
+        -0.000003051757815342171
+      ],
+      "inlineCodeXRatio": 0.9199984583327959
+    },
+    {
+      "engine": "firefox153",
+      "plan": 4,
+      "host": "semantic",
+      "firstInsetError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "firefox153",
+      "plan": 4,
+      "host": "radix",
+      "firstInsetError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "firefox153",
+      "plan": 4,
+      "host": "mui",
+      "firstInsetError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "firefox153",
+      "plan": 5,
+      "host": "semantic",
+      "firstInsetError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "firefox153",
+      "plan": 5,
+      "host": "radix",
+      "firstInsetError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "firefox153",
+      "plan": 5,
+      "host": "mui",
+      "firstInsetError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "firefox153",
+      "plan": 6,
+      "host": "semantic",
+      "firstInsetError": 0.007757568359373579,
+      "adjacentErrors": [
+        0.008328247070309658,
+        0.008328247070309658,
+        0.008343505859372158
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "firefox153",
+      "plan": 6,
+      "host": "radix",
+      "firstInsetError": 0.007757568359373579,
+      "adjacentErrors": [
+        0.008328247070309658,
+        0.008328247070309658,
+        0.008343505859372158
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "firefox153",
+      "plan": 6,
+      "host": "mui",
+      "firstInsetError": 0.007757568359373579,
+      "adjacentErrors": [
+        0.008328247070309658,
+        0.008328247070309658,
+        0.008343505859372158
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "firefox153",
+      "plan": 7,
+      "host": "semantic",
+      "firstInsetError": -0.008905029296876421,
+      "adjacentErrors": [
+        -0.008334350585940342,
+        -0.008334350585940342,
+        -0.008349609375002842
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "firefox153",
+      "plan": 7,
+      "host": "radix",
+      "firstInsetError": -0.008905029296876421,
+      "adjacentErrors": [
+        -0.008334350585940342,
+        -0.008334350585940342,
+        -0.008349609375002842
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "firefox153",
+      "plan": 7,
+      "host": "mui",
+      "firstInsetError": -0.008905029296876421,
+      "adjacentErrors": [
+        -0.008334350585940342,
+        -0.008334350585940342,
+        -0.008349609375002842
+      ],
+      "inlineCodeXRatio": 0.9200008101500593
+    },
+    {
+      "engine": "firefox153",
+      "plan": 8,
+      "host": "semantic",
+      "firstInsetError": -0.0036437988281257105,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        -0.000009155273438921085,
+        -0.000009155273438921085
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "firefox153",
+      "plan": 8,
+      "host": "radix",
+      "firstInsetError": -0.0036437988281257105,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        -0.000009155273438921085,
+        -0.000009155273438921085
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "firefox153",
+      "plan": 8,
+      "host": "mui",
+      "firstInsetError": -0.0036437988281257105,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        -0.000009155273438921085,
+        -0.000009155273438921085
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "firefox153",
+      "plan": 9,
+      "host": "semantic",
+      "firstInsetError": 0.01301879882812429,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        0.0000061035156235789145,
+        0.0000061035156235789145
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "firefox153",
+      "plan": 9,
+      "host": "radix",
+      "firstInsetError": 0.01301879882812429,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        0.0000061035156235789145,
+        0.0000061035156235789145
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "firefox153",
+      "plan": 9,
+      "host": "mui",
+      "firstInsetError": 0.01301879882812429,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        0.0000061035156235789145,
+        0.0000061035156235789145
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "firefox153",
+      "plan": 10,
+      "host": "semantic",
+      "firstInsetError": -0.003640747070313921,
+      "adjacentErrors": [
+        -0.000003051757815342171,
+        -0.000003051757815342171,
+        0.000012207031247157829
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "firefox153",
+      "plan": 10,
+      "host": "radix",
+      "firstInsetError": -0.003640747070313921,
+      "adjacentErrors": [
+        -0.000003051757815342171,
+        -0.000003051757815342171,
+        0.000012207031247157829
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "firefox153",
+      "plan": 10,
+      "host": "mui",
+      "firstInsetError": -0.003640747070313921,
+      "adjacentErrors": [
+        -0.000003051757815342171,
+        -0.000003051757815342171,
+        0.000012207031247157829
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "firefox153",
+      "plan": 11,
+      "host": "semantic",
+      "firstInsetError": 0.013021850585936079,
+      "adjacentErrors": [
+        0.000012207031247157829,
+        -0.000003051757815342171,
+        -0.000003051757815342171
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "firefox153",
+      "plan": 11,
+      "host": "radix",
+      "firstInsetError": 0.013021850585936079,
+      "adjacentErrors": [
+        0.000012207031247157829,
+        -0.000003051757815342171,
+        -0.000003051757815342171
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "firefox153",
+      "plan": 11,
+      "host": "mui",
+      "firstInsetError": 0.013021850585936079,
+      "adjacentErrors": [
+        0.000012207031247157829,
+        -0.000003051757815342171,
+        -0.000003051757815342171
+      ],
+      "inlineCodeXRatio": 0.9199970069944655
+    },
+    {
+      "engine": "firefox153",
+      "plan": 12,
+      "host": "semantic",
+      "firstInsetError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "firefox153",
+      "plan": 12,
+      "host": "radix",
+      "firstInsetError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "firefox153",
+      "plan": 12,
+      "host": "mui",
+      "firstInsetError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "firefox153",
+      "plan": 13,
+      "host": "semantic",
+      "firstInsetError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "firefox153",
+      "plan": 13,
+      "host": "radix",
+      "firstInsetError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "firefox153",
+      "plan": 13,
+      "host": "mui",
+      "firstInsetError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "firefox153",
+      "plan": 14,
+      "host": "semantic",
+      "firstInsetError": 0.007757568359373579,
+      "adjacentErrors": [
+        0.008328247070309658,
+        0.008328247070309658,
+        0.008343505859372158
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "firefox153",
+      "plan": 14,
+      "host": "radix",
+      "firstInsetError": 0.007757568359373579,
+      "adjacentErrors": [
+        0.008328247070309658,
+        0.008328247070309658,
+        0.008343505859372158
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "firefox153",
+      "plan": 14,
+      "host": "mui",
+      "firstInsetError": 0.007757568359373579,
+      "adjacentErrors": [
+        0.008328247070309658,
+        0.008328247070309658,
+        0.008343505859372158
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "firefox153",
+      "plan": 15,
+      "host": "semantic",
+      "firstInsetError": -0.008905029296876421,
+      "adjacentErrors": [
+        -0.008334350585940342,
+        -0.008334350585940342,
+        -0.008349609375002842
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "firefox153",
+      "plan": 15,
+      "host": "radix",
+      "firstInsetError": -0.008905029296876421,
+      "adjacentErrors": [
+        -0.008334350585940342,
+        -0.008334350585940342,
+        -0.008349609375002842
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    },
+    {
+      "engine": "firefox153",
+      "plan": 15,
+      "host": "mui",
+      "firstInsetError": -0.008905029296876421,
+      "adjacentErrors": [
+        -0.008334350585940342,
+        -0.008334350585940342,
+        -0.008349609375002842
+      ],
+      "inlineCodeXRatio": 0.9200004565009515
+    }
+  ]
+}

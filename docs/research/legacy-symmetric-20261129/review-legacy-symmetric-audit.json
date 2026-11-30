@@ -1,0 +1,257 @@
+{
+  "date": "2026-11-29T21:17:35.815Z",
+  "scope": "independent mechanical review of bounded research, not an oracle or new browser execution",
+  "fonts": [
+    {
+      "id": "inter",
+      "changedOffsets": [
+        [
+          "OS/2",
+          70
+        ],
+        [
+          "OS/2",
+          71
+        ],
+        [
+          "OS/2",
+          76
+        ],
+        [
+          "OS/2",
+          77
+        ],
+        [
+          "head",
+          8
+        ],
+        [
+          "head",
+          9
+        ],
+        [
+          "head",
+          10
+        ],
+        [
+          "head",
+          11
+        ],
+        [
+          "hhea",
+          6
+        ],
+        [
+          "hhea",
+          7
+        ]
+      ],
+      "hhea": [
+        1984,
+        -1984,
+        0
+      ],
+      "typo": [
+        1984,
+        -1984,
+        0
+      ],
+      "win": [
+        2269,
+        2269
+      ],
+      "unitsPerEm": 2048,
+      "checksum": 2981146554,
+      "glyphCount": 26
+    },
+    {
+      "id": "josefin-sans",
+      "changedOffsets": [
+        [
+          "OS/2",
+          70
+        ],
+        [
+          "OS/2",
+          71
+        ],
+        [
+          "OS/2",
+          76
+        ],
+        [
+          "OS/2",
+          77
+        ],
+        [
+          "head",
+          8
+        ],
+        [
+          "head",
+          9
+        ],
+        [
+          "head",
+          10
+        ],
+        [
+          "head",
+          11
+        ],
+        [
+          "hhea",
+          6
+        ],
+        [
+          "hhea",
+          7
+        ]
+      ],
+      "hhea": [
+        788,
+        -788,
+        0
+      ],
+      "typo": [
+        788,
+        -788,
+        0
+      ],
+      "win": [
+        1242,
+        1242
+      ],
+      "unitsPerEm": 813,
+      "checksum": 2981146554,
+      "glyphCount": 26
+    },
+    {
+      "id": "source-serif-4",
+      "changedOffsets": [
+        [
+          "OS/2",
+          70
+        ],
+        [
+          "OS/2",
+          71
+        ],
+        [
+          "OS/2",
+          76
+        ],
+        [
+          "OS/2",
+          77
+        ],
+        [
+          "head",
+          8
+        ],
+        [
+          "head",
+          9
+        ],
+        [
+          "head",
+          10
+        ],
+        [
+          "head",
+          11
+        ],
+        [
+          "hhea",
+          6
+        ],
+        [
+          "hhea",
+          7
+        ]
+      ],
+      "hhea": [
+        941,
+        -941,
+        0
+      ],
+      "typo": [
+        941,
+        -941,
+        0
+      ],
+      "win": [
+        1076,
+        1076
+      ],
+      "unitsPerEm": 971,
+      "checksum": 2981146554,
+      "glyphCount": 26
+    }
+  ],
+  "runs": [
+    {
+      "name": "firefox153-unshifted-first.json",
+      "browser": "153.0",
+      "status": "bounded-candidate-received",
+      "totals": {
+        "native-ex": {
+          "histories": 96,
+          "geometry": 0,
+          "spacing": 0,
+          "sensors": 96
+        },
+        "margin-symmetric": {
+          "histories": 96,
+          "geometry": 96,
+          "spacing": 96,
+          "sensors": 96
+        }
+      }
+    },
+    {
+      "name": "chrome-unshifted-first.json",
+      "browser": "158.0.8127.38",
+      "status": "candidate-counterexamples-retained",
+      "totals": {
+        "native-ex": {
+          "histories": 96,
+          "geometry": 96,
+          "spacing": 96,
+          "sensors": 96
+        },
+        "margin-symmetric": {
+          "histories": 96,
+          "geometry": 0,
+          "spacing": 0,
+          "sensors": 96
+        }
+      }
+    },
+    {
+      "name": "chrome-first.json",
+      "browser": "158.0.8127.38",
+      "status": "premise-failed",
+      "totals": {
+        "native-ex": {
+          "histories": 96,
+          "geometry": 0,
+          "spacing": 96,
+          "sensors": 0
+        },
+        "margin-symmetric": {
+          "histories": 96,
+          "geometry": 0,
+          "spacing": 0,
+          "sensors": 0
+        }
+      }
+    }
+  ],
+  "notes": [
+    "inter: legacy sha256 field points to ordinary bytes, while freeze/identity correctly identify symmetric bytes",
+    "josefin-sans: legacy sha256 field points to ordinary bytes, while freeze/identity correctly identify symmetric bytes",
+    "source-serif-4: legacy sha256 field points to ordinary bytes, while freeze/identity correctly identify symmetric bytes"
+  ],
+  "failures": []
+}

@@ -1,0 +1,244 @@
+--- a/src/typography/stylesheet.ts
++++ b/src/typography/stylesheet.ts
+@@ -1,4 +1,7 @@
+-import { radixButtonSourceQueries } from "./native-control-source"
++import {
++  radixButtonSourceQueries,
++  withNativeRuleHook,
++} from "./native-control-source"
+ type CodeCaptureRules = Record<string, Record<string, string>>
+ const captureVariants = [
+   `normal`,
+@@ -92,11 +95,156 @@
+   return scopeStyles(options?.scope ?? `.typography`, css)
+ }
+ 
++// PROTOTYPE P2: snapshot-varying literals become root tokens. A token is the
++// identical literal string, substituted on the same original element, so a
++// literal is only interned when it contains no var() (which would otherwise
++// resolve on the root) and is not a CSS-wide keyword.
++// Split keeps identifiers (including custom property names) in even pieces and
++// numeric/dimension literals in odd pieces.
++const literal =
++  /(?<![\w-])(-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?[a-z%]*)(?![\w-])/gi
++const wide = /^\s*(inherit|initial|unset|revert|revert-layer)\s*$/i
++class SnapshotInterner {
++  private names = new Map<string, string>()
++  readonly definitions: Record<string, string>[]
++  constructor(
++    count: number,
++    private prefix = `--tv-`
++  ) {
++    this.definitions = Array.from({ length: count }, () => ({}))
++  }
++  private name(values: string[]): string {
++    const key = JSON.stringify(values)
++    let name = this.names.get(key)
++    if (!name) {
++      name = `${this.prefix}${this.names.size}`
++      this.names.set(key, name)
++      values.forEach((value, i) => (this.definitions[i][name!] = value))
++    }
++    return name
++  }
++  /** Interned copy of aligned rule objects, or undefined if not alignable. */
++  intern(sets: readonly CodeCaptureRules[]): CodeCaptureRules | undefined {
++    const [first] = sets
++    const selectors = Object.keys(first)
++    if (
++      sets.some(
++        (set) =>
++          Object.keys(set).length !== selectors.length ||
++          Object.keys(set).some((selector, i) => selector !== selectors[i])
++      )
++    )
++      return undefined
++    const result: CodeCaptureRules = {}
++    for (const selector of selectors) {
++      const properties = Object.keys(first[selector])
++      if (
++        sets.some(
++          (set) =>
++            Object.keys(set[selector]).length !== properties.length ||
++            Object.keys(set[selector]).some((p, i) => p !== properties[i])
++        )
++      )
++        return undefined
++      const style: Record<string, string> = {}
++      for (const property of properties) {
++        const values = sets.map((set) => set[selector][property])
++        if (values.every((value) => value === values[0])) {
++          style[property] = values[0]
++          continue
++        }
++        if (
++          selector.startsWith(`@`) ||
++          values.some((v) => wide.test(v) || /[#"'\\]/.test(v) || /url\(/i.test(v))
++        )
++          return undefined
++        const pieces = values.map((value) => value.split(literal))
++        if (
++          pieces.some(
++            (p) =>
++              p.length !== pieces[0].length ||
++              p.some((piece, i) => i % 2 === 0 && piece !== pieces[0][i])
++          )
++        )
++          return undefined
++        style[property] = pieces[0]
++          .map((piece, i) => {
++            if (i % 2 === 0) return piece
++            const holes = pieces.map((p) => p[i])
++            if (holes.every((hole) => hole === holes[0])) return piece
++            // Hole contents are standalone numeric/dimension tokens.
++            if (!/^-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?[a-z%]*$/i.test(holes[0]))
++              throw Error(`unexpected hole ${holes[0]}`)
++            return `var(${this.name(holes)})`
++          })
++          .join(``)
++      }
++      result[selector] = style
++    }
++    return result
++  }
++}
++
++function internedSnapshots(
++  themes: readonly Typography[],
++  options?: StylesheetOptions
++): string[] | undefined {
++  const interner = new SnapshotInterner(themes.length)
++  const rules = interner.intern(
++    themes.map((theme) =>
++      bindCodeCaptures(theme.toJSON({ ...options, scope: `:scope` }))
++    )
++  )
++  if (!rules || !rules[`:scope`]) return undefined
++  let queries = ``
++  if (options?.adapter === `radix`) {
++    const calls = themes.map((theme) => {
++      const seen: CodeCaptureRules[] = []
++      withNativeRuleHook(
++        (r) => (seen.push(r), r),
++        () => radixButtonSourceQueries(theme)
++      )
++      return seen
++    })
++    if (calls.some((c) => c.length !== calls[0].length)) return undefined
++    const interned = calls[0].map((_, i) =>
++      interner.intern(calls.map((c) => c[i]))
++    )
++    if (interned.some((r) => !r)) return undefined
++    let index = 0
++    queries = withNativeRuleHook(
++      () => interned[index++]!,
++      () => radixButtonSourceQueries(themes[0])
++    )
++    if (index !== interned.length) return undefined
++  }
++  const scope = options?.scope ?? `.typography`
++  rules[`:scope`] = { ...rules[`:scope`], ...interner.definitions[0] }
++  return [
++    scopeStyles(
++      scope,
++      serializeStylesheetRules(rules) + (queries ? `\n\n` + queries : ``)
++    ),
++    ...interner.definitions.slice(1).map((definitions) =>
++      scopeStyles(
++        scope,
++        `:scope {\n${Object.entries(definitions)
++          .map(([p, v]) => `  ${p}: ${v};`)
++          .join(`\n`)}\n}`
++      )
++    ),
++  ]
++}
++
+ /** Serialize a complete responsive sequence; constant fields stay on base elements. */
+ export function renderStylesheetSnapshots(
+   themes: readonly Typography[],
+   options?: StylesheetOptions
+ ) {
++  if (themes.length > 1) {
++    const interned = internedSnapshots(themes, options)
++    if (interned) return interned
++  }
+   const snapshots = themes.map((theme) =>
+     bindCodeCaptures(theme.toJSON({ ...options, scope: `:scope` }))
+   )
+--- a/src/typography/native-control-source.ts
++++ b/src/typography/native-control-source.ts
+@@ -9,6 +9,24 @@
+ } from "./font-normalization"
+ 
+ const breakpoints = { xs: 520, sm: 768, md: 1024, lg: 1280, xl: 1640 }
++// PROTOTYPE P2: every rule object of the native query pipeline passes through
++// this hook, so responsive snapshots can intern their varying literals before
++// value-dependent grouping runs. Call order is independent of values.
++let nativeRuleHook: ((rules: Stylesheet) => Stylesheet) | undefined
++export function withNativeRuleHook<T>(
++  hook: (rules: Stylesheet) => Stylesheet,
++  run: () => T
++): T {
++  const previous = nativeRuleHook
++  nativeRuleHook = hook
++  try {
++    return run()
++  } finally {
++    nativeRuleHook = previous
++  }
++}
++const hooked = (rules: Stylesheet) =>
++  nativeRuleHook ? nativeRuleHook(rules) : rules
+ type SourceContext = Pick<
+   Typography,
+   `options` | `resolveLineHeight` | `codeRole`
+@@ -264,7 +282,7 @@
+   delete style[`--type-code-source-line-height`]
+   for (const name of sourceWeights)
+     style[`--type-source-weight-${name}`] = `inherit`
+-  return {
++  return hooked({
+     [`${scope} :where(${inheritedNativeRoles})${nativeCodeGuard}`]: style,
+     [`${scope} .rt-Em:where(:not(.rt-Heading,.rt-Strong,.rt-Quote))${nativeCodeGuard}`]:
+       {
+@@ -289,7 +307,7 @@
+         "--type-font-is-italic": `0`,
+         "--type-code-is-italic": `0`,
+       },
+-  }
++  })
+ }
+ function nativePrefixSizes(prefix: string): string {
+   return `:is(${Array.from({ length: 9 }, (_, i) => `.${prefix}rt-r-size-${i + 1}`).join(`,`)})`
+@@ -297,10 +315,10 @@
+ function plainNativeCaptureRules(scope: string): Stylesheet {
+   const prefixes = Object.keys(breakpoints).map((prefix) => `${prefix}\\:`)
+   const sizes = `:is(${prefixes.map((prefix) => nativePrefixSizes(prefix)).join(`,`)})`
+-  return {
++  return hooked({
+     [`${scope} :where(${plainNativeSources}${sizes})${nativeCodeGuard}`]:
+       inheritedCodeCaptures(),
+-  }
++  })
+ }
+ function plainNativeReferenceQueries(
+   theme: Typography,
+@@ -345,7 +363,7 @@
+       }
+     }
+   }
+-  return serializeNativeQueryRules(rules)
++  return serializeNativeQueryRules(hooked(rules))
+ }
+ 
+ function nativeRoleSelectors() {
+@@ -408,7 +426,7 @@
+     ])
+   )
+   return prefix
+-    ? rules
++    ? hooked(rules)
+     : {
+         ...rules,
+         ...inheritedNativeSourceRules(theme, scope),

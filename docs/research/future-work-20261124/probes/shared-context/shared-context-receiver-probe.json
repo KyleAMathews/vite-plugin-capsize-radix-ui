@@ -1,0 +1,251 @@
+{
+  "observedAt": "2026-11-24",
+  "browser": "151.0.7922.34",
+  "platform": "darwin",
+  "muiVersion": "9.5.0",
+  "candidate": "one shared receiver set; complementary local context switches; explicit revert-layer fallback",
+  "cases": {
+    "scoped-reference": {
+      "outside-ua": {
+        "marginEnd": "16px",
+        "paddingStart": "0px"
+      },
+      "outside-authored": {
+        "marginEnd": "17px",
+        "paddingStart": "7px"
+      },
+      "a-prose": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      },
+      "a-zero": {
+        "marginEnd": "2px",
+        "paddingStart": "30px"
+      },
+      "a-five": {
+        "marginEnd": "7px",
+        "paddingStart": "30px"
+      },
+      "inside-authored": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      },
+      "mui-default": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      },
+      "mui-explicit-zero": {
+        "marginEnd": "2px",
+        "paddingStart": "30px"
+      },
+      "mui-explicit-five": {
+        "marginEnd": "7px",
+        "paddingStart": "30px"
+      },
+      "marked-paragraph": {
+        "marginEnd": "17px",
+        "paddingStart": "7px"
+      },
+      "b-plain": {
+        "marginEnd": "17px",
+        "paddingStart": "7px"
+      },
+      "b-local": {
+        "marginEnd": "9px",
+        "paddingStart": "14px"
+      },
+      "reentrant-plain": {
+        "marginEnd": "17px",
+        "paddingStart": "7px"
+      },
+      "reentrant-local": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      }
+    },
+    "named-receiver-layer-real-unlayered-host": {
+      "outside-ua": {
+        "marginEnd": "16px",
+        "paddingStart": "0px"
+      },
+      "outside-authored": {
+        "marginEnd": "17px",
+        "paddingStart": "7px"
+      },
+      "a-prose": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      },
+      "a-zero": {
+        "marginEnd": "2px",
+        "paddingStart": "30px"
+      },
+      "a-five": {
+        "marginEnd": "7px",
+        "paddingStart": "30px"
+      },
+      "inside-authored": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      },
+      "mui-default": {
+        "marginEnd": "0px",
+        "paddingStart": "30px"
+      },
+      "mui-explicit-zero": {
+        "marginEnd": "0px",
+        "paddingStart": "30px"
+      },
+      "mui-explicit-five": {
+        "marginEnd": "5px",
+        "paddingStart": "30px"
+      },
+      "marked-paragraph": {
+        "marginEnd": "17px",
+        "paddingStart": "7px"
+      },
+      "b-plain": {
+        "marginEnd": "17px",
+        "paddingStart": "7px"
+      },
+      "b-local": {
+        "marginEnd": "9px",
+        "paddingStart": "14px"
+      },
+      "reentrant-plain": {
+        "marginEnd": "17px",
+        "paddingStart": "7px"
+      },
+      "reentrant-local": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      }
+    },
+    "unlayered-receivers-real-unlayered-host": {
+      "outside-ua": {
+        "marginEnd": "16px",
+        "paddingStart": "0px"
+      },
+      "outside-authored": {
+        "marginEnd": "16px",
+        "paddingStart": "0px"
+      },
+      "a-prose": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      },
+      "a-zero": {
+        "marginEnd": "2px",
+        "paddingStart": "30px"
+      },
+      "a-five": {
+        "marginEnd": "7px",
+        "paddingStart": "30px"
+      },
+      "inside-authored": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      },
+      "mui-default": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      },
+      "mui-explicit-zero": {
+        "marginEnd": "2px",
+        "paddingStart": "30px"
+      },
+      "mui-explicit-five": {
+        "marginEnd": "7px",
+        "paddingStart": "30px"
+      },
+      "marked-paragraph": {
+        "marginEnd": "17px",
+        "paddingStart": "7px"
+      },
+      "b-plain": {
+        "marginEnd": "16px",
+        "paddingStart": "0px"
+      },
+      "b-local": {
+        "marginEnd": "9px",
+        "paddingStart": "14px"
+      },
+      "reentrant-plain": {
+        "marginEnd": "16px",
+        "paddingStart": "0px"
+      },
+      "reentrant-local": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      }
+    },
+    "named-receiver-layer-host-css-moved-to-hostBase": {
+      "outside-ua": {
+        "marginEnd": "16px",
+        "paddingStart": "0px"
+      },
+      "outside-authored": {
+        "marginEnd": "17px",
+        "paddingStart": "7px"
+      },
+      "a-prose": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      },
+      "a-zero": {
+        "marginEnd": "2px",
+        "paddingStart": "30px"
+      },
+      "a-five": {
+        "marginEnd": "7px",
+        "paddingStart": "30px"
+      },
+      "inside-authored": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      },
+      "mui-default": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      },
+      "mui-explicit-zero": {
+        "marginEnd": "2px",
+        "paddingStart": "30px"
+      },
+      "mui-explicit-five": {
+        "marginEnd": "7px",
+        "paddingStart": "30px"
+      },
+      "marked-paragraph": {
+        "marginEnd": "17px",
+        "paddingStart": "7px"
+      },
+      "b-plain": {
+        "marginEnd": "17px",
+        "paddingStart": "7px"
+      },
+      "b-local": {
+        "marginEnd": "9px",
+        "paddingStart": "14px"
+      },
+      "reentrant-plain": {
+        "marginEnd": "17px",
+        "paddingStart": "7px"
+      },
+      "reentrant-local": {
+        "marginEnd": "22px",
+        "paddingStart": "30px"
+      }
+    }
+  },
+  "rejectedShortcuts": {
+    "scoped-absent-rule": "7px",
+    "invalid-outer-token": "0px",
+    "scoped-context-absent": "0px",
+    "complete-catalog-foreign-context": "14px"
+  },
+  "supports": {
+    "revertLayer": true,
+    "emptySwitchDeclaration": true
+  }
+}

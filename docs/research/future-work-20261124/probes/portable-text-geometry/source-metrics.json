@@ -1,0 +1,2974 @@
+{
+  "summary": {
+    "observedAt": "2026-11-24",
+    "probe": "source tables only; browser metric selection is NOT observed",
+    "families": 39,
+    "faces": 102,
+    "hheaTypoTriplesDiffer": 6,
+    "hheaWinBaselineDiffers": 70,
+    "flagWindowsCandidateBaselineDiffers": 0,
+    "actualVsTableXHeightDiffers": 35,
+    "maxCandidateBaselineDifferenceAtPhysical16": 0,
+    "discrepantCandidates": []
+  },
+  "rows": [
+    {
+      "family": "inter",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "unitsPerEm": 2048,
+      "capHeight": 1490,
+      "tableXHeight": 1118,
+      "actualXHeight": 1118,
+      "useTypoMetrics": true,
+      "hhea": [
+        1984,
+        494,
+        0
+      ],
+      "typo": [
+        1984,
+        494,
+        0
+      ],
+      "win": [
+        2269,
+        660,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.46484375,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "inter",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+      "unitsPerEm": 2048,
+      "capHeight": 1490,
+      "tableXHeight": 1118,
+      "actualXHeight": 1118,
+      "useTypoMetrics": true,
+      "hhea": [
+        1984,
+        494,
+        0
+      ],
+      "typo": [
+        1984,
+        494,
+        0
+      ],
+      "win": [
+        2269,
+        660,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.46484375,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "work-sans",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:418b06936717d2e9b6c7a1fb61acb7e2f40030be4b230452f96505230e7b6b41",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 500,
+      "actualXHeight": 500,
+      "useTypoMetrics": true,
+      "hhea": [
+        930,
+        243,
+        0
+      ],
+      "typo": [
+        930,
+        243,
+        0
+      ],
+      "win": [
+        1105,
+        343,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.6,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "work-sans",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:c1e51267967030c3d8893931aa3b2e087b9caf44332cf7c384f4f4c22da0dadc",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 500,
+      "actualXHeight": 500,
+      "useTypoMetrics": true,
+      "hhea": [
+        930,
+        243,
+        0
+      ],
+      "typo": [
+        930,
+        243,
+        0
+      ],
+      "win": [
+        1105,
+        343,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.6,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "josefin-sans",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+      "unitsPerEm": 1000,
+      "capHeight": 702,
+      "tableXHeight": 378,
+      "actualXHeight": 414,
+      "useTypoMetrics": true,
+      "hhea": [
+        750,
+        250,
+        0
+      ],
+      "typo": [
+        750,
+        250,
+        0
+      ],
+      "win": [
+        1242,
+        324,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -3.344,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "josefin-sans",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:a3c6a58cd814957f4d0f30bd99afae615e74cba87dbef88a276593bcb3b3568b",
+      "unitsPerEm": 1000,
+      "capHeight": 702,
+      "tableXHeight": 378,
+      "actualXHeight": 437,
+      "useTypoMetrics": true,
+      "hhea": [
+        750,
+        250,
+        0
+      ],
+      "typo": [
+        750,
+        250,
+        0
+      ],
+      "win": [
+        1242,
+        324,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -3.344,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "source-serif-4",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
+      "unitsPerEm": 1000,
+      "capHeight": 670,
+      "tableXHeight": 475,
+      "actualXHeight": 492,
+      "useTypoMetrics": true,
+      "hhea": [
+        1036,
+        335,
+        0
+      ],
+      "typo": [
+        1036,
+        335,
+        0
+      ],
+      "win": [
+        1009,
+        324,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0.128,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "source-serif-4",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:7691c51bc286a9014db0048277d2c3f2ad0a90b533dc8adfb16cb22a95390d39",
+      "unitsPerEm": 1000,
+      "capHeight": 670,
+      "tableXHeight": 475,
+      "actualXHeight": 499,
+      "useTypoMetrics": true,
+      "hhea": [
+        1036,
+        335,
+        0
+      ],
+      "typo": [
+        1036,
+        335,
+        0
+      ],
+      "win": [
+        1009,
+        324,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0.128,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "source-sans-3",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:0f73f35e08cde0a2f10c109c6e01d71459d97e4099ecd9a50f1b6c0209e4de2b",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 486,
+      "actualXHeight": 486,
+      "useTypoMetrics": true,
+      "hhea": [
+        1024,
+        400,
+        0
+      ],
+      "typo": [
+        1024,
+        400,
+        0
+      ],
+      "win": [
+        934,
+        288,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.176,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "source-sans-3",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:ae35266f2ab0d5314ff9a04127931eb26c793e4f1269bb240046d4d2db4b7bb1",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 496,
+      "actualXHeight": 496,
+      "useTypoMetrics": true,
+      "hhea": [
+        1024,
+        400,
+        0
+      ],
+      "typo": [
+        1024,
+        400,
+        0
+      ],
+      "win": [
+        934,
+        288,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.176,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "rosario",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:1b47c59783dc081625ba9d8c2049603027b19ceec6ecac9175b9ad8a7c179b68",
+      "unitsPerEm": 1000,
+      "capHeight": 728,
+      "tableXHeight": 497,
+      "actualXHeight": 498,
+      "useTypoMetrics": true,
+      "hhea": [
+        977,
+        235,
+        0
+      ],
+      "typo": [
+        977,
+        235,
+        0
+      ],
+      "win": [
+        1167,
+        292,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.064,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "rosario",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:2620559be5feacf55d5f1aa59b80e1f2e3c26aa6b4bebc1ebcea8c4a35cefc03",
+      "unitsPerEm": 1000,
+      "capHeight": 728,
+      "tableXHeight": 497,
+      "actualXHeight": 497,
+      "useTypoMetrics": true,
+      "hhea": [
+        977,
+        235,
+        0
+      ],
+      "typo": [
+        977,
+        235,
+        0
+      ],
+      "win": [
+        1167,
+        292,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.064,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "crimson-text",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:538c7067580f457dd3dd98ebaabeb19405c12bdd01674d3db8fd9948ee73c862",
+      "unitsPerEm": 1024,
+      "capHeight": 656,
+      "tableXHeight": 430,
+      "actualXHeight": 437,
+      "useTypoMetrics": true,
+      "hhea": [
+        972,
+        359,
+        0
+      ],
+      "typo": [
+        972,
+        359,
+        0
+      ],
+      "win": [
+        1106,
+        297,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.53125,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "crimson-text",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:60b9b9640fc716abd752df41f38ad81052f4905e42be2ff3c1f78e851863aee0",
+      "unitsPerEm": 1024,
+      "capHeight": 656,
+      "tableXHeight": 430,
+      "actualXHeight": 447,
+      "useTypoMetrics": true,
+      "hhea": [
+        972,
+        359,
+        0
+      ],
+      "typo": [
+        972,
+        359,
+        0
+      ],
+      "win": [
+        1106,
+        297,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.53125,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "crimson-pro",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:d2a3a146387d91b8d476d508849dd1d93a3cbde85d1e0d303e3d5c970726a703",
+      "unitsPerEm": 1024,
+      "capHeight": 587,
+      "tableXHeight": 430,
+      "actualXHeight": 430,
+      "useTypoMetrics": true,
+      "hhea": [
+        918,
+        220,
+        0
+      ],
+      "typo": [
+        918,
+        220,
+        0
+      ],
+      "win": [
+        1006,
+        295,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.1015625,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "crimson-pro",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:e34581dd821e87e007f5525f03b45f90207539a6c79132851217b5c1a0616c68",
+      "unitsPerEm": 1024,
+      "capHeight": 587,
+      "tableXHeight": 430,
+      "actualXHeight": 439,
+      "useTypoMetrics": true,
+      "hhea": [
+        918,
+        220,
+        0
+      ],
+      "typo": [
+        918,
+        220,
+        0
+      ],
+      "win": [
+        1006,
+        295,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.1015625,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "montserrat",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:e66bcd2761ab6924b25ce70dafe10e57a39193c4fea1516730bd9cb5240af6c8",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 525,
+      "actualXHeight": 525,
+      "useTypoMetrics": true,
+      "hhea": [
+        968,
+        251,
+        0
+      ],
+      "typo": [
+        968,
+        251,
+        0
+      ],
+      "win": [
+        1109,
+        453,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0.488,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "montserrat",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:f9d9e65b15372cebcafc3acd1e664a564c5c4b23278de4d5760de9a13c530371",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 538,
+      "actualXHeight": 538,
+      "useTypoMetrics": true,
+      "hhea": [
+        968,
+        251,
+        0
+      ],
+      "typo": [
+        968,
+        251,
+        0
+      ],
+      "win": [
+        1109,
+        453,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0.488,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "arvo",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521",
+      "unitsPerEm": 2048,
+      "capHeight": 1516,
+      "tableXHeight": 1036,
+      "actualXHeight": 1036,
+      "useTypoMetrics": false,
+      "hhea": [
+        1968,
+        506,
+        55
+      ],
+      "typo": [
+        1556,
+        471,
+        110
+      ],
+      "win": [
+        1968,
+        506,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 1.47265625,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "arvo",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:3d908a2c04ec4c59d26d1454008b2d6744480654663a5f88e439f6483976bd37",
+      "unitsPerEm": 2048,
+      "capHeight": 1516,
+      "tableXHeight": 1036,
+      "actualXHeight": 1036,
+      "useTypoMetrics": false,
+      "hhea": [
+        1968,
+        506,
+        55
+      ],
+      "typo": [
+        1556,
+        471,
+        110
+      ],
+      "win": [
+        1968,
+        506,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 1.47265625,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "alegreya",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:fe33a80f1e2f7200d22980bb3838c168f1e7a36262a3e51ff73f47242e79c21f",
+      "unitsPerEm": 1000,
+      "capHeight": 637,
+      "tableXHeight": 452,
+      "actualXHeight": 462,
+      "useTypoMetrics": true,
+      "hhea": [
+        1016,
+        345,
+        0
+      ],
+      "typo": [
+        1016,
+        345,
+        0
+      ],
+      "win": [
+        1123,
+        345,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.856,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "alegreya",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:9625138569ede683bc9d5b92b5c304bd2f5a106dadb2ba6ad757b792b79932bc",
+      "unitsPerEm": 1000,
+      "capHeight": 637,
+      "tableXHeight": 452,
+      "actualXHeight": 471,
+      "useTypoMetrics": true,
+      "hhea": [
+        1016,
+        345,
+        0
+      ],
+      "typo": [
+        1016,
+        345,
+        0
+      ],
+      "win": [
+        1123,
+        345,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.856,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "alegreya-sans",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:efc0ba5184e11b9496b0263a1051f778bb1a77c74705a604b9fbd9d58dcffcbb",
+      "unitsPerEm": 1000,
+      "capHeight": 641,
+      "tableXHeight": 458,
+      "actualXHeight": 465,
+      "useTypoMetrics": true,
+      "hhea": [
+        900,
+        300,
+        0
+      ],
+      "typo": [
+        800,
+        200,
+        200
+      ],
+      "win": [
+        1126,
+        312,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.712,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "alegreya-sans",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:a41d23387ab51efbcf75c14cfb801c235b541a0668f9f882b3ff0fd0537f1628",
+      "unitsPerEm": 1000,
+      "capHeight": 644,
+      "tableXHeight": 465,
+      "actualXHeight": 474,
+      "useTypoMetrics": true,
+      "hhea": [
+        900,
+        300,
+        0
+      ],
+      "typo": [
+        800,
+        200,
+        200
+      ],
+      "win": [
+        1126,
+        312,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.712,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "playfair-display",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:1fe9ad5d8b2ebd8ecb8fbd05bed1e3fdfa52dae3f1a04e1c219918442fe9394d",
+      "unitsPerEm": 1000,
+      "capHeight": 708,
+      "tableXHeight": 514,
+      "actualXHeight": 515,
+      "useTypoMetrics": true,
+      "hhea": [
+        1082,
+        251,
+        0
+      ],
+      "typo": [
+        1082,
+        251,
+        0
+      ],
+      "win": [
+        1159,
+        251,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.616,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "playfair-display",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:28453852ea165c47b5a941be00e418402e1407002ed87507f062a1e316328fe6",
+      "unitsPerEm": 1000,
+      "capHeight": 708,
+      "tableXHeight": 514,
+      "actualXHeight": 517,
+      "useTypoMetrics": true,
+      "hhea": [
+        1082,
+        251,
+        0
+      ],
+      "typo": [
+        1082,
+        251,
+        0
+      ],
+      "win": [
+        1159,
+        251,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.616,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "fira-sans",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:3e38d8c01fe97529fbf0a086bf958d724b723ca7fc8be77b4ba5745f6259b6ca",
+      "unitsPerEm": 1000,
+      "capHeight": 689,
+      "tableXHeight": 527,
+      "actualXHeight": 527,
+      "useTypoMetrics": true,
+      "hhea": [
+        935,
+        265,
+        0
+      ],
+      "typo": [
+        935,
+        265,
+        0
+      ],
+      "win": [
+        935,
+        265,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "fira-sans",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:c753d7153cac2cfeb877264d18f11197ca672d3e04ba1472154a54777a4e354d",
+      "unitsPerEm": 1000,
+      "capHeight": 693,
+      "tableXHeight": 531,
+      "actualXHeight": 531,
+      "useTypoMetrics": true,
+      "hhea": [
+        935,
+        265,
+        0
+      ],
+      "typo": [
+        935,
+        265,
+        0
+      ],
+      "win": [
+        935,
+        265,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "quattrocento-sans",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:9742ba604632724eab83dd0c2ad080a4cfe1db955a1b0259b1d9e5ef9924365a",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 460,
+      "actualXHeight": 460,
+      "useTypoMetrics": false,
+      "hhea": [
+        848,
+        260,
+        0
+      ],
+      "typo": [
+        848,
+        260,
+        0
+      ],
+      "win": [
+        848,
+        260,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "quattrocento-sans",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:9bf602c966640f4beffed2f1533812323f1d0ae572b8d4572db96d2660b0b8fc",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 460,
+      "actualXHeight": 460,
+      "useTypoMetrics": false,
+      "hhea": [
+        848,
+        260,
+        0
+      ],
+      "typo": [
+        848,
+        260,
+        0
+      ],
+      "win": [
+        848,
+        260,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "libre-baskerville",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:3eb80fbca70498126925ce16ff5c20b2fa35e67ae7123ddb46302d2778dfbf0e",
+      "unitsPerEm": 1000,
+      "capHeight": 770,
+      "tableXHeight": 530,
+      "actualXHeight": 530,
+      "useTypoMetrics": true,
+      "hhea": [
+        970,
+        270,
+        0
+      ],
+      "typo": [
+        970,
+        270,
+        0
+      ],
+      "win": [
+        1182,
+        270,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.696,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "libre-baskerville",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:96fa63376eed93029fa2514a02f5cb80276b016e239426858787de6e794d8619",
+      "unitsPerEm": 1000,
+      "capHeight": 770,
+      "tableXHeight": 530,
+      "actualXHeight": 530,
+      "useTypoMetrics": true,
+      "hhea": [
+        970,
+        270,
+        0
+      ],
+      "typo": [
+        970,
+        270,
+        0
+      ],
+      "win": [
+        1182,
+        270,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.696,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "raleway",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:2318962e7930f55b45907ee85a6b6165ca3bba437b05ca17068a5c876d3de18b",
+      "unitsPerEm": 1000,
+      "capHeight": 710,
+      "tableXHeight": 519,
+      "actualXHeight": 521,
+      "useTypoMetrics": true,
+      "hhea": [
+        940,
+        234,
+        0
+      ],
+      "typo": [
+        940,
+        234,
+        0
+      ],
+      "win": [
+        1154,
+        234,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.712,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "raleway",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:05844cd75b25917a8463edbffc9a952205d327775c54a6697745ababb14a10d7",
+      "unitsPerEm": 1000,
+      "capHeight": 710,
+      "tableXHeight": 519,
+      "actualXHeight": 524,
+      "useTypoMetrics": true,
+      "hhea": [
+        940,
+        234,
+        0
+      ],
+      "typo": [
+        940,
+        234,
+        0
+      ],
+      "win": [
+        1154,
+        234,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.712,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "lato",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:918b7dc3e2e2d015c16ce08b57bcb64d2253bafc1707658f361e72865498e537",
+      "unitsPerEm": 2000,
+      "capHeight": 1433,
+      "tableXHeight": 1013,
+      "actualXHeight": 1013,
+      "useTypoMetrics": false,
+      "hhea": [
+        1974,
+        426,
+        0
+      ],
+      "typo": [
+        1610,
+        390,
+        400
+      ],
+      "win": [
+        1974,
+        426,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 1.312,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "lato",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:c447dd7677b419db7b21dbdfc6277c7816a913ffda76fd2e52702df538de0e49",
+      "unitsPerEm": 2000,
+      "capHeight": 1446,
+      "tableXHeight": 1026,
+      "actualXHeight": 1026,
+      "useTypoMetrics": false,
+      "hhea": [
+        1974,
+        426,
+        0
+      ],
+      "typo": [
+        1610,
+        390,
+        400
+      ],
+      "win": [
+        1974,
+        426,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 1.312,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "pt-sans",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:2dea6190c113af617923c6b71f7f10ffbdf72074556f79963610254fe40e49be",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 500,
+      "actualXHeight": 500,
+      "useTypoMetrics": false,
+      "hhea": [
+        1018,
+        276,
+        0
+      ],
+      "typo": [
+        1018,
+        276,
+        0
+      ],
+      "win": [
+        1018,
+        276,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "pt-sans",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:05ea99a48ece3c624fd9df15f5cf4e1d94703bde9ed2b384495900f55e28befe",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 500,
+      "actualXHeight": 500,
+      "useTypoMetrics": false,
+      "hhea": [
+        1018,
+        276,
+        0
+      ],
+      "typo": [
+        1018,
+        276,
+        0
+      ],
+      "win": [
+        1018,
+        276,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "oswald",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:e902b779e43944c300cf8ae5e4a1affa68cb8a823fd263dd2f479c4cdfbd213c",
+      "unitsPerEm": 1000,
+      "capHeight": 810,
+      "tableXHeight": 578,
+      "actualXHeight": 578,
+      "useTypoMetrics": true,
+      "hhea": [
+        1193,
+        289,
+        0
+      ],
+      "typo": [
+        1193,
+        289,
+        0
+      ],
+      "win": [
+        1325,
+        377,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.352,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "oswald",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:aae665c75af89ea7cb7d8ccc8b0911ea72267442ebcd84f6e3efa041ad3b3c16",
+      "unitsPerEm": 1000,
+      "capHeight": 810,
+      "tableXHeight": 578,
+      "actualXHeight": 578,
+      "useTypoMetrics": true,
+      "hhea": [
+        1193,
+        289,
+        0
+      ],
+      "typo": [
+        1193,
+        289,
+        0
+      ],
+      "win": [
+        1325,
+        377,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.352,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "merriweather",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:66f5bd22d738a801a9e58d71920559743b0baaced04be299e3c4feca3dce3556",
+      "unitsPerEm": 2000,
+      "capHeight": 1486,
+      "tableXHeight": 1111,
+      "actualXHeight": 1111,
+      "useTypoMetrics": true,
+      "hhea": [
+        1968,
+        546,
+        0
+      ],
+      "typo": [
+        1968,
+        546,
+        0
+      ],
+      "win": [
+        2476,
+        988,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.264,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "merriweather",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:4e1ab49396c02be0d9a2a25eed7bc73781c047d85fcb5dfc2889873eaf992b09",
+      "unitsPerEm": 2000,
+      "capHeight": 1486,
+      "tableXHeight": 1111,
+      "actualXHeight": 1111,
+      "useTypoMetrics": true,
+      "hhea": [
+        1968,
+        546,
+        0
+      ],
+      "typo": [
+        1968,
+        546,
+        0
+      ],
+      "win": [
+        2476,
+        988,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.264,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "merriweather-sans",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:283718899a0070a86c04eae7972abb4df8bf7a7a255fa61f5dfb4b99307ff9a3",
+      "unitsPerEm": 2000,
+      "capHeight": 1486,
+      "tableXHeight": 1114,
+      "actualXHeight": 1114,
+      "useTypoMetrics": true,
+      "hhea": [
+        1968,
+        546,
+        0
+      ],
+      "typo": [
+        1968,
+        546,
+        0
+      ],
+      "win": [
+        2580,
+        660,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.992,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "merriweather-sans",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:015ba915e162cbaade9ace294e9601f9d7dbd165db4f3a2d400b0240a52cb18c",
+      "unitsPerEm": 2000,
+      "capHeight": 1486,
+      "tableXHeight": 1114,
+      "actualXHeight": 1114,
+      "useTypoMetrics": true,
+      "hhea": [
+        1968,
+        546,
+        0
+      ],
+      "typo": [
+        1968,
+        546,
+        0
+      ],
+      "win": [
+        2580,
+        660,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.992,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "source-code-pro",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:75aa8cacfd459d58d7c093f3ff0ab8745cc878dfc93c5d4cda052791aeace878",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 486,
+      "actualXHeight": 486,
+      "useTypoMetrics": true,
+      "hhea": [
+        984,
+        273,
+        0
+      ],
+      "typo": [
+        984,
+        273,
+        0
+      ],
+      "win": [
+        1060,
+        454,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0.84,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "source-code-pro",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:34faf509fa4130733093f36100f76670ff7d93d4889746de11a62a0fe8d82084",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 496,
+      "actualXHeight": 496,
+      "useTypoMetrics": true,
+      "hhea": [
+        984,
+        273,
+        0
+      ],
+      "typo": [
+        984,
+        273,
+        0
+      ],
+      "win": [
+        1060,
+        454,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0.84,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "instrument-serif",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31",
+      "unitsPerEm": 1000,
+      "capHeight": 720,
+      "tableXHeight": 510,
+      "actualXHeight": 510,
+      "useTypoMetrics": true,
+      "hhea": [
+        990,
+        310,
+        0
+      ],
+      "typo": [
+        990,
+        310,
+        0
+      ],
+      "win": [
+        990,
+        310,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "instrument-sans",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:9a91efaa3599a6ef01b2f49e9ec670e3a2f39baeef09c73198f1052cf3bb0850",
+      "unitsPerEm": 1000,
+      "capHeight": 720,
+      "tableXHeight": 510,
+      "actualXHeight": 510,
+      "useTypoMetrics": true,
+      "hhea": [
+        970,
+        250,
+        0
+      ],
+      "typo": [
+        970,
+        250,
+        0
+      ],
+      "win": [
+        986,
+        350,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0.672,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "instrument-sans",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:bcf650536cae57403741af193e1e237c245f8929b936f03601279079a64fd699",
+      "unitsPerEm": 1000,
+      "capHeight": 720,
+      "tableXHeight": 510,
+      "actualXHeight": 510,
+      "useTypoMetrics": true,
+      "hhea": [
+        970,
+        250,
+        0
+      ],
+      "typo": [
+        970,
+        250,
+        0
+      ],
+      "win": [
+        986,
+        350,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0.672,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "dm-serif-display",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:fdf61e20fd2c0108e0ea28da4daca0035205b4b7fc031a3974b865b704de160a",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 481,
+      "actualXHeight": 481,
+      "useTypoMetrics": false,
+      "hhea": [
+        1036,
+        335,
+        0
+      ],
+      "typo": [
+        1036,
+        335,
+        0
+      ],
+      "win": [
+        1036,
+        335,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "dm-sans",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:4ab51eb2cd7305d177187908d6397474d4520663f6c6e572feb0a64f4fa80006",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 504,
+      "actualXHeight": 504,
+      "useTypoMetrics": true,
+      "hhea": [
+        992,
+        310,
+        0
+      ],
+      "typo": [
+        992,
+        310,
+        0
+      ],
+      "win": [
+        1012,
+        310,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.16,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "dm-sans",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:35c5efa0e5daa52ee5c6500f5be354bf751fb65c4e49e1d6806c6eb5883e8fe9",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 504,
+      "actualXHeight": 504,
+      "useTypoMetrics": true,
+      "hhea": [
+        992,
+        310,
+        0
+      ],
+      "typo": [
+        992,
+        310,
+        0
+      ],
+      "win": [
+        1012,
+        310,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.16,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "fraunces",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:e558f39453a9c611908be04294b50dea5f21ae6c49b41c6e47f4115e91f90209",
+      "unitsPerEm": 2000,
+      "capHeight": 1400,
+      "tableXHeight": 964,
+      "actualXHeight": 939,
+      "useTypoMetrics": true,
+      "hhea": [
+        1956,
+        510,
+        0
+      ],
+      "typo": [
+        1956,
+        510,
+        0
+      ],
+      "win": [
+        2340,
+        609,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.14,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "fraunces",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:c38570d224b830056e69484bb9e768e1d3fa7ba4755c8891a3c6d366194d2ff3",
+      "unitsPerEm": 2000,
+      "capHeight": 1400,
+      "tableXHeight": 964,
+      "actualXHeight": 955,
+      "useTypoMetrics": true,
+      "hhea": [
+        1956,
+        510,
+        0
+      ],
+      "typo": [
+        1956,
+        510,
+        0
+      ],
+      "win": [
+        2340,
+        609,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.14,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "epilogue",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:0af87aa515adb067ff9bb75a0086748d8f16b4a3d20cdfd27c069be07193e484",
+      "unitsPerEm": 2000,
+      "capHeight": 1475,
+      "tableXHeight": 1062,
+      "actualXHeight": 1062,
+      "useTypoMetrics": true,
+      "hhea": [
+        1580,
+        470,
+        0
+      ],
+      "typo": [
+        1580,
+        470,
+        0
+      ],
+      "win": [
+        2310,
+        520,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -2.72,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "epilogue",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:7a2fc4c8568b0905c9f15d9aa8863400ee89e9d5f2130b7cbd3ffcc4716d8d95",
+      "unitsPerEm": 2000,
+      "capHeight": 1475,
+      "tableXHeight": 1062,
+      "actualXHeight": 1062,
+      "useTypoMetrics": true,
+      "hhea": [
+        1580,
+        470,
+        0
+      ],
+      "typo": [
+        1580,
+        470,
+        0
+      ],
+      "win": [
+        2310,
+        520,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -2.72,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "plus-jakarta-sans",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:221a4135d06a4b33abbd535e9a0da4e565d19545ddd9267c4e678a916d54d9b6",
+      "unitsPerEm": 1000,
+      "capHeight": 745,
+      "tableXHeight": 536,
+      "actualXHeight": 536,
+      "useTypoMetrics": true,
+      "hhea": [
+        1038,
+        222,
+        0
+      ],
+      "typo": [
+        1038,
+        222,
+        0
+      ],
+      "win": [
+        1296,
+        356,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.992,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "plus-jakarta-sans",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:2050755bf475817c96ac7d914c7f07cc3c2d11ff4b3fb4747b8d41de584aad17",
+      "unitsPerEm": 1000,
+      "capHeight": 745,
+      "tableXHeight": 544,
+      "actualXHeight": 544,
+      "useTypoMetrics": true,
+      "hhea": [
+        1038,
+        222,
+        0
+      ],
+      "typo": [
+        1038,
+        222,
+        0
+      ],
+      "win": [
+        1296,
+        356,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.992,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "space-grotesk",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 486,
+      "actualXHeight": 489,
+      "useTypoMetrics": true,
+      "hhea": [
+        984,
+        292,
+        0
+      ],
+      "typo": [
+        984,
+        292,
+        0
+      ],
+      "win": [
+        1150,
+        292,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.328,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "space-grotesk",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 486,
+      "actualXHeight": 496,
+      "useTypoMetrics": true,
+      "hhea": [
+        984,
+        292,
+        0
+      ],
+      "typo": [
+        984,
+        292,
+        0
+      ],
+      "win": [
+        1150,
+        292,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -1.328,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "space-mono",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:fb4a81a2d0a893e5c38c394a7e716a1cef0b24610a0af49c96f6d529bd66bf2b",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 496,
+      "actualXHeight": 496,
+      "useTypoMetrics": true,
+      "hhea": [
+        1120,
+        361,
+        0
+      ],
+      "typo": [
+        1120,
+        361,
+        0
+      ],
+      "win": [
+        1120,
+        361,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "space-mono",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:2d46bd159b53f55c41167a4f1540a074649464194fd1e416f5b4694a6c0f282c",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 496,
+      "actualXHeight": 496,
+      "useTypoMetrics": true,
+      "hhea": [
+        1120,
+        361,
+        0
+      ],
+      "typo": [
+        1120,
+        361,
+        0
+      ],
+      "win": [
+        1120,
+        361,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "newsreader",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:e66067814f1c672d33a457e4f4d102c818b481420e2234cf685ebdbf2f443904",
+      "unitsPerEm": 2000,
+      "capHeight": 1340,
+      "tableXHeight": 852,
+      "actualXHeight": 881,
+      "useTypoMetrics": true,
+      "hhea": [
+        1470,
+        530,
+        0
+      ],
+      "typo": [
+        1470,
+        530,
+        0
+      ],
+      "win": [
+        2326,
+        531,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -3.42,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "newsreader",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:8b5c3b65cbda1d79ed371d23df3ef1fe194e590558965cf9942042441480ec61",
+      "unitsPerEm": 2000,
+      "capHeight": 1340,
+      "tableXHeight": 852,
+      "actualXHeight": 894,
+      "useTypoMetrics": true,
+      "hhea": [
+        1470,
+        530,
+        0
+      ],
+      "typo": [
+        1470,
+        530,
+        0
+      ],
+      "win": [
+        2326,
+        531,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -3.42,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "figtree",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:8f98dd642986f1fa39c45b89665a57372897c235b36028e0e4a136e43dc5f8ab",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 500,
+      "actualXHeight": 500,
+      "useTypoMetrics": true,
+      "hhea": [
+        950,
+        250,
+        0
+      ],
+      "typo": [
+        950,
+        250,
+        0
+      ],
+      "win": [
+        979,
+        222,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.456,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "figtree",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:7ec4f08d09f91d349917dd6592f6aaae66d8fe1bbd58fa24707961e79236616e",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 500,
+      "actualXHeight": 500,
+      "useTypoMetrics": true,
+      "hhea": [
+        950,
+        250,
+        0
+      ],
+      "typo": [
+        950,
+        250,
+        0
+      ],
+      "win": [
+        979,
+        222,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.456,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "bodoni-moda",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:e2863d3bbe2e094f1ce98053ee3c6200cfa35f82b9f4cc6fd95fbaead4125d4f",
+      "unitsPerEm": 2000,
+      "capHeight": 1500,
+      "tableXHeight": 920,
+      "actualXHeight": 920,
+      "useTypoMetrics": true,
+      "hhea": [
+        2250,
+        800,
+        0
+      ],
+      "typo": [
+        2250,
+        800,
+        0
+      ],
+      "win": [
+        2250,
+        800,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "bodoni-moda",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:595d28347ea02f9adccab277f49a122f04212fd220e972ce0c80fe933c915541",
+      "unitsPerEm": 2000,
+      "capHeight": 1500,
+      "tableXHeight": 920,
+      "actualXHeight": 920,
+      "useTypoMetrics": true,
+      "hhea": [
+        2250,
+        800,
+        0
+      ],
+      "typo": [
+        2250,
+        800,
+        0
+      ],
+      "win": [
+        2250,
+        800,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "outfit",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:71f028fd2349990b3f8aa643abe767e82e0f596be407ae66f0004ff164121bdb",
+      "unitsPerEm": 1000,
+      "capHeight": 694,
+      "tableXHeight": 475,
+      "actualXHeight": 475,
+      "useTypoMetrics": true,
+      "hhea": [
+        1000,
+        260,
+        0
+      ],
+      "typo": [
+        1000,
+        260,
+        0
+      ],
+      "win": [
+        1000,
+        260,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "outfit",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:5d5e3734089a74707292ce8a3e186def34cd63e33879f9ac3689a8d8da9d0706",
+      "unitsPerEm": 1000,
+      "capHeight": 706,
+      "tableXHeight": 486,
+      "actualXHeight": 486,
+      "useTypoMetrics": true,
+      "hhea": [
+        1000,
+        260,
+        0
+      ],
+      "typo": [
+        1000,
+        260,
+        0
+      ],
+      "win": [
+        1000,
+        260,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "manrope",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:849290ef12a2eeb9af5c11924120d11aa4ae8b435ed3347d7fc8bc240c293ca3",
+      "unitsPerEm": 2000,
+      "capHeight": 1440,
+      "tableXHeight": 1080,
+      "actualXHeight": 1080,
+      "useTypoMetrics": true,
+      "hhea": [
+        2132,
+        600,
+        0
+      ],
+      "typo": [
+        2132,
+        600,
+        0
+      ],
+      "win": [
+        2132,
+        600,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "manrope",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:d2a12c85a831e4b5db341767d0347fa3d1361d22a1fcb3e361a16b6c90080f71",
+      "unitsPerEm": 2000,
+      "capHeight": 1440,
+      "tableXHeight": 1080,
+      "actualXHeight": 1080,
+      "useTypoMetrics": true,
+      "hhea": [
+        2132,
+        600,
+        0
+      ],
+      "typo": [
+        2132,
+        600,
+        0
+      ],
+      "win": [
+        2132,
+        600,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "atkinson-hyperlegible",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:d64ba838ef5472bba248620ec4fd8b5aa7cf0db2908e0bb230600caf279ba7bc",
+      "unitsPerEm": 1000,
+      "capHeight": 668,
+      "tableXHeight": 496,
+      "actualXHeight": 496,
+      "useTypoMetrics": true,
+      "hhea": [
+        950,
+        290,
+        0
+      ],
+      "typo": [
+        950,
+        290,
+        0
+      ],
+      "win": [
+        950,
+        290,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "atkinson-hyperlegible",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0",
+      "unitsPerEm": 1000,
+      "capHeight": 668,
+      "tableXHeight": 496,
+      "actualXHeight": 496,
+      "useTypoMetrics": true,
+      "hhea": [
+        950,
+        290,
+        0
+      ],
+      "typo": [
+        950,
+        290,
+        0
+      ],
+      "win": [
+        950,
+        290,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "literata",
+      "weight": 400,
+      "style": "normal",
+      "resource": "sha256:a60c193b55766b68b922e2327e15c2d8c145532f283a27c3411b9c47a8583d18",
+      "unitsPerEm": 1000,
+      "capHeight": 701,
+      "tableXHeight": 507,
+      "actualXHeight": 507,
+      "useTypoMetrics": true,
+      "hhea": [
+        1177,
+        308,
+        0
+      ],
+      "typo": [
+        1177,
+        308,
+        0
+      ],
+      "win": [
+        1177,
+        308,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "literata",
+      "weight": 700,
+      "style": "normal",
+      "resource": "sha256:1f2985e0fc368aac76f95b847cd05ef6ec4bac2733a648098c62edf990756cf5",
+      "unitsPerEm": 1000,
+      "capHeight": 701,
+      "tableXHeight": 512,
+      "actualXHeight": 512,
+      "useTypoMetrics": true,
+      "hhea": [
+        1177,
+        308,
+        0
+      ],
+      "typo": [
+        1177,
+        308,
+        0
+      ],
+      "win": [
+        1177,
+        308,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "inter",
+      "weight": 300,
+      "style": "normal",
+      "resource": "sha256:be0276550393a72b94d673505567dceba801511d5e1ca5a87793190dc5d5a6ca",
+      "unitsPerEm": 2048,
+      "capHeight": 1490,
+      "tableXHeight": 1118,
+      "actualXHeight": 1118,
+      "useTypoMetrics": true,
+      "hhea": [
+        1984,
+        494,
+        0
+      ],
+      "typo": [
+        1984,
+        494,
+        0
+      ],
+      "win": [
+        2269,
+        660,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.46484375,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "inter",
+      "weight": 300,
+      "style": "italic",
+      "resource": "sha256:7db2664e50e8f891082ea1e793797a960d548a5b07f5ca0d85759876ee5333e7",
+      "unitsPerEm": 2048,
+      "capHeight": 1490,
+      "tableXHeight": 1118,
+      "actualXHeight": 1118,
+      "useTypoMetrics": true,
+      "hhea": [
+        1984,
+        494,
+        0
+      ],
+      "typo": [
+        1984,
+        494,
+        0
+      ],
+      "win": [
+        2269,
+        660,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.46484375,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "inter",
+      "weight": 400,
+      "style": "italic",
+      "resource": "sha256:7ea9d2f1274cebee837f0c6eebb426c18fbb2333a6b6da4d02ec5cf47db7fb8e",
+      "unitsPerEm": 2048,
+      "capHeight": 1490,
+      "tableXHeight": 1118,
+      "actualXHeight": 1118,
+      "useTypoMetrics": true,
+      "hhea": [
+        1984,
+        494,
+        0
+      ],
+      "typo": [
+        1984,
+        494,
+        0
+      ],
+      "win": [
+        2269,
+        660,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.46484375,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "inter",
+      "weight": 500,
+      "style": "normal",
+      "resource": "sha256:f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f",
+      "unitsPerEm": 2048,
+      "capHeight": 1490,
+      "tableXHeight": 1118,
+      "actualXHeight": 1118,
+      "useTypoMetrics": true,
+      "hhea": [
+        1984,
+        494,
+        0
+      ],
+      "typo": [
+        1984,
+        494,
+        0
+      ],
+      "win": [
+        2269,
+        660,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.46484375,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "inter",
+      "weight": 500,
+      "style": "italic",
+      "resource": "sha256:ec7b5fad608d36d16f65939bd09e70b4bb81446fa7ee32b345d0c2e4fcd174b7",
+      "unitsPerEm": 2048,
+      "capHeight": 1490,
+      "tableXHeight": 1118,
+      "actualXHeight": 1118,
+      "useTypoMetrics": true,
+      "hhea": [
+        1984,
+        494,
+        0
+      ],
+      "typo": [
+        1984,
+        494,
+        0
+      ],
+      "win": [
+        2269,
+        660,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.46484375,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "inter",
+      "weight": 700,
+      "style": "italic",
+      "resource": "sha256:facd8f930c88e4bf79be48afe46671c9dd72f82cf5f4311acc84a48e616ea169",
+      "unitsPerEm": 2048,
+      "capHeight": 1490,
+      "tableXHeight": 1118,
+      "actualXHeight": 1118,
+      "useTypoMetrics": true,
+      "hhea": [
+        1984,
+        494,
+        0
+      ],
+      "typo": [
+        1984,
+        494,
+        0
+      ],
+      "win": [
+        2269,
+        660,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -0.46484375,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "josefin-sans",
+      "weight": 300,
+      "style": "normal",
+      "resource": "sha256:c42b4374e00bf478cae05db4024ca59cc6ed2c46eb5b42680dbefbaf27ebd770",
+      "unitsPerEm": 1000,
+      "capHeight": 702,
+      "tableXHeight": 378,
+      "actualXHeight": 391,
+      "useTypoMetrics": true,
+      "hhea": [
+        750,
+        250,
+        0
+      ],
+      "typo": [
+        750,
+        250,
+        0
+      ],
+      "win": [
+        1242,
+        324,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -3.344,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "josefin-sans",
+      "weight": 300,
+      "style": "italic",
+      "resource": "sha256:1f706d65e8e3baaa5c5def91b82053fb6ec59b42031be4dcdafa92638fc7c386",
+      "unitsPerEm": 1000,
+      "capHeight": 702,
+      "tableXHeight": 378,
+      "actualXHeight": 391,
+      "useTypoMetrics": true,
+      "hhea": [
+        750,
+        250,
+        0
+      ],
+      "typo": [
+        750,
+        250,
+        0
+      ],
+      "win": [
+        1242,
+        324,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -3.344,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "josefin-sans",
+      "weight": 400,
+      "style": "italic",
+      "resource": "sha256:c63f65e35ef4d0144fd09560526de5ab8b4cbfe930f810d0902ae3a87562e6a7",
+      "unitsPerEm": 1000,
+      "capHeight": 702,
+      "tableXHeight": 378,
+      "actualXHeight": 414,
+      "useTypoMetrics": true,
+      "hhea": [
+        750,
+        250,
+        0
+      ],
+      "typo": [
+        750,
+        250,
+        0
+      ],
+      "win": [
+        1242,
+        324,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -3.344,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "josefin-sans",
+      "weight": 500,
+      "style": "normal",
+      "resource": "sha256:5bea0a1c4f8083b261569b8f78c79ceaba9a1f31ebc4248ec99006f253e1bca6",
+      "unitsPerEm": 1000,
+      "capHeight": 702,
+      "tableXHeight": 378,
+      "actualXHeight": 419,
+      "useTypoMetrics": true,
+      "hhea": [
+        750,
+        250,
+        0
+      ],
+      "typo": [
+        750,
+        250,
+        0
+      ],
+      "win": [
+        1242,
+        324,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -3.344,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "josefin-sans",
+      "weight": 500,
+      "style": "italic",
+      "resource": "sha256:4978719c3f0fe5c62aace3e62f1d3e5aaaf0d707afc1e21f306af5f2f49e2349",
+      "unitsPerEm": 1000,
+      "capHeight": 702,
+      "tableXHeight": 378,
+      "actualXHeight": 419,
+      "useTypoMetrics": true,
+      "hhea": [
+        750,
+        250,
+        0
+      ],
+      "typo": [
+        750,
+        250,
+        0
+      ],
+      "win": [
+        1242,
+        324,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -3.344,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "josefin-sans",
+      "weight": 700,
+      "style": "italic",
+      "resource": "sha256:15d34e49da4b82c618fb3bb4224bc9a117d5e74a43eb36fc75261c4310868960",
+      "unitsPerEm": 1000,
+      "capHeight": 702,
+      "tableXHeight": 378,
+      "actualXHeight": 437,
+      "useTypoMetrics": true,
+      "hhea": [
+        750,
+        250,
+        0
+      ],
+      "typo": [
+        750,
+        250,
+        0
+      ],
+      "win": [
+        1242,
+        324,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": -3.344,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "literata",
+      "weight": 300,
+      "style": "normal",
+      "resource": "sha256:a0cb2efa939094f5d6230f5c4d378ba1b97ee55c62ffa3da1052e3b3013812ec",
+      "unitsPerEm": 1000,
+      "capHeight": 701,
+      "tableXHeight": 505,
+      "actualXHeight": 507,
+      "useTypoMetrics": true,
+      "hhea": [
+        1177,
+        308,
+        0
+      ],
+      "typo": [
+        1177,
+        308,
+        0
+      ],
+      "win": [
+        1177,
+        308,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "literata",
+      "weight": 300,
+      "style": "italic",
+      "resource": "sha256:28f3bc45bad17584aa382a4cec500d209a2001e7f54f3cc2c7281609ab82aeee",
+      "unitsPerEm": 1000,
+      "capHeight": 701,
+      "tableXHeight": 505,
+      "actualXHeight": 533,
+      "useTypoMetrics": true,
+      "hhea": [
+        1177,
+        308,
+        0
+      ],
+      "typo": [
+        1177,
+        308,
+        0
+      ],
+      "win": [
+        1177,
+        308,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "literata",
+      "weight": 400,
+      "style": "italic",
+      "resource": "sha256:1e98bfbbb4eb8177b9c21b3fd526e1118c4835d21ff870c0d1c25b1ef4409fba",
+      "unitsPerEm": 1000,
+      "capHeight": 701,
+      "tableXHeight": 507,
+      "actualXHeight": 535,
+      "useTypoMetrics": true,
+      "hhea": [
+        1177,
+        308,
+        0
+      ],
+      "typo": [
+        1177,
+        308,
+        0
+      ],
+      "win": [
+        1177,
+        308,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "literata",
+      "weight": 500,
+      "style": "normal",
+      "resource": "sha256:29f2713a2f91da895ccf921fcc22cd73ff32cd21cec85a31637eca2987b273b3",
+      "unitsPerEm": 1000,
+      "capHeight": 701,
+      "tableXHeight": 509,
+      "actualXHeight": 509,
+      "useTypoMetrics": true,
+      "hhea": [
+        1177,
+        308,
+        0
+      ],
+      "typo": [
+        1177,
+        308,
+        0
+      ],
+      "win": [
+        1177,
+        308,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "literata",
+      "weight": 500,
+      "style": "italic",
+      "resource": "sha256:cecd19a63bdb6252065f5c23db97e116d6b903f1bea7139a2588bea370e6a83d",
+      "unitsPerEm": 1000,
+      "capHeight": 701,
+      "tableXHeight": 509,
+      "actualXHeight": 537,
+      "useTypoMetrics": true,
+      "hhea": [
+        1177,
+        308,
+        0
+      ],
+      "typo": [
+        1177,
+        308,
+        0
+      ],
+      "win": [
+        1177,
+        308,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "literata",
+      "weight": 700,
+      "style": "italic",
+      "resource": "sha256:8a42dbed45f1855e2dcad9709173019013991c32aa71356e80a1e0ee9bb76763",
+      "unitsPerEm": 1000,
+      "capHeight": 701,
+      "tableXHeight": 512,
+      "actualXHeight": 541,
+      "useTypoMetrics": true,
+      "hhea": [
+        1177,
+        308,
+        0
+      ],
+      "typo": [
+        1177,
+        308,
+        0
+      ],
+      "win": [
+        1177,
+        308,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "source-code-pro",
+      "weight": 300,
+      "style": "normal",
+      "resource": "sha256:6ebc22adfc5769cf6a5a8f8b6ec7d5c0079ce40c61cb465c9accd92d801d9c08",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 480,
+      "actualXHeight": 480,
+      "useTypoMetrics": true,
+      "hhea": [
+        984,
+        273,
+        0
+      ],
+      "typo": [
+        984,
+        273,
+        0
+      ],
+      "win": [
+        1060,
+        454,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0.84,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "source-code-pro",
+      "weight": 300,
+      "style": "italic",
+      "resource": "sha256:c74ebf3bdec6728636125a14c95b87e4dad2d7747f2733198e8a3fd90db82239",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 480,
+      "actualXHeight": 480,
+      "useTypoMetrics": true,
+      "hhea": [
+        984,
+        273,
+        0
+      ],
+      "typo": [
+        984,
+        273,
+        0
+      ],
+      "win": [
+        1060,
+        454,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0.84,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "source-code-pro",
+      "weight": 400,
+      "style": "italic",
+      "resource": "sha256:62cfd505807fcb0647885704753f297cb20fef708fbc2b4627fb36667fe78c71",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 486,
+      "actualXHeight": 486,
+      "useTypoMetrics": true,
+      "hhea": [
+        984,
+        273,
+        0
+      ],
+      "typo": [
+        984,
+        273,
+        0
+      ],
+      "win": [
+        1060,
+        454,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0.84,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "source-code-pro",
+      "weight": 500,
+      "style": "normal",
+      "resource": "sha256:8966fa3fbe70f63675bbededb8389023c07258bc46a831fd6d146cb062a5811f",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 489,
+      "actualXHeight": 489,
+      "useTypoMetrics": true,
+      "hhea": [
+        984,
+        273,
+        0
+      ],
+      "typo": [
+        984,
+        273,
+        0
+      ],
+      "win": [
+        1060,
+        454,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0.84,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "source-code-pro",
+      "weight": 500,
+      "style": "italic",
+      "resource": "sha256:1bc13b86c5eebd6c8e00b07b9b96cb08d9c3ca381e7c4de28731e08e463a0773",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 489,
+      "actualXHeight": 489,
+      "useTypoMetrics": true,
+      "hhea": [
+        984,
+        273,
+        0
+      ],
+      "typo": [
+        984,
+        273,
+        0
+      ],
+      "win": [
+        1060,
+        454,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0.84,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "source-code-pro",
+      "weight": 700,
+      "style": "italic",
+      "resource": "sha256:18180587ce834101ff702f4077ab745a448f035ba2c79c143498d05890f563f1",
+      "unitsPerEm": 1000,
+      "capHeight": 660,
+      "tableXHeight": 496,
+      "actualXHeight": 496,
+      "useTypoMetrics": true,
+      "hhea": [
+        984,
+        273,
+        0
+      ],
+      "typo": [
+        984,
+        273,
+        0
+      ],
+      "win": [
+        1060,
+        454,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0.84,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "space-mono",
+      "weight": 400,
+      "style": "italic",
+      "resource": "sha256:a5fb49042e7305918585561ab5fbd587d708ce74b0f54b56751e2b1151922d19",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 496,
+      "actualXHeight": 524,
+      "useTypoMetrics": true,
+      "hhea": [
+        1120,
+        361,
+        0
+      ],
+      "typo": [
+        1120,
+        361,
+        0
+      ],
+      "win": [
+        1120,
+        361,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    },
+    {
+      "family": "space-mono",
+      "weight": 700,
+      "style": "italic",
+      "resource": "sha256:e84908e18ffcfab7d46490f4fd9781bc701cbd76aa3af4cb3e625858fd39ff3d",
+      "unitsPerEm": 1000,
+      "capHeight": 700,
+      "tableXHeight": 496,
+      "actualXHeight": 524,
+      "useTypoMetrics": true,
+      "hhea": [
+        1120,
+        361,
+        0
+      ],
+      "typo": [
+        1120,
+        361,
+        0
+      ],
+      "win": [
+        1120,
+        361,
+        0
+      ],
+      "hheaTypoBaselineDifferenceAtPhysical16": 0,
+      "hheaWinBaselineDifferenceAtPhysical16": 0,
+      "currentFlagWindowsCandidateDifferenceAtPhysical16": 0
+    }
+  ]
+}

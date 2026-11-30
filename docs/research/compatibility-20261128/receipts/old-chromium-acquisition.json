@@ -1,0 +1,27 @@
+{
+  "purpose": "Actual declared floor Chromium111 acquisition, beyond current-engine forced-fallback tests",
+  "metadata": "playwright-1.31.2-browsers.json",
+  "version": "111.0.5563.19",
+  "revision": "1048",
+  "attempts": [
+    {
+      "url": "https://playwright.azureedge.net/builds/chromium/1048/chromium-mac-arm64.zip",
+      "method": "HEAD",
+      "status": 400
+    },
+    {
+      "url": "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1048/chromium-mac-arm64.zip",
+      "method": "HEAD",
+      "status": 400
+    },
+    {
+      "url": "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1048/chromium-mac-arm64.zip",
+      "method": "GET Range bytes=0-1023",
+      "status": 400,
+      "body": "GatewayExceptionResponse"
+    }
+  ],
+  "binaryDownloaded": false,
+  "browserLaunched": false,
+  "conclusion": "No old-floor execution evidence; metadata succeeded, official archive acquisition failed through current gateway."
+}

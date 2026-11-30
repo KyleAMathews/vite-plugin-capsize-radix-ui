@@ -1,0 +1,25 @@
+{
+  "kind": "macOS read-only snapshot inspection; no Windows execution",
+  "manifestSha256": "121eb29518d6085e3537e7b0316c53ef0e858f307c7d7f10ec95cccc88480f43",
+  "sourceHead": "f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856",
+  "fileCount": 682,
+  "fontCount": 102,
+  "fileHashMismatches": [],
+  "caseFoldCollisions": [],
+  "windowsReservedOrTrailingNames": [],
+  "windowsAbsoluteOrParentNames": [],
+  "maxRelativePathChars": 94,
+  "dotFiles": [
+    ".npmrc"
+  ],
+  "remoteMetadata": {
+    "repository": "KyleAMathews/vite-plugin-capsize-radix-ui",
+    "visibility": "public",
+    "defaultBranch": "main"
+  },
+  "localRuntime": {
+    "node": "v24.19.0",
+    "pnpm": "11.1.0",
+    "lockfileVersion": "9.0"
+  }
+}

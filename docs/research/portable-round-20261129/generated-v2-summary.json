@@ -1,0 +1,113 @@
+{
+  "plans": 16,
+  "sourceFiles": 46,
+  "bundleSha256": "8e876506e6539cf418aa08d30e480221deadaa9cffda117503ee4b16d514cf7b",
+  "fonts": [
+    {
+      "id": "inter",
+      "family": "legacy-prepared-0-symmetric-block",
+      "file": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/prepared-font-binding-20261129/research-legacy-symmetric/assets/inter.woff2",
+      "resource": "sha256:4ee69647ac24a5b78caacda745a547a9fe4d6a3c0e440c670fb3cab71d99e4dd",
+      "source": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/prepared-font-binding-20261129/example/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+      "originalResource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    {
+      "id": "josefin-sans",
+      "family": "legacy-prepared-1-symmetric-block",
+      "file": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/prepared-font-binding-20261129/research-legacy-symmetric/assets/josefin-sans.woff2",
+      "resource": "sha256:45a4b79fa164c340eca71fa34020ce0142dd4a692b1f8e20d1bb030bf9b1c993",
+      "source": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/prepared-font-binding-20261129/example/node_modules/@fontsource/josefin-sans/files/josefin-sans-latin-400-normal.woff2",
+      "originalResource": "sha256:242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a"
+    },
+    {
+      "id": "source-serif-4",
+      "family": "legacy-prepared-2-symmetric-block",
+      "file": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/prepared-font-binding-20261129/research-legacy-symmetric/assets/source-serif-4.woff2",
+      "resource": "sha256:3bc18d7454dc46b02ea69f1f5bff09c8a7502203bcb45fc6d69c85f830021233",
+      "source": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/prepared-font-binding-20261129/example/node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2",
+      "originalResource": "sha256:02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95"
+    }
+  ],
+  "rewrites": [
+    {
+      "id": 0,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 1,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 2,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 3,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 4,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 5,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 6,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 7,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 8,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 9,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 10,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 11,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 12,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 13,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 14,
+      "trimmed": 159,
+      "untrimmed": 9
+    },
+    {
+      "id": 15,
+      "trimmed": 159,
+      "untrimmed": 9
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+// Native-framework experiment only: no typography engine CSS, font rewriter,
+// source edits or publication. Reads the retained Inter-metric baked artifacts.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{createRequire}=require('node:module')
+const repo='/Users/kyle.mathews/programs/typography-next',req=createRequire(repo+'/example/package.json'),rootReq=createRequire(repo+'/package.json')
+const React=req('react'),{renderToStaticMarkup}=req('react-dom/server'),R=req('@radix-ui/themes'),M=req('@mui/material'),pw=rootReq('playwright')
+const prior=path.resolve(__dirname,'../implementation-20261125/baked-normalization-uvx')
+const manifest=JSON.parse(fs.readFileSync(prior+'/manifest.json','utf8'))
+const digest=b=>crypto.createHash('sha256').update(b).digest('hex')
+const faces=[{id:'reference',alias:'NFReference',file:repo+'/prototype/dist/assets/inter-400-normal.woff2',scale:1}]
+for(const face of manifest.faces){
+ const file=path.join(prior,face.files.baked),bytes=fs.readFileSync(file)
+ if(digest(bytes)!==face.fileSHA256.baked)throw Error('Prior baked artifact identity changed: '+face.family)
+ faces.push({id:face.family,alias:'NFBaked_'+face.family.replaceAll('-','_'),file,scale:face.correction})
+}
+const h=React.createElement
+const marker=id=>h('span',{'data-baseline':id,style:{display:'inline',fontSize:0,lineHeight:0,fontSizeAdjust:'none',padding:0,margin:0}})
+const words=(id)=>[marker(id+'-first'),'Agypqj ÉÅ',h('br',{key:'break'}),marker(id+'-last'),'Agypqj ÉÅ']
+const data=id=>({'data-probe':id})
+function radix(face){return h(R.Theme,{'data-host':'radix','data-face':face.id,style:{'--default-font-family':face.alias,'--heading-font-family':face.alias,'--code-font-family':face.alias,fontSynthesis:'none'}},
+ h('div',{className:'rows'},
+  h(R.Text,{as:'p',size:'3',...data('body'),style:{whiteSpace:'pre',margin:0}},...words('body')),
+  h(R.Heading,{as:'h2',size:'6',weight:'regular',...data('heading'),style:{whiteSpace:'pre',margin:0}},...words('heading')),
+  ...['1','2','3','4'].map(size=>h(R.Button,{key:size,size,...data('button'+size),style:{width:200}},'Agypqj ÉÅ')),
+  h(R.TextField.Root,{size:'2',defaultValue:'Agypqj ÉÅ',...data('input'),style:{width:200}}))) }
+function mui(face){const theme=M.createTheme({typography:{fontFamily:face.alias}});return h(M.ThemeProvider,{theme},h('div',{'data-host':'mui','data-face':face.id,style:{fontFamily:face.alias,fontSynthesis:'none'}},
+ h('div',{className:'rows'},
+  h(M.Typography,{component:'p',variant:'body1',...data('body'),sx:{whiteSpace:'pre',m:0}},...words('body')),
+  h(M.Typography,{component:'h2',variant:'h4',...data('heading'),sx:{fontWeight:400,whiteSpace:'pre',m:0}},...words('heading')),
+  ...['small','medium','large'].map(size=>h(M.Button,{key:size,size,variant:'outlined',...data('button'+size),sx:{width:200}},'Agypqj ÉÅ')),
+  h(M.TextField,{size:'small',variant:'outlined',defaultValue:'Agypqj ÉÅ',...data('input'),sx:{width:200}})))) }
+const html=renderToStaticMarkup(h(React.Fragment,null,...faces.flatMap(face=>[radix(face),mui(face)])))
+const css=fs.readFileSync(req.resolve('@radix-ui/themes/styles.css'),'utf8')+`\nbody{margin:0}.rows{display:flex;flex-direction:column;align-items:flex-start;gap:16px;width:640px}[data-host]{width:640px;margin:0;padding:16px;border:0}`
+;(async()=>{
+ const results=[]
+ for(const engine of ['firefox','chromium','webkit']){
+  const browser=await pw[engine].launch({headless:true})
+  try{
+   const page=await browser.newPage({viewport:{width:1000,height:900},deviceScaleFactor:1})
+   await page.setContent('<!doctype html><style>'+css+'</style>'+html)
+   await page.evaluate(async faces=>{for(const face of faces)document.fonts.add(await new FontFace(face.alias,`url(data:font/${face.format};base64,${face.base64})`,{weight:'400',style:'normal'}).load());await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))},faces.map(face=>({...face,format:face.file.endsWith('.woff2')?'woff2':'ttf',base64:fs.readFileSync(face.file).toString('base64')})))
+   const rows=await page.evaluate(()=>[...document.querySelectorAll('[data-host]')].map(root=>{
+    const rootRect=root.getBoundingClientRect()
+    const probes=[...root.querySelectorAll('[data-probe]')].map(node=>{
+     const rect=node.getBoundingClientRect(),style=getComputedStyle(node),marks=[...node.querySelectorAll('[data-baseline]')].map(m=>m.getBoundingClientRect().top-rect.top)
+     const input=node.matches('input')?node:node.querySelector('input'),inputStyle=input&&getComputedStyle(input)
+     return {id:node.dataset.probe,height:rect.height,fontSize:style.fontSize,lineHeight:style.lineHeight,fontFamily:style.fontFamily,paddingTop:style.paddingTop,paddingBottom:style.paddingBottom,marks,input:input?{height:input.getBoundingClientRect().height,fontSize:inputStyle.fontSize,lineHeight:inputStyle.lineHeight,fontFamily:inputStyle.fontFamily}:null}
+    })
+    const before=probes.map(p=>p.height)
+    for(const marker of root.querySelectorAll('[data-baseline]'))marker.remove()
+    const sensorDelta=[...root.querySelectorAll('[data-probe]')].map((node,i)=>node.getBoundingClientRect().height-before[i])
+    return {host:root.dataset.host,face:root.dataset.face,height:rootRect.height,probes,sensorDelta}
+   }))
+   const ref=new Map(rows.filter(row=>row.face==='reference').map(row=>[row.host,row]))
+   for(const row of rows){
+    const expected=ref.get(row.host);const mismatches=[]
+    for(const probe of row.probes){
+     const r=expected.probes.find(p=>p.id===probe.id)
+     for(const key of ['height'])if(Math.abs(probe[key]-r[key])>.05)mismatches.push({id:probe.id,field:key,actual:probe[key],reference:r[key]})
+     for(const key of ['fontSize','lineHeight','paddingTop','paddingBottom'])if(probe[key]!==r[key])mismatches.push({id:probe.id,field:key,actual:probe[key],reference:r[key]})
+     probe.marks.forEach((v,i)=>{if(Math.abs(v-r.marks[i])>.05)mismatches.push({id:probe.id,field:'baseline'+i,actual:v,reference:r.marks[i]})})
+     if(probe.input&&r.input)for(const key of ['height','fontSize','lineHeight']){const a=probe.input[key],b=r.input[key];if(typeof a==='number'?Math.abs(a-b)>.05:a!==b)mismatches.push({id:probe.id,field:'input.'+key,actual:a,reference:b})}
+    }
+    results.push({engine,version:browser.version(),...row,mismatches})
+   }
+   await page.close()
+  }finally{await browser.close()}
+ }
+ const out={scope:'Native Radix and MUI use unmodified framework styles and familiar CSS sizes with retained baked Inter-metric fonts; static400 only, no engine CSS, no profile/paint/caret certification',os:process.platform,faces:faces.map(({file,...f})=>({...f,file,sha256:digest(fs.readFileSync(file))})),results}
+ fs.writeFileSync(path.join(__dirname,'native-baked-fonts.json'),JSON.stringify(out,null,2)+'\n')
+ console.log(JSON.stringify(results.map(row=>({engine:row.engine,host:row.host,face:row.face,probes:row.probes.length,mismatches:row.mismatches,sensorMax:Math.max(...row.sensorDelta.map(Math.abs))})),null,2))
+})().catch(error=>{console.error(error);process.exitCode=1})

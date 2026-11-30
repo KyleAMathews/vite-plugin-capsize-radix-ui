@@ -1,0 +1,31 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root='/Users/kyle.mathews/programs/typography-next',base=__dirname;
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const source=path.join(base,'src'); if(fs.existsSync(source))throw Error('Preserve existing snapshot');
+fs.cpSync(root+'/src',source,{recursive:true});
+const manifest={};function walk(dir){for(const ent of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,ent.name);if(ent.isDirectory())walk(f);else manifest[path.relative(base,f)]=sha(fs.readFileSync(f));}}walk(source);
+fs.writeFileSync(base+'/source-before.json',JSON.stringify(manifest,null,2)+'\n');
+const f=source+'/typography/font-normalization.ts';let code=fs.readFileSync(f,'utf8');
+const needle='  // Differences avoid intermediate ratio overflow and keep Inter exactly 1.';
+if(!code.includes(needle))throw Error('Source drift');
+code=code.replace(needle,'  // Scratch handoff only: exact asset outlines are already appearance-normalized.\n  if ((font as FontScaleAnchor & { __experimentAssetNormalized?: boolean }).__experimentAssetNormalized === true) return 1\n'+needle);
+fs.writeFileSync(f,code);
+const Module=require('node:module'),rq=Module.createRequire(root+'/package.json');
+const corpus='A desk by the window. A notebook with a few good questions. The conditions for good work are often simpler than we expect. We spend a lot of time thinking about what to make. Consistency gives us something to work with. Save changes. New project. Search all documents. Last updated November 22, 2026.';
+const fk=rq('fontkit');const prior=path.resolve(base,'../../../implementation-20261125/baked-normalization-uvx');
+const records=JSON.parse(fs.readFileSync(prior+'/manifest.json','utf8'));
+const scale=f=>Math.pow((1118/2048)/(f.xHeight/f.unitsPerEm),5/8)*Math.pow(((214949/238)/2048)/(f.appearance.meanGlyphWidth/f.unitsPerEm),3/8);
+const faces=[];
+for(const item of records.faces){
+ for(const kind of ['woff2','baked']){
+ const file=path.join(prior,item.files[kind]),bytes=fs.readFileSync(file);if(sha(bytes)!==item.fileSHA256[kind])throw Error('Resource drift');
+ const font=fk.create(bytes),x=font.layout('x').glyphs[0].bbox;
+ const anchor={family:(kind==='baked'?'Asset_':'CSS_')+item.family.replaceAll('-','_'),weight:400,style:'normal',synthesis:'none',resource:'sha256:'+sha(bytes),capHeight:font.capHeight,xHeight:x.maxY-x.minY,unitsPerEm:font.unitsPerEm,appearance:{metric:'latin-prose-ui-v1',meanGlyphWidth:[...corpus].filter(c=>/[A-Za-z0-9]/.test(c)).reduce((sum,c)=>{const b=font.layout(c).glyphs[0].bbox;return sum+b.maxX-b.minX},0)/238},...(kind==='baked'?{__experimentAssetNormalized:true}:{})};
+ faces.push({id:item.family,kind:kind==='baked'?'asset':'css',file,sha256:sha(bytes),sourceScale:item.correction,remeasuredScale:scale(anchor),anchor});
+ }
+}
+const codeFile=root+'/prototype/dist/assets/source-code-pro-400-normal.woff2',bytes=fs.readFileSync(codeFile),font=fk.create(bytes),x=font.layout('x').glyphs[0].bbox;
+const anchor={family:'CSS_source_code_pro',weight:400,style:'normal',synthesis:'none',resource:'sha256:'+sha(bytes),capHeight:font.capHeight,xHeight:x.maxY-x.minY,unitsPerEm:font.unitsPerEm,appearance:{metric:'latin-prose-ui-v1',meanGlyphWidth:[...corpus].filter(c=>/[A-Za-z0-9]/.test(c)).reduce((sum,c)=>{const b=font.layout(c).glyphs[0].bbox;return sum+b.maxX-b.minX},0)/238}};
+faces.push({id:'source-code-pro',kind:'css',file:codeFile,sha256:sha(bytes),sourceScale:scale(anchor),anchor});
+fs.writeFileSync(base+'/faces.json',JSON.stringify(faces,null,2)+'\n');
+console.log(JSON.stringify(faces.map(f=>({id:f.id,kind:f.kind,scale:f.sourceScale,remeasuredScale:f.remeasuredScale})),null,2));

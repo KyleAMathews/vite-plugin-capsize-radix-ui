@@ -1,0 +1,44 @@
+const fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
+const repo='/Users/kyle.mathews/programs/typography-next',rq=Module.createRequire(repo+'/package.json'),pw=rq('playwright'),fk=rq('fontkit');
+const {createTextStyle}=require('./load-engine.cjs')();
+const faces=JSON.parse(fs.readFileSync(__dirname+'/faces.json','utf8')).filter(f=>f.id!=='source-code-pro');
+const profiles={compact:{above:1.3,below:.3,bleed:2},regular:{above:1.5,below:.45,bleed:2},extended:{above:2.4,below:.7,bleed:2}};
+const plans=[];
+for(const face of faces)for(const size of [16,17.3])for(const leading of [1.1,1.45])for(const [profileName,profile] of Object.entries(profiles))for(const backend of ['native-trim','inter-metric-pseudos']){
+ if(backend==='inter-metric-pseudos'&&face.kind!=='asset')continue;
+ const cap=size*1490/2048,A=profile.above*cap+2,D=profile.below*cap+2,L=size*leading;
+ const declarations=Object.entries(createTextStyle({fontSize:size,lineHeight:leading,profile,font:face.anchor})).map(([p,v])=>p+':'+v).join(';');
+ // Frozen source prediction: every prepared face has Inter's hhea/typo metrics.
+ const B=(L+size*(1984-494)/2048)/2;
+ plans.push({id:plans.length,face:face.id,kind:face.kind,family:face.anchor.family,size,leading,profileName,profile,backend,A,D,L,n:3,expectedHeight:A+2*L+D,css:backend==='native-trim'?declarations:`font-size:${size}px;line-height:${L}px;padding:0`,pseudo:backend==='inter-metric-pseudos'?`.t::before{content:"";display:table;margin-bottom:${A-B}px}.t::after{content:"";display:table;margin-top:${D-(L-B)}px}`:''});
+}
+;(async()=>{
+const results=[];
+for(const engine of ['chromium','firefox','webkit','firefox-stock']){
+ const type=engine==='firefox-stock'?'firefox':engine;
+ const browser=await pw[type].launch(engine==='firefox-stock'?{channel:'moz-firefox',executablePath:'/Applications/Firefox.app/Contents/MacOS/firefox',headless:true}:{headless:true});
+ try{
+ const page=await browser.newPage({viewport:{width:900,height:600}});
+ await page.setContent('<!doctype html><style>body{margin:0}#host{position:absolute;left:40px;top:80px;display:flex;flex-direction:column;align-items:start}.t{margin:0;white-space:pre;width:max-content;font-weight:400;font-synthesis:none}.m{font-size:0;line-height:0;display:inline}</style><style id=dyn></style><div id=host></div>');
+ await page.evaluate(async fonts=>{for(const f of fonts)document.fonts.add(await new FontFace(f.family,`url(data:font/${f.format};base64,${f.data})`,{weight:'400',style:'normal'}).load());await document.fonts.ready},faces.map(f=>({family:f.anchor.family,format:f.file.endsWith('.woff2')?'woff2':'ttf',data:fs.readFileSync(f.file).toString('base64')})));
+ const support=await page.evaluate(()=>CSS.supports('text-box','trim-both ex alphabetic'));
+ for(const p of plans){
+ const observed=await page.evaluate(p=>{
+ document.getElementById('dyn').textContent=p.pseudo;
+ const el=document.createElement('p');el.className='t';el.style.cssText='font-family:'+p.family+';'+p.css;
+ for(let i=0;i<p.n;i++){const m=document.createElement('span');m.className='m';m.dataset.line=i;el.append(m,'Agypqj');if(i<p.n-1)el.append(document.createElement('br'))}
+ const host=document.getElementById('host');host.replaceChildren(el);
+ const rect=el.getBoundingClientRect(),marks=[...el.querySelectorAll('.m')],baselines=marks.map(m=>m.getBoundingClientRect().top-rect.top);
+ const probe=document.createElement('span');probe.style.cssText='position:absolute;display:block;top:0;left:0;width:1ex;height:0;font:inherit;line-height:0';el.append(probe);const ex=probe.getBoundingClientRect().width;probe.remove();
+ marks.forEach(m=>m.remove());const plain=el.getBoundingClientRect();const style=getComputedStyle(el);
+ return {height:rect.height,baselines,above:baselines[0],below:rect.height-baselines.at(-1),sensorHeightDelta:plain.height-rect.height,ex,fontSize:style.fontSize,lineHeight:style.lineHeight};
+ },p);
+ const A=Math.max(p.A,observed.ex),errors={above:observed.above-A,below:observed.below-p.D,height:observed.height-(A+(p.n-1)*p.L+p.D),advance:Math.max(...observed.baselines.slice(1).map((v,i)=>Math.abs(v-observed.baselines[i]-p.L)))};
+ results.push({...p,css:undefined,pseudo:undefined,engine,version:browser.version(),nativeTextBox:support,observed,errors,pass:Math.abs(errors.above)<=.05&&Math.abs(errors.below)<=.05&&Math.abs(errors.height)<=p.n*.05&&errors.advance<=.05&&Math.abs(observed.sensorHeightDelta)<=.02});
+ }
+ await page.close();
+ }finally{await browser.close()}
+ const rows=results.filter(r=>r.engine===engine);console.log(JSON.stringify({engine,cases:rows.length,pass:rows.filter(r=>r.pass).length,groups:Object.fromEntries([...new Set(rows.map(r=>r.kind+'/'+r.backend))].map(key=>{const rs=rows.filter(r=>r.kind+'/'+r.backend===key);return[key,{cases:rs.length,pass:rs.filter(r=>r.pass).length,maxEndpointError:Math.max(...rs.map(r=>Math.max(Math.abs(r.errors.above),Math.abs(r.errors.below))))}]}))}));
+ fs.writeFileSync(__dirname+'/leaf-results.json',JSON.stringify({scope:'Isolated scratch handoff; leaf contract reused; no production change or full browser certification',plans:plans.length,results},null,2)+'\n');
+}
+})().catch(e=>{console.error(e);process.exitCode=1});

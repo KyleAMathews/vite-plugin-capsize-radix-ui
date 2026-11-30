@@ -1,0 +1,81 @@
+{
+  "scope": "Private alternative: adjust integer UPM plus Inter layout metrics, preserving all glyph/advance/shaping/hint table bytes. Approximate appearance scale due to integer UPM; not an adopted backend or fidelity law.",
+  "faces": [
+    {
+      "family": "inter",
+      "source": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/inter-400-normal.woff2",
+      "sourceSha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "correction": 1,
+      "files": {
+        "woff2": "assets/inter.original.woff2",
+        "sfnt": "assets/inter.decoded.ttf",
+        "baked": "assets/inter.upm.ttf"
+      },
+      "fileSHA256": {
+        "woff2": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+        "sfnt": "7c7c718a62e315a83fb5b5b0b086028bae10fc153701cf0f0b168e5f5a0c28f9",
+        "baked": "a5fdc8b8ee300d6868d46fd6166fcd6835b6592981b3052ed7a364b3eea49318"
+      },
+      "originalU": 2048,
+      "destinationU": 2048,
+      "effectiveScale": 1.0,
+      "relativeScaleError": 0.0,
+      "unchangedGlyphAdvanceShapingHintTables": true,
+      "changedTables": [
+        "head"
+      ]
+    },
+    {
+      "family": "josefin-sans",
+      "source": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/josefin-sans-400-normal.woff2",
+      "sourceSha256": "242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+      "correction": 1.2302956800506293,
+      "files": {
+        "woff2": "assets/josefin-sans.original.woff2",
+        "sfnt": "assets/josefin-sans.decoded.ttf",
+        "baked": "assets/josefin-sans.upm.ttf"
+      },
+      "fileSHA256": {
+        "woff2": "242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+        "sfnt": "980cd9c089b2af273a7d4ad09a27f58cbc8bde569469a6812f251fead1734ed0",
+        "baked": "9f039f04232eb811beb5b09e385983e5ce9743132c7d9b38f573b504da794bba"
+      },
+      "originalU": 1000,
+      "destinationU": 813,
+      "effectiveScale": 1.2300123001230012,
+      "relativeScaleError": -0.0002303348148117168,
+      "unchangedGlyphAdvanceShapingHintTables": true,
+      "changedTables": [
+        "OS/2",
+        "head",
+        "hhea"
+      ]
+    },
+    {
+      "family": "source-serif-4",
+      "source": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/source-serif-4-400-normal.woff2",
+      "sourceSha256": "02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
+      "correction": 1.0299998749791521,
+      "files": {
+        "woff2": "assets/source-serif-4.original.woff2",
+        "sfnt": "assets/source-serif-4.decoded.ttf",
+        "baked": "assets/source-serif-4.upm.ttf"
+      },
+      "fileSHA256": {
+        "woff2": "02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
+        "sfnt": "38bfbf0084d0328fff23547a40124407af1d059829f49b16ce98bb7ed5f5f776",
+        "baked": "adb2d95a36e19f81f1f7f0369ef8bd2b66147cdd8678178c5e4488fe53810adf"
+      },
+      "originalU": 1000,
+      "destinationU": 971,
+      "effectiveScale": 1.0298661174047374,
+      "relativeScaleError": -0.00012986173849527383,
+      "unchangedGlyphAdvanceShapingHintTables": true,
+      "changedTables": [
+        "OS/2",
+        "head",
+        "hhea"
+      ]
+    }
+  ]
+}

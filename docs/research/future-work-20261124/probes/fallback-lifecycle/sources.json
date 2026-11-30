@@ -1,0 +1,113 @@
+[
+  {
+    "file": "css-font-loading.bs",
+    "url": "https://raw.githubusercontent.com/w3c/csswg-drafts/main/css-font-loading-3/Overview.bs",
+    "sha256": "46355fa860ebe495440b2b7ddac20716180cdf6a45e932d40113490ac48ea106",
+    "bytes": 59257,
+    "retrieved": "2026-11-24"
+  },
+  {
+    "file": "css-fonts-4.bs",
+    "url": "https://raw.githubusercontent.com/w3c/csswg-drafts/main/css-fonts-4/Overview.bs",
+    "sha256": "64995f5bcef11e05e859bba3a3888d1fb3ff17fb29d4f395d3df8758b6857893",
+    "bytes": 414701,
+    "retrieved": "2026-11-24"
+  },
+  {
+    "file": "fontaine-generate.ts",
+    "url": "https://raw.githubusercontent.com/unjs/fontaine/main/src/generate.ts",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "capsize-createFontStack.ts",
+    "url": "https://raw.githubusercontent.com/seek-oss/capsize/master/packages/core/src/createFontStack.ts",
+    "sha256": "78f72c4d27de82c588abc9bb9b143200bb8ee49f117fbf14f8981becadcf4fc3",
+    "bytes": 9059,
+    "retrieved": "2026-11-24"
+  },
+  {
+    "file": "webkit-FontFaceSet.cpp",
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/main/Source/WebCore/css/FontFaceSet.cpp",
+    "sha256": "e5e7f7e3c68d92421db007355214421b5e3aa7bf1966b397fd4ced4098a6320f",
+    "bytes": 10159,
+    "retrieved": "2026-11-24"
+  },
+  {
+    "file": "blink-font-face-set-document.cc",
+    "url": "https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/core/css/font_face_set_document.cc",
+    "sha256": "be4b612a4b0a1d24772be16bc03659c07cc62a604656e0ec10bd60c0f8eb7bd0",
+    "bytes": 10770,
+    "retrieved": "2026-11-24"
+  },
+  {
+    "file": "next-local-get-fallback.ts",
+    "url": "https://raw.githubusercontent.com/vercel/next.js/canary/packages/font/src/local/get-fallback-metrics-from-font-file.ts",
+    "sha256": "b995d3632c0cd7e2f5a2e1be673564a5020797390d2248a306d30296654436df",
+    "bytes": 3677,
+    "retrieved": "2026-11-24"
+  },
+  {
+    "file": "font-face-bcd.json",
+    "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/at-rules/font-face.json",
+    "sha256": "ef317bd9dbd1fb11adb80d9baf0f2778bc1feb91027fba05ba3fd3f45d277c89",
+    "bytes": 36097,
+    "retrieved": "2026-11-24"
+  },
+  {
+    "file": "font-loading-bcd.json",
+    "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/main/api/FontFaceSet.json",
+    "sha256": "ce094ed9a008be5e39e5b0cb596defe2081473cb8ef5fce0c0196791307ae151",
+    "bytes": 23890,
+    "retrieved": "2026-11-24"
+  },
+  {
+    "file": "font-size-adjust-bcd.json",
+    "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/properties/font-size-adjust.json",
+    "sha256": "4b0d09cc406af6dcfe02a33c1c9606342a9bf3ab560bd7c9b38685407809d77a",
+    "bytes": 4837,
+    "retrieved": "2026-11-24"
+  },
+  {
+    "file": "css-fonts-5.bs",
+    "url": "https://raw.githubusercontent.com/w3c/csswg-drafts/main/css-fonts-5/Overview.bs",
+    "sha256": "a3e3e1beccd6f391b2dcc75ee975f28bb89255154e290463f1f342f4ecccebad",
+    "bytes": 59508,
+    "retrieved": "2026-11-24"
+  },
+  {
+    "file": "fontaine-index.ts",
+    "url": "https://raw.githubusercontent.com/danielroe/fontaine/main/src/index.ts",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "fontaine-generate-fallback.ts",
+    "url": "https://raw.githubusercontent.com/danielroe/fontaine/main/src/generate-fallback.ts",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "fontaine-generateFontFace.ts",
+    "url": "https://raw.githubusercontent.com/danielroe/fontaine/main/src/generateFontFace.ts",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "fontaine-metrics.ts",
+    "url": "https://raw.githubusercontent.com/made-in-common/fontaine/main/packages/fontaine/src/metrics.ts",
+    "sha256": "e4ef25f35fb0928e3f3f4401b99099f92100797b62af97cb2d96594238e56720",
+    "bytes": 5581,
+    "retrieved": "2026-11-24"
+  },
+  {
+    "file": "fontaine-css.ts",
+    "url": "https://raw.githubusercontent.com/made-in-common/fontaine/main/packages/fontaine/src/css.ts",
+    "sha256": "a3d77fe8c421f78e02beed8d0d66880130001e850c11b0ee09aa9c20363f1d4e",
+    "bytes": 10311,
+    "retrieved": "2026-11-24"
+  },
+  {
+    "file": "fontaine-transform.ts",
+    "url": "https://raw.githubusercontent.com/made-in-common/fontaine/main/packages/fontaine/src/transform.ts",
+    "sha256": "daf7d69f9376afc76b6d0463a2668346d59cc7d09223d39713aa1249347f2851",
+    "bytes": 10740,
+    "retrieved": "2026-11-24"
+  }
+]

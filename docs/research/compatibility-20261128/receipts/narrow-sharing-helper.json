@@ -1,0 +1,18 @@
+{
+  "scope": "Parent standalone helper regression probe, not full rendering certification; no engine/runtime source edits",
+  "engine": "chromium",
+  "version": "151.0.7922.34",
+  "requestedReferenceSize": 18.5,
+  "observed": {
+    "baseline": {
+      "fontSize": "18.5px",
+      "invalidComputedReference": false,
+      "inheritedParentSize": "11px"
+    },
+    "candidate": {
+      "fontSize": "18.5px",
+      "invalidComputedReference": false,
+      "inheritedParentSize": "11px"
+    }
+  }
+}

@@ -1,0 +1,1616 @@
+{
+  "scope": "Independent recomputation of existing generated candidate first inset and adjacent reference spacing, first four inherited-leading scenes only; explicit-native-leading stays separate",
+  "receipts": [
+    {
+      "file": "generated-v2-chrome125-first.json",
+      "version": "125.0.6422.141",
+      "firstCount": 48,
+      "gapCount": 144,
+      "firstFailures": 0,
+      "gapFailures": 0
+    },
+    {
+      "file": "generated-v2-chrome132-first.json",
+      "version": "132.0.6834.159",
+      "firstCount": 48,
+      "gapCount": 144,
+      "firstFailures": 0,
+      "gapFailures": 0
+    },
+    {
+      "file": "generated-v2-firefox153-first.json",
+      "version": "153.0",
+      "firstCount": 48,
+      "gapCount": 144,
+      "firstFailures": 0,
+      "gapFailures": 0
+    }
+  ],
+  "rows": [
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 0,
+      "host": "semantic",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 0,
+      "host": "radix",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 0,
+      "host": "mui",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 1,
+      "host": "semantic",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 1,
+      "host": "radix",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 1,
+      "host": "mui",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 2,
+      "host": "semantic",
+      "firstError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 2,
+      "host": "radix",
+      "firstError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 2,
+      "host": "mui",
+      "firstError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 3,
+      "host": "semantic",
+      "firstError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 3,
+      "host": "radix",
+      "firstError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 3,
+      "host": "mui",
+      "firstError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 4,
+      "host": "semantic",
+      "firstError": -0.0062988281250007105,
+      "adjacentErrors": [
+        -0.006250000000001421,
+        -0.006250000000001421,
+        -0.006250000000001421
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 4,
+      "host": "radix",
+      "firstError": -0.0062988281250007105,
+      "adjacentErrors": [
+        -0.006250000000001421,
+        -0.006250000000001421,
+        -0.006250000000001421
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 4,
+      "host": "mui",
+      "firstError": -0.0062988281250007105,
+      "adjacentErrors": [
+        -0.006250000000001421,
+        -0.006250000000001421,
+        -0.006250000000001421
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 5,
+      "host": "semantic",
+      "firstError": -0.0062988281250007105,
+      "adjacentErrors": [
+        -0.006250000000001421,
+        -0.006250000000001421,
+        -0.006250000000001421
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 5,
+      "host": "radix",
+      "firstError": -0.0062988281250007105,
+      "adjacentErrors": [
+        -0.006250000000001421,
+        -0.006250000000001421,
+        -0.006250000000001421
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 5,
+      "host": "mui",
+      "firstError": -0.0062988281250007105,
+      "adjacentErrors": [
+        -0.006250000000001421,
+        -0.006250000000001421,
+        -0.006250000000001421
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 6,
+      "host": "semantic",
+      "firstError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.020312500000002842,
+        -0.020312500000002842,
+        -0.020312500000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 6,
+      "host": "radix",
+      "firstError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.020312500000002842,
+        -0.020312500000002842,
+        -0.020312500000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 6,
+      "host": "mui",
+      "firstError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.020312500000002842,
+        -0.020312500000002842,
+        -0.020312500000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 7,
+      "host": "semantic",
+      "firstError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 7,
+      "host": "radix",
+      "firstError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 7,
+      "host": "mui",
+      "firstError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 8,
+      "host": "semantic",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 8,
+      "host": "radix",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 8,
+      "host": "mui",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 9,
+      "host": "semantic",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 9,
+      "host": "radix",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 9,
+      "host": "mui",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 10,
+      "host": "semantic",
+      "firstError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 10,
+      "host": "radix",
+      "firstError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 10,
+      "host": "mui",
+      "firstError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 11,
+      "host": "semantic",
+      "firstError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 11,
+      "host": "radix",
+      "firstError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 11,
+      "host": "mui",
+      "firstError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 12,
+      "host": "semantic",
+      "firstError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 12,
+      "host": "radix",
+      "firstError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 12,
+      "host": "mui",
+      "firstError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 13,
+      "host": "semantic",
+      "firstError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 13,
+      "host": "radix",
+      "firstError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 13,
+      "host": "mui",
+      "firstError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 14,
+      "host": "semantic",
+      "firstError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.020312500000002842,
+        -0.020312500000002842,
+        -0.020312500000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 14,
+      "host": "radix",
+      "firstError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.020312500000002842,
+        -0.020312500000002842,
+        -0.020312500000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 14,
+      "host": "mui",
+      "firstError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.020312500000002842,
+        -0.020312500000002842,
+        -0.020312500000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 15,
+      "host": "semantic",
+      "firstError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 15,
+      "host": "radix",
+      "firstError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome125-first.json",
+      "plan": 15,
+      "host": "mui",
+      "firstError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.003124999999997158,
+        0.003124999999997158,
+        0.003124999999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 0,
+      "host": "semantic",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.01718749999999858,
+        0.01718749999999858,
+        0.01718749999999858
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 0,
+      "host": "radix",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.01718749999999858,
+        0.01718749999999858,
+        0.01718749999999858
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 0,
+      "host": "mui",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.01718749999999858,
+        0.01718749999999858,
+        0.01718749999999858
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 1,
+      "host": "semantic",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 1,
+      "host": "radix",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 1,
+      "host": "mui",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 2,
+      "host": "semantic",
+      "firstError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.004687500000002842,
+        -0.004687500000002842,
+        -0.004687500000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 2,
+      "host": "radix",
+      "firstError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.004687500000002842,
+        -0.004687500000002842,
+        -0.004687500000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 2,
+      "host": "mui",
+      "firstError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.004687500000002842,
+        -0.004687500000002842,
+        -0.004687500000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 3,
+      "host": "semantic",
+      "firstError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 3,
+      "host": "radix",
+      "firstError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 3,
+      "host": "mui",
+      "firstError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 4,
+      "host": "semantic",
+      "firstError": -0.0062988281250007105,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 4,
+      "host": "radix",
+      "firstError": -0.0062988281250007105,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 4,
+      "host": "mui",
+      "firstError": -0.0062988281250007105,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 5,
+      "host": "semantic",
+      "firstError": -0.0062988281250007105,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 5,
+      "host": "radix",
+      "firstError": -0.0062988281250007105,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 5,
+      "host": "mui",
+      "firstError": -0.0062988281250007105,
+      "adjacentErrors": [
+        0.001562499999998579,
+        0.001562499999998579,
+        0.001562499999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 6,
+      "host": "semantic",
+      "firstError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 6,
+      "host": "radix",
+      "firstError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 6,
+      "host": "mui",
+      "firstError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 7,
+      "host": "semantic",
+      "firstError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 7,
+      "host": "radix",
+      "firstError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 7,
+      "host": "mui",
+      "firstError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 8,
+      "host": "semantic",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.01718749999999858,
+        0.01718749999999858,
+        0.01718749999999858
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 8,
+      "host": "radix",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.01718749999999858,
+        0.01718749999999858,
+        0.01718749999999858
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 8,
+      "host": "mui",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.01718749999999858,
+        0.01718749999999858,
+        0.01718749999999858
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 9,
+      "host": "semantic",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 9,
+      "host": "radix",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 9,
+      "host": "mui",
+      "firstError": 0.0046874999999992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 10,
+      "host": "semantic",
+      "firstError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.004687500000002842,
+        -0.004687500000002842,
+        -0.004687500000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 10,
+      "host": "radix",
+      "firstError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.004687500000002842,
+        -0.004687500000002842,
+        -0.004687500000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 10,
+      "host": "mui",
+      "firstError": -0.006250000000001421,
+      "adjacentErrors": [
+        -0.004687500000002842,
+        -0.004687500000002842,
+        -0.004687500000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 11,
+      "host": "semantic",
+      "firstError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 11,
+      "host": "radix",
+      "firstError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 11,
+      "host": "mui",
+      "firstError": 0.001562499999998579,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 12,
+      "host": "semantic",
+      "firstError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 12,
+      "host": "radix",
+      "firstError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 12,
+      "host": "mui",
+      "firstError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 13,
+      "host": "semantic",
+      "firstError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 13,
+      "host": "radix",
+      "firstError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 13,
+      "host": "mui",
+      "firstError": 0.0015136718749992895,
+      "adjacentErrors": [
+        0.009374999999998579,
+        0.009374999999998579,
+        0.009374999999998579
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 14,
+      "host": "semantic",
+      "firstError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 14,
+      "host": "radix",
+      "firstError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 14,
+      "host": "mui",
+      "firstError": -0.009423828125001421,
+      "adjacentErrors": [
+        -0.012500000000002842,
+        -0.012500000000002842,
+        -0.012500000000002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 15,
+      "host": "semantic",
+      "firstError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 15,
+      "host": "radix",
+      "firstError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-chrome132-first.json",
+      "plan": 15,
+      "host": "mui",
+      "firstError": -0.001611328125001421,
+      "adjacentErrors": [
+        0.010937499999997158,
+        0.010937499999997158,
+        0.010937499999997158
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 0,
+      "host": "semantic",
+      "firstError": -0.0036437988281257105,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        -0.000009155273438921085,
+        -0.000009155273438921085
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 0,
+      "host": "radix",
+      "firstError": -0.0036437988281257105,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        -0.000009155273438921085,
+        -0.000009155273438921085
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 0,
+      "host": "mui",
+      "firstError": -0.0036437988281257105,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        -0.000009155273438921085,
+        -0.000009155273438921085
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 1,
+      "host": "semantic",
+      "firstError": 0.01301879882812429,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        0.0000061035156235789145,
+        0.0000061035156235789145
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 1,
+      "host": "radix",
+      "firstError": 0.01301879882812429,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        0.0000061035156235789145,
+        0.0000061035156235789145
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 1,
+      "host": "mui",
+      "firstError": 0.01301879882812429,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        0.0000061035156235789145,
+        0.0000061035156235789145
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 2,
+      "host": "semantic",
+      "firstError": -0.003640747070313921,
+      "adjacentErrors": [
+        -0.000003051757815342171,
+        -0.000003051757815342171,
+        0.000012207031247157829
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 2,
+      "host": "radix",
+      "firstError": -0.003640747070313921,
+      "adjacentErrors": [
+        -0.000003051757815342171,
+        -0.000003051757815342171,
+        0.000012207031247157829
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 2,
+      "host": "mui",
+      "firstError": -0.003640747070313921,
+      "adjacentErrors": [
+        -0.000003051757815342171,
+        -0.000003051757815342171,
+        0.000012207031247157829
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 3,
+      "host": "semantic",
+      "firstError": 0.013021850585936079,
+      "adjacentErrors": [
+        0.000012207031247157829,
+        -0.000003051757815342171,
+        -0.000003051757815342171
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 3,
+      "host": "radix",
+      "firstError": 0.013021850585936079,
+      "adjacentErrors": [
+        0.000012207031247157829,
+        -0.000003051757815342171,
+        -0.000003051757815342171
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 3,
+      "host": "mui",
+      "firstError": 0.013021850585936079,
+      "adjacentErrors": [
+        0.000012207031247157829,
+        -0.000003051757815342171,
+        -0.000003051757815342171
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 4,
+      "host": "semantic",
+      "firstError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 4,
+      "host": "radix",
+      "firstError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 4,
+      "host": "mui",
+      "firstError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 5,
+      "host": "semantic",
+      "firstError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 5,
+      "host": "radix",
+      "firstError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 5,
+      "host": "mui",
+      "firstError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 6,
+      "host": "semantic",
+      "firstError": 0.007757568359373579,
+      "adjacentErrors": [
+        0.008328247070309658,
+        0.008328247070309658,
+        0.008343505859372158
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 6,
+      "host": "radix",
+      "firstError": 0.007757568359373579,
+      "adjacentErrors": [
+        0.008328247070309658,
+        0.008328247070309658,
+        0.008343505859372158
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 6,
+      "host": "mui",
+      "firstError": 0.007757568359373579,
+      "adjacentErrors": [
+        0.008328247070309658,
+        0.008328247070309658,
+        0.008343505859372158
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 7,
+      "host": "semantic",
+      "firstError": -0.008905029296876421,
+      "adjacentErrors": [
+        -0.008334350585940342,
+        -0.008334350585940342,
+        -0.008349609375002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 7,
+      "host": "radix",
+      "firstError": -0.008905029296876421,
+      "adjacentErrors": [
+        -0.008334350585940342,
+        -0.008334350585940342,
+        -0.008349609375002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 7,
+      "host": "mui",
+      "firstError": -0.008905029296876421,
+      "adjacentErrors": [
+        -0.008334350585940342,
+        -0.008334350585940342,
+        -0.008349609375002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 8,
+      "host": "semantic",
+      "firstError": -0.0036437988281257105,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        -0.000009155273438921085,
+        -0.000009155273438921085
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 8,
+      "host": "radix",
+      "firstError": -0.0036437988281257105,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        -0.000009155273438921085,
+        -0.000009155273438921085
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 8,
+      "host": "mui",
+      "firstError": -0.0036437988281257105,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        -0.000009155273438921085,
+        -0.000009155273438921085
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 9,
+      "host": "semantic",
+      "firstError": 0.01301879882812429,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        0.0000061035156235789145,
+        0.0000061035156235789145
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 9,
+      "host": "radix",
+      "firstError": 0.01301879882812429,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        0.0000061035156235789145,
+        0.0000061035156235789145
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 9,
+      "host": "mui",
+      "firstError": 0.01301879882812429,
+      "adjacentErrors": [
+        0.0000061035156235789145,
+        0.0000061035156235789145,
+        0.0000061035156235789145
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 10,
+      "host": "semantic",
+      "firstError": -0.003640747070313921,
+      "adjacentErrors": [
+        -0.000003051757815342171,
+        -0.000003051757815342171,
+        0.000012207031247157829
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 10,
+      "host": "radix",
+      "firstError": -0.003640747070313921,
+      "adjacentErrors": [
+        -0.000003051757815342171,
+        -0.000003051757815342171,
+        0.000012207031247157829
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 10,
+      "host": "mui",
+      "firstError": -0.003640747070313921,
+      "adjacentErrors": [
+        -0.000003051757815342171,
+        -0.000003051757815342171,
+        0.000012207031247157829
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 11,
+      "host": "semantic",
+      "firstError": 0.013021850585936079,
+      "adjacentErrors": [
+        0.000012207031247157829,
+        -0.000003051757815342171,
+        -0.000003051757815342171
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 11,
+      "host": "radix",
+      "firstError": 0.013021850585936079,
+      "adjacentErrors": [
+        0.000012207031247157829,
+        -0.000003051757815342171,
+        -0.000003051757815342171
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 11,
+      "host": "mui",
+      "firstError": 0.013021850585936079,
+      "adjacentErrors": [
+        0.000012207031247157829,
+        -0.000003051757815342171,
+        -0.000003051757815342171
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 12,
+      "host": "semantic",
+      "firstError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 12,
+      "host": "radix",
+      "firstError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 12,
+      "host": "mui",
+      "firstError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 13,
+      "host": "semantic",
+      "firstError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 13,
+      "host": "radix",
+      "firstError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 13,
+      "host": "mui",
+      "firstError": 0.01193542480468679,
+      "adjacentErrors": [
+        -0.01667175292968892,
+        -0.01665649414062642,
+        -0.01667175292968892
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 14,
+      "host": "semantic",
+      "firstError": 0.007757568359373579,
+      "adjacentErrors": [
+        0.008328247070309658,
+        0.008328247070309658,
+        0.008343505859372158
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 14,
+      "host": "radix",
+      "firstError": 0.007757568359373579,
+      "adjacentErrors": [
+        0.008328247070309658,
+        0.008328247070309658,
+        0.008343505859372158
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 14,
+      "host": "mui",
+      "firstError": 0.007757568359373579,
+      "adjacentErrors": [
+        0.008328247070309658,
+        0.008328247070309658,
+        0.008343505859372158
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 15,
+      "host": "semantic",
+      "firstError": -0.008905029296876421,
+      "adjacentErrors": [
+        -0.008334350585940342,
+        -0.008334350585940342,
+        -0.008349609375002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 15,
+      "host": "radix",
+      "firstError": -0.008905029296876421,
+      "adjacentErrors": [
+        -0.008334350585940342,
+        -0.008334350585940342,
+        -0.008349609375002842
+      ]
+    },
+    {
+      "receipt": "generated-v2-firefox153-first.json",
+      "plan": 15,
+      "host": "mui",
+      "firstError": -0.008905029296876421,
+      "adjacentErrors": [
+        -0.008334350585940342,
+        -0.008334350585940342,
+        -0.008349609375002842
+      ]
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,30 @@
+// Strengthening the experiment's observations: glyph advances, rather than
+// padded boxes, must expose missing/double appearance corrections.
+const fs=require('node:fs'),Module=require('node:module');
+const repo='/Users/kyle.mathews/programs/typography-next',rq=Module.createRequire(repo+'/package.json'),pw=rq('playwright'),fk=rq('fontkit');
+const {createTextStyle}=require('./load-engine.cjs')();
+const faces=JSON.parse(fs.readFileSync(__dirname+'/faces.json','utf8')).filter(f=>f.id!=='source-code-pro');
+const directScale=f=>Math.pow((1118/2048)/(f.xHeight/f.unitsPerEm),5/8)*Math.pow(((214949/238)/2048)/(f.appearance.meanGlyphWidth/f.unitsPerEm),3/8);
+const plans=[];for(const original of faces.filter(f=>f.kind==='css'))for(const R of [16,17.3]){
+ const asset=faces.find(f=>f.kind==='asset'&&f.id===original.id);
+ for(const kind of ['css-original','asset-explicit','asset-remeasured','fault-skip-original','fault-double-asset']){
+ const face=kind==='css-original'||kind==='fault-skip-original'?original:asset;
+ const anchor={...face.anchor};if(kind==='asset-remeasured')delete anchor.__experimentAssetNormalized;if(kind==='fault-skip-original')anchor.__experimentAssetNormalized=true;
+ const style=createTextStyle({fontSize:R,lineHeight:1.45,profile:{above:1.3,below:.3,bleed:2},font:anchor});
+ if(kind==='fault-skip-original')style['font-size']=R+'px';
+ if(kind==='fault-double-asset')style['font-size']=R*directScale(original.anchor)+'px';
+ const font=fk.create(fs.readFileSync(face.file)),text='Agypqj',advance=font.layout(text).positions.reduce((s,p)=>s+p.xAdvance,0);
+ const predictedPhysical=R*directScale(face.anchor),expectedWidth=predictedPhysical*advance/font.unitsPerEm;
+ plans.push({family:face.id,kind,R,alias:face.anchor.family,text,css:Object.entries(style).map(([k,v])=>k+':'+v).join(';'),expectedPhysical:predictedPhysical,expectedWidth,rawAdvance:advance,unitsPerEm:font.unitsPerEm});
+ }
+}
+;(async()=>{const results=[];for(const engine of ['chromium','firefox','webkit','firefox-stock']){
+ const browser=await pw[engine==='firefox-stock'?'firefox':engine].launch(engine==='firefox-stock'?{channel:'moz-firefox',executablePath:'/Applications/Firefox.app/Contents/MacOS/firefox',headless:true}:{headless:true});
+ try{const page=await browser.newPage();await page.setContent('<!doctype html><style>body{margin:0}p{white-space:pre;width:max-content;font-weight:400;font-synthesis:none;font-kerning:normal;letter-spacing:0}</style><div id=host></div>');
+ await page.evaluate(async fonts=>{for(const f of fonts)document.fonts.add(await new FontFace(f.family,`url(data:font/${f.format};base64,${f.data})`,{weight:'400',style:'normal'}).load());await document.fonts.ready},faces.map(f=>({family:f.anchor.family,format:f.file.endsWith('.woff2')?'woff2':'ttf',data:fs.readFileSync(f.file).toString('base64')})));
+ for(const p of plans){const observed=await page.evaluate(p=>{const el=document.createElement('p');el.style.cssText='font-family:'+p.alias+';'+p.css;el.textContent=p.text;document.getElementById('host').replaceChildren(el);const range=document.createRange();range.selectNodeContents(el);const runWidth=range.getBoundingClientRect().width;const control=document.createElement('span');control.style.cssText='font-family:'+p.alias+';font-weight:400;font-style:normal;font-synthesis:none;font-kerning:normal;letter-spacing:0;font-size:'+p.expectedPhysical+'px';control.textContent=p.text;document.body.append(control);const rawRange=document.createRange();rawRange.selectNodeContents(control);const controlWidth=rawRange.getBoundingClientRect().width;control.remove();return {runWidth,controlWidth,fontSize:getComputedStyle(el).fontSize,fontFamily:getComputedStyle(el).fontFamily,loaded:document.fonts.check('400 '+p.R+'px '+p.alias)}},p);const error=observed.runWidth-p.expectedWidth;results.push({...p,css:undefined,engine,version:browser.version(),observed,error,controlError:observed.runWidth-observed.controlWidth,withinDirectControlScreen:Math.abs(observed.runWidth-observed.controlWidth)<=.025,withinAdvanceScreen:Math.abs(error)<=.025});}
+ await page.close();}finally{await browser.close()}
+ }
+ const summary=[];for(const engine of [...new Set(results.map(r=>r.engine))])for(const kind of [...new Set(results.map(r=>r.kind))]){const rs=results.filter(r=>r.engine===engine&&r.kind===kind);summary.push({engine,kind,cases:rs.length,withinAdvanceScreen:rs.filter(r=>r.withinAdvanceScreen).length,withinDirectControlScreen:rs.filter(r=>r.withinDirectControlScreen).length,maxDirectControlError:Math.max(...rs.map(r=>Math.abs(r.controlError))),maxAbsoluteWidthError:Math.max(...rs.map(r=>Math.abs(r.error)))});}
+ fs.writeFileSync(__dirname+'/scale-results.json',JSON.stringify({scope:'Exploratory glyph-advance/source-size probe, not a registered oracle; .025px screen from ordinary source-advance receiving, quantization limits remain explicit; Inter makes deliberate scale controls inert by construction, non-Inter controls must differ',summary,results},null,2)+'\n');console.log(JSON.stringify(summary,null,2));
+})().catch(e=>{console.error(e);process.exitCode=1});

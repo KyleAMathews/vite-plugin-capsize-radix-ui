@@ -1,0 +1,54 @@
+{
+  "observedAt": "2026-11-24",
+  "browser": "151.0.7922.34",
+  "platform": "darwin",
+  "code": {
+    "registered": {
+      "plain": "14.72px",
+      "nested": "14.72px",
+      "source-reduced": "12px",
+      "reduced": "11.04px",
+      "reduced-nested": "11.04px",
+      "inside-reduced": "11.04px",
+      "code-reduced": "11.04px",
+      "code-reduced-nested": "11.04px"
+    },
+    "registration-removed": {
+      "plain": "14.72px",
+      "nested": "14.72px",
+      "source-reduced": "12px",
+      "reduced": "11.04px",
+      "reduced-nested": "10.1568px",
+      "inside-reduced": "11.04px",
+      "code-reduced": "11.04px",
+      "code-reduced-nested": "11.04px"
+    },
+    "registration-removed-with-explicit-reduction-capture": {
+      "plain": "14.72px",
+      "nested": "14.72px",
+      "source-reduced": "12px",
+      "reduced": "11.04px",
+      "reduced-nested": "11.04px",
+      "inside-reduced": "11.04px",
+      "code-reduced": "11.04px",
+      "code-reduced-nested": "11.04px"
+    }
+  },
+  "scope": {
+    "native": {
+      "paddingTop": "20px",
+      "paddingBottom": "0px"
+    },
+    "naive-shared-theme-exclusion": {
+      "paddingTop": "0px",
+      "paddingBottom": "0px"
+    },
+    "unique-root-exclusion": {
+      "paddingTop": "20px",
+      "paddingBottom": "0px"
+    },
+    "reusable-theme-attributes-on-compounds": {
+      "paddingBottom": "30px"
+    }
+  }
+}

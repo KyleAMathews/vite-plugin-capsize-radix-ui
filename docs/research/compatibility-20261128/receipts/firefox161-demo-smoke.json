@@ -1,0 +1,544 @@
+{
+  "canonicalSourceUnmodified": true,
+  "scope": "Unchanged built demo capability/readiness; no layout or paint certification",
+  "browsers": [
+    {
+      "engine": "firefox-stock",
+      "version": "161.0",
+      "executable": "/Applications/Firefox.app/Contents/MacOS/firefox",
+      "os": "darwin",
+      "observed": {
+        "ready": true,
+        "settings": {
+          "preset": {
+            "id": "workday",
+            "title": "Workday",
+            "description": "A familiar place to start.",
+            "body": "Inter",
+            "heading": "Inter",
+            "color": "tomato"
+          },
+          "body": "Inter",
+          "heading": "Inter",
+          "size": 16,
+          "ratio": 2,
+          "leading": "normal",
+          "headingLeading": 1.1,
+          "profile": "regular",
+          "coverage": "basic-latin",
+          "customSamples": ""
+        },
+        "bodyTextStart": "Tf·\nType Foundry\nONE THEME, EVERYWHERE\nGeometry lab ↗\nLive preview\nTHE TYPOGRAPHY PLAYGROUND\nDifferent fonts. Same foundation.\n\nFind your voice. Keep your rhythm.\n\nAa\n\nInter sets the measure.\nYour fonts bring the character.\n\nWorkday\n/\nRadix Themes\nTest clipping\n○\nf\nfolio\nStudio workspace\nAK\nWorkspace\nJournal\nType specimen\nMONDAY, NOVEMBER 23\nGood morning, Alex.\n\nA little clarity for the week ahead.\n\nActive projects\n\n04\nTwo ready for review\n\nHours this week\n\n32.5\n↑ 12% from last week\n\nWork completed\n\n86%\nA good kind of momentum\nYour projects\nGood things, in progress.\nNew project\n\tProject\tClient\tStatus\tDue date\n\t\n\nA quieter internet\n\nWebsite & editorial system\n\n\t\nGC\nGood Company\t\nIn progress\tNov 24\n\t\n\nObjects of everyday\n\nBrand & digital experience\n\n\t\nFS\nForm Studio\t\nIn review\tNov 26\n\t\n\nRoom to grow\n\nProduct design & research\n\n\t\nGH\nGreenhouse\t\nIn progress\tNov 28\n\t\n\nNotes from the field\n\nPublishing platform\n\n\t\nFW\nFieldwork\t\nPlanning\tDec 02\n4 projects · built with care\nView all projects\nA week in the making\nWeekly\n8h\n4h\n0h\nMon\nTue\nWed\nThu\nFri\nSat\nSun\nFROM THE JOURNAL\nMake room for\nthe good work.\n\nOn finding focus, and a rhythm that feels like yours.\n\nRead the story\nMade for the work you care about.\nSão Paulo · Zürich · Everywhere\nTHE COMMON GROUND\n\nSame size. Same line height. A different voice.\n\n16\npx reference size\n19.36\npx line height\nregular\nexterior profile\nUNTOUCHED INTER\n\nOrdinary CSS at the same settings.\n\nA place for good work.\nAnd a little room to grow.\nA place for good work.\nAnd a little room to grow.\nMake it yours\nReset\n\nOne set of controls. Every corner of the app.\n\nStart with a theme\nWorkday\n\nA familiar place to start.\n\n01\nFont pairing\nBody & interface\nInter\nHeadings\nInter\n\nAll 39 families share the Inter size reference.\n\n02\nSize & rhythm\nFont size\n16px\nType scale\n2×\nLine height\nMatch Inter\n\n19.36px between lines at 16px. Spacing follows body size.\n\nBody line height\n1.21×\nHeading line height\nTheme default · 1.1×\n\nDefault: 1.1×. Match Inter uses a deterministic reference line height.\n\nHeading ratio\n1.1×\n03\nExterior room\nVertical profile\nRegular\n\nProtects ascenders and descenders. Font size and line height stay yours.\n\nCharacter coverage\nBasic Latin · no accents\n\nChoose the text the profile should protect. Coverage changes diagnostics; size and spacing stay the same.\n\nAdditional text samples\nÅgyp\n\nShaded box: reserved room · Dotted line: baseline\n\n04",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "support": {
+          "textBox": true,
+          "property": true
+        },
+        "headings": [
+          {
+            "text": "Good morning, Alex.",
+            "fontSize": "30.7833px",
+            "height": 49.40000915527344
+          },
+          {
+            "text": "04",
+            "fontSize": "32px",
+            "height": 49.40000915527344
+          },
+          {
+            "text": "32.5",
+            "fontSize": "32px",
+            "height": 49.40000915527344
+          }
+        ]
+      },
+      "helper": {
+        "publicEntry": "createTextStyle",
+        "options": {
+          "fontSize": 16,
+          "lineHeight": 1.45,
+          "profile": {
+            "above": 1.5,
+            "below": 0.45,
+            "bleed": 2
+          }
+        },
+        "expected": {
+          "above": 19.4609375,
+          "below": 7.23828125,
+          "lineHeight": 23.2
+        },
+        "actual": {
+          "above": 19.466659545898438,
+          "below": 7.2333221435546875,
+          "lineHeight": 23.20001220703125,
+          "height": 49.899993896484375
+        },
+        "error": {
+          "above": 0.0057220458984375,
+          "below": -0.0049591064453125,
+          "lineHeight": 0.000012207031250710543
+        }
+      },
+      "interactions": [
+        {
+          "integration": "radix",
+          "settings": {
+            "body": "Inter",
+            "heading": "Inter",
+            "profile": "regular",
+            "leading": 1.45
+          },
+          "tab": "workspace",
+          "result": {
+            "ready": true,
+            "rootHeight": 1244.183349609375,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 981,
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "radix",
+          "settings": {
+            "body": "Inter",
+            "heading": "Inter",
+            "profile": "regular",
+            "leading": 1.45
+          },
+          "tab": "journal",
+          "result": {
+            "ready": true,
+            "rootHeight": 1527.9000244140625,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 1841,
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "radix",
+          "settings": {
+            "body": "Inter",
+            "heading": "Inter",
+            "profile": "regular",
+            "leading": 1.45
+          },
+          "tab": "specimen",
+          "result": {
+            "ready": true,
+            "rootHeight": 2722.033447265625,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 2445,
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "radix",
+          "settings": {
+            "body": "Work Sans",
+            "heading": "Fraunces",
+            "profile": "compact",
+            "leading": 1.45
+          },
+          "tab": "workspace",
+          "result": {
+            "ready": true,
+            "rootHeight": 1216.5,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 981,
+            "fontSize": "16.8px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "radix",
+          "settings": {
+            "body": "Work Sans",
+            "heading": "Fraunces",
+            "profile": "compact",
+            "leading": 1.45
+          },
+          "tab": "journal",
+          "result": {
+            "ready": true,
+            "rootHeight": 1573.816650390625,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 1841,
+            "fontSize": "16.8px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "radix",
+          "settings": {
+            "body": "Work Sans",
+            "heading": "Fraunces",
+            "profile": "compact",
+            "leading": 1.45
+          },
+          "tab": "specimen",
+          "result": {
+            "ready": true,
+            "rootHeight": 2726.88330078125,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 2445,
+            "fontSize": "16.8px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "base-ui",
+          "settings": {
+            "body": "Inter",
+            "heading": "Inter",
+            "profile": "regular",
+            "leading": 1.45
+          },
+          "tab": "workspace",
+          "result": {
+            "ready": true,
+            "rootHeight": 1220.0333251953125,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 985,
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "base-ui",
+          "settings": {
+            "body": "Inter",
+            "heading": "Inter",
+            "profile": "regular",
+            "leading": 1.45
+          },
+          "tab": "journal",
+          "result": {
+            "ready": true,
+            "rootHeight": 1538.0999755859375,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 1841,
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "base-ui",
+          "settings": {
+            "body": "Inter",
+            "heading": "Inter",
+            "profile": "regular",
+            "leading": 1.45
+          },
+          "tab": "specimen",
+          "result": {
+            "ready": true,
+            "rootHeight": 2760.183349609375,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 2445,
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "base-ui",
+          "settings": {
+            "body": "Work Sans",
+            "heading": "Fraunces",
+            "profile": "compact",
+            "leading": 1.45
+          },
+          "tab": "workspace",
+          "result": {
+            "ready": true,
+            "rootHeight": 1191.3499755859375,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 985,
+            "fontSize": "16.8px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "base-ui",
+          "settings": {
+            "body": "Work Sans",
+            "heading": "Fraunces",
+            "profile": "compact",
+            "leading": 1.45
+          },
+          "tab": "journal",
+          "result": {
+            "ready": true,
+            "rootHeight": 1584.0167236328125,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 1841,
+            "fontSize": "16.8px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "base-ui",
+          "settings": {
+            "body": "Work Sans",
+            "heading": "Fraunces",
+            "profile": "compact",
+            "leading": 1.45
+          },
+          "tab": "specimen",
+          "result": {
+            "ready": true,
+            "rootHeight": 2766.75,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 2445,
+            "fontSize": "16.8px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "shadcn",
+          "settings": {
+            "body": "Inter",
+            "heading": "Inter",
+            "profile": "regular",
+            "leading": 1.45
+          },
+          "tab": "workspace",
+          "result": {
+            "ready": true,
+            "rootHeight": 1153.36669921875,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 981,
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "shadcn",
+          "settings": {
+            "body": "Inter",
+            "heading": "Inter",
+            "profile": "regular",
+            "leading": 1.45
+          },
+          "tab": "journal",
+          "result": {
+            "ready": true,
+            "rootHeight": 1534.9000244140625,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 1841,
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "shadcn",
+          "settings": {
+            "body": "Inter",
+            "heading": "Inter",
+            "profile": "regular",
+            "leading": 1.45
+          },
+          "tab": "specimen",
+          "result": {
+            "ready": true,
+            "rootHeight": 2821.38330078125,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 2445,
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "shadcn",
+          "settings": {
+            "body": "Work Sans",
+            "heading": "Fraunces",
+            "profile": "compact",
+            "leading": 1.45
+          },
+          "tab": "workspace",
+          "result": {
+            "ready": true,
+            "rootHeight": 1124.683349609375,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 981,
+            "fontSize": "16.8px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "shadcn",
+          "settings": {
+            "body": "Work Sans",
+            "heading": "Fraunces",
+            "profile": "compact",
+            "leading": 1.45
+          },
+          "tab": "journal",
+          "result": {
+            "ready": true,
+            "rootHeight": 1580.816650390625,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 1841,
+            "fontSize": "16.8px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "shadcn",
+          "settings": {
+            "body": "Work Sans",
+            "heading": "Fraunces",
+            "profile": "compact",
+            "leading": 1.45
+          },
+          "tab": "specimen",
+          "result": {
+            "ready": true,
+            "rootHeight": 2827.949951171875,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 2445,
+            "fontSize": "16.8px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "mui",
+          "settings": {
+            "body": "Inter",
+            "heading": "Inter",
+            "profile": "regular",
+            "leading": 1.45
+          },
+          "tab": "workspace",
+          "result": {
+            "ready": true,
+            "rootHeight": 1196.1500244140625,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 993,
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "mui",
+          "settings": {
+            "body": "Inter",
+            "heading": "Inter",
+            "profile": "regular",
+            "leading": 1.45
+          },
+          "tab": "journal",
+          "result": {
+            "ready": true,
+            "rootHeight": 1490.5,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 1841,
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "mui",
+          "settings": {
+            "body": "Inter",
+            "heading": "Inter",
+            "profile": "regular",
+            "leading": 1.45
+          },
+          "tab": "specimen",
+          "result": {
+            "ready": true,
+            "rootHeight": 2738.38330078125,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 2447,
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "mui",
+          "settings": {
+            "body": "Work Sans",
+            "heading": "Fraunces",
+            "profile": "compact",
+            "leading": 1.45
+          },
+          "tab": "workspace",
+          "result": {
+            "ready": true,
+            "rootHeight": 1167.5999755859375,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 993,
+            "fontSize": "16.8px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "mui",
+          "settings": {
+            "body": "Work Sans",
+            "heading": "Fraunces",
+            "profile": "compact",
+            "leading": 1.45
+          },
+          "tab": "journal",
+          "result": {
+            "ready": true,
+            "rootHeight": 1536.4166259765625,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 1841,
+            "fontSize": "16.8px",
+            "lineHeight": "23.2px"
+          }
+        },
+        {
+          "integration": "mui",
+          "settings": {
+            "body": "Work Sans",
+            "heading": "Fraunces",
+            "profile": "compact",
+            "leading": 1.45
+          },
+          "tab": "specimen",
+          "result": {
+            "ready": true,
+            "rootHeight": 2744.949951171875,
+            "rootWidth": 933,
+            "errorBanner": "",
+            "visibleText": 2447,
+            "fontSize": "16.8px",
+            "lineHeight": "23.2px"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

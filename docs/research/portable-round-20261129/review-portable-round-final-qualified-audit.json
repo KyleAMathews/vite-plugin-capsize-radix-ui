@@ -1,0 +1,113 @@
+{
+  "checks": 9219,
+  "failures": [],
+  "guardCount": 5088,
+  "holdouts": [
+    {
+      "file": "holdout-chrome125-first.json",
+      "version": "125.0.6422.141",
+      "guarded": false,
+      "candidate": 240,
+      "geometryFailures": 0,
+      "spacingFailures": 0,
+      "sensorFailures": 0
+    },
+    {
+      "file": "holdout-firefox153-first.json",
+      "version": "153.0",
+      "guarded": false,
+      "candidate": 240,
+      "geometryFailures": 0,
+      "spacingFailures": 0,
+      "sensorFailures": 0
+    },
+    {
+      "file": "holdout-chrome132-guarded.json",
+      "version": "132.0.6834.159",
+      "guarded": true,
+      "candidate": 240,
+      "geometryFailures": 0,
+      "spacingFailures": 0,
+      "sensorFailures": 0
+    },
+    {
+      "file": "holdout-webkit-guarded.json",
+      "version": "26.5",
+      "guarded": true,
+      "candidate": 240,
+      "geometryFailures": 0,
+      "spacingFailures": 0,
+      "sensorFailures": 0
+    }
+  ],
+  "generated": [
+    {
+      "file": "generated-v3-chrome125-guarded.json",
+      "version": "125.0.6422.141",
+      "guarded": true,
+      "counts": {
+        "blocks": 192,
+        "firstInset": 48,
+        "adjacent": 144,
+        "codeRelationship": 48
+      },
+      "failures": 0,
+      "maxRatioError": 0.0000029930055345239737
+    },
+    {
+      "file": "generated-v2-chrome132-first.json",
+      "version": "132.0.6834.159",
+      "guarded": false,
+      "counts": {
+        "blocks": 192,
+        "firstInset": 48,
+        "adjacent": 144,
+        "codeRelationship": 48
+      },
+      "failures": 0,
+      "maxRatioError": 0.0000029930055345239737
+    },
+    {
+      "file": "generated-v3-firefox153-guarded.json",
+      "version": "153.0",
+      "guarded": true,
+      "counts": {
+        "blocks": 192,
+        "firstInset": 48,
+        "adjacent": 144,
+        "codeRelationship": 48
+      },
+      "failures": 0,
+      "maxRatioError": 0.0000029930055345239737
+    }
+  ],
+  "totals": {
+    "blocks": 576,
+    "firstInset": 144,
+    "adjacent": 432,
+    "codeRelationship": 144
+  },
+  "metrics": {
+    "inter": {
+      "x": 1118,
+      "u": 2048,
+      "resource": "sha256:4ee69647ac24a5b78caacda745a547a9fe4d6a3c0e440c670fb3cab71d99e4dd"
+    },
+    "josefin-sans": {
+      "x": 414,
+      "u": 813,
+      "resource": "sha256:45a4b79fa164c340eca71fa34020ce0142dd4a692b1f8e20d1bb030bf9b1c993"
+    },
+    "source-serif-4": {
+      "x": 492,
+      "u": 971,
+      "resource": "sha256:3bc18d7454dc46b02ea69f1f5bff09c8a7502203bcb45fc6d69c85f830021233"
+    }
+  },
+  "sourceHashes": {
+    "guardedGenerator": "d90abf372db974d2a84c0a0503da9d08f024637f11157310e366b960b1bd0553",
+    "guardedInput": "2f0365c47eb6cfabb299325ca76839f3ecb94824d35a2b21790d5ca666dcc18f",
+    "holdoutInput": "079101e911d09366cb57ade4eb40d0efdb8398794c776fb6753e2925eabe8ed8",
+    "reviewer": "601d27f117b26329a6efad1c360a18b7ba3e686d30fabc3a6b5bdafd72f7bed3"
+  }
+}

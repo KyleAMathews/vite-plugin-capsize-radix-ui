@@ -1,0 +1,46 @@
+from pathlib import Path
+import json,hashlib,statistics,collections
+base=Path(__file__).resolve().parent
+read=lambda name:json.loads((base/name).read_text())
+scale=lambda f:((1118/2048)/(f['xHeight']/f['unitsPerEm']))**(5/8)*(((214949/238)/2048)/(f['appearance']['meanGlyphWidth']/f['unitsPerEm']))**(3/8)
+faces=read('parent/faces.json')
+leaves=read('parent/leaf-results.json')['results']
+leaf_summary=[]
+for engine in sorted({r['engine'] for r in leaves}):
+ for kind,backend in sorted({(r['kind'],r['backend']) for r in leaves}):
+  rows=[r for r in leaves if (r['engine'],r['kind'],r['backend'])==(engine,kind,backend)]
+  if rows:leaf_summary.append({'engine':engine,'version':rows[0]['version'],'kind':kind,'backend':backend,'count':len(rows),'passes':sum(r['pass'] for r in rows),'maxEndpointError':max(max(abs(r['errors']['above']),abs(r['errors']['below'])) for r in rows)})
+integ=read('parent/integration-results.json')
+code_checks=[];inter_witness=[]
+for r in integ['results']:
+ f=next(f for f in faces if f['id']==r['family'] and f['kind']==r['kind'])['anchor'];c=next(f for f in faces if f['id']=='source-code-pro')['anchor']
+ for host in r['observed']:
+  for p in host['probes']:
+   if p['code']:
+    body_x=float(p['fontSize'].removesuffix('px'))*f['xHeight']/f['unitsPerEm'];code_x=float(p['code']['fontSize'].removesuffix('px'))*c['xHeight']/c['unitsPerEm']
+    code_checks.append({'engine':r['engine'],'family':r['family'],'kind':r['kind'],'profile':r['profile'],'size':r['size'],'host':host['host'],'bodyXFromActualFaceAndComputedEm':body_x,'codeXFromActualFaceAndComputedEm':code_x,'ratio':code_x/body_x,'errorPx':code_x-.92*body_x,'wrongFivePercentWouldReject':abs(code_x*1.05-.92*body_x)>.025})
+   if r['engine']=='firefox-stock' and r['size']==17.3 and r['profile']=='compact' and host['host']=='mui' and p['id']=='large-inline':
+    inter_witness.append({'family':r['family'],'kind':r['kind'],'height':p['height'],'baselines':p['baselines'],'child':p['inline'][0]})
+clip=read('parent/clipping-results.json')['results']
+clip_checks=[]
+for r in clip:
+ f=next(f for f in faces if f['id']==r['face'] and f['kind']==r['kind'])['anchor']
+ # The capture used final engine code. This independently corrects the earlier
+ # outline-fit prediction's asset scale1 assumption to the remeasured score.
+ correction=scale(f) if r['kind']=='asset' else 1
+ outline={key:value*correction for key,value in r['outline'].items() if key in ('above','below')}
+ certified=r['outline']['known'] and outline['above']<=r['A']-2 and outline['below']<=r['D']-2
+ clip_checks.append({'engine':r['engine'],'face':r['face'],'kind':r['kind'],'profile':r['profileName'],'text':r['text'],'predictedOutlineAtFinalScale':outline,'certified':certified,'priorCertification':r['certified'],'lostPixels':r['lostPixels'],'geometryUnchanged':r['geometryUnchanged']})
+appearance={}
+for variant in ['appearance-review','upm-variant']:
+ x=read(variant+'/results.json');rows=[]
+ for family in sorted({r['family'] for r in x['rows']}):
+  rs=[r for r in x['rows'] if r['family']==family];ps=[r['pairs']['baked'] for r in rs]
+  rows.append({'family':family,'observations':len(rs),'widthDeltaRange':[min(p['dWidthCss'] for p in ps),max(p['dWidthCss'] for p in ps)],'inkRatioRange':[min(p['inkRatio'] for p in ps),max(p['inkRatio'] for p in ps)],'inkRatioMedian':statistics.median(p['inkRatio'] for p in ps),'identityResidualRows':sum(r['pairs']['identity']['changedPx']>0 for r in rs)})
+ appearance[variant]={'observations':len(x['rows']),'errors':x['errors'],'families':rows}
+source_before=read('parent/source-before.json')
+repo=Path('/Users/kyle.mathews/programs/typography-next')
+source_check={'snapshotFiles':len(source_before),'snapshotChanged':[p for p,sha in source_before.items() if hashlib.sha256((base/'parent'/p).read_bytes()).hexdigest()!=sha],'canonicalChanged':[p for p,sha in source_before.items() if hashlib.sha256((repo/p).read_bytes()).hexdigest()!=sha]}
+summary={'scope':'Bounded exploratory receiving, no registered oracle/production adoption; ideal advance and arbitrary integration ratio screens remain raw diagnostics','leaf':leaf_summary,'glyphScale':read('parent/scale-results.json')['summary'],'codeX':{'observations':len(code_checks),'byKind':dict(collections.Counter(c['kind'] for c in code_checks)),'maxComputedOutlineXError':max(abs(c['errorPx']) for c in code_checks),'allFivePercentCorruptionsVisible':all(c['wrongFivePercentWouldReject'] for c in code_checks),'limit':'Computed-em/outline relation, not direct raster x-height certification; original arbitrary ratio flags are not product failures'},'codeXObservations':code_checks,'mixedInlineInterWitness':inter_witness,'clipping':{'observations':len(clip_checks),'certified':sum(r['certified'] for r in clip_checks),'certifiedLosses':sum(r['certified'] and r['lostPixels']>0 for r in clip_checks),'changedCertifications':sum(r['certified']!=r['priorCertification'] for r in clip_checks),'allFramesUnchanged':all(r['geometryUnchanged'] for r in clip_checks),'classification':clip_checks},'appearance':appearance,'source':source_check}
+(base/'SUMMARY.json').write_text(json.dumps(summary,indent=2)+'\n')
+print(json.dumps({'codeX':summary['codeX'],'clipping':{k:v for k,v in summary['clipping'].items() if k!='classification'},'source':source_check},indent=2))

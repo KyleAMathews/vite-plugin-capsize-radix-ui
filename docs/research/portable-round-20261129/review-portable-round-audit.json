@@ -1,0 +1,294 @@
+{
+  "reviewDate": "2026-11-29",
+  "checks": 120,
+  "failures": [],
+  "leaf": [
+    {
+      "file": "chrome-second.json",
+      "browser": "158.0.8127.38",
+      "features": {
+        "textBox": true,
+        "round": true,
+        "appRegion": true
+      },
+      "candidateRows": 96,
+      "geometryFailures": 0,
+      "spacingFailures": 0,
+      "sensorFailures": 0
+    },
+    {
+      "file": "firefox153-second.json",
+      "browser": "153.0",
+      "features": {
+        "textBox": false,
+        "round": true,
+        "appRegion": false
+      },
+      "candidateRows": 96,
+      "geometryFailures": 0,
+      "spacingFailures": 0,
+      "sensorFailures": 0
+    },
+    {
+      "file": "webkit-second.json",
+      "browser": "26.5",
+      "features": {
+        "textBox": true,
+        "round": true,
+        "appRegion": false
+      },
+      "candidateRows": 96,
+      "geometryFailures": 0,
+      "spacingFailures": 0,
+      "sensorFailures": 0
+    },
+    {
+      "file": "chrome125-second.json",
+      "browser": "125.0.6422.141",
+      "features": {
+        "textBox": false,
+        "round": true,
+        "appRegion": true
+      },
+      "candidateRows": 96,
+      "geometryFailures": 48,
+      "spacingFailures": 48,
+      "sensorFailures": 0
+    },
+    {
+      "file": "chrome125-third.json",
+      "browser": "125.0.6422.141",
+      "features": {
+        "textBox": false,
+        "round": true,
+        "appRegion": true
+      },
+      "candidateRows": 96,
+      "geometryFailures": 0,
+      "spacingFailures": 0,
+      "sensorFailures": 0
+    },
+    {
+      "file": "chrome132-third.json",
+      "browser": "132.0.6834.159",
+      "features": {
+        "textBox": false,
+        "round": true,
+        "appRegion": true
+      },
+      "candidateRows": 96,
+      "geometryFailures": 0,
+      "spacingFailures": 0,
+      "sensorFailures": 0
+    }
+  ],
+  "generated": [
+    {
+      "file": "generated-v2-chrome125-first.json",
+      "version": "125.0.6422.141",
+      "status": "bounded-received",
+      "counts": {
+        "original/semantic/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 64,
+          "sensorFailures": 0
+        },
+        "original/semantic/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "original/radix/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 64,
+          "sensorFailures": 0
+        },
+        "original/radix/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "original/mui/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 64,
+          "sensorFailures": 0
+        },
+        "original/mui/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "candidate/semantic/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 0,
+          "sensorFailures": 0
+        },
+        "candidate/semantic/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "candidate/radix/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 0,
+          "sensorFailures": 0
+        },
+        "candidate/radix/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "candidate/mui/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 0,
+          "sensorFailures": 0
+        },
+        "candidate/mui/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 8,
+          "sensorFailures": 0
+        }
+      }
+    },
+    {
+      "file": "generated-v2-chrome132-first.json",
+      "version": "132.0.6834.159",
+      "status": "bounded-received",
+      "counts": {
+        "original/semantic/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 64,
+          "sensorFailures": 0
+        },
+        "original/semantic/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "original/radix/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 64,
+          "sensorFailures": 0
+        },
+        "original/radix/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "original/mui/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 64,
+          "sensorFailures": 0
+        },
+        "original/mui/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "candidate/semantic/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 0,
+          "sensorFailures": 0
+        },
+        "candidate/semantic/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "candidate/radix/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 0,
+          "sensorFailures": 0
+        },
+        "candidate/radix/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "candidate/mui/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 0,
+          "sensorFailures": 0
+        },
+        "candidate/mui/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 8,
+          "sensorFailures": 0
+        }
+      }
+    },
+    {
+      "file": "generated-v2-firefox153-first.json",
+      "version": "153.0",
+      "status": "bounded-received",
+      "counts": {
+        "original/semantic/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 64,
+          "sensorFailures": 0
+        },
+        "original/semantic/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "original/radix/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 64,
+          "sensorFailures": 0
+        },
+        "original/radix/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "original/mui/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 64,
+          "sensorFailures": 0
+        },
+        "original/mui/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "candidate/semantic/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 0,
+          "sensorFailures": 0
+        },
+        "candidate/semantic/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "candidate/radix/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 0,
+          "sensorFailures": 0
+        },
+        "candidate/radix/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 16,
+          "sensorFailures": 0
+        },
+        "candidate/mui/inherited-leading": {
+          "rows": 64,
+          "geometryFailures": 0,
+          "sensorFailures": 0
+        },
+        "candidate/mui/explicit-native-leading-diagnostic": {
+          "rows": 16,
+          "geometryFailures": 8,
+          "sensorFailures": 0
+        }
+      }
+    }
+  ],
+  "generatorReplaySha256": "3673bcfc0dd03c2bf97c5fc5788447b5f3e1a9db835d51dadd83c3570ebddab7",
+  "files": {
+    "input": "13af92e3414b79076891cd4962a4b28f0ecad9c6ca6153a00e305c143a9c2ade",
+    "generatedInput": "3673bcfc0dd03c2bf97c5fc5788447b5f3e1a9db835d51dadd83c3570ebddab7",
+    "reviewAudit": "af20a8b88e89f9c683cd87380d049d7e07fa9d502888341ba2de8e8545e061f8"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "browser-support.mjs": "e08901ee6a3421bb31dc71cef3b56099535f5fab6da98a734b6490aad8361ffb",
+  "src/typography/typography.ts": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+  "src/typography/font-normalization.ts": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+  "src/typography/font-source-build.ts": "220472d847c4f520ca305d6fe0812edcb93d71e7fe9ff3078083c1a5da8c0d14",
+  "src/typography/native-inputs.ts": "e629f3b37aa839eb2e2be5b84fd27ba87e2a4faac1a6194268619b67e8c03714",
+  "src/typography/native-input-source.ts": "5d8f4315a52632aaba0fa3aef0f96bfe21257aa6f27339bb7706ba9cfd338d62",
+  "src/typography/code-roles.ts": "c22505a8d9dbdd1ff190d11aab0ee3fa421bab7ebde4115e6926835d421ae5b8",
+  "oracles/font-source-build.oracle.test.ts": "caf471ab96250976aa00a4c547bd827b8ddf6ab57e1a6e34935f6b010a939a6e"
+}

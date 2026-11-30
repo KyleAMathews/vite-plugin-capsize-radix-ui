@@ -1,0 +1,922 @@
+{
+  "observedAt": "2026-11-24",
+  "browser": "151.0.7922.34",
+  "muiVersion": "9.5.0",
+  "platform": "darwin",
+  "cases": {
+    "scoped-reference": {
+      "configuration": {
+        "themeOptions": {},
+        "styledEngineEnableCssLayer": false
+      },
+      "emittedLayers": [],
+      "values": {
+        "outside-ua": {
+          "marginEnd": "16px",
+          "paddingStart": "0px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "outside-authored": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-outside": {
+          "marginEnd": "19px",
+          "paddingStart": "0px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-prose": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-zero": {
+          "marginEnd": "2px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-five": {
+          "marginEnd": "7px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "inside-authored": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-default": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-explicit-zero": {
+          "marginEnd": "2px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": "0px"
+        },
+        "mui-explicit-five": {
+          "marginEnd": "7px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": "5px"
+        },
+        "mui-caller-active": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-strong": {
+          "marginEnd": "19px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-native-heading": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "20px",
+          "explicitMargin": ""
+        },
+        "mui-native-physical-size": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "23px",
+          "explicitMargin": ""
+        },
+        "marked-paragraph": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "b-plain": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "b-local": {
+          "marginEnd": "9px",
+          "paddingStart": "14px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "reentrant-plain": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "reentrant-local": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      }
+    },
+    "modular-true-theme-option": {
+      "configuration": {
+        "themeOptions": {
+          "modularCssLayers": true
+        },
+        "styledEngineEnableCssLayer": false
+      },
+      "emittedLayers": [
+        "mui.global,mui.components,mui.theme,mui.custom,mui.sx",
+        "components",
+        "theme",
+        "sx"
+      ],
+      "values": {
+        "outside-ua": {
+          "marginEnd": "16px",
+          "paddingStart": "0px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "outside-authored": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-outside": {
+          "marginEnd": "19px",
+          "paddingStart": "0px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-prose": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-zero": {
+          "marginEnd": "2px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-five": {
+          "marginEnd": "7px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "inside-authored": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-default": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-explicit-zero": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-explicit-five": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-active": {
+          "marginEnd": "19px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-strong": {
+          "marginEnd": "19px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-native-heading": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "20px",
+          "explicitMargin": ""
+        },
+        "mui-native-physical-size": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "23px",
+          "explicitMargin": ""
+        },
+        "marked-paragraph": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "b-plain": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "b-local": {
+          "marginEnd": "9px",
+          "paddingStart": "14px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "reentrant-plain": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "reentrant-local": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      }
+    },
+    "modular-explicit-order-theme-option": {
+      "configuration": {
+        "themeOptions": {
+          "modularCssLayers": "@layer hostBase,global,components,theme,custom,sx,receivers;"
+        },
+        "styledEngineEnableCssLayer": false
+      },
+      "emittedLayers": [
+        "hostBase,global,components,theme,custom,sx,receivers",
+        "components",
+        "theme",
+        "sx"
+      ],
+      "values": {
+        "outside-ua": {
+          "marginEnd": "16px",
+          "paddingStart": "0px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "outside-authored": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-outside": {
+          "marginEnd": "19px",
+          "paddingStart": "0px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-prose": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-zero": {
+          "marginEnd": "2px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-five": {
+          "marginEnd": "7px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "inside-authored": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-default": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-explicit-zero": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-explicit-five": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-active": {
+          "marginEnd": "19px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-strong": {
+          "marginEnd": "19px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-native-heading": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "20px",
+          "explicitMargin": ""
+        },
+        "mui-native-physical-size": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "23px",
+          "explicitMargin": ""
+        },
+        "marked-paragraph": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "b-plain": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "b-local": {
+          "marginEnd": "9px",
+          "paddingStart": "14px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "reentrant-plain": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "reentrant-local": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      }
+    },
+    "styled-engine-enable-css-layer": {
+      "configuration": {
+        "themeOptions": {},
+        "styledEngineEnableCssLayer": true
+      },
+      "emittedLayers": [
+        "mui"
+      ],
+      "values": {
+        "outside-ua": {
+          "marginEnd": "16px",
+          "paddingStart": "0px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "outside-authored": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-outside": {
+          "marginEnd": "19px",
+          "paddingStart": "0px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-prose": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-zero": {
+          "marginEnd": "2px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-five": {
+          "marginEnd": "7px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "inside-authored": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-default": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-explicit-zero": {
+          "marginEnd": "2px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": "0px"
+        },
+        "mui-explicit-five": {
+          "marginEnd": "7px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": "5px"
+        },
+        "mui-caller-active": {
+          "marginEnd": "19px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-strong": {
+          "marginEnd": "19px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-native-heading": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "20px",
+          "explicitMargin": ""
+        },
+        "mui-native-physical-size": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "23px",
+          "explicitMargin": ""
+        },
+        "marked-paragraph": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "b-plain": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "b-local": {
+          "marginEnd": "9px",
+          "paddingStart": "14px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "reentrant-plain": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "reentrant-local": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      }
+    },
+    "styled-engine-and-modular": {
+      "configuration": {
+        "themeOptions": {
+          "modularCssLayers": true
+        },
+        "styledEngineEnableCssLayer": true
+      },
+      "emittedLayers": [
+        "mui.global,mui.components,mui.theme,mui.custom,mui.sx",
+        "mui",
+        "components",
+        "theme",
+        "sx"
+      ],
+      "values": {
+        "outside-ua": {
+          "marginEnd": "16px",
+          "paddingStart": "0px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "outside-authored": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-outside": {
+          "marginEnd": "19px",
+          "paddingStart": "0px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-prose": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-zero": {
+          "marginEnd": "2px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-five": {
+          "marginEnd": "7px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "inside-authored": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-default": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-explicit-zero": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-explicit-five": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-active": {
+          "marginEnd": "19px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-strong": {
+          "marginEnd": "19px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-native-heading": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "20px",
+          "explicitMargin": ""
+        },
+        "mui-native-physical-size": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "23px",
+          "explicitMargin": ""
+        },
+        "marked-paragraph": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "b-plain": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "b-local": {
+          "marginEnd": "9px",
+          "paddingStart": "14px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "reentrant-plain": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "reentrant-local": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      }
+    },
+    "hybrid-semantic-layer-native-direct-bridge": {
+      "configuration": {
+        "themeOptions": {},
+        "styledEngineEnableCssLayer": false
+      },
+      "emittedLayers": [],
+      "values": {
+        "outside-ua": {
+          "marginEnd": "16px",
+          "paddingStart": "0px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "outside-authored": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-outside": {
+          "marginEnd": "19px",
+          "paddingStart": "0px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-prose": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-zero": {
+          "marginEnd": "2px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "a-five": {
+          "marginEnd": "7px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "inside-authored": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-default": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-explicit-zero": {
+          "marginEnd": "2px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": "0px"
+        },
+        "mui-explicit-five": {
+          "marginEnd": "7px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": "5px"
+        },
+        "mui-caller-active": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-caller-strong": {
+          "marginEnd": "19px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "mui-native-heading": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "20px",
+          "explicitMargin": ""
+        },
+        "mui-native-physical-size": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "23px",
+          "explicitMargin": ""
+        },
+        "marked-paragraph": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "b-plain": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "b-local": {
+          "marginEnd": "9px",
+          "paddingStart": "14px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "reentrant-plain": {
+          "marginEnd": "17px",
+          "paddingStart": "7px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "reentrant-local": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      }
+    }
+  },
+  "differences": {
+    "scoped-reference": {},
+    "modular-true-theme-option": {
+      "mui-explicit-zero": {
+        "reference": {
+          "marginEnd": "2px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": "0px"
+        },
+        "actual": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      },
+      "mui-explicit-five": {
+        "reference": {
+          "marginEnd": "7px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": "5px"
+        },
+        "actual": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      },
+      "mui-caller-active": {
+        "reference": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "actual": {
+          "marginEnd": "19px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      }
+    },
+    "modular-explicit-order-theme-option": {
+      "mui-explicit-zero": {
+        "reference": {
+          "marginEnd": "2px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": "0px"
+        },
+        "actual": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      },
+      "mui-explicit-five": {
+        "reference": {
+          "marginEnd": "7px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": "5px"
+        },
+        "actual": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      },
+      "mui-caller-active": {
+        "reference": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "actual": {
+          "marginEnd": "19px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      }
+    },
+    "styled-engine-enable-css-layer": {
+      "mui-caller-active": {
+        "reference": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "actual": {
+          "marginEnd": "19px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      }
+    },
+    "styled-engine-and-modular": {
+      "mui-explicit-zero": {
+        "reference": {
+          "marginEnd": "2px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": "0px"
+        },
+        "actual": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      },
+      "mui-explicit-five": {
+        "reference": {
+          "marginEnd": "7px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": "5px"
+        },
+        "actual": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      },
+      "mui-caller-active": {
+        "reference": {
+          "marginEnd": "22px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        },
+        "actual": {
+          "marginEnd": "19px",
+          "paddingStart": "30px",
+          "fontSize": "16px",
+          "explicitMargin": ""
+        }
+      }
+    },
+    "hybrid-semantic-layer-native-direct-bridge": {}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "125": {
+    "archive": "/private/tmp/typography-browser-125/chrome-mac-arm64.zip",
+    "sha256": "59a5d61953445476dd220eb063a76daa1e43035e5e617cf44df90854bb5219af",
+    "officialUrl": "https://storage.googleapis.com/chrome-for-testing-public/125.0.6422.141/mac-arm64/chrome-mac-arm64.zip"
+  },
+  "132": {
+    "archive": "/private/tmp/typography-browser-132/chrome-mac-arm64.zip",
+    "sha256": "20752bdff625462110a965ee999fb56b1daaf64ab6b34a38b9c7179f3dcf371b",
+    "officialUrl": "https://storage.googleapis.com/chrome-for-testing-public/132.0.6834.159/mac-arm64/chrome-mac-arm64.zip"
+  }
+}

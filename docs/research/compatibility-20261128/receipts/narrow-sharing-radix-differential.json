@@ -1,0 +1,55 @@
+{
+  "adapter": "radix",
+  "a": "research/baseline-src",
+  "b": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/compatibility-20261128/parent-core-intern/src",
+  "cssBytes": {
+    "a": 1039374,
+    "b": 440889
+  },
+  "os": "darwin 25.6.0",
+  "widths": [
+    375,
+    600,
+    700,
+    800,
+    1000,
+    1100,
+    1300,
+    1700
+  ],
+  "engines": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "elements": 408,
+      "comparisons": 94656,
+      "mismatches": 0,
+      "byKind": {},
+      "maxRelative": 0,
+      "rectMismatches": 0,
+      "samples": [],
+      "fontsLoaded": 17
+    },
+    "firefox": {
+      "version": "153.0",
+      "elements": 408,
+      "comparisons": 94656,
+      "mismatches": 0,
+      "byKind": {},
+      "maxRelative": 0,
+      "rectMismatches": 0,
+      "samples": [],
+      "fontsLoaded": 17
+    },
+    "webkit": {
+      "version": "26.5",
+      "elements": 408,
+      "comparisons": 94656,
+      "mismatches": 0,
+      "byKind": {},
+      "maxRelative": 0,
+      "rectMismatches": 0,
+      "samples": [],
+      "fontsLoaded": 17
+    }
+  }
+}

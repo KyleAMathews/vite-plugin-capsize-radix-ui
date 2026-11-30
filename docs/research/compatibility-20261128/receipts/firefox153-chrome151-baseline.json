@@ -1,0 +1,150 @@
+{
+  "canonicalSourceUnmodified": true,
+  "scope": "Unchanged built demo capability/readiness; no layout or paint certification",
+  "browsers": [
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "executable": "/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox",
+      "os": "darwin",
+      "observed": {
+        "ready": false,
+        "settings": {
+          "preset": {
+            "id": "workday",
+            "title": "Workday",
+            "description": "A familiar place to start.",
+            "body": "Inter",
+            "heading": "Inter",
+            "color": "tomato"
+          },
+          "body": "Inter",
+          "heading": "Inter",
+          "size": 16,
+          "ratio": 2,
+          "leading": "normal",
+          "headingLeading": 1.1,
+          "profile": "regular",
+          "coverage": "basic-latin",
+          "customSamples": ""
+        },
+        "bodyTextStart": "Tf·\nType Foundry\nONE THEME, EVERYWHERE\nGeometry lab ↗\nPreview unavailable\nTHE TYPOGRAPHY PLAYGROUND\nDifferent fonts. Same foundation.\n\nFind your voice. Keep your rhythm.\n\nAa\n\nInter sets the measure.\nYour fonts bring the character.\n\nWorkday\n/\nRadix Themes\nTest clipping\n○\nError: This browser needs text-box trimming to show the normalized preview.\nTHE COMMON GROUND\n\nSame size. Same line height. A different voice.\n\n16\npx reference size\n0\npx line height\nregular\nexterior profile\nMake it yours\nReset\n\nOne set of controls. Every corner of the app.\n\nStart with a theme\nWorkday\n\nA familiar place to start.\n\n01\nFont pairing\nBody & interface\nInter\nHeadings\nInter\n\nAll 39 families share the Inter size reference.\n\n02\nSize & rhythm\nFont size\n16px\nType scale\n2×\nLine height\nMatch Inter\n\nWaiting for the compiled theme.\n\nBody line height\n—\nHeading line height\nTheme default · 1.1×\n\nDefault: 1.1×. Match Inter uses a deterministic reference line height.\n\nHeading ratio\n1.1×\n03\nExterior room\nVertical profile\nRegular\n\nProtects ascenders and descenders. Font size and line height stay yours.\n\nCharacter coverage\nBasic Latin · no accents\n\nChoose the text the profile should protect. Coverage changes diagnostics; size and spacing stay the same.\n\nAdditional text samples\nÅgyp\n\nShaded box: reserved room · Dotted line: baseline\n\n04\nParagraphs & responsive layout\nSeparate paragraphs with\nSpace between paragraphs\n\nIndents apply only to continuing paragraphs. Headings and other blocks keep their spacing.\n\nResponsive sizing\nOne size\nMeasurements look good\n0 fonts\n\nbasic-latin · 4 requested styles plus inline code · measured in this browser. This is a finite sample check.\n\nExport theme CSS\nSave configuration\nView code\nTYPE FOUNDRY · A typography.js experiment\nNative CSS. Familiar settings. More possibilities.",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) Gecko/20100101 Firefox/153.0",
+        "support": {
+          "textBox": false,
+          "property": true
+        },
+        "headings": []
+      },
+      "helper": {
+        "publicEntry": "createTextStyle",
+        "options": {
+          "fontSize": 16,
+          "lineHeight": 1.45,
+          "profile": {
+            "above": 1.5,
+            "below": 0.45,
+            "bleed": 2
+          }
+        },
+        "expected": {
+          "above": 19.4609375,
+          "below": 7.23828125,
+          "lineHeight": 23.2
+        },
+        "actual": {
+          "above": 28.333328247070312,
+          "below": 12.833328247070312,
+          "lineHeight": 23.20001220703125,
+          "height": 64.36666870117188
+        },
+        "error": {
+          "above": 8.872390747070312,
+          "below": 5.5950469970703125,
+          "lineHeight": 0.000012207031250710543
+        }
+      },
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "executable": "/Users/kyle.mathews/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "os": "darwin",
+      "observed": {
+        "ready": true,
+        "settings": {
+          "preset": {
+            "id": "workday",
+            "title": "Workday",
+            "description": "A familiar place to start.",
+            "body": "Inter",
+            "heading": "Inter",
+            "color": "tomato"
+          },
+          "body": "Inter",
+          "heading": "Inter",
+          "size": 16,
+          "ratio": 2,
+          "leading": "normal",
+          "headingLeading": 1.1,
+          "profile": "regular",
+          "coverage": "basic-latin",
+          "customSamples": ""
+        },
+        "bodyTextStart": "Tf·\nType Foundry\nONE THEME, EVERYWHERE\nGeometry lab ↗\nLive preview\nTHE TYPOGRAPHY PLAYGROUND\nDifferent fonts. Same foundation.\n\nFind your voice. Keep your rhythm.\n\nAa\n\nInter sets the measure.\nYour fonts bring the character.\n\nWorkday\n/\nRadix Themes\nTest clipping\n○\nf\nfolio\nStudio workspace\nAK\nWorkspace\nJournal\nType specimen\nMONDAY, NOVEMBER 23\nGood morning, Alex.\n\nA little clarity for the week ahead.\n\nActive projects\n\n04\nTwo ready for review\n\nHours this week\n\n32.5\n↑ 12% from last week\n\nWork completed\n\n86%\nA good kind of momentum\nYour projects\nGood things, in progress.\nNew project\n\tProject\tClient\tStatus\tDue date\n\t\n\nA quieter internet\n\nWebsite & editorial system\n\n\t\nGC\nGood Company\t\nIn progress\tNov 24\n\t\n\nObjects of everyday\n\nBrand & digital experience\n\n\t\nFS\nForm Studio\t\nIn review\tNov 26\n\t\n\nRoom to grow\n\nProduct design & research\n\n\t\nGH\nGreenhouse\t\nIn progress\tNov 28\n\t\n\nNotes from the field\n\nPublishing platform\n\n\t\nFW\nFieldwork\t\nPlanning\tDec 02\n4 projects · built with care\nView all projects\nA week in the making\nWeekly\n8h\n4h\n0h\nMon\nTue\nWed\nThu\nFri\nSat\nSun\nFROM THE JOURNAL\nMake room for\nthe good work.\n\nOn finding focus, and a rhythm that feels like yours.\n\nRead the story\nMade for the work you care about.\nSão Paulo · Zürich · Everywhere\nTHE COMMON GROUND\n\nSame size. Same line height. A different voice.\n\n16\npx reference size\n19.36\npx line height\nregular\nexterior profile\nUNTOUCHED INTER\n\nOrdinary CSS at the same settings.\n\nA place for good work.\nAnd a little room to grow.\nA place for good work.\nAnd a little room to grow.\nMake it yours\nReset\n\nOne set of controls. Every corner of the app.\n\nStart with a theme\nWorkday\n\nA familiar place to start.\n\n01\nFont pairing\nBody & interface\nInter\nHeadings\nInter\n\nAll 39 families share the Inter size reference.\n\n02\nSize & rhythm\nFont size\n16px\nType scale\n2×\nLine height\nMatch Inter\n\n19.36px between lines at 16px. Spacing follows body size.\n\nBody line height\n1.21×\nHeading line height\nTheme default · 1.1×\n\nDefault: 1.1×. Match Inter uses a deterministic reference line height.\n\nHeading ratio\n1.1×\n03\nExterior room\nVertical profile\nRegular\n\nProtects ascenders and descenders. Font size and line height stay yours.\n\nCharacter coverage\nBasic Latin · no accents\n\nChoose the text the profile should protect. Coverage changes diagnostics; size and spacing stay the same.\n\nAdditional text samples\nÅgyp\n\nShaded box: reserved room · Dotted line: baseline\n\n04",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+        "support": {
+          "textBox": true,
+          "property": true
+        },
+        "headings": [
+          {
+            "text": "Good morning, Alex.",
+            "fontSize": "30.7908px",
+            "height": 49.390625
+          },
+          {
+            "text": "04",
+            "fontSize": "32px",
+            "height": 49.390625
+          },
+          {
+            "text": "32.5",
+            "fontSize": "32px",
+            "height": 49.390625
+          }
+        ]
+      },
+      "helper": {
+        "publicEntry": "createTextStyle",
+        "options": {
+          "fontSize": 16,
+          "lineHeight": 1.45,
+          "profile": {
+            "above": 1.5,
+            "below": 0.45,
+            "bleed": 2
+          }
+        },
+        "expected": {
+          "above": 19.4609375,
+          "below": 7.23828125,
+          "lineHeight": 23.2
+        },
+        "actual": {
+          "above": 19.453125,
+          "below": 7.234375,
+          "lineHeight": 23.203125,
+          "height": 49.890625
+        },
+        "error": {
+          "above": -0.0078125,
+          "below": -0.00390625,
+          "lineHeight": 0.0031250000000007105
+        }
+      },
+      "errors": []
+    }
+  ]
+}

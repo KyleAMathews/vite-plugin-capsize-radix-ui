@@ -1,0 +1,14 @@
+const fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
+const rq=Module.createRequire('/Users/kyle.mathews/programs/typography-next/package.json'),{PNG}=rq('pngjs'),pw=rq('playwright');
+const dir=__dirname+'/appearance-review/diffs';
+const groups=[['Josefin Sans · 17.3 reference px · Chromium · DPR 2','chromium_2_17.3_accent_josefin-sans_baked'],['Source Serif 4 · 24 reference px · Chromium · DPR 2','chromium_2_24_accent_source-serif-4_baked']];
+let html='<!doctype html><style>*{box-sizing:border-box}body{margin:0;padding:28px;width:960px;background:#fff;color:#202124;font:14px/1.4 Arial,sans-serif}h1{font-size:20px;margin:0 0 8px}p{margin:0 0 24px;color:#555}section{border-top:1px solid #ddd;padding-top:16px;margin-top:24px}h2{font-size:15px;margin:0 0 16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}.label{color:#555;font-size:12px;margin-bottom:12px}.diff{margin-top:16px}img{display:block;max-width:100%;height:auto}</style><h1>CSS and asset normalization</h1><p>Original fonts at adjusted CSS sizes versus transformed fonts at the reference size. Each pair shares a measured baseline. Presentation crops retain all glyph ink.</p>';
+for(const [title,name] of groups){
+ const A=PNG.sync.read(fs.readFileSync(dir+'/'+name+'.A.png')),B=PNG.sync.read(fs.readFileSync(dir+'/'+name+'.B.png')),D=PNG.sync.read(fs.readFileSync(dir+'/'+name+'.diff.png'));
+ let x1=A.width,y1=A.height,x2=-1,y2=-1;for(const p of [A,B])for(let y=0;y<p.height;y++)for(let x=0;x<p.width;x++){const i=(y*p.width+x)*4;if(Math.min(...p.data.subarray(i,i+3))<255){x1=Math.min(x1,x);y1=Math.min(y1,y);x2=Math.max(x2,x);y2=Math.max(y2,y)}}
+ x1=Math.max(0,x1-8);y1=Math.max(0,y1-8);x2=Math.min(A.width-1,x2+8);y2=Math.min(A.height-1,y2+8);const w=x2-x1+1,h=y2-y1+1;
+ const img=p=>{const out=new PNG({width:w,height:h});PNG.bitblt(p,out,x1,y1,w,h,0,0);return '<img width="'+w/2+'" height="'+h/2+'" src="data:image/png;base64,'+PNG.sync.write(out).toString('base64')+'">'};
+ html+='<section><h2>'+title+'</h2><div class=pair><div><div class=label>Original · CSS normalization</div>'+img(A)+'</div><div><div class=label>Transformed · asset normalization</div>'+img(B)+'</div></div><div class=diff><div class=label>Difference overlay · red/blue show changed coverage</div>'+img(D)+'</div></section>';
+}
+fs.writeFileSync(__dirname+'/comparison.html',html);
+(async()=>{const b=await pw.chromium.launch({headless:true});try{const page=await b.newPage({viewport:{width:960,height:700},deviceScaleFactor:2});await page.setContent(html);await page.screenshot({path:__dirname+'/comparison.png',fullPage:true})}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

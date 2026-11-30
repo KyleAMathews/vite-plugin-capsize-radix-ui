@@ -1,0 +1,43 @@
+{
+  "scope": "Parent public responsive-color counterexample to numeric literal interning; no source edits",
+  "engine": "chromium",
+  "version": "151.0.7922.34",
+  "options": {
+    "bodyColor": "#111111",
+    "responsive": {
+      "breakpoints": [
+        {
+          "minWidth": 640,
+          "options": {
+            "bodyColor": "#222222"
+          }
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "width": 375,
+      "baseline": {
+        "color": "rgb(17, 17, 17)",
+        "fontSize": "16px"
+      },
+      "candidate": {
+        "color": "rgb(0, 0, 0)",
+        "fontSize": "16px"
+      }
+    },
+    {
+      "width": 800,
+      "baseline": {
+        "color": "rgb(34, 34, 34)",
+        "fontSize": "16px"
+      },
+      "candidate": {
+        "color": "rgb(0, 0, 0)",
+        "fontSize": "16px"
+      }
+    }
+  ],
+  "candidateInvalidHex": true
+}

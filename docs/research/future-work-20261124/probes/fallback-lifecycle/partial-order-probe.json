@@ -1,0 +1,322 @@
+[
+  {
+    "browser": "158.0.8127.38",
+    "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "order": [
+      "body",
+      "heading"
+    ],
+    "checkpoints": [
+      {
+        "label": "both-held",
+        "states": {
+          "body": "pending",
+          "heading": "pending",
+          "ready": "pending"
+        },
+        "setStatus": "loading",
+        "faces": [
+          {
+            "family": "research-body",
+            "status": "loading"
+          },
+          {
+            "family": "research-heading",
+            "status": "loading"
+          }
+        ],
+        "events": [
+          {
+            "event": "loading",
+            "faces": []
+          }
+        ]
+      },
+      {
+        "label": "body-settled",
+        "states": {
+          "body": "fulfilled",
+          "heading": "pending",
+          "ready": "pending"
+        },
+        "setStatus": "loading",
+        "faces": [
+          {
+            "family": "research-body",
+            "status": "loaded"
+          },
+          {
+            "family": "research-heading",
+            "status": "loading"
+          }
+        ],
+        "events": [
+          {
+            "event": "loading",
+            "faces": []
+          },
+          {
+            "face": "body",
+            "outcome": "fulfilled"
+          }
+        ]
+      },
+      {
+        "label": "heading-settled",
+        "states": {
+          "body": "fulfilled",
+          "heading": "rejected",
+          "ready": "fulfilled"
+        },
+        "setStatus": "loaded",
+        "faces": [
+          {
+            "family": "research-body",
+            "status": "loaded"
+          },
+          {
+            "family": "research-heading",
+            "status": "error"
+          }
+        ],
+        "events": [
+          {
+            "event": "loading",
+            "faces": []
+          },
+          {
+            "face": "body",
+            "outcome": "fulfilled"
+          },
+          {
+            "face": "heading",
+            "outcome": "rejected"
+          },
+          {
+            "event": "loadingdone",
+            "faces": [
+              "research-body"
+            ]
+          },
+          {
+            "event": "loadingerror",
+            "faces": [
+              "research-heading"
+            ]
+          },
+          {
+            "event": "ready"
+          }
+        ]
+      },
+      {
+        "label": "global-ready",
+        "states": {
+          "body": "fulfilled",
+          "heading": "rejected",
+          "ready": "fulfilled"
+        },
+        "setStatus": "loaded",
+        "faces": [
+          {
+            "family": "research-body",
+            "status": "loaded"
+          },
+          {
+            "family": "research-heading",
+            "status": "error"
+          }
+        ],
+        "events": [
+          {
+            "event": "loading",
+            "faces": []
+          },
+          {
+            "face": "body",
+            "outcome": "fulfilled"
+          },
+          {
+            "face": "heading",
+            "outcome": "rejected"
+          },
+          {
+            "event": "loadingdone",
+            "faces": [
+              "research-body"
+            ]
+          },
+          {
+            "event": "loadingerror",
+            "faces": [
+              "research-heading"
+            ]
+          },
+          {
+            "event": "ready"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "browser": "158.0.8127.38",
+    "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "order": [
+      "heading",
+      "body"
+    ],
+    "checkpoints": [
+      {
+        "label": "both-held",
+        "states": {
+          "body": "pending",
+          "heading": "pending",
+          "ready": "pending"
+        },
+        "setStatus": "loading",
+        "faces": [
+          {
+            "family": "research-body",
+            "status": "loading"
+          },
+          {
+            "family": "research-heading",
+            "status": "loading"
+          }
+        ],
+        "events": [
+          {
+            "event": "loading",
+            "faces": []
+          }
+        ]
+      },
+      {
+        "label": "heading-settled",
+        "states": {
+          "body": "pending",
+          "heading": "rejected",
+          "ready": "pending"
+        },
+        "setStatus": "loading",
+        "faces": [
+          {
+            "family": "research-body",
+            "status": "loading"
+          },
+          {
+            "family": "research-heading",
+            "status": "error"
+          }
+        ],
+        "events": [
+          {
+            "event": "loading",
+            "faces": []
+          },
+          {
+            "face": "heading",
+            "outcome": "rejected"
+          }
+        ]
+      },
+      {
+        "label": "body-settled",
+        "states": {
+          "body": "fulfilled",
+          "heading": "rejected",
+          "ready": "fulfilled"
+        },
+        "setStatus": "loaded",
+        "faces": [
+          {
+            "family": "research-body",
+            "status": "loaded"
+          },
+          {
+            "family": "research-heading",
+            "status": "error"
+          }
+        ],
+        "events": [
+          {
+            "event": "loading",
+            "faces": []
+          },
+          {
+            "face": "heading",
+            "outcome": "rejected"
+          },
+          {
+            "face": "body",
+            "outcome": "fulfilled"
+          },
+          {
+            "event": "loadingdone",
+            "faces": [
+              "research-body"
+            ]
+          },
+          {
+            "event": "loadingerror",
+            "faces": [
+              "research-heading"
+            ]
+          },
+          {
+            "event": "ready"
+          }
+        ]
+      },
+      {
+        "label": "global-ready",
+        "states": {
+          "body": "fulfilled",
+          "heading": "rejected",
+          "ready": "fulfilled"
+        },
+        "setStatus": "loaded",
+        "faces": [
+          {
+            "family": "research-body",
+            "status": "loaded"
+          },
+          {
+            "family": "research-heading",
+            "status": "error"
+          }
+        ],
+        "events": [
+          {
+            "event": "loading",
+            "faces": []
+          },
+          {
+            "face": "heading",
+            "outcome": "rejected"
+          },
+          {
+            "face": "body",
+            "outcome": "fulfilled"
+          },
+          {
+            "event": "loadingdone",
+            "faces": [
+              "research-body"
+            ]
+          },
+          {
+            "event": "loadingerror",
+            "faces": [
+              "research-heading"
+            ]
+          },
+          {
+            "event": "ready"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,2014 @@
+{
+  "observedAt": "2026-11-24",
+  "browser": "151.0.7922.34",
+  "platform": "darwin",
+  "arch": "arm64",
+  "dpr": 1,
+  "scope": "3 original static400normal faces, physical16/16.5/(120/7)px, explicit1.1/1.45leading, one/two forced lines; geometry only, no paint/native/prose/old-floor claim",
+  "quantization": {
+    "rawRows": 36,
+    "maxFloorBaselineError": 1,
+    "maxNearestBaselineError": 1
+  },
+  "textBoxSupported": true,
+  "rows": [
+    {
+      "family": "inter",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 1,
+      "kind": "raw",
+      "height": 17.59375,
+      "baselines": [
+        14
+      ],
+      "sourceBaseline": 14.6203125,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 17.6,
+      "expectedFirstBaseline": 14.6203125,
+      "heightDelta": -0.006250000000001421,
+      "firstBaselineDelta": -0.6203125000000007
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.703125,
+      "baselines": [
+        18.84375
+      ],
+      "sourceBaseline": 14.6203125,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.00390625,
+      "firstBaselineDelta": -0.6171875
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 14.6203125,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 2,
+      "kind": "raw",
+      "height": 35.1875,
+      "baselines": [
+        14,
+        31.59375
+      ],
+      "sourceBaseline": 14.6203125,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 35.2,
+      "expectedFirstBaseline": 14.6203125,
+      "heightDelta": -0.012500000000002842,
+      "firstBaselineDelta": -0.6203125000000007
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 2,
+      "kind": "portable",
+      "height": 44.296875,
+      "baselines": [
+        18.84375,
+        36.4375
+      ],
+      "sourceBaseline": 14.6203125,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 44.29921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.002343750000001421,
+      "firstBaselineDelta": -0.6171875
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 2,
+      "kind": "modern",
+      "height": 44.28125,
+      "baselines": [
+        19.453125,
+        37.046875
+      ],
+      "sourceBaseline": 14.6203125,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 44.29921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01796875000000142,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 1,
+      "kind": "raw",
+      "height": 23.203125,
+      "baselines": [
+        17
+      ],
+      "sourceBaseline": 17.4203125,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 23.2,
+      "expectedFirstBaseline": 17.4203125,
+      "heightDelta": 0.0031250000000007105,
+      "firstBaselineDelta": -0.4203125000000014
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.71875,
+      "baselines": [
+        19.046875
+      ],
+      "sourceBaseline": 17.4203125,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.01953125,
+      "firstBaselineDelta": -0.4140625
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 17.4203125,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 2,
+      "kind": "raw",
+      "height": 46.40625,
+      "baselines": [
+        17,
+        40.203125
+      ],
+      "sourceBaseline": 17.4203125,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 46.4,
+      "expectedFirstBaseline": 17.4203125,
+      "heightDelta": 0.006250000000001421,
+      "firstBaselineDelta": -0.4203125000000014
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 2,
+      "kind": "portable",
+      "height": 49.921875,
+      "baselines": [
+        19.046875,
+        42.25
+      ],
+      "sourceBaseline": 17.4203125,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 49.89921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.022656249999997158,
+      "firstBaselineDelta": -0.4140625
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 2,
+      "kind": "modern",
+      "height": 49.890625,
+      "baselines": [
+        19.453125,
+        42.65625
+      ],
+      "sourceBaseline": 17.4203125,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 49.89921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.008593750000002842,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 1,
+      "kind": "raw",
+      "height": 18.15625,
+      "baselines": [
+        15
+      ],
+      "sourceBaseline": 15.077197265625001,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 18.150000000000002,
+      "expectedFirstBaseline": 15.077197265625001,
+      "heightDelta": 0.006249999999997868,
+      "firstBaselineDelta": -0.07719726562500107
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.71875,
+      "baselines": [
+        19.390625
+      ],
+      "sourceBaseline": 15.077197265625001,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.01953125,
+      "firstBaselineDelta": -0.0703125
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 15.077197265625001,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 2,
+      "kind": "raw",
+      "height": 36.3125,
+      "baselines": [
+        15,
+        33.15625
+      ],
+      "sourceBaseline": 15.077197265625001,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 36.300000000000004,
+      "expectedFirstBaseline": 15.077197265625001,
+      "heightDelta": 0.012499999999995737,
+      "firstBaselineDelta": -0.07719726562500107
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 2,
+      "kind": "portable",
+      "height": 44.875,
+      "baselines": [
+        19.390625,
+        37.546875
+      ],
+      "sourceBaseline": 15.077197265625001,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 44.849218750000006,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.025781249999994316,
+      "firstBaselineDelta": -0.0703125
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 2,
+      "kind": "modern",
+      "height": 44.84375,
+      "baselines": [
+        19.453125,
+        37.609375
+      ],
+      "sourceBaseline": 15.077197265625001,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 44.849218750000006,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.005468750000005684,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 1,
+      "kind": "raw",
+      "height": 23.921875,
+      "baselines": [
+        17
+      ],
+      "sourceBaseline": 17.964697265625,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 23.925,
+      "expectedFirstBaseline": 17.964697265625,
+      "heightDelta": -0.0031250000000007105,
+      "firstBaselineDelta": -0.9646972656249986
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.703125,
+      "baselines": [
+        18.5
+      ],
+      "sourceBaseline": 17.964697265625,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.00390625,
+      "firstBaselineDelta": -0.9609375
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 17.964697265625,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 2,
+      "kind": "raw",
+      "height": 47.84375,
+      "baselines": [
+        17,
+        40.921875
+      ],
+      "sourceBaseline": 17.964697265625,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 47.85,
+      "expectedFirstBaseline": 17.964697265625,
+      "heightDelta": -0.006250000000001421,
+      "firstBaselineDelta": -0.9646972656249986
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 2,
+      "kind": "portable",
+      "height": 50.625,
+      "baselines": [
+        18.5,
+        42.421875
+      ],
+      "sourceBaseline": 17.964697265625,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 50.62421875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.0007812500000028422,
+      "firstBaselineDelta": -0.9609375
+    },
+    {
+      "family": "inter",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 2,
+      "kind": "modern",
+      "height": 50.609375,
+      "baselines": [
+        19.453125,
+        43.375
+      ],
+      "sourceBaseline": 17.964697265625,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 50.62421875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.014843749999997158,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "inter",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 1,
+      "kind": "raw",
+      "height": 18.859375,
+      "baselines": [
+        15
+      ],
+      "sourceBaseline": 15.664620535714285,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 18.857142857142858,
+      "expectedFirstBaseline": 15.664620535714285,
+      "heightDelta": 0.0022321428571423496,
+      "firstBaselineDelta": -0.6646205357142847
+    },
+    {
+      "family": "inter",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.703125,
+      "baselines": [
+        18.796875
+      ],
+      "sourceBaseline": 15.664620535714285,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.00390625,
+      "firstBaselineDelta": -0.6640625
+    },
+    {
+      "family": "inter",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 15.664620535714285,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "inter",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 2,
+      "kind": "raw",
+      "height": 37.71875,
+      "baselines": [
+        15,
+        33.859375
+      ],
+      "sourceBaseline": 15.664620535714285,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 37.714285714285715,
+      "expectedFirstBaseline": 15.664620535714285,
+      "heightDelta": 0.004464285714284699,
+      "firstBaselineDelta": -0.6646205357142847
+    },
+    {
+      "family": "inter",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 2,
+      "kind": "portable",
+      "height": 45.5625,
+      "baselines": [
+        18.796875,
+        37.65625
+      ],
+      "sourceBaseline": 15.664620535714285,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 45.55636160714286,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.006138392857138797,
+      "firstBaselineDelta": -0.6640625
+    },
+    {
+      "family": "inter",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 2,
+      "kind": "modern",
+      "height": 45.546875,
+      "baselines": [
+        19.453125,
+        38.3125
+      ],
+      "sourceBaseline": 15.664620535714285,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 45.55636160714286,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.009486607142861203,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "inter",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 1,
+      "kind": "raw",
+      "height": 24.859375,
+      "baselines": [
+        18
+      ],
+      "sourceBaseline": 18.664620535714285,
+      "sourceBaselineFloor": 18,
+      "sourceBaselineNearest": 19,
+      "expectedHeight": 24.857142857142854,
+      "expectedFirstBaseline": 18.664620535714285,
+      "heightDelta": 0.0022321428571459023,
+      "firstBaselineDelta": -0.6646205357142847
+    },
+    {
+      "family": "inter",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.703125,
+      "baselines": [
+        18.796875
+      ],
+      "sourceBaseline": 18.664620535714285,
+      "sourceBaselineFloor": 18,
+      "sourceBaselineNearest": 19,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.00390625,
+      "firstBaselineDelta": -0.6640625
+    },
+    {
+      "family": "inter",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 18.664620535714285,
+      "sourceBaselineFloor": 18,
+      "sourceBaselineNearest": 19,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "inter",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 2,
+      "kind": "raw",
+      "height": 49.71875,
+      "baselines": [
+        18,
+        42.859375
+      ],
+      "sourceBaseline": 18.664620535714285,
+      "sourceBaselineFloor": 18,
+      "sourceBaselineNearest": 19,
+      "expectedHeight": 49.71428571428571,
+      "expectedFirstBaseline": 18.664620535714285,
+      "heightDelta": 0.004464285714291805,
+      "firstBaselineDelta": -0.6646205357142847
+    },
+    {
+      "family": "inter",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 2,
+      "kind": "portable",
+      "height": 51.5625,
+      "baselines": [
+        18.796875,
+        43.65625
+      ],
+      "sourceBaseline": 18.664620535714285,
+      "sourceBaselineFloor": 18,
+      "sourceBaselineNearest": 19,
+      "expectedHeight": 51.556361607142854,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.006138392857145902,
+      "firstBaselineDelta": -0.6640625
+    },
+    {
+      "family": "inter",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 2,
+      "kind": "modern",
+      "height": 51.546875,
+      "baselines": [
+        19.453125,
+        44.3125
+      ],
+      "sourceBaseline": 18.664620535714285,
+      "sourceBaselineFloor": 18,
+      "sourceBaselineNearest": 19,
+      "expectedHeight": 51.556361607142854,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.009486607142854098,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 1,
+      "kind": "raw",
+      "height": 17.59375,
+      "baselines": [
+        14
+      ],
+      "sourceBaseline": 14.5109375,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 17.6,
+      "expectedFirstBaseline": 14.5109375,
+      "heightDelta": -0.006250000000001421,
+      "firstBaselineDelta": -0.5109375000000007
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.703125,
+      "baselines": [
+        18.953125
+      ],
+      "sourceBaseline": 14.5109375,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.00390625,
+      "firstBaselineDelta": -0.5078125
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 14.5109375,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 2,
+      "kind": "raw",
+      "height": 35.1875,
+      "baselines": [
+        14,
+        31.59375
+      ],
+      "sourceBaseline": 14.5109375,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 35.2,
+      "expectedFirstBaseline": 14.5109375,
+      "heightDelta": -0.012500000000002842,
+      "firstBaselineDelta": -0.5109375000000007
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 2,
+      "kind": "portable",
+      "height": 44.296875,
+      "baselines": [
+        18.953125,
+        36.546875
+      ],
+      "sourceBaseline": 14.5109375,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 44.29921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.002343750000001421,
+      "firstBaselineDelta": -0.5078125
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 2,
+      "kind": "modern",
+      "height": 44.28125,
+      "baselines": [
+        19.453125,
+        37.046875
+      ],
+      "sourceBaseline": 14.5109375,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 44.29921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01796875000000142,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 1,
+      "kind": "raw",
+      "height": 23.203125,
+      "baselines": [
+        17
+      ],
+      "sourceBaseline": 17.3109375,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 23.2,
+      "expectedFirstBaseline": 17.3109375,
+      "heightDelta": 0.0031250000000007105,
+      "firstBaselineDelta": -0.3109375000000014
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.71875,
+      "baselines": [
+        19.15625
+      ],
+      "sourceBaseline": 17.3109375,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.01953125,
+      "firstBaselineDelta": -0.3046875
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 17.3109375,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 2,
+      "kind": "raw",
+      "height": 46.40625,
+      "baselines": [
+        17,
+        40.203125
+      ],
+      "sourceBaseline": 17.3109375,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 46.4,
+      "expectedFirstBaseline": 17.3109375,
+      "heightDelta": 0.006250000000001421,
+      "firstBaselineDelta": -0.3109375000000014
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 2,
+      "kind": "portable",
+      "height": 49.921875,
+      "baselines": [
+        19.15625,
+        42.359375
+      ],
+      "sourceBaseline": 17.3109375,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 49.89921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.022656249999997158,
+      "firstBaselineDelta": -0.3046875
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 2,
+      "kind": "modern",
+      "height": 49.890625,
+      "baselines": [
+        19.453125,
+        42.65625
+      ],
+      "sourceBaseline": 17.3109375,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 49.89921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.008593750000002842,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 1,
+      "kind": "raw",
+      "height": 18.15625,
+      "baselines": [
+        15
+      ],
+      "sourceBaseline": 14.964404296875001,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 18.150000000000002,
+      "expectedFirstBaseline": 14.964404296875001,
+      "heightDelta": 0.006249999999997868,
+      "firstBaselineDelta": 0.035595703124998934
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.71875,
+      "baselines": [
+        19.5
+      ],
+      "sourceBaseline": 14.964404296875001,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.01953125,
+      "firstBaselineDelta": 0.0390625
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 14.964404296875001,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 2,
+      "kind": "raw",
+      "height": 36.3125,
+      "baselines": [
+        15,
+        33.15625
+      ],
+      "sourceBaseline": 14.964404296875001,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 36.300000000000004,
+      "expectedFirstBaseline": 14.964404296875001,
+      "heightDelta": 0.012499999999995737,
+      "firstBaselineDelta": 0.035595703124998934
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 2,
+      "kind": "portable",
+      "height": 44.875,
+      "baselines": [
+        19.5,
+        37.65625
+      ],
+      "sourceBaseline": 14.964404296875001,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 44.849218750000006,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.025781249999994316,
+      "firstBaselineDelta": 0.0390625
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 2,
+      "kind": "modern",
+      "height": 44.84375,
+      "baselines": [
+        19.453125,
+        37.609375
+      ],
+      "sourceBaseline": 14.964404296875001,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 44.849218750000006,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.005468750000005684,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 1,
+      "kind": "raw",
+      "height": 23.921875,
+      "baselines": [
+        17
+      ],
+      "sourceBaseline": 17.851904296875,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 23.925,
+      "expectedFirstBaseline": 17.851904296875,
+      "heightDelta": -0.0031250000000007105,
+      "firstBaselineDelta": -0.8519042968749986
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.703125,
+      "baselines": [
+        18.609375
+      ],
+      "sourceBaseline": 17.851904296875,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.00390625,
+      "firstBaselineDelta": -0.8515625
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 17.851904296875,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 2,
+      "kind": "raw",
+      "height": 47.84375,
+      "baselines": [
+        17,
+        40.921875
+      ],
+      "sourceBaseline": 17.851904296875,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 47.85,
+      "expectedFirstBaseline": 17.851904296875,
+      "heightDelta": -0.006250000000001421,
+      "firstBaselineDelta": -0.8519042968749986
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 2,
+      "kind": "portable",
+      "height": 50.625,
+      "baselines": [
+        18.609375,
+        42.53125
+      ],
+      "sourceBaseline": 17.851904296875,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 50.62421875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.0007812500000028422,
+      "firstBaselineDelta": -0.8515625
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 2,
+      "kind": "modern",
+      "height": 50.609375,
+      "baselines": [
+        19.453125,
+        43.375
+      ],
+      "sourceBaseline": 17.851904296875,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 50.62421875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.014843749999997158,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 1,
+      "kind": "raw",
+      "height": 18.859375,
+      "baselines": [
+        15
+      ],
+      "sourceBaseline": 15.547433035714285,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 18.857142857142858,
+      "expectedFirstBaseline": 15.547433035714285,
+      "heightDelta": 0.0022321428571423496,
+      "firstBaselineDelta": -0.5474330357142847
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.703125,
+      "baselines": [
+        18.90625
+      ],
+      "sourceBaseline": 15.547433035714285,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.00390625,
+      "firstBaselineDelta": -0.5546875
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 15.547433035714285,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 2,
+      "kind": "raw",
+      "height": 37.71875,
+      "baselines": [
+        15,
+        33.859375
+      ],
+      "sourceBaseline": 15.547433035714285,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 37.714285714285715,
+      "expectedFirstBaseline": 15.547433035714285,
+      "heightDelta": 0.004464285714284699,
+      "firstBaselineDelta": -0.5474330357142847
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 2,
+      "kind": "portable",
+      "height": 45.5625,
+      "baselines": [
+        18.90625,
+        37.765625
+      ],
+      "sourceBaseline": 15.547433035714285,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 45.55636160714286,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.006138392857138797,
+      "firstBaselineDelta": -0.5546875
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 2,
+      "kind": "modern",
+      "height": 45.546875,
+      "baselines": [
+        19.453125,
+        38.3125
+      ],
+      "sourceBaseline": 15.547433035714285,
+      "sourceBaselineFloor": 15,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 45.55636160714286,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.009486607142861203,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 1,
+      "kind": "raw",
+      "height": 24.859375,
+      "baselines": [
+        18
+      ],
+      "sourceBaseline": 18.547433035714285,
+      "sourceBaselineFloor": 18,
+      "sourceBaselineNearest": 19,
+      "expectedHeight": 24.857142857142854,
+      "expectedFirstBaseline": 18.547433035714285,
+      "heightDelta": 0.0022321428571459023,
+      "firstBaselineDelta": -0.5474330357142847
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.703125,
+      "baselines": [
+        18.90625
+      ],
+      "sourceBaseline": 18.547433035714285,
+      "sourceBaselineFloor": 18,
+      "sourceBaselineNearest": 19,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.00390625,
+      "firstBaselineDelta": -0.5546875
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 18.547433035714285,
+      "sourceBaselineFloor": 18,
+      "sourceBaselineNearest": 19,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 2,
+      "kind": "raw",
+      "height": 49.71875,
+      "baselines": [
+        18,
+        42.859375
+      ],
+      "sourceBaseline": 18.547433035714285,
+      "sourceBaselineFloor": 18,
+      "sourceBaselineNearest": 19,
+      "expectedHeight": 49.71428571428571,
+      "expectedFirstBaseline": 18.547433035714285,
+      "heightDelta": 0.004464285714291805,
+      "firstBaselineDelta": -0.5474330357142847
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 2,
+      "kind": "portable",
+      "height": 51.5625,
+      "baselines": [
+        18.90625,
+        43.765625
+      ],
+      "sourceBaseline": 18.547433035714285,
+      "sourceBaselineFloor": 18,
+      "sourceBaselineNearest": 19,
+      "expectedHeight": 51.556361607142854,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.006138392857145902,
+      "firstBaselineDelta": -0.5546875
+    },
+    {
+      "family": "arvo",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 2,
+      "kind": "modern",
+      "height": 51.546875,
+      "baselines": [
+        19.453125,
+        44.3125
+      ],
+      "sourceBaseline": 18.547433035714285,
+      "sourceBaselineFloor": 18,
+      "sourceBaselineNearest": 19,
+      "expectedHeight": 51.556361607142854,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.009486607142854098,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 1,
+      "kind": "raw",
+      "height": 17.59375,
+      "baselines": [
+        13
+      ],
+      "sourceBaseline": 13.600000000000001,
+      "sourceBaselineFloor": 13,
+      "sourceBaselineNearest": 14,
+      "expectedHeight": 17.6,
+      "expectedFirstBaseline": 13.600000000000001,
+      "heightDelta": -0.006250000000001421,
+      "firstBaselineDelta": -0.6000000000000014
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.6875,
+      "baselines": [
+        18.859375
+      ],
+      "sourceBaseline": 13.600000000000001,
+      "sourceBaselineFloor": 13,
+      "sourceBaselineNearest": 14,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.6015625
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 13.600000000000001,
+      "sourceBaselineFloor": 13,
+      "sourceBaselineNearest": 14,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 2,
+      "kind": "raw",
+      "height": 35.1875,
+      "baselines": [
+        13,
+        30.59375
+      ],
+      "sourceBaseline": 13.600000000000001,
+      "sourceBaselineFloor": 13,
+      "sourceBaselineNearest": 14,
+      "expectedHeight": 35.2,
+      "expectedFirstBaseline": 13.600000000000001,
+      "heightDelta": -0.012500000000002842,
+      "firstBaselineDelta": -0.6000000000000014
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 2,
+      "kind": "portable",
+      "height": 44.28125,
+      "baselines": [
+        18.859375,
+        36.453125
+      ],
+      "sourceBaseline": 13.600000000000001,
+      "sourceBaselineFloor": 13,
+      "sourceBaselineNearest": 14,
+      "expectedHeight": 44.29921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01796875000000142,
+      "firstBaselineDelta": -0.6015625
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16,
+      "leading": 17.6,
+      "lines": 2,
+      "kind": "modern",
+      "height": 44.28125,
+      "baselines": [
+        19.453125,
+        37.046875
+      ],
+      "sourceBaseline": 13.600000000000001,
+      "sourceBaselineFloor": 13,
+      "sourceBaselineNearest": 14,
+      "expectedHeight": 44.29921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01796875000000142,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 1,
+      "kind": "raw",
+      "height": 23.203125,
+      "baselines": [
+        16
+      ],
+      "sourceBaseline": 16.4,
+      "sourceBaselineFloor": 16,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 23.2,
+      "expectedFirstBaseline": 16.4,
+      "heightDelta": 0.0031250000000007105,
+      "firstBaselineDelta": -0.3999999999999986
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.703125,
+      "baselines": [
+        19.0625
+      ],
+      "sourceBaseline": 16.4,
+      "sourceBaselineFloor": 16,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.00390625,
+      "firstBaselineDelta": -0.3984375
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 16.4,
+      "sourceBaselineFloor": 16,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 2,
+      "kind": "raw",
+      "height": 46.40625,
+      "baselines": [
+        16,
+        39.203125
+      ],
+      "sourceBaseline": 16.4,
+      "sourceBaselineFloor": 16,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 46.4,
+      "expectedFirstBaseline": 16.4,
+      "heightDelta": 0.006250000000001421,
+      "firstBaselineDelta": -0.3999999999999986
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 2,
+      "kind": "portable",
+      "height": 49.90625,
+      "baselines": [
+        19.0625,
+        42.265625
+      ],
+      "sourceBaseline": 16.4,
+      "sourceBaselineFloor": 16,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 49.89921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.007031249999997158,
+      "firstBaselineDelta": -0.3984375
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16,
+      "leading": 23.2,
+      "lines": 2,
+      "kind": "modern",
+      "height": 49.890625,
+      "baselines": [
+        19.453125,
+        42.65625
+      ],
+      "sourceBaseline": 16.4,
+      "sourceBaselineFloor": 16,
+      "sourceBaselineNearest": 16,
+      "expectedHeight": 49.89921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.008593750000002842,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 1,
+      "kind": "raw",
+      "height": 18.15625,
+      "baselines": [
+        14
+      ],
+      "sourceBaseline": 14.025000000000002,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 14,
+      "expectedHeight": 18.150000000000002,
+      "expectedFirstBaseline": 14.025000000000002,
+      "heightDelta": 0.006249999999997868,
+      "firstBaselineDelta": -0.02500000000000213
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.703125,
+      "baselines": [
+        19.4375
+      ],
+      "sourceBaseline": 14.025000000000002,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 14,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.00390625,
+      "firstBaselineDelta": -0.0234375
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 14.025000000000002,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 14,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 2,
+      "kind": "raw",
+      "height": 36.3125,
+      "baselines": [
+        14,
+        32.15625
+      ],
+      "sourceBaseline": 14.025000000000002,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 14,
+      "expectedHeight": 36.300000000000004,
+      "expectedFirstBaseline": 14.025000000000002,
+      "heightDelta": 0.012499999999995737,
+      "firstBaselineDelta": -0.02500000000000213
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 2,
+      "kind": "portable",
+      "height": 44.859375,
+      "baselines": [
+        19.4375,
+        37.59375
+      ],
+      "sourceBaseline": 14.025000000000002,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 14,
+      "expectedHeight": 44.849218750000006,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.010156249999994316,
+      "firstBaselineDelta": -0.0234375
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16.5,
+      "leading": 18.150000000000002,
+      "lines": 2,
+      "kind": "modern",
+      "height": 44.84375,
+      "baselines": [
+        19.453125,
+        37.609375
+      ],
+      "sourceBaseline": 14.025000000000002,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 14,
+      "expectedHeight": 44.849218750000006,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.005468750000005684,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 1,
+      "kind": "raw",
+      "height": 23.921875,
+      "baselines": [
+        16
+      ],
+      "sourceBaseline": 16.9125,
+      "sourceBaselineFloor": 16,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 23.925,
+      "expectedFirstBaseline": 16.9125,
+      "heightDelta": -0.0031250000000007105,
+      "firstBaselineDelta": -0.9125000000000014
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.703125,
+      "baselines": [
+        18.546875
+      ],
+      "sourceBaseline": 16.9125,
+      "sourceBaselineFloor": 16,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.00390625,
+      "firstBaselineDelta": -0.9140625
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 16.9125,
+      "sourceBaselineFloor": 16,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 2,
+      "kind": "raw",
+      "height": 47.84375,
+      "baselines": [
+        16,
+        39.921875
+      ],
+      "sourceBaseline": 16.9125,
+      "sourceBaselineFloor": 16,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 47.85,
+      "expectedFirstBaseline": 16.9125,
+      "heightDelta": -0.006250000000001421,
+      "firstBaselineDelta": -0.9125000000000014
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 2,
+      "kind": "portable",
+      "height": 50.625,
+      "baselines": [
+        18.546875,
+        42.46875
+      ],
+      "sourceBaseline": 16.9125,
+      "sourceBaselineFloor": 16,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 50.62421875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.0007812500000028422,
+      "firstBaselineDelta": -0.9140625
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 16.5,
+      "leading": 23.925,
+      "lines": 2,
+      "kind": "modern",
+      "height": 50.609375,
+      "baselines": [
+        19.453125,
+        43.375
+      ],
+      "sourceBaseline": 16.9125,
+      "sourceBaselineFloor": 16,
+      "sourceBaselineNearest": 17,
+      "expectedHeight": 50.62421875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.014843749999997158,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 1,
+      "kind": "raw",
+      "height": 18.859375,
+      "baselines": [
+        14
+      ],
+      "sourceBaseline": 14.571428571428573,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 18.857142857142858,
+      "expectedFirstBaseline": 14.571428571428573,
+      "heightDelta": 0.0022321428571423496,
+      "firstBaselineDelta": -0.571428571428573
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.703125,
+      "baselines": [
+        18.890625
+      ],
+      "sourceBaseline": 14.571428571428573,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.00390625,
+      "firstBaselineDelta": -0.5703125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 14.571428571428573,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 2,
+      "kind": "raw",
+      "height": 37.71875,
+      "baselines": [
+        14,
+        32.859375
+      ],
+      "sourceBaseline": 14.571428571428573,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 37.714285714285715,
+      "expectedFirstBaseline": 14.571428571428573,
+      "heightDelta": 0.004464285714284699,
+      "firstBaselineDelta": -0.571428571428573
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 2,
+      "kind": "portable",
+      "height": 45.5625,
+      "baselines": [
+        18.890625,
+        37.75
+      ],
+      "sourceBaseline": 14.571428571428573,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 45.55636160714286,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.006138392857138797,
+      "firstBaselineDelta": -0.5703125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 17.142857142857142,
+      "leading": 18.857142857142858,
+      "lines": 2,
+      "kind": "modern",
+      "height": 45.546875,
+      "baselines": [
+        19.453125,
+        38.3125
+      ],
+      "sourceBaseline": 14.571428571428573,
+      "sourceBaselineFloor": 14,
+      "sourceBaselineNearest": 15,
+      "expectedHeight": 45.55636160714286,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.009486607142861203,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 1,
+      "kind": "raw",
+      "height": 24.859375,
+      "baselines": [
+        17
+      ],
+      "sourceBaseline": 17.57142857142857,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 24.857142857142854,
+      "expectedFirstBaseline": 17.57142857142857,
+      "heightDelta": 0.0022321428571459023,
+      "firstBaselineDelta": -0.5714285714285694
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 1,
+      "kind": "portable",
+      "height": 26.703125,
+      "baselines": [
+        18.890625
+      ],
+      "sourceBaseline": 17.57142857142857,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.00390625,
+      "firstBaselineDelta": -0.5703125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 1,
+      "kind": "modern",
+      "height": 26.6875,
+      "baselines": [
+        19.453125
+      ],
+      "sourceBaseline": 17.57142857142857,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 26.69921875,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.01171875,
+      "firstBaselineDelta": -0.0078125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 2,
+      "kind": "raw",
+      "height": 49.71875,
+      "baselines": [
+        17,
+        41.859375
+      ],
+      "sourceBaseline": 17.57142857142857,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 49.71428571428571,
+      "expectedFirstBaseline": 17.57142857142857,
+      "heightDelta": 0.004464285714291805,
+      "firstBaselineDelta": -0.5714285714285694
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 2,
+      "kind": "portable",
+      "height": 51.5625,
+      "baselines": [
+        18.890625,
+        43.75
+      ],
+      "sourceBaseline": 17.57142857142857,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 51.556361607142854,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": 0.006138392857145902,
+      "firstBaselineDelta": -0.5703125
+    },
+    {
+      "family": "alegreya-sans",
+      "physicalSize": 17.142857142857142,
+      "leading": 24.857142857142854,
+      "lines": 2,
+      "kind": "modern",
+      "height": 51.546875,
+      "baselines": [
+        19.453125,
+        44.3125
+      ],
+      "sourceBaseline": 17.57142857142857,
+      "sourceBaselineFloor": 17,
+      "sourceBaselineNearest": 18,
+      "expectedHeight": 51.556361607142854,
+      "expectedFirstBaseline": 19.4609375,
+      "heightDelta": -0.009486607142854098,
+      "firstBaselineDelta": -0.0078125
+    }
+  ]
+}

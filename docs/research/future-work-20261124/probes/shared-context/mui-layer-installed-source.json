@@ -1,0 +1,181 @@
+{
+  "observedAt": "2026-11-24",
+  "resolvedSx": {
+    "default": {
+      "marginBottom": "0px"
+    },
+    "modular": {
+      "@layer sx": {
+        "marginBottom": "0px"
+      }
+    }
+  },
+  "files": [
+    {
+      "package": "@mui/material",
+      "relativePath": "styles/createThemeNoVars.d.ts",
+      "sha256": "65a184175a5305cdedf83c628eca71f4cb44f6d997f8c55733974b228b30a037",
+      "matches": [
+        {
+          "line": 47,
+          "text": "  modularCssLayers?: boolean | string | undefined;"
+        }
+      ]
+    },
+    {
+      "package": "@mui/system",
+      "relativePath": "ThemeProvider/useLayerOrder.js",
+      "sha256": "d597f7a31158fe6d47c527b9885c37f11e266f8e4a9f016add37f42a4413fd99",
+      "matches": [
+        {
+          "line": 20,
+          "text": "    modularCssLayers"
+        },
+        {
+          "line": 22,
+          "text": "  let layerOrder = 'mui.global, mui.components, mui.theme, mui.custom, mui.sx';"
+        },
+        {
+          "line": 23,
+          "text": "  if (!modularCssLayers || upperTheme !== null) {"
+        },
+        {
+          "line": 25,
+          "text": "    layerOrder = '';"
+        },
+        {
+          "line": 26,
+          "text": "  } else if (typeof modularCssLayers === 'string') {"
+        },
+        {
+          "line": 27,
+          "text": "    layerOrder = modularCssLayers.replace(/mui(?!\\.)/g, layerOrder);"
+        },
+        {
+          "line": 29,
+          "text": "    layerOrder = `@layer ${layerOrder};`;"
+        },
+        {
+          "line": 37,
+          "text": "    if (layerOrder) {"
+        },
+        {
+          "line": 44,
+          "text": "      styleElement.textContent = layerOrder;"
+        },
+        {
+          "line": 49,
+          "text": "  }, [layerOrder, id]);"
+        },
+        {
+          "line": 50,
+          "text": "  if (!layerOrder) {"
+        },
+        {
+          "line": 54,
+          "text": "    styles: layerOrder"
+        }
+      ]
+    },
+    {
+      "package": "@mui/system",
+      "relativePath": "createStyled/createStyled.js",
+      "sha256": "e45cd1d34443fd614b6fe0c4467756a7c7117e5c1713466c8db75011be7d6ad7",
+      "matches": [
+        {
+          "line": 172,
+          "text": "          return processStyle(props, style, props.theme.modularCssLayers ? layerName : undefined);"
+        },
+        {
+          "line": 179,
+          "text": "            return props.theme.modularCssLayers ? shallowLayer(serialized.style, layerName) : serialized.style;"
+        },
+        {
+          "line": 181,
+          "text": "          return processStyle(props, serialized, props.theme.modularCssLayers ? layerName : undefined);"
+        },
+        {
+          "line": 206,
+          "text": "            resolvedStyleOverrides[slotKey] = processStyle(props, styleOverrides[slotKey], props.theme.modularCssLayers ? 'theme' : undefined);"
+        },
+        {
+          "line": 218,
+          "text": "          return processStyleVariants(props, themeVariants, [], props.theme.modularCssLayers ? 'theme' : undefined);"
+        }
+      ]
+    },
+    {
+      "package": "@mui/system",
+      "relativePath": "styleFunctionSx/styleFunctionSx.js",
+      "sha256": "8b529d73316fc89027b08b4982e2c8555e3cb40fa0c370cb07ca3db4ae63b2bf",
+      "matches": [
+        {
+          "line": 105,
+          "text": "      if (!nested && theme.modularCssLayers) {"
+        },
+        {
+          "line": 107,
+          "text": "          '@layer sx': (0, _cssContainerQueries.sortContainerQueries)(theme, (0, _breakpoints.removeUnusedBreakpoints)(breakpoints, css))"
+        }
+      ]
+    },
+    {
+      "package": "@mui/styled-engine",
+      "relativePath": "StyledEngineProvider/StyledEngineProvider.d.ts",
+      "sha256": "9be491a96d84a67f0d94eff72780b05f5d87e72e35ab479d5d178ec3992afa16",
+      "matches": [
+        {
+          "line": 4,
+          "text": "  enableCssLayer?: boolean | undefined;"
+        }
+      ]
+    },
+    {
+      "package": "@mui/styled-engine",
+      "relativePath": "StyledEngineProvider/StyledEngineProvider.js",
+      "sha256": "2faedb3e3c9167b622efe5d76cdaabbba1e2b6a022fb285335882d4deed21781",
+      "matches": [
+        {
+          "line": 71,
+          "text": "function getCache(injectFirst, enableCssLayer) {"
+        },
+        {
+          "line": 72,
+          "text": "  if (injectFirst || enableCssLayer) {"
+        },
+        {
+          "line": 95,
+          "text": "      key: enableCssLayer ? 'mui' : 'css',"
+        },
+        {
+          "line": 98,
+          "text": "    if (enableCssLayer) {"
+        },
+        {
+          "line": 115,
+          "text": "    enableCssLayer,"
+        },
+        {
+          "line": 119,
+          "text": "    const cacheKey = `${injectFirst}-${enableCssLayer}`;"
+        },
+        {
+          "line": 123,
+          "text": "    const fresh = getCache(injectFirst, enableCssLayer);"
+        },
+        {
+          "line": 126,
+          "text": "  }, [injectFirst, enableCssLayer]);"
+        },
+        {
+          "line": 141,
+          "text": "  enableCssLayer: _propTypes.default.bool,"
+        }
+      ]
+    }
+  ],
+  "productionMarginSource": {
+    "path": "src/typography/mui.ts",
+    "sha256": "b11727b150444f335f4e34548ab1b3f5d1ae530afa71263511795cb7c66480d7"
+  }
+}

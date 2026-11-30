@@ -1,0 +1,993 @@
+{
+  "retrieved": "2026-11-24",
+  "sources": {
+    "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/at-rules/scope.json": {
+      "css": {
+        "at-rules": {
+          "scope": {
+            "compat": {
+              "mdn_url": "https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@scope",
+              "spec_url": "https://drafts.csswg.org/css-cascade-6/#scoped-styles",
+              "support": {
+                "chrome": {
+                  "version_added": "118"
+                },
+                "edge": "mirror",
+                "firefox": {
+                  "version_added": "146"
+                },
+                "safari": [
+                  {
+                    "version_added": "26.4"
+                  },
+                  {
+                    "version_added": "26",
+                    "version_removed": "26.4",
+                    "partial_implementation": true,
+                    "notes": "CSS rules within `@scope` are not applied to `<input>` and `<textarea>` elements."
+                  },
+                  {
+                    "version_added": "17.4",
+                    "version_removed": "26"
+                  }
+                ],
+                "safari_ios": "mirror"
+              }
+            }
+          }
+        }
+      }
+    },
+    "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/at-rules/property.json": {
+      "css": {
+        "at-rules": {
+          "property": {
+            "inherits": {
+              "compat": {
+                "mdn_url": "https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@property/inherits",
+                "spec_url": "https://drafts.css-houdini.org/css-properties-values-api/#inherits-descriptor",
+                "support": {
+                  "chrome": {
+                    "version_added": "85"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "128"
+                  },
+                  "safari": {
+                    "version_added": "16.4"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "initial-value": {
+              "compat": {
+                "mdn_url": "https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@property/initial-value",
+                "spec_url": "https://drafts.css-houdini.org/css-properties-values-api/#initial-value-descriptor",
+                "support": {
+                  "chrome": {
+                    "version_added": "85"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "128"
+                  },
+                  "safari": {
+                    "version_added": "16.4"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "syntax": {
+              "compat": {
+                "mdn_url": "https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@property/syntax",
+                "spec_url": "https://drafts.css-houdini.org/css-properties-values-api/#the-syntax-descriptor",
+                "support": {
+                  "chrome": {
+                    "version_added": "85"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "128"
+                  },
+                  "safari": {
+                    "version_added": "16.4"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "compat": {
+              "mdn_url": "https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@property",
+              "spec_url": "https://drafts.css-houdini.org/css-properties-values-api/#at-property-rule",
+              "support": {
+                "chrome": {
+                  "version_added": "85"
+                },
+                "edge": "mirror",
+                "firefox": {
+                  "version_added": "128"
+                },
+                "safari": {
+                  "version_added": "16.4"
+                },
+                "safari_ios": "mirror"
+              }
+            }
+          }
+        }
+      }
+    },
+    "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/selectors/has.json": {
+      "css": {
+        "selectors": {
+          "has": {
+            "compat": {
+              "mdn_url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has",
+              "spec_url": "https://drafts.csswg.org/selectors/#relational",
+              "support": {
+                "chrome": {
+                  "version_added": "105"
+                },
+                "edge": "mirror",
+                "firefox": {
+                  "version_added": "121"
+                },
+                "safari": {
+                  "version_added": "15.4"
+                },
+                "safari_ios": "mirror"
+              }
+            }
+          }
+        }
+      }
+    },
+    "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/selectors/is.json": {
+      "css": {
+        "selectors": {
+          "is": {
+            "forgiving_selector_list": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/selectors/#typedef-forgiving-selector-list",
+                "support": {
+                  "chrome": {
+                    "version_added": "88"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "82"
+                  },
+                  "safari": {
+                    "version_added": "14"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "compat": {
+              "mdn_url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:is",
+              "spec_url": "https://drafts.csswg.org/selectors/#matches-pseudo",
+              "support": {
+                "chrome": [
+                  {
+                    "version_added": "88"
+                  },
+                  {
+                    "alternative_name": ":-webkit-any()",
+                    "version_added": "12",
+                    "notes": "Doesn't support combinators."
+                  }
+                ],
+                "edge": "mirror",
+                "firefox": [
+                  {
+                    "version_added": "78"
+                  },
+                  {
+                    "alternative_name": ":-moz-any()",
+                    "version_added": "4",
+                    "notes": [
+                      "Doesn't support combinators.",
+                      "See [bug 906353](https://bugzil.la/906353)."
+                    ]
+                  }
+                ],
+                "safari": [
+                  {
+                    "version_added": "14"
+                  },
+                  {
+                    "alternative_name": ":matches()",
+                    "version_added": "9"
+                  },
+                  {
+                    "alternative_name": ":-webkit-any()",
+                    "version_added": "5",
+                    "notes": "Doesn't support combinators."
+                  }
+                ],
+                "safari_ios": [
+                  {
+                    "version_added": "14"
+                  },
+                  {
+                    "alternative_name": ":matches()",
+                    "version_added": "9"
+                  },
+                  {
+                    "alternative_name": ":-webkit-any()",
+                    "version_added": "5",
+                    "notes": "Doesn't support combinators."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/selectors/where.json": {
+      "css": {
+        "selectors": {
+          "where": {
+            "forgiving_selector_list": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/selectors/#where-pseudo",
+                "support": {
+                  "chrome": {
+                    "version_added": "88"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "82"
+                  },
+                  "safari": {
+                    "version_added": "14"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "compat": {
+              "mdn_url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:where",
+              "spec_url": "https://drafts.csswg.org/selectors/#where-pseudo",
+              "support": {
+                "chrome": {
+                  "version_added": "88"
+                },
+                "edge": "mirror",
+                "firefox": {
+                  "version_added": "78"
+                },
+                "safari": {
+                  "version_added": "14"
+                },
+                "safari_ios": "mirror"
+              }
+            }
+          }
+        }
+      }
+    },
+    "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/selectors/not.json": {
+      "css": {
+        "selectors": {
+          "not": {
+            "selector_list": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/selectors/#negation",
+                "support": {
+                  "chrome": {
+                    "version_added": "88"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "84"
+                  },
+                  "safari": {
+                    "version_added": "9"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "compat": {
+              "mdn_url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:not",
+              "spec_url": "https://drafts.csswg.org/selectors/#negation",
+              "support": {
+                "chrome": {
+                  "version_added": "1"
+                },
+                "edge": {
+                  "version_added": "12"
+                },
+                "firefox": {
+                  "version_added": "1"
+                },
+                "safari": {
+                  "version_added": "3.1"
+                },
+                "safari_ios": "mirror"
+              }
+            }
+          }
+        }
+      }
+    },
+    "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/types/length.json": {
+      "css": {
+        "types": {
+          "length": {
+            "Q": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#Q",
+                "support": {
+                  "chrome": {
+                    "version_added": "63"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "49"
+                  },
+                  "safari": {
+                    "version_added": "13.1"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "cap": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#cap",
+                "support": {
+                  "chrome": {
+                    "version_added": "118"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "97"
+                  },
+                  "safari": {
+                    "version_added": "17.2"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "ch": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#ch",
+                "support": {
+                  "chrome": {
+                    "version_added": "27"
+                  },
+                  "edge": {
+                    "version_added": "12"
+                  },
+                  "firefox": {
+                    "version_added": "1",
+                    "notes": [
+                      "From Firefox 1 to Firefox 3, `ch` was the width of the _M_ character.",
+                      "From Firefox 1 to Firefox 3, `ch` did not work with [`border-width`](https://developer.mozilla.org/docs/Web/CSS/border-width) and [`outline-width`](https://developer.mozilla.org/docs/Web/CSS/outline-width) CSS properties."
+                    ]
+                  },
+                  "safari": {
+                    "version_added": "7"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "container_query_length_units": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-conditional-5/#container-lengths",
+                "support": {
+                  "chrome": {
+                    "version_added": "105"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "110"
+                  },
+                  "safari": {
+                    "version_added": "16"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "em": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#em",
+                "support": {
+                  "chrome": {
+                    "version_added": "1"
+                  },
+                  "edge": {
+                    "version_added": "12"
+                  },
+                  "firefox": {
+                    "version_added": "1"
+                  },
+                  "safari": {
+                    "version_added": "1"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "ex": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#ex",
+                "support": {
+                  "chrome": {
+                    "version_added": "1"
+                  },
+                  "edge": {
+                    "version_added": "12"
+                  },
+                  "firefox": {
+                    "version_added": "1"
+                  },
+                  "safari": {
+                    "version_added": "1"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "ic": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#ic",
+                "support": {
+                  "chrome": {
+                    "version_added": "106"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "97"
+                  },
+                  "safari": {
+                    "version_added": "15.4"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "lh": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#lh",
+                "support": {
+                  "chrome": {
+                    "version_added": "109"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "120"
+                  },
+                  "safari": {
+                    "version_added": "16.4"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "rcap": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#rcap",
+                "support": {
+                  "chrome": {
+                    "version_added": "118"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "147"
+                  },
+                  "safari": {
+                    "version_added": "17.2"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "rch": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#rch",
+                "support": {
+                  "chrome": {
+                    "version_added": "111"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "147"
+                  },
+                  "safari": {
+                    "version_added": "17.2"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "rem": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#rem",
+                "support": {
+                  "chrome": {
+                    "version_added": "4"
+                  },
+                  "edge": {
+                    "version_added": "12"
+                  },
+                  "firefox": {
+                    "version_added": "3.6"
+                  },
+                  "safari": {
+                    "version_added": "5"
+                  },
+                  "safari_ios": {
+                    "version_added": "4"
+                  }
+                }
+              }
+            },
+            "rex": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#rex",
+                "support": {
+                  "chrome": {
+                    "version_added": "111"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "147"
+                  },
+                  "safari": {
+                    "version_added": "17.2"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "ric": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#ric",
+                "support": {
+                  "chrome": {
+                    "version_added": "111"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "147"
+                  },
+                  "safari": {
+                    "version_added": "17.2"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "rlh": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#rlh",
+                "support": {
+                  "chrome": {
+                    "version_added": "111"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "120"
+                  },
+                  "safari": {
+                    "version_added": "16.4"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "vb": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#vb",
+                "support": {
+                  "chrome": {
+                    "version_added": "108"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "101"
+                  },
+                  "safari": {
+                    "version_added": "15.4"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "vh": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#vh",
+                "support": {
+                  "chrome": {
+                    "version_added": "20"
+                  },
+                  "edge": {
+                    "version_added": "12"
+                  },
+                  "firefox": {
+                    "version_added": "19",
+                    "notes": "Starting with version 21, viewport-percentage lengths are invalid in `@page`."
+                  },
+                  "safari": {
+                    "version_added": "6"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "vi": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#vi",
+                "support": {
+                  "chrome": {
+                    "version_added": "108"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "101"
+                  },
+                  "safari": {
+                    "version_added": "15.4"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "viewport_percentage_units_dynamic": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": [
+                  "https://drafts.csswg.org/css-values/#dvb",
+                  "https://drafts.csswg.org/css-values/#dvh",
+                  "https://drafts.csswg.org/css-values/#dvi",
+                  "https://drafts.csswg.org/css-values/#dvmax",
+                  "https://drafts.csswg.org/css-values/#dvmin",
+                  "https://drafts.csswg.org/css-values/#dvw"
+                ],
+                "support": {
+                  "chrome": {
+                    "version_added": "108"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "101"
+                  },
+                  "safari": {
+                    "version_added": "15.4"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "viewport_percentage_units_large": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": [
+                  "https://drafts.csswg.org/css-values/#lvb",
+                  "https://drafts.csswg.org/css-values/#lvh",
+                  "https://drafts.csswg.org/css-values/#lvi",
+                  "https://drafts.csswg.org/css-values/#lvmax",
+                  "https://drafts.csswg.org/css-values/#lvmin",
+                  "https://drafts.csswg.org/css-values/#lvw"
+                ],
+                "support": {
+                  "chrome": {
+                    "version_added": "108"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "101"
+                  },
+                  "safari": {
+                    "version_added": "15.4"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "viewport_percentage_units_small": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": [
+                  "https://drafts.csswg.org/css-values/#svb",
+                  "https://drafts.csswg.org/css-values/#svh",
+                  "https://drafts.csswg.org/css-values/#svi",
+                  "https://drafts.csswg.org/css-values/#svmax",
+                  "https://drafts.csswg.org/css-values/#svmin",
+                  "https://drafts.csswg.org/css-values/#svw"
+                ],
+                "support": {
+                  "chrome": {
+                    "version_added": "108"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "101"
+                  },
+                  "safari": {
+                    "version_added": "15.4"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "vmax": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#vmax",
+                "support": {
+                  "chrome": {
+                    "version_added": "26"
+                  },
+                  "edge": {
+                    "version_added": "16"
+                  },
+                  "firefox": {
+                    "version_added": "19",
+                    "notes": "Starting with version 21, viewport-percentage lengths are invalid in `@page`."
+                  },
+                  "safari": {
+                    "version_added": "7"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "vmin": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#vmin",
+                "support": {
+                  "chrome": {
+                    "version_added": "26"
+                  },
+                  "edge": [
+                    {
+                      "version_added": "12"
+                    },
+                    {
+                      "alternative_name": "vm",
+                      "version_added": "12"
+                    }
+                  ],
+                  "firefox": {
+                    "version_added": "19",
+                    "notes": "Starting with version 21, viewport-percentage lengths are invalid in `@page`."
+                  },
+                  "safari": {
+                    "version_added": "7"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "vw": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#vw",
+                "support": {
+                  "chrome": {
+                    "version_added": "20"
+                  },
+                  "edge": {
+                    "version_added": "12"
+                  },
+                  "firefox": {
+                    "version_added": "19",
+                    "notes": "Starting with version 21, viewport-percentage lengths are invalid in `@page`."
+                  },
+                  "safari": {
+                    "version_added": "6"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "compat": {
+              "mdn_url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Values/length",
+              "spec_url": "https://drafts.csswg.org/css-values/#lengths",
+              "support": {
+                "chrome": {
+                  "version_added": "1"
+                },
+                "edge": {
+                  "version_added": "12"
+                },
+                "firefox": {
+                  "version_added": "1"
+                },
+                "safari": {
+                  "version_added": "1"
+                },
+                "safari_ios": "mirror"
+              }
+            }
+          }
+        }
+      }
+    },
+    "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/types/calc.json": {
+      "css": {
+        "types": {
+          "calc": {
+            "color_component": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-color-5/#relative-colors",
+                "support": {
+                  "chrome": {
+                    "version_added": "119"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "128"
+                  },
+                  "safari": {
+                    "version_added": "16.4"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "gradient_color_stops": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-images-4/#typedef-color-stop-list",
+                "support": {
+                  "chrome": {
+                    "version_added": "19"
+                  },
+                  "edge": {
+                    "version_added": "12"
+                  },
+                  "firefox": {
+                    "version_added": "19"
+                  },
+                  "safari": {
+                    "version_added": "6"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "nested": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#calc-syntax",
+                "support": {
+                  "chrome": {
+                    "version_added": "51"
+                  },
+                  "edge": {
+                    "version_added": "16"
+                  },
+                  "firefox": {
+                    "version_added": "48"
+                  },
+                  "safari": {
+                    "version_added": "11"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "number_values": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://drafts.csswg.org/css-values/#number-value",
+                "support": {
+                  "chrome": {
+                    "version_added": "31"
+                  },
+                  "edge": {
+                    "version_added": "12"
+                  },
+                  "firefox": {
+                    "version_added": "48"
+                  },
+                  "safari": {
+                    "version_added": "6"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "typed_division_produces_unitless_number": {
+              "compat": {
+                "mdn_url": null,
+                "spec_url": "https://www.w3.org/TR/css-values-4/#calc-type-checking",
+                "support": {
+                  "chrome": {
+                    "version_added": "140"
+                  },
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "158"
+                  },
+                  "safari": {
+                    "version_added": "26"
+                  },
+                  "safari_ios": "mirror"
+                }
+              }
+            },
+            "compat": {
+              "mdn_url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Values/calc",
+              "spec_url": "https://drafts.csswg.org/css-values/#calc-func",
+              "support": {
+                "chrome": [
+                  {
+                    "version_added": "26"
+                  },
+                  {
+                    "prefix": "-webkit-",
+                    "version_added": "19"
+                  }
+                ],
+                "edge": {
+                  "version_added": "12"
+                },
+                "firefox": [
+                  {
+                    "version_added": "16",
+                    "notes": [
+                      "Before Firefox 59 `calc()` is not supported in `rgb()` and other color functions.",
+                      "Before Firefox 57 `calc(1*2*3)` is not parsed successfully.",
+                      "Firefox 57 increased the number of places `calc()` could substitute another value. See [bug 1350857](https://bugzil.la/1350857)."
+                    ]
+                  },
+                  {
+                    "prefix": "-moz-",
+                    "version_added": "4",
+                    "version_removed": "53"
+                  }
+                ],
+                "safari": [
+                  {
+                    "version_added": "7"
+                  },
+                  {
+                    "prefix": "-webkit-",
+                    "version_added": "6"
+                  }
+                ],
+                "safari_ios": "mirror"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

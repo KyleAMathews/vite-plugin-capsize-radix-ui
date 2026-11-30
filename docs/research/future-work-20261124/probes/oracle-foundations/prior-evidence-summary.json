@@ -1,0 +1,73 @@
+{
+  "linux-receiving/linux-chromium/platform.json": {
+    "status": "failed-or-unverified",
+    "os": {
+      "platform": "linux",
+      "architecture": "arm64",
+      "release": "7.0.14-linuxkit",
+      "version": "#1 SMP PREEMPT Tue Nov 10 17:08:40 UTC 2026",
+      "node": "v26.13.0",
+      "runner": {
+        "RUNNER_OS": null,
+        "RUNNER_ARCH": null,
+        "ImageOS": null,
+        "ImageVersion": null
+      },
+      "displayScaling": null
+    },
+    "exit": {
+      "code": 3,
+      "signal": null
+    }
+  },
+  "linux-receiving/linux-firefox-platform/platform.json": {
+    "status": "premises-recorded",
+    "os": {
+      "platform": "linux",
+      "architecture": "arm64",
+      "release": "7.0.14-linuxkit",
+      "version": "#1 SMP PREEMPT Tue Nov 10 17:08:40 UTC 2026",
+      "node": "v26.13.0",
+      "runner": {
+        "RUNNER_OS": null,
+        "RUNNER_ARCH": null,
+        "ImageOS": null,
+        "ImageVersion": null
+      },
+      "displayScaling": null
+    },
+    "exit": null
+  },
+  "rejectionPayloadGaps": [
+    {
+      "id": "oracles/browser-launch.ts:M6",
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:value-undefined:throw Error ( `Unsupported receiving engine: ${ requested } `)",
+      "line": 14,
+      "outcome": "survived",
+      "class": "not-judged"
+    },
+    {
+      "id": "oracles/browser-launch.ts:M16",
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:value-undefined:throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `)",
+      "line": 23,
+      "outcome": "survived",
+      "class": "not-judged"
+    },
+    {
+      "id": "oracles/browser-launch.ts:M20",
+      "key": "oracles/browser-launch.ts#receivingBrowserChoice:value-undefined:throw Error ( `Choose a receiving executable or product channel, not both` )",
+      "line": 25,
+      "outcome": "survived",
+      "class": "not-judged"
+    }
+  ],
+  "realBuiltCaretFault": [
+    {
+      "name": "demo-base-ui-editor-caret-visibility {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}",
+      "status": "failed",
+      "failures": [
+        "OracleViolation: demo-base-ui-editor-caret-visibility violated at checkpoint \"caret\" (law: caret visibility).\nLaw: For every tested focused empty base-ui editor, its native caret remains visibly painted both with and without placeholder text.\nDifference: {\"carets\":[{\"placeholder\":false,\"visible\":false,\"premises\":true},{\"placeholder\":true,\"visible\":false,\"premises\":true}],\"errors\":[]}\nHistory: {\"font\":\"josefin-sans\",\"family\":\"Josefin Sans\",\"field\":\"specimen\",\"size\":18.5,\"leading\":\"normal\",\"profile\":\"compact\"}\nAuthority: Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-22/24: retain native editing and caret while protecting controls.\nKnown limits: Four400normal static families at18.5px/normal/compact; actual specimen/search paths,DPR1. No custom caret height or shape promise. A screenshot instrument must pass the ordinary-native-input positive control before a failed capture is attributed to production.\nRerun: -t '^demo-base-ui-editor-caret-visibility(?: | > )\\{.font.:.josefin-sans.,.family.:.Josefin Sans.,.field.:.specimen.,.size.:18\\.5,.leading.:.normal.,.profile.:.compact.\\}$'\n    at violationError (file:///Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/@tanstack+oracles@https+++pkg.pr.new+TanStack+oracles+@tanstack+oracles@6d05f05_fast-ch_a40075c6779d520397589d3765345d8b/node_modules/@tanstack/oracles/dist/esm/oracle-property.js:1067:17)\n    at failure (file:///Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/@tanstack+oracles@https+++pkg.pr.new+TanStack+oracles+@tanstack+oracles@6d05f05_fast-ch_a40075c6779d520397589d3765345d8b/node_modules/@tanstack/oracles/dist/esm/oracle-property.js:1063:10)\n    at Object.run (file:///Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/@tanstack+oracles@https+++pkg.pr.new+TanStack+oracles+@tanstack+oracles@6d05f05_fast-ch_a40075c6779d520397589d3765345d8b/node_modules/@tanstack/oracles/dist/esm/oracle-property.js:231:15)\n    at file:///Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+      ]
+    }
+  ]
+}
