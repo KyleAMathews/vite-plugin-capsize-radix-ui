@@ -1,8 +1,24 @@
 # vite-plugin-capsize-radix
 
+The experimental **0.3.0-preview.20261126.1** snapshot uses [versioned GitHub prerelease tarballs](https://github.com/KyleAMathews/vite-plugin-capsize-radix-ui/releases/tag/typography-next-preview-20261126-01). Install its versioned tarball URL; start with [PREVIEW.md](PREVIEW.md) for current setup and limits. The package root remains the original plugin; the engine lives under `/typography`.
+
+The experimental [Inter-reference typography engine and live theme lab](docs/typography-engine.md)
+adds a typography.js-shaped API, native CSS and Radix output. See that guide for
+the new prototype; the instructions below describe the original Capsize plugin.
+
+The [engine roadmap and overnight queue](TODO.md) track completed work, open
+verification issues and the longer product backlog.
+
+The optional [live devtools](docs/devtools.md), local read-only
+[MCP inspector](docs/mcp.md), and [theme design skill](skills/typography-theme/SKILL.md)
+use the experimental engine. Cross-OS testing is planned in
+[the platform test design](docs/cross-os-testing.md).
+
 Generate bulletproof typography css for [@radix-ui/themes](https://www.radix-ui.com/)
 
 Now changing fonts is as easy as changing colors.
+
+Demo typography and spacing ownership: [audit and supported features](docs/demo-typography-audit.md).
 
 ## Why
 
@@ -169,3 +185,21 @@ to be slightly smaller than on desktop. We do that by shifting the text a size s
 - **defaultFontStack (FontMetrics[]): Optional**. An array of `FontMetrics` objects. Defaults to a System Font stack.
 - **headingFontStack (FontMetrics[]): Optional**. An array of `FontMetrics` objects. Defaults to your `defaultFontStack`.
 - **codingFontStack (FontMetrics[]): Optional**. An array of `FontMetrics` objects. Defaults to your `defaultFontStack`.
+
+## Typography engine prototype
+
+The typography.js-shaped prototype now has optional Radix Themes and MUI
+Material UI integrations, an interactive demo, and shared integration oracles.
+See [component integrations](docs/component-integrations.md) for APIs, native
+spacing relationships, portal setup and verification limits.
+
+### Live typography controls
+
+The experimental engine also exposes a controlled React panel from
+`vite-plugin-capsize-radix/typography/devtools`, with its stylesheet at
+`vite-plugin-capsize-radix/typography/devtools.css`. Radix controls and their styles are bundled; React and React DOM are the only
+runtime peers for the separate `typography-next-devtools` package. It works
+beside any supported integration. See [devtools setup](docs/devtools.md)
+for host-owned font loading, configuration compilation, diagnostics and exports.
+
+Base UI users: [spacing tokens and typography context values](docs/base-ui-spacing.md) are available through `createBaseUIThemeOptions`, including the Radix-equivalent `--space-1` through `--space-9` scale and `density`.

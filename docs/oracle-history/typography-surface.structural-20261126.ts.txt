@@ -1,0 +1,758 @@
+/**
+ * This receiving oracle enforces the facade's existing CSS-handoff law across
+ * the public options, helper defaults, semantic/Radix role map and style-node
+ * injection boundary. It owns src/typography/typography.ts together with the
+ * complementary reference-size, line-height and rhythm oracle.
+ *
+ * ```ts
+ * new Typography({baseLineHeight: undefined}).rhythm() // → '16px'
+ * new Typography({codeFontFamily: ['monospace']}).toJSON()
+ * // → a generic monospace family, rather than a quoted literal font name
+ * typography.toString({adapter: 'radix', scope: '#preview'})
+ * // → each semantic/Radix role receives its own scaled size and leading
+ * typography.injectStyles() // → one updated style node, when a document exists
+ * ```
+ * Optional fields retain defaults when omitted or explicitly undefined. A
+ * generic CSS family is a keyword, while a named face is a quoted string.
+ * The theme's body and heading measures are separate even when they share a
+ * token size. Managed flow/prose/native children consume their profile reserves
+ * without flex shrink. Direct headings retain their role at every rank; native
+ * margin variables reset locally so parent margins do not become child gaps;
+ * the reset preserves absence so an explicit zero can replace a prose gap.
+ * Scope selects the application receiving the rules; inline
+ * emphasis inherits the surrounding geometry and keeps its padding.
+ *
+ * For every valid theme, its public options and helpers preserve the authored
+ * values or familiar defaults. For every ready CSS handoff, all declared
+ * semantic and Radix roles convey the corresponding size, leading, font,
+ * weight, color, rhythm spacing and exterior reserves. For every style-node
+ * handoff, injection updates its selected node once, without creating a
+ * duplicate, and is inert without a document. These are receiving observations
+ * of the facade/API and CSS-handoff relationships adopted by Kyle Mathews
+ * (GitHub KyleAMathews), 2026-11-21, and typography.js's documented public API.
+ * CSS Fonts generic-family syntax supplies the keyword distinction.
+ *
+ * The model reads only public input options, independently retains defaults,
+ * and predicts numeric geometry via exp/log. Histories vary each undefined
+ * field, multi-face/generic stacks, all numeric settings, scope, adapter and
+ * injection state. The driver uses a controlled document for injection; the
+ * standalone receiving audit checks the real DOM and browsers. This does not
+ * claim arbitrary CSS expression equivalence, arbitrary selector validity,
+ * browser paint, responsive variants, portals or full typography.js parity.
+ * General spacing uses normalized body size independently of leading; list and
+ * quote insets use 1.5 body sizes, tables 1 inline and .75 vertically.
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23.
+ */
+import fc from "fast-check"
+import {
+  oracleProperty,
+  pass,
+  violation,
+  type Observation,
+} from "@tanstack/oracles"
+import inter from "@capsizecss/metrics/inter/regular"
+import {
+  Typography,
+  typographySteps,
+  verticalProfiles,
+  type TypographyOptions,
+  type Stylesheet,
+} from "../src/typography/typography"
+
+const fields = [
+  `title`,
+  `baseFontSize`,
+  `baseLineHeight`,
+  `headerLineHeight`,
+  `scaleRatio`,
+  `bodyFontFamily`,
+  `headerFontFamily`,
+  `codeFontFamily`,
+  `bodyWeight`,
+  `headerWeight`,
+  `boldWeight`,
+  `bodyColor`,
+  `headerColor`,
+  `blockMarginBottom`,
+  `profile`,
+] as const
+const arbitrary = fc.record({
+  undefinedField: fc.constantFrom(
+    `defaults` as const,
+    `none` as const,
+    ...fields
+  ),
+  base: fc.double({ min: 9, max: 24, noNaN: true }),
+  ratio: fc.double({ min: 1, max: 2, noNaN: true }),
+  bodyLeading: fc.double({ min: 0.5, max: 2.5, noNaN: true }),
+  headingLeading: fc.double({ min: 0.5, max: 2.5, noNaN: true }),
+  spacing: fc.double({ min: 0, max: 2, noNaN: true }),
+  body: fc.array(
+    fc.constantFrom(`Inter`, `Work Sans`, `sans-serif`, `system-ui`),
+    { minLength: 1, maxLength: 3 }
+  ),
+  heading: fc.array(
+    fc.constantFrom(`Raleway`, `Playfair Display`, `serif`, `ui-serif`),
+    { minLength: 1, maxLength: 3 }
+  ),
+  code: fc.array(
+    fc.constantFrom(`Source Code Pro`, `monospace`, `ui-monospace`),
+    { minLength: 1, maxLength: 3 }
+  ),
+  weight: fc.constantFrom(400, 500, 700, `normal` as const, `bold` as const),
+  headerWeight: fc.constantFrom(
+    400,
+    600,
+    700,
+    `normal` as const,
+    `bold` as const
+  ),
+  boldWeight: fc.constantFrom(600, 700, `bold` as const),
+  bodyColor: fc.constantFrom(`inherit`, `#332211`, `rgb(22, 33, 44)`),
+  headerColor: fc.constantFrom(`inherit`, `#224433`, `rgb(44, 33, 22)`),
+  above: fc.double({ min: 1, max: 2, noNaN: true }),
+  below: fc.double({ min: 0, max: 0.8, noNaN: true }),
+  bleed: fc.double({ min: 0, max: 4, noNaN: true }),
+  adapter: fc.constantFrom(`css` as const, `radix` as const),
+  scope: fc.constantFrom(`.typography`, `#preview`, `.theme-a`),
+  defaultStyles: fc.boolean(),
+  document: fc.constantFrom(
+    `server` as const,
+    `fresh` as const,
+    `existing` as const
+  ),
+  customId: fc.boolean(),
+})
+type History = typeof arbitrary extends fc.Arbitrary<infer T> ? T : never
+function input(h: History): TypographyOptions | undefined {
+  if (h.undefinedField === `defaults`) return undefined
+  const options: TypographyOptions = {
+    title: `A theme`,
+    baseFontSize: `${h.base}px`,
+    baseLineHeight: h.bodyLeading,
+    headerLineHeight: h.headingLeading,
+    scaleRatio: h.ratio,
+    bodyFontFamily: [...h.body],
+    headerFontFamily: [...h.heading],
+    codeFontFamily: [...h.code],
+    bodyWeight: h.weight,
+    headerWeight: h.headerWeight,
+    boldWeight: h.boldWeight,
+    bodyColor: h.bodyColor,
+    headerColor: h.headerColor,
+    blockMarginBottom: h.spacing,
+    profile: { above: h.above, below: h.below, bleed: h.bleed },
+  }
+  if (h.undefinedField !== `none`)
+    Object.assign(options, { [h.undefinedField]: undefined })
+  return options
+}
+function model(h: History) {
+  const i = input(h)
+  const o = {
+    title: i?.title ?? `Untitled`,
+    baseFontSize: i?.baseFontSize ?? `16px`,
+    baseLineHeight: i?.baseLineHeight ?? 1.45,
+    headerLineHeight: i?.headerLineHeight ?? 1.1,
+    scaleRatio: i?.scaleRatio ?? 2,
+    bodyFontFamily: i?.bodyFontFamily ?? [`Inter`],
+    headerFontFamily: i?.headerFontFamily ?? i?.bodyFontFamily ?? [`Inter`],
+    codeFontFamily: i?.codeFontFamily ?? [`monospace`],
+    codeBlockFontSize: `${Number.parseFloat(i?.baseFontSize ?? `16px`) * 0.85}px`,
+    codeBlockLineHeight: `body`,
+    bodyWeight: i?.bodyWeight ?? `normal`,
+    headerWeight: i?.headerWeight ?? `bold`,
+    boldWeight: i?.boldWeight ?? `bold`,
+    bodyColor: i?.bodyColor ?? `inherit`,
+    headerColor: i?.headerColor ?? `inherit`,
+    blockMarginBottom: i?.blockMarginBottom ?? 1,
+    paragraphSeparation: { mode: `gap` as const },
+    profile: i?.profile ?? { above: 1.5, below: 0.45, bleed: 2 },
+    coverage: i?.coverage ?? { sets: [`basic-latin`], samples: [] },
+  }
+  const base = Number.parseFloat(o.baseFontSize),
+    size = (s: number) => base * Math.exp(s * Math.log(o.scaleRatio)),
+    body = (s: number) => size(s) * Number(o.baseLineHeight),
+    heading = (s: number) => size(s) * Number(o.headerLineHeight),
+    rhythm = (n: number) => n * base
+  return {
+    o,
+    base,
+    size,
+    body,
+    heading,
+    rhythm,
+    scope: h.defaultStyles ? `.typography` : h.scope,
+    adapter: h.defaultStyles ? `css` : h.adapter,
+    capRatio: inter.capHeight / inter.unitsPerEm,
+  }
+}
+function witness(h: History): History {
+  return {
+    ...h,
+    undefinedField: `none`,
+    base: 15.5,
+    ratio: 1.7,
+    bodyLeading: 1.25,
+    headingLeading: 1.1,
+    spacing: 0.75,
+    body: [`Work Sans`, `sans-serif`],
+    heading: [`Playfair Display`, `serif`],
+    code: [`Source Code Pro`, `monospace`],
+    weight: 500,
+    headerWeight: 600,
+    boldWeight: 700,
+    bodyColor: `#332211`,
+    headerColor: `#224433`,
+    above: 1.5,
+    below: 0.45,
+    bleed: 2,
+    adapter: `radix`,
+    scope: `#preview`,
+    defaultStyles: false,
+    document: `fresh`,
+    customId: true,
+  }
+}
+const histories = {
+  arbitrary,
+  runs: 100,
+  fixedSeeds: [20261121],
+  bases: 1,
+  states: [
+    ...fields.map((f) => `undefined-${f}`),
+    `defaults`,
+    `generic`,
+    `css`,
+    `radix`,
+    `server`,
+    `fresh`,
+    `existing`,
+    `default-styles`,
+    `custom-scope`,
+  ],
+  constructed: [
+    ...fields.map((field) => ({
+      name: `undefined ${field}`,
+      enters: [`undefined-${field}`],
+      build: (h: History): History => ({
+        ...witness(h),
+        undefinedField: field,
+      }),
+    })),
+    {
+      name: `all defaults`,
+      enters: [`defaults`],
+      build: (h: History): History => ({
+        ...witness(h),
+        undefinedField: `defaults`,
+      }),
+    },
+    {
+      name: `generic stacks`,
+      enters: [`generic`, `radix`, `custom-scope`],
+      build: witness,
+    },
+    {
+      name: `semantic`,
+      enters: [`css`],
+      build: (h: History): History => ({ ...witness(h), adapter: `css` }),
+    },
+    ...([`server`, `fresh`, `existing`] as const).map((document) => ({
+      name: `document ${document}`,
+      enters: [document],
+      build: (h: History): History => ({ ...witness(h), document }),
+    })),
+    {
+      name: `default stylesheet arguments`,
+      enters: [`default-styles`],
+      build: (h: History): History => ({ ...witness(h), defaultStyles: true }),
+    },
+  ],
+}
+function reached(h: History) {
+  return [
+    h.document,
+    h.defaultStyles ? `css` : h.adapter,
+    ...(fields.some((f) => f === h.undefinedField)
+      ? [`undefined-${h.undefinedField}`]
+      : []),
+    ...(h.undefinedField === `defaults` ? [`defaults`] : []),
+    ...(h.code.includes(`monospace`) ? [`generic`] : []),
+    ...(h.defaultStyles ? [`default-styles`] : []),
+    ...(!h.defaultStyles && h.scope !== `.typography` ? [`custom-scope`] : []),
+  ]
+}
+
+// A controlled document records public writes; cleanup restores the real
+// descriptor even when production throws. No assertions belong in the driver.
+function injection(
+  t: Typography,
+  h: History,
+  styleOptions?: { adapter: `css` | `radix`; scope: string }
+) {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, `document`)
+  const id = h.customId ? `theme-preview` : `typography.js`
+  type Node = { id: string; textContent: string; tag: string }
+  const nodes: Node[] =
+    h.document === `existing`
+      ? [{ id, textContent: `old theme`, tag: `style` }]
+      : []
+  let appends = 0,
+    creates = 0
+  try {
+    if (h.document === `server`) Reflect.deleteProperty(globalThis, `document`)
+    else
+      Object.defineProperty(globalThis, `document`, {
+        configurable: true,
+        value: {
+          getElementById: (key: string) =>
+            nodes.find((n) => n.id === key) ?? null,
+          createElement: (tag: string) => {
+            creates++
+            return { id: ``, textContent: ``, tag }
+          },
+          head: {
+            append: (node: Node) => {
+              appends++
+              const index = nodes.indexOf(node)
+              if (index >= 0) nodes.splice(index, 1)
+              nodes.push(node)
+            },
+          },
+        },
+      })
+    if (h.customId) t.injectStyles(styleOptions, id)
+    else t.injectStyles(styleOptions)
+    return { nodes, appends, creates }
+  } finally {
+    if (descriptor) Object.defineProperty(globalThis, `document`, descriptor)
+    else Reflect.deleteProperty(globalThis, `document`)
+  }
+}
+function driver(
+  h: History,
+  observe: (checkpoint: string, value: unknown) => void
+) {
+  try {
+    const t = new Typography(input(h)),
+      opts = h.defaultStyles
+        ? undefined
+        : { adapter: h.adapter, scope: h.scope }
+    observe(`surface`, {
+      ok: true,
+      options: t.options,
+      defaultScale: t.scale(),
+      defaultRhythm: t.rhythm(),
+      referenceSizes: t.getReferenceSizes(),
+      extraReferenceSizes: t.getReferenceSizes([0.375]),
+      json: t.toJSON(opts),
+      css: t.toString(opts),
+      alias: t.createStyles(opts),
+      injection: injection(t, h, opts),
+      steps: typographySteps,
+      profiles: verticalProfiles,
+    })
+  } catch (error) {
+    observe(`surface`, { ok: false, error })
+  }
+}
+interface Outcome {
+  ok: boolean
+  options: Required<TypographyOptions>
+  defaultScale: { fontSize: string; lineHeight?: string }
+  defaultRhythm: string
+  referenceSizes: number[]
+  extraReferenceSizes: number[]
+  json: Stylesheet
+  css: string
+  alias: string
+  injection: {
+    nodes: { id: string; textContent: string; tag: string }[]
+    creates: number
+    appends: number
+  }
+  steps: number[]
+  profiles: typeof verticalProfiles
+}
+function outcome(trace: readonly Observation[]) {
+  return trace.find((o) => o.checkpoint === `surface`)?.value as
+    | Outcome
+    | undefined
+}
+function near(a: number, b: number) {
+  return Number.isFinite(a) && Math.abs(a - b) < 1e-8
+}
+// CSS numeric tokens exclude JS-only forms and a space before the unit.
+// Keep decimal/scientific values and the same numeric tolerance as before.
+function cssLength(value: string | undefined, allowUnitlessZero = false) {
+  const match = value?.match(/^([+-]?(?:\d*\.\d+|\d+)(?:[eE][+-]?\d+)?)(px)?$/)
+  if (!match || (!match[2] && !(allowUnitlessZero && Number(match[1]) === 0)))
+    return Number.NaN
+  return Number(match[1])
+}
+const generics = new Set([
+  `serif`,
+  `sans-serif`,
+  `monospace`,
+  `cursive`,
+  `fantasy`,
+  `system-ui`,
+  `ui-serif`,
+  `ui-sans-serif`,
+  `ui-monospace`,
+  `ui-rounded`,
+  `emoji`,
+  `math`,
+  `fangsong`,
+])
+const font = (names: readonly string[]) =>
+  names.map((n) => (generics.has(n) ? n : JSON.stringify(n))).join(`, `)
+const steps = [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2]
+oracleProperty({
+  id: `typography-public-css-handoff`,
+  owns: [`src/typography/typography.ts`, `src/typography/prose-styles.ts`],
+  law: {
+    statement: `For every valid theme, the public facade preserves authored/default options and helpers, conveys all semantic/Radix role relationships in scoped CSS, and injects exactly one selected style node when a document exists.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: preserve the typography.js-style API and support native CSS and Radix with one theme. Original typography.js public API: https://github.com/KyleAMathews/typography.js/blob/master/packages/typography/src/index.js ; CSS Fonts generic families are keywords, not quoted family names.`,
+    limits: `Controlled document; finite numeric themes; valid scopes .typography/#preview/.theme-a; each optional field undefined individually. No arbitrary CSS spelling equivalence, actual DOM paint, responsive variants, portals, mutation after construction or complete legacy hooks.`,
+  },
+  histories,
+  model,
+  reached,
+  driver,
+  check: (h, trace, m) => {
+    const o = outcome(trace),
+      fail = (message: string) => violation(`surface`, message, `CSS handoff`)
+    if (!o?.ok) return fail(`valid public call did not return`)
+    if (JSON.stringify(o.options) !== JSON.stringify(m.o))
+      return fail(`public options lose defaults or authored values`)
+    if (
+      !near(Number.parseFloat(o.defaultScale.fontSize), m.base) ||
+      !near(Number.parseFloat(o.defaultScale.lineHeight!), m.body(0)) ||
+      !near(Number.parseFloat(o.defaultRhythm), m.rhythm(1))
+    )
+      return fail(`default helper arguments differ`)
+    if (o.referenceSizes.length || o.extraReferenceSizes.length)
+      return fail(`numeric themes require no normal measurements`)
+    if (
+      JSON.stringify(o.steps) !== JSON.stringify(steps) ||
+      JSON.stringify(o.profiles) !==
+        JSON.stringify({
+          compact: { above: 1.3, below: 0.3, bleed: 2 },
+          regular: { above: 1.5, below: 0.45, bleed: 2 },
+          extended: { above: 2.4, below: 0.7, bleed: 2 },
+        })
+    )
+      return fail(`public token or profile catalogue differs`)
+    const expected: Record<string, Record<string, string | number>> = {}
+    const put = (selector: string, values: Record<string, string | number>) => {
+      expected[selector] = { ...expected[selector], ...values }
+    }
+    const block = (
+      step: number,
+      heading = false
+    ): Record<string, string | number> => ({
+      "font-size": m.size(step),
+      "line-height": heading ? m.heading(step) : m.body(step),
+      "text-box": `trim-both ex alphabetic`,
+      "padding-block-start": `@top:${m.o.profile.above * m.size(step) * m.capRatio + m.o.profile.bleed}`,
+      "padding-block-end":
+        m.o.profile.below * m.size(step) * m.capRatio + m.o.profile.bleed,
+      "font-family": font(heading ? m.o.headerFontFamily : m.o.bodyFontFamily),
+      "font-weight": String(heading ? m.o.headerWeight : m.o.bodyWeight),
+    })
+    put(m.scope, {
+      "font-family": font(m.o.bodyFontFamily),
+      "font-size": m.base,
+      "line-height": m.body(0),
+      "font-weight": String(m.o.bodyWeight),
+      color: m.o.bodyColor,
+      "--type-rhythm": m.rhythm(1),
+      "--type-profile-above": String(m.o.profile.above),
+      "--type-profile-below": String(m.o.profile.below),
+      "--type-profile-bleed": m.o.profile.bleed,
+    })
+    for (const [i, s] of steps.entries())
+      put(m.scope, {
+        [`--type-size-${i + 1}`]: m.size(s),
+        [`--type-line-height-${i + 1}`]: m.body(s),
+        [`--type-heading-line-height-${i + 1}`]: m.heading(s),
+      })
+    // These receiving locations belong to the same role and reference-layout
+    // law: protected bounds must not add gaps, inherit parent margins, or shrink.
+    const before = `var(--type-before-offset, 0px)`,
+      after = `var(--type-after-offset, 0px)`,
+      proseAfter = `@after:${m.rhythm(m.o.blockMarginBottom)}`
+    put(`${m.scope} .type-flow`, {
+      display: `flex`,
+      "flex-direction": `column`,
+    })
+    put(`${m.scope} .type-flow > :where(p, h1, h2, h3, h4, h5, h6)`, {
+      "margin-block-start": before,
+      "margin-block-end": after,
+      "flex-shrink": `0`,
+    })
+    put(
+      `${m.scope} .type-flow > :where(p:not(.rt-Text):not(.MuiTypography-root))`,
+      block(0)
+    )
+    put(`${m.scope} .type-prose`, { "overflow-wrap": `break-word` })
+    put(
+      `${m.scope} .type-prose > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)`,
+      {
+        "margin-block-start": before,
+        "margin-block-end": proseAfter,
+        "flex-shrink": `0`,
+      }
+    )
+    put(`${m.scope} .type-prose > :last-child`, { "margin-block-end": after })
+    put(
+      `${m.scope} .type-prose p:where(:not(.rt-Text):not(.MuiTypography-root))`,
+      {
+        ...block(0),
+      }
+    )
+    put(`${m.scope} .type-prose :where(li + li)`, {
+      "margin-block-start": `0`,
+    })
+    put(`${m.scope} .type-prose :where(strong, b, dt, th)`, {
+      "font-weight": String(m.o.boldWeight),
+    })
+    put(`${m.scope} .type-prose :where(code, pre, kbd, samp)`, {
+      "font-family": font(m.o.codeFontFamily),
+    })
+    // Protection and reference placement belong to the rendered control oracle
+    // (integration-control-reference-placement), not one padding expression.
+    put(`${m.scope} .type-control-label`, {
+      display: `block`,
+      "text-box": `trim-both cap alphabetic`,
+    })
+    for (const [i, s] of [1, 0.75, 0.5, 0.25, 0, -0.25].entries()) {
+      put(
+        `${m.scope} .type-flow > :where(h${i + 1}:not(.rt-Heading):not(.MuiTypography-root))`,
+        {
+          ...block(s, true),
+          color: m.o.headerColor,
+        }
+      )
+      put(`${m.scope} .type-prose > h${i + 1}`, {
+        "margin-block-start": before,
+        "margin-block-end": proseAfter,
+      })
+      put(
+        `${m.scope} .type-prose h${i + 1}:where(:not(.rt-Heading):not(.MuiTypography-root))`,
+        {
+          ...block(s, true),
+          color: m.o.headerColor,
+          "margin-block": `@pair:0,${m.rhythm(m.o.blockMarginBottom)}`,
+        }
+      )
+    }
+    if (m.adapter === `radix`) {
+      put(`:where(${m.scope} .rt-Text, ${m.scope} .rt-Heading)`, {
+        "--margin-top": `initial`,
+        "--margin-bottom": `initial`,
+      })
+      put(
+        `${m.scope} :is(.rt-Flex, .rt-Grid, .type-flow) > :where(p.rt-Text, div.rt-Text, .rt-Heading)`,
+        {
+          "margin-block-start": `calc(var(--margin-top, 0px) + var(--type-before-offset, 0px))`,
+          "margin-block-end": `calc(var(--margin-bottom, 0px) + var(--type-after-offset, 0px))`,
+          "flex-shrink": `0`,
+        }
+      )
+      put(m.scope, {
+        "--default-font-family": font(m.o.bodyFontFamily),
+        "--heading-font-family": font(m.o.headerFontFamily),
+        "--code-font-family": font(m.o.codeFontFamily),
+        "--em-font-family": font(m.o.bodyFontFamily),
+        "--quote-font-family": font(m.o.bodyFontFamily),
+        "--heading-font-size-adjust": `1`,
+        "--code-font-size-adjust": `1`,
+        "--em-font-size-adjust": `1`,
+        "--quote-font-size-adjust": `1`,
+        "--strong-font-size-adjust": `1`,
+        "--default-font-size": m.base,
+        "--default-line-height": m.body(0),
+        "--font-weight-regular": String(m.o.bodyWeight),
+        "--font-weight-bold": String(m.o.boldWeight),
+        "--strong-font-weight": String(m.o.boldWeight),
+      })
+      for (const [i, s] of steps.entries()) {
+        put(m.scope, {
+          [`--font-size-${i + 1}`]: m.size(s),
+          [`--line-height-${i + 1}`]: m.body(s),
+          [`--heading-line-height-${i + 1}`]: m.heading(s),
+        })
+        put(`${m.scope} :where(.rt-Text.rt-r-size-${i + 1})`, {
+          "font-size": m.size(s),
+          "line-height": m.body(s),
+        })
+        put(`${m.scope} :where(.rt-Heading.rt-r-size-${i + 1})`, {
+          ...block(s, true),
+          color: m.o.headerColor,
+        })
+        put(
+          `${m.scope} :where(p.rt-Text.rt-r-size-${i + 1}, div.rt-Text.rt-r-size-${i + 1})`,
+          block(s)
+        )
+      }
+      put(
+        `${m.scope} :where(.rt-TextFieldRoot, .rt-BaseButton, .rt-SelectTrigger)`,
+        {} // Native frame height is measured by integration-control-native-roles.
+      )
+      put(`${m.scope} :where(.rt-TextFieldInput)`, {})
+    }
+    for (const [selector, values] of Object.entries(expected)) {
+      const actual = o.json[selector]
+      if (!actual) return fail(`missing receiving selector ${selector}`)
+      for (const [property, value] of Object.entries(values)) {
+        const got = actual[property]
+        if (typeof value === `number`) {
+          if (!near(cssLength(got), value))
+            return fail(`${selector} ${property} should convey ${value}px`)
+        } else if (value.startsWith(`@top:`)) {
+          const match = got?.match(/^calc\(([^p]+)px - 1ex\)$/)
+          if (
+            !match ||
+            !near(cssLength(`${match[1]}px`), Number(value.slice(5)))
+          )
+            return fail(`${selector} outside top differs`)
+        } else if (value.startsWith(`@after:`)) {
+          const match = got?.match(
+            /^calc\((.+)px \+ var\(--type-after-offset, 0px\)\)$/
+          )
+          if (
+            !match ||
+            !near(cssLength(`${match[1]}px`), Number(value.slice(7)))
+          )
+            return fail(`${selector} reference spacing differs`)
+        } else if (value.startsWith(`@pair:`)) {
+          const numbers = value.slice(6).split(`,`).map(Number),
+            actuals = got?.split(/\s+/).map((token) => cssLength(token, true))
+          if (
+            !actuals ||
+            actuals.length !== 2 ||
+            actuals.some((n, i) => !near(n, numbers[i]))
+          )
+            return fail(`${selector} rhythm margins differ`)
+        } else if (got !== value)
+          return fail(`${selector} ${property} differs: ${String(got)}`)
+      }
+    }
+    const i = o.injection
+    if (h.document === `server`) {
+      if (i.nodes.length || i.creates || i.appends)
+        return fail(`server injection had effects`)
+    } else if (
+      i.nodes.length !== 1 ||
+      i.nodes[0].id !== (h.customId ? `theme-preview` : `typography.js`) ||
+      i.nodes[0].tag !== `style` ||
+      i.nodes[0].textContent !== o.css ||
+      i.creates !== (h.document === `fresh` ? 1 : 0) ||
+      i.appends !== (h.document === `fresh` ? 1 : 0)
+    )
+      return fail(`style injection did not update exactly one selected node`)
+    if (o.alias !== o.css) return fail(`legacy createStyles alias differs`)
+    return pass
+  },
+  calibrations: [
+    ...[
+      [`plain length`, `#preview`, `font-size`],
+      [
+        `outside top`,
+        `#preview .type-prose h6:where(:not(.rt-Heading):not(.MuiTypography-root))`,
+        `padding-block-start`,
+      ],
+      [
+        `rhythm pair`,
+        `#preview .type-prose h6:where(:not(.rt-Heading):not(.MuiTypography-root))`,
+        `margin-block`,
+      ],
+      [`reference gap`, `#preview .type-prose > h6`, `margin-block-end`],
+    ].map(([name, selector, property]) => ({
+      name: `invalid CSS numeric token in ${name}`,
+      law: `CSS handoff`,
+      history: { constructed: `generic stacks` },
+      corrupt: (trace: readonly Observation[]) =>
+        trace.map((item) => {
+          const o = item.value as Outcome,
+            json = { ...o.json, [selector]: { ...o.json[selector] } }
+          json[selector][property] = json[selector][property].replace(
+            `px`,
+            ` px`
+          )
+          return { ...item, value: { ...o, json } }
+        }),
+    })),
+    ...[
+      [
+        `flow heading role`,
+        `#preview .type-flow > :where(h6:not(.rt-Heading):not(.MuiTypography-root))`,
+        `line-height`,
+      ],
+      [
+        `flow profile reserves`,
+        `#preview .type-flow > :where(p, h1, h2, h3, h4, h5, h6)`,
+        `flex-shrink`,
+      ],
+      [
+        `prose profile reserves`,
+        `#preview .type-prose > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)`,
+        `flex-shrink`,
+      ],
+      [
+        `last heading correction`,
+        `#preview .type-prose > h6`,
+        `margin-block-start`,
+      ],
+      [
+        `terminal gap`,
+        `#preview .type-prose > :last-child`,
+        `margin-block-end`,
+      ],
+      [
+        `native margin isolation`,
+        `:where(#preview .rt-Text, #preview .rt-Heading)`,
+        `--margin-top`,
+      ],
+      [
+        `native profile reserves`,
+        `#preview :is(.rt-Flex, .rt-Grid, .type-flow) > :where(p.rt-Text, div.rt-Text, .rt-Heading)`,
+        `flex-shrink`,
+      ],
+    ].map(([name, selector, property]) => ({
+      name: `drop ${name}`,
+      law: `CSS handoff`,
+      history: { constructed: `generic stacks` },
+      corrupt: (trace: readonly Observation[]) =>
+        trace.map((item) => {
+          const o = item.value as Outcome,
+            json = { ...o.json, [selector]: { ...o.json[selector] } }
+          delete json[selector][property]
+          return { ...item, value: { ...o, json } }
+        }),
+    })),
+    {
+      name: `drop a receiving semantic role`,
+      law: `CSS handoff`,
+      history: { constructed: `generic stacks` },
+      corrupt: (trace) =>
+        trace.map((item) => {
+          const o = item.value as Outcome
+          return {
+            ...item,
+            value: {
+              ...o,
+              json: {
+                ...o.json,
+                [`#preview .type-prose h2:where(:not(.rt-Heading):not(.MuiTypography-root))`]:
+                  {},
+              },
+            },
+          }
+        }),
+    },
+  ],
+})

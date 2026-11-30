@@ -1,0 +1,536 @@
+# Component integrations
+
+The core retains the typography.js-style settings. `baseFontSize: "16px"`
+means Inter at 16px as the visual reference. Fonts normalize to that reference;
+body and heading line height stay explicit, and exterior profiles reserve room
+without changing either size or line height.
+
+## Theme boundaries
+
+Every adapter returns `rootProps`, `portalProps` and `css`. Mount the CSS once,
+spread the root props on its wrapper, and spread the portal props on each native
+popup root. MUI additionally returns `options` for `createTheme`. Use a distinct
+single CSS class identifier for each distinct theme. Recompute the packet when
+settings change.
+
+Generated styles use CSS `@scope` and stop before any nested element marked
+`data-typography-scope`. This shared marker works across adapters, including a
+raw CSS theme inside a component theme. Keep the marker when merging props.
+Current CSS `@scope` support is required; older browsers are unverified.
+
+Raw `typography.toString({ scope: ".article-type" })` uses the same boundary.
+Mark its wrapper and any portalled copies explicitly:
+
+```html
+<article class="article-type" data-typography-scope>...</article>
+```
+
+`toJSON()` retains its flat selector/declaration map. A consumer that emits that
+map itself must preserve these boundaries; the flat map alone is not isolated.
+
+## Native spacing
+
+A native 16px spacing request becomes one body rhythm. Density scales layout
+spacing independently; it does not change type size, line height or rhythm().
+
+| Request      | Native pixels | At a 16px body rhythm |
+| ------------ | ------------: | --------------------: |
+| Radix space1 |             4 |                   4px |
+| Radix space4 |            16 |                  16px |
+| Radix space5 |            24 |                  24px |
+| Radix space9 |            64 |                  64px |
+| MUI spacing1 |             8 |                   8px |
+| MUI spacing2 |            16 |                  16px |
+| MUI spacing3 |            24 |                  24px |
+
+Each framework retains its native relationships and token numbers. Use matching
+physical requests when comparing hosts. `theme.rhythm(.5)` still means half a
+normalized body size. Negative margins, zero and fractional MUI spacing work through
+the native APIs. Gaps and padding use nonnegative requests. Heading leading,
+font choice and exterior profiles do not change the spacing scale.
+
+Explicit vertical margins on native text replace the prose default on that
+edge. Zero is an explicit request. Removing the prop restores the default;
+terminal cleanup removes only an omitted trailing gap. Profile corrections
+remain separate, so changing the protective profile does not add paragraph
+space. In native stacks, an authored margin still combines with the stack's
+own gap in the normal way.
+
+For example, with a16px body size, a20px body line and a16px prose gap, two single-line body
+paragraphs normally have baselines36px apart. Radix `mb="0"` or MUI
+`sx={{ mb: 0 }}` on the first paragraph makes that20px. Radix `mb="2"` and
+MUI `sx={{ mb: 1 }}` each request8px with this rhythm and density1, making
+it28px. An explicit end margin also remains on a terminal paragraph.
+
+MUI Typography uses `sx` for spacing, including numeric values, aliases,
+ordered arrays, theme callbacks, responsive requests and finite CSS length
+shorthands. `gutterBottom` requests its native gutter; `sx={{ mb: 0 }}` can
+remove it. `gutterBottom={false}` means no native gutter request and therefore
+retains any applicable prose default. Radix retains its own margin props,
+tokens and breakpoint semantics. The adapter supports finite reference-space
+lengths here; automatic margins, CSS-wide inheritance values and arbitrary
+nested sx selectors are outside this composition contract.
+
+MUI's returned theme options now include a native style callback that uses
+the receiving theme's `unstable_sx` resolver. Pass the options directly to
+`createTheme`, as below; JSON serialization would discard that callback.
+The optional adapter still imports neither React nor a MUI runtime.
+
+## Radix Themes
+
+```tsx
+import { Typography } from "vite-plugin-capsize-radix/typography"
+import { createRadixThemeOptions } from "vite-plugin-capsize-radix/typography/radix"
+
+const typography = new Typography({ baseLineHeight: 1.25 })
+const radix = createRadixThemeOptions(typography, {
+  className: "app-type",
+  density: 1,
+})
+
+if (radix.status === "ready") {
+  // Mount the stylesheet once. Replace its text when the theme changes.
+  return (
+    <>
+      <style>{radix.css}</style>
+      <Theme {...radix.rootProps}>
+        <Flex gap="4" p="2">
+          ...
+        </Flex>
+        <Dialog.Root>
+          <Dialog.Trigger>
+            <Button>Open</Button>
+          </Dialog.Trigger>
+          <Dialog.Content {...radix.portalProps}>...</Dialog.Content>
+        </Dialog.Root>
+      </Theme>
+    </>
+  )
+}
+```
+
+Radix recreates its Theme in portals without copying custom classes. Spread
+`portalProps` on each portalled Content (Dialog, Select, DropdownMenu, Popover,
+etc.). Recompute the adapter after changing settings; open content keeps its
+scope while the stylesheet changes. Use distinct CSS class identifiers for
+neighboring/nested typography themes. Merge extra classes after spreading these
+props. Scope names are single CSS class identifiers.
+
+The lower-level `typography.toString({ adapter: "radix", scope, density })`
+continues to work. It now maps `--space-1` through `--space-9` as well as native
+type tokens. Import Radix's stylesheet before the generated CSS.
+
+## MUI Material UI
+
+```tsx
+import {
+  createTheme,
+  ThemeProvider,
+  Stack,
+  Typography as Text,
+} from "@mui/material"
+import { createMuiThemeOptions } from "vite-plugin-capsize-radix/typography/mui"
+
+const mui = createMuiThemeOptions(typography, {
+  className: "app-type",
+  density: 1,
+})
+if (mui.status === "ready") {
+  const theme = createTheme(mui.options)
+  return (
+    <ThemeProvider theme={theme}>
+      <style>{mui.css}</style>
+      <div {...mui.rootProps}>
+        <Stack spacing={2} sx={{ p: 1 }}>
+          <Text variant="h1">A different voice.</Text>
+          <Text variant="body1">The same foundation.</Text>
+        </Stack>
+      </div>
+    </ThemeProvider>
+  )
+}
+```
+
+The returned CSS covers ordinary HTML and `.type-prose` content; native MUI
+components receive their geometry through ThemeProvider. Spread `mui.portalProps`
+on Dialog and Menu (their root slot), and on other portalled wrappers that
+contain typography. Dialog and Menu retain the active body color and label
+profile without reaching into nested marked themes. React's theme context
+follows portals. Replace both the MUI theme and stylesheet on settings changes,
+including while a dialog/menu is open.
+
+Native controls retain their palette colors and label line height as typography
+changes at breakpoints. Authored body and heading colors still apply to text
+roles; native `color` props and same-element `sx` requests keep priority. Pass
+the complete returned options to `createTheme`: responsive role packets contain
+the CSS declarations needed to preserve this ownership.
+
+| Semantic role           | Radix                      | MUI                                               |
+| ----------------------- | -------------------------- | ------------------------------------------------- |
+| Body                    | Text size3                 | body1                                             |
+| Smaller body            | Text size2                 | body2                                             |
+| Largest default heading | Heading size7              | h1                                                |
+| Heading sequence        | sizes7,6,5,4,3,2           | h1 through h6                                     |
+| Inline code             | Code / semantic prose code | Typography component="code" / semantic prose code |
+
+MUI caption and overline map to scale step−.5; subtitle1 to step.25;
+subtitle2 and button to step0. Native component decoration and padding can
+remain different, including native casing and letter spacing. A control label can use `.type-control-label` to reserve its
+exterior profile. Equal total control heights are the separate boxHeight TODO.
+
+The optional integration modules import neither React nor component-library
+runtimes. Install the host in the consuming app. The demo uses Radix Themes3
+and MUI9.5.0 with React18; broader version compatibility is not certified yet.
+
+## Base UI (initial headless adapter)
+
+Base UI supplies native behavior without a visual typography or spacing scale.
+The optional adapter imports neither React nor Base UI. It emits scoped CSS and
+props for app wrappers, popups, controls, labels and editable-input frames.
+
+```tsx
+import { Button } from "@base-ui/react/button"
+import { Input } from "@base-ui/react/input"
+import { createBaseUIThemeOptions } from "vite-plugin-capsize-radix/typography/base-ui"
+
+const base = createBaseUIThemeOptions(typography, {
+  className: "settings-type",
+})
+if (base.status === "ready") {
+  return (
+    <>
+      <style>{base.css}</style>
+      <div {...base.rootProps}>
+        <div className="type-flow" style={{ gap: "var(--type-rhythm)" }}>
+          <h1>Settings</h1>
+          <p>Your app keeps its own character.</p>
+        </div>
+        <Button
+          {...base.controlProps}
+          className={`${base.controlProps.className} settings-button`}
+        >
+          <span {...base.labelProps}>Save settings</span>
+        </Button>
+        <div
+          {...base.frameProps}
+          className={`${base.frameProps.className} settings-field`}
+        >
+          <Input {...base.inputProps} aria-label="Project name" />
+        </div>
+      </div>
+    </>
+  )
+}
+```
+
+The app supplies button flex layout, dimensions, decoration and icon placement.
+The input wrapper supplies its authored dimensions and decoration; frameProps
+supplies editor centering. Merge the adapter classes with your own classes.
+Base UI callback classNames work too: include `base.controlProps.className` in
+the callback's returned string. Input props currently support omitted/text input
+types. Attach `observeControlInputs` to each mounted root and popup, as described
+below, to synchronize native-editor baselines. The paint limitations below still
+apply; a centered editor is not an all-glyph clipping guarantee.
+
+Spread `base.portalProps` on each portalled `Dialog.Popup` or other supported
+receiving popup. Native CSS `@scope` and the returned `data-typography-scope`
+markers prevent outer rules from crossing marked nested roots, including a
+popup mounted inside another theme's prose. Keep the markers when merging props.
+Distinct themes need distinct single CSS class identifiers. Current installed
+Chrome, Firefox and WebKit pass the scope-feature probe; older browsers without
+CSS `@scope` are not supported by this initial adapter.
+
+Layouts may consume `--type-rhythm` directly. There is no invented Base UI native
+spacing ladder. The adapter keeps authored frame dimensions and chosen font
+scale/leading; it does not silently enlarge a tight frame or hide overflow.
+Reference-space label protection can extend outside a frame that is too small.
+
+The initial receiving certificate covers Base UI1.8 Button/Input/Dialog and
+ordinary semantic HTML against the same four-law oracle. The demo now includes
+Base UI and shadcn beside Radix/MUI. It does not certify Select popups, custom
+render elements, every mobile component layout, other host versions, or mixed
+nesting with unmarked Radix/MUI
+or raw CSS output. Those remain explicit roadmap work. The adapter evidence is
+`docs/evidence/base-ui-20261122/README.md`.
+
+## Shadcn (initial Tailwind 4 adapter)
+
+The optional `typography/shadcn` entry maps typography relationships into
+Tailwind 4's native text and spacing tokens. The receiving fixture uses the
+pinned Radix-backed `new-york-v4` Button, Input and Dialog registry components.
+Other registry styles and Base UI-backed shadcn variants need their own
+receiving evidence.
+
+```tsx
+import { createShadcnThemeOptions } from "vite-plugin-capsize-radix/typography/shadcn"
+
+const type = createShadcnThemeOptions(typography, {
+  className: "settings-type",
+  density: 1,
+})
+if (type.status === "ready") {
+  // Mount type.css once and replace it when settings change.
+  return (
+    <section {...type.rootProps}>
+      <Button>
+        <span {...type.labelProps}>Save changes</span>
+      </Button>
+      <Input aria-label="Project name" />
+      <Dialog>
+        <DialogContent {...type.portalProps}>
+          <DialogTitle>Project settings</DialogTitle>
+        </DialogContent>
+      </Dialog>
+    </section>
+  )
+}
+// type.missingSizes identifies exact reference sizes still needing measurement.
+```
+
+Native `text-sm` remains14/16of the authored base; `text-lg` remains18/16.
+Semantic headings retain the configured heading scale. DialogTitle uses the
+heading source, weight, color and leading at its native `text-lg` size. Input
+inherits body weight; Button retains its native medium weight. Missing exact
+face measurements stay unverified in inspection evidence.
+
+`--spacing` becomes one quarter of body rhythm times density. This preserves
+Tailwind's native utility coefficients. It affects padding, widths, heights and
+icons as well as gaps: `gap-4` consumes one rhythm and `h-9` consumes9/4rhythms.
+Choose density with those native relationships in mind. Ordinary explicit
+leading utilities and inline size/leading/frame overrides retain CSS priority.
+
+Spread root and portal props on every marked theme boundary and use distinct
+single-class names for distinct themes. The stylesheet requires CSS `@scope`.
+Wrap protected button text with label props for reference alignment. Native
+Input decorates the editable element itself; its border/editor cannot be
+translated independently. The adapter preserves native editing and exposes
+`nativeInputGeometry: {status:"unverified",reason:"decorated-editor"}`.
+Before mounting, this is not a paint attestation. Attach `observeControlInputs`
+from `/typography/browser` to the theme scope. It binds the prepared input face
+when supplied and aligns reference text by redistributing existing top/bottom
+padding, preserving their sum, the border box, horizontal padding and font size.
+The mounted input exposes `data-type-input-alignment="aligned"`; an insufficient
+budget stays authored and reports `unverified` with
+`data-type-input-alignment-reason="insufficient-padding"`. It never enlarges the
+frame or shrinks text to force a fit. Final observer cleanup restores authored
+padding, including logical/shorthand declarations and priorities. A remaining
+overlapping observer retains ownership.
+
+The adapter imports no React or component-library runtime. The demo/test
+registry snapshot retains its MIT notice and source provenance in
+`demo/shadcn/`. Opening/closing animation lifecycles, other registry components,
+complete `normal` rendering, cross-OS and native-input paint remain unverified
+by this initial receiving oracle.
+
+The initial shadcn audit passes604checks and rejects66/66tested faults.
+The separate actual demo-wrapper/compiler oracle passes74checks and rejects
+three original handoff faults. Both are bounded Chromium/macOS evidence;
+full records and source snapshots are in
+[shadcn-20261123](./evidence/shadcn-20261123/README.md).
+
+The demo selector offers all four hosts on workspace, journal and specimen.
+Its Tailwind reset/utilities stay inside the shadcn preview; the fixed Radix
+sidebar retains its own styles. Semantic palette names are registered at build
+time; runtime palette values remain local to the preview. Wider demo components
+have behavior/palette smoke coverage rather than all-variant geometry coverage.
+
+## Readiness and verification
+
+Numeric and default Inter-reference `normal` leading compile synchronously,
+including during SSR. The output contains explicit pixel line heights; there is
+no DOM-measurement or client-runtime prerequisite. An explicitly supplied custom
+InterReference is an optional override. Only incomplete custom snapshots return
+`{ status: "unverified", missingSizes }`; missing custom evidence remains visible.
+
+Integration laws and reference models are shared across hosts. A new adapter
+needs its native role/spacing/property mappings and real-component receiving
+fixtures to run those same laws. Compiler factories and browser fixtures now have separate typed registrations,
+sharing host identities and the main/neighbor/nested context matrix. Factories
+run in the instrumented Node graph; the browser receives plain packets and
+mounts real native components. Native spacing ladders and API semantics remain
+framework-specific. Expected host identities and role/spacing facts stay in
+the independent oracle, so removing a registration cannot remove its obligations.
+
+To add a receiving integration:
+
+1. Add its identity in `oracles/integration-hosts.ts` and its adapter factory plus
+   package aliases in `integration-compiler-registry.ts`.
+2. Register its real native renderer alongside `integration-native-fixtures.tsx`,
+   accepting the common context props and rendering the supplied nested child
+   inside its provider/scope. The coordinator owns context mounting.
+3. Add independent native role, weight and spacing facts to the shared model and
+   expected-host checks. Extend the observer for any distinct native control
+   frame/portal selectors; current host-specific selectors are not universal.
+4. Run the shared laws through its native APIs, including ready/unverified
+   evidence, neighbors, nested scopes, portals and repeated updates. Preserve
+   native scales and explicit overrides. Registration alone is not receiving
+   certification.
+
+Native control weight determines exact-face measurement matching: Radix inputs
+use400, buttons500 and selects the regular/body token; MUI uses the authored
+body role. Missing exact native-weight outlines remain unverified for lowercase
+measurement; a body400 anchor cannot certify a button500. Other size, family,
+line-height and geometry checks stay active. The shared oracle independently
+predicts the native weight, so wrong output cannot switch its own check off.
+
+The refactor record is `docs/evidence/integration-registration-20261122/README.md`.
+Its focused before/after campaign passes253checks and rejects the same three
+adapter faults;747other checks were skipped by the explicit selection. This
+record does not certify Base UI, shadcn or a complete font/native-paint matrix.
+
+The shared oracle checks public native settings and real host components against
+independent models. Its browser fixture covers explicit samples, nine native
+spacing steps, responsive settings, neighboring/nested scopes, open portals,
+updates and repeated application. The demo harness runs both libraries across
+39 font families in Chrome, Firefox and WebKit. This is finite evidence, not a
+certificate for every glyph, arbitrary CSS override or host customization.
+
+Run:
+
+```sh
+pnpm demo:build
+pnpm demo:test:integrations
+pnpm exec tsc --project oracles/integration.tsconfig.json
+pnpm exec oracle-gaps --package "$PWD" \
+  --config oracles/integration.vitest.config.ts \
+  --source src/typography/integration-spacing.ts,src/typography/mui.ts,src/typography/radix.ts \
+  --mutants oracles/mutants/integrations --seed 20261121 --out /tmp/integration-gaps
+```
+
+The clipping harness also accepts `DEMO_INTEGRATION=mui` (default: radix).
+`CONTRAST_INTEGRATION=mui pnpm demo:test:contrast` audits MUI's rendered colors.
+The shared demo harness checks all nine specimen boxes as well as interactions,
+accessible tab selection and theme overrides.
+
+Design reductions and their witnesses are recorded in
+[component-integration-grammar.md](./component-integration-grammar.md).
+
+The completed [integration evidence](./component-integration-evidence.md) records
+mutation results, reach, browser checks and exact input hashes.
+
+## Native control labels
+
+Both integrations use one internal reference-layout packet for protected
+single-line labels. Apply the marker directly to the label receiver:
+
+```tsx
+<Button size="2">
+  <span className="type-control-label">Save</span>
+</Button>
+```
+
+For a select with a custom value, return that span directly from `renderValue`
+(MUI), or use it as the trigger's label (Radix). The helper inherits the native
+control's size and line height, retains the profile's padding, and offsets that
+padding so the reference line box determines placement. Small and large native
+sizes retain their respective role mappings. MUI's select-slot centering only
+applies to the direct protected label receiver; ordinary native values retain
+their normal layout and truncation CSS. Arbitrarily nested custom value markup
+is not covered by this receiving contract.
+
+Scoped CSS reads the active profile variables, including nested themes with
+outer stylesheets inserted later. Standalone MUI label receivers bind their
+profile from the active ThemeProvider. Radix's existing profile minimum uses
+Inter-reference dimensions rather than the selected font's cap unit.
+
+The helper is internal. It does not add a public fixed-height control API or
+make the native sizes of different libraries identical. Native sizes retain their host relationships. Correct reference placement does
+not certify that a tight control contains every glyph in the selected profile.
+
+## Native text inputs
+
+This input collaborator is experimental. The full-font oracle currently exposes
+native accent clipping in Josefin Sans/Epilogue and a separate fractional-raster
+comparison defect. The native-input slice is not fully verified or ready for
+release; passing baseline/editing checks do not certify its paint. Scratch font
+metric protection restores the tested ink across engines, but asset processing
+and native intrinsic width need their own design before integration.
+
+Attach the browser collaborator after the component tree mounts:
+
+```tsx
+import { observeControlInputs } from "vite-plugin-capsize-radix/typography/browser"
+
+useLayoutEffect(() => {
+  return observeControlInputs(appElement)
+}, [appElement])
+```
+
+The returned cleanup stops observation and removes the correction. Use a scope
+that includes the inputs and call cleanup on unmount. The demo attaches this to
+its app preview; its editing sidebar uses fixed typography. For imperative
+renderers, `normalizeControlInputs(scope)` performs one synchronous update.
+
+The collaborator handles native Radix TextField, MUI text inputs and the opt-in
+Base UI `type-control-input` class. It measures
+the browser's native editor baseline and places the Inter-reference cap at the
+frame's center. The frame keeps the requested role line height; the editor uses
+its native internal line height so tight requested leading does not clip its
+value. For Base UI, the editor uses the available content height of its nearest
+same-scope frame; input padding/borders are accounted for under its box model.
+This prevents an inner native viewport from clipping text that fits the frame.
+The entire editor moves together, preserving placeholder, selection and
+caret behavior. Font size and font metrics are retained. Selects, textareas and
+other input types keep their own existing layout.
+
+Mutations, viewport/root resize and font loading invalidate the correction.
+The observer now refreshes after an individual face completes while unrelated
+font requests are still pending. Bounded Chrome receiving covers selected-first,
+unrelated-first, unrelated-failed-first, attachment during loading and additions
+during an existing loading cycle, plus disposal before completion. It compares
+automatic alignment before any reference intervention with a separately
+synchronized control at the unchanged0.01px tolerance.
+
+Idle programmatic font-set membership changes remain an open boundary: adding
+an already-loaded face can produce no loading event, DOM mutation or resize.
+The recorded Playfair case retains a1.5px stale correction until an explicit
+synchronization. The notification contract is tracked in
+[the decision log](decisions-needed.md#help-003--notification-after-idle-programmatic-font-registration).
+Native-input evidence covers reference placement, painted H/Ågypqj samples,
+placeholder, native text editing, all three size choices in both hosts,
+responsive changes, late fonts and observer cleanup. Caret rasterization,
+IME/autofill, mobile keyboards, arbitrary fallback and exhaustive glyph safety
+remain outside that evidence. The runtime is exercised in real browsers; the
+mutation runner currently instruments the pure geometry helper, not the bundled
+DOM collaborator.
+
+```sh
+pnpm exec vitest run --config oracles/native-input.vitest.config.ts
+ORACLE_BROWSER=firefox pnpm exec vitest run --config oracles/native-input.vitest.config.ts
+ORACLE_BROWSER=webkit pnpm exec vitest run --config oracles/native-input.vitest.config.ts
+```
+
+### Base UI editor paint follow-up
+
+The November24 follow-up checks original-source editor and placeholder ink in
+all39demo400normal families across Chromium, Firefox and WebKit, with fractional
+size cases and unchanged authored frames. Frame fitting also covers intrinsic
+frames, padded content-box inputs, overlapping observers, nested theme boundaries
+and cleanup. Native keyboard editing passes all three engines; caret screenshot
+visibility is established in Chromium/WebKit and remains unverified in Firefox
+because its plain native-input capture control also fails. These are bounded
+sample results, not an all-glyph or cross-OS guarantee. See
+[the receiving evidence](evidence/headless-input-20261124/README.md).
+
+### Focus belongs to the control frame
+
+Each integration keeps its visible focus indicator on the control frame. For
+Base UI, frameProps supplies the default native outline, including wrapped
+editors and icon slots. Customize its color/thickness on that wrapper's focus
+state. The inner editor receives no separate focus outline when a same-scope
+frame owns it; an unframed editor retains its own native focus indicator.
+
+Radix and MUI retain their native frame decoration. A shadcn input is itself its
+decorated frame. Keep application-wide input focus rules scoped to ordinary
+inputs so they do not add a second ring around framework inner editors. Check
+focus separately from text/placeholder paint when adding a new integration.
+The shared receiving oracle is oracles/integration-focus.oracle.test.ts.
+
+## Responsive and paragraph recipes
+
+All four factories compile the same cumulative viewport/named-container recipe
+schedule. Native role sizes, leading and spacing follow the selected branch.
+See [responsive and paragraph recipes](responsive-recipes.md) for SSR, container
+wrappers, paragraph mode selection and native overrides. Focus decoration stays
+on the control frame in each branch; source, native-editor paint and caret
+evidence remain separate.

@@ -5,6 +5,11 @@ description: Set up pixel-perfect typography for Radix UI using vite-plugin-caps
 
 # Radix Typography with Capsize
 
+For the experimental multi-library typography engine, use
+[typography-theme](skills/typography-theme/SKILL.md). The instructions below
+document the legacy Vite plugin.
+
+
 This skill helps you set up bulletproof typography for Radix UI applications using `vite-plugin-capsize-radix`. It generates CSS that trims the invisible whitespace above and below text (caused by font metrics), enabling pixel-perfect alignment.
 
 ## What This Plugin Does
@@ -964,3 +969,15 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   </React.StrictMode>
 )
 ```
+### Prepared block sources
+
+For asset-backed themes, use `prepareStaticFontFamily` and pass `result.binding`
+through `preparedSources`; theme family names stay authored. Serve each final face
+once. Ordinary and ready `result.block` registrations use the **same URL**:
+only the block alias gets its returned metric override descriptors. The primary
+file already contains native-input protection, and `binding.input` is automatic;
+do not generate or register a separate input/block file or the original font.
+Choose one normalization strategy per deployed face. Use `blockSourceStatus` and
+`inputSourceStatus` to inspect missing/conflicting evidence. Complete managed block
+layout still depends on browser capabilities; readiness does not certify loading
+or paint. See [font-source setup](docs/font-sources.md).
