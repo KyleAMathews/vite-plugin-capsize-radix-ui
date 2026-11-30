@@ -41,6 +41,7 @@ import { selectContext, type TypographyConfig } from "./theme-context"
 import { resolveQuantity, type Quantity } from "./quantities"
 import { radixSpacing, typographySpacing } from "./integration-spacing"
 import inter from "@capsizecss/metrics/inter/regular"
+import { optimizeStylesheet } from "./css-optimizer"
 import {
   fontSourceStyle,
   sourceWeightContext,
@@ -859,13 +860,15 @@ export class Typography {
       [this, ...variants.map((v) => v.theme)],
       options
     )
-    return [
-      ...faces,
-      snapshots[0],
-      ...variants.map(
-        (variant, index) => `${variant.query} {\n${snapshots[index + 1]}\n}`
-      ),
-    ].join(`\n\n`)
+    return optimizeStylesheet(
+      [
+        ...faces,
+        snapshots[0],
+        ...variants.map(
+          (variant, index) => `${variant.query} {\n${snapshots[index + 1]}\n}`
+        ),
+      ].join(`\n\n`)
+    )
   }
 
   createStyles(options?: StylesheetOptions): string {

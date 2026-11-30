@@ -1,4 +1,5 @@
 import { baseUIThemePacket } from "./base-ui-packet"
+import { splitStylesheet } from "./css-optimizer"
 import type { Typography } from "./typography"
 
 /**
@@ -21,7 +22,10 @@ export function createBaseUIThemeOptions(
   typography: Typography,
   options: { className?: string; density?: number } = {}
 ) {
-  return baseUIThemePacket(typography, options, (options) =>
+  const packet = baseUIThemePacket(typography, options, (options) =>
     typography.toString(options)
   )
+  return packet.status === `ready`
+    ? { ...packet, stylesheets: splitStylesheet(packet.css) }
+    : packet
 }

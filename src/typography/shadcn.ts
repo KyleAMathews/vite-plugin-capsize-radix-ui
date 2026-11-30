@@ -1,3 +1,4 @@
+import { optimizeStylesheet, splitStylesheet } from "./css-optimizer"
 import { scopeStyles } from "./scope-styles"
 import type { Typography } from "./typography"
 import { baseUIThemePacket } from "./base-ui-packet"
@@ -192,5 +193,6 @@ export function createShadcnThemeOptions(
     if (next.status !== `ready`) return next
     result.css += `\n${query} {\n${next.css}\n}`
   }
-  return result
+  result.css = optimizeStylesheet(result.css)
+  return { ...result, stylesheets: splitStylesheet(result.css) }
 }

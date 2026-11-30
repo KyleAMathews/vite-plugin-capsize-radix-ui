@@ -1,4 +1,5 @@
 import type { Typography } from "./typography"
+import { splitStylesheet } from "./css-optimizer"
 
 /**
  * Scoped Radix CSS plus props for its Theme and each portalled Content.
@@ -18,14 +19,17 @@ export function createRadixThemeOptions(
       status: `unverified` as const,
       missingSizes: typography.referenceStatus.missingSizes,
     }
+  const css = typography.toString({
+    adapter: `radix`,
+    scope: `.${className}`,
+    density,
+  })
   return {
     status: `ready` as const,
     rootProps: { className, "data-typography-scope": `` },
     portalProps: { className, "data-typography-scope": `` },
-    css: typography.toString({
-      adapter: `radix`,
-      scope: `.${className}`,
-      density,
-    }),
+    css,
+    /** `css` split for `<link rel="stylesheet" media>`, in order. */
+    stylesheets: splitStylesheet(css),
   }
 }

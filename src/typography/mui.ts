@@ -1,4 +1,5 @@
 import { createMuiRolePruner } from "./mui-role-invariants"
+import { splitStylesheet } from "./css-optimizer"
 import {
   portableBlockStyle,
   portableBlockQuery,
@@ -343,6 +344,16 @@ function createMuiScalarThemeOptions(
 
 /** Compile native MUI roles and spacing at the same CSS queries as core prose. */
 export function createMuiThemeOptions(
+  typography: Typography,
+  options: { density?: number; className?: string } = {}
+) {
+  const result = createMuiResponsiveThemeOptions(typography, options)
+  return result.status === `ready`
+    ? { ...result, stylesheets: splitStylesheet(result.css) }
+    : result
+}
+
+function createMuiResponsiveThemeOptions(
   typography: Typography,
   options: { density?: number; className?: string } = {}
 ) {
