@@ -139,3 +139,6 @@ oracles-feedback.md
 # Bulk generated validation records stay local. Selected summaries and the
 # reviewed shared-font evidence capsule are explicitly tracked.
 docs/evidence/
+
+# Match workspace dependency symlinks as well as directories.
+node_modules

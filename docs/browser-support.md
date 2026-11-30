@@ -1,0 +1,102 @@
+> Experimental exception2026-11-23: Kyle authorized publishing the current snapshot with modern-browser requirements and known limits. [PREVIEW.md](../PREVIEW.md) describes0.3.0-preview.20261123.1. The preview does not certify broader compatibility; the current routine test policy and remaining portability work are described below.
+
+# CSS compatibility policy
+
+The development gate is `pnpm run lint:css`. It builds the package and lints
+emitted CSS with Stylelint16 and stylelint-no-unsupported-browser-features8.1.2.
+`prepublishOnly` invokes that gate. The current implementation **fails** it;
+these are repair targets, not a claim of supported releases.
+
+The routine test window is the project's [`.browserslistrc`](../.browserslistrc):
+
+```text
+baseline widely available
+```
+
+Kyle selected this query on November 29, 2026. It defines routine test targets,
+not a minimum browser version for core typography. Basic typography should use
+long-lived CSS; newer features need a working portable fallback. A browser
+falling outside the routine matrix does not make a core rendering bug acceptable.
+
+Adapters use the intersection of this resolved project list and their component
+library's supported browsers. `browser-support.mjs` records the library minimums
+and their sources. Core and Radix add no independently invented numeric floor;
+Base UI, MUI and shadcn/Tailwind apply their published constraints. A project's
+query may select more browsers than a host supports, but the host does not expand
+or replace the project's selection.
+
+Run `node scripts/browser-targets.mjs` to print the exact resolved lists, project
+query, and host constraints. CSS lint consumes those same lists. Browserslist and
+its lockfile data determine the result; dependency updates can move the window.
+Include this manifest with browser-test results. Browserslist chooses targets; it
+does not install or execute browsers. Rendering reports must still identify the
+actual engine, version and OS. Playwright WebKit is not actual Safari, and a test
+on a current browser does not certify every listed older version.
+
+Earlier fixed core/Radix floors and older-version research choices were agent
+assumptions, not agreed support policy. Historical evidence retains the exact
+versions it exercised. The Firefox 153 experiment is useful fallback research,
+not a declaration of the oldest browser we support.
+
+Sources:
+
+- https://github.com/mui/base-ui/blob/v1.8.0/.browserslistrc
+- https://base-ui.com/react/overview/about
+- https://mui.com/material-ui/getting-started/supported-platforms/
+- https://tailwindcss.com/docs/compatibility
+- https://github.com/mdn/browser-compat-data/blob/main/css/at-rules/font-face.json
+
+## What is checked
+
+The script receives CSS from the built public core, Radix, Base UI and shadcn
+entries. It also materializes MUI9's actual Emotion SSR output for native
+Typography variants, Button, InputBase, Select, Dialog and Menu, with markers
+requiring the three lazy Select/Dialog/Menu overrides to appear. Default,
+fractional compact, extended and exact measured/normal-reference themes exercise
+different emission branches. The measured reference snapshot is a controlled
+emission input, not a claim about browser-provided normal line-height values.
+The public font-source build entry produces unchanged real-font assets with and
+without metric overrides. Devtools CSS is checked at the Radix/core target.
+
+This is bounded fixture coverage. It does not enumerate every MUI ownerState,
+user-supplied override, native component or generated configuration. It checks
+CSS compatibility, not glyph sizing, baseline position, clipping, native editor
+paint, nested scope isolation or font loading. Rendering oracles still own those
+promises.
+
+Can I Use/doiuse currently misses several features relevant to this library.
+Separate conservative portability guardrails reject critical `@scope`,
+`@property`, cap/lh units, active font-size-adjust/text-box forms, and unsupported font-face descriptors.
+Harmless reset values remain allowed through value-aware rules. These guardrails
+can reject a feature even when it is supported throughout the routine test window: core portability extends beyond that window. Descriptor
+coverage is separate from the similarly named font-size-adjust property:
+size-adjust requires Safari17; ascent/descent/line-gap overrides do not have
+stable Safari support in the checked BCD snapshot. Real source-compiler output
+therefore fails at the core target today.
+
+The checker calibrates the plugin with subgrid in a fixed historical browser
+fixture and with portable ordinary CSS. This control remains independent of the
+rolling project targets, where subgrid may already be supported. It separately
+requires specific rules to reject each supplemental feature, checks whitespace/case variants, and rejects parse/configuration errors instead
+of counting them as feature detections. Escaped CSS property identifiers are
+outside current producer output and are not a sanitizer guarantee.
+
+## Enhancements and release
+
+New CSS may be used for a cosmetic enhancement when the baseline remains useful
+and the fallback has receiving evidence. The initial gate is deliberately strict:
+it has no enhancement exemptions and rejects unsupported declarations even inside
+@supports. Add a narrowly identified, documented exception with fallback evidence
+when needed; do not turn off partial-support checking globally. Partial-support
+warnings, such as dotted abbreviation underlines or native autofill decoration,
+need contextual review and are not automatically independent production bugs.
+
+The ordinary script-enabled npm/pnpm publish path is blocked while the gate is
+RED. Other release tools must run it explicitly; skipping lifecycle scripts or
+using an external snapshot publisher is not covered by that hook. Passing this
+lint is necessary, not sufficient, for publication: the approved rendering and
+integration oracles, clean consumer installation, types and packaged exports must
+also pass.
+
+The initial independent review and RED evidence are in
+`docs/evidence/css-compat-20261123/`.

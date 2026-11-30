@@ -15,6 +15,12 @@
     "jsx": "react-jsx",
 
     /* Linting */
+    "baseUrl": ".",
+    "paths": {
+      "react": ["example/node_modules/@types/react"],
+      "react/*": ["example/node_modules/@types/react/*"],
+      "@radix-ui/themes": ["example/node_modules/@radix-ui/themes"]
+    },
     "strict": true,
     "strictNullChecks": true,
     "noUnusedLocals": true,
