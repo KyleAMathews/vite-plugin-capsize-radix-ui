@@ -1,0 +1,103 @@
+# Local review draft. Not installed/dispatched. Install the reviewed helpers at
+# tools/windows-receiving/ in the same trusted revision before this can run.
+name: Windows Edge receiving
+on:
+  workflow_dispatch:
+    inputs:
+      producer_run_id:
+        description: Authorized source-archive producing run in this repository
+        required: true
+        type: string
+      artifact_id:
+        description: Authorized immutable artifact containing snapshot.tar
+        required: true
+        type: string
+      archive_sha256:
+        description: Independently accepted SHA256 of snapshot.tar
+        required: true
+        type: string
+      manifest_sha256:
+        description: Independently accepted SHA256 of receiving/snapshot.json
+        required: true
+        type: string
+      oracle_tree_sha256:
+        description: Accepted sender oracle distribution tree digest
+        required: true
+        type: string
+      mode:
+        description: Probe only until the accepted selected-spacing baseline is green
+        required: true
+        default: probe
+        type: choice
+        options: [probe, spacing]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  edge:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CI: 'true'
+      SOURCE_REPOSITORY: ${{ github.repository }}
+      SOURCE_RUN_ID: ${{ inputs.producer_run_id }}
+      SOURCE_ARTIFACT_ID: ${{ inputs.artifact_id }}
+      EXPECTED_ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+      EXPECTED_MANIFEST_SHA256: ${{ inputs.manifest_sha256 }}
+      EXPECTED_ORACLE_TREE_SHA256: ${{ inputs.oracle_tree_sha256 }}
+      RECEIVING_MODE: ${{ inputs.mode }}
+    steps:
+      - name: Check trusted handoff identity syntax
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($value in @($env:SOURCE_RUN_ID, $env:SOURCE_ARTIFACT_ID)) {
+            if ($value -notmatch '^[0-9]+$') { throw 'Invalid source run/artifact identity' }
+          }
+          foreach ($value in @($env:EXPECTED_ARCHIVE_SHA256, $env:EXPECTED_MANIFEST_SHA256, $env:EXPECTED_ORACLE_TREE_SHA256)) {
+            if ($value -notmatch '^[a-f0-9]{64}$') { throw 'Invalid accepted SHA256' }
+          }
+          if ($env:RECEIVING_MODE -notin @('probe','spacing')) { throw 'Invalid receiving mode' }
+      - name: Check out trusted orchestration revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, resolved read-only
+        with:
+          persist-credentials: false
+          path: receiving-tools
+      - name: Pin receiving Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4, resolved read-only
+        with:
+          node-version: '24.19.0'
+      - name: Download only the authorized source artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4, resolved read-only
+        with:
+          artifact-ids: ${{ inputs.artifact_id }}
+          merge-multiple: true
+          run-id: ${{ inputs.producer_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/typography-inbound
+      - name: Prepare isolated pinned pnpm executable
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $toolchain = Join-Path $env:RUNNER_TEMP 'typography-toolchain'
+          if (Test-Path -LiteralPath $toolchain) { throw 'Toolchain directory already exists' }
+          npm.cmd install --prefix $toolchain --ignore-scripts --no-audit --no-fund pnpm@11.1.0 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP\typography-toolchain.log"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify exact source/fonts and receive installed Microsoft Edge
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $receiver = Join-Path $env:GITHUB_WORKSPACE 'receiving-tools\tools\windows-receiving\windows-receive.cjs'
+          $pnpm = Join-Path $env:RUNNER_TEMP 'typography-toolchain\node_modules\pnpm\bin\pnpm.cjs'
+          node $receiver --archive "$env:RUNNER_TEMP\typography-inbound\snapshot.tar" --archive-sha256 $env:EXPECTED_ARCHIVE_SHA256 --manifest-sha256 $env:EXPECTED_MANIFEST_SHA256 --oracle-tree-sha256 $env:EXPECTED_ORACLE_TREE_SHA256 --pnpm-cli $pnpm --root "$env:RUNNER_TEMP\type-receiver" --out "$env:RUNNER_TEMP\type-evidence" --mode $env:RECEIVING_MODE
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Retain receiving evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, resolved read-only
+        with:
+          name: windows-edge-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/type-evidence
+            ${{ runner.temp }}/typography-toolchain.log
+          if-no-files-found: error
+          retention-days: 14

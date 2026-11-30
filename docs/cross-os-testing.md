@@ -1,0 +1,271 @@
+# Cross-OS typography testing
+
+The current receiving matrix includes macOS and one real local Linux arm64
+container. Only selected geometry laws have been exercised; Windows and native
+Safari/Edge receiving remain open. Font rasterization, system fallback selection,
+native editors and font loading can differ across operating systems.
+
+## November24 acquisition update
+
+The shared receiver now uses `oracles/browser-launch.ts`. All updated integration,
+focus, native-input, font, code, composition, prose and demo drivers accept
+`ORACLE_BROWSER=chromium|firefox|webkit`. `CHROME_PATH`, `FIREFOX_PATH` and
+`WEBKIT_PATH` choose exact executables. With no override, Playwright uses its
+pinned installed browser. `ORACLE_BROWSER_CHANNEL=chrome|msedge` is supported
+for Chromium test histories; the identity-recording CLI requires an explicit
+executable instead. Unsupported/conflicting selections fail without substitution.
+`CODE_BROWSER`/`COMPOSITION_BROWSER` remain optional per-suite overrides.
+
+Install missing pinned builds with `pnpm exec playwright install`. Do not infer
+browser version from the npm package: actual path/version/hash are receiving
+observations. On this Mac the pinned Firefox is153; an explicit older cache path
+selects157. Firefox153 lacks the current `text-box` primitive and the CLI reports
+unverified capability. Firefox157 supports it. This does not satisfy our much
+older declared support floors; critical-CSS repair remains open.
+
+Firefox caret receiving uses compositor frames because Gecko's protocol
+snapshot omits native carets. The sensor validates ordinary native presence and
+removal before measuring product controls. Both methods retain the same native
+caret law; no Firefox exemption or painted custom caret is introduced.
+
+## Exact source/font transport
+
+`node scripts/receiving-snapshot.cjs <new-absolute-directory>` creates a bounded
+receiving snapshot without preparing or changing the frozen study. It includes
+source/config files, the root license, existing fixture assets, and102exact faces
+with source package/version and font-license hashes. It excludes the sender's
+Git metadata, dependency tree, hidden files, credentials, browser profiles,
+feedback log and participant/session exports. Record the printed snapshot hash
+outside the transport before sharing it.
+
+On the receiver, run `node scripts/receiving-snapshot.cjs --verify`, install the
+workspace dependencies, then run the same script with `--restore-fonts`. Restore
+preflights all resource/license hashes and paths before writing. Symlinks may
+resolve inside the snapshot (pnpm's normal layout); any resolved path outside it
+is rejected. Hash verification checks the exported inventory. Receiver-added
+Git metadata/dependencies and files are separate setup additions.
+
+The current CLI needs an isolated Git checkout/receiving commit for its source
+identity. Never stage dependency trees or unrelated files: the snapshot's
+`receiving/snapshot.json` lists the source/font paths. This temporary commit is
+separate from its original `sourceHead`. Clean CI transport/dispatch remains an
+open task; no Windows execution follows merely from creating the bundle.
+
+Pass `--expected-fonts receiving/font-inventory.json` to the portable CLI. It
+requires exactly the transported face/resource set, independent of entry order;
+missing, added, duplicated or changed faces fail before browser acquisition.
+Example for a real Windows receiver (supply its verified executable path):
+
+```sh
+node oracles/portable-platform.cjs --engine chromium --executable "<Edge executable>" --expected-fonts receiving/font-inventory.json --out "<new evidence directory>" --run
+```
+
+November24 current evidence: the same32finite BaseUI/shadcn native-caret checks
+pass on macOS and Ubuntu-container Firefox157, including real hidden-caret
+controls. This is four loaded normal-weight families at DPR1. The Linux BaseUI
+original-source glyph/placeholder suite also passes92checks with86concrete
+histories covering all39demo families. These are finite loaded400normal receiving
+results, not full OS certification. The Linux image/source/browser/font identities are retained
+separately; its offline dependency setup is not a clean network-install result.
+The wider spacing campaign currently exposes an outdated omitted-reference
+fixture, and Windows/actual Safari/Edge/support-floor receiving remains open.
+
+## Initial runners
+
+Use one portable receiving command on pinned Ubuntu24.04, Windows2025 and
+macOS15 runners. Record the actual runner image and CPU architecture, rather
+than treating a moving image label as an identity. Pin Playwright and its
+browser builds. Exercise Chromium and Firefox on all three OSes, plus WebKit
+where Playwright supports it. Add installed Chrome and Edge receiving routes;
+Windows Edge is a distinct required route.
+
+Playwright WebKit is useful engine coverage but does not establish actual
+Safari behavior. Add a Safari/macOS WebDriver or hosted-device receiving lane
+once the portable driver is working. Keep real Safari results distinguishable
+from Playwright WebKit. Start with desktop; iOS and Android are later lanes.
+No remote account or paid service has been selected or provisioned.
+
+## Same laws, recorded premises
+
+Reuse integration role, composition, authored line-height, reference-control
+placement and evidence laws. A runner supplies browser acquisition, fixtures
+and observations; it must not supply its own expected typography model.
+Remove hard-coded macOS Chrome/cache paths from receiving drivers through one
+launcher boundary before widening CI. Keep local cancellation/cleanup behavior.
+
+Each run should retain:
+
+- Source revision and dirty-source content hashes; oracle package pin.
+- OS image/version, architecture, browser product/version/build and rendering
+  capabilities (`text-box`, CSS `@scope`); record obsolete `font-size-adjust` support diagnostically.
+- Viewport, DPR, zoom, display scaling and screenshot pixel dimensions.
+- Exact font resource hashes, face weight/style/variation instance, requested
+  and selected fallback, declared repertoire and load/error order.
+- Authored theme inputs, deterministic bundled Inter reference and any explicitly supplied custom measured reference context.
+- Structured role, line box, baseline/control, wrapping and clipping results;
+  screenshots/reference crops and replayable failing histories.
+
+Do not substitute a system font silently for a missing supplied asset. Keep
+exact-face geometry separate from original-size hinting/raster observations.
+Default Inter `normal` geometry is compiled deterministically during SSR. An explicitly supplied measured Inter reference is a separate input. Numeric line-height remains the authored reference size times leading. An unsupported capability is visible
+unverified evidence, not a passing typography route.
+
+## Comparisons
+
+Compare portable CSS geometry and relationships through the independent model,
+using documented browser precision bounds and nearby distinguishing witnesses.
+Do not require pixel-identical glyphs across OSes. Establish screenshot baselines
+per OS/browser/font/DPR only after geometry checks pass. A raster difference
+must be classified as changed outline scale, clipping, hinting/antialiasing or
+unresolved; a global looser pixel threshold must not conceal clipping.
+
+Run native input clipping controls and independent complete reference paint on
+the same receiving platform. Preserve text size, line height and frame while
+comparing paint. Retain the existing unresolved font-asset/paint work; a new
+runner does not make that comparator sound.
+
+## Rollout
+
+1. Make one small existing integration/control receiving grammar portable;
+   preserve fixed/random histories, declarations and fault checks.
+2. Run supplied fonts with numeric leading on all OSes. Audit per-platform
+   scope/capability and geometry differences before establishing baselines.
+3. Add local Inter `normal`, DPR1/2, fractional sizes, overrides and live updates.
+4. Add successful/delayed/failed font loading, independent body/heading/code
+   orders, explicit platform fallback stacks and residual wrapping diagnostics.
+5. Add real Edge/Windows and Safari/macOS; archive equivalent evidence manifests.
+6. Widen font/repertoire/components and schedule larger sweeps after the focused
+   matrix is stable. Review oracle changes independently after each slice.
+
+This document is a test design. No cross-OS certification or CI run is claimed.
+
+## Local portable command
+
+Use Node24 and the installed pinned dependencies. Supply a new evidence directory.
+The command reads the existing fixture assets; it never regenerates them.
+
+```sh
+node oracles/portable-platform.cjs --engine chromium --out /tmp/type-chromium
+node oracles/portable-platform.cjs --engine chromium --executable "/path/to/installed/chrome" --out /tmp/type-chrome --run
+node oracles/portable-platform.cjs --engine firefox --out /tmp/type-firefox --run
+node oracles/portable-platform.cjs --engine webkit --out /tmp/type-webkit --run
+```
+
+Without `--run`, `premises-recorded` means the environment was recorded, not that
+any typography law passed. A missing requested executable fails visibly. Select
+an alternative installed build explicitly rather than silently substituting one.
+WebKit remains Playwright WebKit even when its user agent contains “Safari”.
+
+The first receiving route reuses `integration-native-spacing`, including its
+full fixed/random histories and constructed cases, through `oracle-gaps`. It
+requires a nonempty passing baseline, rejection of the retained spacing fault,
+no provisional or nondeterministic result, and normal process completion before
+reporting `passed-selected-spacing-law`. This is one law, not certification of
+native paint, control geometry, loading, every integration or an operating system.
+
+`platform.json` records OS/browser/viewport/capabilities, dirty source identities,
+the manifest hash and all102 main/supplemental receiving font resources with exact
+anchors. Missing source entries are explicit deletions. Unknown font variations,
+display scaling and native fallback selection remain unknown. Existing fixture
+bytes and every requested exact font resource must be available. The clean-runner
+font bundle/license transport is still open; do not run `prototype:prepare` over
+an active study. Evidence destinations inside the protected fixture tree are
+refused, including paths through existing directory symlinks.
+
+Actual Linux receiving now exists in a local Ubuntu24.04/arm64 container using
+an immutable Playwright-image digest, explicit Chromium156 and read-only exact
+fonts. It is not a bare-metal/desktop Linux or controlled same-browser-build OS
+comparison. Windows path/process execution, actual Edge/Windows and Safari/macOS,
+asset/license transport and CI remain open.
+
+Reviewed local receiving: macOS Chrome157 passes165selected spacing checks and rejects1/1retained fault, with0nondeterministic routes. See [archived evidence](evidence/cross-os-20261123/README.md). Firefox/WebKit probes establish capabilities only.
+
+## Historical receiving results — November 23
+
+These records predate the portable normalization and deterministic SSR-reference
+repairs. They preserve the experiments; they do not establish a current browser
+font-size defect or a current Source Serif regression. Use the November24
+receipts and the linked current oracle results for new claims.
+
+After reviewed style-cache cleanup, macOS Firefox157 and Playwright WebKit26.5
+each pass the full selected165-check native-spacing campaign, reject its retained
+fault and show no exact-trace variation. Current macOS Chrome157 and Linux
+Chromium156each pass165numeric checks and reject that fault, but two generated
+observation routes vary, so the runner correctly labels them unverified.
+The earlier clean Chrome result remains a historical result, not a guarantee
+against the later reproduced context-dependent behavior.
+
+Independent full-context capture identifies finite Bodoni1ex/padding and Space
+Grotesk font-unit/reconstructed-lowercase differences. Actual spacing checks
+remain green; this does not establish every glyph's paint or exact size. Do not
+round/remove observations or relax bounds to clear replay. Source Serif's
+separate original-size normalization failure also remains on the cleaned harness.
+
+Installed Safari27has a separate version receipt, but WebDriver cannot create a
+session because remote automation is disabled. No Safari setting was changed.
+Playwright WebKit is engine coverage, not an actual Safari receiving substitute.
+Its executable hash covers the selected launcher script, not the whole bundle.
+
+See [complete evidence and independent review](evidence/cross-platform-receiving-20261123/README.md).
+Each lane records source/font/platform identities; framework run IDs can be shared
+across platforms. These are pre-run identities, not an atomic whole-tree snapshot.
+The large readable historical trace capture is a JSON projection with explicit
+special-scalar limits; gzip inventory retains original bytes/hashes. Windows,
+real Safari/Edge, DPR2/display scaling, clean fixture/license transport and CI
+remain open. No font-study artifact or sizing formula was changed.
+
+## Receiving preflight and failure attribution
+
+Use the existing portable-platform capability probe before a broad native
+receiving run, with the actual browser executable and a fresh evidence directory.
+The tool runner must allow spawning that browser. Keep progress plus JSON output,
+and stop on the first failure while diagnosing. A launch abort is an acquisition
+failure, not a typography counterexample; inspect the retained underlying cause
+before changing a model or discussing a browser metric bug.
+
+When only an oracle/provider changes, complete the affected and previously
+unexecuted files. An exact named-file inventory can combine unchanged whole-file
+passes at reviewed checkpoints; retain all failed/partial runs and state that
+this is combined evidence rather than manufacturing one full-suite green report.
+See [the November 25 record](evidence/linux-fixture-probes-20261125/README.md).
+
+
+## Stock Firefox through BiDi
+
+The shared receiving launcher accepts `ORACLE_BROWSER_CHANNEL=moz-firefox`
+only with `ORACLE_BROWSER=firefox`. This selects the installed stock Firefox
+through Playwright's WebDriver BiDi transport. Supply `FIREFOX_PATH` as well
+to select an exact executable; the path is passed unchanged. With no path,
+Playwright resolves its registered stock Firefox location. Record the actual
+executable and version independently; the selector does not certify either.
+
+```sh
+ORACLE_BROWSER=firefox ORACLE_BROWSER_CHANNEL=moz-firefox \
+  FIREFOX_PATH=/Applications/Firefox.app/Contents/MacOS/firefox <receiving-command>
+```
+
+`moz-firefox` changes the Firefox transport and can accompany an exact path.
+The Chromium `chrome` and `msedge` selectors choose products and still conflict
+with `CHROME_PATH`. Other engine/selector combinations are rejected. Beta and
+nightly Firefox selectors are outside this bounded contract. Omitting the
+selector and executable still chooses the pinned Playwright browser. No missing
+or unsupported request triggers executable substitution.
+
+Firefox caret preferences, rendering expectations and browser support floors
+remain as documented. Successful acquisition or capability detection alone
+does not establish typography or native-caret compatibility.
+
+The existing portable identity-recording CLI still requires an explicit
+executable and accepts no channel option; this helper change does not widen
+that CLI's argument contract.
+
+
+## Older Chrome acquired — November 29, 2026
+
+Actual Chrome for Testing125.0.6422.141and132.0.6834.159were received on
+macOSarm64 from official versioned ZIPs into isolated temporary directories.
+[Archive URLs/hashes and the bounded layout receiving](research/portable-round-20261129/README.md)
+are retained. The configured proxy returned403; authorized direct downloads
+succeeded. This resolves acquisition for these two binaries, without modifying
+the installed browser or establishing Windows/Linux/Safari coverage. Query-based
+target selection still controls; this does not invent a new version floor.
