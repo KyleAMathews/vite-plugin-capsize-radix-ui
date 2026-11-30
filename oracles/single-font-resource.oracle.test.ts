@@ -27,6 +27,16 @@
  * and rendered oracles continue to own glyph payloads, geometry and clipping.
  * Limits: supported Latin static fixtures and Node build/JSON handoff; the
  * browser request receiver separately owns cache/network behavior.
+ *
+ * prepareBlockFontAsset(readyFace /* hhea ascender 0 *\/, `Inter`)
+ * // → unverified, with no block descriptors
+ *
+ * A ready ordinary face can still carry contradictory exact metrics. For every
+ * such face whose prepared `hhea` ascender is not positive, the block view is
+ * unverified instead of emitting zero or negative symmetric overrides; a
+ * positive ascender yields ascent = ascender / unitsPerEm on both sides. The
+ * histories rewrite only Inter 400's prepared `hhea` ascender (positive, zero
+ * and negative) and re-encode it, so the guard, not parsing, decides.
  */
 import { createHash } from "node:crypto"
 import {
@@ -36,6 +46,9 @@ import {
   type Observation,
 } from "@tanstack/oracles"
 import { prepareStaticFontFamily } from "../src/typography/static-font-family"
+import { prepareStaticFontAsset } from "../src/typography/static-font-asset"
+import { prepareBlockFontAsset } from "../src/typography/block-font-asset"
+import { createRequire } from "node:module"
 import { Typography } from "../src/typography/typography"
 import {
   sourceInputs,
@@ -334,6 +347,117 @@ oracleProperty({
         ;(t[0].value as Reading).block[0].resource = `second-copy`
         return t
       },
+    },
+  ],
+})
+
+// Exact prepared metrics decide the block view. The codec owns one WASM buffer,
+// so each result is copied before the next call.
+const codec = createRequire(import.meta.url)(`wawoff2`) as {
+  compress(bytes: Uint8Array): Promise<Uint8Array>
+  decompress(bytes: Uint8Array): Promise<Uint8Array>
+}
+const interRegular = sourceInputs.find(
+  (f) => f.family === `inter` && f.weight === 400 && f.style === `normal`
+)!
+const ascenders = [1, 1000, 0, -1, -500]
+oracleProperty({
+  id: `block-metrics-positive-ascent`,
+  owns: [`src/typography/block-font-asset.ts#prepareBlockFontAsset`],
+  law: {
+    statement: `For every ready ordinary face, the block metrics view is ready with ascent = descent = hhea ascender / unitsPerEm exactly when that ascender is positive, and unverified with no descriptors otherwise.`,
+    authority: `TODO.md (Kyle Mathews, GitHub KyleAMathews, 2026-11-29): extend the shared-resource invariant receiver to contradictory zero-ascent ready input; block symmetry requires positive exact prepared metrics.`,
+    limits: `Inter 400 under css-normalization-v1 with only its hhea ascender rewritten; other contradictory tables are not generated.`,
+  },
+  histories: {
+    enumerated: ascenders,
+    states: [`positive`, `zero`, `negative`],
+  },
+  label: (a) => `hhea ascender ${a}`,
+  reached: (a) => [a > 0 ? `positive` : a === 0 ? `zero` : `negative`],
+  model: (a) => ({
+    ready: a > 0,
+    ascent: a / outlines(Buffer.from(interRegular.base64, `base64`)).unitsPerEm,
+  }),
+  driver: async (ascender, observe) => {
+    try {
+      const face = await prepareStaticFontAsset(
+        { ...interRegular, bytes: Buffer.from(interRegular.base64, `base64`) },
+        { strategy: `css-normalization-v1` }
+      )
+      if (face.status !== `ready`) throw Error(face.reason)
+      const sfnt = Buffer.from(await codec.decompress(face.asset.bytes!))
+      for (let n = 0; n < sfnt.readUInt16BE(4); n++) {
+        const at = 12 + 16 * n
+        if (sfnt.toString(`ascii`, at, at + 4) === `hhea`)
+          sfnt.writeInt16BE(ascender, sfnt.readUInt32BE(at + 8) + 4)
+      }
+      const bytes = Buffer.from(await codec.compress(sfnt))
+      const r = await prepareBlockFontAsset(
+        {
+          ...face,
+          asset: { ...face.asset, bytes, resource: digest(bytes) },
+        },
+        `Inter`
+      )
+      observe(`block`, {
+        status: r.status,
+        ...(r.status === `ready`
+          ? { metrics: r.metrics, descriptors: r.asset.descriptors }
+          : { reason: r.reason }),
+      })
+    } catch (error) {
+      observe(`block`, { status: `error`, reason: String(error) })
+    }
+  },
+  check: (_a, trace, e) => {
+    const r = trace[0]?.value as {
+      status: string
+      reason?: string
+      metrics?: { ascent: number; descent: number; lineGap: number }
+      descriptors?: {
+        ascentOverride?: number
+        descentOverride?: number
+        lineGapOverride?: number
+      }
+    }
+    const fail = (m: string) => violation(`block`, m, `positive block ascent`)
+    if (!e.ready)
+      return r?.status === `unverified` && !r.metrics && !r.descriptors
+        ? pass
+        : fail(`non-positive ascent produced a ${r?.status} block view`)
+    if (r?.status !== `ready`)
+      return fail(`positive ascent was refused: ${r?.reason}`)
+    const m = r.metrics!,
+      d = r.descriptors!
+    return m.ascent === e.ascent &&
+      m.descent === e.ascent &&
+      m.lineGap === 0 &&
+      d.ascentOverride === e.ascent * 100 &&
+      d.descentOverride === e.ascent * 100 &&
+      d.lineGapOverride === 0
+      ? pass
+      : fail(`block metrics differ from the exact hhea ascender`)
+  },
+  calibrations: [
+    {
+      name: `zero ascent accepted`,
+      law: `positive block ascent`,
+      history: { enumerated: 2 },
+      corrupt: (trace: readonly Observation[]) => [
+        {
+          ...trace[0],
+          value: {
+            status: `ready`,
+            metrics: { ascent: 0, descent: 0, lineGap: 0 },
+            descriptors: {
+              ascentOverride: 0,
+              descentOverride: 0,
+              lineGapOverride: 0,
+            },
+          },
+        },
+      ],
     },
   ],
 })
