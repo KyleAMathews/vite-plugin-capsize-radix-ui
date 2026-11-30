@@ -1,0 +1,196 @@
+import { scopeStyles } from "./scope-styles"
+import type { Typography } from "./typography"
+import { baseUIThemePacket } from "./base-ui-packet"
+import { scalarStylesheet } from "./stylesheet"
+import { nativeFontSizeTokens } from "./font-normalization"
+import { resizedCodeSourceStyle } from "./code-styles"
+
+// Tailwind4 native rem relationships; independent of the semantic heading scale.
+const nativeText = {
+  "2xl": 1.5,
+  "3xl": 1.875,
+  "4xl": 2.25,
+  "5xl": 3,
+  "6xl": 3.75,
+  "7xl": 4.5,
+  "8xl": 6,
+  "9xl": 8,
+  base: 1,
+  lg: 1.125,
+  sm: 0.875,
+  xl: 1.25,
+  xs: 0.75,
+}
+const declarations = (style: Record<string, string>) =>
+  Object.entries(style)
+    .map(([key, value]) => `  ${key}: ${value};`)
+    .join(`\n`)
+
+/**
+ * Optional Tailwind4/new-york-v4 integration. Mount CSS once, spread rootProps
+ * and portalProps on marked scopes, and labelProps around protected button text.
+ * Tailwind's native --spacing scales every utility that consumes it, including
+ * frame sizes and icons. Inline overrides remain ordinary CSS. No component
+ * runtime is imported. Distinct themes need distinct single CSS class names.
+ *
+ * Native shadcn inputs decorate the editor itself. Attach observeControlInputs
+ * to redistribute existing vertical padding without moving that border. The
+ * mounted editor reports aligned or unverified when its padding cannot fit.
+ */
+function createShadcnScalarThemeOptions(
+  typography: Typography,
+  {
+    className = `typography`,
+    density = 1,
+  }: { className?: string; density?: number } = {}
+) {
+  const base = typography.tokens[2].fontSize
+  const requests = [
+    ...Object.values(nativeText).map((ratio) => ({
+      size: base * ratio,
+      leading: typography.options.baseLineHeight,
+    })),
+    {
+      size: base * nativeText.lg,
+      leading: typography.options.headerLineHeight,
+    },
+  ]
+  const missingSizes = [
+    ...new Set([
+      ...typography.referenceStatus.missingSizes,
+      ...requests
+        .filter(
+          ({ size, leading }) =>
+            typography.resolveLineHeight(size, leading) === null
+        )
+        .map(({ size }) => size),
+    ]),
+  ].sort((a, b) => a - b)
+  if (missingSizes.length)
+    return { status: `unverified` as const, missingSizes }
+  // The same referenceStatus was checked above; the shared scoped core is ready.
+  const core = baseUIThemePacket(
+    typography,
+    { className, density },
+    (options) => typography[scalarStylesheet](options)
+  ) as Extract<ReturnType<typeof baseUIThemePacket>, { status: `ready` }>
+  const tokens: Record<string, string> = {
+    ...nativeFontSizeTokens(),
+    "--spacing": `${(parseFloat(typography.rhythm()) * density) / 4}px`,
+  }
+  for (const [name, ratio] of Object.entries(nativeText)) {
+    const size = base * ratio
+    tokens[`--type-utility-size-${name}`] = `${size}px`
+    tokens[`--text-${name}--line-height`] =
+      `${typography.resolveLineHeight(size, typography.options.baseLineHeight)!}px`
+  }
+  // Native utilities carry the reference intent to nested emphasis/code. They
+  // do not assign font-size: inline CSS remains the browser's physical size.
+  // These are Tailwind4's default breakpoints for this pinned integration.
+  // Tailwind prefixes such as 2xl need an escaped leading CSS identifier digit.
+  const utilityRules = (prefix = ``) => {
+    const requests = Object.entries(nativeText).map(([name, ratio]) => ({
+      selector: `:scope :where(.${prefix.replace(/^[0-9]/, (digit) => `\\3${digit} `)}text-${name})`,
+      size: base * ratio,
+    }))
+    // The typed captures still compute on each actual matching utility element.
+    // Only their common formula is shared; every utility owns its source size.
+    const captures = Object.fromEntries(
+      Object.keys(resizedCodeSourceStyle(1)).map((property) => [
+        property,
+        `calc(var(--type-utility-code-reference) * var(${property.replace(`--type-code-`, `--type-source-code-`).replace(/-size$/, `-ratio`)}))`,
+      ])
+    )
+    return [
+      `${requests.map(({ selector }) => selector).join(`,\n`)} {\n${declarations(captures)}\n}`,
+      ...requests.map(
+        ({ selector, size }) =>
+          `${selector} {\n${declarations({
+            "--type-reference-size": `${size}px`,
+            "--type-utility-code-reference": `${size}px`,
+            "--type-code-source-line-height": `${typography.resolveLineHeight(size, typography.options.baseLineHeight)!}px`,
+          })}\n}`
+      ),
+    ].join(`\n`)
+  }
+  const utilityCSS = [
+    utilityRules(),
+    ...Object.entries({ sm: 40, md: 48, lg: 64, xl: 80, "2xl": 96 }).map(
+      ([prefix, rem]) => `@media (min-width: ${rem}rem) {
+${utilityRules(`${prefix}\\:`)}
+}`
+    ),
+  ].join(`\n`)
+  const title = {
+    ...typography.fontStyle(true, base * nativeText.lg),
+    "font-family": typography.toJSON({ scope: `:scope` })[
+      `:scope .type-flow > :where(h1:not(.rt-Heading):not(.MuiTypography-root))`
+    ][`font-family`],
+    "font-weight": String(typography.options.headerWeight),
+    color: typography.options.headerColor,
+    "line-height": `${typography.resolveLineHeight(base * nativeText.lg, typography.options.headerLineHeight)!}px`,
+  }
+  return {
+    status: `ready` as const,
+    rootProps: core.rootProps,
+    portalProps: core.portalProps,
+    labelProps: core.labelProps,
+    nativeInputGeometry: {
+      status: `unverified` as const,
+      reason: `decorated-editor` as const,
+    },
+    css: `${core.css}\n${scopeStyles(
+      `.${className}`,
+      `:scope {
+${declarations(tokens)}
+}
+:scope :where([data-slot="button"]) {
+  font-family: inherit;
+  --type-font-is-bold: 0;
+  --type-font-normal-ratio: var(--type-font-medium-ratio);
+  --type-font-italic-ratio: var(--type-font-medium-italic-ratio);
+  font-size-adjust: none;
+${declarations(nativeFontSizeTokens())}
+}
+:scope :where(input[data-slot="input"]) {
+  font-family: var(--type-input-family, inherit);
+  line-height: normal;
+  font-size-adjust: none;
+${declarations(nativeFontSizeTokens())}
+}
+${utilityCSS}
+/* Native medium-weight utilities select the exact source instead of inheriting
+   the body correction. This also carries the matching inline-code evidence. */
+:scope :where(.font-medium) {
+  --type-font-is-bold: 0;
+  --type-font-normal-ratio: var(--type-font-medium-ratio);
+  --type-font-italic-ratio: var(--type-font-medium-italic-ratio);
+  --type-code-is-bold: 0;
+  --type-code-normal-size: var(--type-code-medium-size);
+  --type-code-italic-size: var(--type-code-medium-italic-size);
+  --type-source-code-normal-ratio: var(--type-source-code-medium-ratio);
+  --type-source-code-italic-ratio: var(--type-source-code-medium-italic-ratio);
+${declarations(nativeFontSizeTokens())}
+}
+:scope :where([data-slot="dialog-title"]) {
+${declarations(title)}
+}
+`
+    )}`,
+  }
+}
+
+/** Tailwind utility metadata and --spacing follow the shared recipe schedule. */
+export function createShadcnThemeOptions(
+  typography: Typography,
+  options: { className?: string; density?: number } = {}
+) {
+  const result = createShadcnScalarThemeOptions(typography, options)
+  if (result.status !== `ready`) return result
+  for (const { query, theme } of typography.responsiveVariants) {
+    const next = createShadcnScalarThemeOptions(theme, options)
+    if (next.status !== `ready`) return next
+    result.css += `\n${query} {\n${next.css}\n}`
+  }
+  return result
+}
