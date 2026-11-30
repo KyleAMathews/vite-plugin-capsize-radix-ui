@@ -157,12 +157,17 @@ export function createCodeStyles(theme: Typography, scope: string): Stylesheet {
         "font-weight": String(theme.options.boldWeight),
       },
     [`${scope} :is(em,i,.rt-Em)`]: { "--type-code-is-italic": `1` },
-    [`${scope} :is(sub,sup)`]: Object.fromEntries(
-      variants.map((name) => [
-        `--type-code-${name}-size`,
-        `calc(1em * var(--type-sub-code-${name}-ratio))`,
-      ])
-    ),
+    // Code in a sub or sup scales from the reduced text. A sub or sup that is
+    // itself code or code text keeps the enclosing code's sizes: its own
+    // font-size reads them, so an em here would be a cycle that engines
+    // resolve differently.
+    [`${scope} :is(sub,sup):where(:not(${code}, ${code} :is(strong,b,em,i,.rt-Strong,.rt-Em,.rt-Text,.rt-Heading,.MuiTypography-root)))`]:
+      Object.fromEntries(
+        variants.map((name) => [
+          `--type-code-${name}-size`,
+          `calc(1em * var(--type-sub-code-${name}-ratio))`,
+        ])
+      ),
     [`${scope} ${code}`]: inline,
     // A native emphasis merged onto code owns its slant on that same element.
     [`${scope} :is(pre,code,kbd,samp,.rt-Code):is(em,i,.rt-Em)`]: {
