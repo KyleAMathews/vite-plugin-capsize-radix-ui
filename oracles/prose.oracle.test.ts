@@ -1,0 +1,292 @@
+/**
+ * The public stylesheet preserves typography.js's prose spacing relationships
+ * inside .type-prose. This oracle owns the facade and its prose compiler at
+ * toJSON(), including Markdown list paragraphs and the table border allowance.
+ *
+ * ```ts
+ * new Typography().toJSON() // → reference boxes separated by one body rhythm
+ * new Typography({blockMarginBottom: .5}).toJSON()
+ * // → list items and nested list gaps use half the chosen block spacing
+ * // → final list/quote children contribute no trailing margin
+ * ```
+ * A paragraph inside a list item must not introduce another full block gap.
+ * The block spacing is authored independently of the line height; indentation
+ * and table cell padding still follow the body rhythm when block spacing is 0.
+ * The typography.js createStyles source supplies the reset, half-spacing,
+ * final-child, emphasis, rule, table and abbreviation relationships. Decision
+ * by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: carry those tested details
+ * into the new compiler. Normalized containers reserve the profile once;
+ * managed outer margins consume that reserve. Nested list/quote paragraphs
+ * retain edge metadata so trimming reaches the outer lines. Automatic code
+ * sizing and separate block controls belong to code-rendering.oracle.test.ts.
+ *
+ * For every ready finite theme, the emitted prose declarations preserve those
+ * rhythm relationships within the requested scope, for both CSS adapters.
+ * A source-derived declaration table predicts the handoff independently of
+ * production. Native component roots are excluded from semantic resets and
+ * receive their adapter relationships. Histories vary rhythm, block spacing, normal reference results,
+ * adapter, scope and bold weight, with constructed zero and fractional cases.
+ * The driver records the public stylesheet and errors. This schema oracle
+ * does not establish browser margin collapse, text-box propagation, paint or
+ * universal glyph safety; a separate receiving harness measures real DOM flow.
+ * General spacing uses normalized body size independently of leading; list and
+ * quote insets use 1.5 body sizes, tables 1 inline and .75 vertically.
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23.
+ */
+import fc from "fast-check"
+import { oracleProperty, pass, violation } from "@tanstack/oracles"
+import { Typography } from "../src/typography/typography"
+
+const arbitrary = fc.record({
+  size: fc.double({ min: 10, max: 24, noNaN: true }),
+  leading: fc.double({ min: 1, max: 2, noNaN: true }),
+  spacing: fc.double({ min: 0, max: 2, noNaN: true }),
+  normal: fc.boolean(),
+  scope: fc.constantFrom(`.typography`, `#article`),
+  adapter: fc.constantFrom(`css` as const, `radix` as const),
+  bold: fc.constantFrom(600, 700),
+})
+type History = typeof arbitrary extends fc.Arbitrary<infer T> ? T : never
+
+// Values are numeric CSS pixels, or literal CSS keywords, from the original
+// createStyles contract. Keep rhythm and block spacing as separate inputs.
+function model(h: History) {
+  const rhythm = h.size,
+    gap = rhythm * h.spacing
+  return {
+    ":where(h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, iframe, img, hr, address):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))":
+      {
+        "margin-inline": `0`,
+        "margin-block-start": `0`,
+        "margin-block-end": gap,
+        padding: `0`,
+      },
+    ":where(ul, ol)": {
+      "margin-inline-start": 1.5 * rhythm,
+      "list-style-position": `outside`,
+      "list-style-image": `none`,
+      "text-box": `trim-both ex alphabetic`,
+    },
+    li: {
+      "margin-block-start": `0`,
+      "margin-block-end": gap / 2,
+      padding: `0`,
+    },
+    ":where(li + li)": { "margin-block-start": `0` },
+    "li > :where(ul, ol)": {
+      "margin-block-start": gap / 2,
+      "margin-block-end": gap / 2,
+      "padding-block": `0`,
+      "text-box-trim": `none`,
+      "text-box-edge": `ex alphabetic`,
+    },
+    ":where(li, blockquote, dd) p": {
+      "padding-block": `0`,
+      "text-box-trim": `none`,
+      "text-box-edge": `ex alphabetic`,
+    },
+    "li > p": { "margin-block-end": gap / 2 },
+    ":where(blockquote, li, dd, figure) :last-child": {
+      "margin-block-end": `0`,
+    },
+    "li:last-child": { "margin-block-end": `0` },
+    "li::marker": { "line-height": `0` },
+    ":where(strong, b, dt, th)": { "font-weight": String(h.bold) },
+    blockquote: {
+      "margin-inline": 1.5 * rhythm,
+      "text-box": `trim-both ex alphabetic`,
+    },
+    img: { "max-width": `100%`, height: `auto` },
+    hr: {
+      border: `0`,
+      height: `1px`,
+      background: `rgba(0, 0, 0, 0.2)`,
+      "margin-block-end": gap - 1,
+    },
+    table: {
+      "border-collapse": `collapse`,
+      width: `100%`,
+      "font-size": h.size,
+      "line-height": h.size * h.leading,
+    },
+    ":where(td, th)": {
+      "text-align": `start`,
+      "font-variant-numeric": `tabular-nums`,
+      "padding-inline": rhythm,
+      "padding-block-start": 0.75 * rhythm,
+      "padding-block-end": 0.75 * rhythm - 1,
+      "border-block-end": `1px solid rgba(0, 0, 0, 0.12)`,
+    },
+    ":where(th, td):first-child": { "padding-inline-start": `0` },
+    ":where(th, td):last-child": { "padding-inline-end": `0` },
+    ":where(abbr, acronym)": {
+      "text-decoration": `underline dotted`,
+      cursor: `help`,
+    },
+    ":where(sub, sup)": {
+      "font-size": `75%`,
+      "line-height": `0`,
+      position: `relative`,
+      "vertical-align": `baseline`,
+    },
+    sub: { bottom: `-0.25em` },
+    sup: { top: `-0.5em` },
+  } satisfies Record<string, Record<string, string | number>>
+}
+
+oracleProperty({
+  id: `typography-prose-relationships`,
+  owns: [`src/typography/typography.ts`, `src/typography/prose-styles.ts`],
+  law: {
+    statement: `For every ready finite theme, scoped prose preserves the adopted typography.js block, nested-list, final-child, inline and table spacing relationships without changing the requested line height.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: copy the tested typography.js generated prose CSS details. Source: https://github.com/KyleAMathews/typography.js/blob/master/packages/typography/src/utils/createStyles.js. Automatic inline matching supersedes fixed code percentages by decision on 2026-11-21.`,
+    limits: `Declaration handoff for finite sizes 10–24, leading 1–2 and block multipliers 0–2. Browser flow, margin collapse, text-box propagation, heading scale compatibility and glyph paint require separate observations. No global normalize.css reset or legacy override hooks.`,
+  },
+  histories: {
+    arbitrary,
+    runs: 100,
+    fixedSeeds: [20261121],
+    bases: 1,
+    states: [`zero`, `fractional`, `normal`, `numeric`, `css`, `radix`],
+    constructed: [
+      {
+        name: `zero block spacing`,
+        enters: [`zero`, `css`, `numeric`],
+        build: (h: History): History => ({
+          ...h,
+          spacing: 0,
+          adapter: `css`,
+          normal: false,
+        }),
+      },
+      {
+        name: `fractional normal spacing`,
+        enters: [`fractional`, `radix`, `normal`],
+        build: (h: History): History => ({
+          ...h,
+          size: 18.5,
+          leading: 1.3,
+          spacing: 0.75,
+          adapter: `radix`,
+          normal: true,
+        }),
+      },
+    ],
+  },
+  model,
+  reached: (h) => [
+    h.adapter,
+    h.normal ? `normal` : `numeric`,
+    ...(h.spacing === 0 ? [`zero`] : []),
+    ...(h.spacing > 0 && h.spacing < 1 ? [`fractional`] : []),
+  ],
+  driver: (h, observe) => {
+    try {
+      const options = {
+        baseFontSize: `${h.size}px` as const,
+        baseLineHeight: h.normal ? (`normal` as const) : h.leading,
+        blockMarginBottom: h.spacing,
+        boldWeight: h.bold,
+      }
+      const t = new Typography(options)
+      const reference = {
+        family: `Inter`,
+        context: `prose oracle`,
+        lineHeights: Object.fromEntries(
+          t.getReferenceSizes().map((size) => [String(size), size * h.leading])
+        ),
+      }
+      observe(`stylesheet`, {
+        ok: true,
+        json: new Typography(options, { reference }).toJSON({
+          scope: h.scope,
+          adapter: h.adapter,
+        }),
+      })
+    } catch (error) {
+      observe(`stylesheet`, { ok: false, error })
+    }
+  },
+  check: (h, trace, expected) => {
+    const o = trace.find((item) => item.checkpoint === `stylesheet`)?.value as
+      | { ok: boolean; json: Record<string, Record<string, string>> }
+      | undefined
+    const fail = (message: string) =>
+      violation(`stylesheet`, message, `prose relationships`)
+    if (!o?.ok) return fail(`valid prose generation failed`)
+    const prose = `${h.scope} .type-prose`
+    for (const [key, value] of Object.entries({
+      "overflow-wrap": `break-word`,
+      "font-kerning": `normal`,
+      "font-variant-ligatures": `common-ligatures contextual`,
+    }))
+      if (o.json[prose]?.[key] !== value)
+        return fail(`prose root ${key} differs`)
+    const paragraph =
+      o.json[`${prose} p:where(:not(.rt-Text):not(.MuiTypography-root))`]
+    if (!paragraph) return fail(`missing semantic paragraph receiving packet`)
+    if (
+      Math.abs(
+        Number.parseFloat(paragraph[`line-height`]) - h.size * h.leading
+      ) > 1e-8 ||
+      !Number.isFinite(Number.parseFloat(paragraph[`line-height`]))
+    )
+      return fail(`authored prose line height changed`)
+    for (const suffix of [`:where(ul, ol)`, `blockquote`])
+      for (const key of [
+        `font-size`,
+        `font-size-adjust`,
+        `line-height`,
+        `text-box`,
+        `padding-block-start`,
+        `padding-block-end`,
+        `font-family`,
+        `font-weight`,
+      ])
+        if (o.json[`${prose} ${suffix}`]?.[key] !== paragraph?.[key])
+          return fail(`${suffix} loses paragraph geometry ${key}`)
+    for (const [suffix, declarations] of Object.entries(expected)) {
+      const selector = `${h.scope} .type-prose ${suffix}`,
+        style = o.json[selector]
+      if (!style) return fail(`missing ${selector}`)
+      for (const [key, value] of Object.entries(declarations)) {
+        const got = style[key]
+        if (
+          typeof value === `number`
+            ? !(
+                got?.endsWith(`px`) &&
+                Math.abs(Number.parseFloat(got) - value) < 1e-8
+              )
+            : got !== value
+        )
+          return fail(`${selector}: ${key} is ${got}, expected ${value}`)
+      }
+    }
+    return pass
+  },
+  calibrations: [
+    {
+      name: `lose final-child cleanup`,
+      law: `prose relationships`,
+      history: { constructed: `fractional normal spacing` },
+      corrupt: (trace) =>
+        trace.map((item) => {
+          const o = item.value as {
+            ok: boolean
+            json: Record<string, Record<string, string>>
+          }
+          return {
+            ...item,
+            value: {
+              ...o,
+              json: {
+                ...o.json,
+                [`#article .type-prose li:last-child`]: {},
+                [`.typography .type-prose li:last-child`]: {},
+              },
+            },
+          }
+        }),
+    },
+  ],
+})
