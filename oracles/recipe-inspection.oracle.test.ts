@@ -234,6 +234,8 @@ type Facts = Pick<
   | `tokens`
   | `referenceStatus`
   | `normalizationStatus`
+  | `preparedSourceStatus`
+  | `blockSourceStatus`
   | `codeStatus`
   | `inputSourceStatus`
   | `rhythm`
@@ -255,6 +257,8 @@ function provider(project: TypographyProject): Provider {
     tokens: t.tokens,
     referenceStatus: t.referenceStatus,
     normalizationStatus: t.normalizationStatus,
+    preparedSourceStatus: t.preparedSourceStatus,
+    blockSourceStatus: t.blockSourceStatus,
     codeStatus: t.codeStatus,
     inputSourceStatus: t.inputSourceStatus,
     rhythm: t.rhythm(),
