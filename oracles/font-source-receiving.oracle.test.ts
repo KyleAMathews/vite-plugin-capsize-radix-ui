@@ -31,7 +31,9 @@
  *
  * Four static normal families400/700,14..20px in half-pixel steps, second sizes
  *14..28px, three profiles, leading1.1/1.45/1.6 and rhythm.5/1/2. Browser selected
- * by FONT_SOURCE_BROWSER. Geometry tolerance.15px; ideal lowercase.03px.
+ * by FONT_SOURCE_BROWSER. Geometry tolerance.15px; ideal lowercase.03px, by the
+ * CSS cap unit everywhere and by canvas ink where it is outline evidence
+ * (oracles/platform-text.ts).
  * This is artifact receiving, not aggregate theme/adapter wiring, native-input
  * paint, all glyphs, variable fonts or layout-shift certification.
  * General spacing uses normalized body size independently of leading; list and
@@ -52,6 +54,7 @@ import {
   violation,
   type Observation,
 } from "@tanstack/oracles"
+import { canvasInkIsOutline } from "./platform-text"
 import { compileFontSource } from "../src/typography/font-source-build"
 import { createTextStyle } from "../src/typography/text-style"
 import { createReferenceLayout } from "../src/typography/reference-layout"
@@ -158,6 +161,8 @@ interface Phase {
   ink: number[]
   rawInk: number[]
   ideal: number
+  /** CSS 1cap of the alias face, measured at 64 times the size. */
+  cap: number
   loaded: boolean
 }
 interface Reading {
@@ -399,7 +404,12 @@ oracleProperty({
                   JSON.stringify(rawFamily),
                   packet.size * input.expectedScale
                 ),
-                ideal = ink(input.familyCSS, packet.size * 64)
+                ideal = ink(input.familyCSS, packet.size * 64),
+                capProbe = document.createElement(`span`)
+              capProbe.style.cssText = `position:absolute;display:block;width:0;height:1cap;font-family:${input.familyCSS};font-weight:${input.weight};font-size:${packet.size * 64}px`
+              document.body.append(capProbe)
+              const cap = capProbe.getBoundingClientRect().height / 64
+              capProbe.remove()
               phases.push({
                 size: parseFloat(s.fontSize),
                 line: parseFloat(s.lineHeight),
@@ -418,6 +428,7 @@ oracleProperty({
                 ink: aliasInk,
                 rawInk,
                 ideal: (ideal[0] + ideal[1]) / 64,
+                cap,
                 loaded:
                   loadedFaces.length === 1 &&
                   loadedFaces[0].status === `loaded` &&
@@ -468,8 +479,13 @@ oracleProperty({
       o.phases.length !== m.sizes.length
     )
       return fail(`loaded receiver failed: ${JSON.stringify(o)}`)
+    const anchor = codeAnchors.find(
+      (a) =>
+        a.family === h.family && a.weight === h.weight && a.style === `normal`
+    )!
     for (const [i, size] of m.sizes.entries()) {
       const p = o.phases[i],
+        ideal = appearanceLowercase(size, anchor),
         line = size * h.leading,
         gap = size * h.spacing,
         start = (line + (size * 1490) / 2048) / 2
@@ -515,19 +531,10 @@ oracleProperty({
             ink[2] > 0
         ) ||
         !p.ink.every((v, j) => near(v, p.rawInk[j])) ||
-        !near(
-          p.ideal,
-          appearanceLowercase(
-            size,
-            codeAnchors.find(
-              (a) =>
-                a.family === h.family &&
-                a.weight === h.weight &&
-                a.style === `normal`
-            )!
-          ),
-          0.03
-        )
+        // The cap-unit lowercase is judged on every platform; canvas ink only
+        // where it is outline evidence (oracles/platform-text.ts).
+        !near((p.cap * anchor.xHeight) / anchor.capHeight, ideal, 0.03) ||
+        (canvasInkIsOutline() && !near(p.ideal, ideal, 0.03))
       )
         return fail(
           `actual-size/ideal source scale differs: ${JSON.stringify(p)}`
@@ -581,6 +588,22 @@ oracleProperty({
           return { ...entry, value: o }
         }),
     })),
+    {
+      name: `cap lowercase off by five percent`,
+      law: `loaded geometry`,
+      history: { constructed: `exact source source-serif-4400` },
+      corrupt: (trace: readonly Observation[]) =>
+        trace.map((entry) => {
+          const o = entry.value as Reading
+          return {
+            ...entry,
+            value: {
+              ...o,
+              phases: o.phases.map((p) => ({ ...p, cap: p.cap * 1.05 })),
+            },
+          }
+        }),
+    },
     {
       name: `double consumer correction`,
       law: `loaded geometry`,

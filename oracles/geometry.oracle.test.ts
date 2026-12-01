@@ -57,6 +57,7 @@ import {
   violation,
   type Observation,
 } from "@tanstack/oracles"
+import { canvasInkIsOutline } from "./platform-text"
 import { createTextStyle } from "../src/typography/text-style"
 import { closeBrowser, renderStyle } from "./browser-driver"
 import {
@@ -404,19 +405,17 @@ oracleProperty({
         `native Inter control missing`,
         `reference scale`
       )
+    // The cap-unit lowercase is judged on every platform; canvas ink only where
+    // it is outline evidence (oracles/platform-text.ts).
     return (
       near(actual.layout.lowercase, expected.lowercase, `reference scale`) ??
-      near(actual.layout.lowercase, expected.lowercase, `reference scale`) ??
-      near(
-        actual.layout.canvasLowercase,
-        expected.lowercase,
-        `reference scale`
-      ) ??
-      near(
-        actual.layout.canvasLowercase,
-        expected.lowercase,
-        `reference scale`
-      ) ??
+      (canvasInkIsOutline()
+        ? near(
+            actual.layout.canvasLowercase,
+            expected.lowercase,
+            `reference scale`
+          )
+        : undefined) ??
       pass
     )
   },

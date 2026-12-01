@@ -49,3 +49,16 @@ export function textAdvance(
     allowance: (1 / 64 + f32) * em + glyphs / 64,
   }
 }
+
+/**
+ * Canvas `measureText` ink bounds are exact outline evidence only under the
+ * exact-size premise. Linux Chrome returns hinted, whole-pixel bounds at every
+ * magnification: across 39 faces at 8–40px its x ink differs from the outline
+ * by up to 6.2%, and by up to 6.0% even relative to Inter. The CSS `cap` unit
+ * matches macOS exactly. Decision by Kyle Mathews (GitHub KyleAMathews),
+ * 2026-12-01: on Linux, absolute x-height checks use `1cap`; canvas ink is
+ * recorded but not judged.
+ */
+export const canvasInkIsOutline = (
+  premise: AdvancePremise = advancePremise()
+): boolean => premise === `exact-size`
