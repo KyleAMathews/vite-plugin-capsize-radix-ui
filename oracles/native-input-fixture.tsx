@@ -271,6 +271,10 @@ function geometry(includeUnscoped = false) {
       top: number
       bottom: number
     } | null = null
+    // The font's ascent and descent lines (its metrics, which also bound the
+    // browser's input editor) around the reference baseline, in row
+    // coordinates.
+    let metricLines: { ascent: number; descent: number } | null = null
     if (reference) {
       const style = getComputedStyle(reference),
         text = reference.getBoundingClientRect()
@@ -285,6 +289,10 @@ function geometry(includeUnscoped = false) {
         .querySelector<HTMLElement>(`[data-reference]`)!
         .getBoundingClientRect()
       const rowRect = row.getBoundingClientRect()
+      metricLines = {
+        ascent: marker.top - rowRect.top - ink.fontBoundingBoxAscent,
+        descent: marker.top - rowRect.top + ink.fontBoundingBoxDescent,
+      }
       paintRect = {
         left: text.left - lane.left - ink.actualBoundingBoxLeft,
         right: text.left - lane.left + ink.actualBoundingBoxRight,
@@ -294,6 +302,7 @@ function geometry(includeUnscoped = false) {
     }
     return {
       paintRect,
+      metricLines,
       key: row.dataset.key || `unscoped`,
       nativeBaseline: baseline - r.top + f.top,
       inputHeight: r.height,

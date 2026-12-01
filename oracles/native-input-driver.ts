@@ -197,10 +197,18 @@ function paint(
   buffer: Buffer,
   rowTop: number,
   rowHeight: number,
-  ink: InputGeometry[`paintRect`]
+  ink: InputGeometry[`paintRect`],
+  lines: InputGeometry[`metricLines`] = null
 ) {
   const p = PNG.sync.read(buffer),
     dpr = Number(process.env.ORACLE_DPR || 1)
+  // Rows judged: all, or (unmodified fonts) only those inside the font's
+  // ascent and descent lines, where the browser's input editor cannot clip.
+  // Reference ink outside them is counted, not judged.
+  const first = lines ? Math.max(0, Math.ceil(lines.ascent * dpr)) : 0
+  const last = lines
+    ? Math.min(Math.round(rowHeight * dpr), Math.floor(lines.descent * dpr))
+    : Math.round(rowHeight * dpr)
   const at = (lane: number, x: number, y: number) =>
     ((Math.round(rowTop * dpr) + y) * p.width +
       Math.round((12 + lane * 300) * dpr) +
@@ -214,7 +222,7 @@ function paint(
   // the reference lane's darkest coverage, applies to both lanes instead.
   let referenceDark = false,
     referenceMax = 0
-  for (let y = 0; y < Math.round(rowHeight * dpr); y++)
+  for (let y = first; y < last; y++)
     for (let x = 0; x < 280 * dpr; x++) {
       const i = at(1, x, y)
       referenceDark ||= dark(i)
@@ -232,7 +240,7 @@ function paint(
     const points = new Set<string>()
     let top = p.height,
       bottom = -1
-    for (let y = 0; y < Math.round(rowHeight * dpr); y++)
+    for (let y = first; y < last; y++)
       for (let x = 0; x < 280 * dpr; x++) {
         const i = at(lane, x, y)
         if (isInk(i)) {
@@ -265,11 +273,8 @@ function paint(
   } else {
     const left = Math.max(0, Math.floor(ink.left * dpr) - 2),
       right = Math.min(280 * dpr, Math.ceil(ink.right * dpr) + 2)
-    const top = Math.max(0, Math.floor(ink.top * dpr) - 2),
-      bottom = Math.min(
-        Math.round(rowHeight * dpr),
-        Math.ceil(ink.bottom * dpr) + 2
-      )
+    const top = Math.max(first, Math.floor(ink.top * dpr) - 2),
+      bottom = Math.min(last, Math.ceil(ink.bottom * dpr) + 2)
     for (let y = top; y < bottom; y++)
       for (let x = left; x < right; x++)
         for (const lane of [0, 1]) {
@@ -286,7 +291,20 @@ function paint(
         }
   }
   const matchedMass = matchInk(actualInk, referenceInk) / 765
+  // Reference ink rows outside the judged band, above and below it.
+  const outside = { above: 0, below: 0 }
+  if (lines)
+    for (let y = 0; y < Math.round(rowHeight * dpr); y++) {
+      if (y >= first && y < last) continue
+      for (let x = 0; x < 280 * dpr; x++)
+        if (isInk(at(1, x, y))) {
+          outside[y < first ? `above` : `below`]++
+          break
+        }
+    }
   return {
+    outsideAbove: outside.above,
+    outsideBelow: outside.below,
     actualMass,
     referenceMass,
     missingMass: Math.max(0, referenceMass - matchedMass),
@@ -301,7 +319,7 @@ function paint(
     extra: unmatched(a.points, b.points),
   }
 }
-async function snapshots(p: Page, h: InputPlan) {
+async function snapshots(p: Page, h: InputPlan, metricBand = false) {
   await p.evaluate((h) => window.nativeInputFixture.reference(h), h)
   const geometry = await p.evaluate(() => window.nativeInputFixture.geometry())
   const buffer = await p.screenshot({ fullPage: true })
@@ -312,7 +330,13 @@ async function snapshots(p: Page, h: InputPlan) {
     )
   return geometry.map((g) => ({
     ...g,
-    paint: paint(buffer, g.rowTop, g.rowHeight, g.paintRect),
+    paint: paint(
+      buffer,
+      g.rowTop,
+      g.rowHeight,
+      g.paintRect,
+      metricBand ? g.metricLines : null
+    ),
   }))
 }
 export function renderNativeInputs(
@@ -329,6 +353,10 @@ export async function renderNativeInputs(
   signal = historySignal(),
   receiver?: PreparedInputReceiver
 ) {
+  // Unmodified hosted fonts (no prepared receiver): the browser's input editor
+  // ends at the font's ascent and descent lines, so only ink inside them is
+  // owed. Prepared (self-hosted) fonts carry a line-gap reserve; all ink.
+  const unmodified = !receiver
   return histories.run(signal, async (p, check) => {
     // Cache the browser collaborator, never instrumented geometry resolution.
     const errors: string[] = []
@@ -537,17 +565,17 @@ export async function renderNativeInputs(
             (offsets) => window.nativeInputFixture.apply(offsets),
             offsets
           )
-          passes.push(await snapshots(p, current))
+          passes.push(await snapshots(p, current, unmodified))
         }
         await p.evaluate(() => window.nativeInputFixture.resetOffsets())
         await p.evaluate(() => window.nativeInputFixture.synchronize())
-        const runtime = await snapshots(p, current)
+        const runtime = await snapshots(p, current, unmodified)
         await p.evaluate(() => window.nativeInputFixture.synchronize())
-        const runtimeRepeat = await snapshots(p, current)
+        const runtimeRepeat = await snapshots(p, current, unmodified)
         await p.evaluate(() => window.nativeInputFixture.sample(`H`))
-        const caps = await snapshots(p, current)
+        const caps = await snapshots(p, current, unmodified)
         await p.evaluate(() => window.nativeInputFixture.sample(`Ågypqj`, true))
-        const placeholder = await snapshots(p, current)
+        const placeholder = await snapshots(p, current, unmodified)
         const editing: Editing[] = []
         for (const key of before.map((g) => g.key)) {
           const input = p.locator(`[data-key="${key}"] input`)
