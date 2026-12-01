@@ -201,15 +201,41 @@ function paint(
 ) {
   const p = PNG.sync.read(buffer),
     dpr = Number(process.env.ORACLE_DPR || 1)
+  const at = (lane: number, x: number, y: number) =>
+    ((Math.round(rowTop * dpr) + y) * p.width +
+      Math.round((12 + lane * 300) * dpr) +
+      x) *
+    4
+  const dark = (i: number) =>
+    p.data[i] < 90 && p.data[i + 1] < 90 && p.data[i + 2] < 90
+  // Ink points are pixels with every channel below 90. Where antialiasing
+  // never gets that dark in the reference lane (thin small text on Linux
+  // FreeType grayscale, light placeholders), the same relative cutoff, 65% of
+  // the reference lane's darkest coverage, applies to both lanes instead.
+  let referenceDark = false,
+    referenceMax = 0
+  for (let y = 0; y < Math.round(rowHeight * dpr); y++)
+    for (let x = 0; x < 280 * dpr; x++) {
+      const i = at(1, x, y)
+      referenceDark ||= dark(i)
+      referenceMax = Math.max(
+        referenceMax,
+        765 - p.data[i] - p.data[i + 1] - p.data[i + 2]
+      )
+    }
+  const isInk = referenceDark
+    ? dark
+    : (i: number) =>
+        referenceMax > 0 &&
+        765 - p.data[i] - p.data[i + 1] - p.data[i + 2] >= 0.65 * referenceMax
   const scans = [0, 1].map((lane) => {
     const points = new Set<string>()
     let top = p.height,
       bottom = -1
     for (let y = 0; y < Math.round(rowHeight * dpr); y++)
       for (let x = 0; x < 280 * dpr; x++) {
-        const X = Math.round((12 + lane * 300) * dpr) + x,
-          i = ((Math.round(rowTop * dpr) + y) * p.width + X) * 4
-        if (p.data[i] < 90 && p.data[i + 1] < 90 && p.data[i + 2] < 90) {
+        const i = at(lane, x, y)
+        if (isInk(i)) {
           points.add(`${x},${y}`)
           top = Math.min(top, y)
           bottom = Math.max(bottom, y)
