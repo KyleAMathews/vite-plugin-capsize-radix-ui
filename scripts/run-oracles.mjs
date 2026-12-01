@@ -1,14 +1,19 @@
 // Run the reference oracle suite as duration-balanced parallel shards.
 //
-//   node scripts/run-oracles.mjs [--shards 4] [--plan] [--quick] [files...]
+//   node scripts/run-oracles.mjs [--shards 4] [--chunk 90] [--plan] [--quick] [files...]
 //   node scripts/run-oracles.mjs --hosts a.ssh,b.ssh --per-host 3 --remote-dir ~/work/repo
+//     [--env CHROME_PATH=/usr/bin/google-chrome,...]
 //
-// The scheduling unit is one oracle property (file + property id, found with
-// `vitest list`), so a large file's properties can run in different shards.
-// CP-SAT (scripts/oracle-shards.py through uv; greedy fallback) balances the
-// units by the durations earlier runs recorded in
-// oracles/.cache/oracle-durations.json. A shard is one Vitest process over the
-// reference-all config, filtered with `-t` to its properties.
+// Scheduling units come from `vitest list`. A file with one property is one
+// unit. A generated oracle property (its tests are independent fixed-seed,
+// random-seed and determinism tests) is cut into chunks of about --chunk
+// seconds of tests, so the slowest property no longer bounds the wall time.
+// An enumerated property stays whole: its `reach` test reruns any history that
+// did not run in the same process. CP-SAT (scripts/oracle-shards.py through
+// uv; greedy fallback) balances the units by the per-test durations earlier
+// runs recorded in oracles/.cache/oracle-test-durations.json. A shard is at
+// most two Vitest processes: whole files, then the rest filtered by a name
+// pattern (oracles/shard.vitest.config.ts).
 import { spawn, spawnSync } from "node:child_process"
 import fs from "node:fs"
 import { createHash } from "node:crypto"
@@ -28,7 +33,9 @@ const flag = (name) => {
   return i >= 0
 }
 const config = `oracles/reference-all.vitest.config.ts`
-const durationsFile = `oracles/.cache/oracle-durations.json`
+const durationsFile = `oracles/.cache/oracle-test-durations.json`
+// Older per-file and per-property records, used where a test has none.
+const legacyFile = `oracles/.cache/oracle-durations.json`
 const vitest = (extra, opts) =>
   spawn(process.execPath, [`node_modules/vitest/vitest.mjs`, ...extra], opts)
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`)
@@ -42,17 +49,23 @@ if (shardFile) {
     ...new Set(units.filter((u) => !u.property).map((u) => u.file)),
   ]
   const split = units.filter((u) => u.property)
+  // Vitest matches the pattern against the test's names joined by spaces.
+  const pattern = split
+    .flatMap((u) =>
+      u.tests
+        ? u.tests.map((t) => `^${escape(t.split(` > `).join(` `))}$`)
+        : [`^${escape(u.property)}( |$)`]
+    )
+    .join(`|`)
+  if (split.length) fs.writeFileSync(path.join(out, `pattern.txt`), pattern)
   const runs = [
-    ...(whole.length ? [{ name: `whole`, files: whole, extra: [] }] : []),
+    ...(whole.length ? [{ name: `whole`, files: whole, env: {} }] : []),
     ...(split.length
       ? [
           {
             name: `split`,
             files: [...new Set(split.map((u) => u.file))],
-            extra: [
-              `-t`,
-              `^(${[...new Set(split.map((u) => u.property))].map(escape).join(`|`)})( |$)`,
-            ],
+            env: { ORACLE_SHARD_PATTERN: path.join(out, `pattern.txt`) },
           },
         ]
       : []),
@@ -64,16 +77,19 @@ if (shardFile) {
         [
           `run`,
           `--config`,
-          config,
+          `oracles/shard.vitest.config.ts`,
           `--reporter=default`,
           `--reporter=json`,
           `--outputFile.json=${path.join(out, `${run.name}.json`)}`,
-          ...run.extra,
           ...run.files,
         ],
         {
           stdio: [`ignore`, log, log],
-          env: { ...process.env, ...(quick ? { CSS_ORACLE_QUICK: `1` } : {}) },
+          env: {
+            ...process.env,
+            ...run.env,
+            ...(quick ? { CSS_ORACLE_QUICK: `1` } : {}),
+          },
         }
       ).on(`exit`, resolve)
     })
@@ -83,9 +99,13 @@ if (shardFile) {
 const hosts = option(`--hosts`, ``).split(`,`).filter(Boolean)
 const perHost = Number(option(`--per-host`, 3))
 const remoteDir = option(`--remote-dir`, `~/work/typography-next`)
+// Receiving premises for the shards (for example the browser executable).
+const env = option(`--env`, ``).split(`,`).filter(Boolean)
+const shellQuote = (s) => `'${s.replace(/'/g, `'\\''`)}'`
 const shards = hosts.length
   ? hosts.length * perHost
   : Number(option(`--shards`, 4))
+const chunk = Number(option(`--chunk`, 90))
 const planOnly = flag(`--plan`)
 const quick = flag(`--quick`)
 
@@ -126,32 +146,84 @@ if (!fs.existsSync(listing)) {
 const listed = fs.existsSync(listing)
   ? JSON.parse(fs.readFileSync(listing, `utf8`))
   : []
-const properties = new Map(files.map((f) => [f, new Set()]))
+// Tests by file and property; a test's id is `file::name` with the listing's
+// ` > ` separators.
+const tests = new Map(files.map((f) => [f, new Map()]))
 for (const t of listed) {
   const file = path.relative(root, t.file)
-  properties.get(file)?.add(t.name.split(` > `)[0])
+  const property = t.name.split(` > `)[0]
+  const byProperty = tests.get(file)
+  if (!byProperty) continue
+  if (!byProperty.has(property)) byProperty.set(property, [])
+  byProperty.get(property).push(t.name)
 }
-const units = files.flatMap((file) =>
-  properties.get(file).size > 1
-    ? [...properties.get(file)].map((property) => ({ file, property }))
-    : [{ file, property: null }]
-)
-const key = (u) => (u.property ? `${u.file}::${u.property}` : u.file)
-
 const durations = fs.existsSync(durationsFile)
   ? JSON.parse(fs.readFileSync(durationsFile, `utf8`))
   : {}
-// A unit without its own record shares its file's old whole-file time.
-const estimate = Object.fromEntries(
-  units.flatMap((u) => {
-    const own = durations[key(u)]
-    if (own !== undefined) return [[key(u), own]]
-    const whole = durations[u.file]
-    return whole === undefined
-      ? []
-      : [[key(u), whole / properties.get(u.file).size]]
-  })
-)
+const legacy = fs.existsSync(legacyFile)
+  ? JSON.parse(fs.readFileSync(legacyFile, `utf8`))
+  : {}
+// A test without its own record shares its property's (or file's) old time.
+function testEstimate(file, property, name) {
+  const own = durations[`${file}::${name}`]
+  if (own !== undefined) return own
+  const byProperty = tests.get(file)
+  const count = byProperty.get(property).length
+  const prop = legacy[`${file}::${property}`]
+  if (prop !== undefined) return prop / count
+  const whole = legacy[file]
+  return whole === undefined ? undefined : whole / byProperty.size / count
+}
+// Independent tests: a generated oracle property, which has no `reach` test.
+const independent = (names) =>
+  names.some((n) => /^[^>]+ > (fixed seed \d+|random seed):/.test(n)) &&
+  !names.some((n) => n.endsWith(` > reach`))
+
+const units = []
+const estimate = {}
+const known = (xs) => xs.every((x) => x !== undefined)
+const sum = (xs) => xs.reduce((a, b) => a + b, 0)
+for (const file of files) {
+  const byProperty = tests.get(file)
+  const add = (unit, costs) => {
+    units.push(unit)
+    if (costs.length && known(costs)) estimate[key(unit)] = sum(costs)
+  }
+  if (byProperty.size <= 1 && !independent([...byProperty.values()].flat())) {
+    add(
+      { file, property: null },
+      [...byProperty].flatMap(([p, names]) =>
+        names.map((n) => testEstimate(file, p, n))
+      )
+    )
+    continue
+  }
+  for (const [property, names] of byProperty) {
+    const costs = names.map((n) => testEstimate(file, property, n))
+    if (!independent(names) || !known(costs) || sum(costs) <= chunk) {
+      add({ file, property }, costs)
+      continue
+    }
+    // Longest-first into the fewest chunks of about `chunk` seconds.
+    const bins = Array.from({ length: Math.ceil(sum(costs) / chunk) }, () => ({
+      load: 0,
+      tests: [],
+    }))
+    for (const i of [...names.keys()].sort((a, b) => costs[b] - costs[a])) {
+      const bin = bins.reduce((m, b) => (b.load < m.load ? b : m))
+      bin.tests.push(names[i])
+      bin.load += costs[i]
+    }
+    bins.forEach((b, n) =>
+      add({ file, property, part: n, tests: b.tests }, [b.load])
+    )
+  }
+}
+function key(u) {
+  return u.property
+    ? `${u.file}::${u.property}${u.part === undefined ? `` : `#${u.part}`}`
+    : u.file
+}
 
 function greedy() {
   const known = Object.values(estimate).sort((a, b) => a - b)
@@ -188,9 +260,9 @@ const plan =
     ? { ...JSON.parse(solved.stdout), by: `CP-SAT` }
     : { ...greedy(), by: `greedy (uv/ortools unavailable)` }
 const byKey = new Map(units.map((u) => [key(u), u]))
-const known = units.filter((u) => key(u) in estimate).length
+const estimated = units.filter((u) => key(u) in estimate).length
 console.log(
-  `${files.length} files, ${units.length} units (${known} with durations); ${plan.shards.length} shards by ${plan.by}; predicted wall ${Math.round(plan.makespan)}s${plan.optimal ? ` (optimal)` : ``}`
+  `${files.length} files, ${units.length} units (${estimated} with durations); ${plan.shards.length} shards by ${plan.by}; predicted wall ${Math.round(plan.makespan)}s${plan.optimal ? ` (optimal)` : ``}`
 )
 if (planOnly) process.exit(0)
 
@@ -214,6 +286,12 @@ await Promise.all(
       await new Promise((resolve) =>
         spawn(process.execPath, [`scripts/run-oracles.mjs`, `--shard`, spec], {
           stdio: `ignore`,
+          env: {
+            ...process.env,
+            ...Object.fromEntries(
+              env.map((e) => e.split(/=(.*)/s).slice(0, 2))
+            ),
+          },
         }).on(`exit`, resolve)
       )
     } else {
@@ -224,7 +302,7 @@ await Promise.all(
       ])
       await run(`ssh`, [
         host,
-        `cd ${remoteDir} && PATH=$HOME/.local/bin:$PATH node scripts/run-oracles.mjs --shard /tmp/oracle-shard-${process.pid}-${i}.json`,
+        `cd ${remoteDir} && ${env.map((e) => e.replace(/=(.*)/s, (_, v) => `=${shellQuote(v)}`)).join(` `)} PATH=$HOME/.local/bin:$PATH node scripts/run-oracles.mjs --shard /tmp/oracle-shard-${process.pid}-${i}.json`,
       ])
       await run(`rsync`, [`-az`, `${host}:${shard.out}/`, `${shard.out}/`])
     }
@@ -234,7 +312,7 @@ await Promise.all(
   })
 )
 
-// Merge reports: per-unit durations and per-file outcomes.
+// Merge reports: per-test durations and per-file outcomes.
 const outcomes = new Map()
 const measured = {}
 for (const i of plan.shards.keys())
@@ -250,12 +328,8 @@ for (const i of plan.shards.keys())
       )
       for (const a of t.assertionResults) {
         if (a.status === `skipped` || a.status === `pending`) continue
-        const property =
-          properties.get(file)?.size > 1
-            ? (a.ancestorTitles[0] ?? a.fullName.split(` > `)[0])
-            : null
-        const k = property ? `${file}::${property}` : file
-        measured[k] = (measured[k] ?? 0) + (a.duration ?? 0) / 1000
+        const name = [...a.ancestorTitles, a.title].join(` > `)
+        measured[`${file}::${name}`] = (a.duration ?? 0) / 1000
         const o = outcomes.get(file) ?? { passed: 0, failed: 0 }
         o[a.status === `passed` ? `passed` : `failed`]++
         outcomes.set(file, o)
@@ -269,8 +343,17 @@ if (!quick) {
 }
 const failing = [...outcomes].filter(([, o]) => o.failed)
 const missing = files.filter((f) => !outcomes.has(f))
+// A listed test of a file with results that no shard ran or failed: a planning
+// or filter fault (or a test the file skips itself).
+const unrun = [...tests].flatMap(([file, byProperty]) =>
+  outcomes.has(file)
+    ? [...byProperty.values()]
+        .flat()
+        .filter((n) => !(`${file}::${n}` in measured))
+    : []
+)
 console.log(
-  `wall ${Math.round((Date.now() - started) / 1000)}s; ${outcomes.size - failing.length} files passed, ${failing.length} failed, ${missing.length} without results`
+  `wall ${Math.round((Date.now() - started) / 1000)}s; ${outcomes.size - failing.length} files passed, ${failing.length} failed, ${missing.length} without results; ${unrun.length} listed tests not run`
 )
 for (const [file, o] of failing)
   console.log(`  failed: ${file} (${o.failed} of ${o.passed + o.failed})`)

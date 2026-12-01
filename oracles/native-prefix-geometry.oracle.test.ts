@@ -92,7 +92,9 @@ const model = (h: History) =>
 let browser: Browser
 beforeAll(async () => {
   browser = await chromium.launch({
-    executablePath: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`,
+    executablePath:
+      process.env.CHROME_PATH ||
+      `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`,
     headless: true,
   })
 })

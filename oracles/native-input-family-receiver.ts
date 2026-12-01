@@ -15,7 +15,9 @@ export async function receiveInputFamilyCSS(
 ) {
   browser ??= chromium.launch({
     headless: true,
-    executablePath: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`,
+    executablePath:
+      process.env.CHROME_PATH ||
+      `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`,
   })
   const page = await (await browser).newPage()
   try {

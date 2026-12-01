@@ -57,7 +57,9 @@ async function environment() {
     })
     browser = await chromium.launch({
       headless: true,
-      executablePath: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`,
+      executablePath:
+        process.env.CHROME_PATH ||
+        `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`,
     })
     return emitted
   })())

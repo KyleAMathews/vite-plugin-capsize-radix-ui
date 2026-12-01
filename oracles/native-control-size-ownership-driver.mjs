@@ -262,7 +262,9 @@ async function run(batch) {
     ])
   )
   const browser = await chromium.launch({
-    executablePath: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`,
+    executablePath:
+      process.env.CHROME_PATH ||
+      `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`,
     headless: true,
   })
   try {
