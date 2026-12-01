@@ -122,15 +122,17 @@ afterAll(async () => {
     )
 })
 const cases = [false, true].flatMap((capHeight) =>
-  [false, true].map((textBox) => ({ capHeight, textBox }))
+  [false, true].flatMap((textBox) =>
+    [false, true].map((fontMetrics) => ({ capHeight, textBox, fontMetrics }))
+  )
 )
 oracleProperty({
   id: `demo-support`,
   owns: [`demo/main.tsx#App`],
   law: {
-    statement: `The demo renders its ordinary-font-size preview exactly when required text-box trimming is available, independently of optional cap-height adjustment support.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: use ordinary font-size without a font-size-adjust prerequisite.`,
-    limits: `Fresh Chromium pages with mocked feature detection and actual current CSS/Inter assets; does not emulate old-browser layout or certify every App interaction.`,
+    statement: `The demo renders its ordinary-font-size preview exactly when text-box trimming or the portable block path (font metric descriptors) is available, independently of optional cap-height adjustment support; otherwise its message names the missing capability.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: use ordinary font-size without a font-size-adjust prerequisite. Portable block path for browsers without text-box (docs/HANDOFF-20261129.md: Firefox 153 uses it; oracles/portable-block).`,
+    limits: `Fresh Chromium pages with mocked feature detection and actual current CSS/Inter assets; the demo's default prepared sources supply block families; does not emulate old-browser layout or certify every App interaction.`,
   },
   histories: {
     enumerated: cases,
@@ -138,13 +140,20 @@ oracleProperty({
       `adjustment-unavailable`,
       `trimming-unavailable`,
       `preview-supported`,
+      `portable-preview`,
+      `preview-unavailable`,
     ],
   },
   reached: (h) => [
     ...(!h.capHeight ? [`adjustment-unavailable`] : []),
-    h.textBox ? `preview-supported` : `trimming-unavailable`,
+    h.textBox
+      ? `preview-supported`
+      : h.fontMetrics
+        ? `portable-preview`
+        : `preview-unavailable`,
+    ...(!h.textBox ? [`trimming-unavailable`] : []),
   ],
-  model: (h) => ({ ready: h.textBox }),
+  model: (h) => ({ ready: h.textBox || h.fontMetrics }),
   driver: async (h, observe) => {
     const errors: string[] = []
     const page = await browser.newPage({
@@ -160,6 +169,13 @@ oracleProperty({
           if (args[0] === `text-box`) return h.textBox
           return Reflect.apply(original, CSS, args)
         }) as typeof CSS.supports
+        if (!h.fontMetrics)
+          for (const d of [
+            `ascentOverride`,
+            `descentOverride`,
+            `lineGapOverride`,
+          ])
+            delete (FontFace.prototype as unknown as Record<string, unknown>)[d]
       }, h)
       await page.goto(url)
       await page.waitForFunction(
@@ -188,7 +204,7 @@ oracleProperty({
           const root = document.querySelector(`.typography`)
           return {
             ready: !!app?.getState().ready,
-            trimMessage: /text(?:[- ]box| trimming)/i.test(text),
+            trimMessage: /text(?:[- ]box| trimming)|metrics view/i.test(text),
             messageMentionsAdjustment: /needs.*font-size-adjust/.test(text),
             fontSize: root ? parseFloat(getComputedStyle(root).fontSize) : null,
             lineHeight: root
@@ -239,7 +255,7 @@ oracleProperty({
         ? undefined
         : violation(
             `preview`,
-            `Unsupported message does not identify required trimming`,
+            `Unsupported message does not name the missing capability`,
             `capability`
           )
     if (primary) return primary
@@ -256,9 +272,28 @@ oracleProperty({
   },
   calibrations: [
     {
+      name: `ready without trimming or font metrics`,
+      law: `capability`,
+      history: {
+        enumerated: cases.findIndex(
+          (c) => c.capHeight && !c.textBox && !c.fontMetrics
+        ),
+      },
+      corrupt: (trace) =>
+        trace.map((t) =>
+          t.checkpoint === `preview`
+            ? { ...t, value: { ...(t.value as object), ready: true } }
+            : t
+        ),
+    },
+    {
       name: `blocks without cap-height adjustment`,
       law: `capability`,
-      history: { enumerated: 1 },
+      history: {
+        enumerated: cases.findIndex(
+          (c) => !c.capHeight && c.textBox && c.fontMetrics
+        ),
+      },
       corrupt: (trace) =>
         trace.map((t) => ({
           ...t,
