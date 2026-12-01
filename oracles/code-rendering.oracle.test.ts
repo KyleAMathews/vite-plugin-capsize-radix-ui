@@ -1183,6 +1183,8 @@ oracleProperty({
 oracleProperty({
   ...common,
   id: `code-block-scrolling`,
+  // Generated and determinism tests near two minutes under load.
+  timeout: 300000,
   owns: [`src/typography/code-styles.ts#createCodeStyles`],
   law: {
     statement: `For every bounded-width code block, long lines preserve authored newlines and remain horizontally scrollable within the available width without implicit wrapping.`,

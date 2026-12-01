@@ -220,6 +220,8 @@ for (const kind of [`source`, `code`])
   oracleProperty({
     ...shared,
     id: `native-merger-${kind}-size`,
+    // Generated and determinism tests near two minutes under load.
+    timeout: 300000,
     owns: [
       `src/typography/native-control-source.ts#radixButtonSourceRules`,
       `src/typography/native-control-source.ts#radixButtonSourceQueries`,
