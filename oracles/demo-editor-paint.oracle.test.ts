@@ -344,12 +344,34 @@ async function receive(h: H) {
         provenance: { family: string; resource: string; weight: number }
       }>
     }>
+    // Prepared faces are emitted as new bytes; a native input face names the
+    // emitted (physical) resource. The CSS-route binding traces each emitted
+    // face back to its original source file, so locate the input by the
+    // emitted resource of the original face.
+    const prepared = (await page.evaluate(
+      async () => await (await fetch(`prepared-font-sources.json`)).json()
+    )) as {
+      cssSources: Array<{
+        faces?: Array<{
+          resource: string
+          source: { family: string; resource: string; weight: number }
+        }>
+      }>
+    }
+    const source = prepared.cssSources
+      .flatMap((b) => b.faces ?? [])
+      .find(
+        (f) =>
+          f.source.family === h.family &&
+          f.source.weight === 400 &&
+          f.source.resource === face.resource
+      )
     const binding = inputSources.find((f) =>
       f.faces.some(
         (p) =>
           p.provenance.family === h.family &&
           p.provenance.weight === 400 &&
-          p.provenance.resource === face.resource
+          p.provenance.resource === source?.resource
       )
     )
     const fault = process.env.ORACLE_EDITOR_FAULT
@@ -392,9 +414,7 @@ async function receive(h: H) {
         ...g,
         loaded,
         expectedPreparedFamily: binding?.family ?? null,
-        originalResource:
-          binding?.faces.find((f) => f.provenance.weight === 400)?.provenance
-            .resource ?? null,
+        originalResource: binding ? (source?.source.resource ?? null) : null,
         paint: shapes(bytes, g.ink),
       })
     }
