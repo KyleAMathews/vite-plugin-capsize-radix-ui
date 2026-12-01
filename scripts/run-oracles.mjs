@@ -2,7 +2,7 @@
 //
 //   node scripts/run-oracles.mjs [--shards 4] [--chunk 90] [--plan] [--quick] [files...]
 //   node scripts/run-oracles.mjs --hosts a.ssh,b.ssh --per-host 3 --remote-dir ~/work/repo
-//     [--env CHROME_PATH=/usr/bin/google-chrome,...]
+//     [--env CHROME_PATH=/usr/bin/google-chrome,...] [--no-record]
 //
 // Scheduling units come from `vitest list`. A file with one property is one
 // unit. A generated oracle property (its tests are independent fixed-seed,
@@ -108,6 +108,8 @@ const shards = hosts.length
 const chunk = Number(option(`--chunk`, 90))
 const planOnly = flag(`--plan`)
 const quick = flag(`--quick`)
+// Other engines or premises: plan from the recorded durations, record none.
+const noRecord = flag(`--no-record`)
 
 const included = (dir, pattern) =>
   fs.existsSync(dir)
@@ -336,7 +338,7 @@ for (const i of plan.shards.keys())
       }
     }
   }
-if (!quick) {
+if (!quick && !noRecord) {
   Object.assign(durations, measured)
   fs.mkdirSync(path.dirname(durationsFile), { recursive: true })
   fs.writeFileSync(durationsFile, JSON.stringify(durations, null, 2))

@@ -104,6 +104,36 @@ Clipping, overflow and vertical checks keep the macOS bounds, and computed
 font-size still pins the authored size. Open: one Chrome version per OS (156 vs
 158); Linux Firefox is unmeasured and keeps the exact-size premise.
 
+Further Linux Chrome receiving findings (December 1, stock Chrome 156 on
+Ubuntu x86 against macOS Chrome 158):
+
+- Canvas `measureText` ink bounds are hinted whole pixels at every
+  magnification: x ink differs from the outline by up to 6.2% over 39 faces at
+  8–40px. The CSS `cap` unit matches macOS exactly. On Linux, absolute x-height
+  checks use `1cap` times the outline's x/cap ratio; canvas ink is recorded but
+  not judged (`canvasInkIsOutline`).
+- Hinting snaps each font's painted x-height to whole pixels independently, so
+  two fonts that should match may differ by 2px (`paintedHeightTolerance`).
+- Screenshots use subpixel (LCD) antialiasing, which colors stroke edges.
+  Paint instruments count a pixel by its mean channel darkness, which is the
+  same test under macOS's grayscale antialiasing. Faint thin text may never
+  reach the fixed dark cutoff; input paint then uses 65% of the reference
+  lane's darkest coverage for both lanes.
+- With an unmodified hosted font and `line-height: normal`, Chrome's input
+  editor ends at the font's ascent and descent lines on every platform and clips
+  ink beyond them (Inter's Å ring reaches 2042 units against a 1984 ascent).
+  Hinting makes that sliver a whole pixel row on Linux. That ink is not owed on
+  the unmodified path; prepared, self-hosted fonts carry a line-gap reserve and
+  owe all ink. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-01.
+- `1ex` comes from the font's OS/2 x-height on Linux (Josefin Sans 4.39px at
+  11.65px) and from the glyph on macOS (4.81px). Every `ex` trim is paired with a
+  `1ex` padding correction, so the two cancel: a `trim-both ex alphabetic` box
+  with `padding-top: calc(10px - 1ex)` puts the baseline exactly 10px below its
+  top on both systems. Only the `max(1ex, …)` guard in `--type-before-offset`
+  can see the difference, when a profile's top reserve is smaller than 1ex.
+- Unused `local()` faces that text falls through to report status `error` on
+  Linux (no Segoe UI); load status is not part of a borrowed face's identity.
+
 ## Same laws, recorded premises
 
 Reuse integration role, composition, authored line-height, reference-control
