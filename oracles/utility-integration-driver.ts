@@ -1,3 +1,4 @@
+import { canvasInkIsOutline } from "./platform-text"
 import { fileURLToPath } from "node:url"
 import { launchReceivingBrowser } from "./browser-launch"
 import { build } from "vite"
@@ -129,6 +130,11 @@ async function initialize(owner: HistoryOwner) {
     await b.newPage({ viewport: { width: 1000, height: 1000 } })
   )
   await p.setContent(`<div id="root"></div>`)
+  // Which x-height instrument the fixture trusts (oracles/platform-text.ts).
+  await p.evaluate((outline) => {
+    ;(window as { __canvasInkIsOutline?: boolean }).__canvasInkIsOutline =
+      outline
+  }, canvasInkIsOutline())
   await p.addStyleTag({ content: compiled.build([...candidates]) })
   await p.evaluate(
     async (sources) => {

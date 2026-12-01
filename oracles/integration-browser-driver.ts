@@ -1,3 +1,4 @@
+import { canvasInkIsOutline } from "./platform-text"
 import { createHash } from "node:crypto"
 import { launchReceivingBrowser } from "./browser-launch"
 import {
@@ -69,6 +70,11 @@ export async function initialize(owner: HistoryOwner) {
   const startupErrors: string[] = []
   p.on(`pageerror`, (error) => startupErrors.push(String(error)))
   await p.setContent(`<div id="root"></div>`)
+  // Which x-height instrument the fixture trusts (oracles/platform-text.ts).
+  await p.evaluate((outline) => {
+    ;(window as { __canvasInkIsOutline?: boolean }).__canvasInkIsOutline =
+      outline
+  }, canvasInkIsOutline())
   await p.addStyleTag({
     content: output
       .filter((o) => o.type === `asset` && o.fileName.endsWith(`.css`))

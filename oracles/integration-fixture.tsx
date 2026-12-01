@@ -147,9 +147,16 @@ function geometry(id: string) {
       const context = document.createElement(`canvas`).getContext(`2d`)!
       context.font = `${s.fontStyle} ${s.fontWeight} ${(64 * cap * evidence.unitsPerEm) / evidence.capHeight}px "${fontId}"`
       const metrics = context.measureText(`x`)
+      // Canvas ink is outline evidence only under the exact-size premise; on
+      // Linux Chrome it is hinted, so the cap unit and the outline's
+      // x/cap ratio give the x-height instead (oracles/platform-text.ts).
       lowercase =
-        (metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent) /
-        64
+        (window as { __canvasInkIsOutline?: boolean }).__canvasInkIsOutline ===
+        false
+          ? (cap * evidence.xHeight) / evidence.capHeight
+          : (metrics.actualBoundingBoxAscent +
+              metrics.actualBoundingBoxDescent) /
+            64
     }
     return {
       above,
