@@ -1119,6 +1119,9 @@ oracleProperty({
     `src/typography/prose-styles.ts#createProseStyles`,
   ],
   id: `code-block-controls`,
+  // Generated and determinism tests take about 2 minutes on a loaded
+  // 8-vCPU Linux host; the default 120s budget is too tight there.
+  timeout: 300000,
   law: {
     statement: `For every code block, authored block reference size and line height override nested managed native text roles and survive code wrappers and updates; explicit weight and slant remain available.`,
     authority,

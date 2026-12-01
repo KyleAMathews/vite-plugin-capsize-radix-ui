@@ -93,6 +93,9 @@ const near = (a: number, b: number) =>
 for (const law of [`native`, `authored`] as const)
   oracleProperty({
     id: `mui-responsive-${law}-ownership`,
+    // Generated and determinism tests take about 2 minutes on a loaded
+    // 8-vCPU Linux host; the default 120s budget is too tight there.
+    timeout: 300000,
     owns: [`src/typography/mui.ts#createMuiThemeOptions`],
     law: {
       statement:

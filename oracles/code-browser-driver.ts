@@ -186,11 +186,11 @@ export async function renderCode(
             for (let y = 0; y < png.height; y++)
               for (let x = 0; x < png.width; x++) {
                 const i = (y * png.width + x) * 4
-                if (
-                  png.data[i] < 128 &&
-                  png.data[i + 1] < 128 &&
-                  png.data[i + 2] < 128
-                ) {
+                // Mean channel darkness: Linux subpixel antialiasing colors
+                // edge pixels, so one channel can stay light on a dark stroke.
+                // With grayscale antialiasing (macOS) this equals every
+                // channel below 128.
+                if (png.data[i] + png.data[i + 1] + png.data[i + 2] < 384) {
                   top = Math.min(top, y)
                   bottom = Math.max(bottom, y)
                 }

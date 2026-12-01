@@ -812,6 +812,9 @@ type EditingResult = Awaited<ReturnType<typeof receiveEditing>>
 for (const host of [`base-ui`, `shadcn`] as const)
   oracleProperty({
     id: `demo-${host}-editor-native-behavior`,
+    // Generated and determinism tests take about 2 minutes on a loaded
+    // 8-vCPU Linux host; the default 120s budget is too tight there.
+    timeout: 300000,
     owns: [
       `src/typography/native-inputs.ts#normalizeControlInputs`,
       `src/typography/base-ui.ts#createBaseUIThemeOptions`,
@@ -882,6 +885,9 @@ for (const host of [`base-ui`, `shadcn`] as const)
 for (const host of [`base-ui`, `shadcn`] as const)
   oracleProperty({
     id: `demo-${host}-editor-caret-visibility`,
+    // Generated and determinism tests take about 2 minutes on a loaded
+    // 8-vCPU Linux host; the default 120s budget is too tight there.
+    timeout: 300000,
     owns: [
       `src/typography/native-inputs.ts#normalizeControlInputs`,
       `src/typography/base-ui.ts#createBaseUIThemeOptions`,
