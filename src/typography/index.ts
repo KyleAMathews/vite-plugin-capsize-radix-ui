@@ -40,6 +40,8 @@ export type {
 export { resolveFontCoverage, inspectFontCoverage } from "./font-coverage"
 export type { FontCoverage, CoverageSet, CoverageFace } from "./font-coverage"
 export { physicalFontSize } from "./font-normalization"
+export { legacyStylesheet, splitStylesheet } from "./css-optimizer"
+export type { MediaStylesheet } from "./css-optimizer"
 export type { FontScaleAnchor, FontAppearance } from "./font-normalization"
 
 export type { NativeInputFamily, NativeInputFace } from "./native-input-family"

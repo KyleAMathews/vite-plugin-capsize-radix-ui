@@ -1086,3 +1086,267 @@ export function splitStylesheet(css: string): MediaStylesheet[] {
     ),
   }))
 }
+
+// ------------------------------------------------------- legacy (no @scope)
+
+/**
+ * The same stylesheet for engines without `@scope` (Firefox before 146),
+ * which drop every `@scope` block. Each `@scope (R) to (L)` rule becomes an
+ * unscoped rule of the same specificity: `:scope` is `:is(R)`, other
+ * selectors gain the implicit `:where(:is(R))` ancestor, and every subject
+ * gains `:where(:not(:is(R) L:not(:is(R)), :is(R) L:not(:is(R)) *))`, which
+ * keeps it out of a foreign root nested inside R.
+ *
+ * Limits (decision by Kyle Mathews, GitHub KyleAMathews, 2026-12-01: depth 1,
+ * limits stated): nesting is exact to one level, so content of R inside a
+ * foreign root inside R (R → foreign → R) loses R's styles; and scope
+ * proximity is gone, so an equal-specificity author rule placed after this
+ * stylesheet wins where it loses to `@scope`.
+ */
+export function legacyStylesheet(css: string): string {
+  let items: Item[]
+  try {
+    const text = stripComments(css)
+    const [parsed, end] = parseBlock(text + `}`, 0)
+    if (end !== text.length + 1) throw new Unsupported()
+    items = parsed
+  } catch (error) {
+    if (error instanceof Unsupported)
+      throw new Error(`legacyStylesheet: unsupported stylesheet syntax`)
+    throw error
+  }
+  return serialize(unscope(items))
+}
+
+const scopePrelude = /^@scope\s*\(([^]*?)\)\s*(?:to\s*\(([^]*)\))?\s*$/i
+
+function unscope(items: Item[]): Item[] {
+  return items.flatMap((item): Item[] => {
+    if (item.kind !== `at` || !item.children) return [item]
+    const scope = item.prelude.match(scopePrelude)
+    if (!scope) return [{ ...item, children: unscope(item.children) }]
+    // A single simple selector needs no :is() wrapper.
+    const simple = (s: string) =>
+      /^(?:[.#][\w-]+|\[[\w-]+\])$/.test(s) ? s : `:is(${s})`
+    const root = simple(scope[1].trim()),
+      limit = scope[2] && simple(scope[2].trim())
+    // A root subject (`:scope`) may itself be a nested same-theme root, which
+    // starts its own scope; any other subject must not be a nested root at
+    // all, since @scope's limit excludes it and the inner scope's rules reach
+    // only descendants of their root.
+    const rootGuard = limit
+        ? `:where(:not(${root} ${limit}:not(${root}), ${root} ${limit}:not(${root}) *))`
+        : ``,
+      contentGuard = limit
+        ? `:where(:not(${root} ${limit}, ${root} ${limit}:not(${root}) *))`
+        : ``
+    const rewrite = (children: Item[]): Item[] =>
+      children.map((child) =>
+        child.kind === `rule`
+          ? {
+              ...child,
+              selectors: child.selectors.map((s) =>
+                legacySelector(s, root, limit, rootGuard, contentGuard)
+              ),
+            }
+          : child.children && !scopePrelude.test(child.prelude)
+            ? { ...child, children: rewrite(child.children) }
+            : child
+      )
+    return rewrite(item.children)
+  })
+}
+
+/**
+ * One scoped selector as an unscoped one. Compounds are split at top-level
+ * combinators. A root compound (top-level `:scope`) becomes the root, guarded
+ * only as the subject; every other compound gains the content guard, since
+ * @scope matches no compound against a nested root or anything inside a
+ * foreign one. Without `:scope` the root is an implicit `:where` ancestor;
+ * with `:scope` only inside arguments the subject may be the root or inside
+ * it.
+ */
+function legacySelector(
+  selector: string,
+  root: string,
+  limit: string | undefined,
+  rootGuard: string,
+  contentGuard: string
+) {
+  const parts = compounds(selector.trim())
+  const roots = parts.map((p) => compoundIsRoot(p.compound))
+  const subject = parts.length - 1
+  // An ancestor compound outside a nested root cannot reach a subject inside
+  // it: the outer scope excludes the subject, and the inner scope requires
+  // the ancestor inside its own root.
+  const crossings = limit
+    ? parts
+        .slice(0, subject)
+        .filter((_, i) => !roots[i])
+        .map((p) => `${replaceScope(p.compound, root)} ${limit} *`)
+    : []
+  const out = parts.map((p, i) => {
+    const compound = replaceScope(p.compound, root, limit)
+    const guard = roots[i]
+      ? i === subject
+        ? rootGuard
+        : ``
+      : contentGuard +
+        (i === subject && crossings.length
+          ? `:where(:not(${crossings.join(`, `)}))`
+          : ``)
+    return p.combinator + insertBeforePseudo(compound, guard)
+  })
+  if (roots.some(Boolean)) return out.join(``)
+  if (findScope(selector, 0) < 0) {
+    const text = out.join(``)
+    return `:where(${root}) ${text}`
+  }
+  out[subject] = insertBeforePseudo(out[subject], `:where(${root}, ${root} *)`)
+  return out.join(``)
+}
+
+/** Top-level compounds, each with the combinator text before it. */
+function compounds(selector: string) {
+  const parts: { combinator: string; compound: string }[] = []
+  let depth = 0,
+    start = 0,
+    combinator = ``
+  for (let i = 0; i < selector.length; i++) {
+    const c = selector[i]
+    if (c === `\\`) i = escapeEnd(selector, i)
+    else if (c === `"` || c === `'`) {
+      for (i++; i < selector.length && selector[i] !== c; i++)
+        if (selector[i] === `\\`) i++
+    } else if (c === `(` || c === `[`) depth++
+    else if (c === `)` || c === `]`) depth--
+    else if (depth === 0 && /[\s>+~]/.test(c)) {
+      if (i > start)
+        parts.push({ combinator, compound: selector.slice(start, i) })
+      let j = i
+      while (j < selector.length && /[\s>+~]/.test(selector[j])) j++
+      const symbol = selector.slice(i, j).trim()
+      // A leading combinator (`> h1`) belongs to the first compound.
+      combinator = parts.length
+        ? symbol
+          ? ` ${symbol} `
+          : ` `
+        : symbol
+          ? `${symbol} `
+          : ``
+      start = j
+      i = j - 1
+    }
+  }
+  if (start < selector.length)
+    parts.push({ combinator, compound: selector.slice(start) })
+  return parts
+}
+
+/** Whether a compound is the scope root (top-level `:scope`). */
+function compoundIsRoot(compound: string) {
+  if (/:(?:where|is)\(\s*:scope\s*\)/.test(compound)) return true
+  let depth = 0
+  for (let i = 0; i < compound.length; i++) {
+    const c = compound[i]
+    if (c === `\\`) i = escapeEnd(compound, i)
+    else if (c === `"` || c === `'`) {
+      for (i++; i < compound.length && compound[i] !== c; i++)
+        if (compound[i] === `\\`) i++
+    } else if (c === `(` || c === `[`) depth++
+    else if (c === `)` || c === `]`) depth--
+    else if (
+      depth === 0 &&
+      compound.startsWith(`:scope`, i) &&
+      !/[\w-]/.test(compound[i + 6] ?? ``)
+    )
+      return true
+  }
+  return false
+}
+
+/**
+ * Replace `:scope` with the root. Inside an argument (`:not(:scope .x *)`),
+ * `:scope` is the nearest root, which a nested root is not a descendant of;
+ * so the compound right after it, when more follow, must not be a nested
+ * root (`limit`).
+ */
+function replaceScope(text: string, root: string, limit?: string) {
+  let out = ``,
+    i = 0
+  for (;;) {
+    const at = findScope(text, i)
+    if (at < 0) return out + text.slice(i)
+    out += text.slice(i, at) + root
+    i = at + `:scope`.length
+    if (!limit || depthAt(text, at) === 0) continue
+    // Combinator, then the next compound up to the following boundary.
+    let j = i
+    while (j < text.length && /[\s>+~]/.test(text[j])) j++
+    if (j === i) continue
+    const end = compoundEnd(text, j)
+    let k = end
+    while (k < text.length && /\s/.test(text[k])) k++
+    if (k < text.length && !/[,)]/.test(text[k])) {
+      out += text.slice(i, end) + `:not(${limit})`
+      i = end
+    }
+  }
+}
+
+/** Parenthesis depth at index `at` of `text`. */
+function depthAt(text: string, at: number) {
+  let depth = 0
+  for (let i = 0; i < at; i++) {
+    const c = text[i]
+    if (c === `\\`) i = escapeEnd(text, i)
+    else if (c === `"` || c === `'`) {
+      for (i++; i < text.length && text[i] !== c; i++) if (text[i] === `\\`) i++
+    } else if (c === `(` || c === `[`) depth++
+    else if (c === `)` || c === `]`) depth--
+  }
+  return depth
+}
+
+/** End of the compound starting at `from`: the next top-level boundary. */
+function compoundEnd(text: string, from: number) {
+  let depth = 0
+  for (let i = from; i < text.length; i++) {
+    const c = text[i]
+    if (c === `\\`) i = escapeEnd(text, i)
+    else if (c === `"` || c === `'`) {
+      for (i++; i < text.length && text[i] !== c; i++) if (text[i] === `\\`) i++
+    } else if (c === `(` || c === `[`) depth++
+    else if (c === `)` || c === `]`) {
+      if (depth === 0) return i
+      depth--
+    } else if (depth === 0 && /[\s>+~,]/.test(c)) return i
+  }
+  return text.length
+}
+
+/** Append to a compound, before any pseudo-element. */
+function insertBeforePseudo(compound: string, extra: string) {
+  if (!extra) return compound
+  const pseudo = compound.search(
+    /::|:(?:before|after|first-line|first-letter)(?![\w-])/i
+  )
+  const at = pseudo < 0 ? compound.length : pseudo
+  return compound.slice(0, at) + extra + compound.slice(at)
+}
+
+function findScope(selector: string, from: number): number {
+  for (let i = from; i < selector.length; i++) {
+    const c = selector[i]
+    if (c === `\\`) i = escapeEnd(selector, i)
+    else if (c === `"` || c === `'`) {
+      for (i++; i < selector.length && selector[i] !== c; i++)
+        if (selector[i] === `\\`) i++
+    } else if (
+      selector.startsWith(`:scope`, i) &&
+      !/[\w-]/.test(selector[i + 6] ?? ``)
+    )
+      return i
+  }
+  return -1
+}

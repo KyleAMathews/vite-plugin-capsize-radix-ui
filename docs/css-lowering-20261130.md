@@ -734,3 +734,35 @@ Size cost, the same fixtures as the render benchmark (bytes, brotli):
 | Radix and shadcn, 1   | unchanged           | unchanged           | unchanged                  |
 
 Radix with three snapshots is still 18,226 → 16,363 brotli against 67b8c93.
+
+## Legacy stylesheet for engines without `@scope` (2026-12-01)
+
+Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-01: a separate legacy
+stylesheet, exact to one level of nesting with its limits stated, loaded after a
+feature check.
+
+- `legacyStylesheet(css)` (exported from `typography`) rewrites every
+  `@scope (R) to (L)` rule as an unscoped rule of the same specificity.
+  `supportsCSSScope()` (in `typography/browser`, also `typographySupport().scope`)
+  parses one `@scope` rule; load the legacy file only when it returns false.
+- Selector mapping, each part found by the oracle:
+  - `:scope` becomes R; a selector without `:scope` gains the implicit
+    `:where(R)` ancestor; one with `:scope` only inside arguments gains
+    `:where(R, R *)` on its subject, because it may match the root itself.
+  - Every compound that is not the root gains
+    `:where(:not(R L, R L:not(R) *))`: no compound may match a nested root, or
+    anything inside a foreign root, since the limit excludes them and an inner
+    scope reaches only its root's descendants.
+  - The subject also gains `:where(:not(X L *))` for every ancestor compound X,
+    so a chain cannot cross into a nested root.
+  - Inside an argument (`:not(:scope .rt-Code *)`), the compound after `:scope`
+    gains `:not(L)`: there `:scope` is the nearest root, which a nested root is
+    not a descendant of.
+- Limits: content of R inside a foreign root inside R loses R's styles, and an
+  equal-specificity author rule placed after the stylesheet wins where it loses
+  to `@scope` (scope proximity). The oracle's domain excludes both.
+- Oracle: `css-lowering-legacy-equivalence` compares the legacy file with the
+  naive compiler's scoped output in Chromium: 39 of 39 at full budget, including
+  a calibration that removes the scope limit.
+- Size (Radix, one snapshot): 425,034 → 548,883 bytes (1.29×), brotli
+  9,195 → 9,889 (1.08×). Browsers with `@scope` download only the scoped file.

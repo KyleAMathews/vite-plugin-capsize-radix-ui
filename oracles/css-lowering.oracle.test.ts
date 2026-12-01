@@ -59,6 +59,7 @@
  */
 import { afterAll } from "vitest"
 import { oracleProperty } from "@tanstack/oracles"
+import { legacyStylesheet } from "../src/typography/css-optimizer"
 import { codeAnchors } from "./code-font-inputs"
 import { baselineCommit, loadBaseline } from "./css-lowering-baseline"
 import * as current from "./css-lowering-current"
@@ -393,7 +394,7 @@ oracleProperty<LoweringHistory, ReturnType<typeof model>, FixturePlan>({
   id: `css-lowering-split-equivalence`,
   owns: [`src/typography/css-optimizer.ts#splitStylesheet`],
   law: {
-    statement: `For every theme, adapter, document, focus, competing author rule and observed width, the packet's stylesheets, linked in order with their media, give every element and generated box the reference compiler's standard computed values and documented public tokens, with every number within 0.1px for lengths and 0.002 otherwise (text outside numbers exact).`,
+    statement: `For every theme, adapter, document, focus, competing author rule and observed width, the packet's stylesheets, linked in order with their media, give every element and generated box the reference compiler's standard computed values and declared custom properties, with every number within 0.1px for lengths and 0.002 otherwise (text outside numbers exact).`,
     authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-30: computed values match within sub-pixel tolerance. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-30: split output by media for <link media> (“yeah <link media> is fine”); the naive compiler is the oracle for the optimized one.`,
     limits: `Chromium by default; every part is loaded before reading, so the transient while a lazily fetched part is in flight is not judged.`,
   },
@@ -429,6 +430,76 @@ oracleProperty<LoweringHistory, ReturnType<typeof model>, FixturePlan>({
           observe
         )
       },
+    },
+  ],
+})
+
+// The legacy stylesheet for engines without @scope, checked in a modern
+// engine (which applies none of @scope once it is gone): within one level of
+// nesting and with competing author CSS placed before it, it gives the
+// reference's computed values. Decision by Kyle Mathews (GitHub
+// KyleAMathews), 2026-12-01: depth 1, limits stated; separate file loaded
+// after a feature check (supportsCSSScope).
+const legacyDomain = (h: LoweringHistory): LoweringHistory => {
+  const nest = (nodes: Node[], foreign: boolean): Node[] =>
+    nodes.map((n) => ({
+      atom:
+        foreign && n.atom.boundary === 2 ? { ...n.atom, boundary: 0 } : n.atom,
+      children: nest(n.children, foreign || n.atom.boundary === 1),
+    }))
+  return {
+    ...h,
+    tree: nest(h.tree, false),
+    author: h.author.filter((r) => r.placement === `before`),
+  }
+}
+const legacyConstructed = constructed
+  .filter((c) => !c.enters.includes(`author:after`))
+  .map((c) => ({
+    ...c,
+    build: (h: LoweringHistory) => legacyDomain(c.build(h)),
+  }))
+oracleProperty<LoweringHistory, ReturnType<typeof model>, FixturePlan>({
+  id: `css-lowering-legacy-equivalence`,
+  owns: [`src/typography/css-optimizer.ts#legacyStylesheet`],
+  law: {
+    statement: `For every theme, adapter, document within one level of nested roots, focus, competing author rule placed before the stylesheet and observed width, the legacy (@scope-free) stylesheet gives every element and generated box the reference compiler's standard computed values and declared custom properties, with every number within 0.1px for lengths and 0.002 otherwise (text outside numbers exact).`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-01: a separate legacy stylesheet for engines without @scope, exact to one level of nesting with its limits stated, loaded after a feature check. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-29: the naive compiler is the oracle.`,
+    limits: `Chromium with @scope removed by the transform, not an engine that lacks @scope; content of the theme inside a foreign root inside the theme loses its styles, and an equal-specificity author rule placed after the stylesheet wins where it loses to @scope (scope proximity), so both are outside the domain.`,
+  },
+  histories: {
+    // In-domain histories map to themselves, so each is its own preimage.
+    arbitrary: historyArbitrary.map(legacyDomain, (value) => {
+      const h = value as LoweringHistory
+      if (JSON.stringify(legacyDomain(h)) !== JSON.stringify(h))
+        throw new Error(`outside the legacy domain`)
+      return h
+    }),
+    states: states.filter((s) => s !== `author:after`),
+    runs: quick ? 4 : 10,
+    fixedSeeds: [20261201],
+    bases: 1,
+    constructed: legacyConstructed,
+  },
+  resolve: resolveFixture,
+  model,
+  reached: (plan: FixturePlan) =>
+    reached(plan).filter((s) => s !== `author:after`),
+  driver: (plan, observe) => run(plan, observe, legacyStylesheet),
+  check,
+  timeout: quick ? 120000 : 900000,
+  calibrations: [
+    {
+      // Without its limit, a theme's rules reach into a nested foreign root.
+      name: `legacy rules without the scope limit`,
+      law,
+      history: { constructed: `foreign nested root` },
+      driver: (plan, observe) =>
+        run(plan, observe, (css) =>
+          legacyStylesheet(
+            css.replace(/(@scope\s*\([^)]*\))\s*to\s*\([^)]*\)/g, `$1`)
+          )
+        ),
     },
   ],
 })

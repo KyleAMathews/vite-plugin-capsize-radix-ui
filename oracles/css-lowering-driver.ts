@@ -362,6 +362,8 @@ async function discardBrowser() {
 
 /** One page per side and width: its stylesheet and viewport never change. */
 interface FixturePage {
+  /** The underlying page (diagnostics only). */
+  raw: Page
   /** Custom properties read on every element, in this order. */
   tokens: readonly string[]
   read(name: string): Promise<Reading>
@@ -436,6 +438,7 @@ async function openPage(
         )
   )
   return {
+    raw: p,
     tokens,
     swap: (text) =>
       bounded(
