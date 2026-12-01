@@ -23,6 +23,7 @@ import {
   widths,
 } from "./native-control-size-ownership-histories.mjs"
 import { receive } from "./native-control-size-ownership-driver.mjs"
+import { textAdvance } from "./platform-text"
 const inputs = JSON.parse(
   fs.readFileSync(
     new URL(
@@ -41,9 +42,9 @@ const physical = (R, f) =>
           214949 / 238 / 2048 / (f.appearance.meanGlyphWidth / f.unitsPerEm)
         )) /
       8)
-const allowance = (em, f) =>
-  ((0.01 + 5 * Math.max(1, em) * 2 ** -20) * f.advances.Agypqj) / f.unitsPerEm +
-  1 / 64
+// Expected Agypqj advance and allowance under this platform's premise.
+const advance = (em, f) =>
+  textAdvance(em, f.advances.Agypqj, f.unitsPerEm, `Agypqj`.length, 5)
 const face = (family, weight, style) =>
   inputs.anchors.find(
     (f) => f.family === family && f.weight === weight && f.style === style
@@ -116,7 +117,7 @@ for (const mode of [`block`, `raw`, `public`]) {
           const s = f.samples.find((s) => s.id.endsWith(`-` + kind)),
             font = p[kind],
             em = p[kind + `Em`],
-            expected = (em * font.advances.Agypqj) / font.unitsPerEm
+            { expected, allowance } = advance(em, font)
           if (
             (h.codeBlock && Math.abs(parseFloat(s.lineHeight) - 27) > 0.01) ||
             !f.sameStyles ||
@@ -126,7 +127,7 @@ for (const mode of [`block`, `raw`, `public`]) {
             s.slant !== font.style ||
             s.fonts.length !== 1 ||
             s.fonts[0].resource !== font.resource.slice(7) ||
-            Math.abs(s.advance - expected) > allowance(em, font)
+            Math.abs(s.advance - expected) > allowance
           )
             return violation(
               `rendered`,

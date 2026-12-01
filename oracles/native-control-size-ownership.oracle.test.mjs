@@ -48,6 +48,7 @@ import {
   label,
 } from "./native-control-size-ownership-histories.mjs"
 import { receive } from "./native-control-size-ownership-driver.mjs"
+import { textAdvance } from "./platform-text"
 const input = JSON.parse(
   fs.readFileSync(
     new URL(
@@ -70,9 +71,9 @@ const physical = (R, f) =>
           214949 / 238 / 2048 / (f.appearance.meanGlyphWidth / f.unitsPerEm)
         )) /
       8)
-const allowance = (em, f) =>
-  ((0.01 + 5 * Math.max(1, em) * 2 ** -20) * f.advances.Agypqj) / f.unitsPerEm +
-  1 / 64
+// Expected Agypqj advance and allowance under this platform's premise.
+const advance = (em, f) =>
+  textAdvance(em, f.advances.Agypqj, f.unitsPerEm, `Agypqj`.length, 5)
 const face = (family, weight, style = `normal`) =>
   input.anchors.find(
     (f) => f.family === family && f.weight === weight && f.style === style
@@ -244,11 +245,11 @@ for (const kind of [`source`, `code`])
             s = samples.find((s) => s.id.endsWith(`-` + kind)),
             sf = kind === `source` ? p.source : p.code,
             em = kind === `source` ? p.sourceEm : p.codeEm,
-            expected = (em * sf.advances.Agypqj) / sf.unitsPerEm
+            { expected, allowance } = advance(em, sf)
           if (
             !exact(s, sf) ||
             !Number.isFinite(s.advance) ||
-            Math.abs(s.advance - expected) > allowance(em, sf)
+            Math.abs(s.advance - expected) > allowance
           )
             return violation(
               `rendered`,

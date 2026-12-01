@@ -85,6 +85,25 @@ once the portable driver is working. Keep real Safari results distinguishable
 from Playwright WebKit. Start with desktop; iOS and Android are later lanes.
 No remote account or paid service has been selected or provisioned.
 
+## Linux Chrome advance premise (December 1)
+
+Stock Linux Chrome (Skia's FreeType backend) gives FreeType a 26.6 fixed-point
+size, so the font size is truncated to 1/64 px before shaping (19.68px shapes as
+19.671875px), and each glyph advance is quantized to 1/64 px. macOS CoreText
+keeps the exact size and quantizes a run once. Measured with stock Chrome 156
+(Ubuntu x86) against macOS Chrome 158, 641 sizes from 8 to 40px, Inter, Bodoni
+Moda and Instrument Serif: whole-pixel sizes match exactly, every glyph differs
+by at most 1/64 px, and line boxes and baselines are identical. Playwright's
+bundled headless shell on Linux instead rounds advances to whole pixels; run
+Linux receiving with `CHROME_PATH=/usr/bin/google-chrome`.
+
+Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-01: on Linux Chromium,
+advance and width checks use the size floored to 1/64 px and allow 1/64 px per
+glyph (`oracles/platform-text.ts`, premise `linux-freetype-size-floor`).
+Clipping, overflow and vertical checks keep the macOS bounds, and computed
+font-size still pins the authored size. Open: one Chrome version per OS (156 vs
+158); Linux Firefox is unmeasured and keeps the exact-size premise.
+
 ## Same laws, recorded premises
 
 Reuse integration role, composition, authored line-height, reference-control

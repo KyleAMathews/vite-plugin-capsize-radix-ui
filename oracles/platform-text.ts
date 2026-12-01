@@ -1,0 +1,51 @@
+/**
+ * Receiving premise for horizontal text advances, by platform.
+ *
+ * macOS (CoreText): Chromium floors the font size to hundredths and a DOM
+ * run's advance is quantized once to 1/64 CSS px.
+ *
+ * Linux Chrome (Skia FreeType): the size given to FreeType is a 26.6 fixed-point
+ * value, truncated to 1/64 px (19.68px shapes as 19.671875px), and each glyph
+ * advance is quantized to 1/64 px. Measured 2026-12-01 with stock Chrome 156
+ * against macOS Chrome 158 for 641 sizes from 8 to 40px: every glyph differs by
+ * at most 1/64 px; line boxes and baselines are identical. Playwright's bundled
+ * headless shell instead rounds advances to whole pixels; it is not this
+ * premise (use CHROME_PATH=/usr/bin/google-chrome). Decision by Kyle Mathews
+ * (GitHub KyleAMathews), 2026-12-01: OS-specific rule with the floored size and
+ * 1/64 px per glyph, for advances and widths only; clipping, overflow and
+ * vertical checks keep the macOS bounds. docs/cross-os-testing.md.
+ */
+export type AdvancePremise = `exact-size` | `linux-freetype-size-floor`
+
+export const advancePremise = (
+  env: Record<string, string | undefined> = process.env,
+  platform: string = process.platform
+): AdvancePremise =>
+  platform === `linux` && (env.ORACLE_BROWSER ?? `chromium`) === `chromium`
+    ? `linux-freetype-size-floor`
+    : `exact-size`
+
+/**
+ * Expected advance and allowance of a run of `glyphs` glyphs whose advances sum
+ * to `units` font units, at CSS font size `size` px. `operations` counts the
+ * f32 operations that produced the size (each adds 2^-20 relative error).
+ */
+export function textAdvance(
+  size: number,
+  units: number,
+  unitsPerEm: number,
+  glyphs: number,
+  operations = 2,
+  premise: AdvancePremise = advancePremise()
+): { expected: number; allowance: number } {
+  const em = units / unitsPerEm
+  const f32 = operations * Math.max(1, size) * 2 ** -20
+  if (premise === `exact-size`)
+    return { expected: size * em, allowance: (0.01 + f32) * em + 1 / 64 }
+  // The hundredths floor can move the 1/64 floor down one more step.
+  const floored = Math.floor(size * 64) / 64
+  return {
+    expected: floored * em,
+    allowance: (1 / 64 + f32) * em + glyphs / 64,
+  }
+}

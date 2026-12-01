@@ -1,5 +1,6 @@
 import { codeAnchors } from "./code-font-inputs"
 import { physical } from "./apparent-size-model"
+import { textAdvance } from "./platform-text"
 
 export type History = {
   axis: `viewport` | `container`
@@ -117,17 +118,22 @@ export function model(h: History) {
             family: h.code,
             weight,
             style,
-            advance: (em * code.advances.Agypqj) / code.unitsPerEm,
             em,
-            // Chromium floors platform font sizes to hundredths; a DOM advance is
-            // quantized to 1/64 CSS px. Add f32 operation propagation before any
-            // production run, rather than using a single-x absolute allowance.
-            allowance:
-              ((0.01 +
-                (path.tags.length + 2) * Math.max(1, em) * Math.pow(2, -20)) *
-                code.advances.Agypqj) /
-                code.unitsPerEm +
-              1 / 64,
+            // Chromium floors platform font sizes (to hundredths; on Linux to
+            // 1/64 px) and quantizes DOM advances to 1/64 CSS px (per glyph on
+            // Linux). The f32 term counts the path's size operations.
+            ...(({ expected, allowance }) => ({
+              advance: expected,
+              allowance,
+            }))(
+              textAdvance(
+                em,
+                code.advances.Agypqj,
+                code.unitsPerEm,
+                `Agypqj`.length,
+                path.tags.length + 2
+              )
+            ),
             sourceResource: source.resource,
             codeResource: code.resource,
           }
