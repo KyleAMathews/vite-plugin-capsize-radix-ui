@@ -704,3 +704,33 @@ Final evidence for the fix:
   The one failure was a `code-block-scrolling` timeout with no assertion;
   run alone, it passes 22/22.
 - Package, DevTools and demo rebuilt.
+
+## Regression: lowered custom properties (2026-12-01)
+
+`recipe-receiving` read `--type-reference-size` on a shadcn `text-sm` element
+as `calc(1.125 * 14px)`, so `parseFloat` gave NaN (12 histories, every Chrome
+version). Relative lowering had rewritten unregistered custom properties, and
+an unregistered property computes to its token text. The lowering oracle
+missed it because it read only the documented public tokens, which is exactly
+the set lowering already kept literal.
+
+- Oracle (RED first): the driver now reads every custom property the reference
+  declares (`observedTokens`), not only the public ones. The quick suite went
+  RED in 27 tests, for example `--type-code-capture-reference: 18px → calc(1 *
+  18px)`.
+- Fix: lowering rewrites a custom property only if the same stylesheet
+  registers it with `@property` and syntax `<length>`, because only then does it
+  compute to an absolute length. Ten code-size properties qualify; 80 others are
+  now left literal.
+- GREEN at full budget (Linux Chrome 156, sharded): `css-lowering` 86/86,
+  `css-optimizer` 45/45, `recipe-receiving` 275/275.
+
+Size cost, the same fixtures as the render benchmark (bytes, brotli):
+
+| Fixture               | Before fix          | Literal custom only | Registered lengths lowered |
+| --------------------- | ------------------- | ------------------- | -------------------------- |
+| Radix, 3 snapshots    | 958,070 / 15,427    | 1,096,077 / 16,984  | 1,034,492 / 16,363         |
+| shadcn, 3 snapshots   | 144,546 / 6,891     | 216,251 / 7,885     | 200,217 / 7,906            |
+| Radix and shadcn, 1   | unchanged           | unchanged           | unchanged                  |
+
+Radix with three snapshots is still 18,226 → 16,363 brotli against 67b8c93.

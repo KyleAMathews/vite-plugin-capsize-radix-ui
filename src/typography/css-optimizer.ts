@@ -748,12 +748,6 @@ function dedupe(items: Item[]): Item[] {
 
 // ------------------------------------------------- relative lowering
 
-// Names other code reads as text, and host variables: never rewritten.
-const keepLiteral = (name: string) =>
-  !name.startsWith(`--type-`) ||
-  /^--type-(space-\d|size-\d|line-height-\d|heading-line-height-\d|rhythm$|block-gap$|list-|blockquote-|paragraph-|input-|font-scale$|k\d)/.test(
-    name
-  )
 const pxValue = /^-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?px$/i
 const roundsEqual = (a: number, b: number) =>
   Math.round(a * 1000) === Math.round(b * 1000)
@@ -768,7 +762,7 @@ const roundsEqual = (a: number, b: number) =>
  * element exactly as the snapshots' identical order did. Values match after
  * rounding to three decimals (decision by Kyle Mathews, 2026-11-30).
  */
-function relativeLowering(items: Item[]): Item[] {
+function relativeLowering(items: Item[], lengths: Set<string>): Item[] {
   const firstMedia = items.findIndex(
     (i) => i.kind === `at` && /^@media\b/i.test(i.prelude) && i.children
   )
@@ -825,7 +819,11 @@ function relativeLowering(items: Item[]): Item[] {
       if (factors.has(property) && factors.get(property) === undefined) continue
       const fail = () => factors.set(property, undefined)
       const origin = base.get(key)
-      if (property.startsWith(`--`) && keepLiteral(property)) {
+      // An unregistered custom property computes to its token text, so
+      // `calc(var(--type-k1, 1) * 14px)` is not `14px` to code that reads it
+      // (getComputedStyle). Only one this stylesheet registers as a <length>
+      // computes to an absolute length and may be rewritten.
+      if (property.startsWith(`--`) && !lengths.has(property)) {
         fail()
         continue
       }
@@ -995,10 +993,21 @@ function optimizeUncached(css: string): string {
  * `optimizeStylesheet` relies on, and what its oracle exercises. Unparsed
  * input comes back unchanged.
  */
+/** Custom properties the stylesheet registers with syntax `<length>`. */
+const registeredLengths = (css: string) =>
+  new Set(
+    [
+      ...css.matchAll(
+        /@property\s+(--[A-Za-z0-9_-]+)\s*\{[^}]*?syntax\s*:\s*(["'])<length>\2/g
+      ),
+    ].map((m) => m[1])
+  )
+
 export function transformStylesheet(css: string): string {
+  let text: string
   let items: Item[]
   try {
-    const text = stripComments(css)
+    text = stripComments(css)
     const [parsed, end] = parseBlock(text + `}`, 0)
     if (end !== text.length + 1) return css
     items = parsed
@@ -1006,7 +1015,7 @@ export function transformStylesheet(css: string): string {
     if (error instanceof Unsupported) return css
     throw error
   }
-  return serialize(dedupe(relativeLowering(items)))
+  return serialize(dedupe(relativeLowering(items, registeredLengths(text))))
 }
 
 // ---------------------------------------------------------- media splitting

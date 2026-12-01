@@ -25,7 +25,8 @@ const prepared = JSON.parse(
 
 /**
  * Documented public custom properties (docs/spacing-tokens.md,
- * docs/responsive-recipes.md). Every other `--*` name is private.
+ * docs/responsive-recipes.md). They are read even where the reference does not
+ * declare them; every declared name is read too (observedTokens).
  */
 export const publicTokens = [
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((n) => [
@@ -39,6 +40,20 @@ export const publicTokens = [
   `--type-blockquote-inset`,
   `--type-paragraph-gap`,
   `--type-paragraph-indent`,
+]
+
+/**
+ * Every custom property the reference declares, plus the public tokens. A
+ * custom property's computed value is observable: consumers (and the library,
+ * and other oracles) read names such as `--type-reference-size` through
+ * getComputedStyle, and an unregistered property computes to its token text,
+ * so `calc(var(--k) * 14px)` is not `14px` to them.
+ */
+export const observedTokens = (reference: string) => [
+  ...new Set([
+    ...publicTokens,
+    ...(reference.match(/--[A-Za-z0-9_-]+(?=\s*:)/g) ?? []).sort(),
+  ]),
 ]
 
 const factories = {
@@ -347,6 +362,8 @@ async function discardBrowser() {
 
 /** One page per side and width: its stylesheet and viewport never change. */
 interface FixturePage {
+  /** Custom properties read on every element, in this order. */
+  tokens: readonly string[]
   read(name: string): Promise<Reading>
   /** Replace the single stylesheet's text in place (diagnostics only). */
   swap(css: string): Promise<void>
@@ -381,7 +398,8 @@ async function openPage(
   context: BrowserContext,
   plan: FixturePlan,
   width: number,
-  css: string | MediaStylesheet[]
+  css: string | MediaStylesheet[],
+  tokens: readonly string[] = publicTokens
 ): Promise<FixturePage> {
   const p = await context.newPage()
   p.setDefaultTimeout(60000)
@@ -418,6 +436,7 @@ async function openPage(
         )
   )
   return {
+    tokens,
     swap: (text) =>
       bounded(
         `swap`,
@@ -434,7 +453,7 @@ async function openPage(
         p.evaluate(
           ([n, t]) =>
             (window as unknown as LoweringWindow).__lowering.read(n, t),
-          [name, publicTokens] as const
+          [name, tokens] as const
         )
       ),
     stored: (name, keys) =>
@@ -494,7 +513,7 @@ async function details(
           production: q.values[j],
         })
     })
-    publicTokens.forEach((property, j) => {
+    a.page.tokens.forEach((property, j) => {
       if (p.publicValues[j] !== q.publicValues[j] && n++ < 12)
         out.push({
           key,
@@ -544,6 +563,7 @@ export async function observeLowering(
   css: { reference: string; production: string | MediaStylesheet[] },
   observe: (checkpoint: string, value: unknown) => void
 ) {
+  const tokens = observedTokens(css.reference)
   for (let attempt = 1; ; attempt++) {
     browser ??= launchReceivingBrowser()
     const context = await (await browser).newContext()
@@ -552,8 +572,8 @@ export async function observeLowering(
       // Both pages load once, in parallel, and resize together. Viewport
       // changes only re-evaluate media; no stylesheet text is replaced.
       const [reference, production] = await Promise.all([
-        openPage(context, plan, plan.widths[0], css.reference),
-        openPage(context, plan, plan.widths[0], css.production),
+        openPage(context, plan, plan.widths[0], css.reference, tokens),
+        openPage(context, plan, plan.widths[0], css.production, tokens),
       ])
       observations.push([`coverage`, await reference.coverage()])
       for (const [index, width] of plan.widths.entries()) {
