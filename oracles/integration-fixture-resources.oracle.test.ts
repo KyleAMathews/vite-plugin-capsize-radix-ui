@@ -13,8 +13,10 @@
  * Keeping that cache in a reused page retains every differently sized theme.
  * For every tested mount/update/clear history, clear releases native sheets and
  * the root's children while preserving borrowed base styles and exact loaded
- * font objects; another mount receives its own styles. Decision by Kyle Mathews
- * (GitHub KyleAMathews),2026-11-22/23: browser histories release owned resources
+ * font objects (faces Chrome rebuilds from unchanged base @font-face rules are
+ * matched by descriptors); another mount receives its own styles. Decision by
+ * Kyle Mathews (GitHub KyleAMathews),2026-11-22/23: browser histories release
+ * owned resources
  * and remain isolated. This strengthens that resource duty, not typography.
  *
  * The model reads only scheduled actions: mounted resources exist after mount,
@@ -246,9 +248,37 @@ oracleProperty({
                       el.isConnected &&
                       el.textContent === w.__receivingBaseText[i]
                   ) && w.__receivingBody.every((el) => el.isConnected),
-                fonts:
-                  document.fonts.size === w.__receivingFonts.length &&
-                  w.__receivingFonts.every((f) => document.fonts.has(f)),
+                // Loaded borrowed faces keep their exact objects. Chrome
+                // rebuilds the FontFace objects of every stylesheet's
+                // @font-face rules when a stylesheet with @font-face is
+                // removed, so an unloaded face of an unchanged base sheet is
+                // matched by its descriptors (decision by Kyle Mathews,
+                // GitHub KyleAMathews, 2026-12-01).
+                fonts: (() => {
+                  const key = (f: FontFace) =>
+                    [
+                      f.family,
+                      f.style,
+                      f.weight,
+                      f.stretch,
+                      f.unicodeRange,
+                      f.status,
+                    ].join(`|`)
+                  const pool = [...document.fonts].map(key)
+                  const take = (k: string) => {
+                    const i = pool.indexOf(k)
+                    if (i >= 0) pool.splice(i, 1)
+                    return i >= 0
+                  }
+                  return (
+                    document.fonts.size === w.__receivingFonts.length &&
+                    w.__receivingFonts.every((f) =>
+                      document.fonts.has(f)
+                        ? take(key(f))
+                        : f.status !== `loaded` && take(key(f))
+                    )
+                  )
+                })(),
               }
             })
             check()
@@ -332,6 +362,17 @@ oracleProperty({
     return pass
   },
   calibrations: [
+    {
+      name: `released borrowed font`,
+      law: `receiving resource ownership`,
+      history: { enumerated: 0 },
+      corrupt: (trace) =>
+        trace.map((e) =>
+          e.checkpoint === `clear`
+            ? { ...e, value: { ...(e.value as Resources), fonts: false } }
+            : e
+        ),
+    },
     {
       name: `uncorrected reference size on supplied Source Serif`,
       law: `receiving resource ownership`,
