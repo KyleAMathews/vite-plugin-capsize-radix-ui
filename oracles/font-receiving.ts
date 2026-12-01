@@ -1,3 +1,4 @@
+import { advancePremise, textAdvance } from "./platform-text"
 import type { CDPSession } from "playwright"
 import type { plan } from "./surface-target-model"
 import { generics } from "./surface-target-model"
@@ -34,6 +35,8 @@ export type FontSample = {
   sourceSHA256: string
   postscriptName: string
   predictedAdvance: number
+  /** Allowed |observed - predicted| under this platform's advance premise. */
+  advanceAllowance: number
   observedAdvance: number
   fonts: {
     familyName: string
@@ -79,7 +82,24 @@ export async function selectedFonts(
       weight: target.weight,
       sourceSHA256: font.sha256,
       postscriptName: font.postscriptName,
-      predictedAdvance: (target.size * font.advance) / font.unitsPerEm,
+      // macOS: the exact advance within 0.05px. Linux Chrome: the floored-size
+      // advance with 1/64px per rendered glyph (oracles/platform-text.ts).
+      ...(advancePremise() === `exact-size`
+        ? {
+            predictedAdvance: (target.size * font.advance) / font.unitsPerEm,
+            advanceAllowance: 0.05,
+          }
+        : (({ expected, allowance }) => ({
+            predictedAdvance: expected,
+            advanceAllowance: allowance,
+          }))(
+            textAdvance(
+              target.size,
+              font.advance,
+              font.unitsPerEm,
+              fonts.reduce((n, f) => n + f.glyphCount, 0)
+            )
+          )),
       observedAdvance: sample.advance,
       fonts,
     })
@@ -97,4 +117,5 @@ export const exactSelection = (sample: FontSample) =>
 export const healthyCleanSelection = (sample: FontSample) =>
   exactSelection(sample) &&
   Number.isFinite(sample.observedAdvance) &&
-  Math.abs(sample.observedAdvance - sample.predictedAdvance) <= 0.05
+  Math.abs(sample.observedAdvance - sample.predictedAdvance) <=
+    sample.advanceAllowance
