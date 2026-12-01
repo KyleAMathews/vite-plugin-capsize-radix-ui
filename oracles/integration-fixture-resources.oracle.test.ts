@@ -255,6 +255,9 @@ oracleProperty({
                 // matched by its descriptors (decision by Kyle Mathews,
                 // GitHub KyleAMathews, 2026-12-01).
                 fonts: (() => {
+                  // Load status is not identity: an unloaded local() face can
+                  // become `error` once text falls through to it (Linux lacks
+                  // Radix's Segoe UI, which macOS never reaches).
                   const key = (f: FontFace) =>
                     [
                       f.family,
@@ -262,7 +265,6 @@ oracleProperty({
                       f.weight,
                       f.stretch,
                       f.unicodeRange,
-                      f.status,
                     ].join(`|`)
                   const pool = [...document.fonts].map(key)
                   const take = (k: string) => {
