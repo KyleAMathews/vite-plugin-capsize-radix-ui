@@ -62,3 +62,14 @@ export function textAdvance(
 export const canvasInkIsOutline = (
   premise: AdvancePremise = advancePremise()
 ): boolean => premise === `exact-size`
+
+/**
+ * Allowed difference, in device pixels, between the painted heights of two
+ * fonts' ink that should match. Exact-size rasterization keeps 1px for the
+ * dark-pixel threshold. Linux hinting snaps each font's x-height to whole
+ * pixels independently, so two fonts can drift one more pixel apart. Decision
+ * by Kyle Mathews (GitHub KyleAMathews), 2026-12-01: 2px on Linux.
+ */
+export const paintedHeightTolerance = (
+  premise: AdvancePremise = advancePremise()
+): number => (canvasInkIsOutline(premise) ? 1 : 2)
