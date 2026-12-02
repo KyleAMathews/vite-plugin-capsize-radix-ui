@@ -408,6 +408,30 @@ const descriptors = [
 /** Library fallback faces: @font-face rules with a local() source. */
 const fallbackRules = (css: string) =>
   css.match(/@font-face\s*\{[^}]*local\([^}]*\}/g) ?? []
+/**
+ * The fallback faces this platform renders with: those naming a local font
+ * Chromium reports for fallback text, else (other engines) the most preferred
+ * sized face per weight, which is the last one defined. Indices are positions
+ * in `fallbackRules(css)`.
+ */
+function renderedRules(css: string, clean: LoadingObservation[]) {
+  const rules = [...fallbackRules(css).entries()].filter(([, r]) =>
+    /size-adjust/.test(r)
+  )
+  const used = new Set(
+    clean.flatMap((o) => Object.values(o.snapshot.platform ?? {}).flat())
+  )
+  if (used.size) {
+    const named = rules.filter(([, r]) =>
+      [...used].some((f) => r.includes(`local(${JSON.stringify(f)})`))
+    )
+    if (named.length) return named
+  }
+  const last = new Map<string, [number, string]>()
+  for (const entry of rules)
+    last.set(/font-weight:\s*(\d+)/.exec(entry[1])?.[1] ?? ``, entry)
+  return [...last.values()]
+}
 function nudge(css: string, rule: string, descriptor: string, delta: number) {
   const re = new RegExp(`(${descriptor}\\s*:\\s*)(-?[0-9.]+)%`)
   const m = re.exec(rule)
@@ -427,7 +451,7 @@ oracleProperty({
   id: `font-loading-no-better-neighbor`,
   owns: [`src/typography/typography.ts#Typography`],
   law: {
-    statement: `For every demo family and every emitted local fallback face, moving any of its size-adjust, ascent, descent or line-gap overrides one step (0.5 percentage points) up or down never lowers the whole-load cost (vertical first, then width, then rewrap).`,
+    statement: `For every demo family and every local fallback face the platform renders with, moving any of its size-adjust, ascent, descent or line-gap overrides one step (0.5 percentage points) up or down never lowers the whole-load cost (vertical first, then width, then rewrap).`,
     authority,
     limits: `${limits} One step each way per descriptor; a local optimum, not a global one. A theme that emits no fallback faces has no neighbors here; the vertical-optimum law covers it.`,
   },
@@ -436,8 +460,12 @@ oracleProperty({
   model: (h) => ({ family: h.family }),
   driver: async (h, observe) => {
     const css = themeCss(h.family)
-    await receiveLoading(h, css, observe)
-    for (const [r, rule] of fallbackRules(css).entries())
+    const clean: unknown[] = []
+    await receiveLoading(h, css, (c, v) => {
+      if (c === `loading`) clean.push(v)
+      observe(c, v)
+    })
+    for (const [r, rule] of renderedRules(css, clean as LoadingObservation[]))
       for (const descriptor of descriptors)
         for (const delta of [-0.5, 0.5]) {
           const variant = nudge(css, rule, descriptor, delta)

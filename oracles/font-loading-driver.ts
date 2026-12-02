@@ -9,7 +9,8 @@
  *
  * Faces are held at the network: the page lays out on whatever the stack
  * falls back to until a face's bytes are released. Vertical probes are
- * single-line blocks and controls; the wrapping paragraph comes last, so its
+ * single-line blocks and controls, including a 64px display line where a
+ * small x-height error is measurable; the wrapping paragraph comes last, so its
  * rewrap moves nothing above it. Chromium also reports the platform font each
  * probe used (CDP), which identifies the fallback face.
  */
@@ -61,6 +62,7 @@ function page(css: string, width: number) {
 <style>html,body{margin:0}#frame{width:${width}px}</style>
 <style id="typography">${css}</style>
 </head><body class="radix-themes"><div id="frame" class="typography" data-typography-scope>
+<h1 class="rt-Heading rt-r-size-9" data-block="display" style="font-size:64px">${probe}${words(`Display`, `display`)}</h1>
 <h2 class="rt-Heading rt-r-size-6" data-block="heading">${probe}${words(`Loading heading`, `heading`)}</h2>
 <p class="rt-Text" data-block="body">${probe}${words(`One line of body text`, `body`)}</p>
 <button class="rt-reset rt-BaseButton rt-r-size-2 rt-variant-solid rt-Button" data-control="button">${probe}${words(`Continue`, `button`)}</button>
