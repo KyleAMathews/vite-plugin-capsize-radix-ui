@@ -1,0 +1,274 @@
+/**
+ * Font-loading receiver: renders a theme for one demo family while its faces
+ * are held, then releases them in order and measures each state.
+ *
+ * ```ts
+ * receiveLoading({ family: `Inter`, order: [400, 700] }, css)
+ * // → snapshots `fallback`, `400`, `700`, each with block, control and word boxes
+ * ```
+ *
+ * Faces are held at the network: the page lays out on whatever the stack
+ * falls back to until a face's bytes are released. Vertical probes are
+ * single-line blocks and controls; the wrapping paragraph comes last, so its
+ * rewrap moves nothing above it. Chromium also reports the platform font each
+ * probe used (CDP), which identifies the fallback face.
+ */
+import fs from "node:fs"
+import path from "node:path"
+import { createRequire } from "node:module"
+import type { Browser, Route } from "playwright"
+import {
+  launchReceivingBrowser,
+  receivingBrowserChoice,
+} from "./browser-launch"
+
+const origin = `http://font-loading.test`
+const demo = path.resolve(`prototype/dist/demo`)
+const radixCss = fs.readFileSync(
+  createRequire(path.resolve(`example/package.json`)).resolve(
+    `@radix-ui/themes/styles.css`
+  ),
+  `utf8`
+)
+const fontsCss = fs.readFileSync(path.join(demo, `fonts.css`), `utf8`)
+
+/** The demo's WOFF2 URL for each weight of a family (normal style). */
+export function faceFiles(family: string): Map<number, string> {
+  const files = new Map<number, string>()
+  for (const rule of fontsCss.split(`@font-face`)) {
+    if (!rule.includes(`font-family:"${family}"`)) continue
+    if (!/font-style:normal/.test(rule)) continue
+    const weight = Number(/font-weight:(\d+)/.exec(rule)?.[1])
+    const url = /url\("\.\/(assets\/[^"]+)"\)/.exec(rule)?.[1]
+    if (url && weight) files.set(weight, url)
+  }
+  return files
+}
+
+export const paragraph = `Typography sets the rhythm of reading: line length, spacing and the shapes of letters all matter, and readers notice when a page shifts while it loads its fonts.`
+const words = (text: string, prefix: string) =>
+  text
+    .split(` `)
+    .map((w, i) => `<span data-w="${prefix}-${i}">${w}</span>`)
+    .join(` `)
+const probe = `<i class="bl" style="display:inline-block;width:0;height:0"></i>`
+
+function page(css: string, width: number) {
+  return `<!doctype html><html><head>
+<link rel="stylesheet" href="/demo/fonts.css">
+<link rel="stylesheet" href="/demo/prepared-fonts.css">
+<style>${radixCss}</style>
+<style>html,body{margin:0}#frame{width:${width}px}</style>
+<style id="typography">${css}</style>
+</head><body class="radix-themes"><div id="frame" class="typography" data-typography-scope>
+<h2 class="rt-Heading rt-r-size-6" data-block="heading">${probe}${words(`Loading heading`, `heading`)}</h2>
+<p class="rt-Text" data-block="body">${probe}${words(`One line of body text`, `body`)}</p>
+<button class="rt-reset rt-BaseButton rt-r-size-2 rt-variant-solid rt-Button" data-control="button">${probe}${words(`Continue`, `button`)}</button>
+<div class="rt-TextFieldRoot rt-r-size-2 rt-variant-surface" data-control="field"><input class="rt-reset rt-TextFieldInput" value="Text field"></div>
+<p class="rt-Text" data-block="after">${probe}${words(`After the controls`, `after`)}</p>
+<p class="rt-Text" data-block="wrap">${probe}${words(paragraph, `wrap`)}</p>
+</div></body></html>`
+}
+
+export interface Box {
+  id: string
+  top: number
+  height: number
+  width: number
+  baseline: number | null
+}
+export interface Word {
+  id: string
+  top: number
+  width: number
+  chars: number
+}
+export interface Snapshot {
+  blocks: Box[]
+  controls: Box[]
+  words: Word[]
+  faces: { family: string; weight: string; status: string }[]
+  /** Chromium only: platform font family that rendered each probe. */
+  platform?: Record<string, string[]>
+}
+export interface LoadingObservation {
+  state: string
+  snapshot: Snapshot
+}
+
+let browser: Promise<Browser> | undefined
+export async function closeLoadingBrowser() {
+  const opened = browser
+  browser = undefined
+  await (await opened)?.close()
+}
+
+const snapshotProgram = () => {
+  const box = (e: Element, id: string) => {
+    const r = e.getBoundingClientRect()
+    const p = e.querySelector(`.bl`)?.getBoundingClientRect()
+    return {
+      id,
+      top: r.top,
+      height: r.height,
+      width: r.width,
+      baseline: p ? p.bottom : null,
+    }
+  }
+  return {
+    blocks: [...document.querySelectorAll(`[data-block]`)].map((e) =>
+      box(e, (e as HTMLElement).dataset.block!)
+    ),
+    controls: [...document.querySelectorAll(`[data-control]`)].map((e) =>
+      box(e, (e as HTMLElement).dataset.control!)
+    ),
+    words: [...document.querySelectorAll(`[data-w]`)].map((e) => {
+      const r = e.getBoundingClientRect()
+      return {
+        id: (e as HTMLElement).dataset.w!,
+        top: r.top,
+        width: r.width,
+        chars: e.textContent!.length,
+      }
+    }),
+    faces: [...document.fonts].map((f) => ({
+      family: f.family.replace(/^["']|["']$/g, ``),
+      weight: f.weight,
+      status: f.status,
+    })),
+  }
+}
+
+/**
+ * Loads the page with `family`'s faces held, observes `fallback`, then
+ * releases each weight of `order` in turn and observes after each.
+ */
+export async function receiveLoading(
+  h: { family: string; order: readonly number[]; width?: number },
+  css: string,
+  observe: (checkpoint: string, value: unknown) => void
+) {
+  const files = faceFiles(h.family)
+  for (const w of h.order)
+    if (!files.has(w)) throw Error(`setup: ${h.family} has no ${w} face`)
+  browser ??= launchReceivingBrowser()
+  const context = await (
+    await browser
+  ).newContext({
+    viewport: { width: 800, height: 900 },
+  })
+  try {
+    const p = await context.newPage()
+    p.setDefaultTimeout(60000)
+    const held = new Map<string, Route>()
+    const requested = new Map<string, () => void>()
+    const waits = new Map<string, Promise<void>>()
+    for (const url of files.values())
+      waits.set(url, new Promise((r) => requested.set(url, r)))
+    const heldUrls = new Set(h.order.map((w) => files.get(w)!))
+    await p.route(`${origin}/**`, async (route) => {
+      const url = new URL(route.request().url())
+      if (url.pathname === `/fixture.html`)
+        return route.fulfill({
+          contentType: `text/html`,
+          body: page(css, h.width ?? 360),
+        })
+      const rel = decodeURIComponent(url.pathname.replace(/^\/demo\//, ``))
+      if (heldUrls.has(rel)) {
+        held.set(rel, route)
+        requested.get(rel)?.()
+        return
+      }
+      const file = path.join(demo, rel)
+      if (
+        url.pathname.startsWith(`/demo/`) &&
+        file.startsWith(demo) &&
+        fs.existsSync(file)
+      )
+        return route.fulfill({ path: file })
+      return route.fulfill({ status: 404, body: `` })
+    })
+    await p.goto(`${origin}/fixture.html`, { waitUntil: `domcontentloaded` })
+    const settle = () =>
+      p.evaluate(
+        () =>
+          new Promise<void>((r) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => r()))
+          )
+      )
+    // Every held face must have been requested: the page is laid out with
+    // the fallback and is waiting for exactly these bytes.
+    await Promise.race([
+      Promise.all([...heldUrls].map((u) => waits.get(u)!)),
+      new Promise((_, reject) =>
+        setTimeout(
+          () => reject(Error(`setup: held faces were never requested`)),
+          30000
+        )
+      ),
+    ])
+    await settle()
+    const cdp =
+      receivingBrowserChoice().engine === `chromium`
+        ? await context.newCDPSession(p)
+        : undefined
+    const platform = async () => {
+      if (!cdp) return undefined
+      await cdp.send(`DOM.enable`)
+      await cdp.send(`CSS.enable`)
+      const { root } = await cdp.send(`DOM.getDocument`, { depth: -1 })
+      const out: Record<string, string[]> = {}
+      for (const id of [`heading`, `body`, `after`, `wrap`]) {
+        const { nodeId } = await cdp.send(`DOM.querySelector`, {
+          nodeId: root.nodeId,
+          selector: `[data-block="${id}"] [data-w]`,
+        })
+        const { fonts } = await cdp.send(`CSS.getPlatformFontsForNode`, {
+          nodeId,
+        })
+        out[id] = fonts.map((f) => f.familyName)
+      }
+      return out
+    }
+    const snap = async (state: string) => {
+      const snapshot = (await p.evaluate(snapshotProgram)) as Snapshot
+      snapshot.platform = await platform()
+      observe(`loading`, { state, snapshot } satisfies LoadingObservation)
+    }
+    await snap(`fallback`)
+    for (const weight of h.order) {
+      const url = files.get(weight)!
+      await held.get(url)!.fulfill({ path: path.join(demo, url) })
+      // document.fonts.ready would wait for faces still held; wait for the
+      // released weight's own faces instead.
+      const loaded = await p.evaluate(
+        async ([family, w]) => {
+          const match = () =>
+            [...document.fonts].filter(
+              (f) =>
+                f.weight === String(w) &&
+                f.status !== `unloaded` &&
+                (f.family.replace(/^["']|["']$/g, ``) === family ||
+                  /^Type(Asset|Block)Family-/.test(
+                    f.family.replace(/^["']|["']$/g, ``)
+                  ))
+            )
+          for (let i = 0; i < 1000; i++) {
+            const faces = match()
+            if (faces.length && faces.every((f) => f.status === `loaded`))
+              return true
+            await new Promise((r) => setTimeout(r, 10))
+          }
+          return false
+        },
+        [h.family, weight] as const
+      )
+      if (!loaded) throw Error(`setup: released ${weight} face did not load`)
+      await settle()
+      await snap(String(weight))
+    }
+    await cdp?.detach().catch(() => undefined)
+  } finally {
+    await context.close()
+  }
+}

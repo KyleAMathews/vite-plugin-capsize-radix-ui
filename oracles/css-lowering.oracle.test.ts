@@ -414,18 +414,24 @@ oracleProperty<LoweringHistory, ReturnType<typeof model>, FixturePlan>({
   timeout: quick ? 120000 : 900000,
   calibrations: [
     {
-      // Linking the base part last lets every gated part lose to it.
+      // Linking the base part last lets every gated part lose to it. The
+      // base part is the first unconditional one with style rules: fallback
+      // @font-face registrations come before it and do not cascade.
       name: `base part linked last`,
       law,
       history: { constructed: `viewport breakpoints` },
       driver: async (plan, observe) => {
         const reference = compile(await loadBaseline(), plan, codeAnchors)
         const parts = compile(working, plan, codeAnchors).stylesheets!
+        const base = parts.findIndex(
+          (p) =>
+            !p.media && /\{/.test(p.css.replace(/@font-face\s*\{[^}]*\}/g, ``))
+        )
         await observeLowering(
           plan,
           {
             reference: reference.css,
-            production: [...parts.slice(1), parts[0]],
+            production: [...parts.filter((_, i) => i !== base), parts[base]],
           },
           observe
         )

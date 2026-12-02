@@ -43,6 +43,11 @@ import { radixSpacing, typographySpacing } from "./integration-spacing"
 import inter from "@capsizecss/metrics/inter/regular"
 import { optimizeStylesheet } from "./css-optimizer"
 import {
+  fallbackFaces,
+  type FallbackClass,
+  type FallbackSource,
+} from "./fallback-faces"
+import {
   fontSourceStyle,
   sourceWeightContext,
   physicalFontSize,
@@ -400,9 +405,119 @@ export class Typography {
     return names
       .map((name) => {
         const alias = this.preparedBinding.families.get(name.toLowerCase())
-        return alias === undefined ? family([name]) : JSON.stringify(alias)
+        const rendered = alias ?? name
+        const fallbacks = genericFamilies.has(name.toLowerCase())
+          ? []
+          : this.fallbackFamilies(role, name, rendered, `ordinary`).families
+        return [
+          alias === undefined ? family([name]) : JSON.stringify(alias),
+          ...fallbacks.map((f) => JSON.stringify(f)),
+        ].join(`, `)
       })
       .join(`, `)
+  }
+
+  /** The author's generic class for a role: the first generic keyword, or monospace by advances. */
+  private fallbackClass(
+    role: `body` | `heading` | `code`,
+    name: string
+  ): FallbackClass | undefined {
+    const names =
+      role === `heading`
+        ? this.options.headerFontFamily
+        : role === `code`
+          ? this.options.codeFontFamily
+          : this.options.bodyFontFamily
+    for (const n of names) {
+      const g = n.toLowerCase()
+      if (g === `serif` || g === `ui-serif`) return `serif`
+      if (g === `sans-serif` || g === `ui-sans-serif` || g === `system-ui`)
+        return `sans-serif`
+      if (g === `monospace` || g === `ui-monospace`) return `monospace`
+    }
+    const face = this.fonts.find(
+      (f) => f.family.toLowerCase() === name.toLowerCase() && f.fallback
+    )?.fallback
+    const letters = face?.advances.filter((a, i) => a && i >= 33 && i <= 90)
+    return letters?.length && letters.every((a) => a === letters[0])
+      ? `monospace`
+      : undefined
+  }
+
+  private fallbackCache = new Map<string, { css: string; families: string[] }>()
+  /**
+   * Local fallback faces for one rendered family. `ordinary` names use the
+   * file's own vertical metrics; `block` names use the symmetric block
+   * geometry (ascent and descent both the hhea ascent, no line gap).
+   */
+  private fallbackFamilies(
+    role: `body` | `heading` | `code`,
+    name: string,
+    rendered: string,
+    kind: `ordinary` | `block`
+  ): { css: string; families: string[] } {
+    const key = `${kind}\u0000${rendered}`
+    const cached = this.fallbackCache.get(key)
+    if (cached) return cached
+    const generic = this.fallbackClass(role, name)
+    const sources: FallbackSource[] = generic
+      ? this.fonts
+          .filter(
+            (f) =>
+              f.family.toLowerCase() === name.toLowerCase() &&
+              f.style === `normal` &&
+              f.synthesis === `none` &&
+              f.fallback
+          )
+          .map((f) => ({
+            weight: f.weight,
+            unitsPerEm: f.unitsPerEm,
+            outlineXHeight: f.fallback!.outlineXHeight,
+            os2XHeight: f.fallback!.os2XHeight,
+            ascent: f.fallback!.ascent,
+            descent:
+              kind === `block` ? f.fallback!.ascent : f.fallback!.descent,
+            lineGap: kind === `block` ? 0 : f.fallback!.lineGap,
+            advances: f.fallback!.advances,
+          }))
+      : []
+    // Weights the theme uses that the family does not supply: browsers
+    // synthesize them from the nearest lighter face.
+    for (const weight of new Set(
+      [
+        this.options.bodyWeight,
+        this.options.headerWeight,
+        this.options.boldWeight,
+      ].map((w) => (w === `normal` ? 400 : w === `bold` ? 700 : Number(w)))
+    )) {
+      if (!Number.isFinite(weight) || sources.some((s) => s.weight === weight))
+        continue
+      const base = sources
+        .filter((s) => !s.synthetic && s.weight < weight)
+        .sort((a, b) => b.weight - a.weight)[0]
+      if (base && weight >= 600)
+        sources.push({ ...base, weight, synthetic: true })
+    }
+    const result =
+      generic && sources.length
+        ? fallbackFaces(rendered, generic, sources)
+        : { css: ``, families: [] }
+    this.fallbackCache.set(key, result)
+    return result
+  }
+
+  /** Every fallback face the rendering stacks name, once each. */
+  private fallbackFaceStyles(themes: readonly Typography[]): string[] {
+    const css = new Set<string>()
+    for (const theme of themes)
+      for (const role of [`body`, `heading`, `code`] as const) {
+        theme.fontFamily(role)
+        theme[blockFontFamilies]()
+      }
+    for (const theme of themes)
+      for (const { css: rules } of theme.fallbackCache.values())
+        if (rules) css.add(rules)
+    return [...css]
   }
 
   /** Package-private rendering channel; missing role variants stay ordinary. */
@@ -421,6 +536,12 @@ export class Typography {
         const alias = this.preparedBinding.blocks.get(name.toLowerCase())
         if (!alias && !genericFamilies.has(name.toLowerCase())) return
         stack.push(alias ? JSON.stringify(alias) : family([name]))
+        if (alias)
+          stack.push(
+            ...this.fallbackFamilies(role, name, alias, `block`).families.map(
+              (f) => JSON.stringify(f)
+            )
+          )
       }
       result[role] = stack.join(`, `)
     }
@@ -844,18 +965,20 @@ export class Typography {
 
   /** Package-private scalar emission retains its normal prepared-source prelude. */
   [scalarStylesheet](options?: StylesheetOptions): string {
+    const themes = [this, ...this.responsiveVariants.map((v) => v.theme)]
     return [
-      ...this.inputFaceStyles([
-        this,
-        ...this.responsiveVariants.map((v) => v.theme),
-      ]),
+      ...this.inputFaceStyles(themes),
+      ...this.fallbackFaceStyles(themes),
       renderScalarStylesheet(this, options),
     ].join(`\n\n`)
   }
 
   toString(options?: StylesheetOptions): string {
     const variants = this.responsiveVariants
-    const faces = this.inputFaceStyles([this, ...variants.map((v) => v.theme)])
+    const faces = [
+      ...this.inputFaceStyles([this, ...variants.map((v) => v.theme)]),
+      ...this.fallbackFaceStyles([this, ...variants.map((v) => v.theme)]),
+    ]
     const snapshots = renderStylesheetSnapshots(
       [this, ...variants.map((v) => v.theme)],
       options

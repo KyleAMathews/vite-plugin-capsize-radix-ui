@@ -17,6 +17,20 @@ export interface CodeFontAnchor {
   unitsPerEm: number
   xHeight: number
   appearance?: FontAppearance
+  /** What a local fallback face must match (measureFontSource). Font units. */
+  fallback?: FontFallbackMetrics
+}
+/** Vertical metrics, both x-height readings and advances of `fallbackCharacters`. */
+export interface FontFallbackMetrics {
+  /** Top of the `x` outline: macOS Chrome's `ex`. */
+  outlineXHeight: number
+  /** OS/2 sxHeight when present: Linux Chrome's `ex`. */
+  os2XHeight: number | null
+  /** hhea ascender, descender (positive) and line gap. */
+  ascent: number
+  descent: number
+  lineGap: number
+  advances: readonly number[]
 }
 export interface CodeFontRequest {
   family: string

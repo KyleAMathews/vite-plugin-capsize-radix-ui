@@ -294,6 +294,32 @@ Chromium, Firefox and WebKit.
 6. **Cold and warm cache.** With `font-display: swap`, final geometry after
    `document.fonts.ready` is identical on a cold cache and a warm one.
 
+Decision by Kyle Mathews, 2026-12-02: fallback candidates keep the web face's
+generic class (sans, serif, mono); the metric is optimized within it.
+
+**Findings while building it (December 2, macOS Chrome 158 unless noted).**
+
+- The library trims blocks to x-height, not cap height: `text-box-edge: ex
+  alphabetic` on 125 rules, `cap` only on control labels. So the vertical
+  optimum comes from matching x-height. Cap-pinned sizing left 0.3–1.9px.
+- macOS Chrome's `ex` is the `x` outline's top (Josefin Sans 0.414 em; its
+  OS/2 `sxHeight` says 0.378). Linux Chrome reads OS/2 `sxHeight`. Fallback
+  faces are per OS group, so each group uses its own reading.
+- `size-adjust` scales `text-box` trim in Chromium, Firefox and WebKit.
+- Synthetic bold adds 1/64 em to the x-height, scaled by `size-adjust`, so a
+  regular fallback cannot match both a regular and a synthesized bold use.
+- Rounding: each trimmed box snaps to whole layout units on its own, and a
+  box's top is the sum of the boxes above it. With exact x-height matches, 3 of
+  39 families still moved 3/64 px down the page (Lato reaches 0 with
+  `size-adjust` 0.05 points lower; Instrument Serif never below 2/64 px). The
+  vertical-optimum law allows one layout unit per box at or above the
+  measured one; comparisons between candidates treat one layout unit as equal.
+- Cap-pinned study (font files only, 190-character paragraph): the best of 7
+  local fonts per face gave a median 6.2% per-glyph error, Arial alone 10.2%;
+  condensed and monospace families need narrow and mono candidates. A pure
+  metric choice crossed classes (Verdana for Source Serif 4), hence the class
+  decision.
+
 Ecosystem research behind this framing (December 1): Capsize, `next/font`,
 Fontaine and Nuxt fonts generate one metric-matched fallback per family and
 state no success criterion; Fontaine's demo reports CLS 0.24 to 0.054. None

@@ -2,9 +2,15 @@ import { createHash } from "node:crypto"
 import type { FontSourceAsset } from "./font-source-build"
 import type { CodeFontAnchor } from "./code-roles"
 import { appearanceCorpus, fontScale } from "./font-normalization"
+import { fallbackCharacters } from "./fallback-metrics"
 interface OutlineFont {
   capHeight: number
   unitsPerEm: number
+  ascent: number
+  descent: number
+  lineGap: number
+  xHeight?: number
+  glyphForCodePoint(codePoint: number): { id: number; advanceWidth: number }
   variationAxes?: Record<string, unknown>
   fonts?: unknown[]
   layout(text: string): {
@@ -82,6 +88,18 @@ export async function measureFontSource(
       unitsPerEm: font.unitsPerEm,
       xHeight: x.maxY - x.minY,
       appearance: { metric: `latin-prose-ui-v1`, meanGlyphWidth },
+      fallback: {
+        outlineXHeight: x.maxY,
+        os2XHeight: font.xHeight || null,
+        ascent: font.ascent,
+        descent: -font.descent,
+        lineGap: font.lineGap,
+        // A missing glyph has no advance to match: 0, skipped when scoring.
+        advances: [...fallbackCharacters].map((c) => {
+          const g = font.glyphForCodePoint(c.charCodeAt(0))
+          return g.id === 0 ? 0 : g.advanceWidth
+        }),
+      },
     }
     return fontScale(measurement) === undefined
       ? unverified(`Unusable measured appearance geometry`)
