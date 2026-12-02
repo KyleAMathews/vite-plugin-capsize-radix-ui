@@ -1145,7 +1145,7 @@ function unscope(items: Item[]): Item[] {
         child.kind === `rule`
           ? {
               ...child,
-              selectors: child.selectors.map((s) =>
+              selectors: child.selectors.flatMap((s) =>
                 legacySelector(s, root, limit, rootGuard, contentGuard)
               ),
             }
@@ -1172,38 +1172,47 @@ function legacySelector(
   limit: string | undefined,
   rootGuard: string,
   contentGuard: string
-) {
+): string[] {
   const parts = compounds(selector.trim())
   const roots = parts.map((p) => compoundIsRoot(p.compound))
   const subject = parts.length - 1
-  // An ancestor compound outside a nested root cannot reach a subject inside
-  // it: the outer scope excludes the subject, and the inner scope requires
-  // the ancestor inside its own root.
-  const crossings = limit
-    ? parts
-        .slice(0, subject)
-        .filter((_, i) => !roots[i])
-        .map((p) => `${replaceScope(p.compound, root)} ${limit} *`)
-    : []
-  const out = parts.map((p, i) => {
-    const compound = replaceScope(p.compound, root, limit)
-    const guard = roots[i]
-      ? i === subject
-        ? rootGuard
-        : ``
-      : contentGuard +
-        (i === subject && crossings.length
-          ? `:where(:not(${crossings.join(`, `)}))`
-          : ``)
-    return p.combinator + insertBeforePseudo(compound, guard)
-  })
-  if (roots.some(Boolean)) return out.join(``)
-  if (findScope(selector, 0) < 0) {
-    const text = out.join(``)
-    return `:where(${root}) ${text}`
+  const rootAt = roots.indexOf(true)
+  // Compounds between the root and the subject must sit inside the subject's
+  // nearest root: the outer scope excludes a nested root's content, and the
+  // inner scope requires its own ancestors inside it. Under one level of
+  // nesting that is two alternatives: a subject inside no nested root, or one
+  // whose chain starts inside the nested root.
+  const chained =
+    !!limit &&
+    parts.slice(rootAt + 1, subject).some((_, i) => !roots[rootAt + 1 + i])
+  const build = (inner: boolean) => {
+    const out = parts.map((p, i) => {
+      const compound = replaceScope(p.compound, root, limit)
+      const guard = roots[i]
+        ? i === subject
+          ? rootGuard
+          : ``
+        : contentGuard +
+          (i === subject && chained && !inner
+            ? `:where(:not(${root} ${limit} *))`
+            : ``)
+      return p.combinator + insertBeforePseudo(compound, guard)
+    })
+    const nested = inner ? ` :where(${limit})` : ``
+    if (roots.some(Boolean)) {
+      out[rootAt] += nested
+      return out.join(``)
+    }
+    if (findScope(selector, 0) < 0)
+      return `:where(${root})${nested} ${out.join(``)}`
+    if (inner) return `:where(${root})${nested} ${out.join(``)}`
+    out[subject] = insertBeforePseudo(
+      out[subject],
+      `:where(${root}, ${root} *)`
+    )
+    return out.join(``)
   }
-  out[subject] = insertBeforePseudo(out[subject], `:where(${root}, ${root} *)`)
-  return out.join(``)
+  return chained ? [build(false), build(true)] : [build(false)]
 }
 
 /** Top-level compounds, each with the combinator text before it. */
