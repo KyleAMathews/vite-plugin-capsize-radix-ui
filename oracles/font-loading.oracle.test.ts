@@ -50,6 +50,7 @@ import {
   tolerance,
   webClass,
   type Cost,
+  type GenericClass,
 } from "./font-loading-model"
 import { receivingBrowserChoice } from "./browser-launch"
 
@@ -753,4 +754,84 @@ oracleProperty({
     },
   ],
   timeout: 300000,
+})
+
+// 8. Coverage: every class's fallback face has a source each target platform
+// ships, so the face loads there (Android and iOS have no receiving lane).
+// Independent of the library: the fonts each platform installs by default
+// (Android's fonts.xml: Roboto, Noto Serif, Droid Sans Mono; Apple's iOS and
+// macOS font lists; Windows' core fonts; Ubuntu's fonts-liberation).
+const platformFonts: Record<string, Record<GenericClass, string[]>> = {
+  macOS: {
+    "sans-serif": [`Helvetica Neue`, `Arial`, `Helvetica`],
+    serif: [`Times New Roman`, `Georgia`, `Times`],
+    monospace: [`Courier New`, `Menlo`, `Courier`],
+  },
+  iOS: {
+    "sans-serif": [`Helvetica Neue`, `Arial`, `Helvetica`],
+    serif: [`Times New Roman`, `Georgia`],
+    monospace: [`Courier New`, `Menlo`, `Courier`],
+  },
+  Windows: {
+    "sans-serif": [`Segoe UI`, `Arial`],
+    serif: [`Times New Roman`, `Georgia`, `Cambria`],
+    monospace: [`Courier New`, `Consolas`],
+  },
+  Ubuntu: {
+    "sans-serif": [`Liberation Sans`, `DejaVu Sans`],
+    serif: [`Liberation Serif`, `DejaVu Serif`],
+    monospace: [`Liberation Mono`, `DejaVu Sans Mono`],
+  },
+  Android: {
+    "sans-serif": [`Roboto`],
+    serif: [`Noto Serif`],
+    monospace: [`Droid Sans Mono`],
+  },
+}
+const coverageFamilies = [`Inter`, `Source Serif 4`, `Source Code Pro`]
+oracleProperty({
+  id: `font-loading-platform-coverage`,
+  owns: [`src/typography/fallback-faces.ts#fallbackFaces`],
+  law: {
+    statement: `For every generic class and every target platform (macOS, iOS, Windows, Ubuntu, Android), the theme's fallback face names a local() source that platform installs by default.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-02: Android is Chrome and iOS is Safari; for now ensure the fallback fonts cover them.`,
+    limits: `Default installed fonts only, from each platform's published lists; not whether those faces are metric-exact there. One family per class.`,
+  },
+  histories: {
+    enumerated: coverageFamilies,
+    states: [`sans-serif`, `serif`, `monospace`],
+  },
+  reached: (family) => [webClass(family)],
+  model: (family) => ({ generic: webClass(family) }),
+  driver: (family, observe) => {
+    const css = themeCss(family)
+    const names = new Set<string>()
+    for (const rule of css.match(/@font-face\s*\{[^}]*local\([^}]*\}/g) ?? [])
+      for (const m of rule.matchAll(/local\("([^"]+)"\)/g)) names.add(m[1])
+    observe(`sources`, [...names])
+  },
+  check: (family, trace, m) => {
+    const names = (trace[0]?.value ?? []) as string[]
+    for (const [platform, fonts] of Object.entries(platformFonts))
+      if (!fonts[m.generic].some((f) => names.includes(f)))
+        return violation(
+          `sources`,
+          `${family} (${m.generic}): no fallback source ${platform} ships (${fonts[m.generic].join(`, `)})`,
+          `platform coverage`,
+          { actual: names, expected: fonts[m.generic] }
+        )
+    return pass
+  },
+  calibrations: [
+    {
+      name: `android font missing`,
+      law: `platform coverage`,
+      history: { enumerated: 0 },
+      corrupt: (trace) =>
+        trace.map((t) => ({
+          ...t,
+          value: (t.value as string[]).filter((n) => n !== `Roboto`),
+        })),
+    },
+  ],
 })

@@ -206,10 +206,10 @@ index d07a0b7..0a9667e 100644
        options
 diff --git a/src/typography/fallback-faces.ts b/src/typography/fallback-faces.ts
 new file mode 100644
-index 0000000..7963ffd
+index 0000000..df74f3f
 --- /dev/null
 +++ b/src/typography/fallback-faces.ts
-@@ -0,0 +1,210 @@
+@@ -0,0 +1,215 @@
 +/**
 + * Local fallback faces that hold layout still while web faces load.
 + *
@@ -280,7 +280,10 @@ index 0000000..7963ffd
 +/**
 + * The local() sources of each class, in order: Fontaine's default category
 + * fallbacks (unjs/fontaine 1.1.0, MIT), the stacks Nuxt Fonts ships for
-+ * metric-adjusted fallbacks.
++ * metric-adjusted fallbacks, then Android's system fonts where Fontaine's
++ * lists have none (Roboto, Droid Sans Mono; Android's serif is Noto Serif),
++ * so the face has an installed source on Android too. iOS ships the first
++ * sources (Arial, Helvetica Neue, Times New Roman, Georgia, Courier New).
 + */
 +export const fallbackStacks: Record<FallbackClass, readonly string[]> = {
 +  "sans-serif": [
@@ -289,6 +292,7 @@ index 0000000..7963ffd
 +    `Arial`,
 +    `Noto Sans`,
 +    `Liberation Sans`,
++    `Roboto`,
 +  ],
 +  serif: [`Times New Roman`, `Georgia`, `Noto Serif`, `Liberation Serif`],
 +  monospace: [
@@ -296,6 +300,7 @@ index 0000000..7963ffd
 +    `Roboto Mono`,
 +    `Noto Sans Mono`,
 +    `Liberation Mono`,
++    `Droid Sans Mono`,
 +  ],
 +}
 +

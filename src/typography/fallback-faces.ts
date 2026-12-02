@@ -68,7 +68,10 @@ export interface FallbackSource {
 /**
  * The local() sources of each class, in order: Fontaine's default category
  * fallbacks (unjs/fontaine 1.1.0, MIT), the stacks Nuxt Fonts ships for
- * metric-adjusted fallbacks.
+ * metric-adjusted fallbacks, then Android's system fonts where Fontaine's
+ * lists have none (Roboto, Droid Sans Mono; Android's serif is Noto Serif),
+ * so the face has an installed source on Android too. iOS ships the first
+ * sources (Arial, Helvetica Neue, Times New Roman, Georgia, Courier New).
  */
 export const fallbackStacks: Record<FallbackClass, readonly string[]> = {
   "sans-serif": [
@@ -77,6 +80,7 @@ export const fallbackStacks: Record<FallbackClass, readonly string[]> = {
     `Arial`,
     `Noto Sans`,
     `Liberation Sans`,
+    `Roboto`,
   ],
   serif: [`Times New Roman`, `Georgia`, `Noto Serif`, `Liberation Serif`],
   monospace: [
@@ -84,6 +88,7 @@ export const fallbackStacks: Record<FallbackClass, readonly string[]> = {
     `Roboto Mono`,
     `Noto Sans Mono`,
     `Liberation Mono`,
+    `Droid Sans Mono`,
   ],
 }
 
