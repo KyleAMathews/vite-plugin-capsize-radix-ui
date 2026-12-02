@@ -117,4 +117,34 @@ export function fontStatus(theme: {
   return [...out.values()]
 }
 
+/**
+ * Load every web face a theme renders, at 400 and 700 in both styles, and
+ * report their status. Local fallback faces are not requested: a fallback
+ * face whose font is not installed on this OS fails by design, and
+ * `document.fonts.load()` of a whole stack rejects for it.
+ *
+ * ```ts
+ * await loadFonts(theme) // → fontStatus(theme) once every load has settled
+ * ```
+ */
+export async function loadFonts(
+  theme: Parameters<typeof fontStatus>[0],
+  weights: readonly number[] = [400, 700]
+): Promise<FontFaceStatus[]> {
+  const names = new Set<string>()
+  for (const role of [`body`, `heading`, `code`] as const)
+    for (const { rendered } of theme.renderedFamilies(role))
+      for (const name of rendered) names.add(name)
+  await Promise.allSettled(
+    [...names].flatMap((name) =>
+      weights.flatMap((weight) =>
+        [`normal`, `italic`].map((style) =>
+          document.fonts.load(`${style} ${weight} 16px ${JSON.stringify(name)}`)
+        )
+      )
+    )
+  )
+  return fontStatus(theme)
+}
+
 export { normalizeControlInputs, observeControlInputs } from "./native-inputs"

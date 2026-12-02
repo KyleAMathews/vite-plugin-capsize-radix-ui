@@ -3,47 +3,50 @@
  *
  * ```ts
  * fallbackFaces(`Inter`, `sans-serif`, [{ weight: 400, ...measured }])
- * // → { css: `@font-face{font-family:"Inter fallback";src:local("Arial"),…,local("Liberation Sans");…}`,
+ * // → { css: `@font-face{font-family:"Inter fallback";src:local("Roboto")…}…@font-face{font-family:"Inter fallback";src:local("Arial")…}`,
  * //     families: [`Inter fallback`] }
  * ```
  *
  * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-01: font loading is
  * an optimization problem. Vertical movement first: blocks trim to x-height,
- * so size-adjust matches the web face's x-height, and the ascent/descent/
- * line-gap overrides reproduce the metrics the alias uses. Then the mean
- * per-glyph advance error picks the exact member. Decisions of 2026-12-02:
- * candidates keep the author's generic class, and one face per family lists a
- * well-tested fallback stack as its local() sources, so the face loads
- * wherever any of them is installed. (A face with no installed source fails,
- * and `document.fonts.load()` rejects for any stack that names it.)
+ * so size-adjust matches the web face's x-height as the browsers of each
+ * font's OS read it, and the ascent/descent/line-gap overrides reproduce the
+ * metrics the alias uses. Then the mean per-glyph advance error ranks the
+ * fonts. Decisions of 2026-12-02: candidates keep the author's generic class;
+ * the local fonts are a well-tested stack (Fontaine's category defaults, plus
+ * Android's system fonts); each gets its own exact face under one family name,
+ * written least preferred first (Fontaine's structure), so every OS uses its
+ * best installed font.
  *
- * The overrides are exact for the first source, a core font macOS and
- * Windows both ship, read as macOS Chrome reads `ex` (the `x` outline).
- * Elsewhere (Linux: Noto, then Liberation) the browser uses a later source
- * with the same overrides: close, not exact.
+ * A face whose font is not installed fails, so `document.fonts.load()` of a
+ * stack naming this family rejects in Chromium and Firefox. `loadFonts(theme)`
+ * (typography/browser) loads a theme's web faces without its fallbacks.
  */
 import { fallbackCandidates, fallbackCharacters } from "./fallback-metrics"
 
 export type FallbackClass = `sans-serif` | `serif` | `monospace`
-/** A measured exact member: a core font of macOS and Windows. */
+/** A local font a fallback face can name, with the metrics to size it exactly. */
 export interface FallbackCandidate {
-  group: `apple-microsoft`
-  generic: FallbackClass
   /** Family name, as the fallback stacks spell it. */
   family: string
+  generic: FallbackClass
   weight: number
   /** local() names: full name, then PostScript name. */
   local: readonly string[]
   unitsPerEm: number
-  /** The `x` outline's top: macOS Chrome's `ex`. */
-  outlineXHeight: number
-  /** OS/2 sxHeight, when the font has one. */
-  os2XHeight: number | null
+  /**
+   * How the browsers of the OS that installs this font read `ex`: `outline`
+   * (macOS Chrome: the `x` outline; the Apple and Microsoft core fonts) or
+   * `os2` (Linux Chrome: OS/2 sxHeight; assumed for Windows and Android).
+   */
+  reading: `outline` | `os2`
+  /** x-height in that reading, font units. */
+  xHeight: number
   ascent: number
   descent: number
   lineGap: number
-  /** Advance of each of `fallbackCharacters`, in font units. */
-  advances: readonly number[]
+  /** Advance of each of `fallbackCharacters`, or null (Capsize metrics only). */
+  advances: readonly number[] | null
 }
 /** One web face as the alias renders it. Metrics in its font units. */
 export interface FallbackSource {
@@ -108,21 +111,21 @@ const frequency = [...fallbackCharacters].map(
   (c) => [...prose].filter((p) => p === c).length
 )
 
-const xHeight = (face: {
-  outlineXHeight: number
-  unitsPerEm: number
-  synthetic?: boolean
-}) => face.outlineXHeight + (face.synthetic ? face.unitsPerEm / 64 : 0)
+/** The web face's x-height in a reading; synthetic bold adds 1/64 em in macOS Chrome. */
+const sourceXHeight = (source: FallbackSource, reading: `outline` | `os2`) =>
+  reading === `outline`
+    ? source.outlineXHeight + (source.synthetic ? source.unitsPerEm / 64 : 0)
+    : (source.os2XHeight ?? source.outlineXHeight)
 
-/** size-adjust that gives `candidate` the source's x-height in macOS Chrome. */
+/** size-adjust that gives `candidate` the source's x-height where it is installed. */
 export function fallbackScale(
   source: FallbackSource,
   candidate: FallbackCandidate
 ) {
   return (
-    xHeight(source) /
+    sourceXHeight(source, candidate.reading) /
     source.unitsPerEm /
-    (xHeight(candidate) / candidate.unitsPerEm)
+    (candidate.xHeight / candidate.unitsPerEm)
   )
 }
 
@@ -135,9 +138,10 @@ export function advanceError(
   let error = 0,
     total = 0
   for (const [i, n] of frequency.entries()) {
-    if (!n || !source.advances[i] || !candidate.advances[i]) continue
+    const advance = candidate.advances?.[i]
+    if (!n || !source.advances[i] || !advance) continue
     const web = source.advances[i] / source.unitsPerEm
-    const local = (candidate.advances[i] / candidate.unitsPerEm) * scale
+    const local = (advance / candidate.unitsPerEm) * scale
     error += n * Math.abs(local - web)
     total += n * web
   }
@@ -147,34 +151,61 @@ export function advanceError(
 /** Nearest candidate weight: regular below 600, bold from 600. */
 const weightClass = (weight: number) => (weight >= 600 ? 700 : 400)
 
-/** The stack member with the least advance error for one source. */
-export function chooseFallback(
+/**
+ * The stack's members for one source, most preferred first: measured members
+ * by advance error, then Capsize-only members in stack order, then members
+ * without metrics (named for coverage, not sized).
+ */
+export function rankFallbacks(
   source: FallbackSource,
   generic: FallbackClass,
   candidates: readonly FallbackCandidate[] = fallbackCandidates
 ) {
-  let best:
-    | { candidate: FallbackCandidate; scale: number; error: number }
-    | undefined
-  for (const candidate of candidates) {
-    if (
-      candidate.generic !== generic ||
-      !fallbackStacks[generic].includes(candidate.family) ||
-      candidate.weight !== weightClass(source.weight)
+  const sized: {
+    candidate: FallbackCandidate
+    scale: number
+    error: number
+  }[] = []
+  const unsized: string[] = []
+  for (const [order, family] of fallbackStacks[generic].entries()) {
+    const candidate = candidates.find(
+      (c) =>
+        c.family === family &&
+        c.generic === generic &&
+        c.weight === weightClass(source.weight)
     )
+    if (!candidate) {
+      unsized.push(family)
       continue
+    }
     const scale = fallbackScale(source, candidate)
-    const error = advanceError(source, candidate, scale)
-    if (!best || error < best.error) best = { candidate, scale, error }
+    sized.push({
+      candidate,
+      scale,
+      error: candidate.advances
+        ? advanceError(source, candidate, scale)
+        : Infinity + order,
+    })
   }
-  return best
+  sized.sort((a, b) =>
+    a.error === b.error
+      ? fallbackStacks[generic].indexOf(a.candidate.family) -
+        fallbackStacks[generic].indexOf(b.candidate.family)
+      : a.error - b.error
+  )
+  return { sized, unsized }
 }
 
 const percent = (value: number) => `${(value * 100).toFixed(4)}%`
+const source = (names: readonly string[]) =>
+  names.map((l) => `local(${JSON.stringify(l)})`).join(`,`)
 
 /**
- * The fallback family for `alias`: one face per source weight. Its local()
- * sources are the exact member, then the rest of the class's stack.
+ * The fallback family for `alias`: for each source weight, one face per stack
+ * member under the same family name, each sized exactly for its own font.
+ * Faces are written least preferred first: browsers use the last-defined
+ * face that loads, so each OS gets its best installed member (Fontaine's
+ * structure).
  */
 export function fallbackFaces(
   alias: string,
@@ -184,32 +215,31 @@ export function fallbackFaces(
 ): { css: string; families: string[] } {
   const name = `${alias} fallback`
   const rules: string[] = []
-  for (const source of sources) {
-    const chosen = chooseFallback(source, generic, candidates)
-    if (!chosen) continue
-    const { candidate, scale } = chosen
-    const bold = weightClass(source.weight) === 700
-    const locals = [
-      ...new Set([
-        ...candidate.local,
-        ...localNames(candidate.family, bold),
-        ...fallbackStacks[generic]
-          .filter((f) => f !== candidate.family)
-          .flatMap((f) => localNames(f, bold)),
-      ]),
-    ]
-    const em = (units: number) => units / source.unitsPerEm / scale
-    rules.push(
-      `@font-face{font-family:${JSON.stringify(name)};src:${locals
-        .map((l) => `local(${JSON.stringify(l)})`)
-        .join(
-          `,`
-        )};font-weight:${source.weight};font-style:normal;size-adjust:${percent(
-        scale
-      )};ascent-override:${percent(em(source.ascent))};descent-override:${percent(
-        em(source.descent)
-      )};line-gap-override:${percent(em(source.lineGap))}}`
+  for (const s of sources) {
+    const { sized, unsized } = rankFallbacks(s, generic, candidates)
+    const bold = weightClass(s.weight) === 700
+    const faces: string[] = unsized.map(
+      (family) =>
+        `@font-face{font-family:${JSON.stringify(name)};src:${source(
+          localNames(family, bold)
+        )};font-weight:${s.weight};font-style:normal}`
     )
+    for (const { candidate, scale } of [...sized].reverse()) {
+      const em = (units: number) => units / s.unitsPerEm / scale
+      faces.push(
+        `@font-face{font-family:${JSON.stringify(name)};src:${source([
+          ...new Set([
+            ...candidate.local,
+            ...localNames(candidate.family, bold),
+          ]),
+        ])};font-weight:${s.weight};font-style:normal;size-adjust:${percent(
+          scale
+        )};ascent-override:${percent(em(s.ascent))};descent-override:${percent(
+          em(s.descent)
+        )};line-gap-override:${percent(em(s.lineGap))}}`
+      )
+    }
+    rules.push(...faces)
   }
   return { css: rules.join(`\n`), families: rules.length ? [name] : [] }
 }

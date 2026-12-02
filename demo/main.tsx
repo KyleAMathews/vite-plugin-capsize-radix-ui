@@ -24,6 +24,7 @@ import {
 import {
   observeControlInputs,
   typographySupport,
+  loadFonts,
 } from "../src/typography/browser"
 import {
   inspectFonts,
@@ -391,21 +392,9 @@ export function App() {
         )
       // Resolve the used CSS contexts without a second font resource: ordinary
       // and block faces share the exact URL, including the cold-cache request.
-      const families = new Set(
-        ([`body`, `heading`, `code`] as const).flatMap((role) => [
-          theme.fontFamily(role),
-          ...(!support.textBox && blocks ? [blocks[role]] : []),
-        ])
-      )
-      await Promise.all(
-        [...families].flatMap((family) =>
-          [400, 700].flatMap((weight) =>
-            [`normal`, `italic`].map((style) =>
-              document.fonts.load(`${style} ${weight} 16px ${family}`)
-            )
-          )
-        )
-      )
+      // loadFonts requests the web faces only: a local fallback face whose
+      // font this OS lacks fails by design, and loading a whole stack rejects.
+      await loadFonts(theme)
       await document.fonts.ready
       if (active) {
         setRuntime({

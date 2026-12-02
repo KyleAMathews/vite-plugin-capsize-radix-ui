@@ -680,74 +680,118 @@ oracleProperty({
   timeout: 300000,
 })
 
-// 7. Loading a theme's stack resolves: fallback faces never make
-// document.fonts.load() reject (a face with no installed source fails).
+// 7. loadFonts: a theme's web faces load without its fallbacks. Each
+// fallback face names one local font, so on every OS some fail by design and
+// document.fonts.load() of the whole stack rejects (Chromium, Firefox).
 oracleProperty({
-  id: `font-loading-stack-loads`,
-  owns: [`src/typography/fallback-faces.ts#fallbackFaces`],
+  id: `font-loading-load-fonts`,
+  owns: [`src/typography/browser.ts#loadFonts`],
   law: {
-    statement: `For every demo family, document.fonts.load() of each role's rendered font stack (body, heading and code, at 400 and 700) resolves on a platform where any fallback stack member is installed.`,
-    authority: `${authority} Decision by Kyle Mathews, 2026-12-02: one fallback face per family lists a well-tested stack as its local() sources, so it loads wherever any of them is installed.`,
-    limits: `${limits} The test platforms (macOS, Ubuntu with Liberation fonts).`,
+    statement: `For every demo family, loadFonts(theme) resolves on first paint, and every web face it reports (each role's authored families at 400 and 700) is loaded, with no fallback face among them.`,
+    authority: `${authority} Decision by Kyle Mathews, 2026-12-02: each fallback font gets its own exact face under one family name (Fontaine's structure), with a loader for apps that load fonts by hand.`,
+    limits: `${limits} Normal style; italic requests settle but are not required to exist.`,
   },
   histories: { enumerated, states: [`loaded`] },
   reached: () => [`loaded`],
-  model: (h) => ({ family: h.family }),
+  model: (h) => ({ family: h.family, weights: h.order }),
   driver: (h, observe) => {
     const theme = themeObject(h.family)
-    const stacks = ([`body`, `heading`, `code`] as const).map((role) =>
-      theme.fontFamily(role)
+    const families = ([`body`, `heading`, `code`] as const).map((role) =>
+      theme.renderedFamilies(role)
     )
     return receiveLoading(h, themeCss(h.family), observe, {
       warm: true,
-      probe: (page) =>
-        page.evaluate(async (list) => {
-          const out: Record<string, string> = {}
-          for (const stack of list)
-            for (const weight of [400, 700]) {
-              const font = `${weight} 16px ${stack}`
-              try {
-                await document.fonts.load(font)
-                out[font] = `resolved`
-              } catch (error) {
-                out[font] = `rejected ${(error as Error).name}`
+      probe: async (page) => {
+        await page.addScriptTag({ content: browserBundle() })
+        return page.evaluate(async (byRole) => {
+          const api = (
+            window as unknown as {
+              __typographyBrowser: {
+                loadFonts: (t: unknown) => Promise<unknown>
               }
             }
-          return out
-        }, stacks),
+          ).__typographyBrowser
+          try {
+            return {
+              status: await api.loadFonts({
+                renderedFamilies: (role = `body`) =>
+                  byRole[[`body`, `heading`, `code`].indexOf(role)],
+              }),
+            }
+          } catch (error) {
+            return { error: String(error) }
+          }
+        }, families)
+      },
     })
   },
-  check: (h, trace) => {
-    const results = trace.find((o) => o.checkpoint === `probe`)?.value as
-      | Record<string, string>
+  check: (h, trace, m) => {
+    const result = trace.find((o) => o.checkpoint === `probe`)?.value as
+      | {
+          status?: {
+            family: string
+            weight: string
+            style: string
+            status: string
+          }[]
+          error?: string
+        }
       | undefined
-    if (!results) return violation(`probe`, `no load results`, `stack loads`)
-    for (const [font, result] of Object.entries(results))
-      if (result !== `resolved`)
+    if (!result?.status)
+      return violation(
+        `probe`,
+        `${label(h)}: loadFonts rejected: ${result?.error}`,
+        `load fonts`
+      )
+    if (result.status.some((f) => / fallback$/.test(f.family)))
+      return violation(
+        `probe`,
+        `${label(h)}: a fallback face was reported`,
+        `load fonts`
+      )
+    for (const w of m.weights) {
+      const face = result.status.find(
+        (f) =>
+          f.family === m.family &&
+          f.weight === String(w) &&
+          f.style === `normal`
+      )
+      if (face?.status !== `loaded`)
         return violation(
           `probe`,
-          `${label(h)}: document.fonts.load("${font}") ${result}`,
-          `stack loads`,
-          { actual: result, expected: `resolved` }
+          `${label(h)}: ${m.family} ${w} is ${face?.status ?? `absent`} after loadFonts`,
+          `load fonts`,
+          { actual: result.status, expected: `loaded` }
         )
+    }
     return pass
   },
   calibrations: [
     {
-      name: `one stack rejects`,
-      law: `stack loads`,
+      name: `loader rejects`,
+      law: `load fonts`,
+      history: { enumerated: 0 },
+      corrupt: (trace) =>
+        trace.map((t) =>
+          t.checkpoint === `probe`
+            ? { ...t, value: { error: `NetworkError` } }
+            : t
+        ),
+    },
+    {
+      name: `a face left unloaded`,
+      law: `load fonts`,
       history: { enumerated: 0 },
       corrupt: (trace) =>
         trace.map((t) =>
           t.checkpoint === `probe`
             ? {
                 ...t,
-                value: Object.fromEntries(
-                  Object.keys(t.value as object).map((k, i) => [
-                    k,
-                    i === 0 ? `rejected NetworkError` : `resolved`,
-                  ])
-                ),
+                value: {
+                  status: (
+                    t.value as { status: { status: string }[] }
+                  ).status.map((f) => ({ ...f, status: `unloaded` })),
+                },
               }
             : t
         ),
