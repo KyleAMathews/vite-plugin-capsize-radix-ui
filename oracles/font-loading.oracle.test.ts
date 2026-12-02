@@ -202,87 +202,83 @@ oracleProperty({
 })
 
 // 2. Class: in Chromium, the platform font that renders fallback text has the web face's generic class.
-oracleProperty({
-  id: `font-loading-fallback-class`,
-  owns: [`src/typography/typography.ts#Typography`],
-  law: {
-    statement: `For every demo family, while a face is still loading, the local font that renders its text has the web face's generic class (sans-serif, serif or monospace).`,
-    authority,
-    limits: `${limits} Chromium only: the rendering font is read through CDP platform fonts.`,
-  },
-  histories: {
-    enumerated,
-    states: [...new Set(enumerated.map((h) => webClass(h.family)))],
-  },
-  reached: (h) => [webClass(h.family)],
-  model: (h) => ({ expected: webClass(h.family) }),
-  driver: (h, observe) => {
-    if (receivingBrowserChoice().engine !== `chromium`)
-      throw Error(
-        `setup: the fallback-class law reads CDP platform fonts (Chromium only)`
-      )
-    return receiveLoading(h, themeCss(h.family), observe)
-  },
-  check: (h, trace, m) => {
-    const obs = states(trace)
-    // Fallback state: every probe; after 400 arrives, the 700 heading is still on its fallback.
-    const pending: [LoadingObservation | undefined, string[]][] = [
-      [obs[0], [`heading`, `body`, `after`, `wrap`]],
-      [h.order.includes(700) ? obs[1] : undefined, [`heading`]],
-    ]
-    for (const [o, ids] of pending) {
-      if (!o) continue
-      for (const id of ids) {
-        const fonts = o.snapshot.platform?.[id]
-        if (!fonts?.length)
-          return violation(
-            o.state,
-            `${id}: no platform font reported`,
-            `fallback class`
-          )
-        for (const name of fonts) {
-          const c = platformClass(name)
-          if (c !== m.expected)
+// It reads CDP platform fonts, so other engines' lanes do not register it.
+if (receivingBrowserChoice().engine === `chromium`)
+  oracleProperty({
+    id: `font-loading-fallback-class`,
+    owns: [`src/typography/typography.ts#Typography`],
+    law: {
+      statement: `For every demo family, while a face is still loading, the local font that renders its text has the web face's generic class (sans-serif, serif or monospace).`,
+      authority,
+      limits: `${limits} Chromium only: the rendering font is read through CDP platform fonts.`,
+    },
+    histories: {
+      enumerated,
+      states: [...new Set(enumerated.map((h) => webClass(h.family)))],
+    },
+    reached: (h) => [webClass(h.family)],
+    model: (h) => ({ expected: webClass(h.family) }),
+    driver: (h, observe) => receiveLoading(h, themeCss(h.family), observe),
+    check: (h, trace, m) => {
+      const obs = states(trace)
+      // Fallback state: every probe; after 400 arrives, the 700 heading is still on its fallback.
+      const pending: [LoadingObservation | undefined, string[]][] = [
+        [obs[0], [`heading`, `body`, `after`, `wrap`]],
+        [h.order.includes(700) ? obs[1] : undefined, [`heading`]],
+      ]
+      for (const [o, ids] of pending) {
+        if (!o) continue
+        for (const id of ids) {
+          const fonts = o.snapshot.platform?.[id]
+          if (!fonts?.length)
             return violation(
               o.state,
-              `${label(h)} ${id} renders in ${name} (${c ?? `unclassified`}) while loading; the web face is ${m.expected}`,
-              `fallback class`,
-              { actual: c ?? name, expected: m.expected }
+              `${id}: no platform font reported`,
+              `fallback class`
             )
+          for (const name of fonts) {
+            const c = platformClass(name)
+            if (c !== m.expected)
+              return violation(
+                o.state,
+                `${label(h)} ${id} renders in ${name} (${c ?? `unclassified`}) while loading; the web face is ${m.expected}`,
+                `fallback class`,
+                { actual: c ?? name, expected: m.expected }
+              )
+          }
         }
       }
-    }
-    return pass
-  },
-  calibrations: [
-    {
-      name: `fallback reported as a serif`,
-      law: `fallback class`,
-      history: { enumerated: 0 },
-      corrupt: (trace) =>
-        trace.map((t, i) =>
-          i === 0
-            ? {
-                ...t,
-                value: {
-                  ...(t.value as LoadingObservation),
-                  snapshot: {
-                    ...(t.value as LoadingObservation).snapshot,
-                    platform: {
-                      heading: [`Times`],
-                      body: [`Times`],
-                      after: [`Times`],
-                      wrap: [`Times`],
+      return pass
+    },
+    calibrations: [
+      {
+        name: `fallback reported as a serif`,
+        law: `fallback class`,
+        history: { enumerated: 0 },
+        corrupt: (trace) =>
+          trace.map((t, i) =>
+            i === 0
+              ? {
+                  ...t,
+                  value: {
+                    ...(t.value as LoadingObservation),
+                    snapshot: {
+                      ...(t.value as LoadingObservation).snapshot,
+                      platform: {
+                        heading: [`Times`],
+                        body: [`Times`],
+                        after: [`Times`],
+                        wrap: [`Times`],
+                      },
                     },
                   },
-                },
-              }
-            : t
-        ),
-    },
-  ],
-  timeout: 300000,
-})
+                }
+              : t
+          ),
+      },
+    ],
+    timeout: 300000,
+  })
 
 // 3. Beats known approaches: no worse than no adjustment, or Capsize's
 // width-matched fallback for the class default font.
