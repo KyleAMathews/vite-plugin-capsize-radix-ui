@@ -76,4 +76,45 @@ export function typographySupport() {
   }
 }
 
+export interface FontFaceStatus {
+  /** The authored family name, not the rendered alias. */
+  family: string
+  weight: string
+  style: string
+  status: `unloaded` | `loading` | `loaded` | `failed`
+}
+const rank = { unloaded: 0, loaded: 1, loading: 2, failed: 3 } as const
+
+/**
+ * The load state of every face a theme renders, by authored family. A face
+ * that failed (a 404, a bad file) reports `failed`; local fallback faces are
+ * not listed. Reads `document.fonts`, so call it after the stylesheet exists.
+ *
+ * ```ts
+ * fontStatus(theme) // → [{ family: `Inter`, weight: `400`, style: `normal`, status: `failed` }, …]
+ * ```
+ */
+export function fontStatus(theme: {
+  renderedFamilies(role?: `body` | `heading` | `code`): readonly {
+    family: string
+    rendered: readonly string[]
+  }[]
+}): FontFaceStatus[] {
+  const authored = new Map<string, string>()
+  for (const role of [`body`, `heading`, `code`] as const)
+    for (const { family, rendered } of theme.renderedFamilies(role))
+      for (const name of rendered) authored.set(name, family)
+  const out = new Map<string, FontFaceStatus>()
+  for (const face of document.fonts) {
+    const family = authored.get(face.family.replace(/^["']|["']$/g, ``))
+    if (!family) continue
+    const status = face.status === `error` ? `failed` : face.status
+    const key = `${family}\u0000${face.weight}\u0000${face.style}`
+    const previous = out.get(key)
+    if (!previous || rank[status] > rank[previous.status])
+      out.set(key, { family, weight: face.weight, style: face.style, status })
+  }
+  return [...out.values()]
+}
+
 export { normalizeControlInputs, observeControlInputs } from "./native-inputs"

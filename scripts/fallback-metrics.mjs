@@ -1,11 +1,11 @@
 // Writes src/typography/fallback-metrics.ts: metrics of the local fonts that
 // fallback faces may name, measured from the font files.
 //
-//   node scripts/fallback-metrics.mjs <directory with the Linux fonts>
+//   node scripts/fallback-metrics.mjs
 //
-// macOS fonts are read from /System/Library/Fonts. The Linux directory holds
-// Liberation and DejaVu TTFs (copied from an Ubuntu host's /usr/share/fonts).
-// Only metrics are written; no font data.
+// The exact member of each fallback face is a core font that macOS and
+// Windows both ship (Arial, Times New Roman, Georgia, Courier New), read from
+// /System/Library/Fonts. Only metrics are written; no font data.
 //
 // Each OS group records the x-height its browsers use for `ex`: macOS Chrome
 // measures the outline of `x`; Linux Chrome reads OS/2 sxHeight (measured
@@ -23,38 +23,18 @@ import { fileURLToPath } from "node:url"
 const root = fileURLToPath(new URL(`../`, import.meta.url))
 const req = createRequire(path.join(root, `package.json`))
 const fontkit = createRequire(req.resolve(`@capsizecss/unpack`))(`fontkit`)
-const linux = process.argv[2]
-if (!linux) throw Error(`usage: node scripts/fallback-metrics.mjs <linux font directory>`)
 const S = `/System/Library/Fonts/Supplemental`
 const F = `/System/Library/Fonts`
 // [group, class, weight, file, collection member]
 const faces = [
-  [`linux`, `sans-serif`, 400, `${linux}/LiberationSans-Regular.ttf`],
-  [`linux`, `sans-serif`, 700, `${linux}/LiberationSans-Bold.ttf`],
-  [`linux`, `sans-serif`, 400, `${linux}/LiberationSansNarrow-Regular.ttf`],
-  [`linux`, `sans-serif`, 700, `${linux}/LiberationSansNarrow-Bold.ttf`],
-  [`linux`, `serif`, 400, `${linux}/LiberationSerif-Regular.ttf`],
-  [`linux`, `serif`, 700, `${linux}/LiberationSerif-Bold.ttf`],
-  [`linux`, `monospace`, 400, `${linux}/LiberationMono-Regular.ttf`],
-  [`linux`, `monospace`, 700, `${linux}/LiberationMono-Bold.ttf`],
   [`apple-microsoft`, `sans-serif`, 400, `${S}/Arial.ttf`],
   [`apple-microsoft`, `sans-serif`, 700, `${S}/Arial Bold.ttf`],
-  [`apple-microsoft`, `sans-serif`, 400, `${S}/Arial Narrow.ttf`],
-  [`apple-microsoft`, `sans-serif`, 700, `${S}/Arial Narrow Bold.ttf`],
-  [`apple-microsoft`, `sans-serif`, 400, `${S}/Verdana.ttf`],
-  [`apple-microsoft`, `sans-serif`, 700, `${S}/Verdana Bold.ttf`],
-  [`apple-microsoft`, `sans-serif`, 400, `${S}/Tahoma.ttf`],
-  [`apple-microsoft`, `sans-serif`, 700, `${S}/Tahoma Bold.ttf`],
-  [`apple-microsoft`, `sans-serif`, 400, `${S}/Trebuchet MS.ttf`],
-  [`apple-microsoft`, `sans-serif`, 700, `${S}/Trebuchet MS Bold.ttf`],
   [`apple-microsoft`, `serif`, 400, `${S}/Georgia.ttf`],
   [`apple-microsoft`, `serif`, 700, `${S}/Georgia Bold.ttf`],
   [`apple-microsoft`, `serif`, 400, `${S}/Times New Roman.ttf`],
   [`apple-microsoft`, `serif`, 700, `${S}/Times New Roman Bold.ttf`],
   [`apple-microsoft`, `monospace`, 400, `${S}/Courier New.ttf`],
   [`apple-microsoft`, `monospace`, 700, `${S}/Courier New Bold.ttf`],
-  [`apple-microsoft`, `monospace`, 400, `${F}/Menlo.ttc`, `Menlo-Regular`],
-  [`apple-microsoft`, `monospace`, 700, `${F}/Menlo.ttc`, `Menlo-Bold`],
 ]
 const ascii = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join(``)
 const rows = faces.map(([group, generic, weight, file, member]) => {
@@ -64,6 +44,7 @@ const rows = faces.map(([group, generic, weight, file, member]) => {
   return {
     group,
     generic,
+    family: font.familyName,
     weight,
     local: [...new Set([font.fullName, font.postscriptName])],
     unitsPerEm: font.unitsPerEm,

@@ -314,6 +314,16 @@ generic class (sans, serif, mono); the metric is optimized within it.
   `size-adjust` 0.05 points lower; Instrument Serif never below 2/64 px). The
   vertical-optimum law allows one layout unit per box at or above the
   measured one; comparisons between candidates treat one layout unit as equal.
+- Linux Chrome hints DejaVu's x-height to whole pixels (16px DejaVu Sans is
+  9px from 95% to 100% `size-adjust`, 10px from 105%); Liberation scales
+  linearly. A first design emitted one fallback family per OS group; on every
+  OS the other group's faces failed, and `document.fonts.load()` of the
+  theme's stack rejected (the demo never became ready). Decision by Kyle
+  Mathews, 2026-12-02: one face per family whose `local()` sources are a
+  well-tested stack (Fontaine's category defaults), exact for its first
+  source. New laws: a failed face (404) keeps geometry, is requested once and
+  is reported by `fontStatus`; cold and warm loads end in the same geometry;
+  a theme's stack always loads.
 - Cap-pinned study (font files only, 190-character paragraph): the best of 7
   local fonts per face gave a median 6.2% per-glyph error, Arial alone 10.2%;
   condensed and monospace families need narrow and mono candidates. A pure

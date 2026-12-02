@@ -16,7 +16,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { createRequire } from "node:module"
-import type { Browser, Route } from "playwright"
+import type { Browser, Page, Route } from "playwright"
 import {
   launchReceivingBrowser,
   receivingBrowserChoice,
@@ -146,7 +146,15 @@ const snapshotProgram = () => {
 export async function receiveLoading(
   h: { family: string; order: readonly number[]; width?: number },
   css: string,
-  observe: (checkpoint: string, value: unknown) => void
+  observe: (checkpoint: string, value: unknown) => void,
+  mode: {
+    /** Weights whose bytes are answered with 404 instead of released. */
+    fail?: readonly number[]
+    /** Serve every face at once: the faces are there before first layout. */
+    warm?: boolean
+    /** Runs in the page after the last state; its result is observed as `probe`. */
+    probe?: (page: Page) => Promise<unknown>
+  } = {}
 ) {
   const files = faceFiles(h.family)
   for (const w of h.order)
@@ -165,7 +173,8 @@ export async function receiveLoading(
     const waits = new Map<string, Promise<void>>()
     for (const url of files.values())
       waits.set(url, new Promise((r) => requested.set(url, r)))
-    const heldUrls = new Set(h.order.map((w) => files.get(w)!))
+    const heldUrls = new Set(mode.warm ? [] : h.order.map((w) => files.get(w)!))
+    const requests = new Map<string, number>()
     await p.route(`${origin}/**`, async (route) => {
       const url = new URL(route.request().url())
       if (url.pathname === `/fixture.html`)
@@ -174,6 +183,9 @@ export async function receiveLoading(
           body: page(css, h.width ?? 360),
         })
       const rel = decodeURIComponent(url.pathname.replace(/^\/demo\//, ``))
+      requests.set(rel, (requests.get(rel) ?? 0) + 1)
+      if (heldUrls.has(rel) && held.has(rel))
+        return route.fulfill({ status: 404, body: `` })
       if (heldUrls.has(rel)) {
         held.set(rel, route)
         requested.get(rel)?.()
@@ -196,6 +208,22 @@ export async function receiveLoading(
             requestAnimationFrame(() => requestAnimationFrame(() => r()))
           )
       )
+    if (mode.warm) {
+      await p.evaluate(() => document.fonts.ready)
+      await p.evaluate(
+        () =>
+          new Promise<void>((r) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => r()))
+          )
+      )
+      const snapshot = (await p.evaluate(snapshotProgram)) as Snapshot
+      observe(`loading`, {
+        state: `warm`,
+        snapshot,
+      } satisfies LoadingObservation)
+      if (mode.probe) observe(`probe`, await mode.probe(p))
+      return
+    }
     // Every held face must have been requested: the page is laid out with
     // the fallback and is waiting for exactly these bytes.
     await Promise.race([
@@ -238,6 +266,33 @@ export async function receiveLoading(
     await snap(`fallback`)
     for (const weight of h.order) {
       const url = files.get(weight)!
+      if (mode.fail?.includes(weight)) {
+        await held.get(url)!.fulfill({ status: 404, body: `` })
+        const failed = await p.evaluate(
+          async ([family, w]) => {
+            for (let i = 0; i < 1000; i++) {
+              const faces = [...document.fonts].filter(
+                (f) =>
+                  f.weight === String(w) &&
+                  f.status === `error` &&
+                  (f.family.replace(/^["']|["']$/g, ``) === family ||
+                    /^Type(Asset|Block)Family-/.test(
+                      f.family.replace(/^["']|["']$/g, ``)
+                    ))
+              )
+              if (faces.length) return true
+              await new Promise((r) => setTimeout(r, 10))
+            }
+            return false
+          },
+          [h.family, weight] as const
+        )
+        if (!failed)
+          throw Error(`setup: failed ${weight} face did not report error`)
+        await settle()
+        await snap(`${weight}:failed`)
+        continue
+      }
       await held.get(url)!.fulfill({ path: path.join(demo, url) })
       // document.fonts.ready would wait for faces still held; wait for the
       // released weight's own faces instead.
@@ -267,6 +322,13 @@ export async function receiveLoading(
       await settle()
       await snap(String(weight))
     }
+    if (mode.probe) observe(`probe`, await mode.probe(p))
+    observe(
+      `requests`,
+      Object.fromEntries(
+        [...files].map(([w, url]) => [w, requests.get(url) ?? 0])
+      )
+    )
     await cdp?.detach().catch(() => undefined)
   } finally {
     await context.close()

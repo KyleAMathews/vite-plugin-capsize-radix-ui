@@ -19,6 +19,8 @@
  * categories and a fixed platform-font table, the comparison fallbacks from
  * Capsize's createFontStack, and every cost from the browser's own boxes.
  */
+import fs from "node:fs"
+import { buildSync } from "esbuild"
 import { createFontStack } from "@capsizecss/core"
 import { entireMetricsCollection } from "@capsizecss/metrics/entireMetricsCollection"
 import { afterAll } from "vitest"
@@ -68,8 +70,8 @@ const enumerated = quick ? histories.slice(0, 4) : histories
 const label = (h: History) => `${h.family}/${h.order.join(`-`)}`
 
 /** The library's theme CSS for one family (body and headings), Radix adapter, prepared sources. */
-function themeCss(family: string) {
-  const options = {
+function themeOptions(family: string) {
+  return {
     baseFontSize: `16px`,
     baseLineHeight: 1.5,
     headerLineHeight: 1.2,
@@ -82,8 +84,10 @@ function themeCss(family: string) {
     paragraphSeparation: { mode: `gap` as const },
     profile: {},
   }
+}
+function themeCss(family: string) {
   const plan = {
-    options,
+    options: themeOptions(family),
     history: {
       adapter: `radix`,
       className: `typography`,
@@ -97,6 +101,26 @@ function themeCss(family: string) {
     codeAnchors
   ).css
 }
+const preparedSources = JSON.parse(
+  fs.readFileSync(`prototype/dist/demo/prepared-font-sources.json`, `utf8`)
+) as { cssSources: unknown[] }
+/** The same theme as an object, for its runtime API. */
+const themeObject = (family: string) =>
+  new current.Typography(themeOptions(family) as never, {
+    fonts: structuredClone(codeAnchors),
+    preparedSources: structuredClone(preparedSources.cssSources) as never,
+  })
+/** The library's browser module, for pages. */
+let browserModule: string | undefined
+const browserBundle = () =>
+  (browserModule ??= buildSync({
+    entryPoints: [`src/typography/browser.ts`],
+    bundle: true,
+    format: `iife`,
+    globalName: `__typographyBrowser`,
+    platform: `browser`,
+    write: false,
+  }).outputFiles[0].text)
 
 const states = (trace: readonly Observation[], name = `loading`) =>
   trace
@@ -104,13 +128,11 @@ const states = (trace: readonly Observation[], name = `loading`) =>
     .map((o) => o.value as LoadingObservation)
 /** Each release step: fallback → first weight → … */
 const steps = (obs: LoadingObservation[]) =>
-  obs
-    .slice(1)
-    .map((o, i) => ({
-      from: obs[i],
-      to: o,
-      cost: cost(obs[i].snapshot, o.snapshot),
-    }))
+  obs.slice(1).map((o, i) => ({
+    from: obs[i],
+    to: o,
+    cost: cost(obs[i].snapshot, o.snapshot),
+  }))
 /** Whole-load cost: first paint to every face loaded. */
 const total = (obs: LoadingObservation[]): Cost | undefined =>
   obs.length > 1 ? cost(obs[0].snapshot, obs.at(-1)!.snapshot) : undefined
@@ -323,7 +345,11 @@ oracleProperty({
       [`unadjusted`, unadjusted(css)],
       [`capsize`, capsizeVariant(css, h.family)],
     ] as const)
-      await receiveLoading(h, variant, (_c, v) => observe(`variant:${name}`, v))
+      await receiveLoading(
+        h,
+        variant,
+        (c, v) => c === `loading` && observe(`variant:${name}`, v)
+      )
   },
   check: (h, trace) => {
     const ours = total(states(trace))
@@ -419,8 +445,12 @@ oracleProperty({
         for (const delta of [-0.5, 0.5]) {
           const variant = nudge(css, rule, descriptor, delta)
           if (!variant) continue
-          await receiveLoading(h, variant, (_c, v) =>
-            observe(`neighbor:${r}:${descriptor}:${delta}`, v)
+          await receiveLoading(
+            h,
+            variant,
+            (c, v) =>
+              c === `loading` &&
+              observe(`neighbor:${r}:${descriptor}:${delta}`, v)
           )
         }
   },
@@ -466,4 +496,261 @@ oracleProperty({
     },
   ],
   timeout: 900000,
+})
+
+// 5. Selected-font failure: the page keeps its geometry, the face is
+// requested once, and the theme's status names it.
+const failing = enumerated.filter((h) => h.order.includes(400))
+oracleProperty({
+  id: `font-loading-failure`,
+  owns: [
+    `src/typography/browser.ts#fontStatus`,
+    `src/typography/typography.ts#Typography`,
+  ],
+  law: {
+    statement: `For every demo family whose 400 face answers 404 after first paint, the page keeps its geometry (every block and control within one layout unit per box at or above it, through the failure and the 700 face's arrival), the failed face is requested once, and fontStatus reports that face failed and every loaded one loaded, by authored family.`,
+    authority,
+    limits: `${limits} One failed weight (400); an HTTP 404, not a network error or a corrupt file.`,
+  },
+  histories: { enumerated: failing, states: [`failed`] },
+  reached: () => [`failed`],
+  model: (h) => ({ family: h.family, weights: h.order }),
+  driver: (h, observe) => {
+    const theme = themeObject(h.family)
+    const families = ([`body`, `heading`, `code`] as const).map((role) =>
+      theme.renderedFamilies(role)
+    )
+    return receiveLoading(h, themeCss(h.family), observe, {
+      fail: [400],
+      probe: async (page) => {
+        await page.addScriptTag({ content: browserBundle() })
+        return page.evaluate(
+          (byRole) =>
+            (
+              window as unknown as {
+                __typographyBrowser: { fontStatus: (t: unknown) => unknown }
+              }
+            ).__typographyBrowser.fontStatus({
+              renderedFamilies: (role = `body`) =>
+                byRole[[`body`, `heading`, `code`].indexOf(role)],
+            }),
+          families
+        )
+      },
+    })
+  },
+  check: (h, trace, m) => {
+    const obs = states(trace)
+    for (const s of steps(obs)) {
+      const v = verticalExcess(s.from.snapshot, s.to.snapshot)
+      if (v.excess > 1e-6)
+        return violation(
+          s.to.state,
+          `${label(h)}: ${v.id} moved ${v.move.toFixed(3)}px from ${s.from.state} to ${s.to.state} with the 400 face failed`,
+          `font failure`
+        )
+    }
+    const requests = trace.find((o) => o.checkpoint === `requests`)?.value as
+      | Record<string, number>
+      | undefined
+    if (requests?.[400] !== 1)
+      return violation(
+        `requests`,
+        `${label(h)}: the failed face was requested ${requests?.[400]} times`,
+        `font failure`,
+        { actual: requests?.[400], expected: 1 }
+      )
+    const status = trace.find((o) => o.checkpoint === `probe`)?.value as
+      | { family: string; weight: string; status: string }[]
+      | undefined
+    for (const w of m.weights) {
+      const face = status?.find(
+        (f) => f.family === m.family && f.weight === String(w)
+      )
+      const want = w === 400 ? `failed` : `loaded`
+      if (face?.status !== want)
+        return violation(
+          `probe`,
+          `${label(h)}: fontStatus reports ${m.family} ${w} as ${face?.status ?? `absent`}, not ${want}`,
+          `font failure`,
+          { actual: status, expected: want }
+        )
+    }
+    return pass
+  },
+  calibrations: [
+    {
+      name: `status hides the failure`,
+      law: `font failure`,
+      history: { enumerated: 0 },
+      corrupt: (trace) =>
+        trace.map((t) =>
+          t.checkpoint === `probe`
+            ? {
+                ...t,
+                value: (t.value as { status: string }[]).map((f) => ({
+                  ...f,
+                  status: `loaded`,
+                })),
+              }
+            : t
+        ),
+    },
+    {
+      name: `failed face requested again`,
+      law: `font failure`,
+      history: { enumerated: 0 },
+      corrupt: (trace) =>
+        trace.map((t) =>
+          t.checkpoint === `requests`
+            ? { ...t, value: { ...(t.value as object), 400: 2 } }
+            : t
+        ),
+    },
+  ],
+  timeout: 300000,
+})
+
+// 6. Cold and warm: the final geometry is the same whether the faces arrive
+// after first paint or are there before it.
+oracleProperty({
+  id: `font-loading-cold-warm`,
+  owns: [`src/typography/typography.ts#Typography`],
+  law: {
+    statement: `For every demo family with font-display: swap, the geometry once every face has loaded is the same whether the faces arrived after first paint (cold) or were available before first layout (warm): every block and control within one layout unit per box at or above it, and every word's width within one layout unit.`,
+    authority,
+    limits: `${limits} Warm means the faces are served before first layout; the HTTP cache itself is not exercised (requests are intercepted).`,
+  },
+  histories: { enumerated, states: [`warm`] },
+  reached: () => [`warm`],
+  model: (h) => ({ family: h.family }),
+  driver: async (h, observe) => {
+    const css = themeCss(h.family)
+    await receiveLoading(h, css, observe)
+    await receiveLoading(
+      h,
+      css,
+      (c, v) => c === `loading` && observe(`warm`, v),
+      { warm: true }
+    )
+  },
+  check: (h, trace) => {
+    const cold = states(trace).at(-1)
+    const warm = states(trace, `warm`).at(-1)
+    if (!cold || !warm)
+      return violation(`warm`, `missing states`, `cold and warm`)
+    const v = verticalExcess(cold.snapshot, warm.snapshot)
+    const wrapHeight = Math.abs(
+      cold.snapshot.blocks.find((b) => b.id === `wrap`)!.height -
+        warm.snapshot.blocks.find((b) => b.id === `wrap`)!.height
+    )
+    const word = Math.max(
+      ...cold.snapshot.words.map((a) =>
+        Math.abs(
+          a.width - warm.snapshot.words.find((b) => b.id === a.id)!.width
+        )
+      )
+    )
+    if (
+      v.excess > 1e-6 ||
+      wrapHeight > tolerance.vertical ||
+      word > tolerance.vertical
+    )
+      return violation(
+        `warm`,
+        `${label(h)}: cold and warm differ (${v.id} ${v.move.toFixed(3)}px, wrap height ${wrapHeight.toFixed(3)}px, word ${word.toFixed(3)}px)`,
+        `cold and warm`
+      )
+    return pass
+  },
+  calibrations: [
+    {
+      name: `warm page laid out on the fallback`,
+      law: `cold and warm`,
+      history: { enumerated: 0 },
+      corrupt: (trace) => {
+        const fallback = states(trace)[0]
+        return trace.map((t) =>
+          t.checkpoint === `warm` ? { ...t, value: fallback } : t
+        )
+      },
+    },
+  ],
+  timeout: 300000,
+})
+
+// 7. Loading a theme's stack resolves: fallback faces never make
+// document.fonts.load() reject (a face with no installed source fails).
+oracleProperty({
+  id: `font-loading-stack-loads`,
+  owns: [`src/typography/fallback-faces.ts#fallbackFaces`],
+  law: {
+    statement: `For every demo family, document.fonts.load() of each role's rendered font stack (body, heading and code, at 400 and 700) resolves on a platform where any fallback stack member is installed.`,
+    authority: `${authority} Decision by Kyle Mathews, 2026-12-02: one fallback face per family lists a well-tested stack as its local() sources, so it loads wherever any of them is installed.`,
+    limits: `${limits} The test platforms (macOS, Ubuntu with Liberation fonts).`,
+  },
+  histories: { enumerated, states: [`loaded`] },
+  reached: () => [`loaded`],
+  model: (h) => ({ family: h.family }),
+  driver: (h, observe) => {
+    const theme = themeObject(h.family)
+    const stacks = ([`body`, `heading`, `code`] as const).map((role) =>
+      theme.fontFamily(role)
+    )
+    return receiveLoading(h, themeCss(h.family), observe, {
+      warm: true,
+      probe: (page) =>
+        page.evaluate(async (list) => {
+          const out: Record<string, string> = {}
+          for (const stack of list)
+            for (const weight of [400, 700]) {
+              const font = `${weight} 16px ${stack}`
+              try {
+                await document.fonts.load(font)
+                out[font] = `resolved`
+              } catch (error) {
+                out[font] = `rejected ${(error as Error).name}`
+              }
+            }
+          return out
+        }, stacks),
+    })
+  },
+  check: (h, trace) => {
+    const results = trace.find((o) => o.checkpoint === `probe`)?.value as
+      | Record<string, string>
+      | undefined
+    if (!results) return violation(`probe`, `no load results`, `stack loads`)
+    for (const [font, result] of Object.entries(results))
+      if (result !== `resolved`)
+        return violation(
+          `probe`,
+          `${label(h)}: document.fonts.load("${font}") ${result}`,
+          `stack loads`,
+          { actual: result, expected: `resolved` }
+        )
+    return pass
+  },
+  calibrations: [
+    {
+      name: `one stack rejects`,
+      law: `stack loads`,
+      history: { enumerated: 0 },
+      corrupt: (trace) =>
+        trace.map((t) =>
+          t.checkpoint === `probe`
+            ? {
+                ...t,
+                value: Object.fromEntries(
+                  Object.keys(t.value as object).map((k, i) => [
+                    k,
+                    i === 0 ? `rejected NetworkError` : `resolved`,
+                  ])
+                ),
+              }
+            : t
+        ),
+    },
+  ],
+  timeout: 300000,
 })
