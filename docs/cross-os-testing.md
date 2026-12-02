@@ -104,6 +104,20 @@ Clipping, overflow and vertical checks keep the macOS bounds, and computed
 font-size still pins the authored size. Open: one Chrome version per OS (156 vs
 158); Linux Firefox is unmeasured and keeps the exact-size premise.
 
+The premise follows the engine that renders the measured page
+(`enginePremise`). Oracles that always launch Chromium (native-control size
+and query boundary, responsive code) pass `chromium`; code and font-source
+receiving use `CODE_BROWSER` and `FONT_SOURCE_BROWSER`. Before this, a
+Firefox lane judged their Chrome measurements under the macOS premise.
+
+Linux lanes on Arclets: the repository's Playwright 1.62.1 installs Firefox 153,
+which lacks `text-box`. The macOS lanes use Firefox 157, which Playwright 1.64.0
+ships as build 1555; install it on each host and set
+`FIREFOX_PATH=~/.cache/ms-playwright/firefox-1555/firefox/firefox`. A Firefox
+lane without it measures Firefox 153 and fails every native-trim reference.
+`partial-font-refresh` and `prepared-input-refresh` need Chromium platform-font
+evidence and are left out of Firefox and WebKit lanes.
+
 Further Linux Chrome receiving findings (December 1, stock Chrome 156 on
 Ubuntu x86 against macOS Chrome 158):
 

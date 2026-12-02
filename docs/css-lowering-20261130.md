@@ -251,32 +251,55 @@ documents within the declared nesting depth.
   The file passes 63/63. The mutants `ascent < 0` and a removed guard fail
   2 and 4 tests. The calibration (zero ascent reported ready) is rejected.
 
-## Proposed laws for approval (handoff item 3: font loading)
+## Font loading laws (handoff item 3)
 
-New laws need Kyle's approval before an oracle is written. These are drafts
-for the real four-adapter app (`oracles/prepared-font-app.vitest.config.ts`
-infrastructure). Each would be observed per adapter at DPR 1 in Chromium,
-Firefox and WebKit.
+Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-01: font loading is an
+optimization problem, not a limits problem. The laws check that the library
+reaches the least movement its controls allow, not that movement stays under a
+chosen number. Observed per adapter in the real four-adapter app
+(`oracles/prepared-font-app.vitest.config.ts` infrastructure) at DPR 1 in
+Chromium, Firefox and WebKit.
 
-1. **Delayed weight.** When the 700 heading face arrives after the 400 body
-   face, baseline-to-baseline distances, block gaps, control frame heights and
-   editable input text positions do not change across the load. Inline
-   advances and wrapping may change; they are measured and reported, not
-   bounded.
-2. **Selected-font failure.** When a selected face returns 404, the page
-   keeps authored line heights, block spacing and control frame heights on its
-   fallback. The theme's diagnostics name the failed face. No second font
-   resource is requested for a face whose resource failed.
-3. **Cold and warm cache.** Final geometry after `document.fonts.ready` is
-   identical on a cold cache and a warm one.
-4. **Fallback to loaded.** From first paint with fallback to the loaded face,
-   the vertical position of each block's first baseline moves by at most
-   _N_ px. _N_ is Kyle's call; the handoff says to minimize movement, not to
-   promise zero.
+**Controls.** Per fallback face: `size-adjust`, `ascent-override`,
+`descent-override`, `line-gap-override`, and the choice of fallback font.
 
-The open questions for Kyle are the tolerance _N_, whether law 2's
-diagnostics must be visible in DevTools, and whether wrapping movement needs
-a reported bound.
+**Cost.** Movement from first paint on the fallback to the loaded face:
+
+- Vertical: baselines, block gaps, control frame heights and editable input
+  text positions. The vertical overrides with `text-box` trim can make this
+  zero, so its optimum is known: zero within pixel rounding.
+- Horizontal: the mean per-glyph advance error over a reference text, with the
+  count of rewrapped lines as the tie-breaker. Wrapping is what readers see,
+  but it is a step function, so it is not the primary objective.
+
+**Optimization laws.**
+
+1. **Known optimum.** Vertical movement is zero within rounding.
+2. **No better neighbor.** Nudging any emitted override up or down by a small
+   step never lowers the measured cost. This checks local optimality in the
+   browser without trusting the library's model.
+3. **Beats known approaches.** The cost is no higher than with no adjustment,
+   or with the Capsize / `next/font` / Fontaine method (one metric set per
+   family) for the same pair.
+4. **Per weight.** A bold or italic face that arrives later gets the same three
+   checks against its own fallback, not one metric set shared by the family.
+
+**Correctness laws (hard rules, not optimization).**
+
+5. **Selected-font failure.** When a selected face returns 404, the page keeps
+   authored line heights, block spacing and control frame heights on its
+   fallback. The theme's diagnostics name the failed face. The library never
+   creates a second request for a face whose resource failed (the Font Loading
+   API already does not retry a failed `FontFace`).
+6. **Cold and warm cache.** With `font-display: swap`, final geometry after
+   `document.fonts.ready` is identical on a cold cache and a warm one.
+
+Ecosystem research behind this framing (December 1): Capsize, `next/font`,
+Fontaine and Nuxt fonts generate one metric-matched fallback per family and
+state no success criterion; Fontaine's demo reports CLS 0.24 to 0.054. None
+handles per-weight metrics, failure diagnostics or cache state. CLS (good at
+most 0.1) is a viewport-fraction score, not pixels. Measure swaps with
+`layout-shift` performance entries as a second, independent sensor.
 
 ## Third sizing study (item 4)
 

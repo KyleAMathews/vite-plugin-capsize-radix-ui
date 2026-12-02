@@ -42,7 +42,8 @@
  *
  * Scope: the configured browser with native text-box and portable physical-em sizing, one-line native roles
  * and explicit two-line composition samples, base12..22, ratio1.2..2.5, body.8..1.9, heading.8..1.6, density.5..1.5.
- * Browser rounding tolerance .1px; computed size/leading tolerance .01px.
+ * Browser rounding tolerance .1px (lowercase heights: .1px or .2%, whichever
+ * is larger); computed size/leading tolerance .01px.
  * This is a finite component/sample certificate, not arbitrary Unicode paint,
  * arbitrary CSS overrides, host-specific decoration or equal control heights.
  * Native control weights come from host facts: Radix input400, button500,
@@ -557,7 +558,7 @@ for (const law of laws)
         "updates and readiness": `For every sequence, ready mounted and open portal content reflects the latest settings without accumulating styles; omitted normal uses bundled Inter metrics and explicitly incomplete custom normal stays unverified.`,
       }[law],
       authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: omitted normal uses deterministic bundled Inter metrics without browser measurement; supplied custom snapshots use exact keys and incomplete custom normal stays unverified. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: shared integration laws, native spacing relationships and 16px anchor. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: ordinary physical-em CSS normalization and the provisional blended appearance score.`,
-      limits: `Configured real browser; only archived platform runs established, 39 demo families, explicit samples and supported block/control roles, aligned520px breakpoint, .1px rounding tolerance. Finite measured evidence; arbitrary CSS and equal host control chrome excluded.`,
+      limits: `Configured real browser; only archived platform runs established, 39 demo families, explicit samples and supported block/control roles, aligned520px breakpoint, .1px rounding tolerance (lowercase .1px or .2%, whichever is larger). Finite measured evidence; arbitrary CSS and equal host control chrome excluded.`,
     },
     histories,
     model,
@@ -571,7 +572,12 @@ for (const law of laws)
           return violation(`rendered`, why, law)
         },
         near = (a: number, b: number, eps = 0.1) =>
-          Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= eps
+          Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= eps,
+        // Lowercase heights: 0.1px, or 0.2% of the expected height when that is
+        // larger. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-01:
+        // relative tolerance at large sizes (0.14% at 156px failed 0.1px).
+        nearLower = (a: number, b: number) =>
+          near(a, b, Math.max(0.1, 0.002 * Math.abs(b)))
       if (!o?.ok || o.errors.length)
         return fail(
           `receiving driver failed: ${o?.error ?? o?.errors?.join(`;`)}`
@@ -786,7 +792,7 @@ for (const law of laws)
                   heading ? h.headingFont : h.font,
                   heading ? h.headingWeight : h.bodyWeight
                 ) &&
-                  !near(
+                  !nearLower(
                     a.lowercase ?? NaN,
                     expectedLower(
                       size,
@@ -825,7 +831,7 @@ for (const law of laws)
                   0.01
                 ) ||
                 (!!anchor(font, Number(weight)) &&
-                  !near(
+                  !nearLower(
                     a.lowercase ?? NaN,
                     expectedLower(size, font, Number(weight))
                   )) ||
@@ -861,7 +867,7 @@ for (const law of laws)
                     font,
                     name === `heading` ? h.headingWeight : h.bodyWeight
                   ) &&
-                    !near(
+                    !nearLower(
                       a.lowercase ?? NaN,
                       expectedLower(
                         size,
@@ -886,7 +892,7 @@ for (const law of laws)
                 ) ||
                 actual[role].weight !== String(expectedWeight) ||
                 (anchor(h.font, expectedWeight)
-                  ? !near(
+                  ? !nearLower(
                       actual[role].lowercase ?? NaN,
                       expectedLower(m.base, h.font, expectedWeight)
                     )
@@ -920,7 +926,7 @@ for (const law of laws)
                   ) ||
                   a.weight !== String(expectedWeight) ||
                   (anchor(h.font, expectedWeight)
-                    ? !near(
+                    ? !nearLower(
                         a.lowercase ?? NaN,
                         expectedLower(m.base, h.font, expectedWeight)
                       )
