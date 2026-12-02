@@ -40,6 +40,7 @@
  * quote insets use 1.5 body sizes, tables 1 inline and .75 vertically.
  * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23.
  */
+import { pinnedFirefoxPath } from "./browser-launch"
 import {
   scale as appearanceScale,
   lowercase as appearanceLowercase,
@@ -88,9 +89,7 @@ const host = createBrowserHost(() =>
         }
       : engine === `firefox`
         ? {
-            executablePath:
-              process.env.FIREFOX_PATH ||
-              `/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox`,
+            executablePath: pinnedFirefoxPath(),
           }
         : {}),
   })

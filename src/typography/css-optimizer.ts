@@ -1267,9 +1267,12 @@ function compoundIsRoot(compound: string) {
 
 /**
  * Replace `:scope` with the root. Inside an argument (`:not(:scope .x *)`),
- * `:scope` is the nearest root, which a nested root is not a descendant of;
- * so the compound right after it, when more follow, must not be a nested
- * root (`limit`).
+ * `:scope` is the element's nearest root. When compounds follow the one after
+ * it, those must sit inside that nearest root: under one level of nesting the
+ * argument `:scope C …` becomes two alternatives, `R C:not(L) …:not(R L *)`
+ * for an element outside any nested root and `R L C:not(L) …` for one inside
+ * it, where the nested root is the nearest. `R` alone would also match the
+ * outer root above a nested one.
  */
 function replaceScope(text: string, root: string, limit?: string) {
   let out = ``,
@@ -1277,10 +1280,18 @@ function replaceScope(text: string, root: string, limit?: string) {
   for (;;) {
     const at = findScope(text, i)
     if (at < 0) return out + text.slice(i)
+    const after = at + `:scope`.length
+    const expanded = limit ? argumentScope(text, at, root, limit) : undefined
+    if (expanded) {
+      out += text.slice(i, at) + expanded.text
+      i = expanded.end
+      continue
+    }
     out += text.slice(i, at) + root
-    i = at + `:scope`.length
+    i = after
     if (!limit || depthAt(text, at) === 0) continue
-    // Combinator, then the next compound up to the following boundary.
+    // `:scope` inside an item: at least keep the next compound, when more
+    // follow, from being a nested root.
     let j = i
     while (j < text.length && /[\s>+~]/.test(text[j])) j++
     if (j === i) continue
@@ -1291,6 +1302,52 @@ function replaceScope(text: string, root: string, limit?: string) {
       out += text.slice(i, end) + `:not(${limit})`
       i = end
     }
+  }
+}
+
+/**
+ * The two-alternative form of an argument item that starts with `:scope` and
+ * has compounds after the one following it, with the item's end; otherwise
+ * undefined (top level, `:scope` not first in its item, or `:scope C` alone).
+ */
+function argumentScope(
+  text: string,
+  at: number,
+  root: string,
+  limit: string
+): { text: string; end: number } | undefined {
+  if (depthAt(text, at) === 0) return undefined
+  let b = at - 1
+  while (b >= 0 && /\s/.test(text[b])) b--
+  if (b < 0 || !/[(,]/.test(text[b])) return undefined
+  const after = at + `:scope`.length
+  let j = after
+  while (j < text.length && /[\s>+~]/.test(text[j])) j++
+  if (j === after) return undefined
+  const end = compoundEnd(text, j)
+  let k = end
+  while (k < text.length && /\s/.test(text[k])) k++
+  if (k >= text.length || /[,)]/.test(text[k])) return undefined
+  // The item ends at the next comma or closing parenthesis at its depth.
+  let e = end
+  for (let depth = 0; e < text.length; e++) {
+    const c = text[e]
+    if (c === `\\`) e = escapeEnd(text, e)
+    else if (c === `"` || c === `'`) {
+      for (e++; e < text.length && text[e] !== c; e++) if (text[e] === `\\`) e++
+    } else if (c === `(` || c === `[`) depth++
+    else if (c === `)` || c === `]`) {
+      if (depth === 0) break
+      depth--
+    } else if (c === `,` && depth === 0) break
+  }
+  let itemEnd = e
+  while (itemEnd > end && /\s/.test(text[itemEnd - 1])) itemEnd--
+  const rest =
+    text.slice(after, end) + `:not(${limit})` + text.slice(end, itemEnd)
+  return {
+    text: `${root}${rest}:not(${root} ${limit} *), ${root} ${limit}${rest}`,
+    end: itemEnd,
   }
 }
 

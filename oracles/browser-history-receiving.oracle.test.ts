@@ -19,6 +19,7 @@
  * ownership oracle; font layout, screenshots and the runner signal bridge are
  * separate boundaries.
  */
+import { pinnedFirefoxPath } from "./browser-launch"
 import fc from "fast-check"
 import { afterAll } from "vitest"
 import { chromium, firefox, webkit, type Page } from "playwright"
@@ -43,9 +44,7 @@ const hosts = Object.fromEntries(
             }
           : engine === `firefox`
             ? {
-                executablePath:
-                  process.env.FIREFOX_PATH ||
-                  `/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox`,
+                executablePath: pinnedFirefoxPath(),
               }
             : {}),
       })

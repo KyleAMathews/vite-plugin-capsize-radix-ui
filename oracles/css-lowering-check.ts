@@ -65,7 +65,7 @@ export function check(
         `width ${width}`,
         `${differing.length} computed values differ at ${width}px: ` +
           reading.detail
-            .slice(0, 6)
+            .slice(0, Number(process.env.ORACLE_DETAIL ?? 6))
             .map(
               (d) => `${d.key} ${d.property}: ${d.reference} → ${d.production}`
             )

@@ -1,4 +1,14 @@
+import fs from "node:fs"
 import { chromium, firefox, webkit, type LaunchOptions } from "playwright"
+
+const macFirefox157 = `/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox`
+/**
+ * Firefox for oracles that launch it directly: FIREFOX_PATH, else this Mac's
+ * Firefox 157 build when present, else Playwright's pinned Firefox.
+ */
+export const pinnedFirefoxPath = (): string | undefined =>
+  process.env.FIREFOX_PATH ||
+  (fs.existsSync(macFirefox157) ? macFirefox157 : undefined)
 
 export type ReceivingEngine = `chromium` | `firefox` | `webkit`
 

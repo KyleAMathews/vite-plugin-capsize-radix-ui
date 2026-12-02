@@ -36,6 +36,7 @@
  * font-load transitions, portals outside containers and arbitrary CSS are not
  * claimed by this CSS relationship receiver.
  */
+import { pinnedFirefoxPath } from "./browser-launch"
 import { normalizationEvidenceMatches } from "./normalization-evidence-check"
 import { renderToString } from "react-dom/server"
 import { createRequire } from "node:module"
@@ -106,9 +107,7 @@ beforeAll(async () => {
         }
       : b === `firefox`
         ? {
-            executablePath:
-              process.env.FIREFOX_PATH ||
-              `/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox`,
+            executablePath: pinnedFirefoxPath(),
           }
         : {}),
   })

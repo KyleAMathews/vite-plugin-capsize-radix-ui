@@ -1,4 +1,4 @@
-import { advancePremise, textAdvance } from "./platform-text"
+import { enginePremise, textAdvance } from "./platform-text"
 import type { CDPSession } from "playwright"
 import type { plan } from "./surface-target-model"
 import { generics } from "./surface-target-model"
@@ -84,7 +84,8 @@ export async function selectedFonts(
       postscriptName: font.postscriptName,
       // macOS: the exact advance within 0.05px. Linux Chrome: the floored-size
       // advance with 1/64px per rendered glyph (oracles/platform-text.ts).
-      ...(advancePremise() === `exact-size`
+      // The samples come from CDP, so the measured engine is Chromium.
+      ...(enginePremise(`chromium`) === `exact-size`
         ? {
             predictedAdvance: (target.size * font.advance) / font.unitsPerEm,
             advanceAllowance: 0.05,
@@ -97,7 +98,9 @@ export async function selectedFonts(
               target.size,
               font.advance,
               font.unitsPerEm,
-              fonts.reduce((n, f) => n + f.glyphCount, 0)
+              fonts.reduce((n, f) => n + f.glyphCount, 0),
+              2,
+              enginePremise(`chromium`)
             )
           )),
       observedAdvance: sample.advance,
