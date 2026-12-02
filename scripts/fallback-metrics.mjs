@@ -10,6 +10,11 @@
 // Each OS group records the x-height its browsers use for `ex`: macOS Chrome
 // measures the outline of `x`; Linux Chrome reads OS/2 sxHeight (measured
 // 2026-12-01/02). Windows is unmeasured; its core fonts share the Apple group.
+//
+// A candidate's ex must scale with size-adjust. Linux Chrome hints DejaVu's
+// x-height to whole pixels (16px DejaVu Sans: 9px from 95% to 100%, 10px from
+// 105%), so it cannot match a web face's x-height and is not a candidate;
+// Liberation scales linearly (measured 2026-12-02).
 import fs from "node:fs"
 import path from "node:path"
 import { createRequire } from "node:module"
@@ -28,18 +33,10 @@ const faces = [
   [`linux`, `sans-serif`, 700, `${linux}/LiberationSans-Bold.ttf`],
   [`linux`, `sans-serif`, 400, `${linux}/LiberationSansNarrow-Regular.ttf`],
   [`linux`, `sans-serif`, 700, `${linux}/LiberationSansNarrow-Bold.ttf`],
-  [`linux`, `sans-serif`, 400, `${linux}/DejaVuSans.ttf`],
-  [`linux`, `sans-serif`, 700, `${linux}/DejaVuSans-Bold.ttf`],
-  [`linux`, `sans-serif`, 400, `${linux}/DejaVuSansCondensed.ttf`],
-  [`linux`, `sans-serif`, 700, `${linux}/DejaVuSansCondensed-Bold.ttf`],
   [`linux`, `serif`, 400, `${linux}/LiberationSerif-Regular.ttf`],
   [`linux`, `serif`, 700, `${linux}/LiberationSerif-Bold.ttf`],
-  [`linux`, `serif`, 400, `${linux}/DejaVuSerif.ttf`],
-  [`linux`, `serif`, 700, `${linux}/DejaVuSerif-Bold.ttf`],
   [`linux`, `monospace`, 400, `${linux}/LiberationMono-Regular.ttf`],
   [`linux`, `monospace`, 700, `${linux}/LiberationMono-Bold.ttf`],
-  [`linux`, `monospace`, 400, `${linux}/DejaVuSansMono.ttf`],
-  [`linux`, `monospace`, 700, `${linux}/DejaVuSansMono-Bold.ttf`],
   [`apple-microsoft`, `sans-serif`, 400, `${S}/Arial.ttf`],
   [`apple-microsoft`, `sans-serif`, 700, `${S}/Arial Bold.ttf`],
   [`apple-microsoft`, `sans-serif`, 400, `${S}/Arial Narrow.ttf`],

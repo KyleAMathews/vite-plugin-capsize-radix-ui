@@ -250,6 +250,43 @@ const constructed = [
     build: (h: LoweringHistory) =>
       withTree(h, node(atomOf(`div`, { boundary: 2 }), prose)),
   },
+  // Legacy counterexamples (Linux Firefox and WebKit lanes, December 2): an
+  // argument :scope is the nearest root, and a selector chain starts inside
+  // the nested root. Code and Flex above the nested root must not count.
+  {
+    name: `strong and em inside a nested root inside code`,
+    enters: [`boundary:same`],
+    build: (h: LoweringHistory) =>
+      withTree(
+        h,
+        node(
+          atomOf(`div`, { role: 4 }),
+          node(
+            atomOf(`div`, { boundary: 2 }),
+            node(atomOf(`div`), node(atomOf(`div`, { role: 5 }))),
+            node(atomOf(`div`), node(atomOf(`div`, { role: 6 })))
+          )
+        )
+      ),
+  },
+  {
+    name: `flex heading inside a nested root inside flex`,
+    enters: [`boundary:same`],
+    build: (h: LoweringHistory) =>
+      withTree(
+        h,
+        node(
+          atomOf(`div`, { extras: [`rt-Flex`] }),
+          node(
+            atomOf(`div`, { boundary: 2 }),
+            node(
+              atomOf(`dd`, { extras: [`rt-Flex`] }),
+              node(atomOf(`div`, { role: 2, extras: [`rt-variant-ghost`] }))
+            )
+          )
+        )
+      ),
+  },
   {
     // Element 0 is the root, 1 the frame, 2 its input.
     name: `focused control input`,

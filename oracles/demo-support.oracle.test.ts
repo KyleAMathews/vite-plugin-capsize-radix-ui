@@ -42,20 +42,28 @@
 import fs from "node:fs/promises"
 import { codeAnchors } from "./code-font-inputs"
 import { physical as appearancePhysical } from "./apparent-size-model"
+import { mkdtempSync } from "node:fs"
+import os from "node:os"
 import path from "node:path"
 import http from "node:http"
 import { execFileSync } from "node:child_process"
 import { beforeAll, afterAll } from "vitest"
 import { chromium, type Browser } from "playwright"
 import { oracleProperty, pass, violation } from "@tanstack/oracles"
-const root = path.resolve(`prototype/dist/demo`)
+// A private build: rebuilding prototype/dist/demo in place empties it while
+// other oracles on the same host read it.
+const root = mkdtempSync(path.join(os.tmpdir(), `demo-support-`))
 let server: http.Server, browser: Browser, url: string
 beforeAll(async () => {
-  execFileSync(process.execPath, [`demo/build.cjs`], {
-    cwd: process.cwd(),
-    stdio: `pipe`,
-    timeout: 60000,
-  })
+  execFileSync(
+    process.execPath,
+    [
+      `-e`,
+      `require("./demo/build.cjs").build({ outDir: process.argv[1] }).catch((e) => { console.error(e); process.exit(1) })`,
+      root,
+    ],
+    { cwd: process.cwd(), stdio: `pipe`, timeout: 60000 }
+  )
   const mime: Record<string, string> = {
     ".html": `text/html`,
     ".js": `text/javascript`,
