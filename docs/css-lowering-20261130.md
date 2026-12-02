@@ -338,6 +338,17 @@ load is retried on a fresh browser before anything is observed.
    happens in about 1 of 75 pages, and the context then hangs on close. The
    driver bounds every step, retries the load three times and replaces the
    browser.
+4. **Playwright WebKit: stale block layout with the split stylesheet.** One
+   Linux WebKit lane history (December 2) settled the split page's root
+   2.6px shorter than the single stylesheet's. DOM, every computed value and
+   the loaded faces matched, and rebuilding the root's boxes (`display:
+   none`, then back) gave the correct height. It reproduces every time on
+   the oracle's observation path, but not in real Safari 27 or in any
+   standalone replay: direct or routed loads, delayed fonts, the harness's
+   own script sequence. Before each read in WebKit, the driver rebuilds each
+   fixture root's boxes and restores the focus the fixture set
+   (`relayout` in `oracles/css-lowering-driver.ts`). This removes an engine
+   artifact that no Safari user sees; no law changed.
 
 ## Second oracle: `optimizeStylesheet` over its own grammar
 

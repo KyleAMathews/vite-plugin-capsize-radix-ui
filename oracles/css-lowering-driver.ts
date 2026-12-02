@@ -6,7 +6,10 @@ import fs from "node:fs"
 import path from "node:path"
 import { createRequire } from "node:module"
 import type { Browser, BrowserContext, Page } from "playwright"
-import { launchReceivingBrowser } from "./browser-launch"
+import {
+  launchReceivingBrowser,
+  receivingBrowserChoice,
+} from "./browser-launch"
 import type { ElementPlan, FixturePlan } from "./css-lowering-fixture"
 import type { LoweringModule } from "./css-lowering-baseline"
 import type { MediaStylesheet } from "../src/typography/css-optimizer"
@@ -190,6 +193,12 @@ async function route(page: Page, html: string, sheets: string[] = []) {
     return request.fulfill({ status: 404, body: `` })
   })
 }
+
+/** The fixture page and its page program, for standalone engine repros. */
+export const diagnosticSource = (plan: FixturePlan) => ({
+  html: page(plan),
+  program: pageProgram,
+})
 
 // Runs in the page. Kept as one source string so no bundler rewrites it.
 const pageProgram = `
@@ -384,15 +393,35 @@ interface FixturePage {
  * text is replaced. So nothing is swapped or resized in place: each side and
  * width loads its own page with its stylesheet present from the start.
  */
+/**
+ * Rebuilds each fixture root's boxes (display none, then back) and restores
+ * every inline style and the focus the fixture set with `focus()`.
+ */
+const relayout = () => {
+  const focused = document.activeElement as HTMLElement | null
+  for (const root of document.querySelectorAll<HTMLElement>(
+    `[data-typography-scope]`
+  )) {
+    if (root.parentElement?.closest(`[data-typography-scope]`)) continue
+    const before = root.style.display
+    root.style.display = `none`
+    void root.offsetHeight
+    root.style.display = before
+    void root.offsetHeight
+  }
+  if (focused && focused !== document.body) focused.focus()
+}
+
 /** A fixture page for diagnostics outside the oracle (stylesheet swaps). */
 export async function openDiagnosticPage(
   plan: FixturePlan,
   width: number,
-  css: string
+  css: string | MediaStylesheet[],
+  tokens: readonly string[] = publicTokens
 ) {
   browser ??= launchReceivingBrowser()
   const context = await (await browser).newContext()
-  const page = await openPage(context, plan, width, css)
+  const page = await openPage(context, plan, width, css, tokens)
   return { page, close: () => context.close() }
 }
 
@@ -582,6 +611,15 @@ export async function observeLowering(
       for (const [index, width] of plan.widths.entries()) {
         if (index > 0)
           await Promise.all([reference.resize(width), production.resize(width)])
+        // Playwright WebKit can keep stale block layout on this page sequence:
+        // identical DOM, computed styles and loaded faces, a different root
+        // height until the next layout. Real Safari 27 and every standalone
+        // replay lay out correctly (December 2). Rebuilding each root's boxes
+        // clears it; the fixture's focus is restored the way it was set.
+        if (receivingBrowserChoice().engine === `webkit`)
+          await Promise.all(
+            [reference, production].map((page) => page.raw.evaluate(relayout))
+          )
         const first = await reference.read(`first`)
         const current = await production.read(`current`)
         const repeat = await reference.read(`repeat`)
