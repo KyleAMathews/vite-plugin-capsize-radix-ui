@@ -106,7 +106,9 @@ beforeAll(async () => {
         }
       : b === `firefox`
         ? {
-            executablePath: `/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox`,
+            executablePath:
+              process.env.FIREFOX_PATH ||
+              `/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox`,
           }
         : {}),
   })

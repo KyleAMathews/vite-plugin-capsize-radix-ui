@@ -48,7 +48,7 @@ import {
   label,
 } from "./native-control-size-ownership-histories.mjs"
 import { receive } from "./native-control-size-ownership-driver.mjs"
-import { textAdvance } from "./platform-text"
+import { enginePremise, textAdvance } from "./platform-text"
 const input = JSON.parse(
   fs.readFileSync(
     new URL(
@@ -73,7 +73,15 @@ const physical = (R, f) =>
       8)
 // Expected Agypqj advance and allowance under this platform's premise.
 const advance = (em, f) =>
-  textAdvance(em, f.advances.Agypqj, f.unitsPerEm, `Agypqj`.length, 5)
+  textAdvance(
+    em,
+    f.advances.Agypqj,
+    f.unitsPerEm,
+    `Agypqj`.length,
+    5,
+    // The receiver always launches Chromium.
+    enginePremise(`chromium`)
+  )
 const face = (family, weight, style = `normal`) =>
   input.anchors.find(
     (f) => f.family === family && f.weight === weight && f.style === style

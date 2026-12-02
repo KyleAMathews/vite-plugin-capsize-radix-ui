@@ -65,7 +65,7 @@ import {
   violation,
   type Observation,
 } from "@tanstack/oracles"
-import { paintedHeightTolerance } from "./platform-text"
+import { enginePremise, paintedHeightTolerance } from "./platform-text"
 import { Typography, type TypographyOptions } from "../src/typography"
 import { createMuiThemeOptions } from "../src/typography/mui"
 import { codeAnchors, codeFontIds, anchor } from "./code-font-inputs"
@@ -917,7 +917,14 @@ oracleProperty({
           r.paint.source <= 0 ||
           !Number.isFinite(r.paint.target) ||
           r.paint.target <= 0 ||
-          Math.abs(r.paint.code - r.paint.target) > paintedHeightTolerance())
+          Math.abs(r.paint.code - r.paint.target) >
+            paintedHeightTolerance(
+              enginePremise(
+                process.env.CODE_BROWSER ??
+                  process.env.ORACLE_BROWSER ??
+                  `chromium`
+              )
+            ))
       )
         return fail(`painted lowercase differs: ` + JSON.stringify(r.paint))
     }

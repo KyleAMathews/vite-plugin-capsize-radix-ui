@@ -54,7 +54,7 @@ import {
   violation,
   type Observation,
 } from "@tanstack/oracles"
-import { canvasInkIsOutline } from "./platform-text"
+import { canvasInkIsOutline, enginePremise } from "./platform-text"
 import { compileFontSource } from "../src/typography/font-source-build"
 import { createTextStyle } from "../src/typography/text-style"
 import { createReferenceLayout } from "../src/typography/reference-layout"
@@ -534,7 +534,8 @@ oracleProperty({
         // The cap-unit lowercase is judged on every platform; canvas ink only
         // where it is outline evidence (oracles/platform-text.ts).
         !near((p.cap * anchor.xHeight) / anchor.capHeight, ideal, 0.03) ||
-        (canvasInkIsOutline() && !near(p.ideal, ideal, 0.03))
+        (canvasInkIsOutline(enginePremise(engine)) &&
+          !near(p.ideal, ideal, 0.03))
       )
         return fail(
           `actual-size/ideal source scale differs: ${JSON.stringify(p)}`

@@ -17,13 +17,20 @@
  */
 export type AdvancePremise = `exact-size` | `linux-freetype-size-floor`
 
+// The premise belongs to the engine that renders the measured page. An oracle
+// that always launches Chromium passes `chromium`, whatever ORACLE_BROWSER says.
+export const enginePremise = (
+  engine: string,
+  platform: string = process.platform
+): AdvancePremise =>
+  platform === `linux` && engine === `chromium`
+    ? `linux-freetype-size-floor`
+    : `exact-size`
+
 export const advancePremise = (
   env: Record<string, string | undefined> = process.env,
   platform: string = process.platform
-): AdvancePremise =>
-  platform === `linux` && (env.ORACLE_BROWSER ?? `chromium`) === `chromium`
-    ? `linux-freetype-size-floor`
-    : `exact-size`
+): AdvancePremise => enginePremise(env.ORACLE_BROWSER ?? `chromium`, platform)
 
 /**
  * Expected advance and allowance of a run of `glyphs` glyphs whose advances sum

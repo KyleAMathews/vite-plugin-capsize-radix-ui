@@ -1,6 +1,6 @@
 import { codeAnchors } from "./code-font-inputs"
 import { physical } from "./apparent-size-model"
-import { textAdvance } from "./platform-text"
+import { enginePremise, textAdvance } from "./platform-text"
 
 export type History = {
   axis: `viewport` | `container`
@@ -131,7 +131,9 @@ export function model(h: History) {
                 code.advances.Agypqj,
                 code.unitsPerEm,
                 `Agypqj`.length,
-                path.tags.length + 2
+                path.tags.length + 2,
+                // responsive-code-receiver always launches Chromium.
+                enginePremise(`chromium`)
               )
             ),
             sourceResource: source.resource,
