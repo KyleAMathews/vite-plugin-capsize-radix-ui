@@ -231,7 +231,7 @@ for (const law of lawNames)
           : law === `automatic code match`
             ? `For every tested inline code run, its selected code face matches92%of source lowercase height once, including inherited code and nested reductions, at every resize/update checkpoint.`
             : `For every tested outer native body/heading role, actual line height equals the authored reference distance at every resize/update checkpoint.`,
-      authority: `docs/component-integrations.md; docs/apparent-size-law.md; Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-22/23: shared role fidelity, exact source normalization,92%automatic inline code and explicit reference leading.`,
+      authority: `docs/component-integrations.md; docs/apparent-size-law.md; Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-22/23: shared role fidelity, exact source normalization,92%automatic inline code and explicit reference leading. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-03 (final): literal font sizes the library writes are snapped to Firefox's storage grid; Firefox models store each computed size, Chrome and WebKit models stay exact.`,
       limits: `Bounded exhaustive64histories: SSR/CSR, viewport/named-container, two source-family orders, two code families,16/18.5px and0/3sub reductions;88native inheritance/Code-Em targets,14checkpoints. Neutral authored shaping. Exact actual resource evidence requires Chromium CDP; non-CDP selection remains unverified. Raw CSS size, loading/fallback and native-input paint are separate.`,
     },
     histories: { enumerated: nativeInheritanceHistories, states },

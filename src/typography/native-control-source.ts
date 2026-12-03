@@ -1,3 +1,4 @@
+import { snappedPx } from "./font-size-grid"
 import type { Typography, Stylesheet } from "./typography"
 import { codeSourceStyle } from "./code-styles"
 import { createTextStyle } from "./text-style"
@@ -226,7 +227,7 @@ function bindNativeQueryCaptures(
       `calc(var(--type-native-control-code-request) * var(--type-source-code-${name}-ratio))`
     bound = true
   }
-  if (bound) result[`--type-native-control-code-request`] = `${size}px`
+  if (bound) result[`--type-native-control-code-request`] = snappedPx(size)
   return result
 }
 
@@ -316,8 +317,8 @@ function plainNativeReferenceQueries(
   for (const [index, token] of theme.tokens.entries()) {
     const size = `.${prefix}rt-r-size-${index + 1}`
     rules[selector(size)] = {
-      "--type-reference-size": `${token.fontSize}px`,
-      "--type-native-control-code-request": `${token.fontSize}px`,
+      "--type-reference-size": snappedPx(token.fontSize),
+      "--type-native-control-code-request": snappedPx(token.fontSize),
     }
     for (const isHeading of [false, true]) {
       const leading = isHeading

@@ -80,14 +80,31 @@ import {
 } from "@tanstack/oracles"
 import { fontIds } from "./font-fixtures"
 import { spacingModel, controlWeightModel } from "./integration-model"
+import { literalSize, computedSize } from "./font-size-grid-model"
+import { receivingBrowserChoice } from "./browser-launch"
 import {
   renderIntegration,
   closeIntegrationBrowser,
 } from "./integration-browser-driver"
 import type { IntegrationPlan } from "./integration-fixture"
+// A text run is the snapped reference times its face's scale, a calc product:
+// the raw physical size in Chromium, stored in Firefox. Inter Regular is the
+// 16px normalization anchor, scale 1.
+const engine = receivingBrowserChoice().engine
 const expectedPhysical = (size: number, family: string, weight: number) => {
   const face = anchor(family, weight)
-  return face ? appearancePhysical(size, face) : size
+  const scale =
+    !face
+      ? 1
+      : family === `inter` && weight === 400
+        ? 1
+        : appearancePhysical(1, face)
+  return computedSize(literalSize(size) * scale, engine)
+}
+// Inline code is a snapped literal of its own physical size.
+const expectedCodePhysical = (size: number, family: string, weight: number) => {
+  const face = anchor(family, weight)
+  return literalSize(face ? appearancePhysical(size, face) : size)
 }
 const expectedLower = (size: number, family: string, weight: number) => {
   const face = anchor(family, weight)
@@ -557,7 +574,7 @@ for (const law of laws)
         context: `For every nested, neighboring, responsive or portalled fixture, the active theme supplies typography and spacing without leakage.`,
         "updates and readiness": `For every sequence, ready mounted and open portal content reflects the latest settings without accumulating styles; omitted normal uses bundled Inter metrics and explicitly incomplete custom normal stays unverified.`,
       }[law],
-      authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: omitted normal uses deterministic bundled Inter metrics without browser measurement; supplied custom snapshots use exact keys and incomplete custom normal stays unverified. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: shared integration laws, native spacing relationships and 16px anchor. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: ordinary physical-em CSS normalization and the provisional blended appearance score.`,
+      authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: omitted normal uses deterministic bundled Inter metrics without browser measurement; supplied custom snapshots use exact keys and incomplete custom normal stays unverified. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: shared integration laws, native spacing relationships and 16px anchor. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: ordinary physical-em CSS normalization and the provisional blended appearance score. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-03 (final): literal font sizes the library writes are snapped to Firefox's storage grid; Firefox models store each computed size, Chrome and WebKit models stay exact.`,
       limits: `Configured real browser; only archived platform runs established, 39 demo families, explicit samples and supported block/control roles, aligned520px breakpoint, .1px rounding tolerance (lowercase .1px or .2%, whichever is larger). Finite measured evidence; arbitrary CSS and equal host control chrome excluded.`,
     },
     histories,
@@ -947,11 +964,13 @@ for (const law of laws)
               // The code-rendering contract keeps a known code face normalized
               // when its source has no exact evidence; that is not x matching.
               const physical = source
-                ? (0.92 *
-                    expectedLower(m.base, h.font, h.bodyWeight) *
-                    code.unitsPerEm) /
-                  code.xHeight
-                : expectedPhysical(0.92 * m.base, h.codeFont, h.bodyWeight)
+                ? literalSize(
+                    (0.92 *
+                      expectedLower(m.base, h.font, h.bodyWeight) *
+                      code.unitsPerEm) /
+                      code.xHeight
+                  )
+                : expectedCodePhysical(0.92 * m.base, h.codeFont, h.bodyWeight)
               const evidence = p.codeEvidence
               if (
                 !evidence ||

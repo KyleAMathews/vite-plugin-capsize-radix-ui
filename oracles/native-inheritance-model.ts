@@ -1,3 +1,6 @@
+import { literalSize, computedSize } from "./font-size-grid-model"
+import { receivingBrowserChoice } from "./browser-launch"
+
 import { codeAnchors } from "./code-font-inputs"
 import {
   nativeInheritanceConfig,
@@ -43,6 +46,20 @@ const physical = (reference: number, input: ReturnType<typeof face>) =>
     input.unitsPerEm) /
   (Math.pow(input.xHeight, 5 / 8) *
     Math.pow(input.appearance!.meanGlyphWidth, 3 / 8))
+
+const engine = receivingBrowserChoice().engine
+
+/**
+ * The inline code under `depth` authored 75% sub levels. The browser reduces
+ * the em of the element the code sits in one 75% step per level, then the code
+ * is that em times its ratio. A code-role target's em is already its code
+ * literal, so its ratio is 1. In Firefox each computed level is stored.
+ */
+function nestedCode(sourceEm: number, ratio: number, depth: number) {
+  let level = sourceEm
+  for (let n = 0; n < depth; n++) level = computedSize(0.75 * level, engine)
+  return computedSize(level * ratio, engine)
+}
 
 export function nativeInheritanceModel(h: NativeInheritanceHistory) {
   return nativeInheritanceFrames.map((frame) => {
@@ -90,12 +107,17 @@ export function nativeInheritanceModel(h: NativeInheritanceHistory) {
       const source = face(family, weight, style)
       const code = face(h.code, weight, style)
       const reference = base * (heading ? ratio : 1)
-      const sourceEm = physical(reference, source)
-      const codeEm =
-        (((sourceEm * source.xHeight) / source.unitsPerEm) *
+      // Text runs are calc products (snapped reference × font scale) whose
+      // computed value is the raw physical size: exact in Chromium, stored in
+      // Firefox. The code role is a snapped literal.
+      const rawSourceEm = physical(reference, source)
+      const sourceEm = computedSize(rawSourceEm, engine)
+      const rawCodeEm =
+        (((rawSourceEm * source.xHeight) / source.unitsPerEm) *
           0.92 *
           code.unitsPerEm) /
         code.xHeight
+      const codeEm = literalSize(rawCodeEm)
       const expected = (
         id: string,
         selectedFace: ReturnType<typeof face>,
@@ -122,7 +144,13 @@ export function nativeInheritanceModel(h: NativeInheritanceHistory) {
         expected(
           target.id + `/continuation`,
           code,
-          codeEm * Math.pow(0.75, h.depth)
+          // Depth 0 is the code role itself: a literal. Nested sub levels are
+          // authored inline 75% steps, each computed (and stored in Firefox).
+          h.depth === 0
+            ? codeEm
+            : target.context === `code`
+              ? nestedCode(codeEm, 1, h.depth)
+              : nestedCode(sourceEm, rawCodeEm / rawSourceEm, h.depth)
         ),
       ]
     })

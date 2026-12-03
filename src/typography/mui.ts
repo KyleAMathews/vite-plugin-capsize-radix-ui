@@ -1,3 +1,4 @@
+import { snapFontSize } from "./font-size-grid"
 import { createMuiRolePruner } from "./mui-role-invariants"
 import { splitStylesheet } from "./css-optimizer"
 import {
@@ -222,7 +223,7 @@ function createMuiScalarThemeOptions(
     spacing: unit as number | ((factor?: number | string) => string),
     typography: {
       fontFamily: root.fontFamily,
-      fontSize: tokens[2].fontSize,
+      fontSize: snapFontSize(tokens[2].fontSize),
       fontWeightRegular: o.bodyWeight,
       fontWeightBold: o.boldWeight,
       h1: role(6, true),

@@ -1,3 +1,4 @@
+import { snappedPx } from "./font-size-grid"
 import { optimizeStylesheet, splitStylesheet } from "./css-optimizer"
 import { scopeStyles } from "./scope-styles"
 import type { Typography } from "./typography"
@@ -81,7 +82,7 @@ function createShadcnScalarThemeOptions(
   }
   for (const [name, ratio] of Object.entries(nativeText)) {
     const size = base * ratio
-    tokens[`--type-utility-size-${name}`] = `${size}px`
+    tokens[`--type-utility-size-${name}`] = snappedPx(size)
     tokens[`--text-${name}--line-height`] =
       `${typography.resolveLineHeight(size, typography.options.baseLineHeight)!}px`
   }
@@ -107,8 +108,8 @@ function createShadcnScalarThemeOptions(
       ...requests.map(
         ({ selector, size }) =>
           `${selector} {\n${declarations({
-            "--type-reference-size": `${size}px`,
-            "--type-utility-code-reference": `${size}px`,
+            "--type-reference-size": snappedPx(size),
+            "--type-utility-code-reference": snappedPx(size),
             "--type-code-source-line-height": `${typography.resolveLineHeight(size, typography.options.baseLineHeight)!}px`,
           })}\n}`
       ),

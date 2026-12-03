@@ -1,3 +1,4 @@
+import { snappedPx, snapFontSize } from "./font-size-grid"
 import type { Typography, Stylesheet } from "./typography"
 
 const variants = [
@@ -64,7 +65,7 @@ export function codeSourceStyle(
   )
   const result: Record<string, string> = {
     ...sourceCodeSubRatios(),
-    "--type-native-control-code-request": `${size}px`,
+    "--type-native-control-code-request": snappedPx(size),
     "--type-code-is-bold": `0`,
     "--type-code-source-line-height":
       leading === null ? `normal` : `${leading}px`,
@@ -82,7 +83,7 @@ export function codeSourceStyle(
     const style = name.includes(`italic`) ? `italic` : `normal`
     const r = theme.codeRole({ fontSize: size, heading, weight, style })
     const physical = r.physicalFontSize ?? r.fontSize ?? size
-    result[`--type-code-${name}-size`] = `${physical}px`
+    result[`--type-code-${name}-size`] = snappedPx(physical)
     const originalRatio = physical / size
     const unit =
       r.status === `ready`
@@ -116,11 +117,11 @@ export function resizedCodeSourceStyle(
   leading?: number
 ): Record<string, string> {
   return {
-    "--type-native-control-code-request": `${size}px`,
+    "--type-native-control-code-request": snappedPx(size),
     ...Object.fromEntries(
       variants.map((name) => [
         `--type-code-${name}-size`,
-        `calc(${size}px * var(--type-source-code-${name}-ratio))`,
+        `calc(${snapFontSize(size)}px * var(--type-source-code-${name}-ratio))`,
       ])
     ),
     ...(leading === undefined
@@ -185,7 +186,7 @@ export function createCodeStyles(theme: Typography, scope: string): Stylesheet {
       "font-family": theme.codeFamily,
       "font-weight": String(theme.options.bodyWeight),
       "font-style": `normal`,
-      "font-size": `${blockRole.physicalFontSize ?? blockSize}px`,
+      "font-size": snappedPx(blockRole.physicalFontSize ?? blockSize),
       "font-size-adjust": `none`,
       "line-height": blockLeading === null ? `normal` : `${blockLeading}px`,
       "overflow-x": `auto`,

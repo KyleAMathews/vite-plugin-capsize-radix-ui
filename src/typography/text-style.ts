@@ -1,3 +1,4 @@
+import { snappedPx } from "./font-size-grid"
 import inter from "@capsizecss/metrics/inter/regular"
 import { physicalFontSize, type FontScaleAnchor } from "./font-normalization"
 
@@ -30,7 +31,7 @@ export function createTextStyle({
   const referenceRatio = inter.capHeight / inter.unitsPerEm
   const cap = fontSize * referenceRatio
   return {
-    "font-size": `${physicalFontSize(fontSize, font)}px`,
+    "font-size": snappedPx(physicalFontSize(fontSize, font)),
     "font-size-adjust": `none`,
     "line-height": `${fontSize * lineHeight}px`,
     "text-box": `trim-both ex alphabetic`,

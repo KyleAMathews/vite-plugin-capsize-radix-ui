@@ -51,6 +51,9 @@ import {
 import { codeAnchors } from "./code-font-inputs"
 import { renderMuiBridge, closeMuiBridge } from "./demo-mui-reference-driver"
 import type { BridgePlan } from "./demo-mui-reference-fixture"
+import { literalSize, computedSize } from "./font-size-grid-model"
+import { receivingBrowserChoice } from "./browser-launch"
+const engine = receivingBrowserChoice().engine
 afterAll(closeMuiBridge)
 const arbitrary = fc.record({
   host: fc.constantFrom(`mui` as const, `base-ui` as const, `shadcn` as const),
@@ -103,24 +106,35 @@ function model(h: BridgePlan) {
           f.style === `normal`
       )!
       const line = reference * (role === `body` ? h.leading : 1.1)
+      // Every literal the library writes is snapped from the raw reference.
+      const shown = literalSize(reference)
       return [
         {
           role,
-          reference,
+          reference: shown,
           family,
           weight,
-          physical: appearancePhysical(reference, face),
+          // A text run is the snapped reference times its face's scale (a calc
+          // product). Inter Regular is the 16px normalization anchor: scale 1.
+          physical: computedSize(
+            literalSize(reference) *
+              (family === `inter` && weight === 400
+                ? 1
+                : appearancePhysical(1, face)),
+            engine
+          ),
           style: `normal`,
           hostLine: line,
         },
         {
           role: `${role}-code`,
-          reference,
+          reference: shown,
           family: `source-code-pro`,
           weight,
-          physical:
+          physical: literalSize(
             (0.92 * appearanceLowercase(reference, face) * code.unitsPerEm) /
-            code.xHeight,
+              code.xHeight
+          ),
           style: `normal`,
           hostLine: line,
         },
@@ -137,15 +151,16 @@ function model(h: BridgePlan) {
           )!
           return {
             role: `${role}-italic-code`,
-            reference,
+            reference: shown,
             family: `source-code-pro`,
             weight,
             style,
-            physical:
+            physical: literalSize(
               (0.92 *
                 appearanceLowercase(reference, source) *
                 codeFace.unitsPerEm) /
-              codeFace.xHeight,
+                codeFace.xHeight
+            ),
             hostLine: line,
           }
         }),
@@ -195,7 +210,7 @@ for (const law of [
           : law === `inline code`
             ? `For every demo size prop, inline code keeps92% of its surrounding reference lowercase height and its hosting role retains authored line height at mount and update.`
             : `For every supported managed demo flow, reference baselines and height follow authored Inter line boxes and one body-size gap, independently of profile and through size-prop updates.`,
-      authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21/23: shared normalized sizing across integrations; raw CSS is physical while library size props own reference sizing and geometry. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21: inline code uses92% lowercase matching and retains surrounding line height.`,
+      authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21/23: shared normalized sizing across integrations; raw CSS is physical while library size props own reference sizing and geometry. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21: inline code uses92% lowercase matching and retains surrounding line height. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-03 (final): literal font sizes the library writes are snapped to Firefox's storage grid; Firefox models store each computed size, Chrome and WebKit models stay exact.`,
       limits: `Chromium; five static400/700families, nine scalar steps,14..20px body sizes and numeric leading. Default and explicit regular/bold roles; raw CSS, responsive props and control/paint geometry are separate.`,
     },
     histories: {

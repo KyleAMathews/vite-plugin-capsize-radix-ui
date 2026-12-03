@@ -1,3 +1,4 @@
+import { snappedPx } from "./font-size-grid"
 import { radixButtonSourceRules } from "./native-control-source"
 import { blockFontFamilies, type BlockFontFamilies } from "./portable-block"
 import {
@@ -385,12 +386,12 @@ export class Typography {
           ? JSON.stringify(binding.family)
           : `initial`
       })(),
-      "--type-reference-size": `${size}px`,
+      "--type-reference-size": snappedPx(size),
       "--type-block-family":
         this[blockFontFamilies]()?.[heading ? `heading` : `body`] ??
         this.fontFamily(heading ? `heading` : `body`),
       "--type-ordinary-family": this.fontFamily(heading ? `heading` : `body`),
-      "font-size": this.fonts.length ? activeFontSize : `${size}px`,
+      "font-size": this.fonts.length ? activeFontSize : snappedPx(size),
     }
   }
 
@@ -797,8 +798,8 @@ export class Typography {
       lineHeight = this.resolveLineHeight(fontSize, this.options.baseLineHeight)
     return {
       ...codeSourceStyle(this, fontSize),
-      "--type-reference-size": `${fontSize}px`,
-      fontSize: `${physicalFontSize(fontSize, selectFontAnchor(this.fonts, this.options.bodyFontFamily[0], this.options.bodyWeight === `normal` ? 400 : this.options.bodyWeight === `bold` ? 700 : this.options.bodyWeight, `normal`))}px`,
+      "--type-reference-size": snappedPx(fontSize),
+      fontSize: snappedPx(physicalFontSize(fontSize, selectFontAnchor(this.fonts, this.options.bodyFontFamily[0], this.options.bodyWeight === `normal` ? 400 : this.options.bodyWeight === `bold` ? 700 : this.options.bodyWeight, `normal`))),
       ...(lineHeight === null ? {} : { lineHeight: `${lineHeight}px` }),
     }
   }
@@ -820,7 +821,7 @@ export class Typography {
     const bodyFontStyle: Record<string, string> = {
       ...codeSourceStyle(this, body.fontSize),
       "font-family": this.fontFamily(),
-      "font-size": `${body.fontSize}px`,
+      "font-size": snappedPx(body.fontSize),
       ...this.fontStyle(),
       "line-height": `${body.bodyLineHeight}px`,
       "font-weight": String(o.bodyWeight),
@@ -835,7 +836,7 @@ export class Typography {
       "--type-profile-bleed": `${o.profile.bleed}px`,
     }
     for (const [i, t] of tokens.entries()) {
-      root[`--type-size-${i + 1}`] = `${t.fontSize}px`
+      root[`--type-size-${i + 1}`] = snappedPx(t.fontSize)
       root[`--type-line-height-${i + 1}`] = `${t.bodyLineHeight}px`
       root[`--type-heading-line-height-${i + 1}`] = `${t.headingLineHeight}px`
     }
@@ -927,7 +928,7 @@ export class Typography {
         "--em-font-size-adjust": `1`,
         "--quote-font-size-adjust": `1`,
         "--strong-font-size-adjust": `1`,
-        "--default-font-size": `${body.fontSize}px`,
+        "--default-font-size": snappedPx(body.fontSize),
         "--default-line-height": `${body.bodyLineHeight}px`,
         "--font-weight-regular": String(o.bodyWeight),
         "--font-weight-bold": String(o.boldWeight),
@@ -949,13 +950,13 @@ export class Typography {
         "--type-after-offset": `calc((1lh - ${inheritedCap}) / 2 - var(--type-profile-below) * ${inheritedCap} - var(--type-profile-bleed))`,
       }
       for (const [i, t] of tokens.entries()) {
-        root[`--font-size-${i + 1}`] ??= `${t.fontSize}px`
+        root[`--font-size-${i + 1}`] ??= snappedPx(t.fontSize)
         root[`--line-height-${i + 1}`] = `${t.bodyLineHeight}px`
         root[`--heading-line-height-${i + 1}`] = `${t.headingLineHeight}px`
         rules[`${scope} :where(.rt-Text.rt-r-size-${i + 1})`] = {
           ...resizedCodeSourceStyle(t.fontSize, t.bodyLineHeight!),
-          "--type-reference-size": `${t.fontSize}px`,
-          "font-size": this.fonts.length ? activeFontSize : `${t.fontSize}px`,
+          "--type-reference-size": snappedPx(t.fontSize),
+          "font-size": this.fonts.length ? activeFontSize : snappedPx(t.fontSize),
           "line-height": `${t.bodyLineHeight}px`,
         }
         rules[`${scope} :where(.rt-Heading.rt-r-size-${i + 1})`] = {

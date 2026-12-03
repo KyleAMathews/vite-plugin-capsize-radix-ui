@@ -1,0 +1,255 @@
+diff --git a/src/typography/code-styles.ts b/src/typography/code-styles.ts
+index 6fb7153..51d3f92 100644
+--- a/src/typography/code-styles.ts
++++ b/src/typography/code-styles.ts
+@@ -1,3 +1,4 @@
++import { snappedPx, snapFontSize } from "./font-size-grid"
+ import type { Typography, Stylesheet } from "./typography"
+ 
+ const variants = [
+@@ -64,7 +65,7 @@ export function codeSourceStyle(
+   )
+   const result: Record<string, string> = {
+     ...sourceCodeSubRatios(),
+-    "--type-native-control-code-request": `${size}px`,
++    "--type-native-control-code-request": snappedPx(size),
+     "--type-code-is-bold": `0`,
+     "--type-code-source-line-height":
+       leading === null ? `normal` : `${leading}px`,
+@@ -82,7 +83,7 @@ export function codeSourceStyle(
+     const style = name.includes(`italic`) ? `italic` : `normal`
+     const r = theme.codeRole({ fontSize: size, heading, weight, style })
+     const physical = r.physicalFontSize ?? r.fontSize ?? size
+-    result[`--type-code-${name}-size`] = `${physical}px`
++    result[`--type-code-${name}-size`] = snappedPx(physical)
+     const originalRatio = physical / size
+     const unit =
+       r.status === `ready`
+@@ -116,11 +117,11 @@ export function resizedCodeSourceStyle(
+   leading?: number
+ ): Record<string, string> {
+   return {
+-    "--type-native-control-code-request": `${size}px`,
++    "--type-native-control-code-request": snappedPx(size),
+     ...Object.fromEntries(
+       variants.map((name) => [
+         `--type-code-${name}-size`,
+-        `calc(${size}px * var(--type-source-code-${name}-ratio))`,
++        `calc(${snapFontSize(size)}px * var(--type-source-code-${name}-ratio))`,
+       ])
+     ),
+     ...(leading === undefined
+@@ -185,7 +186,7 @@ export function createCodeStyles(theme: Typography, scope: string): Stylesheet {
+       "font-family": theme.codeFamily,
+       "font-weight": String(theme.options.bodyWeight),
+       "font-style": `normal`,
+-      "font-size": `${blockRole.physicalFontSize ?? blockSize}px`,
++      "font-size": snappedPx(blockRole.physicalFontSize ?? blockSize),
+       "font-size-adjust": `none`,
+       "line-height": blockLeading === null ? `normal` : `${blockLeading}px`,
+       "overflow-x": `auto`,
+diff --git a/src/typography/font-size-grid.ts b/src/typography/font-size-grid.ts
+new file mode 100644
+index 0000000..de4a980
+--- /dev/null
++++ b/src/typography/font-size-grid.ts
+@@ -0,0 +1,30 @@
++/**
++ * Literal font sizes sit on Firefox's size grid. Firefox stores a computed
++ * font-size with about 10 significant bits, so its step for a size is
++ * 2^(floor(log2 size) - 9) px. Chrome and WebKit keep any value, so a literal
++ * on this grid renders identically in every engine.
++ *
++ * Only literals the library writes are snapped, here at generation time. Sizes
++ * the author writes, and calc() products the browser computes, are not
++ * changed by the library.
++ */
++
++/** Firefox's storage step for `px`: 1/32px for 16–32px, 1/16px for 32–64px, … */
++export function gridStep(px: number): number {
++  return 2 ** (Math.floor(Math.log2(px)) - 9)
++}
++
++/**
++ * The multiple of `gridStep(px)` Firefox stores for `px`: the nearest, a tie
++ * going to the even mantissa. Non-positive or non-finite input is returned unchanged.
++ */
++export function snapFontSize(px: number): number {
++  if (!Number.isFinite(px) || px <= 0) return px
++  const step = gridStep(px)
++  const q = px / step
++  const r = Math.round(q)
++  return (Math.abs(q % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r) * step
++}
++
++/** A literal size, as a declaration value. */
++export const snappedPx = (px: number) => `${snapFontSize(px)}px`
+diff --git a/src/typography/mui.ts b/src/typography/mui.ts
+index 1a8c24c..557b4a6 100644
+--- a/src/typography/mui.ts
++++ b/src/typography/mui.ts
+@@ -1 +1,2 @@
++import { snapFontSize } from "./font-size-grid"
+ import { createMuiRolePruner } from "./mui-role-invariants"
+@@ -222,7 +223,7 @@ function createMuiScalarThemeOptions(
+     spacing: unit as number | ((factor?: number | string) => string),
+     typography: {
+       fontFamily: root.fontFamily,
+-      fontSize: tokens[2].fontSize,
++      fontSize: snapFontSize(tokens[2].fontSize),
+       fontWeightRegular: o.bodyWeight,
+       fontWeightBold: o.boldWeight,
+       h1: role(6, true),
+diff --git a/src/typography/native-control-source.ts b/src/typography/native-control-source.ts
+index 7bcf5d2..d8af948 100644
+--- a/src/typography/native-control-source.ts
++++ b/src/typography/native-control-source.ts
+@@ -1,3 +1,4 @@
++import { snappedPx } from "./font-size-grid"
+ import type { Typography, Stylesheet } from "./typography"
+ import { codeSourceStyle } from "./code-styles"
+ import { createTextStyle } from "./text-style"
+@@ -226,7 +227,7 @@ function bindNativeQueryCaptures(
+       `calc(var(--type-native-control-code-request) * var(--type-source-code-${name}-ratio))`
+     bound = true
+   }
+-  if (bound) result[`--type-native-control-code-request`] = `${size}px`
++  if (bound) result[`--type-native-control-code-request`] = snappedPx(size)
+   return result
+ }
+ 
+@@ -316,8 +317,8 @@ function plainNativeReferenceQueries(
+   for (const [index, token] of theme.tokens.entries()) {
+     const size = `.${prefix}rt-r-size-${index + 1}`
+     rules[selector(size)] = {
+-      "--type-reference-size": `${token.fontSize}px`,
+-      "--type-native-control-code-request": `${token.fontSize}px`,
++      "--type-reference-size": snappedPx(token.fontSize),
++      "--type-native-control-code-request": snappedPx(token.fontSize),
+     }
+     for (const isHeading of [false, true]) {
+       const leading = isHeading
+diff --git a/src/typography/shadcn.ts b/src/typography/shadcn.ts
+index b1f710b..1a7bce9 100644
+--- a/src/typography/shadcn.ts
++++ b/src/typography/shadcn.ts
+@@ -1 +1,2 @@
++import { snappedPx } from "./font-size-grid"
+ import { scopeStyles } from "./scope-styles"
+@@ -81,7 +82,7 @@ function createShadcnScalarThemeOptions(
+   }
+   for (const [name, ratio] of Object.entries(nativeText)) {
+     const size = base * ratio
+-    tokens[`--type-utility-size-${name}`] = `${size}px`
++    tokens[`--type-utility-size-${name}`] = snappedPx(size)
+     tokens[`--text-${name}--line-height`] =
+       `${typography.resolveLineHeight(size, typography.options.baseLineHeight)!}px`
+   }
+@@ -107,8 +108,8 @@ function createShadcnScalarThemeOptions(
+       ...requests.map(
+         ({ selector, size }) =>
+           `${selector} {\n${declarations({
+-            "--type-reference-size": `${size}px`,
+-            "--type-utility-code-reference": `${size}px`,
++            "--type-reference-size": snappedPx(size),
++            "--type-utility-code-reference": snappedPx(size),
+             "--type-code-source-line-height": `${typography.resolveLineHeight(size, typography.options.baseLineHeight)!}px`,
+           })}\n}`
+       ),
+diff --git a/src/typography/text-style.ts b/src/typography/text-style.ts
+index fc087ee..b51b5e3 100644
+--- a/src/typography/text-style.ts
++++ b/src/typography/text-style.ts
+@@ -1,3 +1,4 @@
++import { snappedPx } from "./font-size-grid"
+ import inter from "@capsizecss/metrics/inter/regular"
+ import { physicalFontSize, type FontScaleAnchor } from "./font-normalization"
+ 
+@@ -30,7 +31,7 @@ export function createTextStyle({
+   const referenceRatio = inter.capHeight / inter.unitsPerEm
+   const cap = fontSize * referenceRatio
+   return {
+-    "font-size": `${physicalFontSize(fontSize, font)}px`,
++    "font-size": snappedPx(physicalFontSize(fontSize, font)),
+     "font-size-adjust": `none`,
+     "line-height": `${fontSize * lineHeight}px`,
+     "text-box": `trim-both ex alphabetic`,
+diff --git a/src/typography/typography.ts b/src/typography/typography.ts
+index 5aa7bed..122133d 100644
+--- a/src/typography/typography.ts
++++ b/src/typography/typography.ts
+@@ -1,3 +1,4 @@
++import { snappedPx } from "./font-size-grid"
+ import { radixButtonSourceRules } from "./native-control-source"
+ import { blockFontFamilies, type BlockFontFamilies } from "./portable-block"
+ import {
+@@ -385,12 +386,12 @@ export class Typography {
+           ? JSON.stringify(binding.family)
+           : `initial`
+       })(),
+-      "--type-reference-size": `${size}px`,
++      "--type-reference-size": snappedPx(size),
+       "--type-block-family":
+         this[blockFontFamilies]()?.[heading ? `heading` : `body`] ??
+         this.fontFamily(heading ? `heading` : `body`),
+       "--type-ordinary-family": this.fontFamily(heading ? `heading` : `body`),
+-      "font-size": this.fonts.length ? activeFontSize : `${size}px`,
++      "font-size": this.fonts.length ? activeFontSize : snappedPx(size),
+     }
+   }
+ 
+@@ -797,8 +798,8 @@ export class Typography {
+       lineHeight = this.resolveLineHeight(fontSize, this.options.baseLineHeight)
+     return {
+       ...codeSourceStyle(this, fontSize),
+-      "--type-reference-size": `${fontSize}px`,
+-      fontSize: `${physicalFontSize(fontSize, selectFontAnchor(this.fonts, this.options.bodyFontFamily[0], this.options.bodyWeight === `normal` ? 400 : this.options.bodyWeight === `bold` ? 700 : this.options.bodyWeight, `normal`))}px`,
++      "--type-reference-size": snappedPx(fontSize),
++      fontSize: snappedPx(physicalFontSize(fontSize, selectFontAnchor(this.fonts, this.options.bodyFontFamily[0], this.options.bodyWeight === `normal` ? 400 : this.options.bodyWeight === `bold` ? 700 : this.options.bodyWeight, `normal`))),
+       ...(lineHeight === null ? {} : { lineHeight: `${lineHeight}px` }),
+     }
+   }
+@@ -820,7 +821,7 @@ export class Typography {
+     const bodyFontStyle: Record<string, string> = {
+       ...codeSourceStyle(this, body.fontSize),
+       "font-family": this.fontFamily(),
+-      "font-size": `${body.fontSize}px`,
++      "font-size": snappedPx(body.fontSize),
+       ...this.fontStyle(),
+       "line-height": `${body.bodyLineHeight}px`,
+       "font-weight": String(o.bodyWeight),
+@@ -835,7 +836,7 @@ export class Typography {
+       "--type-profile-bleed": `${o.profile.bleed}px`,
+     }
+     for (const [i, t] of tokens.entries()) {
+-      root[`--type-size-${i + 1}`] = `${t.fontSize}px`
++      root[`--type-size-${i + 1}`] = snappedPx(t.fontSize)
+       root[`--type-line-height-${i + 1}`] = `${t.bodyLineHeight}px`
+       root[`--type-heading-line-height-${i + 1}`] = `${t.headingLineHeight}px`
+     }
+@@ -927,7 +928,7 @@ export class Typography {
+         "--em-font-size-adjust": `1`,
+         "--quote-font-size-adjust": `1`,
+         "--strong-font-size-adjust": `1`,
+-        "--default-font-size": `${body.fontSize}px`,
++        "--default-font-size": snappedPx(body.fontSize),
+         "--default-line-height": `${body.bodyLineHeight}px`,
+         "--font-weight-regular": String(o.bodyWeight),
+         "--font-weight-bold": String(o.boldWeight),
+@@ -949,13 +950,13 @@ export class Typography {
+         "--type-after-offset": `calc((1lh - ${inheritedCap}) / 2 - var(--type-profile-below) * ${inheritedCap} - var(--type-profile-bleed))`,
+       }
+       for (const [i, t] of tokens.entries()) {
+-        root[`--font-size-${i + 1}`] ??= `${t.fontSize}px`
++        root[`--font-size-${i + 1}`] ??= snappedPx(t.fontSize)
+         root[`--line-height-${i + 1}`] = `${t.bodyLineHeight}px`
+         root[`--heading-line-height-${i + 1}`] = `${t.headingLineHeight}px`
+         rules[`${scope} :where(.rt-Text.rt-r-size-${i + 1})`] = {
+           ...resizedCodeSourceStyle(t.fontSize, t.bodyLineHeight!),
+-          "--type-reference-size": `${t.fontSize}px`,
+-          "font-size": this.fonts.length ? activeFontSize : `${t.fontSize}px`,
++          "--type-reference-size": snappedPx(t.fontSize),
++          "font-size": this.fonts.length ? activeFontSize : snappedPx(t.fontSize),
+           "line-height": `${t.bodyLineHeight}px`,
+         }
+         rules[`${scope} :where(.rt-Heading.rt-r-size-${i + 1})`] = {
