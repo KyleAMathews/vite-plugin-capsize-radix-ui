@@ -203,6 +203,9 @@ async function drive(h: Plan, observe: (at: string, value: unknown) => void) {
       copy.head.fill(0, 18, 20)
       copy.hhea.fill(0, 4, 10)
       copy[`OS/2`].fill(0, 68, 78)
+      // sxHeight is a controlled metric: checked against the outline below.
+      if (copy[`OS/2`].length >= 90 && copy[`OS/2`].readUInt16BE(0) >= 2)
+        copy[`OS/2`].fill(0, 86, 88)
       delete copy.name
       delete copy.DSIG
       return hashTables(copy)
@@ -249,6 +252,10 @@ async function drive(h: Plan, observe: (at: string, value: unknown) => void) {
         final[`OS/2`].readUInt16BE(74),
         final[`OS/2`].readUInt16BE(76),
       ],
+      xHeightField:
+        final[`OS/2`].length >= 90 && final[`OS/2`].readUInt16BE(0) >= 2
+          ? final[`OS/2`].readInt16BE(86)
+          : null,
       sourceWindows: [
         original[`OS/2`].readUInt16BE(74),
         original[`OS/2`].readUInt16BE(76),
@@ -359,8 +366,8 @@ oracleProperty({
   id: `static-font-asset-artifact`,
   owns: [`src/typography/static-font-asset.ts`],
   law: {
-    statement: `Every selected static artifact preserves non-metadata SFNT payloads, original legal metadata and input bytes, uses deterministic private names, and expresses common Inter ascent/descent with protective internal leading at its integer UPM.`,
-    authority,
+    statement: `Every selected static artifact renders the same glyphs as its source: outlines, advances, shaping and hints unchanged, original legal metadata and input bytes preserved, with deterministic private names. Only the metrics the library controls change: common Inter ascent/descent with protective internal leading at its integer UPM, and an OS/2 x-height (sxHeight, where the table has one) equal to the top of its own x outline, so every engine reads the same ex.`,
+    authority: `${authority} Decision by Kyle Mathews, 2026-12-03: preparing may modify a font file, as long as it renders the same in the browser apart from the controlled metrics, x-height included; no byte range is prescribed.`,
     limits: `Selected static TrueType resources; signatures removed, encoding/order not prescribed, no paint or hint-execution claim.`,
   },
   histories: {
@@ -480,6 +487,15 @@ oracleProperty({
       [6, Math.max(wa, Math.ceil((2269 * m.upm) / 2048))],
       [7, Math.max(wd, Math.ceil((660 * m.upm) / 2048))],
     ]
+    const measured = o.independentlyMeasured as { xTop: number }
+    if (
+      o.xHeightField !== null &&
+      o.xHeightField !== Math.round(measured.xTop)
+    )
+      return fail(
+        `OS/2 x-height ${o.xHeightField} is not the x outline's top ${Math.round(measured.xTop)}`,
+        `artifact preservation`
+      )
     return o.unitsPerEm === m.upm &&
       fixed.every(([index, value]) => actual[index] === value) &&
       [actual[2], actual[5]].every(
@@ -501,6 +517,16 @@ oracleProperty({
       law: `artifact preservation`,
       history: { enumerated: 1 },
       corrupt: corrupt(`finalTables`, {}),
+    },
+    {
+      name: `x-height field not the outline`,
+      law: `artifact preservation`,
+      history: { enumerated: 1 },
+      corrupt: (trace) =>
+        corrupt(
+          `xHeightField`,
+          ((trace[0]?.value as Observation)?.xHeightField as number) + 37
+        )(trace),
     },
   ],
 })

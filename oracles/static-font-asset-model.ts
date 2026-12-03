@@ -82,6 +82,8 @@ export function outlines(bytes: Uint8Array) {
     unitsPerEm: font.unitsPerEm,
     capHeight: font.capHeight,
     xHeight,
+    /** Top of the `x` outline, font units: the x-height a font's `ex` should report. */
+    xTop: x.maxY,
     width,
     correction,
     postscriptName: font.postscriptName,
