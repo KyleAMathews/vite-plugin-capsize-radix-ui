@@ -33,15 +33,16 @@
 import fs from "node:fs"
 import path from "node:path"
 import { afterAll } from "vitest"
-import type { Browser } from "playwright"
 import { oracleProperty, pass, violation } from "@tanstack/oracles"
 import { Typography } from "../src/typography/typography"
 import { codeAnchors } from "./code-font-inputs"
 import { launchReceivingBrowser } from "./browser-launch"
+import { createBrowserHost } from "./browser-history"
 import { tolerates } from "./css-lowering-driver"
 
-let browser: Promise<Browser> | undefined
-afterAll(async () => (await browser)?.close())
+// A crashed browser is relaunched by the next history (createBrowserHost).
+const host = createBrowserHost(() => launchReceivingBrowser())
+afterAll(() => host.close())
 
 const roles = [
   `rt-Strong`,
@@ -86,8 +87,7 @@ oracleProperty<History, null>({
   reached: (h) => [h.tag],
   model: () => null,
   driver: async (h, observe) => {
-    browser ??= launchReceivingBrowser()
-    const page = await (await browser).newPage()
+    const page = await (await host.get()).newPage()
     try {
       await page.setContent(
         `<style>${css}</style><div class="typography" data-typography-scope><p>Text <code>code <${h.tag} id="reduced" class="${h.role}">x</${h.tag}> <span id="plain" class="${h.role}">x</span></code></p></div>`

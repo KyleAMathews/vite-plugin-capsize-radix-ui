@@ -1,5 +1,14 @@
 import fs from "node:fs"
-import { chromium, firefox, webkit, type LaunchOptions } from "playwright"
+import {
+  chromium,
+  firefox,
+  webkit,
+  type Browser,
+  type BrowserContext,
+  type BrowserContextOptions,
+  type LaunchOptions,
+} from "playwright"
+import { historySignal } from "./browser-test-scope"
 
 const macFirefox157 = `/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox`
 /**
@@ -50,7 +59,51 @@ export function receivingBrowserChoice(
   }
 }
 
-export function launchReceivingBrowser(requested?: string) {
+// A context belongs to the test that opened it. When that test's signal aborts
+// (vitest's timeout), the context closes, so every page wait in it ends. A
+// driver that keeps looping gets an error at its next browser call instead of
+// opening more contexts behind the finished test.
+function tieToTest<T extends BrowserContext>(
+  signal: AbortSignal | undefined,
+  context: T
+): T {
+  if (!signal) return context
+  if (signal.aborted) {
+    void context.close().catch(() => undefined)
+    signal.throwIfAborted()
+  }
+  const close = () => void context.close().catch(() => undefined)
+  signal.addEventListener(`abort`, close, { once: true })
+  context.once(`close`, () => signal.removeEventListener(`abort`, close))
+  return context
+}
+
+/**
+ * Ties the browser's contexts to the running test (see tieToTest). Playwright's
+ * newPage opens its page in a context through this.newContext, so it is tied
+ * too. The same browser object is returned: only its newContext is replaced on
+ * this instance, so the object stays a plain browser for callers and oracles.
+ * A stub without the browser API is returned unchanged.
+ */
+export function scopeToTest<B extends Browser>(browser: B): B {
+  if (typeof browser.newContext !== `function`) return browser
+  const newContext = browser.newContext.bind(browser)
+  Object.defineProperty(browser, `newContext`, {
+    configurable: true,
+    value: async (options?: BrowserContextOptions) => {
+      const signal = historySignal()
+      signal?.throwIfAborted()
+      return tieToTest(signal, await newContext(options))
+    },
+  })
+  return browser
+}
+
+export async function launchReceivingBrowser(
+  requested?: string
+): Promise<Browser> {
   const { engine, options } = receivingBrowserChoice(requested)
-  return { chromium, firefox, webkit }[engine].launch(options)
+  return scopeToTest(
+    await { chromium, firefox, webkit }[engine].launch(options)
+  )
 }

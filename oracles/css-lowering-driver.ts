@@ -5,11 +5,13 @@
 import fs from "node:fs"
 import path from "node:path"
 import { createRequire } from "node:module"
-import type { Browser, BrowserContext, Page } from "playwright"
+import type { BrowserContext, Page } from "playwright"
 import {
   launchReceivingBrowser,
   receivingBrowserChoice,
 } from "./browser-launch"
+import { createBrowserHost } from "./browser-history"
+import { bounded } from "./browser-test-scope"
 import type { ElementPlan, FixturePlan } from "./css-lowering-fixture"
 import type { LoweringModule } from "./css-lowering-baseline"
 import type { MediaStylesheet } from "../src/typography/css-optimizer"
@@ -149,11 +151,11 @@ interface LoweringWindow {
   }
 }
 
-let browser: Promise<Browser> | undefined
+// A crashed or wedged browser is replaced by the next page (createBrowserHost,
+// discardBrowser).
+const host = createBrowserHost(() => launchReceivingBrowser())
 export async function closeLoweringBrowser() {
-  const opened = browser
-  browser = undefined
-  await (await opened)?.close()
+  await host.close()
 }
 
 function page(plan: FixturePlan) {
@@ -341,32 +343,14 @@ const pageProgram = `
 `
 
 /** A page step that does not settle is a setup failure that names the step. */
-function bounded<T>(step: string, work: Promise<T>, ms = 60000): Promise<T> {
-  let timer: ReturnType<typeof setTimeout> | undefined
-  return Promise.race([
-    work,
-    new Promise<never>((_, reject) => {
-      timer = setTimeout(
-        () => reject(Error(`setup: ${step} did not settle in ${ms}ms`)),
-        ms
-      )
-    }),
-  ]).finally(() => clearTimeout(timer))
-}
-
 const differing = (a: Record<string, string>, b: Record<string, string>) =>
   [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(
     (k) => a[k] !== b[k]
   )
 
-/** Discard a browser that stopped answering; the next history relaunches. */
+/** Discard a browser that stopped answering; the next page relaunches. */
 async function discardBrowser() {
-  const wedged = browser
-  browser = undefined
-  if (!wedged) return
-  await bounded(`browser close`, (await wedged)!.close(), 30000).catch(
-    () => undefined
-  )
+  await bounded(`browser close`, host.close(), 30000).catch(() => undefined)
 }
 
 /** One page per side and width: its stylesheet and viewport never change. */
@@ -419,8 +403,7 @@ export async function openDiagnosticPage(
   css: string | MediaStylesheet[],
   tokens: readonly string[] = publicTokens
 ) {
-  browser ??= launchReceivingBrowser()
-  const context = await (await browser).newContext()
+  const context = await (await host.get()).newContext()
   const page = await openPage(context, plan, width, css, tokens)
   return { page, close: () => context.close() }
 }
@@ -597,8 +580,7 @@ export async function observeLowering(
 ) {
   const tokens = observedTokens(css.reference)
   for (let attempt = 1; ; attempt++) {
-    browser ??= launchReceivingBrowser()
-    const context = await (await browser).newContext()
+    const context = await (await host.get()).newContext()
     const observations: [string, unknown][] = []
     try {
       // Both pages load once, in parallel, and resize together. Viewport

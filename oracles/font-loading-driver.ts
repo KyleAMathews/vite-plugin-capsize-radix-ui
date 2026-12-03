@@ -17,11 +17,13 @@
 import fs from "node:fs"
 import path from "node:path"
 import { createRequire } from "node:module"
-import type { Browser, Page, Route } from "playwright"
+import type { Page, Route } from "playwright"
 import {
   launchReceivingBrowser,
   receivingBrowserChoice,
 } from "./browser-launch"
+import { createBrowserHost } from "./browser-history"
+import { bounded } from "./browser-test-scope"
 
 const origin = `http://font-loading.test`
 const demo = path.resolve(`prototype/dist/demo`)
@@ -106,11 +108,14 @@ export interface LoadingObservation {
   snapshot: Snapshot
 }
 
-let browser: Promise<Browser> | undefined
+// A crashed browser is relaunched by the next load (createBrowserHost).
+const host = createBrowserHost(() => launchReceivingBrowser())
 export async function closeLoadingBrowser() {
-  const opened = browser
-  browser = undefined
-  await (await opened)?.close()
+  await host.close()
+}
+/** Open contexts of the loading browser; a finished test leaves none. */
+export async function loadingContextCount() {
+  return (await host.get()).contexts().length
 }
 
 const snapshotProgram = () => {
@@ -166,9 +171,10 @@ export async function receiveLoading(
   const files = faceFiles(h.family)
   for (const w of h.order)
     if (!files.has(w)) throw Error(`setup: ${h.family} has no ${w} face`)
-  browser ??= launchReceivingBrowser()
+  // The context belongs to the running test: its timeout closes it, and no
+  // further load starts (see launchReceivingBrowser).
   const context = await (
-    await browser
+    await host.get()
   ).newContext({
     viewport: { width: 800, height: 900 },
   })
@@ -211,60 +217,65 @@ export async function receiveLoading(
       return route.fulfill({ status: 404, body: `` })
     })
     await p.goto(`${origin}/fixture.html`, { waitUntil: `domcontentloaded` })
-    if (mode.start) await mode.start(p)
+    if (mode.start) await bounded(`runtime start`, mode.start(p))
+    // Every in-page wait is bounded: Playwright's evaluate has no timeout of its
+    // own, so a wait that never settles would hold this driver forever.
     const settle = () =>
-      p.evaluate(
-        () =>
-          new Promise<void>((r) =>
-            requestAnimationFrame(() => requestAnimationFrame(() => r()))
-          )
+      bounded(
+        `frame`,
+        p.evaluate(
+          () =>
+            new Promise<void>((r) =>
+              requestAnimationFrame(() => requestAnimationFrame(() => r()))
+            )
+        )
       )
     if (mode.warm) {
-      await p.evaluate(() => document.fonts.ready)
-      await p.evaluate(
-        () =>
-          new Promise<void>((r) =>
-            requestAnimationFrame(() => requestAnimationFrame(() => r()))
-          )
+      await bounded(
+        `fonts ready`,
+        p.evaluate(() => document.fonts.ready)
       )
-      const snapshot = (await p.evaluate(snapshotProgram)) as Snapshot
+      await settle()
+      const snapshot = (await bounded(
+        `snapshot`,
+        p.evaluate(snapshotProgram)
+      )) as Snapshot
       observe(`loading`, {
         state: `warm`,
         snapshot,
       } satisfies LoadingObservation)
-      if (mode.probe) observe(`probe`, await mode.probe(p))
+      if (mode.probe) observe(`probe`, await bounded(`probe`, mode.probe(p)))
       return
     }
     // Every held face must have been requested: the page is laid out with
     // the fallback and is waiting for exactly these bytes.
-    await Promise.race([
+    await bounded(
+      `held faces requested`,
       Promise.all([...heldUrls].map((u) => waits.get(u)!)),
-      new Promise((_, reject) =>
-        setTimeout(
-          () => reject(Error(`setup: held faces were never requested`)),
-          30000
-        )
-      ),
-    ])
+      30000
+    )
     // Local fallback faces load asynchronously when a runtime starts them
     // (Firefox uses none until loaded): with a runtime, observe once one has
     // loaded and none is still loading.
     if (mode.start)
-      await p.evaluate(async () => {
-        const fallback = () =>
-          [...document.fonts].filter((f) => / fallback["']?$/.test(f.family))
-        for (let i = 0; i < 500; i++) {
-          const faces = fallback()
-          if (
-            faces.some((f) => f.status === `loaded`) &&
-            !faces.some((f) => f.status === `loading`)
-          )
-            break
-          await new Promise((r) => setTimeout(r, 10))
-        }
-        for (let i = 0; i < 3; i++)
-          await new Promise((r) => requestAnimationFrame(() => r(undefined)))
-      })
+      await bounded(
+        `runtime fallback faces`,
+        p.evaluate(async () => {
+          const fallback = () =>
+            [...document.fonts].filter((f) => / fallback["']?$/.test(f.family))
+          for (let i = 0; i < 500; i++) {
+            const faces = fallback()
+            if (
+              faces.some((f) => f.status === `loaded`) &&
+              !faces.some((f) => f.status === `loading`)
+            )
+              break
+            await new Promise((r) => setTimeout(r, 10))
+          }
+          for (let i = 0; i < 3; i++)
+            await new Promise((r) => requestAnimationFrame(() => r(undefined)))
+        })
+      )
     await settle()
     const cdp =
       receivingBrowserChoice().engine === `chromium`
@@ -289,7 +300,10 @@ export async function receiveLoading(
       return out
     }
     const snap = async (state: string) => {
-      const snapshot = (await p.evaluate(snapshotProgram)) as Snapshot
+      const snapshot = (await bounded(
+        `snapshot`,
+        p.evaluate(snapshotProgram)
+      )) as Snapshot
       snapshot.platform = await platform()
       observe(`loading`, { state, snapshot } satisfies LoadingObservation)
     }
@@ -300,24 +314,27 @@ export async function receiveLoading(
         failedUrls.add(url)
         for (const route of held.get(url) ?? [])
           await route.fulfill({ status: 404, body: `` })
-        const failed = await p.evaluate(
-          async ([family, w]) => {
-            for (let i = 0; i < 1000; i++) {
-              const faces = [...document.fonts].filter(
-                (f) =>
-                  f.weight === String(w) &&
-                  f.status === `error` &&
-                  (f.family.replace(/^["']|["']$/g, ``) === family ||
-                    /^Type(Asset|Block)Family-[0-9a-f]+$/.test(
-                      f.family.replace(/^["']|["']$/g, ``)
-                    ))
-              )
-              if (faces.length) return true
-              await new Promise((r) => setTimeout(r, 10))
-            }
-            return false
-          },
-          [h.family, weight] as const
+        const failed = await bounded(
+          `failed face reported`,
+          p.evaluate(
+            async ([family, w]) => {
+              for (let i = 0; i < 1000; i++) {
+                const faces = [...document.fonts].filter(
+                  (f) =>
+                    f.weight === String(w) &&
+                    f.status === `error` &&
+                    (f.family.replace(/^["']|["']$/g, ``) === family ||
+                      /^Type(Asset|Block)Family-[0-9a-f]+$/.test(
+                        f.family.replace(/^["']|["']$/g, ``)
+                      ))
+                )
+                if (faces.length) return true
+                await new Promise((r) => setTimeout(r, 10))
+              }
+              return false
+            },
+            [h.family, weight] as const
+          )
         )
         if (!failed)
           throw Error(`setup: failed ${weight} face did not report error`)
@@ -330,33 +347,36 @@ export async function receiveLoading(
         await route.fulfill({ path: path.join(demo, url) })
       // document.fonts.ready would wait for faces still held; wait for the
       // released weight's own faces instead.
-      const loaded = await p.evaluate(
-        async ([family, w]) => {
-          const match = () =>
-            [...document.fonts].filter(
-              (f) =>
-                f.weight === String(w) &&
-                f.status !== `unloaded` &&
-                (f.family.replace(/^["']|["']$/g, ``) === family ||
-                  /^Type(Asset|Block)Family-[0-9a-f]+$/.test(
-                    f.family.replace(/^["']|["']$/g, ``)
-                  ))
-            )
-          for (let i = 0; i < 1000; i++) {
-            const faces = match()
-            if (faces.length && faces.every((f) => f.status === `loaded`))
-              return true
-            await new Promise((r) => setTimeout(r, 10))
-          }
-          return false
-        },
-        [h.family, weight] as const
+      const loaded = await bounded(
+        `released face loaded`,
+        p.evaluate(
+          async ([family, w]) => {
+            const match = () =>
+              [...document.fonts].filter(
+                (f) =>
+                  f.weight === String(w) &&
+                  f.status !== `unloaded` &&
+                  (f.family.replace(/^["']|["']$/g, ``) === family ||
+                    /^Type(Asset|Block)Family-[0-9a-f]+$/.test(
+                      f.family.replace(/^["']|["']$/g, ``)
+                    ))
+              )
+            for (let i = 0; i < 1000; i++) {
+              const faces = match()
+              if (faces.length && faces.every((f) => f.status === `loaded`))
+                return true
+              await new Promise((r) => setTimeout(r, 10))
+            }
+            return false
+          },
+          [h.family, weight] as const
+        )
       )
       if (!loaded) throw Error(`setup: released ${weight} face did not load`)
       await settle()
       await snap(String(weight))
     }
-    if (mode.probe) observe(`probe`, await mode.probe(p))
+    if (mode.probe) observe(`probe`, await bounded(`probe`, mode.probe(p)))
     observe(
       `requests`,
       Object.fromEntries(

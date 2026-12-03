@@ -40,6 +40,43 @@ const legacyFile = `oracles/.cache/oracle-durations.json`
 const vitest = (extra, opts) =>
   spawn(process.execPath, [`node_modules/vitest/vitest.mjs`, ...extra], opts)
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`)
+// A local shard is a process group of its own, with a TMPDIR of its own. Its
+// vitest workers share the group; its Playwright browsers detach into groups of
+// their own but keep their profile under that TMPDIR, so stopping a shard
+// signals the group and then sweeps whatever still names the TMPDIR. Windows
+// has neither groups nor `ps`: there a shard is stopped alone.
+const posix = process.platform !== `win32`
+const signalGroup = (pid, signal) => {
+  try {
+    process.kill(posix ? -pid : pid, signal)
+  } catch {
+    // Already gone.
+  }
+}
+function sweepTmp(dir) {
+  if (!posix) return
+  const listing = spawnSync(`ps`, [`-axo`, `pid=,command=`], {
+    encoding: `utf8`,
+  }).stdout
+  for (const line of (listing ?? ``).split(`\n`)) {
+    const match = /^\s*(\d+)\s(.*)$/.exec(line)
+    if (match && match[2].includes(dir) && Number(match[1]) !== process.pid)
+      try {
+        process.kill(Number(match[1]), `SIGKILL`)
+      } catch {
+        // Already gone.
+      }
+  }
+}
+const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
+// Local shards that are running: pid of the group leader and TMPDIR.
+const live = new Map()
+async function stopShard(shard) {
+  signalGroup(shard.pid, `SIGTERM`)
+  await sleep(5000)
+  signalGroup(shard.pid, `SIGKILL`)
+  sweepTmp(shard.tmp)
+}
 
 // Shard mode: run one planned shard here and write its JSON reports.
 const shardFile = option(`--shard`, undefined)
@@ -107,6 +144,10 @@ const shards = hosts.length
   ? hosts.length * perHost
   : Number(option(`--shards`, 4))
 const chunk = Number(option(`--chunk`, 90))
+// Seconds a local shard may run; by default three times its predicted time plus
+// ten minutes. A shard past its budget is stopped, with its browsers.
+const shardTimeout = Number(option(`--shard-timeout`, 0))
+const timedOut = []
 const planOnly = flag(`--plan`)
 const quick = flag(`--quick`)
 // Other engines or premises: plan from the recorded durations, record none.
@@ -273,6 +314,20 @@ if (planOnly) process.exit(0)
 const tmp = process.platform === `win32` ? os.tmpdir() : `/tmp`
 const out = fs.mkdtempSync(path.join(tmp, `oracle-run-`))
 const started = Date.now()
+// Stopping the runner stops its shards: a shard left running would keep its
+// browsers busy after the run is gone.
+for (const signal of [`SIGINT`, `SIGTERM`, `SIGHUP`])
+  process.on(signal, () => {
+    void Promise.all([...live.values()].map(stopShard)).then(() =>
+      process.exit(128 + os.constants.signals[signal])
+    )
+  })
+process.on(`exit`, () => {
+  for (const shard of live.values()) {
+    signalGroup(shard.pid, `SIGKILL`)
+    sweepTmp(shard.tmp)
+  }
+})
 const host0 = (i) => hosts[Math.floor(i / perHost)]
 await Promise.all(
   plan.shards.map(async (keys, i) => {
@@ -291,17 +346,44 @@ await Promise.all(
         spawn(cmd, argv, { stdio: `ignore` }).on(`exit`, resolve)
       )
     if (!host) {
-      await new Promise((resolve) =>
-        spawn(process.execPath, [`scripts/run-oracles.mjs`, `--shard`, spec], {
-          stdio: `ignore`,
-          env: {
-            ...process.env,
-            ...Object.fromEntries(
-              env.map((e) => e.split(/=(.*)/s).slice(0, 2))
-            ),
-          },
-        }).on(`exit`, resolve)
-      )
+      const tmpDir = path.join(shard.out, `tmp`)
+      fs.mkdirSync(tmpDir, { recursive: true })
+      const predicted = keys.reduce((sum, k) => sum + (estimate[k] ?? 60), 0)
+      const budget = (shardTimeout || 3 * predicted + 600) * 1000
+      await new Promise((resolve) => {
+        const child = spawn(
+          process.execPath,
+          [`scripts/run-oracles.mjs`, `--shard`, spec],
+          {
+            stdio: `ignore`,
+            detached: posix,
+            env: {
+              ...process.env,
+              ...Object.fromEntries(
+                env.map((e) => e.split(/=(.*)/s).slice(0, 2))
+              ),
+              TMPDIR: tmpDir,
+            },
+          }
+        )
+        const entry = { pid: child.pid, tmp: tmpDir }
+        live.set(i, entry)
+        const timer = setTimeout(() => {
+          timedOut.push(i)
+          console.log(
+            `  shard ${i} stopped: past its ${Math.round(budget / 1000)}s budget`
+          )
+          void stopShard(entry)
+        }, budget)
+        child.on(`exit`, () => {
+          clearTimeout(timer)
+          live.delete(i)
+          // Whatever the shard left behind: its group, then its browsers.
+          signalGroup(child.pid, `SIGKILL`)
+          sweepTmp(tmpDir)
+          resolve()
+        })
+      })
     } else {
       await run(`rsync`, [
         `-az`,

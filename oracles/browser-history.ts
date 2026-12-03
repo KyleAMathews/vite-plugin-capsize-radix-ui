@@ -3,6 +3,8 @@
  * resources, but can never become the next history's session. */
 export interface Closable {
   close(): Promise<unknown>
+  /** True once the resource is gone, such as a page its test's timeout closed. */
+  isClosed?(): boolean
 }
 export interface HistoryOwner {
   own<T extends Closable>(resource: T): Promise<T>
@@ -85,6 +87,12 @@ export function createBrowserHistory<T>(
     use: (value: T, check: () => void) => Promise<R>
   ): Promise<R> {
     signal?.throwIfAborted()
+    // A page its earlier test's timeout closed is not handed to this history.
+    if (idle && [...idle.resources].some((resource) => resource.isClosed?.())) {
+      const stale = idle
+      idle = undefined
+      void stop(stale)
+    }
     const session: Session = idle ?? {
       resources: new Set(),
       closing: new Map(),
@@ -197,25 +205,46 @@ export function createBrowserHistory<T>(
 }
 
 /** Browser processes and immutable bundles can be shared; pages cannot be
- * shared while active. A rejected launch is retryable, including after close. */
+ * shared while active. A rejected launch is retryable, including after close.
+ * A browser that disconnected (a crash, or the engine closed it) is replaced by
+ * the next get(), never handed out again. */
 export function createBrowserHost<T extends Closable>(
   launch: () => Promise<T>
 ) {
   let pending: Promise<T> | undefined
+  let launched: T | undefined
+  const forget = (attempt: Promise<T>) => {
+    if (pending === attempt) {
+      pending = undefined
+      launched = undefined
+    }
+  }
   return {
     get() {
+      const connected = (value: T) =>
+        (value as { isConnected?: () => boolean }).isConnected?.() ?? true
+      if (launched && !connected(launched)) {
+        const dead = launched
+        launched = undefined
+        void dead.close().catch(() => undefined)
+        pending = undefined
+      }
       if (!pending) {
         const attempt = Promise.resolve().then(launch)
         pending = attempt
-        void attempt.catch(() => {
-          if (pending === attempt) pending = undefined
-        })
+        void attempt.then(
+          (value) => {
+            if (pending === attempt) launched = value
+          },
+          () => forget(attempt)
+        )
       }
       return pending
     },
     async close() {
       const captured = pending
       pending = undefined
+      launched = undefined
       if (captured) await (await captured).close()
     },
   }
