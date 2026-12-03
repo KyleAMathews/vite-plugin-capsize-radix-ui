@@ -16,6 +16,7 @@
 // pattern (oracles/shard.vitest.config.ts).
 import { spawn, spawnSync } from "node:child_process"
 import fs from "node:fs"
+import os from "node:os"
 import { createHash } from "node:crypto"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -268,14 +269,19 @@ console.log(
 )
 if (planOnly) process.exit(0)
 
-const out = fs.mkdtempSync(`/tmp/oracle-run-`)
+// Remote hosts are Linux (/tmp). Locally /tmp too, except on Windows.
+const tmp = process.platform === `win32` ? os.tmpdir() : `/tmp`
+const out = fs.mkdtempSync(path.join(tmp, `oracle-run-`))
 const started = Date.now()
+const host0 = (i) => hosts[Math.floor(i / perHost)]
 await Promise.all(
   plan.shards.map(async (keys, i) => {
     const shard = {
       units: keys.map((k) => byKey.get(k)),
       quick,
-      out: `/tmp/oracle-shard-${process.pid}-${i}`,
+      out: host0(i)
+        ? `/tmp/oracle-shard-${process.pid}-${i}`
+        : path.join(tmp, `oracle-shard-${process.pid}-${i}`),
     }
     const spec = path.join(out, `shard-${i}.json`)
     fs.writeFileSync(spec, JSON.stringify(shard))
@@ -319,12 +325,17 @@ const outcomes = new Map()
 const measured = {}
 for (const i of plan.shards.keys())
   for (const name of [`whole`, `split`]) {
-    const report = `/tmp/oracle-shard-${process.pid}-${i}/${name}.json`
+    const report = path.join(
+      host0(i) ? `/tmp` : tmp,
+      `oracle-shard-${process.pid}-${i}`,
+      `${name}.json`
+    )
     if (!fs.existsSync(report)) continue
     for (const t of JSON.parse(fs.readFileSync(report, `utf8`)).testResults) {
       const file = path.relative(
         root,
         t.name
+          .replace(/\\/g, `/`)
           .replace(/^.*?\/oracles\//, `${root}oracles/`)
           .replace(/^.*?\/tests\//, `${root}tests/`)
       )

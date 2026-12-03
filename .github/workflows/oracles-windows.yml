@@ -1,0 +1,115 @@
+name: Oracles on Windows
+
+# Receiving oracles on real Windows (DirectWrite, Windows' installed fonts) in
+# Chrome, Edge and Firefox 157. Runs on demand, or on a push to the
+# css-lowering-optimizer branch whose commit message contains
+# [windows-oracles] (workflow_dispatch needs the workflow on the default
+# branch first).
+on:
+  workflow_dispatch:
+    inputs:
+      files:
+        description: Comma-separated substrings of oracle file names (empty for all)
+        default: font-loading,geometry.oracle,integration.oracle,css-lowering.oracle
+      shards:
+        description: Jobs per browser
+        default: "4"
+  push:
+    branches: [css-lowering-optimizer]
+
+concurrency:
+  group: oracles-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  oracles:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[windows-oracles]')
+    runs-on: windows-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, msedge, firefox]
+        shard: [0, 1, 2, 3]
+    env:
+      FILES: ${{ github.event.inputs.files || 'font-loading,geometry.oracle,integration.oracle,css-lowering.oracle' }}
+      SHARDS: ${{ github.event.inputs.shards || '4' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.1.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build the package and fixtures
+        run: |
+          pnpm build
+          pnpm prototype:prepare
+          node demo/build.cjs
+
+      - name: Install browsers
+        shell: bash
+        run: |
+          pnpm exec playwright install chromium firefox webkit
+          # Firefox 157 (Playwright 1.64.0 build 1555), the build the macOS
+          # and Linux lanes use; the pinned Playwright ships Firefox 153.
+          mkdir -p "$RUNNER_TEMP/pw164" && cd "$RUNNER_TEMP/pw164"
+          npm i --silent --no-save playwright-core@1.64.0
+          node node_modules/playwright-core/cli.js install firefox
+
+      - name: Select this job's oracle files
+        shell: bash
+        run: |
+          node -e '
+            const fs = require("fs")
+            const want = process.env.FILES.split(",").map((s) => s.trim()).filter(Boolean)
+            const all = [
+              ...fs.readdirSync("oracles").filter((f) => /\.oracle\.test\.(ts|tsx|mjs)$/.test(f)).map((f) => "oracles/" + f),
+              ...fs.readdirSync("tests").filter((f) => /\.test\.ts$/.test(f)).map((f) => "tests/" + f),
+            ]
+              .filter((f) => !/partial-font-refresh|prepared-input-refresh/.test(f) || process.env.BROWSER === "chrome")
+              .filter((f) => !want.length || want.some((w) => f.includes(w)))
+              .sort()
+            const mine = all.filter((_, i) => i % Number(process.env.SHARDS) === Number(process.env.SHARD))
+            fs.writeFileSync("job-files.txt", mine.join("\n"))
+            console.log(mine.join("\n") || "(no files)")
+          '
+        env:
+          BROWSER: ${{ matrix.browser }}
+          SHARD: ${{ matrix.shard }}
+
+      - name: Run oracles
+        shell: bash
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
+        run: |
+          [ -s job-files.txt ] || { echo "no files for this job"; exit 0; }
+          CHROME="C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+          EDGE="C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+          FIREFOX="$LOCALAPPDATA\\ms-playwright\\firefox-1555\\firefox\\firefox.exe"
+          case "${{ matrix.browser }}" in
+            chrome) ENV="ORACLE_BROWSER=chromium,CHROME_PATH=$CHROME" ;;
+            msedge) ENV="ORACLE_BROWSER=chromium,CHROME_PATH=$EDGE" ;;
+            firefox) ENV="ORACLE_BROWSER=firefox,FONT_SOURCE_BROWSER=firefox,CODE_BROWSER=firefox,COMPOSITION_BROWSER=firefox,FIREFOX_PATH=$FIREFOX,CHROME_PATH=$CHROME" ;;
+          esac
+          node scripts/run-oracles.mjs --no-record --shards 2 --env "$ENV" $(cat job-files.txt) | tee run.log
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oracles-windows-${{ matrix.browser }}-${{ matrix.shard }}
+          path: |
+            run.log
+            ${{ runner.temp }}/oracle-shard-*
+          if-no-files-found: warn
+          retention-days: 14
