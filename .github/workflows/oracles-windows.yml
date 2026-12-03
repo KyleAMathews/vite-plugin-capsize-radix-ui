@@ -101,7 +101,9 @@ jobs:
             msedge) ENV="ORACLE_BROWSER=chromium,CHROME_PATH=$EDGE" ;;
             firefox) ENV="ORACLE_BROWSER=firefox,FONT_SOURCE_BROWSER=firefox,CODE_BROWSER=firefox,COMPOSITION_BROWSER=firefox,FIREFOX_PATH=$FIREFOX,CHROME_PATH=$CHROME" ;;
           esac
-          node scripts/run-oracles.mjs --no-record --shards 2 --env "$ENV" $(cat job-files.txt) | tee run.log
+          # No recorded Windows durations: the default budget (3x predicted
+          # plus 10 minutes) would stop shards early; the job timeout bounds them.
+          node scripts/run-oracles.mjs --no-record --shards 2 --shard-timeout 16200 --env "$ENV" $(cat job-files.txt) | tee run.log
 
       - name: Upload reports
         if: always()

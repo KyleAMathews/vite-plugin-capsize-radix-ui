@@ -420,7 +420,7 @@ for (const i of plan.shards.keys())
           .replace(/\\/g, `/`)
           .replace(/^.*?\/oracles\//, `${root}oracles/`)
           .replace(/^.*?\/tests\//, `${root}tests/`)
-      )
+      ).replace(/\\/g, `/`) // Windows: match the forward-slash file list
       for (const a of t.assertionResults) {
         if (a.status === `skipped` || a.status === `pending`) continue
         const name = [...a.ancestorTitles, a.title].join(` > `)
