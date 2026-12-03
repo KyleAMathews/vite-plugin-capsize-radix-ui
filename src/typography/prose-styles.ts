@@ -87,7 +87,10 @@ export function createProseStyles({
       "--type-font-is-bold": `1`,
       "--type-code-is-bold": `1`,
       "font-size": activeFontSize,
-      "font-size-adjust": `none`,
+      "font-size-adjust":
+        (bodyFontStyle[`font-size-adjust`] ?? `none`) !== `none`
+          ? `var(--type-font-size-adjust, none)`
+          : `none`,
       ...nativeFontSizeTokens(),
     },
     [`${prose} :where(code, pre, kbd, samp)`]: { "font-family": codeFamily },

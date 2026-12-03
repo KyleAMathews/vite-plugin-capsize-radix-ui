@@ -73,6 +73,7 @@ export interface FallbackSource {
  * fallbacks (unjs/fontaine 1.1.0, MIT), the stacks Nuxt Fonts ships for
  * metric-adjusted fallbacks, then Android's system fonts where Fontaine's
  * lists have none (Roboto, Droid Sans Mono; Android's serif is Noto Serif),
+ * and the Ubuntu and GNOME UI fonts (Ubuntu, Cantarell; decision 2026-12-03),
  * so the face has an installed source on Android too. iOS ships the first
  * sources (Arial, Helvetica Neue, Times New Roman, Georgia, Courier New).
  */
@@ -84,6 +85,8 @@ export const fallbackStacks: Record<FallbackClass, readonly string[]> = {
     `Noto Sans`,
     `Liberation Sans`,
     `Roboto`,
+    `Ubuntu`,
+    `Cantarell`,
   ],
   serif: [`Times New Roman`, `Georgia`, `Noto Serif`, `Liberation Serif`],
   monospace: [
@@ -249,4 +252,86 @@ export function fallbackFaces(
     rules.push(...faces)
   }
   return { css: rules.join(`\n`), families: rules.length ? [name] : [] }
+}
+
+/** Inter as the library pins it, every weight: what system faces are sized to. */
+const interSource = (weight: number): FallbackSource => ({
+  weight,
+  unitsPerEm: 2048,
+  outlineXHeight: 1118,
+  os2XHeight: 1118,
+  ascent: 1984,
+  descent: 494,
+  lineGap: 0,
+  advances: [],
+})
+
+/** The family of the system stack's exact faces. */
+export const systemFaceFamily = `Typography system`
+/** The system stack's measured members, least preferred first (stack order reversed). */
+const systemMembers = [
+  `Arial`,
+  `Liberation Sans`,
+  `Helvetica Neue`,
+  `Cantarell`,
+  `Ubuntu`,
+  `Noto Sans`,
+  `Roboto`,
+  `Segoe UI`,
+]
+/** local() names of a family's italic cuts (italics are assumed to share its metrics). */
+const italicNames = (family: string, bold: boolean) => {
+  const flat = family.replace(/\s+/g, ``)
+  const style = bold ? `BoldItalic` : `Italic`
+  return [
+    `${family} ${bold ? `Bold Italic` : `Italic`}`,
+    `${flat}-${style}`,
+    ...(family === `Arial` ? [`Arial-${style}MT`] : []),
+  ]
+}
+
+/**
+ * One exact face per installed system-stack font, sized to Inter: size-adjust
+ * gives it Inter's x-height as its OS's browsers read it, and the overrides
+ * give it Inter's ascent, descent and line gap. size-adjust is exact in every
+ * engine (font-size-adjust is not in Firefox, which rounds the adjusted size
+ * to a whole pixel; measured 2026-12-03). Regular serves weights 1–549, bold
+ * 550–1000; italics name the italic cuts with the upright metrics.
+ */
+export function systemFaces(
+  candidates: readonly FallbackCandidate[] = fallbackCandidates
+): string {
+  const rules: string[] = []
+  for (const [range, weight] of [
+    [`1 549`, 400],
+    [`550 1000`, 700],
+  ] as const)
+    for (const style of [`normal`, `italic`] as const)
+      for (const family of systemMembers) {
+        const candidate = candidates.find(
+          (c) =>
+            c.family === family &&
+            c.weight === weight &&
+            c.generic === `sans-serif`
+        )
+        if (!candidate) continue
+        const s = interSource(weight)
+        const scale = fallbackScale(s, candidate)
+        const em = (units: number) => units / s.unitsPerEm / scale
+        const bold = weight === 700
+        const names =
+          style === `normal`
+            ? [...candidate.local, ...localNames(family, bold)]
+            : italicNames(family, bold)
+        rules.push(
+          `@font-face{font-family:${JSON.stringify(systemFaceFamily)};src:${source(
+            [...new Set(names)]
+          )};font-weight:${range};font-style:${style};size-adjust:${percent(
+            scale
+          )};ascent-override:${percent(em(s.ascent))};descent-override:${percent(
+            em(s.descent)
+          )};line-gap-override:${percent(em(s.lineGap))}}`
+        )
+      }
+  return rules.join(`\n`)
 }

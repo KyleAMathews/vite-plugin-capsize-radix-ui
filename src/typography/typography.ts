@@ -28,6 +28,14 @@ import {
 import type { FontCoverage } from "./font-coverage"
 import { resolveCodeRole, type CodeFontAnchor } from "./code-roles"
 import {
+  isSystemStack,
+  systemFontKeywords,
+  systemAdjustValue,
+  systemFamilyValue,
+  systemFontStack,
+  systemFontStyles,
+} from "./system-fonts"
+import {
   codeSourceStyle,
   createCodeStyles,
   resizedCodeSourceStyle,
@@ -127,7 +135,10 @@ const genericFamilies = new Set([
 const family = (names: readonly string[]) =>
   names
     .map((name) =>
-      genericFamilies.has(name.toLowerCase()) ? name : JSON.stringify(name)
+      genericFamilies.has(name.toLowerCase()) ||
+      systemFontKeywords.has(name.toLowerCase())
+        ? name
+        : JSON.stringify(name)
     )
     .join(`, `)
 
@@ -163,8 +174,8 @@ export class Typography {
       baseLineHeight: 1.45,
       headerLineHeight: 1.1,
       scaleRatio: 2,
-      bodyFontFamily: [`Inter`],
-      headerFontFamily: supplied.bodyFontFamily ?? [`Inter`],
+      bodyFontFamily: systemFontStack,
+      headerFontFamily: supplied.bodyFontFamily ?? systemFontStack,
       codeFontFamily: [`monospace`],
       codeBlockFontSize: `${Number.parseFloat(supplied.baseFontSize ?? `16px`) * 0.85}px`,
       codeBlockLineHeight: `body`,
@@ -320,6 +331,27 @@ export class Typography {
   }
 
   /** Source-face normalization; native regular weight is independent of headings. */
+  /** Whether a role renders the system font stack (sized by font-size-adjust). */
+  systemRole(role: `body` | `heading` | `code` = `body`) {
+    return isSystemStack(
+      role === `heading`
+        ? this.options.headerFontFamily
+        : role === `code`
+          ? this.options.codeFontFamily
+          : this.options.bodyFontFamily
+    )
+  }
+
+  /**
+   * The font-size-adjust that re-sized body text (weights, emphasis, controls)
+   * keeps: the role's own where a role is the system stack, else none.
+   */
+  get normalizedFontSizeAdjust() {
+    return this.systemRole(`body`) || this.systemRole(`heading`)
+      ? `var(--type-font-size-adjust, none)`
+      : `none`
+  }
+
   fontStyle(
     heading = false,
     size = this.measures.baseFontSize
@@ -329,14 +361,24 @@ export class Typography {
       w === `normal` ? 400 : w === `bold` ? 700 : w
     return {
       ...sourceWeightContext(heading ? `heading` : undefined),
+      // The system stack is sized as Inter: Inter's per-face corrections
+      // where this theme has Inter's measurements, then Inter's x-height.
       ...fontSourceStyle(
         this.fonts,
-        (heading ? o.headerFontFamily : o.bodyFontFamily)[0],
+        this.systemRole(heading ? `heading` : `body`)
+          ? `Inter`
+          : (heading ? o.headerFontFamily : o.bodyFontFamily)[0],
         numeric(heading ? o.headerWeight : o.bodyWeight),
         numeric(o.boldWeight),
         numeric(o.bodyWeight),
         numeric(o.headerWeight)
       ),
+      ...(this.systemRole(heading ? `heading` : `body`)
+        ? {
+            "--type-font-size-adjust": systemAdjustValue,
+            "font-size-adjust": systemAdjustValue,
+          }
+        : {}),
       "--type-input-family": (() => {
         const binding = this.inputSourceBindings[heading ? 1 : 0]
         return binding.status === `ready`
@@ -396,6 +438,7 @@ export class Typography {
 
   /** Rendering stack; authored options and labels retain their original names. */
   fontFamily(role: `body` | `heading` | `code` = `body`): string {
+    if (this.systemRole(role)) return systemFamilyValue
     const names =
       role === `heading`
         ? this.options.headerFontFamily
@@ -431,6 +474,8 @@ export class Typography {
         : role === `code`
           ? this.options.codeFontFamily
           : this.options.bodyFontFamily
+    // The system stack has no web faces: nothing to load or report.
+    if (isSystemStack(names)) return []
     return names
       .filter((name) => !genericFamilies.has(name.toLowerCase()))
       .map((name) => {
@@ -550,6 +595,12 @@ export class Typography {
     for (const theme of themes)
       for (const { css: rules } of theme.fallbackCache.values())
         if (rules) css.add(rules)
+    if (
+      themes.some((t) =>
+        ([`body`, `heading`, `code`] as const).some((r) => t.systemRole(r))
+      )
+    )
+      css.add(systemFontStyles())
     return [...css]
   }
 
@@ -967,7 +1018,7 @@ export class Typography {
       Object.assign(rules, nativeCodeWeightStyles(this, scope))
     }
     for (const [selector, style] of Object.entries(
-      fontNormalizationRules(scope)
+      fontNormalizationRules(scope, this.normalizedFontSizeAdjust)
     ))
       rules[selector] = { ...rules[selector], ...style }
     if (this.inputSourceBindings.some((binding) => binding.status === `ready`))

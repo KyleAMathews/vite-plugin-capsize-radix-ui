@@ -146,10 +146,9 @@ function createMuiScalarThemeOptions(
       fontSize: block.fontSize,
       ...cssObject(typography.fontStyle(heading, token.fontSize)),
       ...Object.fromEntries(
-        Object.entries(fontNormalizationRules(`&`)).map(([selector, style]) => [
-          selector,
-          cssObject(style),
-        ])
+        Object.entries(
+          fontNormalizationRules(`&`, typography.normalizedFontSizeAdjust)
+        ).map(([selector, style]) => [selector, cssObject(style)])
       ),
       fontFamily: portableFontFamily(typography, `body`),
       fontWeight: heading ? o.headerWeight : o.bodyWeight,

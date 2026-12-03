@@ -481,3 +481,39 @@ height / 37.5% mean visible glyph width geometric score against Inter regular.
 It preserves authored line height and spacing independently of glyph scale.
 See [measurement and migration](font-sources.md#provisional-apparent-size-normalization).
 Legacy measurements need the versioned width field; theme settings are unchanged.
+
+## System font default
+
+Decisions by Kyle Mathews (GitHub KyleAMathews), 2026-12-03: a theme that
+names no font gets the system font stack, sized to match Inter, in CSS alone
+(no runtime: server rendering and compiled CSS files must work). The law is in
+`oracles/system-font-default.oracle.test.ts`: every block and control has
+Inter's x-height and the position it has in the same theme rendered in Inter.
+
+The stack (`src/typography/system-fonts.ts`) is GitHub's (Primer) system
+stack with the Linux and Android entries of the WordPress /
+systemfontstack.com stack. It has no `system-ui`, which selects CJK UI fonts
+on Windows in CJK locales. Chromium treats `BlinkMacSystemFont` as an alias
+of `system-ui`, so Windows Chrome in a CJK locale still needs checking.
+
+Sizes are Inter's, with Inter's per-face corrections where the theme has
+Inter's measurements. Then:
+
+- Every system font that `local()` can name (Segoe UI, Roboto, Noto Sans,
+  Ubuntu, Cantarell, Helvetica Neue, Liberation Sans, Arial) gets an exact
+  face in the `Typography system` family. `size-adjust` gives it Inter's
+  x-height and the overrides give it Inter's ascent, descent and line gap.
+  `size-adjust` is exact in every engine.
+- SF Pro is reachable in Chrome and Firefox only through `-apple-system`, so
+  `font-size-adjust: ex-height 0.545898` (Inter's ratio) sizes it. This is
+  exact in Chrome. In WebKit it is exact except where SF Pro's optical size
+  changes design, 17.5–28px, where it misses by up to 0.1px (the law's
+  allowance).
+- Firefox rounds the size that `font-size-adjust` produces to a whole pixel,
+  for every font. In Firefox only (`@supports (-moz-appearance: none)`) the
+  stack drops the Apple keywords and `font-size-adjust`, so it renders only
+  exact faces; on macOS it shows Helvetica Neue instead of SF Pro.
+
+The family and adjustment are custom properties (`--type-system-family`,
+`--type-system-size-adjust`) with the default values as their fallbacks, so
+the Firefox rule only overrides two properties.

@@ -193,7 +193,9 @@ export function sourceWeightContext(
 // mergers; source-body adjustments would otherwise rescale its physical em.
 /** Emphasis and native Radix weight classes select the current source face. */
 export function fontNormalizationRules(
-  scope: string
+  scope: string,
+  /** `none`, or the role's own adjustment where a role is the system stack. */
+  adjust = `none`
 ): Record<string, Record<string, string>> {
   const codeOwner = `${scope} :is(pre,code,kbd,samp,.rt-Code)`
   const bodyText = `:where(:not(${codeOwner},${codeOwner} *))`
@@ -214,7 +216,7 @@ export function fontNormalizationRules(
   const rules: Record<string, Record<string, string>> = {
     [[strong, italic, ...weights.map(weightSelector)].join(`,\n`)]: {
       ...nativeFontSizeTokens(),
-      "font-size-adjust": `none`,
+      "font-size-adjust": adjust,
       "font-size": activeFontSize,
     },
     [strong]: { "--type-font-is-bold": `1` },
@@ -231,7 +233,7 @@ export function fontNormalizationRules(
   // weight. Buttons use medium and text editors use400; geometry stays native.
   rules[controls.map(([selector]) => selector).join(`,\n`)] = {
     ...nativeFontSizeTokens(),
-    "font-size-adjust": `none`,
+    "font-size-adjust": adjust,
   }
   for (const [selector, name] of controls)
     rules[selector] = {
