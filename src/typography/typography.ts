@@ -419,12 +419,12 @@ export class Typography {
 
   /**
    * Every name a role's authored families render under (the family itself or
-   * its prepared alias, and its block alias), without generics or local
-   * fallbacks. Runtime status reports map these back to `family`.
+   * its prepared alias, and its block alias), and their local fallback
+   * families. Runtime status reports map `rendered` back to `family`.
    */
   renderedFamilies(
     role: `body` | `heading` | `code` = `body`
-  ): { family: string; rendered: string[] }[] {
+  ): { family: string; rendered: string[]; fallbacks: string[] }[] {
     const names =
       role === `heading`
         ? this.options.headerFontFamily
@@ -435,10 +435,18 @@ export class Typography {
       .filter((name) => !genericFamilies.has(name.toLowerCase()))
       .map((name) => {
         const key = name.toLowerCase()
-        const rendered = [this.preparedBinding.families.get(key) ?? name]
+        const ordinary = this.preparedBinding.families.get(key) ?? name
         const block = this.preparedBinding.blocks.get(key)
-        if (block) rendered.push(block)
-        return { family: name, rendered }
+        return {
+          family: name,
+          rendered: block ? [ordinary, block] : [ordinary],
+          fallbacks: [
+            ...this.fallbackFamilies(role, name, ordinary, `ordinary`).families,
+            ...(block
+              ? this.fallbackFamilies(role, name, block, `block`).families
+              : []),
+          ],
+        }
       })
   }
 

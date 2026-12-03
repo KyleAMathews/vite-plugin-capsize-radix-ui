@@ -83,8 +83,11 @@ export function loadBaseline(): Promise<LoweringModule> {
     )
     const bundle = path.join(directory, `lowering.mjs`)
     if (!fs.existsSync(bundle)) {
-      const tree = path.join(directory, `tree`)
-      fs.rmSync(directory, { recursive: true, force: true })
+      // Parallel shards on one host may build the same key at once: each
+      // builds in its own directory and renames it into place; the first
+      // complete build wins and later ones are discarded.
+      const staging = `${directory}.build-${process.pid}-${Date.now()}`
+      const tree = path.join(staging, `tree`)
       fs.mkdirSync(tree, { recursive: true })
       const archive = execFileSync(`git`, [`archive`, sha, `src`], {
         cwd: root,
@@ -107,13 +110,22 @@ export function loadBaseline(): Promise<LoweringModule> {
       await build({
         absWorkingDir: tree,
         entryPoints: [path.join(tree, `entry.ts`)],
-        outfile: bundle,
+        outfile: path.join(staging, `lowering.mjs`),
         bundle: true,
         platform: `node`,
         format: `esm`,
         packages: `external`,
         logLevel: `silent`,
       })
+      try {
+        if (fs.existsSync(directory) && !fs.existsSync(bundle))
+          fs.rmSync(directory, { recursive: true, force: true })
+        fs.renameSync(staging, directory)
+      } catch (error) {
+        if (!fs.existsSync(bundle)) throw error
+      } finally {
+        fs.rmSync(staging, { recursive: true, force: true })
+      }
     }
     return (await import(pathToFileURL(bundle).href)) as LoweringModule
   })())

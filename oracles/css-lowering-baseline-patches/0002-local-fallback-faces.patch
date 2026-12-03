@@ -3,7 +3,7 @@ The emitters gain fallback-faces.ts and its metrics table; Typography names
 the fallback family after each rendered family and emits it before the stylesheet.
 
 diff --git a/src/typography/typography.ts b/src/typography/typography.ts
-index d07a0b7..0a9667e 100644
+index d07a0b7..a64a0cb 100644
 --- a/src/typography/typography.ts
 +++ b/src/typography/typography.ts
 @@ -42,5 +42,10 @@ import { resolveQuantity, type Quantity } from "./quantities"
@@ -17,7 +17,7 @@ index d07a0b7..0a9667e 100644
  import {
    fontSourceStyle,
    sourceWeightContext,
-@@ -400,11 +405,146 @@ export class Typography {
+@@ -400,11 +405,154 @@ export class Typography {
      return names
        .map((name) => {
          const alias = this.preparedBinding.families.get(name.toLowerCase())
@@ -36,12 +36,12 @@ index d07a0b7..0a9667e 100644
  
 +  /**
 +   * Every name a role's authored families render under (the family itself or
-+   * its prepared alias, and its block alias), without generics or local
-+   * fallbacks. Runtime status reports map these back to `family`.
++   * its prepared alias, and its block alias), and their local fallback
++   * families. Runtime status reports map `rendered` back to `family`.
 +   */
 +  renderedFamilies(
 +    role: `body` | `heading` | `code` = `body`
-+  ): { family: string; rendered: string[] }[] {
++  ): { family: string; rendered: string[]; fallbacks: string[] }[] {
 +    const names =
 +      role === `heading`
 +        ? this.options.headerFontFamily
@@ -52,10 +52,18 @@ index d07a0b7..0a9667e 100644
 +      .filter((name) => !genericFamilies.has(name.toLowerCase()))
 +      .map((name) => {
 +        const key = name.toLowerCase()
-+        const rendered = [this.preparedBinding.families.get(key) ?? name]
++        const ordinary = this.preparedBinding.families.get(key) ?? name
 +        const block = this.preparedBinding.blocks.get(key)
-+        if (block) rendered.push(block)
-+        return { family: name, rendered }
++        return {
++          family: name,
++          rendered: block ? [ordinary, block] : [ordinary],
++          fallbacks: [
++            ...this.fallbackFamilies(role, name, ordinary, `ordinary`).families,
++            ...(block
++              ? this.fallbackFamilies(role, name, block, `block`).families
++              : []),
++          ],
++        }
 +      })
 +  }
 +
@@ -165,7 +173,7 @@ index d07a0b7..0a9667e 100644
    /** Package-private rendering channel; missing role variants stay ordinary. */
    [blockFontFamilies](): BlockFontFamilies | undefined {
      const result = {} as BlockFontFamilies
-@@ -421,6 +561,12 @@ export class Typography {
+@@ -421,6 +569,12 @@ export class Typography {
          const alias = this.preparedBinding.blocks.get(name.toLowerCase())
          if (!alias && !genericFamilies.has(name.toLowerCase())) return
          stack.push(alias ? JSON.stringify(alias) : family([name]))
@@ -178,7 +186,7 @@ index d07a0b7..0a9667e 100644
        }
        result[role] = stack.join(`, `)
      }
-@@ -844,18 +990,20 @@ export class Typography {
+@@ -844,18 +998,20 @@ export class Typography {
  
    /** Package-private scalar emission retains its normal prepared-source prelude. */
    [scalarStylesheet](options?: StylesheetOptions): string {
@@ -206,10 +214,10 @@ index d07a0b7..0a9667e 100644
        options
 diff --git a/src/typography/fallback-faces.ts b/src/typography/fallback-faces.ts
 new file mode 100644
-index 0000000..9a91dc6
+index 0000000..d60a397
 --- /dev/null
 +++ b/src/typography/fallback-faces.ts
-@@ -0,0 +1,245 @@
+@@ -0,0 +1,252 @@
 +/**
 + * Local fallback faces that hold layout still while web faces load.
 + *
@@ -399,11 +407,18 @@ index 0000000..9a91dc6
 +        : Infinity + order,
 +    })
 +  }
-+  sized.sort((a, b) =>
-+    a.error === b.error
-+      ? fallbackStacks[generic].indexOf(a.candidate.family) -
-+        fallbackStacks[generic].indexOf(b.candidate.family)
-+      : a.error - b.error
++  // Liberation ranks first: it is installed only on Linux, where WebKit
++  // resolves local("Arial"), "Times New Roman" and "Courier New" to it
++  // through fontconfig aliases (measured 2026-12-02), so a more preferred
++  // core-font face would render Liberation with the core font's sizing.
++  const linuxOnly = (c: FallbackCandidate) => c.family.startsWith(`Liberation `)
++  sized.sort(
++    (a, b) =>
++      Number(linuxOnly(b.candidate)) - Number(linuxOnly(a.candidate)) ||
++      (a.error === b.error
++        ? fallbackStacks[generic].indexOf(a.candidate.family) -
++          fallbackStacks[generic].indexOf(b.candidate.family)
++        : a.error - b.error)
 +  )
 +  return { sized, unsized }
 +}

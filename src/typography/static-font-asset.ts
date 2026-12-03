@@ -344,6 +344,10 @@ export async function prepareStaticFontAsset(
         postscriptName: string
         fonts?: unknown[]
         variationAxes?: Record<string, unknown>
+        glyphForCodePoint(codePoint: number): {
+          id: number
+          bbox: { maxY: number }
+        }
       }
     }
     const bytes = Buffer.from(asset.bytes)
@@ -403,6 +407,17 @@ export async function prepareStaticFontAsset(
       Math.max(os2.readUInt16BE(76), Math.ceil((660 * upm) / 2048)),
       76
     )
+    // OS/2 sxHeight is how Firefox (macOS and Linux) and Linux Chrome read
+    // `ex`; macOS Chrome measures the `x` outline. Where the field disagrees
+    // with the outline, engines trim x-height blocks at different heights and
+    // no single local fallback face can match them all (Josefin Sans: 0.378
+    // em in the field, 0.414 em outlined; measured 2026-12-02). Repair the
+    // field to the outline's top; glyph coordinates are not rescaled.
+    if (os2.length >= 90 && os2.readUInt16BE(0) >= 2) {
+      const x = parsed.glyphForCodePoint(0x78)
+      if (x.id !== 0 && Number.isFinite(x.bbox.maxY) && x.bbox.maxY > 0)
+        os2.writeInt16BE(Math.round(x.bbox.maxY), 86)
+    }
     const provisionalBytes = assemble(tables)
     const provisional = {
       ...asset,

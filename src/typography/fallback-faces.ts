@@ -187,11 +187,18 @@ export function rankFallbacks(
         : Infinity + order,
     })
   }
-  sized.sort((a, b) =>
-    a.error === b.error
-      ? fallbackStacks[generic].indexOf(a.candidate.family) -
-        fallbackStacks[generic].indexOf(b.candidate.family)
-      : a.error - b.error
+  // Liberation ranks first: it is installed only on Linux, where WebKit
+  // resolves local("Arial"), "Times New Roman" and "Courier New" to it
+  // through fontconfig aliases (measured 2026-12-02), so a more preferred
+  // core-font face would render Liberation with the core font's sizing.
+  const linuxOnly = (c: FallbackCandidate) => c.family.startsWith(`Liberation `)
+  sized.sort(
+    (a, b) =>
+      Number(linuxOnly(b.candidate)) - Number(linuxOnly(a.candidate)) ||
+      (a.error === b.error
+        ? fallbackStacks[generic].indexOf(a.candidate.family) -
+          fallbackStacks[generic].indexOf(b.candidate.family)
+        : a.error - b.error)
   )
   return { sized, unsized }
 }

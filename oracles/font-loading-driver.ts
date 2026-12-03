@@ -32,6 +32,15 @@ const radixCss = fs.readFileSync(
   `utf8`
 )
 const fontsCss = fs.readFileSync(path.join(demo, `fonts.css`), `utf8`)
+const preparedCss = fs.readFileSync(
+  path.join(demo, `prepared-fonts.css`),
+  `utf8`
+)
+/** How many @font-face rules the fixture's stylesheets have for a file. */
+const faceRules = (file: string) =>
+  (fontsCss + preparedCss)
+    .split(`@font-face`)
+    .filter((rule) => rule.includes(file)).length
 
 /** The demo's WOFF2 URL for each weight of a family (normal style). */
 export function faceFiles(family: string): Map<number, string> {
@@ -89,7 +98,6 @@ export interface Snapshot {
   blocks: Box[]
   controls: Box[]
   words: Word[]
-  faces: { family: string; weight: string; status: string }[]
   /** Chromium only: platform font family that rendered each probe. */
   platform?: Record<string, string[]>
 }
@@ -133,11 +141,6 @@ const snapshotProgram = () => {
         chars: e.textContent!.length,
       }
     }),
-    faces: [...document.fonts].map((f) => ({
-      family: f.family.replace(/^["']|["']$/g, ``),
-      weight: f.weight,
-      status: f.status,
-    })),
   }
 }
 
@@ -154,6 +157,8 @@ export async function receiveLoading(
     fail?: readonly number[]
     /** Serve every face at once: the faces are there before first layout. */
     warm?: boolean
+    /** Runs right after navigation, before any face arrives (an app's runtime). */
+    start?: (page: Page) => Promise<void>
     /** Runs in the page after the last state; its result is observed as `probe`. */
     probe?: (page: Page) => Promise<unknown>
   } = {}
@@ -170,7 +175,9 @@ export async function receiveLoading(
   try {
     const p = await context.newPage()
     p.setDefaultTimeout(60000)
-    const held = new Map<string, Route>()
+    const held = new Map<string, Route[]>()
+    const failedUrls = new Set<string>()
+    const released = new Set<string>()
     const requested = new Map<string, () => void>()
     const waits = new Map<string, Promise<void>>()
     for (const url of files.values())
@@ -186,10 +193,11 @@ export async function receiveLoading(
         })
       const rel = decodeURIComponent(url.pathname.replace(/^\/demo\//, ``))
       requests.set(rel, (requests.get(rel) ?? 0) + 1)
-      if (heldUrls.has(rel) && held.has(rel))
-        return route.fulfill({ status: 404, body: `` })
-      if (heldUrls.has(rel)) {
-        held.set(rel, route)
+      // A face that already failed fails again; other requests for a held
+      // face (engines may ask once per family that names it) wait with it.
+      if (failedUrls.has(rel)) return route.fulfill({ status: 404, body: `` })
+      if (heldUrls.has(rel) && !released.has(rel)) {
+        held.set(rel, [...(held.get(rel) ?? []), route])
         requested.get(rel)?.()
         return
       }
@@ -203,6 +211,7 @@ export async function receiveLoading(
       return route.fulfill({ status: 404, body: `` })
     })
     await p.goto(`${origin}/fixture.html`, { waitUntil: `domcontentloaded` })
+    if (mode.start) await mode.start(p)
     const settle = () =>
       p.evaluate(
         () =>
@@ -237,6 +246,25 @@ export async function receiveLoading(
         )
       ),
     ])
+    // Local fallback faces load asynchronously when a runtime starts them
+    // (Firefox uses none until loaded): with a runtime, observe once one has
+    // loaded and none is still loading.
+    if (mode.start)
+      await p.evaluate(async () => {
+        const fallback = () =>
+          [...document.fonts].filter((f) => / fallback["']?$/.test(f.family))
+        for (let i = 0; i < 500; i++) {
+          const faces = fallback()
+          if (
+            faces.some((f) => f.status === `loaded`) &&
+            !faces.some((f) => f.status === `loading`)
+          )
+            break
+          await new Promise((r) => setTimeout(r, 10))
+        }
+        for (let i = 0; i < 3; i++)
+          await new Promise((r) => requestAnimationFrame(() => r(undefined)))
+      })
     await settle()
     const cdp =
       receivingBrowserChoice().engine === `chromium`
@@ -269,7 +297,9 @@ export async function receiveLoading(
     for (const weight of h.order) {
       const url = files.get(weight)!
       if (mode.fail?.includes(weight)) {
-        await held.get(url)!.fulfill({ status: 404, body: `` })
+        failedUrls.add(url)
+        for (const route of held.get(url) ?? [])
+          await route.fulfill({ status: 404, body: `` })
         const failed = await p.evaluate(
           async ([family, w]) => {
             for (let i = 0; i < 1000; i++) {
@@ -278,7 +308,7 @@ export async function receiveLoading(
                   f.weight === String(w) &&
                   f.status === `error` &&
                   (f.family.replace(/^["']|["']$/g, ``) === family ||
-                    /^Type(Asset|Block)Family-/.test(
+                    /^Type(Asset|Block)Family-[0-9a-f]+$/.test(
                       f.family.replace(/^["']|["']$/g, ``)
                     ))
               )
@@ -295,7 +325,9 @@ export async function receiveLoading(
         await snap(`${weight}:failed`)
         continue
       }
-      await held.get(url)!.fulfill({ path: path.join(demo, url) })
+      released.add(url)
+      for (const route of held.get(url) ?? [])
+        await route.fulfill({ path: path.join(demo, url) })
       // document.fonts.ready would wait for faces still held; wait for the
       // released weight's own faces instead.
       const loaded = await p.evaluate(
@@ -306,7 +338,7 @@ export async function receiveLoading(
                 f.weight === String(w) &&
                 f.status !== `unloaded` &&
                 (f.family.replace(/^["']|["']$/g, ``) === family ||
-                  /^Type(Asset|Block)Family-/.test(
+                  /^Type(Asset|Block)Family-[0-9a-f]+$/.test(
                     f.family.replace(/^["']|["']$/g, ``)
                   ))
             )
@@ -328,7 +360,10 @@ export async function receiveLoading(
     observe(
       `requests`,
       Object.fromEntries(
-        [...files].map(([w, url]) => [w, requests.get(url) ?? 0])
+        [...files].map(([w, url]) => [
+          w,
+          { requests: requests.get(url) ?? 0, rules: faceRules(url) },
+        ])
       )
     )
     await cdp?.detach().catch(() => undefined)

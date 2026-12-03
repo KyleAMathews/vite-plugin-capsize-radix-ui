@@ -324,6 +324,22 @@ generic class (sans, serif, mono); the metric is optimized within it.
   source. New laws: a failed face (404) keeps geometry, is requested once and
   is reported by `fontStatus`; cold and warm loads end in the same geometry;
   a theme's stack always loads.
+- Engines on one OS read `ex` differently: macOS Chrome measures the `x`
+  outline; macOS Firefox and every Linux engine read OS/2 `sxHeight`.
+  Preparation now repairs a prepared font's `sxHeight` to its outline's top
+  (Josefin Sans 378 to 414 of 1000), so all engines agree and one fallback
+  face per local font is exact everywhere.
+- Linux WebKit resolves `local("Arial")`, `"Times New Roman"` and `"Courier
+  New"` to Liberation through fontconfig aliases (Chromium and Firefox do
+  not), so Liberation faces rank most preferred; they exist only on Linux.
+- Firefox (macOS and Linux) loads no `local()` fallback face while the web
+  face it stands in for is loading, and shows the generic family. One
+  `document.fonts.load()` of the fallback family makes it use the face, so
+  `loadFonts(theme)` starts `loadFallbackFonts(theme)` first; the laws run
+  with that runtime. Even so, Firefox sometimes drops back to the generic
+  family about a second into the swap period (1 of 3 runs of a minimal
+  page): CSS-only pages, as with next/font and Fontaine, get no adjusted
+  fallback in Firefox. Open.
 - Cap-pinned study (font files only, 190-character paragraph): the best of 7
   local fonts per face gave a median 6.2% per-glyph error, Arial alone 10.2%;
   condensed and monospace families need narrow and mono candidates. A pure

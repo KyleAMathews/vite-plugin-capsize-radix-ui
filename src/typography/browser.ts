@@ -98,6 +98,7 @@ export function fontStatus(theme: {
   renderedFamilies(role?: `body` | `heading` | `code`): readonly {
     family: string
     rendered: readonly string[]
+    fallbacks?: readonly string[]
   }[]
 }): FontFaceStatus[] {
   const authored = new Map<string, string>()
@@ -119,9 +120,12 @@ export function fontStatus(theme: {
 
 /**
  * Load every web face a theme renders, at 400 and 700 in both styles, and
- * report their status. Local fallback faces are not requested: a fallback
- * face whose font is not installed on this OS fails by design, and
- * `document.fonts.load()` of a whole stack rejects for it.
+ * report their status. Its local fallback faces are started first: Firefox
+ * does not load a local() fallback face while the web face it stands in for
+ * is loading, so without this it shows the generic family instead (measured
+ * 2026-12-02 on macOS and Linux). Fallback faces whose font is not installed
+ * fail by design and are ignored; `document.fonts.load()` of a whole stack
+ * rejects for them.
  *
  * ```ts
  * await loadFonts(theme) // → fontStatus(theme) once every load has settled
@@ -131,20 +135,38 @@ export async function loadFonts(
   theme: Parameters<typeof fontStatus>[0],
   weights: readonly number[] = [400, 700]
 ): Promise<FontFaceStatus[]> {
+  const local = loadFallbackFonts(theme, weights)
   const names = new Set<string>()
   for (const role of [`body`, `heading`, `code`] as const)
     for (const { rendered } of theme.renderedFamilies(role))
       for (const name of rendered) names.add(name)
-  await Promise.allSettled(
-    [...names].flatMap((name) =>
-      weights.flatMap((weight) =>
-        [`normal`, `italic`].map((style) =>
-          document.fonts.load(`${style} ${weight} 16px ${JSON.stringify(name)}`)
-        )
+  await Promise.allSettled([local, ...loadFamilies(names, weights)])
+  return fontStatus(theme)
+}
+
+/**
+ * Start a theme's local fallback faces and settle once each has loaded or
+ * failed (a face whose font this OS lacks fails by design). loadFonts calls
+ * it; on its own it is quick, since local faces read installed fonts.
+ */
+export async function loadFallbackFonts(
+  theme: Parameters<typeof fontStatus>[0],
+  weights: readonly number[] = [400, 700]
+): Promise<void> {
+  const names = new Set<string>()
+  for (const role of [`body`, `heading`, `code`] as const)
+    for (const { fallbacks = [] } of theme.renderedFamilies(role))
+      for (const name of fallbacks) names.add(name)
+  await Promise.allSettled(loadFamilies(names, weights))
+}
+
+const loadFamilies = (names: Set<string>, weights: readonly number[]) =>
+  [...names].flatMap((name) =>
+    weights.flatMap((weight) =>
+      [`normal`, `italic`].map((style) =>
+        document.fonts.load(`${style} ${weight} 16px ${JSON.stringify(name)}`)
       )
     )
   )
-  return fontStatus(theme)
-}
 
 export { normalizeControlInputs, observeControlInputs } from "./native-inputs"
