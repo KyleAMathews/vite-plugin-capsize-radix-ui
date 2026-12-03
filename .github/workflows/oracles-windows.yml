@@ -18,7 +18,8 @@ on:
     branches: [css-lowering-optimizer]
 
 concurrency:
-  group: oracles-windows-${{ github.ref }}
+  # Untagged pushes (skipped runs) must not cancel a tagged run in progress.
+  group: oracles-windows-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[windows-oracles]') }}
   cancel-in-progress: true
 
 jobs:
