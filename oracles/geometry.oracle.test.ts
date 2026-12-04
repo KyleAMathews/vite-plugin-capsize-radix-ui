@@ -407,14 +407,21 @@ oracleProperty({
       )
     // The cap-unit lowercase is judged on every platform; canvas ink only where
     // it is outline evidence (oracles/platform-text.ts).
-    return (
-      near(actual.layout.lowercase, expected.lowercase, `reference scale`) ??
-      (canvasInkIsOutline()
-        ? near(
-            actual.layout.canvasLowercase,
-            expected.lowercase,
+    // Each message names its measurement and carries the other one, so a
+    // platform's excess can be traced to metrics (1cap) or to canvas ink.
+    const both = `(1cap ${actual.layout.lowercase}, canvas ${actual.layout.canvasLowercase})`
+    const judged = (value: number, path: string) =>
+      Math.abs(value - expected.lowercase) <= 0.05
+        ? undefined
+        : violation(
+            `layout`,
+            `reference scale: ${path} expected ${expected.lowercase}, got ${value} ${both}`,
             `reference scale`
           )
+    return (
+      judged(actual.layout.lowercase, `1cap`) ??
+      (canvasInkIsOutline()
+        ? judged(actual.layout.canvasLowercase, `canvas`)
         : undefined) ??
       pass
     )
