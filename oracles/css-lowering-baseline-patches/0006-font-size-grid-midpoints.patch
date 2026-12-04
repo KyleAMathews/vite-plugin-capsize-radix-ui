@@ -1,0 +1,14 @@
+--- a/src/typography/font-size-grid.ts
++++ b/src/typography/font-size-grid.ts
+@@ -23,7 +23,10 @@
+   const step = gridStep(px)
+   // Subnormal sizes underflow the step to 0: no grid applies, keep the value.
+   if (!(step > 0)) return px
+-  const q = px / step
++  // A size exactly on a midpoint of the grid arrives with float noise from
++  // the physical-size path (1e-15 steps either way). Canonicalize the position
++  // to 1e-9 of a step first, so every midpoint ties to even as decided.
++  const q = Math.round((px / step) * 1e9) / 1e9
+   const r = Math.round(q)
+   const snapped = (Math.abs(q % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r) * step
+   return Number.isFinite(snapped) && snapped > 0 ? snapped : px

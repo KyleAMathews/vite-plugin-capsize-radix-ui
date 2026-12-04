@@ -24,25 +24,12 @@ export const roundHalfEven = (q: number) => {
   return Math.abs(q % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r
 }
 
-/**
- * The literals nearest to `px`. At a midpoint of the grid, within float noise,
- * the decision does not choose a side: both neighbours are nearest, and either
- * may be what the library emits (the float path of `physicalFontSize` decides).
- */
-export const literalCandidates = (px: number): number[] => {
-  if (!Number.isFinite(px) || px <= 0) return [px]
-  const step = gridStep(px)
-  const q = px / step
-  const lo = Math.floor(q)
-  if (Math.abs(q - lo - 0.5) < 1e-9) return [lo * step, (lo + 1) * step]
-  return [literalSize(px)]
-}
-
 /** The value Firefox stores for `px`, ties to even; non-positive or non-finite input is returned as is. */
 export const firefoxStored = (px: number) => {
   if (!Number.isFinite(px) || px <= 0) return px
   const step = gridStep(px)
-  return roundHalfEven(px / step) * step
+  // Float noise from the physical-size path must not decide an exact midpoint.
+  return roundHalfEven(Math.round((px / step) * 1e9) / 1e9) * step
 }
 
 /** A library literal: the snapped value the generated CSS declares. */

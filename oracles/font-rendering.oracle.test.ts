@@ -67,7 +67,7 @@ import {
   type RenderingHistory,
 } from "./font-rendering-inputs"
 import { readRasterPanels, corruptRaster } from "./font-rendering-raster"
-import { literalCandidates } from "./font-size-grid-model"
+import { literalSize } from "./font-size-grid-model"
 afterAll(closeFontRendering)
 const arbitrary = fc.record({
   face: fc.constantFrom(...renderingFaceIds),
@@ -149,12 +149,8 @@ for (const law of [`visible lowercase`, `authored line height`] as const)
         const raw = appearancePhysical(size, f)
         return {
           size,
-          // createTextStyle writes a literal: the grid value nearest the physical
-          // size. At an exact grid midpoint either neighbour may be written.
-          literals: literalCandidates(raw).map((px) => ({
-            px,
-            width: advance(px),
-          })),
+          // createTextStyle writes literal(physical(size)) (ties to even).
+          literal: { px: literalSize(raw), width: advance(literalSize(raw)) },
           // The ordinary control (row 2) writes raw CSS, size * expectedScale.
           raw: { px: raw, width: advance(raw) },
           line: size * h.leading,
@@ -223,22 +219,8 @@ for (const law of [`visible lowercase`, `authored line height`] as const)
               )
           } else {
             // Row 2 is the test's own raw control; rows 0 and 1 are the library's
-            // literal, which must be one of the grid candidates; the advance is
-            // then judged against the size the library actually wrote.
-            const target =
-              j === 2
-                ? m.raw
-                : m.literals.find((c) =>
-                    near(
-                      parseFloat(String(phase.style![`font-size`])),
-                      c.px,
-                      1e-9
-                    )
-                  )
-            if (!target)
-              return fail(
-                `checkpoint ${i}/${j} font-size ${String(phase.style![`font-size`])} is not a grid literal of ${m.raw.px}`
-              )
+            // literal.
+            const target = j === 2 ? m.raw : m.literal
             if (!near(row.width, target.width, 0.35))
               return fail(
                 `checkpoint ${i}/${j} original-size advance ${row.width} vs ${target.width}`
