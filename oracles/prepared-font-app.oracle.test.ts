@@ -48,6 +48,7 @@ import { launchReceivingBrowser } from "./browser-launch"
 import type { Browser } from "playwright"
 import type { NativeInputFamily } from "../src/typography/native-input-family"
 import type { PreparedFontFamily } from "../src/typography/prepared-font-family"
+import { literalSize } from "./font-size-grid-model"
 const repo = path.resolve(`.`)
 const req = createRequire(import.meta.url)
 const fontkit = createRequire(req.resolve(`@capsizecss/unpack`))(`fontkit`) as {
@@ -543,19 +544,23 @@ async function receive(h: H): Promise<Result> {
           },
           {
             expected: physical(h.size, reference),
-            expectedBody: physical(h.size * 2 ** -0.25, reference),
-            expectedInput: physical(
-              h.size *
-                (h.host === `base-ui`
-                  ? 1
-                  : h.host === `shadcn`
-                    ? 0.875
-                    : 2 ** -0.25),
-              reference
+            expectedBody: literalSize(physical(h.size * 2 ** -0.25, reference)),
+            expectedInput: literalSize(
+              physical(
+                h.size *
+                  (h.host === `base-ui`
+                    ? 1
+                    : h.host === `shadcn`
+                      ? 0.875
+                      : 2 ** -0.25),
+                reference
+              )
             ),
-            expectedHeading: physical(
-              h.size * 2,
-              mode === `asset` ? input.preparedBold : input.originalBold
+            expectedHeading: literalSize(
+              physical(
+                h.size * 2,
+                mode === `asset` ? input.preparedBold : input.originalBold
+              )
             ),
             base64: bytes.toString(`base64`),
             sample,
