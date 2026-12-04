@@ -55,6 +55,7 @@ import {
 } from "@tanstack/oracles"
 import inter from "@capsizecss/metrics/inter/regular"
 import { Typography } from "../src/typography/typography"
+import { literalSize } from "./font-size-grid-model"
 import { afterAll } from "vitest"
 import {
   renderFacadeStyles,
@@ -457,7 +458,7 @@ for (const law of [
       )
         return fail(`public result is malformed`)
       if (law === `reference scale`) {
-        if (o.tokens.length !== 9 || !px(o.scale.fontSize, m.customSize))
+        if (o.tokens.length !== 9 || !px(o.scale.fontSize, literalSize(m.customSize)))
           return fail(`scale helper or token count differs`)
         for (let i = 0; i < 9; i++)
           if (
@@ -465,7 +466,7 @@ for (const law of [
             o.tokens[i].step !== steps[i]
           )
             return fail(`token ${i + 1} reference size differs`)
-        if (!px(o.defaultScale.fontSize, m.base))
+        if (!px(o.defaultScale.fontSize, literalSize(m.base)))
           return fail(`default scale size differs`)
       } else if (law === `line height`) {
         if (o.tokens.length !== 9) return fail(`missing role tokens`)
