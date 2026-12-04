@@ -101,10 +101,14 @@ const expectedPhysical = (size: number, family: string, weight: number) => {
         : appearancePhysical(1, face)
   return computedSize(literalSize(size) * scale, engine)
 }
-// Inline code is a snapped literal of its own physical size.
-const expectedCodePhysical = (size: number, family: string, weight: number) => {
+// Inline code's raw physical size; the CSS literal is its snapped value.
+const expectedRawCodePhysical = (
+  size: number,
+  family: string,
+  weight: number
+) => {
   const face = anchor(family, weight)
-  return literalSize(face ? appearancePhysical(size, face) : size)
+  return face ? appearancePhysical(size, face) : size
 }
 const expectedLower = (size: number, family: string, weight: number) => {
   const face = anchor(family, weight)
@@ -963,20 +967,21 @@ for (const law of laws)
               const source = anchor(h.font, h.bodyWeight)
               // The code-rendering contract keeps a known code face normalized
               // when its source has no exact evidence; that is not x matching.
-              const physical = source
-                ? literalSize(
-                    (0.92 *
-                      expectedLower(m.base, h.font, h.bodyWeight) *
-                      code.unitsPerEm) /
-                      code.xHeight
-                  )
-                : expectedCodePhysical(0.92 * m.base, h.codeFont, h.bodyWeight)
+              // The code role's evidence is raw; the CSS literal and the
+              // measured code size are its snapped value.
+              const rawPhysical = source
+                ? (0.92 *
+                    expectedLower(m.base, h.font, h.bodyWeight) *
+                    code.unitsPerEm) /
+                  code.xHeight
+                : expectedRawCodePhysical(0.92 * m.base, h.codeFont, h.bodyWeight)
+              const physical = literalSize(rawPhysical)
               const evidence = p.codeEvidence
               if (
                 !evidence ||
                 evidence.status !== (source ? `ready` : `unverified`) ||
                 !near(evidence.fontSize ?? NaN, 0.92 * m.base, 0.01) ||
-                !near(evidence.physicalFontSize ?? NaN, physical, 0.01) ||
+                !near(evidence.physicalFontSize ?? NaN, rawPhysical, 0.01) ||
                 (source
                   ? evidence.source?.resource !== source.resource ||
                     evidence.code?.resource !== code.resource
