@@ -974,7 +974,11 @@ for (const law of laws)
                     expectedLower(m.base, h.font, h.bodyWeight) *
                     code.unitsPerEm) /
                   code.xHeight
-                : expectedRawCodePhysical(0.92 * m.base, h.codeFont, h.bodyWeight)
+                : expectedRawCodePhysical(
+                    0.92 * m.base,
+                    h.codeFont,
+                    h.bodyWeight
+                  )
               const physical = literalSize(rawPhysical)
               const evidence = p.codeEvidence
               if (

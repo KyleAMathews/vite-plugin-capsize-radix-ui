@@ -52,6 +52,7 @@ import {
   type Observation,
 } from "@tanstack/oracles"
 import { closeProseBrowser, renderProse } from "./integration-prose-driver"
+import { literalSize } from "./font-size-grid-model"
 import {
   proseUnits,
   proseRecipes,
@@ -94,9 +95,13 @@ function model(h: ProsePlan, trace: readonly Observation[]) {
       ([`radix`, `mui`] as const).map((host) => {
         const raw = observed?.phases?.[i]?.[host],
           nodes = Array.from({ length: p.count }, (_, j) => {
-            const size = j === 0 && p.targetHeading ? p.base * p.ratio : p.base,
+            // The font size is a snapped literal; the line box is leading
+            // times the raw calc size.
+            const rawSize =
+                j === 0 && p.targetHeading ? p.base * p.ratio : p.base,
+              size = literalSize(rawSize),
               line =
-                size * (j === 0 && p.targetHeading ? p.heading : p.leading),
+                rawSize * (j === 0 && p.targetHeading ? p.heading : p.leading),
               cap = (size * 1490) / 2048,
               input = raw?.requests[j],
               gap =
