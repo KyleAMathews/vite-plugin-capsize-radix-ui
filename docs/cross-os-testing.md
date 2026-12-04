@@ -332,3 +332,97 @@ are retained. The configured proxy returned403; authorized direct downloads
 succeeded. This resolves acquisition for these two binaries, without modifying
 the installed browser or establishing Windows/Linux/Safari coverage. Query-based
 target selection still controls; this does not invent a new version floor.
+
+## Windows oracle runs (GitHub Actions)
+
+`.github/workflows/oracles-windows.yml` runs the oracles on `windows-latest` in
+Chrome, Edge and Firefox 157. A `plan` job reads the request, and one job per
+browser-shard runs it. The planner is `scripts/windows-matrix.mjs`; each job runs
+`scripts/run-oracles.mjs --select`, which plans its own two local shards.
+
+### Triggering
+
+Put a tag in the head commit message of a push to `css-lowering-optimizer`.
+Plain `[windows-oracles]` is the full run. Options narrow it:
+
+| option | meaning | default |
+| --- | --- | --- |
+| `browser=` | comma list of `chrome`, `msedge`, `firefox` | all three |
+| `files=` | comma substrings of oracle paths, or `all` | `font-loading,geometry.oracle,integration.oracle,css-lowering.oracle` |
+| `tests=` | JavaScript regex over full test names (see below) | none: whole files |
+| `shards=` | jobs per browser | 6 |
+
+Examples:
+
+```text
+fix: lowering [windows-oracles]
+fix: lowering [windows-oracles browser=chrome files=oracles/integration.oracle tests=^integration-role-fidelity(?: | > )fixed seed 20261121: font inter$]
+docs: [windows-oracles browser=firefox files=oracles/css-lowering.oracle shards=2]
+```
+
+The same options are inputs of a manual run (Actions, "Oracles on Windows",
+Run workflow): `browsers`, `files`, `tests`, `shards`. The workflow must be on
+the default branch for a manual run.
+
+Rules for `tests=`:
+
+- It is matched against each test name as vitest `-t` sees it: describe titles
+  joined by spaces. `(?: | > )` accepts either separator.
+- The value runs to the first `]` in the tag, so the regex may not contain `]`.
+  It may contain spaces, `|`, `$` and `(`. It stays one line.
+- It applies in each selected file's job, so a file it cannot match runs nothing
+  but still starts a job. Name the file with `files=` (a full path such as
+  `oracles/integration.oracle` avoids `utility-integration.oracle` and
+  `headless-integration.oracle`, which a bare `integration.oracle` also matches).
+- A job whose files match nothing exits green with "no tests match". A typo in
+  `tests=` shows up as that message in every job's log.
+
+The workflow passes the regex to run-oracles through the job's environment as
+JSON, never through YAML, bash or a Windows command line, so no quoting applies.
+
+Untagged pushes start no oracle jobs (the plan job is skipped). A tagged push cancels an older tagged
+run on the same branch, and never an untagged one.
+
+### Full runs and the job layout
+
+Each browser's default selection is split into 6 jobs (18 in all) with a
+longest-first greedy over the committed `oracles/windows-durations.json`. A file
+whose time exceeds an even share of the browser's work splits into its
+properties; `integration.oracle.test.ts` (about 10,185 s on Windows) becomes six
+properties of 1,500 to 2,000 s each. Each job runs its own files, or a
+property subset, through run-oracles with two shards.
+
+With the current summary, every browser gets jobs of about 1,950, 1,955, 2,110,
+3,200, 3,260 and 3,230 s of work. The slowest is about 3,260 s, which at two
+shards is roughly 27 minutes of tests, plus about 1.5 minutes of listing and the
+checkout, install and build. These numbers are estimates until a Windows run
+measures them.
+
+### Durations
+
+`oracles/windows-durations.json` holds per-file and per-property seconds for
+Windows. It is built from `oracles/.cache/oracle-test-durations.json` (macOS and
+Linux) by `scripts/windows-durations.mjs`:
+
+- Each test's seconds are multiplied by its file's factor: integration 1.65
+  (10,185 s on Windows against 6,165 s on macOS), css-lowering 0.97 (1,670 s
+  against 1,716 s), and 1.65 for any other file.
+- Each job uploads its measured per-test seconds as an artifact,
+  `oracles-windows-durations-<browser>-<n>`, kept 30 days. To refresh the
+  summary with real Windows numbers, download them and run
+  `node scripts/windows-durations.mjs --measured <file>...`. A measured test
+  replaces its scaled value.
+
+run-oracles reads its own cache first; with no cache, as on CI, it reads the
+committed summary.
+
+### Browsers
+
+Chrome and Edge jobs launch the installed browsers through `CHROME_PATH`, so they
+install nothing. Firefox jobs install Playwright's Firefox 157 (build 1555,
+`playwright-core@1.64.0`) into `%LOCALAPPDATA%\ms-playwright`, cached with
+`actions/cache`. Firefox jobs also take `CHROME_PATH` from the runner's Chrome.
+WebKit is not installed on Windows.
+
+This is a planning change, not yet a measured one: the job layout, the artifact
+names and the Firefox-only install are verified only by a real run.

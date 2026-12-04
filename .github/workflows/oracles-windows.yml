@@ -2,39 +2,71 @@ name: Oracles on Windows
 
 # Receiving oracles on real Windows (DirectWrite, Windows' installed fonts) in
 # Chrome, Edge and Firefox 157. Runs on demand, or on a push to the
-# css-lowering-optimizer branch whose commit message contains
-# [windows-oracles] (workflow_dispatch needs the workflow on the default
-# branch first).
+# css-lowering-optimizer branch whose head commit message contains
+# [windows-oracles]. Options after the tag narrow the run, for example
+#   [windows-oracles browser=chrome files=oracles/integration.oracle tests=^integration-role-fidelity]
+# scripts/windows-matrix.mjs reads them and plans the jobs; see
+# docs/cross-os-testing.md. workflow_dispatch needs this workflow on the default
+# branch first.
 on:
   workflow_dispatch:
     inputs:
+      browsers:
+        description: Comma-separated browsers, from chrome, msedge, firefox
+        default: chrome,msedge,firefox
       files:
-        description: Comma-separated substrings of oracle file names (empty for all)
+        description: Comma-separated substrings of oracle paths, or all
         default: font-loading,geometry.oracle,integration.oracle,css-lowering.oracle
+      tests:
+        description: Optional JavaScript regex over full test names (vitest -t); empty runs whole files
+        default: ""
       shards:
-        description: Jobs per browser
-        default: "4"
+        description: Jobs per browser, balanced by duration
+        default: "6"
   push:
     branches: [css-lowering-optimizer]
 
 concurrency:
   # Untagged pushes (skipped runs) must not cancel a tagged run in progress.
-  group: oracles-windows-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[windows-oracles]') }}
+  group: oracles-windows-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[windows-oracles') }}
   cancel-in-progress: true
 
+env:
+  # Playwright 1.64.0 ships Firefox 157 as build 1555; the repo pins 1.62.1 (Firefox 153).
+  PLAYWRIGHT_CORE: 1.64.0
+
 jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[windows-oracles')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      run: ${{ steps.plan.outputs.run }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Plan the jobs
+        id: plan
+        # The commit message and inputs go through env, never into the script text.
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          INPUT_BROWSERS: ${{ inputs.browsers }}
+          INPUT_FILES: ${{ inputs.files }}
+          INPUT_TESTS: ${{ inputs.tests }}
+          INPUT_SHARDS: ${{ inputs.shards }}
+        run: node scripts/windows-matrix.mjs
+
   oracles:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[windows-oracles]')
+    needs: plan
+    if: needs.plan.outputs.run == 'true'
+    name: oracles ${{ matrix.name }}
     runs-on: windows-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      matrix:
-        browser: [chrome, msedge, firefox]
-        shard: [0, 1, 2, 3]
-    env:
-      FILES: ${{ github.event.inputs.files || 'font-loading,geometry.oracle,integration.oracle,css-lowering.oracle' }}
-      SHARDS: ${{ github.event.inputs.shards || '4' }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,63 +91,75 @@ jobs:
           pnpm prototype:prepare
           node demo/build.cjs
 
-      - name: Install browsers
+      # Chrome and Edge run the installed browsers through CHROME_PATH, and
+      # Firefox takes its CHROME_PATH from the runner's Chrome, so only the
+      # Firefox lane installs a browser.
+      - name: Playwright browser folder
+        if: matrix.browser == 'firefox'
+        id: playwright
+        shell: pwsh
+        run: echo "dir=$env:LOCALAPPDATA\ms-playwright" >> $env:GITHUB_OUTPUT
+
+      - name: Restore Playwright browsers
+        if: matrix.browser == 'firefox'
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.playwright.outputs.dir }}
+          key: ms-playwright-firefox-1555-core-${{ env.PLAYWRIGHT_CORE }}
+
+      - name: Install Firefox 157
+        if: matrix.browser == 'firefox'
         shell: bash
         run: |
-          pnpm exec playwright install chromium firefox webkit
-          # Firefox 157 (Playwright 1.64.0 build 1555), the build the macOS
-          # and Linux lanes use; the pinned Playwright ships Firefox 153.
           mkdir -p "$RUNNER_TEMP/pw164" && cd "$RUNNER_TEMP/pw164"
-          npm i --silent --no-save playwright-core@1.64.0
+          npm i --silent --no-save playwright-core@$PLAYWRIGHT_CORE
           node node_modules/playwright-core/cli.js install firefox
 
-      - name: Select this job's oracle files
+      - name: Run this job's oracles
         shell: bash
-        run: |
-          node -e '
-            const fs = require("fs")
-            const want = process.env.FILES.split(",").map((s) => s.trim()).filter(Boolean)
-            const all = [
-              ...fs.readdirSync("oracles").filter((f) => /\.oracle\.test\.(ts|tsx|mjs)$/.test(f)).map((f) => "oracles/" + f),
-              ...fs.readdirSync("tests").filter((f) => /\.test\.ts$/.test(f)).map((f) => "tests/" + f),
-            ]
-              .filter((f) => !/partial-font-refresh|prepared-input-refresh/.test(f) || process.env.BROWSER === "chrome")
-              .filter((f) => !want.length || want.some((w) => f.includes(w)))
-              .sort()
-            const mine = all.filter((_, i) => i % Number(process.env.SHARDS) === Number(process.env.SHARD))
-            fs.writeFileSync("job-files.txt", mine.join("\n"))
-            console.log(mine.join("\n") || "(no files)")
-          '
         env:
           BROWSER: ${{ matrix.browser }}
-          SHARD: ${{ matrix.shard }}
-
-      - name: Run oracles
-        shell: bash
-        env:
+          # JSON from the planner: file -> test-name regex, or null for the whole file.
+          SELECTION: ${{ matrix.selection }}
           TEMP: ${{ runner.temp }}
           TMP: ${{ runner.temp }}
         run: |
-          [ -s job-files.txt ] || { echo "no files for this job"; exit 0; }
+          printf '%s' "$SELECTION" > "$RUNNER_TEMP/selection.json"
           CHROME="C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
           EDGE="C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
           FIREFOX="$LOCALAPPDATA\\ms-playwright\\firefox-1555\\firefox\\firefox.exe"
-          case "${{ matrix.browser }}" in
-            chrome) ENV="ORACLE_BROWSER=chromium,CHROME_PATH=$CHROME" ;;
-            msedge) ENV="ORACLE_BROWSER=chromium,CHROME_PATH=$EDGE" ;;
-            firefox) ENV="ORACLE_BROWSER=firefox,FONT_SOURCE_BROWSER=firefox,CODE_BROWSER=firefox,COMPOSITION_BROWSER=firefox,FIREFOX_PATH=$FIREFOX,CHROME_PATH=$CHROME" ;;
+          case "$BROWSER" in
+            chrome) export ORACLE_BROWSER=chromium CHROME_PATH="$CHROME" ;;
+            msedge) export ORACLE_BROWSER=chromium CHROME_PATH="$EDGE" ;;
+            firefox)
+              export ORACLE_BROWSER=firefox FONT_SOURCE_BROWSER=firefox \
+                CODE_BROWSER=firefox COMPOSITION_BROWSER=firefox \
+                FIREFOX_PATH="$FIREFOX" CHROME_PATH="$CHROME" ;;
           esac
-          # No recorded Windows durations: the default budget (3x predicted
-          # plus 10 minutes) would stop shards early; the job timeout bounds them.
-          node scripts/run-oracles.mjs --no-record --shards 2 --shard-timeout 16200 --env "$ENV" $(cat job-files.txt) | tee run.log
+          # No recorded Windows durations here: run-oracles plans from the committed
+          # oracles/windows-durations.json. Each job's own run-oracles shards its files.
+          node scripts/run-oracles.mjs --no-record --shards 2 --shard-timeout 16200 \
+            --select "$RUNNER_TEMP/selection.json" \
+            --measured-out "$RUNNER_TEMP/measured.json" | tee run.log
 
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: oracles-windows-${{ matrix.browser }}-${{ matrix.shard }}
+          name: oracles-windows-${{ matrix.name }}
           path: |
             run.log
             ${{ runner.temp }}/oracle-shard-*
           if-no-files-found: warn
           retention-days: 14
+
+      # Measured per-test seconds on Windows: input to scripts/windows-durations.mjs
+      # (--measured) when the committed summary is refreshed.
+      - name: Upload measured durations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oracles-windows-durations-${{ matrix.name }}
+          path: ${{ runner.temp }}/measured.json
+          if-no-files-found: ignore
+          retention-days: 30

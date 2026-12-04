@@ -1,6 +1,8 @@
 // Run the reference oracle suite as duration-balanced parallel shards.
 //
 //   node scripts/run-oracles.mjs [--shards 4] [--chunk 90] [--plan] [--quick] [files...]
+//   node scripts/run-oracles.mjs --select selection.json [--measured-out run.json] [--no-record] [--shards 2]
+//     (--select: file -> null, a test-name regex, or {properties, tests}; see below)
 //   node scripts/run-oracles.mjs --hosts a.ssh,b.ssh --per-host 3 --remote-dir ~/work/repo
 //     [--env CHROME_PATH=/usr/bin/google-chrome,...] [--no-record]
 //
@@ -13,7 +15,9 @@
 // uv; greedy fallback) balances the units by the per-test durations earlier
 // runs recorded in oracles/.cache/oracle-test-durations.json. A shard is at
 // most two Vitest processes: whole files, then the rest filtered by a name
-// pattern (oracles/shard.vitest.config.ts).
+// pattern (oracles/shard.vitest.config.ts). Without a cache, the committed
+// oracles/windows-durations.json (Windows seconds) stands in for the legacy records.
+// Shards write their results to --measured-out, so a CI run can keep its numbers.
 import { spawn, spawnSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
@@ -37,6 +41,10 @@ const config = `oracles/reference-all.vitest.config.ts`
 const durationsFile = `oracles/.cache/oracle-test-durations.json`
 // Older per-file and per-property records, used where a test has none.
 const legacyFile = `oracles/.cache/oracle-durations.json`
+// Committed per-file and per-property seconds for Windows (scripts/windows-durations.mjs).
+// Used in place of the legacy records when there is no cache, as on a CI runner.
+const summaryFile = `oracles/windows-durations.json`
+const readJson = (file) => JSON.parse(fs.readFileSync(file, `utf8`))
 const vitest = (extra, opts) =>
   spawn(process.execPath, [`node_modules/vitest/vitest.mjs`, ...extra], opts)
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`)
@@ -152,6 +160,13 @@ const planOnly = flag(`--plan`)
 const quick = flag(`--quick`)
 // Other engines or premises: plan from the recorded durations, record none.
 const noRecord = flag(`--no-record`)
+// Writes this run's measured per-test seconds, whether or not the cache is kept.
+const measuredOut = option(`--measured-out`, ``)
+// --select: JSON object of file -> selection. null is the whole file; a string is
+// a test-name regex; { properties, tests } keeps the listed properties (first name
+// segments) and, optionally, the tests matching a regex. Names are matched as
+// vitest -t matches them: describe titles joined by spaces.
+const select = option(`--select`, ``)
 
 const included = (dir, pattern) =>
   fs.existsSync(dir)
@@ -160,12 +175,33 @@ const included = (dir, pattern) =>
         .filter((f) => pattern.test(f))
         .map((f) => `${dir}/${f}`)
     : []
-const files = args.length
-  ? args
-  : [
-      ...included(`oracles`, /\.oracle\.test\.(ts|tsx|mjs)$/),
-      ...included(`tests`, /\.test\.ts$/),
-    ].sort()
+const selection = select ? readJson(select) : undefined
+const filters = new Map(
+  Object.entries(selection ?? {}).flatMap(([file, source]) => {
+    if (source === null) return []
+    if (typeof source === `string`)
+      return [[file, { tests: new RegExp(source) }]]
+    return [
+      [
+        file,
+        {
+          properties: source.properties
+            ? new Set(source.properties)
+            : undefined,
+          tests: source.tests ? new RegExp(source.tests) : undefined,
+        },
+      ],
+    ]
+  })
+)
+let files = selection
+  ? Object.keys(selection)
+  : args.length
+    ? args
+    : [
+        ...included(`oracles`, /\.oracle\.test\.(ts|tsx|mjs)$/),
+        ...included(`tests`, /\.test\.ts$/),
+      ].sort()
 
 // Units: one per property id (the first name segment) of each file.
 // Listing imports every file (about 90s), so it is cached by file contents.
@@ -187,26 +223,30 @@ if (!fs.existsSync(listing)) {
     { stdio: `ignore` }
   )
 }
-const listed = fs.existsSync(listing)
-  ? JSON.parse(fs.readFileSync(listing, `utf8`))
-  : []
+const listed = fs.existsSync(listing) ? readJson(listing) : []
+if (!listed.length && filters.size) {
+  console.log(`could not list the tests of the selected files`)
+  process.exit(1)
+}
+if (!listed.length)
+  console.log(`warning: no tests listed; planning whole files`)
 // Tests by file and property; a test's id is `file::name` with the listing's
-// ` > ` separators.
+// ` > ` separators. Keys are forward-slashed, as the file list is (Windows).
 const tests = new Map(files.map((f) => [f, new Map()]))
 for (const t of listed) {
-  const file = path.relative(root, t.file)
+  const file = path.relative(root, t.file).split(path.sep).join(`/`)
   const property = t.name.split(` > `)[0]
   const byProperty = tests.get(file)
   if (!byProperty) continue
   if (!byProperty.has(property)) byProperty.set(property, [])
   byProperty.get(property).push(t.name)
 }
-const durations = fs.existsSync(durationsFile)
-  ? JSON.parse(fs.readFileSync(durationsFile, `utf8`))
-  : {}
+const durations = fs.existsSync(durationsFile) ? readJson(durationsFile) : {}
 const legacy = fs.existsSync(legacyFile)
-  ? JSON.parse(fs.readFileSync(legacyFile, `utf8`))
-  : {}
+  ? readJson(legacyFile)
+  : fs.existsSync(summaryFile)
+    ? readJson(summaryFile)
+    : {}
 // A test without its own record shares its property's (or file's) old time.
 function testEstimate(file, property, name) {
   const own = durations[`${file}::${name}`]
@@ -227,13 +267,27 @@ const units = []
 const estimate = {}
 const known = (xs) => xs.every((x) => x !== undefined)
 const sum = (xs) => xs.reduce((a, b) => a + b, 0)
+// A selected file is planned by its matching tests only, as explicit names.
+const kept = (file, name) => {
+  const filter = filters.get(file)
+  if (!filter) return true
+  const [property] = name.split(` > `)
+  return (
+    (!filter.properties || filter.properties.has(property)) &&
+    (!filter.tests || filter.tests.test(name.split(` > `).join(` `)))
+  )
+}
 for (const file of files) {
   const byProperty = tests.get(file)
   const add = (unit, costs) => {
     units.push(unit)
     if (costs.length && known(costs)) estimate[key(unit)] = sum(costs)
   }
-  if (byProperty.size <= 1 && !independent([...byProperty.values()].flat())) {
+  if (
+    !filters.has(file) &&
+    byProperty.size <= 1 &&
+    !independent([...byProperty.values()].flat())
+  ) {
     add(
       { file, property: null },
       [...byProperty].flatMap(([p, names]) =>
@@ -242,10 +296,15 @@ for (const file of files) {
     )
     continue
   }
-  for (const [property, names] of byProperty) {
+  for (const [property, all] of byProperty) {
+    const names = all.filter((n) => kept(file, n))
+    if (!names.length) continue
     const costs = names.map((n) => testEstimate(file, property, n))
-    if (!independent(names) || !known(costs) || sum(costs) <= chunk) {
-      add({ file, property }, costs)
+    if (!independent(all) || !known(costs) || sum(costs) <= chunk) {
+      add(
+        { file, property, ...(filters.has(file) ? { tests: names } : {}) },
+        costs
+      )
       continue
     }
     // Longest-first into the fewest chunks of about `chunk` seconds.
@@ -262,6 +321,17 @@ for (const file of files) {
       add({ file, property, part: n, tests: b.tests }, [b.load])
     )
   }
+}
+// A selected file whose tests match nothing drops out; with nothing left, stop.
+const emptied = files.filter(
+  (f) => filters.has(f) && !units.some((u) => u.file === f)
+)
+if (emptied.length) console.log(`no tests match in: ${emptied.join(`, `)}`)
+files = files.filter((f) => !emptied.includes(f))
+if (!units.length) {
+  console.log(`0 tests selected`)
+  if (measuredOut) fs.writeFileSync(measuredOut, `{}`)
+  process.exit(0)
 }
 function key(u) {
   return u.property
@@ -431,6 +501,8 @@ for (const i of plan.shards.keys())
       }
     }
   }
+if (measuredOut)
+  fs.writeFileSync(measuredOut, JSON.stringify(measured, null, 2))
 if (!quick && !noRecord) {
   Object.assign(durations, measured)
   fs.mkdirSync(path.dirname(durationsFile), { recursive: true })
@@ -444,7 +516,7 @@ const unrun = [...tests].flatMap(([file, byProperty]) =>
   outcomes.has(file)
     ? [...byProperty.values()]
         .flat()
-        .filter((n) => !(`${file}::${n}` in measured))
+        .filter((n) => kept(file, n) && !(`${file}::${n}` in measured))
     : []
 )
 console.log(
