@@ -46,6 +46,7 @@ import {
   type Observation,
 } from "@tanstack/oracles"
 import * as api from "../src/typography"
+import { literalSize } from "./font-size-grid-model"
 
 const optional = <T>(a: fc.Arbitrary<T>) => fc.option(a, { nil: undefined })
 const number = (min: number, max: number) =>
@@ -133,9 +134,32 @@ const constructors = api as unknown as Record<
 
 // Fieldwise inheritance does not borrow production's context merger or its
 // already-resolved root options. Every raw field changes one authored setting.
+// Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-03: a theme that
+// names no font gets the system font stack, sized as Inter. Copied from
+// src/typography/system-fonts.ts so the expectation stays the decided value.
+const defaultBodyFamily = [
+  `-apple-system`,
+  `BlinkMacSystemFont`,
+  `Segoe UI`,
+  `Roboto`,
+  `Noto Sans`,
+  `Ubuntu`,
+  `Cantarell`,
+  `Helvetica Neue`,
+  `Helvetica`,
+  `Liberation Sans`,
+  `Arial`,
+  `sans-serif`,
+  `Apple Color Emoji`,
+  `Segoe UI Emoji`,
+  `Noto Color Emoji`,
+]
+// The font-family a system role renders: the stack's exact faces after the
+// Apple keywords, behind the inherited --type-system-family property.
+const systemFamilyValue = `var(--type-system-family, -apple-system, BlinkMacSystemFont, "Typography system", "Segoe UI", "Roboto", "Noto Sans", "Ubuntu", "Cantarell", "Helvetica Neue", "Helvetica", "Liberation Sans", "Arial", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji")`
 function settings(root: Raw, local?: Raw) {
   const pick = <K extends keyof Raw>(key: K) => local?.[key] ?? root[key]
-  const body = pick(`body`) ?? [`Inter`]
+  const body = pick(`body`) ?? defaultBodyFamily
   return {
     title: pick(`title`) ?? `Untitled`,
     baseFontSize: String(pick(`size`) ?? 16) + `px`,
@@ -723,13 +747,16 @@ const properties = [
         const css = snapshot?.rootStyle
         if (
           !css ||
-          !near(Number.parseFloat(css[`font-size`]), e.size) ||
+          !near(Number.parseFloat(css[`font-size`]), literalSize(e.size)) ||
           !near(Number.parseFloat(css[`line-height`]), e.line)
         )
           return `selected size/leading did not reach scoped CSS`
         if (
           css[`font-family`] !==
-          e.options.bodyFontFamily
+          (JSON.stringify(e.options.bodyFontFamily) ===
+          JSON.stringify(defaultBodyFamily)
+            ? systemFamilyValue
+            : e.options.bodyFontFamily
             .map((name) =>
               [
                 `serif`,
@@ -742,7 +769,7 @@ const properties = [
                 ? name
                 : JSON.stringify(name)
             )
-            .join(`, `)
+            .join(`, `))
         )
           return `selected font did not reach scoped CSS`
         if (
