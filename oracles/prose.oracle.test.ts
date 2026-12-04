@@ -36,6 +36,7 @@
 import fc from "fast-check"
 import { oracleProperty, pass, violation } from "@tanstack/oracles"
 import { Typography } from "../src/typography/typography"
+import { literalSize } from "./font-size-grid-model"
 
 const arbitrary = fc.record({
   size: fc.double({ min: 10, max: 24, noNaN: true }),
@@ -106,7 +107,7 @@ function model(h: History) {
     table: {
       "border-collapse": `collapse`,
       width: `100%`,
-      "font-size": h.size,
+      "font-size": literalSize(h.size),
       "line-height": h.size * h.leading,
     },
     ":where(td, th)": {
