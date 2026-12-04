@@ -43,6 +43,7 @@ import {
   type Observation,
 } from "@tanstack/oracles"
 import { Typography } from "../src/typography/typography"
+import { literalSize } from "./font-size-grid-model"
 import { createMuiThemeOptions } from "../src/typography/mui"
 import { createRadixThemeOptions } from "../src/typography/radix"
 const arbitrary = fc.record({
@@ -286,7 +287,7 @@ for (const law of [
         return fail(`MUI native settings are missing`)
       if (law === `native roles`) {
         if (
-          !near(options.typography.fontSize, h.base) ||
+          !near(options.typography.fontSize, literalSize(h.base)) ||
           options.typography.fontFamily !== JSON.stringify(h.family) ||
           options.typography.fontWeightRegular !== h.weight ||
           options.typography.fontWeightBold !== h.bold
@@ -296,7 +297,7 @@ for (const law of [
           const role = options.typography[name as keyof typeof roles]
           if (
             !role ||
-            !px(role.fontSize, m.sizes[index]) ||
+            !px(role.fontSize, literalSize(m.sizes[index])) ||
             !px(
               role.lineHeight,
               m.sizes[index] * (heading ? h.heading : h.leading)
@@ -340,7 +341,7 @@ for (const law of [
           const root: Record<string, unknown> = nativeRoot
           if (
             root.fontFamily !== JSON.stringify(h.family) ||
-            !px(root.fontSize, h.base) ||
+            !px(root.fontSize, literalSize(h.base)) ||
             !px(root.lineHeight, h.base * h.leading) ||
             typeof root.fontSizeAdjust !== `string` ||
             root[`--type-font-metric`] !== `ex-height` ||
@@ -353,7 +354,7 @@ for (const law of [
             return fail(`portal reference context differs`)
           for (let i = 0; i < 9; i++)
             if (
-              !px(root[`--type-size-${i + 1}`], m.sizes[i]) ||
+              !px(root[`--type-size-${i + 1}`], literalSize(m.sizes[i])) ||
               !px(
                 root[`--type-line-height-${i + 1}`],
                 m.sizes[i] * h.leading
