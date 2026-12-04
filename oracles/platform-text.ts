@@ -65,10 +65,19 @@ export function textAdvance(
  * matches macOS exactly. Decision by Kyle Mathews (GitHub KyleAMathews),
  * 2026-12-01: on Linux, absolute x-height checks use `1cap`; canvas ink is
  * recorded but not judged.
+ *
+ * Windows (Chrome, Edge and Firefox over DirectWrite): canvas glyph bounds
+ * read high, +0.05 to +0.07px at most sizes and up to +0.28px at 9px, while
+ * the `1cap` lowercase layout uses is within 0.017px of the outline model for
+ * every face (text-reference-scale, measured 2026-12-04 on GitHub x64 and the
+ * local ARM64 VM alike). Decision by Kyle Mathews, 2026-12-04: the same
+ * premise as Linux; canvas ink is recorded but not judged on Windows. The
+ * painted-height tolerance stays tied to the advance premise only.
  */
 export const canvasInkIsOutline = (
-  premise: AdvancePremise = advancePremise()
-): boolean => premise === `exact-size`
+  premise: AdvancePremise = advancePremise(),
+  platform: string = process.platform
+): boolean => premise === `exact-size` && platform !== `win32`
 
 /**
  * Allowed difference, in device pixels, between the painted heights of two
@@ -79,4 +88,4 @@ export const canvasInkIsOutline = (
  */
 export const paintedHeightTolerance = (
   premise: AdvancePremise = advancePremise()
-): number => (canvasInkIsOutline(premise) ? 1 : 2)
+): number => (premise === `exact-size` ? 1 : 2)
