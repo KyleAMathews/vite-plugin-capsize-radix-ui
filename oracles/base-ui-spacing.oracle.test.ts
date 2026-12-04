@@ -53,6 +53,7 @@ import { createRadixThemeOptions } from "../src/typography/radix"
 import { createMuiThemeOptions } from "../src/typography/mui"
 import { createShadcnThemeOptions } from "../src/typography/shadcn"
 import { spacingModel } from "./integration-model"
+import { literalSize } from "./font-size-grid-model"
 import {
   referenceLineHeight,
   coreReferenceSizes,
@@ -228,7 +229,7 @@ function model(h: History) {
         "--type-list-item-gap": (rhythm * s.gap) / 2,
         "--type-list-indent": 1.5 * rhythm,
         "--type-blockquote-inset": 1.5 * rhythm,
-        "--type-size-3": s.base,
+        "--type-size-3": literalSize(s.base),
         "--type-line-height-3": referenceLineHeight(
           { ...h, leading: s.leading },
           s.base,
