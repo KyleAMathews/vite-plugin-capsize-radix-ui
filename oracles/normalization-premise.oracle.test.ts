@@ -45,6 +45,7 @@ import {
   type Observation,
 } from "@tanstack/oracles"
 import { createTextStyle } from "../src/typography/text-style"
+import { literalSize } from "./font-size-grid-model"
 const invalids = [0, -0, -1, NaN, Infinity, -Infinity] as const
 const fields = [`capHeight`, `xHeight`, `unitsPerEm`] as const
 const arbitrary = fc.record({
@@ -256,11 +257,13 @@ oracleProperty({
       )
     return Math.abs(
       physical -
-        appearancePhysical(m.size, {
+        literalSize(
+          appearancePhysical(m.size, {
           xHeight: h.xHeight,
           unitsPerEm: h.unitsPerEm,
-          appearance: { meanGlyphWidth: 500 },
-        })
+            appearance: { meanGlyphWidth: 500 },
+          })
+        )
     ) < 1e-9
       ? pass
       : fail(`exact correction misses the provisional apparent-size score`)
