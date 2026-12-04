@@ -89,11 +89,16 @@ export function loadBaseline(): Promise<LoweringModule> {
       const staging = `${directory}.build-${process.pid}-${Date.now()}`
       const tree = path.join(staging, `tree`)
       fs.mkdirSync(tree, { recursive: true })
-      const archive = execFileSync(`git`, [`archive`, sha, `src`], {
+      // Through a file: Windows' tar fails reading a large archive from stdin.
+      const archive = path.join(staging, `src.tar`)
+      execFileSync(`git`, [`archive`, `--output`, archive, sha, `src`], {
         cwd: root,
-        maxBuffer: 1 << 30,
       })
-      execFileSync(`tar`, [`-x`, `-C`, tree], { input: archive })
+      // Relative paths: GNU tar (Git for Windows) reads `D:` as a remote host.
+      execFileSync(`tar`, [`-x`, `-f`, `src.tar`, `-C`, `tree`], {
+        cwd: staging,
+      })
+      fs.rmSync(archive)
       // Plain patch(1): `git apply` inside this repository's cache directory
       // silently skips paths outside that directory.
       for (const patch of patches)
