@@ -28,6 +28,7 @@ import { oracleProperty, pass, violation } from "@tanstack/oracles"
 import { physicalFontSize } from "../src/typography/font-normalization"
 import { createTextStyle } from "../src/typography/text-style"
 import { physical } from "./apparent-size-model"
+import { literalSize } from "./font-size-grid-model"
 const modes = [
   `valid`,
   `missing-font`,
@@ -186,7 +187,7 @@ oracleProperty({
       near(o.value, m.size) &&
       near(o.rescaled, m.size) &&
       near(o.capital, m.size) &&
-      near(parseFloat(o.style?.[`font-size`]), m.size) &&
+      near(parseFloat(o.style?.[`font-size`]), literalSize(m.size)) &&
       near(parseFloat(o.style?.[`line-height`]), m.line) &&
       o.style?.[`font-size-adjust`] === `none` &&
       o.style?.[`padding-block-start`] ===
