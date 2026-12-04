@@ -32,11 +32,12 @@ export interface FacadeFrame {
   inlinePadding: number[]
   controlPadding: number[]
 }
+// toJSON() keys each @font-face rule as `@font-face N`; its descriptors are the value.
 const declarationCSS = (json: Styles) =>
   Object.entries(json)
     .map(
       ([selector, declarations]) =>
-        selector +
+        (selector.startsWith(`@font-face `) ? `@font-face` : selector) +
         `{` +
         Object.entries(declarations)
           .map(([p, v]) => p + `:` + v + `;`)
@@ -130,21 +131,10 @@ export async function renderFacadeStyles(
               `}`
           )
           .join(`\n`)
-        // toJSON() is a flat declaration map: the app supplies its font-face
-        // stylesheet (docs/typography-engine.md, "Create a theme"). The default
-        // system stack's `Typography system` faces are part of toString() and
-        // the alias sheet only, so the api route receives the same blocks the
-        // app would supply. Without them, Linux renders the native fallback face
-        // with unoverridden metrics and a helper baseline moves by a whole pixel.
-        const fontFaces = (css.match(/@font-face\s*\{[^}]*\}/g) ?? []).join(
-          `\n`
-        )
         const styles = Object.fromEntries(
-          Object.entries({
-            api: fontFaces + `\n` + declarationCSS(json),
-            css,
-            alias,
-          }).map(([route, sheet]) => [route, sheet + `\n` + helperCSS])
+          Object.entries({ api: declarationCSS(json), css, alias }).map(
+            ([route, sheet]) => [route, sheet + `\n` + helperCSS]
+          )
         )
         await page.evaluate(
           ({ styles, html }) => {

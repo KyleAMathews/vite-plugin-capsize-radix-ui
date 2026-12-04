@@ -109,6 +109,37 @@ export interface TypographyToken {
   headingLineHeight: number | null
 }
 export type Stylesheet = Record<string, Record<string, string>>
+// Stable across separately bundled entries, like scalarStylesheet.
+export const declarationMap = Symbol.for(
+  `typography.js.internal.declaration-map.v1`
+)
+/** Descriptors of one @font-face body; values may hold commas, quotes and parentheses. */
+function parseDescriptors(body: string): Record<string, string> {
+  const out: Record<string, string> = {}
+  let depth = 0,
+    quote = ``,
+    start = 0
+  const take = (end: number) => {
+    const part = body.slice(start, end).trim()
+    const colon = part.indexOf(`:`)
+    if (colon > 0)
+      out[part.slice(0, colon).trim()] = part.slice(colon + 1).trim()
+  }
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i]
+    if (quote) {
+      if (c === quote) quote = ``
+    } else if (c === `"` || c === `'`) quote = c
+    else if (c === `(`) depth++
+    else if (c === `)`) depth--
+    else if (c === `;` && depth === 0) {
+      take(i)
+      start = i + 1
+    }
+  }
+  take(body.length)
+  return out
+}
 export const typographySteps = [
   -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2,
 ] as const
@@ -823,12 +854,39 @@ export class Typography {
     return `${this.measures.rhythm(multiplier)}px`
   }
 
-  toJSON({
-    adapter = `css`,
-    scope = `.typography`,
-    density = 1,
-  }: StylesheetOptions = {}): Stylesheet {
+  /**
+   * The theme as a declaration map, keyed by selector, plus the `@font-face`
+   * rules its stacks need: the system stack's faces, the local fallback faces
+   * and the input faces. Each face is one key, `@font-face 1`, `@font-face 2`,
+   * …, in the order toString() writes them, with its descriptors as the value
+   * (`font-family`, `src`, `font-weight`, `size-adjust`, …). Consumers that
+   * write CSS emit each key's descriptors as one `@font-face` block.
+   */
+  toJSON(options: StylesheetOptions = {}): Stylesheet {
     if (this.referenceStatus.status === `unverified`) return {}
+    const faces = this.fontFaceDescriptors()
+    return { ...faces, ...this[declarationMap](options) }
+  }
+
+  /** The `@font-face` rules of this theme alone, as descriptor maps (see toJSON). */
+  private fontFaceDescriptors(): Stylesheet {
+    const css = [...this.inputFaceStyles([this]), ...this.fallbackFaceStyles([this])]
+    const faces: Stylesheet = {}
+    for (const block of css.join(`\n`).matchAll(/@font-face\s*\{([^}]*)\}/g))
+      faces[`@font-face ${Object.keys(faces).length + 1}`] = parseDescriptors(
+        block[1]
+      )
+    return faces
+  }
+
+  /** Package-private: the selector map without faces; the scalar emitters use it. */
+  [declarationMap](options: StylesheetOptions = {}): Stylesheet {
+    if (this.referenceStatus.status === `unverified`) return {}
+    const {
+      adapter = `css`,
+      scope = `.typography`,
+      density = 1,
+    } = options
     const { options: o } = this,
       tokens = this.tokens,
       body = tokens[2]

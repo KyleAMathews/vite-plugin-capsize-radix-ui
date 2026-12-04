@@ -68,6 +68,7 @@ function bindCodeCaptures(rules: CodeCaptureRules): CodeCaptureRules {
 
 import { omitRepeatedCustomProperties } from "./responsive-invariants"
 import type { Typography, StylesheetOptions } from "./typography"
+import { declarationMap } from "./typography"
 import { scopeStyles } from "./scope-styles"
 import { serializeStylesheetRules } from "./stylesheet-groups"
 import { portableBlockStylesheet, blockFontFamilies } from "./portable-block"
@@ -104,7 +105,7 @@ export function renderScalarStylesheet(
 ) {
   const portable = portableBlockStylesheet(
     theme,
-    bindCodeCaptures(theme.toJSON({ ...options, scope: `:scope` }))
+    bindCodeCaptures(theme[declarationMap]({ ...options, scope: `:scope` }))
   )
   return renderSnapshot(theme, portable.rules, portable.css, options)
 }
@@ -118,7 +119,7 @@ export function renderStylesheetSnapshots(
   const portable = themes.map((theme) =>
     portableBlockStylesheet(
       theme,
-      bindCodeCaptures(theme.toJSON({ ...options, scope: `:scope` })),
+      bindCodeCaptures(theme[declarationMap]({ ...options, scope: `:scope` })),
       force
     )
   )
