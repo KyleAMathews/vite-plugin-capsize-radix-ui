@@ -67,6 +67,7 @@ import {
   type SurfaceReceiving,
 } from "./surface-receiver"
 import { plan as targetModel } from "./surface-target-model"
+import { literalSize } from "./font-size-grid-model"
 afterAll(closeReceiver)
 afterAll(closeLifecycle)
 type RawSuccess = {
@@ -314,7 +315,9 @@ oracleProperty({
     const near = (a: number, b: number) =>
       Number.isFinite(a) && Math.abs(a - b) < 1e-8
     if (
-      !near(parseFloat(o.defaultScale.fontSize), m.base) ||
+      // The default helper's fontSize is a snapped literal (snappedPx); the
+      // model's base is raw, so compare against its literal.
+      !near(parseFloat(o.defaultScale.fontSize), literalSize(m.base)) ||
       !near(parseFloat(o.defaultScale.lineHeight), m.body(0)) ||
       !near(parseFloat(o.defaultRhythm), m.rhythm(1))
     )
