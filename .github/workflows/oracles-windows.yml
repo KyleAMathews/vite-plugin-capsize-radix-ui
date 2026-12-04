@@ -37,6 +37,9 @@ jobs:
       SHARDS: ${{ github.event.inputs.shards || '4' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The CSS-lowering baseline is built from a pinned older commit.
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
         with:
