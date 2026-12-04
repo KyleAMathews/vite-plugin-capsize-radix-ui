@@ -799,7 +799,21 @@ export class Typography {
     return {
       ...codeSourceStyle(this, fontSize),
       "--type-reference-size": snappedPx(fontSize),
-      fontSize: snappedPx(physicalFontSize(fontSize, selectFontAnchor(this.fonts, this.options.bodyFontFamily[0], this.options.bodyWeight === `normal` ? 400 : this.options.bodyWeight === `bold` ? 700 : this.options.bodyWeight, `normal`))),
+      fontSize: snappedPx(
+        physicalFontSize(
+          fontSize,
+          selectFontAnchor(
+            this.fonts,
+            this.options.bodyFontFamily[0],
+            this.options.bodyWeight === `normal`
+              ? 400
+              : this.options.bodyWeight === `bold`
+                ? 700
+                : this.options.bodyWeight,
+            `normal`
+          )
+        )
+      ),
       ...(lineHeight === null ? {} : { lineHeight: `${lineHeight}px` }),
     }
   }
@@ -956,7 +970,9 @@ export class Typography {
         rules[`${scope} :where(.rt-Text.rt-r-size-${i + 1})`] = {
           ...resizedCodeSourceStyle(t.fontSize, t.bodyLineHeight!),
           "--type-reference-size": snappedPx(t.fontSize),
-          "font-size": this.fonts.length ? activeFontSize : snappedPx(t.fontSize),
+          "font-size": this.fonts.length
+            ? activeFontSize
+            : snappedPx(t.fontSize),
           "line-height": `${t.bodyLineHeight}px`,
         }
         rules[`${scope} :where(.rt-Heading.rt-r-size-${i + 1})`] = {
@@ -1051,10 +1067,13 @@ export class Typography {
   /** Package-private scalar emission retains its normal prepared-source prelude. */
   [scalarStylesheet](options?: StylesheetOptions): string {
     const themes = [this, ...this.responsiveVariants.map((v) => v.theme)]
+    const rules = renderScalarStylesheet(this, options)
+    // A theme that emits no rules (unresolved normal face) emits no faces.
+    if (!rules.trim()) return rules
     return [
       ...this.inputFaceStyles(themes),
       ...this.fallbackFaceStyles(themes),
-      renderScalarStylesheet(this, options),
+      rules,
     ].join(`\n\n`)
   }
 
@@ -1068,6 +1087,8 @@ export class Typography {
       [this, ...variants.map((v) => v.theme)],
       options
     )
+    // A theme that emits no rules (unresolved normal face) emits no faces.
+    if (snapshots.every((snapshot) => !snapshot.trim())) return ``
     return optimizeStylesheet(
       [
         ...faces,

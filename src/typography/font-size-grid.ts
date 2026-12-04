@@ -16,14 +16,17 @@ export function gridStep(px: number): number {
 
 /**
  * The multiple of `gridStep(px)` Firefox stores for `px`: the nearest, a tie
- * going to the even mantissa. Non-positive or non-finite input is returned unchanged.
+ * going to the even mantissa. Non-positive, non-finite or subnormal input is returned unchanged.
  */
 export function snapFontSize(px: number): number {
   if (!Number.isFinite(px) || px <= 0) return px
   const step = gridStep(px)
+  // Subnormal sizes underflow the step to 0: no grid applies, keep the value.
+  if (!(step > 0)) return px
   const q = px / step
   const r = Math.round(q)
-  return (Math.abs(q % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r) * step
+  const snapped = (Math.abs(q % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r) * step
+  return Number.isFinite(snapped) && snapped > 0 ? snapped : px
 }
 
 /** A literal size, as a declaration value. */

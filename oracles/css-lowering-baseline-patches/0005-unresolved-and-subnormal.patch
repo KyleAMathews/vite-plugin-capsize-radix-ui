@@ -1,0 +1,90 @@
+Fixes to the system font default and the size grid (2026-12-03): a theme that emits
+no rules emits no faces, and subnormal sizes keep their value instead of NaN.
+
+diff --color -ru base5-orig-src/typography/font-size-grid.ts base5/src/typography/font-size-grid.ts
+--- a/src/typography/font-size-grid.ts	2026-12-03 18:29:34
++++ b/src/typography/font-size-grid.ts	2026-12-03 18:29:34
+@@ -16,14 +16,17 @@
+ 
+ /**
+  * The multiple of `gridStep(px)` Firefox stores for `px`: the nearest, a tie
+- * going to the even mantissa. Non-positive or non-finite input is returned unchanged.
++ * going to the even mantissa. Non-positive, non-finite or subnormal input is returned unchanged.
+  */
+ export function snapFontSize(px: number): number {
+   if (!Number.isFinite(px) || px <= 0) return px
+   const step = gridStep(px)
++  // Subnormal sizes underflow the step to 0: no grid applies, keep the value.
++  if (!(step > 0)) return px
+   const q = px / step
+   const r = Math.round(q)
+-  return (Math.abs(q % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r) * step
++  const snapped = (Math.abs(q % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r) * step
++  return Number.isFinite(snapped) && snapped > 0 ? snapped : px
+ }
+ 
+ /** A literal size, as a declaration value. */
+Only in base5-orig-src/typography: mui.ts.orig
+Only in base5-orig-src/typography: shadcn.ts.orig
+diff --color -ru base5-orig-src/typography/typography.ts base5/src/typography/typography.ts
+--- a/src/typography/typography.ts	2026-12-03 18:29:34
++++ b/src/typography/typography.ts	2026-12-03 18:29:34
+@@ -798,7 +798,21 @@
+     return {
+       ...codeSourceStyle(this, fontSize),
+       "--type-reference-size": snappedPx(fontSize),
+-      fontSize: snappedPx(physicalFontSize(fontSize, selectFontAnchor(this.fonts, this.options.bodyFontFamily[0], this.options.bodyWeight === `normal` ? 400 : this.options.bodyWeight === `bold` ? 700 : this.options.bodyWeight, `normal`))),
++      fontSize: snappedPx(
++        physicalFontSize(
++          fontSize,
++          selectFontAnchor(
++            this.fonts,
++            this.options.bodyFontFamily[0],
++            this.options.bodyWeight === `normal`
++              ? 400
++              : this.options.bodyWeight === `bold`
++                ? 700
++                : this.options.bodyWeight,
++            `normal`
++          )
++        )
++      ),
+       ...(lineHeight === null ? {} : { lineHeight: `${lineHeight}px` }),
+     }
+   }
+@@ -955,7 +969,9 @@
+         rules[`${scope} :where(.rt-Text.rt-r-size-${i + 1})`] = {
+           ...resizedCodeSourceStyle(t.fontSize, t.bodyLineHeight!),
+           "--type-reference-size": snappedPx(t.fontSize),
+-          "font-size": this.fonts.length ? activeFontSize : snappedPx(t.fontSize),
++          "font-size": this.fonts.length
++            ? activeFontSize
++            : snappedPx(t.fontSize),
+           "line-height": `${t.bodyLineHeight}px`,
+         }
+         rules[`${scope} :where(.rt-Heading.rt-r-size-${i + 1})`] = {
+@@ -1050,10 +1066,13 @@
+   /** Package-private scalar emission retains its normal prepared-source prelude. */
+   [scalarStylesheet](options?: StylesheetOptions): string {
+     const themes = [this, ...this.responsiveVariants.map((v) => v.theme)]
++    const rules = renderScalarStylesheet(this, options)
++    // A theme that emits no rules (unresolved normal face) emits no faces.
++    if (!rules.trim()) return rules
+     return [
+       ...this.inputFaceStyles(themes),
+       ...this.fallbackFaceStyles(themes),
+-      renderScalarStylesheet(this, options),
++      rules,
+     ].join(`\n\n`)
+   }
+ 
+@@ -1067,6 +1086,8 @@
+       [this, ...variants.map((v) => v.theme)],
+       options
+     )
++    // A theme that emits no rules (unresolved normal face) emits no faces.
++    if (snapshots.every((snapshot) => !snapshot.trim())) return ``
+     return [
+       ...faces,
+       snapshots[0],
+Only in base5-orig-src/typography: typography.ts.orig
