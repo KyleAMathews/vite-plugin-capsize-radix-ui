@@ -249,10 +249,15 @@ export async function renderStyle(
           const reference = PNG.sync.read(
             await page.screenshot({ clip: result.clip, animations: `disabled` })
           )
+          // `clip`, not `hidden`: Firefox 157 re-lays out a tight-leading
+          // block that is a scroll container (`hidden` moves its first
+          // baseline down by a device row, and grows its height), while
+          // `clip` leaves layout unchanged and clips identically in
+          // Chromium and WebKit.
           await page.evaluate((clipping) => {
             const root = document.getElementById(`oracle-fixture`)!
             const target = clipping === `self` ? root.firstElementChild! : root
-            ;(target as HTMLElement).style.overflow = `hidden`
+            ;(target as HTMLElement).style.overflow = `clip`
           }, plan.clipping)
           const clipped = PNG.sync.read(
             await page.screenshot({ clip: result.clip, animations: `disabled` })
