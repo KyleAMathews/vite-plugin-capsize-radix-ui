@@ -67,6 +67,7 @@ import {
 } from "@tanstack/oracles"
 import { enginePremise, paintedHeightTolerance } from "./platform-text"
 import { Typography, type TypographyOptions } from "../src/typography"
+import { literalSize } from "./font-size-grid-model"
 import { createMuiThemeOptions } from "../src/typography/mui"
 import { codeAnchors, codeFontIds, anchor } from "./code-font-inputs"
 import {
@@ -507,7 +508,11 @@ function model(history: H) {
     }
     const predictions = Object.fromEntries(
       Object.entries(roles).map(([id, r]) => {
-        let size = h.base * h.ratio ** r.scale,
+        const start = h.base * h.ratio ** r.scale
+        // The reference size is a snapped literal. Every later step multiplies,
+        // so the shown chain is the raw chain times this factor.
+        const literalFactor = literalSize(start) / start
+        let size = start,
           error = 0,
           inCode = false,
           weight = r.weight,
@@ -546,13 +551,19 @@ function model(history: H) {
         // unavailable. This predicts only unverified fallback geometry, not x fit.
         const face = anchor(h.code, weight, style) ?? anchor(h.code, 400, style)
         const physical = size * ratio()
+        const shown = physical * literalFactor
         return [
           id,
           {
             physical,
             weight,
             style,
-            advance: (physical * face.xAdvance) / face.unitsPerEm,
+            // Native mui inline code is a literal of its own physical size;
+            // radix code is a calc product of the snapped reference.
+            advance:
+              ((id.startsWith(`mui-`) ? literalSize(physical) : shown) *
+                face.xAdvance) /
+              face.unitsPerEm,
             rounding:
               (error * ratio() * face.xAdvance) / face.unitsPerEm + 1 / 60,
           },
