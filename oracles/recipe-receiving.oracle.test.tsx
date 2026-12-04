@@ -450,14 +450,54 @@ async function receive(h: H, compiled: (value: unknown) => void) {
     await page.setContent(
       `<!doctype html><style>${h.sources ? fontCSS : ``}\n${radixCSS}\n${h.host === `shadcn` ? tailwindCSS : ``}\nbody{margin:0}\n${r.css}</style>${r.styles}${r.html}`
     )
-    if (h.sources)
-      await page.evaluate(async (families) => {
-        await document.fonts.ready
-        const faces = [...document.fonts].filter((face) =>
-          families.includes(face.family.replaceAll(`"`, ``))
-        )
-        await Promise.all(faces.map((face) => face.load()))
+    if (h.sources) {
+      // With javaScriptEnabled:false, Firefox never settles a promise returned
+      // from page.evaluate (even `async () => 1` hangs), and FontFace.load()
+      // on a face no layout uses stays unloaded. So the four assets are
+      // loaded by layout instead: a hidden, out-of-flow probe uses each face,
+      // then is removed. Every engine then reaches the same loaded set, and the
+      // wait is a polled predicate with a finite timeout rather than a promise.
+      await page.evaluate((families) => {
+        const probe = document.createElement(`div`)
+        probe.setAttribute(`data-font-preload`, ``)
+        probe.setAttribute(`aria-hidden`, `true`)
+        probe.style.cssText = `position:absolute;visibility:hidden;left:-9999px;top:0;width:1px;height:1px;overflow:hidden`
+        for (const family of families)
+          for (const weight of [400, 700]) {
+            const span = document.createElement(`span`)
+            span.style.fontFamily = `"${family}"`
+            span.style.fontWeight = String(weight)
+            span.textContent = `x`
+            probe.appendChild(span)
+          }
+        document.body.appendChild(probe)
+        // Start font requests now: a synchronous layout is what asks for them,
+        // rather than a later refresh tick that a busy or background page may lack.
+        void probe.getBoundingClientRect()
       }, sourceFamilies)
+      await page
+        .waitForFunction(
+          (families) =>
+            [...document.fonts]
+              .filter((face) =>
+                families.includes(face.family.replaceAll(`"`, ``))
+              )
+              .every((face) => face.status === `loaded`),
+          sourceFamilies,
+          { polling: 50, timeout: 30000 }
+        )
+        .catch(async (error: Error) => {
+          const statuses = await page.evaluate(() =>
+            [...document.fonts].map(
+              (face) => `${face.family}/${face.weight}:${face.status}`
+            )
+          )
+          throw Error(`${error.message} face statuses: ${statuses.join(`, `)}`)
+        })
+      await page.evaluate(() =>
+        document.querySelector(`[data-font-preload]`)?.remove()
+      )
+    }
     for (const [phase, width] of widths.entries()) {
       if (h.container)
         await page
