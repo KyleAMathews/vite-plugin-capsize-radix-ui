@@ -543,24 +543,30 @@ async function receive(h: H): Promise<Result> {
             }
           },
           {
-            expected: physical(h.size, reference),
-            expectedBody: literalSize(physical(h.size * 2 ** -0.25, reference)),
-            expectedInput: literalSize(
-              physical(
+            // The normalized App text is createTextStyle's snapped literal of
+            // physical(size), so the reference control declares that literal.
+            expected: literalSize(physical(h.size, reference)),
+            // Native role sizes are the snapped reference literal times the face
+            // scale: the browser computes that product raw, so the control takes
+            // physical(literal(size)), not literal(physical(size)).
+            expectedBody: physical(
+              literalSize(h.size * 2 ** -0.25),
+              reference
+            ),
+            expectedInput: physical(
+              literalSize(
                 h.size *
                   (h.host === `base-ui`
                     ? 1
                     : h.host === `shadcn`
                       ? 0.875
-                      : 2 ** -0.25),
-                reference
-              )
+                      : 2 ** -0.25)
+              ),
+              reference
             ),
-            expectedHeading: literalSize(
-              physical(
-                h.size * 2,
-                mode === `asset` ? input.preparedBold : input.originalBold
-              )
+            expectedHeading: physical(
+              literalSize(h.size * 2),
+              mode === `asset` ? input.preparedBold : input.originalBold
             ),
             base64: bytes.toString(`base64`),
             sample,
