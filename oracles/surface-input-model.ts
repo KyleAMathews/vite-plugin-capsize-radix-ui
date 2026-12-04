@@ -93,6 +93,26 @@ function input(h: History): TypographyOptions | undefined {
     Object.assign(options, { [h.undefinedField]: undefined })
   return options
 }
+// Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-03: a theme that
+// names no font gets the system font stack, sized as Inter. Copied from
+// src/typography/system-fonts.ts so the model stays independent of the library.
+const defaultBodyFamily = [
+  `-apple-system`,
+  `BlinkMacSystemFont`,
+  `Segoe UI`,
+  `Roboto`,
+  `Noto Sans`,
+  `Ubuntu`,
+  `Cantarell`,
+  `Helvetica Neue`,
+  `Helvetica`,
+  `Liberation Sans`,
+  `Arial`,
+  `sans-serif`,
+  `Apple Color Emoji`,
+  `Segoe UI Emoji`,
+  `Noto Color Emoji`,
+]
 function model(h: History) {
   const i = input(h)
   const o = {
@@ -101,8 +121,9 @@ function model(h: History) {
     baseLineHeight: i?.baseLineHeight ?? 1.45,
     headerLineHeight: i?.headerLineHeight ?? 1.1,
     scaleRatio: i?.scaleRatio ?? 2,
-    bodyFontFamily: i?.bodyFontFamily ?? [`Inter`],
-    headerFontFamily: i?.headerFontFamily ?? i?.bodyFontFamily ?? [`Inter`],
+    bodyFontFamily: i?.bodyFontFamily ?? defaultBodyFamily,
+    headerFontFamily:
+      i?.headerFontFamily ?? i?.bodyFontFamily ?? defaultBodyFamily,
     codeFontFamily: i?.codeFontFamily ?? [`monospace`],
     codeBlockFontSize: `${Number.parseFloat(i?.baseFontSize ?? `16px`) * 0.85}px`,
     codeBlockLineHeight: `body`,
