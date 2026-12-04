@@ -1,4 +1,5 @@
 import { physical as appearancePhysical } from "./apparent-size-model"
+import { literalSize } from "./font-size-grid-model"
 import {
   normalizeControlInputs,
   observeControlInputs,
@@ -349,7 +350,11 @@ function reference(h: InputPlan) {
       host === `radix` ? 400 : h.weight,
       `normal`
     )
-    const physical = h.override || (face ? appearancePhysical(S, face) : S)
+    // The control's base size is a library literal (snapFontSize of the role size),
+    // scaled by the exact outline ratio in CSS; the reference follows that base.
+    const physical =
+      h.override ||
+      (face ? appearancePhysical(literalSize(S), face) : literalSize(S))
     text.style.cssText = `position:absolute;white-space:pre;display:block;line-height:1.5;font-family:${JSON.stringify(h.font)};font-weight:${host === `radix` ? 400 : h.weight};font-size:${physical}px;font-size-adjust:none;color:black;`
     text.style.left = `${r.left - f.left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft) + parseFloat(s.textIndent)}px`
     text.style.letterSpacing = s.letterSpacing
