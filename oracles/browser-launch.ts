@@ -8,7 +8,7 @@ import {
   type BrowserContextOptions,
   type LaunchOptions,
 } from "playwright"
-import { historySignal } from "./browser-test-scope"
+import { historySignal } from "./browser-test-scope.ts"
 
 const macFirefox157 = `/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox`
 /**
