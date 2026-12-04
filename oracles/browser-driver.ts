@@ -145,19 +145,39 @@ export async function renderStyle(
               span.style.cssText = `display:inline;font-size:0;font-size-adjust:none;line-height:0;margin:0;padding:0;vertical-align:baseline;`
               return span
             }
-            const first = marker()
+            // Only a trailing marker is used. A leading zero-font marker adds
+            // a line-box excess at tight leading in Firefox and Chromium, which
+            // is measurement scaffolding rather than layout; the trailing one
+            // leaves the box height exact.
             const last = marker()
             const content = document.createElement(`span`)
             content.textContent = plan.text
             const cap = document.createElement(`span`)
             cap.style.cssText = `position:absolute;height:1cap;width:0;visibility:hidden;`
-            text.append(first, content, last, cap)
+            text.append(content, last, cap)
             root.append(text)
             document.body.append(root)
             const box = text.getBoundingClientRect()
-            const start = first.getBoundingClientRect().top - box.top
             const end = last.getBoundingClientRect().top - box.top
             const lines = plan.text.split(`\n`).length
+            // Height of a one-line copy with the same declarations, so the
+            // pitch is (H(n) - H(1)) / (n - 1) and the first baseline is the
+            // last baseline less (n - 1) pitches.
+            const singleLineHeight = (source: HTMLElement, line: string) => {
+              const copy = source.cloneNode(false) as HTMLElement
+              copy.textContent = line
+              root.append(copy)
+              const height = copy.getBoundingClientRect().height
+              copy.remove()
+              return height
+            }
+            const advance =
+              lines > 1
+                ? (box.height -
+                    singleLineHeight(text, plan.text.split(`\n`)[0])) /
+                  (lines - 1)
+                : null
+            const start = advance === null ? end : end - (lines - 1) * advance
             const xHeight = (
               family: string,
               weight: number,
@@ -184,13 +204,11 @@ export async function renderStyle(
               // normalization, trimming or profile declarations are applied.
               const control = document.createElement(`div`)
               control.style.cssText = `position:absolute;left:-10000px;white-space:pre;width:max-content;font-family:Oracle-inter;font-size:${reference.size}px;line-height:${reference.leading};font-weight:${face.weight};font-style:${face.style}`
-              const a = marker(),
-                b = marker(),
-                body = document.createElement(`span`),
+              const body = document.createElement(`span`),
                 capProbe = document.createElement(`span`)
               body.textContent = plan.text
               capProbe.style.cssText = `position:absolute;height:1cap;width:0;visibility:hidden`
-              control.append(a, body, b, capProbe)
+              control.append(body, capProbe)
               root.append(control)
               native = {
                 cap: capProbe.getBoundingClientRect().height,
@@ -204,8 +222,8 @@ export async function renderStyle(
                 ),
                 advance:
                   lines > 1
-                    ? (b.getBoundingClientRect().top -
-                        a.getBoundingClientRect().top) /
+                    ? (control.getBoundingClientRect().height -
+                        singleLineHeight(control, plan.text.split(`\n`)[0])) /
                       (lines - 1)
                     : null,
               }
@@ -223,7 +241,7 @@ export async function renderStyle(
                 physicalSize
               ),
               leading: parseFloat(getComputedStyle(text).lineHeight),
-              advance: lines > 1 ? (end - start) / (lines - 1) : null,
+              advance,
               above: start,
               below: box.height - end,
               height: box.height,
