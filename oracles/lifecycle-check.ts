@@ -7,7 +7,7 @@ import type { ReceivingSummary } from "./lifecycle-types"
 import type { PublicInitial, PublicFrame } from "./lifecycle-observations"
 import { captureVerdict } from "./capture-verdict"
 import { exactSelection, hasGlyphEvidence } from "./font-receiving"
-import { generics } from "./surface-target-model"
+import { predictsAdvance, sameFamily } from "./surface-target-model"
 import { LifecycleReceivingError } from "./lifecycle-receiver"
 import type { History } from "./surface-input-model"
 import type { expected } from "./lifecycle-plan"
@@ -95,8 +95,11 @@ export function checkLifecycle(
             index,
             id: target.id,
           })
+      // Default system stack: no font file, so no advance prediction
+      // (decision 2026-12-04); family names compared by sameFamily.
+      const system = !predictsAdvance(target.families)
       if (
-        a.family !== c.family ||
+        !sameFamily(target.families, a.family, c.family) ||
         a.weight !== c.weight ||
         a.style !== c.style ||
         a.color !== c.color
@@ -114,9 +117,10 @@ export function checkLifecycle(
           id: target.id,
         })
       if (
-        !Number.isFinite(a.advance) ||
-        !Number.isFinite(c.advance) ||
-        Math.abs(a.advance - c.advance) > 0.05
+        !system &&
+        (!Number.isFinite(a.advance) ||
+          !Number.isFinite(c.advance) ||
+          Math.abs(a.advance - c.advance) > 0.05)
       )
         return fail(
           `${frame.phase}/${target.id}: wrong original-size glyph advance`
@@ -127,7 +131,7 @@ export function checkLifecycle(
     ).fontSamples
     const expectedFaces = new Set(
       e.surface.targets
-        .filter((t) => !generics.has(t.families[0].toLowerCase()))
+        .filter((t) => predictsAdvance(t.families))
         .map((t) => t.families[0] + `/` + t.weight)
     )
     if (

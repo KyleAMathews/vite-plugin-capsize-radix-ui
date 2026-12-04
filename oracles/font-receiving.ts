@@ -1,7 +1,7 @@
 import { enginePremise, textAdvance } from "./platform-text"
 import type { CDPSession } from "playwright"
 import type { plan } from "./surface-target-model"
-import { generics } from "./surface-target-model"
+import { predictsAdvance } from "./surface-target-model"
 import type { fontsFor, observeFixture } from "./surface-inputs"
 type Node = {
   nodeName: string
@@ -63,7 +63,7 @@ export async function selectedFonts(
   for (const target of p.targets) {
     const family = target.families[0],
       key = family + `/` + target.weight
-    if (generics.has(family.toLowerCase()) || faces.has(key)) continue
+    if (!predictsAdvance(target.families) || faces.has(key)) continue
     faces.add(key)
     const font = inputs.find(
       (f) => f.family === family && f.weight === target.weight

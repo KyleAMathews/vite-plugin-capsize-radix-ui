@@ -66,7 +66,11 @@ import {
   closeReceiver,
   type SurfaceReceiving,
 } from "./surface-receiver"
-import { plan as targetModel } from "./surface-target-model"
+import {
+  plan as targetModel,
+  predictsAdvance,
+  sameFamily,
+} from "./surface-target-model"
 import { literalSize } from "./font-size-grid-model"
 afterAll(closeReceiver)
 afterAll(closeLifecycle)
@@ -378,8 +382,11 @@ oracleProperty({
             sample.transform !== `none`
           )
             throw Error(`Surface shaping premise changed`)
+        // Default system stack (decision 2026-12-04): names compared by
+        // sameFamily; its advances aren't predicted (no font file).
+        const system = !predictsAdvance(target.families)
         if (
-          actual.family !== control.family ||
+          !sameFamily(target.families, actual.family, control.family) ||
           actual.weight !== control.weight ||
           actual.style !== control.style ||
           actual.color !== control.color
@@ -400,9 +407,10 @@ oracleProperty({
         )
           throw Error(`Surface clean line premise failed ` + target.id)
         if (
-          !Number.isFinite(actual.advance) ||
-          !Number.isFinite(control.advance) ||
-          Math.abs(actual.advance - control.advance) > 0.05
+          !system &&
+          (!Number.isFinite(actual.advance) ||
+            !Number.isFinite(control.advance) ||
+            Math.abs(actual.advance - control.advance) > 0.05)
         )
           return fail(
             `${route}/${target.id}: original-size glyph advance ${actual.advance} expected clean ${control.advance}`

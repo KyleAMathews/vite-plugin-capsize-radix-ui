@@ -3,7 +3,7 @@ import { createHash } from "node:crypto"
 import { createRequire } from "node:module"
 import fs from "node:fs"
 import path from "node:path"
-import { plan, generics } from "./surface-target-model"
+import { plan, generics, predictsAdvance } from "./surface-target-model"
 const root = owningRoot
 const require = createRequire(root + `/example/package.json`)
 const R = require(`@radix-ui/themes`)
@@ -28,7 +28,7 @@ const hash = (value: string | Uint8Array) =>
   createHash(`sha256`).update(value).digest(`hex`)
 function fontsFor(p: ReturnType<typeof plan>) {
   const descriptors = new Map<string, { family: string; weight: number }>()
-  for (const t of p.targets)
+  for (const t of p.targets.filter((t) => predictsAdvance(t.families)))
     for (const family of t.families)
       if (!generics.has(family.toLowerCase()))
         descriptors.set(family + `/` + t.weight, { family, weight: t.weight })

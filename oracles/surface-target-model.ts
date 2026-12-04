@@ -96,4 +96,38 @@ export function plan(h: History) {
   return { scope: m.scope, adapter: m.adapter, targets }
 }
 
-export { generics, ancestorColor }
+/**
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-04: a role that
+ * renders the default system font stack (it names no font) has no font file
+ * to predict glyph advances from: the OS picks the font. The surface laws keep
+ * every other check for it and skip the predicted advances and the exact-face
+ * samples. The stack starts with -apple-system (decision of 2026-12-03).
+ */
+const predictsAdvance = (families: readonly string[]) =>
+  !generics.has(families[0].toLowerCase()) &&
+  families[0].toLowerCase() !== `-apple-system`
+/**
+ * Whether two computed font-family values name the same families. For the
+ * default system stack the live family carries the library's exact-face
+ * family, Chromium writes BlinkMacSystemFont as system-ui and Firefox drops
+ * the Apple keywords (decisions of 2026-12-03), so those names are ignored.
+ */
+const sameFamily = (families: readonly string[], a: string, b: string) => {
+  if (predictsAdvance(families)) return a === b
+  const names = (family: string) =>
+    family
+      .split(`,`)
+      .map((n) => n.trim().replace(/^["']|["']$/g, ``))
+      .filter(
+        (n) =>
+          ![
+            `Typography system`,
+            `-apple-system`,
+            `BlinkMacSystemFont`,
+            `system-ui`,
+          ].includes(n)
+      )
+      .join(`,`)
+  return names(a) === names(b)
+}
+export { generics, ancestorColor, predictsAdvance, sameFamily }
