@@ -164,10 +164,9 @@ export async function renderStyle(
               style: string,
               size: number
             ) => {
-              // Measure at 8x the size: Firefox's canvas ink stops scaling
-              // above ~2048px (72px at 64x returned 17.06 instead of 39.30),
-              // while 8x stays linear in both Firefox and Chromium.
-              const scale = 8
+              // Finest scale that stays under Firefox's canvas saturation
+              // (~2048px; 72px at 64x returned 17.06 instead of 39.30).
+              const scale = Math.min(64, 1024 / size)
               const context = document.createElement(`canvas`).getContext(`2d`)!
               context.font = `${style} ${weight} ${scale * size}px "${family}"`
               const ink = context.measureText(`x`)

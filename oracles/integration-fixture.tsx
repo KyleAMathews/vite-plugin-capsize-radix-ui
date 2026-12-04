@@ -145,7 +145,11 @@ function geometry(id: string) {
     let lowercase: number | null = null
     if (evidence) {
       const context = document.createElement(`canvas`).getContext(`2d`)!
-      context.font = `${s.fontStyle} ${s.fontWeight} ${(64 * cap * evidence.unitsPerEm) / evidence.capHeight}px "${fontId}"`
+      // Finest scale that stays under Firefox's canvas saturation (~2048px):
+      // 64x for small text, 1024px at most for large text.
+      const unitPx = (cap * evidence.unitsPerEm) / evidence.capHeight
+      const scale = Math.min(64, 1024 / unitPx)
+      context.font = `${s.fontStyle} ${s.fontWeight} ${scale * unitPx}px "${fontId}"`
       const metrics = context.measureText(`x`)
       // Canvas ink is outline evidence only under the exact-size premise; on
       // Linux Chrome it is hinted, so the cap unit and the outline's
@@ -156,7 +160,7 @@ function geometry(id: string) {
           ? (cap * evidence.xHeight) / evidence.capHeight
           : (metrics.actualBoundingBoxAscent +
               metrics.actualBoundingBoxDescent) /
-            64
+            scale
     }
     return {
       above,
