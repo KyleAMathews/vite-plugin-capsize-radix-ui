@@ -1,4 +1,5 @@
 import { model, type History } from "./surface-input-model"
+import { literalSize } from "./font-size-grid-model"
 const steps = [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2]
 const ancestorColor = `rgb(9, 83, 137)`
 const generics = new Set([
@@ -40,7 +41,11 @@ export function plan(h: History) {
     heading,
     step,
     nativeSize,
-    size: m.size(step),
+    // Every role's reference size is written as a snapped literal (the
+    // `--type-reference-size` of block and native rules); the browser's
+    // font-size is that literal times the face scale, so the clean reference
+    // declares the literal, not the raw scale value.
+    size: literalSize(m.size(step)),
     line: heading ? m.heading(step) : m.body(step),
     family: stack(heading ? m.o.headerFontFamily : m.o.bodyFontFamily),
     families: heading ? m.o.headerFontFamily : m.o.bodyFontFamily,
