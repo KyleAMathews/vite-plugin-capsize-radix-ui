@@ -67,6 +67,7 @@ import {
   type RenderingHistory,
 } from "./font-rendering-inputs"
 import { readRasterPanels, corruptRaster } from "./font-rendering-raster"
+import { literalSize } from "./font-size-grid-model"
 afterAll(closeFontRendering)
 const arbitrary = fc.record({
   face: fc.constantFrom(...renderingFaceIds),
@@ -145,7 +146,9 @@ for (const law of [`visible lowercase`, `authored line height`] as const)
       const f = renderingFace(h.face)
       return renderingSizes(h).map((size) => ({
         size,
-        width: (appearancePhysical(size, f) * f.textAdvance) / f.unitsPerEm,
+        width:
+          (appearancePhysical(literalSize(size), f) * f.textAdvance) /
+          f.unitsPerEm,
         line: size * h.leading,
       }))
     },
