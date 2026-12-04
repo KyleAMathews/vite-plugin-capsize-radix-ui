@@ -146,8 +146,9 @@ for (const law of [`visible lowercase`, `authored line height`] as const)
       const f = renderingFace(h.face)
       return renderingSizes(h).map((size) => ({
         size,
+        // createTextStyle snaps the physical size: literal(physical(size)).
         width:
-          (appearancePhysical(literalSize(size), f) * f.textAdvance) /
+          (literalSize(appearancePhysical(size, f)) * f.textAdvance) /
           f.unitsPerEm,
         line: size * h.leading,
       }))
