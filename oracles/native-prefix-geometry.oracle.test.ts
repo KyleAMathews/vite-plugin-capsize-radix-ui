@@ -31,6 +31,7 @@ import { chromium, type Browser } from "playwright"
 import { oracleProperty, pass, violation } from "@tanstack/oracles"
 import { Typography } from "../src/typography"
 import { codeAnchors, codeFontSources } from "./code-font-inputs"
+import { literalSize } from "./font-size-grid-model"
 const require = createRequire(
   new URL(`../example/package.json`, import.meta.url)
 )
@@ -73,10 +74,13 @@ const model = (h: History) =>
               : nativeWidth < 768
                 ? 1.5
                 : 0.25
-        const size = body * 2 ** step,
+        // The font size is a snapped literal; the line box is leading times
+        // the raw calc size.
+        const raw = body * 2 ** step,
+          size = literalSize(raw),
           leading =
             role === `body` ? (patched ? 1.8 : 1.6) : patched ? 1.35 : 1.2
-        const line = size * leading
+        const line = raw * leading
         return {
           role,
           size,
