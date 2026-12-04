@@ -46,6 +46,8 @@ import {
 } from "./integration-browser-driver"
 import { compileIntegration } from "./integration-compiler"
 import { physical } from "./apparent-size-model"
+import { computedSize, literalSize } from "./font-size-grid-model"
+import { receivingBrowserChoice } from "./browser-launch"
 import { codeAnchors } from "./code-font-inputs"
 import { historySignal } from "./browser-test-scope"
 import type { IntegrationPlan } from "./integration-plan"
@@ -189,16 +191,22 @@ oracleProperty({
       fonts: true,
       font: h.font,
       size: a.kind === `mount` ? a.base : null,
+      // The literal is snapped to the grid for every engine; Firefox stores
+      // the computed size on that grid too (font-size-grid-model.ts).
       physicalSize:
         a.kind === `mount`
-          ? physical(
-              a.base,
-              codeAnchors.find(
-                (f) =>
-                  f.family === h.font &&
-                  f.weight === 400 &&
-                  f.style === `normal`
-              )!
+          ? computedSize(
+              literalSize(a.base) *
+                physical(
+                  1,
+                  codeAnchors.find(
+                    (f) =>
+                      f.family === h.font &&
+                      f.weight === 400 &&
+                      f.style === `normal`
+                  )!
+                ),
+              receivingBrowserChoice().engine
             )
           : null,
     })),
