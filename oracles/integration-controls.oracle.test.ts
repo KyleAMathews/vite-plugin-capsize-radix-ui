@@ -67,6 +67,8 @@ import {
   closeIntegrationBrowser,
 } from "./integration-browser-driver"
 import { fontIds } from "./font-fixtures"
+import { literalSize, computedSize } from "./font-size-grid-model"
+import { receivingBrowserChoice } from "./browser-launch"
 import { anchor } from "./code-font-inputs"
 import type { IntegrationPlan } from "./integration-fixture"
 afterAll(closeIntegrationBrowser)
@@ -328,6 +330,7 @@ const histories = {
     })),
   ],
 }
+const engine = receivingBrowserChoice().engine
 function outcome(trace: readonly Observation[]) {
   return trace[0]?.value as Outcome | undefined
 }
@@ -375,12 +378,17 @@ function model(h: IntegrationPlan, trace: readonly Observation[]) {
               : settings.bodyWeight
           : settings.bodyWeight
       const exact = anchor(settings.font, weight)
+      // A control's font size is its snapped reference literal times the
+      // face's font-scale: a calc product, raw in Chrome and stored in Firefox.
+      const literal = literalSize(S)
       return {
         weight,
         measuredResource: exact?.resource ?? null,
         lowercase: exact ? appearanceLowercase(S, exact) : null,
         size: S,
-        physicalSize: exact ? appearancePhysical(S, exact) : S,
+        physicalSize: exact
+          ? computedSize(literal * appearancePhysical(1, exact), engine)
+          : literal,
         line,
         cap: (S * 1490) / 2048,
         above: ((S * 1490) / 2048) * settings.above + settings.bleed,

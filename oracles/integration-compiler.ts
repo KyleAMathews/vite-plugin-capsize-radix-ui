@@ -58,7 +58,11 @@ export function compileIntegration(
         const theme = id.endsWith(`main`)
           ? t
           : new Typography(
-              { baseFontSize: `14px`, baseLineHeight: 1.5 },
+              {
+                baseFontSize: `14px`,
+                baseLineHeight: 1.5,
+                bodyFontFamily: [`Inter`],
+              },
               { fonts: codeAnchors }
             )
         const density = id.endsWith(`main`) ? h.density : 1
