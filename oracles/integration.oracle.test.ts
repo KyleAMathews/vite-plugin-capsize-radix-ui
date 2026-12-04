@@ -798,38 +798,47 @@ for (const law of laws)
                   )
                 continue
               }
-              if (
-                !a ||
-                !near(
-                  a.size,
-                  expectedPhysical(
-                    size,
-                    heading ? h.headingFont : h.font,
-                    heading ? h.headingWeight : h.bodyWeight
-                  ),
-                  0.01
-                ) ||
-                (!!anchor(
-                  heading ? h.headingFont : h.font,
-                  heading ? h.headingWeight : h.bodyWeight
-                ) &&
-                  !nearLower(
-                    a.lowercase ?? NaN,
-                    expectedLower(
-                      size,
-                      heading ? h.headingFont : h.font,
-                      heading ? h.headingWeight : h.bodyWeight
-                    )
-                  )) ||
-                !near(a.lineHeight, leading, 0.01) ||
-                a.weight !== String(heading ? h.headingWeight : h.bodyWeight) ||
-                a.color !== (heading ? h.headingColor : h.bodyColor) ||
-                a.adjust !== `none` ||
-                !a.family
-                  .toLowerCase()
-                  .includes((heading ? h.headingFont : h.font).toLowerCase())
+              const expectedSize = expectedPhysical(
+                size,
+                heading ? h.headingFont : h.font,
+                heading ? h.headingWeight : h.bodyWeight
               )
-                return fail(`${host} native role ${name} differs`)
+              const lowerApplies = !!anchor(
+                heading ? h.headingFont : h.font,
+                heading ? h.headingWeight : h.bodyWeight
+              )
+              const expectedLowercase = expectedLower(
+                size,
+                heading ? h.headingFont : h.font,
+                heading ? h.headingWeight : h.bodyWeight
+              )
+              const mismatches = a
+                ? [
+                    !near(a.size, expectedSize, 0.01) &&
+                      `size ${a.size} != ${expectedSize}`,
+                    lowerApplies &&
+                      !nearLower(a.lowercase ?? NaN, expectedLowercase) &&
+                      `lowercase ${a.lowercase} != ${expectedLowercase}`,
+                    !near(a.lineHeight, leading, 0.01) &&
+                      `lineHeight ${a.lineHeight} != ${leading}`,
+                    a.weight !==
+                      String(heading ? h.headingWeight : h.bodyWeight) &&
+                      `weight ${a.weight} != ${heading ? h.headingWeight : h.bodyWeight}`,
+                    a.color !== (heading ? h.headingColor : h.bodyColor) &&
+                      `color ${a.color} != ${heading ? h.headingColor : h.bodyColor}`,
+                    a.adjust !== `none` && `adjust ${a.adjust} != none`,
+                    !a.family
+                      .toLowerCase()
+                      .includes(
+                        (heading ? h.headingFont : h.font).toLowerCase()
+                      ) &&
+                      `family ${a.family} lacks ${heading ? h.headingFont : h.font}`,
+                  ].filter((mismatch): mismatch is string => !!mismatch)
+                : [`missing native role`]
+              if (mismatches.length)
+                return fail(
+                  `${host} native role ${name} differs: ${mismatches.join(`; `)}`
+                )
             }
           }
           if (law === `role fidelity`) {
