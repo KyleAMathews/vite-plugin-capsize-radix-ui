@@ -69,6 +69,18 @@ const histories: History[] = (
 const quick = process.env.FONT_LOADING_QUICK === `1`
 const enumerated = quick ? histories.slice(0, 4) : histories
 const label = (h: History) => `${h.family}/${h.order.join(`-`)}`
+/**
+ * Recorded platform exception (decision by Kyle Mathews, 2026-12-04): in
+ * Windows Chromium, synthetic bold leaves the layout x-height (1ex) as it is,
+ * where macOS and Linux Chromium raise it by 1/64 em. CSS cannot tell the two
+ * apart, so the library sizes synthetic-bold fallbacks for macOS and Linux,
+ * and a family that ships no 700 face is not judged there.
+ */
+const windowsSyntheticBold = (h: History) =>
+  !h.order.includes(700) &&
+  process.platform === `win32` &&
+  receivingBrowserChoice().engine === `chromium`
+const windowsSyntheticLimits = `Known platform exception (decision by Kyle Mathews, 2026-12-04): a family that ships no 700 face, in Windows Chromium. Its 700 heading is synthetic bold, which raises the layout x-height (1ex) by 1/64 em in macOS and Linux Chromium and leaves it as it is in Windows Chromium (measured at 1000px: 0.525625 vs 0.510 em for Instrument Serif); canvas ink grows by 1/64 em on both. CSS cannot tell the platforms apart and the library uses no runtime correction, so the fallback is sized for macOS and Linux and Windows moves 1/64 em per synthetic box (Instrument Serif: display 1.0px, heading 0.297px, heading baseline 1.297px). Those histories are not judged in Windows Chromium; Windows Firefox is.`
 
 /** The library's theme CSS for one family (body and headings), Radix adapter, prepared sources. */
 function themeOptions(family: string) {
@@ -180,7 +192,7 @@ oracleProperty({
   law: {
     statement: `For every demo family, from first paint on the fallback through each face's arrival, every single-line block's top, height and first baseline and every control's top and height move at most one layout unit (${tolerance.vertical}px) for each box at or above it, the rounding of boxes that each snap to whole units: vertical movement is at its known optimum, zero.`,
     authority,
-    limits,
+    limits: `${limits} ${windowsSyntheticLimits}`,
   },
   histories: { enumerated, states: [`loaded`] },
   reached: () => [`loaded`],
@@ -197,6 +209,8 @@ oracleProperty({
         `expected ${h.order.length + 1} states, got ${obs.length}`,
         `vertical optimum`
       )
+    // The recorded platform exception (see limits).
+    if (windowsSyntheticBold(h)) return pass
     for (const s of steps(obs)) {
       const v = verticalExcess(s.from.snapshot, s.to.snapshot)
       if (v.excess > 1e-6)
@@ -491,7 +505,7 @@ oracleProperty({
   law: {
     statement: `For every demo family and every local fallback face the platform renders with, moving any of its size-adjust, ascent, descent or line-gap overrides one step (0.5 percentage points) up or down never lowers the whole-load cost (vertical first, then width, then rewrap).`,
     authority,
-    limits: `${limits} One step each way per descriptor; a local optimum, not a global one. A theme that emits no fallback faces has no neighbors here; the vertical-optimum law covers it. Known rounding exception (decision by Kyle Mathews, 2026-12-04): Space Mono in Linux Chromium (Liberation Mono), where the exact x-height match lands three 1/64px units off the vertical plateau at the fixture's sizes and a +0.5pp neighbor ties vertically and wins on width (7.56% vs 8.01%); moving off the match costs vertical movement on macOS (a +-0.1pp width search failed vertical-optimum for every family), so the library keeps the exact match and this history is not judged there.`,
+    limits: `${limits} One step each way per descriptor; a local optimum, not a global one. A theme that emits no fallback faces has no neighbors here; the vertical-optimum law covers it. Known rounding exception (decision by Kyle Mathews, 2026-12-04): Space Mono in Linux Chromium (Liberation Mono), where the exact x-height match lands three 1/64px units off the vertical plateau at the fixture's sizes and a +0.5pp neighbor ties vertically and wins on width (7.56% vs 8.01%); moving off the match costs vertical movement on macOS (a +-0.1pp width search failed vertical-optimum for every family), so the library keeps the exact match and this history is not judged there. ${windowsSyntheticLimits}`,
   },
   histories: { enumerated, states: [`neighbors`] },
   reached: () => [`neighbors`],
@@ -534,6 +548,7 @@ oracleProperty({
       receivingBrowserChoice().engine === `chromium`
     )
       return pass
+    if (windowsSyntheticBold(h)) return pass
     const names = [
       ...new Set(
         trace.map((o) => o.checkpoint).filter((c) => c.startsWith(`neighbor:`))

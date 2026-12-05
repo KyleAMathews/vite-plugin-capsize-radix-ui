@@ -259,9 +259,16 @@ const histories = {
       name: `generated safe profile`,
       enters: [`certified`],
       build: (h: History): History => {
-        const ink = xNormalizedBounds(h.fontId, h.variant, texts[0])
+        // Only a shipped face has known ink, so only it can be certified: a
+        // drawn variant the family lacks (Instrument Serif bold-italic) falls
+        // back to the family's first shipped variant.
+        const variant = hasExactFace(h.fontId, h.variant)
+          ? h.variant
+          : (variants.find((v) => hasExactFace(h.fontId, v)) ?? h.variant)
+        const ink = xNormalizedBounds(h.fontId, variant, texts[0])
         return {
           ...h,
+          variant,
           text: texts[0],
           profile: {
             above: Math.max(1, ink.above + 0.02),
