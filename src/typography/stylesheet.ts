@@ -68,12 +68,24 @@ function bindCodeCaptures(rules: CodeCaptureRules): CodeCaptureRules {
 
 import { omitRepeatedCustomProperties } from "./responsive-invariants"
 import type { Typography, StylesheetOptions } from "./typography"
-import { declarationMap, scalarStylesheet } from "./internal-symbols"
+import { scalarStylesheet } from "./internal-symbols"
 import { scopeStyles } from "./scope-styles"
 import { serializeStylesheetRules } from "./stylesheet-groups"
 import { portableBlockStylesheet, blockFontFamilies } from "./portable-block"
 
 export { scalarStylesheet }
+
+/**
+ * The theme's selector rules, read through its public toJSON() as before faces
+ * joined the JSON, so a subclass that overrides toJSON still shapes toString().
+ * The `@font-face N` keys are dropped: the emitters write faces themselves.
+ */
+const selectorRules = (theme: Typography, options: StylesheetOptions) =>
+  Object.fromEntries(
+    Object.entries(theme.toJSON(options)).filter(
+      ([key]) => !key.startsWith(`@font-face `)
+    )
+  )
 
 function renderSnapshot(
   theme: Typography,
@@ -101,7 +113,7 @@ export function renderScalarStylesheet(
 ) {
   const portable = portableBlockStylesheet(
     theme,
-    bindCodeCaptures(theme[declarationMap]({ ...options, scope: `:scope` }))
+    bindCodeCaptures(selectorRules(theme, { ...options, scope: `:scope` }))
   )
   return renderSnapshot(theme, portable.rules, portable.css, options)
 }
@@ -115,7 +127,7 @@ export function renderStylesheetSnapshots(
   const portable = themes.map((theme) =>
     portableBlockStylesheet(
       theme,
-      bindCodeCaptures(theme[declarationMap]({ ...options, scope: `:scope` })),
+      bindCodeCaptures(selectorRules(theme, { ...options, scope: `:scope` })),
       force
     )
   )
