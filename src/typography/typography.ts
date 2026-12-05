@@ -16,8 +16,8 @@ import {
   type ParagraphSeparation,
 } from "./paragraphs"
 import { responsivePatches, responsiveQuery } from "./responsive"
+import { declarationMap, scalarStylesheet } from "./internal-symbols"
 import {
-  scalarStylesheet,
   renderScalarStylesheet,
   renderStylesheetSnapshots,
 } from "./stylesheet"
@@ -109,10 +109,7 @@ export interface TypographyToken {
   headingLineHeight: number | null
 }
 export type Stylesheet = Record<string, Record<string, string>>
-// Stable across separately bundled entries, like scalarStylesheet.
-export const declarationMap = Symbol.for(
-  `typography.js.internal.declaration-map.v1`
-)
+export { declarationMap }
 /** Descriptors of one @font-face body; values may hold commas, quotes and parentheses. */
 function parseDescriptors(body: string): Record<string, string> {
   const out: Record<string, string> = {}

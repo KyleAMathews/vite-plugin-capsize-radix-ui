@@ -68,16 +68,12 @@ function bindCodeCaptures(rules: CodeCaptureRules): CodeCaptureRules {
 
 import { omitRepeatedCustomProperties } from "./responsive-invariants"
 import type { Typography, StylesheetOptions } from "./typography"
-import { declarationMap } from "./typography"
+import { declarationMap, scalarStylesheet } from "./internal-symbols"
 import { scopeStyles } from "./scope-styles"
 import { serializeStylesheetRules } from "./stylesheet-groups"
 import { portableBlockStylesheet, blockFontFamilies } from "./portable-block"
 
-// Stable across separately bundled public ESM/CJS entries. The versioned key
-// identifies this private capability without adding a public stylesheet option.
-export const scalarStylesheet = Symbol.for(
-  `typography.js.internal.scalar-stylesheet.v1`
-)
+export { scalarStylesheet }
 
 function renderSnapshot(
   theme: Typography,
