@@ -530,7 +530,26 @@ interface Snapshot {
   rootStyle: Record<string, string> | undefined
   rules: string[]
   registrations: Record<string, Record<string, string>>
+  /** The @font-face rules toJSON carries, as descriptor maps. */
+  faces: Record<string, string>[]
 }
+/** Document-wide at-rules in a toJSON map: not selectors. */
+const registration = (key: string) => key.startsWith(`@property `)
+const face = (key: string) => key.startsWith(`@font-face `)
+/**
+ * Faces are page-wide: the same family, weight, style and source is one face.
+ * (A fallback family has one face per local font, the browser using the ones
+ * installed, so the source is part of the identity.)
+ */
+const faceKey = (f: Record<string, string>) =>
+  [
+    f[`font-family`],
+    f[`font-weight`] ?? `400`,
+    f[`font-style`] ?? `normal`,
+    f[`src`],
+  ]
+    .map((v) => (v ?? ``).replace(/^["']|["']$/g, ``))
+    .join(` / `)
 interface Outcome {
   ok: boolean
   error?: string
@@ -584,12 +603,16 @@ function driver(
           : t.resolve(quantity, h.step),
         status: t.referenceStatus,
         rootStyle: css[`#selected`],
-        // @property registers a type, not a selector. Retain these declarations
-        // separately so context-independent registrations remain observable.
-        rules: Object.keys(css).filter((key) => !key.startsWith(`@property `)),
+        // @property registers a type and @font-face a face, not a selector.
+        // Retain these declarations separately so context-independent
+        // registrations remain observable, and faces can be compared.
+        rules: Object.keys(css).filter((key) => !registration(key) && !face(key)),
         registrations: Object.fromEntries(
-          Object.entries(css).filter(([key]) => key.startsWith(`@property `))
+          Object.entries(css).filter(([key]) => registration(key))
         ),
+        faces: Object.entries(css)
+          .filter(([key]) => face(key))
+          .map(([, value]) => value),
       })
     }
     const root = snapshot(theme),
@@ -720,11 +743,23 @@ const properties = [
   {
     id: `context-css-handoff`,
     law: `context CSS handoff`,
-    statement: `For every selected context, scoped CSS carries its resolved body size, line height and font families when normal evidence is ready, and incomplete evidence remains visible.`,
+    statement: `For every selected context, scoped CSS carries its resolved body size, line height and font families when normal evidence is ready, and incomplete evidence remains visible; every @font-face rule a context emits agrees with every other context's rule for the same family, weight, style and source.`,
     check: (_h: History, o: Outcome, m: Model) => {
       const registrations = keys
         .map((key) => o[key])
         .find((s) => s?.status.status === `ready`)?.registrations
+      // Decision by Kyle Mathews, 2026-12-05: contexts may need different
+      // faces, but one family, weight, style and source must not be sized two ways.
+      const faces = new Map<string, string>()
+      for (const key of keys)
+        for (const f of o[key]?.faces ?? []) {
+          const id = faceKey(f),
+            descriptors = JSON.stringify(f),
+            seen = faces.get(id)
+          if (seen !== undefined && seen !== descriptors)
+            return `conflicting @font-face emitted for ${id}: ${seen} vs ${descriptors}`
+          faces.set(id, descriptors)
+        }
       for (const key of keys) {
         const snapshot = o[key],
           e = m[key]
@@ -816,6 +851,30 @@ for (const p of properties)
     calibrations: [
       ...(p.id === `context-css-handoff`
         ? [
+            {
+              name: `conflicting face`,
+              law: p.law,
+              // Every context on the system stack emits the system faces.
+              history: { constructed: `defaults` },
+              corrupt: (trace: readonly Observation[]) =>
+                trace.map((item) => {
+                  const o = item.value as Outcome
+                  const [first] = o.root!.faces
+                  return {
+                    ...item,
+                    value: {
+                      ...o,
+                      local: {
+                        ...o.local!,
+                        faces: [
+                          ...o.local!.faces,
+                          { ...first, "size-adjust": `150%` },
+                        ],
+                      },
+                    },
+                  }
+                }),
+            },
             {
               name: `unscoped text selector`,
               law: p.law,
