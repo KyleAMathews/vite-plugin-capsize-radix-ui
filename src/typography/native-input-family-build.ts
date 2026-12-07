@@ -52,10 +52,11 @@ export async function prepareNativeInputFamily(
         f.css.replace(JSON.stringify(f.family), JSON.stringify(family))
       )
       .join(`\n\n`),
-    faces: ready.map(({ resource, provenance, measurement }) => ({
+    faces: ready.map(({ resource, provenance, measurement, vertical }) => ({
       resource,
       provenance,
       measurement,
+      vertical,
     })),
   }
 }

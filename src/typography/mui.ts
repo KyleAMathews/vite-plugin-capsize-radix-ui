@@ -129,6 +129,9 @@ function createMuiScalarThemeOptions(
     }
   const o = typography.options,
     tokens = typography.tokens
+  // The text editor's height: MUI's frame keeps it; the input line box sits in it.
+  const editorHeight = tokens[2].fontSize * 1.4375
+  const inputBox = typography.inputLineBox(3)
   const stylesheet = typography.toJSON({ density })
   const root = cssObject(stylesheet[`.typography`])
   const role = (index: number, heading = false) => {
@@ -316,11 +319,18 @@ function createMuiScalarThemeOptions(
         styleOverrides: {
           root: control,
           input: {
-            height: `${tokens[2].fontSize * 1.4375}px`,
+            height: `${editorHeight}px`,
             '&:is(input):is(:not([type]),[type="text"])': {
               position: `relative`,
               top: `var(--type-input-offset, 0px)`,
-              lineHeight: `normal`,
+              // The editor is the input line box; margins keep MUI's frame.
+              ...(inputBox
+                ? {
+                    lineHeight: `${inputBox}px`,
+                    height: `${inputBox}px`,
+                    marginBlock: `${(editorHeight - inputBox) / 2}px`,
+                  }
+                : { lineHeight: `normal` }),
             },
           },
         },

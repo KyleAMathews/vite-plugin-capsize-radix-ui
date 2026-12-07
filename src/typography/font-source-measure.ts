@@ -3,6 +3,8 @@ import type { FontSourceAsset } from "./font-source-build"
 import type { CodeFontAnchor } from "./code-roles"
 import { appearanceCorpus, fontScale } from "./font-normalization"
 import { fallbackCharacters } from "./fallback-metrics"
+// fontkit names the OS/2 table by its tag.
+const os2 = `OS/2` as const
 interface OutlineFont {
   capHeight: number
   unitsPerEm: number
@@ -10,6 +12,15 @@ interface OutlineFont {
   descent: number
   lineGap: number
   xHeight?: number
+  hhea: { ascent: number; descent: number; lineGap: number }
+  [os2]: {
+    typoAscender: number
+    typoDescender: number
+    typoLineGap: number
+    winAscent: number
+    winDescent: number
+    fsSelection: { useTypoMetrics?: boolean }
+  }
   glyphForCodePoint(codePoint: number): { id: number; advanceWidth: number }
   variationAxes?: Record<string, unknown>
   fonts?: unknown[]
@@ -99,6 +110,23 @@ export async function measureFontSource(
           const g = font.glyphForCodePoint(c.charCodeAt(0))
           return g.id === 0 ? 0 : g.advanceWidth
         }),
+      },
+      vertical: {
+        hhea: {
+          ascent: font.hhea.ascent,
+          descent: -font.hhea.descent,
+          lineGap: font.hhea.lineGap,
+        },
+        typo: {
+          ascent: font[`OS/2`].typoAscender,
+          descent: -font[`OS/2`].typoDescender,
+          lineGap: font[`OS/2`].typoLineGap,
+        },
+        useTypoMetrics: !!font[`OS/2`].fsSelection.useTypoMetrics,
+        win: {
+          ascent: font[`OS/2`].winAscent,
+          descent: font[`OS/2`].winDescent,
+        },
       },
     }
     return fontScale(measurement) === undefined

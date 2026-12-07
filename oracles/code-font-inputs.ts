@@ -126,6 +126,21 @@ const parsed = resources.map((r) => {
             return sum + b.maxX - b.minX
           }, 0) / 238,
     },
+    // The vertical tables, read here independently of measureFontSource.
+    vertical: {
+      hhea: {
+        ascent: font.hhea.ascent,
+        descent: -font.hhea.descent,
+        lineGap: font.hhea.lineGap,
+      },
+      typo: {
+        ascent: font[`OS/2`].typoAscender,
+        descent: -font[`OS/2`].typoDescender,
+        lineGap: font[`OS/2`].typoLineGap,
+      },
+      useTypoMetrics: !!font[`OS/2`].fsSelection.useTypoMetrics,
+      win: { ascent: font[`OS/2`].winAscent, descent: font[`OS/2`].winDescent },
+    },
     xAdvance: run.positions.reduce((sum, p) => sum + p.xAdvance, 0),
     advances: Object.fromEntries(
       sourceRuns.map((text) => [

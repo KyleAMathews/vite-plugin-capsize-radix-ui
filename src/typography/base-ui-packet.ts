@@ -17,6 +17,15 @@ export function baseUIThemePacket(
       missingSizes: typography.referenceStatus.missingSizes,
     }
   const scope = `:scope`
+  // The editor is the input line box; margins keep the frame at its former
+  // editor height (the frame's content, else the body line height).
+  const box = typography.inputLineBox(3)
+  const editor = box
+    ? `height: ${box}px;
+  line-height: ${box}px;
+  margin-block: calc((var(--type-input-editor-height, var(--type-line-height-3)) - ${box}px) / 2);`
+    : `height: var(--type-input-editor-height, var(--type-line-height-3));
+  line-height: normal;`
   return {
     status: `ready` as const,
     rootProps: { className, "data-typography-scope": `` },
@@ -38,8 +47,7 @@ ${scope} :where(.type-control-frame) {
 }
 ${controlFocusStyles()}
 ${scope} :where(input.type-control-input:is(:not([type]),[type="text"])) {
-  height: var(--type-input-editor-height, var(--type-line-height-3));
-  line-height: normal;
+  ${editor}
   position: relative;
   top: var(--type-input-offset, 0px);
 }

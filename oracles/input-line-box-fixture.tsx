@@ -23,6 +23,10 @@ export interface LineBoxPlan {
   base: number
   leading: number
   anchors: unknown[]
+  /** Prepared input families (NativeInputFamily), when the history uses one. */
+  inputSources?: unknown[]
+  /** Drop the faces' vertical metrics: the input line box is then unverified. */
+  stripVertical?: boolean
 }
 export interface LineBoxSample {
   host: string
@@ -34,6 +38,10 @@ export interface LineBoxSample {
   themeLine: number
   /** Computed line-height reported by the browser, px. */
   computedLineHeight: number
+  /** Computed font-family of the input. */
+  family: string
+  /** The same probe with line-height normal: the engine's own line box. */
+  normalBox: number
   /**
    * The editor's line box: content height of a fresh auto-height input with
    * the real input's font and computed line-height, no padding or border.
@@ -135,6 +143,7 @@ export function probeInput(
 }
 
 let root: ReturnType<typeof createRoot> | undefined
+let status: unknown
 let cleanup: (() => void) | undefined
 const hostNames = [`bare`, `radix`, `mui`, `shadcn`] as const
 
@@ -150,8 +159,19 @@ export function mount(plan: LineBoxPlan) {
     bodyColor: `black`,
     headerColor: `black`,
   }
+  const anchors = plan.stripVertical
+    ? (plan.anchors as Record<string, unknown>[]).map((a) => {
+        const copy = { ...a }
+        delete copy.vertical
+        return copy
+      })
+    : plan.anchors
   const theme = (): Typography =>
-    new Typography(opts, { fonts: plan.anchors as never })
+    new Typography(opts, {
+      fonts: anchors as never,
+      inputSources: (plan.inputSources ?? []) as never,
+    })
+  status = theme().inputLineBoxStatus
   const bare = createBaseUIThemeOptions(theme(), { className: `scope-bare` })
   const radix = createRadixThemeOptions(theme(), { className: `scope-radix` })
   const mui = createMuiThemeOptions(theme(), { className: `scope-mui` })
@@ -187,16 +207,16 @@ export function mount(plan: LineBoxPlan) {
           </div>
         </section>
         <style>{radix.css}</style>
-        <section {...radix.rootProps} style={{ width: 280, margin: 12 }}>
-          <R.Theme appearance="light" hasBackground={false}>
+        <R.Theme appearance="light" hasBackground={false}>
+          <section {...radix.rootProps} style={{ width: 280, margin: 12 }}>
             <R.TextField.Root
               data-host="radix"
               size="2"
               defaultValue="Hgyp"
               style={{ width: 240 }}
             />
-          </R.Theme>
-        </section>
+          </section>
+        </R.Theme>
         <ThemeProvider theme={createTheme(mui.options)}>
           <style>{mui.css}</style>
           <section {...mui.rootProps} style={{ width: 280, margin: 12 }}>
@@ -280,6 +300,8 @@ export function measure(): LineBoxSample[] {
       fontSize: m.fontSize,
       themeLine,
       computedLineHeight: parseFloat(m.s.lineHeight),
+      family: m.s.fontFamily,
+      normalBox: probeInput(m.s, `normal`).content,
       lineBox: probeInput(m.s, m.s.lineHeight).content,
       content: m.content,
       frame: m.r.height,
@@ -293,15 +315,27 @@ export function measure(): LineBoxSample[] {
   return out
 }
 
-/** A library-free reference input: this font, line-height and height `line`. */
+/**
+ * A library-free reference input: this font and the real input's padding and
+ * border, line-height `line` and a content box of height `line`. (Chromium
+ * moves an input's baseline by half a pixel with its insets alone, so the
+ * reference keeps them.)
+ */
 export function reference(host: string, line: number) {
   const input = document.querySelector<HTMLInputElement>(
     `[data-host="${host}"]`
   )!
-  return probeInput(getComputedStyle(input), `${line}px`, {
-    height: line,
-    width: 240,
-    insets: false,
+  const s = getComputedStyle(input)
+  const insets = [
+    s.paddingTop,
+    s.paddingBottom,
+    s.borderTopWidth,
+    s.borderBottomWidth,
+  ].reduce((sum, v) => sum + parseFloat(v), 0)
+  return probeInput(s, `${line}px`, {
+    height: line + insets,
+    width: input.getBoundingClientRect().width,
+    insets: true,
   })
 }
 
@@ -312,7 +346,14 @@ declare global {
       settle: typeof settle
       measure: typeof measure
       reference: typeof reference
+      status: () => unknown
     }
   }
 }
-window.inputLineBox = { mount, settle, measure, reference }
+window.inputLineBox = {
+  mount,
+  settle,
+  measure,
+  reference,
+  status: () => status,
+}

@@ -18,7 +18,7 @@
  * input's font and computed line-height (the engine applies its own floor
  * there). Library-framed hosts (bare, Radix, MUI) must also size the editor to
  * that line box, so its content box equals it; shadcn's frame and padding are
- * the host's. The baseline is compared with a library-free input of the same
+ * the host's. The baseline is compared with a library-free input with the same insets and
  * font whose line-height and height are the expected line box, both measured
  * from their content-box centers with the same instrument, so the placement
  * offset (--type-input-offset, owned by native-input) is excluded.
@@ -41,7 +41,9 @@ import {
 } from "./browser-launch"
 import { codeAnchors, codeFontSources } from "./code-font-inputs"
 import type { LineBoxSample } from "./input-line-box-fixture"
-import { face, normalInEveryEngine } from "./line-box-models"
+import { face, faceFromBytes, normalInEveryEngine } from "./line-box-models"
+import crypto from "node:crypto"
+import { prepareNativeInputFamily } from "../src/typography/native-input-family-build"
 
 let browser: Browser | undefined
 let page: Page | undefined
@@ -56,19 +58,77 @@ const unit = 0.02
 const families = [`inter`, `source-serif-4`, `bodoni-moda`]
 const leadings = [0.8, 1.25, 1.6]
 
+/**
+ * hosted: the original face with its vertical metrics. prepared: the library's
+ * prepared (self-hosted) input face, whose written metrics the model reads
+ * from its bytes. no-metrics: font data without vertical metrics, where the
+ * input line box is unverified.
+ */
+type Source = `hosted` | `prepared` | `no-metrics`
 interface History {
   family: string
   leading: number
+  source: Source
 }
 interface Observed extends LineBoxSample {
   /** Baseline below the content center of the library-free reference input. */
   referenceBaseline: number
 }
+interface Measured {
+  samples: Observed[]
+  status: { status: string; reason?: string }
+  /** The prepared input family, when the history uses one. */
+  preparedFamily?: string
+  /** The prepared 400 face's bytes, base64, read from its @font-face. */
+  preparedBytes?: string
+}
 /** Hosts whose editor box the library sizes; shadcn's frame is the host's. */
 const framed = [`bare`, `radix`, `mui`]
+/** The face whose normal bounds the line box: the prepared bytes, else the original. */
+const modelFace = (h: History, m: Pick<Measured, `preparedBytes`>) =>
+  h.source === `prepared`
+    ? faceFromBytes(h.family, Buffer.from(m.preparedBytes ?? ``, `base64`))
+    : face(h.family)
 /** The expected editor line box for a sample. */
-const lineBoxOf = (family: string, s: LineBoxSample) =>
-  Math.max(s.themeLine, normalInEveryEngine(face(family), s.fontSize))
+const lineBoxOf = (
+  h: History,
+  m: Pick<Measured, `preparedBytes`>,
+  s: LineBoxSample
+) => Math.max(s.themeLine, normalInEveryEngine(modelFace(h, m), s.fontSize))
+
+/** The library's prepared input family for every real face of a family. */
+async function preparedSource(family: string) {
+  const anchors = codeAnchors.filter(
+    (a) => a.family === family && a.synthesis === `none`
+  )
+  const sources = codeFontSources()
+  const assets = anchors.map((a) => {
+    const source = sources.find(
+      (f) => f.family === family && f.weight === a.weight && f.style === a.style
+    )!
+    const bytes = Buffer.from(source.base64, `base64`)
+    const resource = `sha256:${crypto.createHash(`sha256`).update(bytes).digest(`hex`)}`
+    if (resource !== a.resource) throw Error(`${family}: resource mismatch`)
+    return {
+      family,
+      weight: a.weight,
+      style: a.style,
+      instance: `static` as const,
+      resource,
+      bytes,
+    }
+  })
+  const prepared = await prepareNativeInputFamily(assets, anchors)
+  if (prepared.status !== `ready`) throw Error(`${family}: ${prepared.reason}`)
+  // The regular face's bytes: the first @font-face block with weight 400.
+  const block = prepared.css
+    .split(`@font-face`)
+    .find((b) => /font-weight: 400;/.test(b) && /font-style: normal;/.test(b))
+  const base64 = block && /base64,([^")]+)/.exec(block)?.[1]
+  if (!base64) throw Error(`${family}: no prepared regular bytes`)
+  return { prepared, base64 }
+}
+
 const law = `input line box`
 
 let bundle: string | undefined
@@ -118,7 +178,7 @@ async function bundled() {
     .join(`\n`)
 }
 
-async function measure(h: History): Promise<Observed[]> {
+async function measure(h: History): Promise<Measured> {
   await bundled()
   browser ??= await launchReceivingBrowser()
   page ??= await browser.newPage({ viewport: { width: 700, height: 900 } })
@@ -146,18 +206,48 @@ async function measure(h: History): Promise<Observed[]> {
     ;(window as unknown as { __anchors: unknown }).__anchors = anchors
   }, codeAnchors)
   await page.evaluate(new Function(bundle!) as never)
+  const source =
+    h.source === `prepared` ? await preparedSource(h.family) : undefined
+  if (source)
+    await page.evaluate(async (css) => {
+      const style = document.createElement(`style`)
+      style.textContent = css
+      document.head.append(style)
+      await document.fonts.load(`16px a`)
+      await document.fonts.ready
+    }, source.prepared.css)
   await page.evaluate(
-    ({ family, leading, anchors }) => {
+    ({ family, leading, anchors, inputSources, stripVertical }) => {
       ;(window as unknown as { __leading: number }).__leading = leading
-      window.inputLineBox.mount({ family, base: 16, leading, anchors })
+      window.inputLineBox.mount({
+        family,
+        base: 16,
+        leading,
+        anchors,
+        inputSources,
+        stripVertical,
+      })
     },
-    { family: h.family, leading: h.leading, anchors: codeAnchors }
+    {
+      family: h.family,
+      leading: h.leading,
+      anchors: codeAnchors,
+      inputSources: source ? [source.prepared] : [],
+      stripVertical: h.source === `no-metrics`,
+    }
   )
-  await page.evaluate(() => window.inputLineBox.settle())
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    await window.inputLineBox.settle()
+  })
   const samples = await page.evaluate(() => window.inputLineBox.measure())
+  const status = (await page.evaluate(() =>
+    window.inputLineBox.status()
+  )) as Measured[`status`]
+  const m = { preparedBytes: source?.base64 }
   const out: Observed[] = []
   for (const s of samples) {
-    const line = lineBoxOf(h.family, s)
+    const line = lineBoxOf(h, m, s)
     const ref = Number.isFinite(line)
       ? await page.evaluate(
           ({ host, line }) => window.inputLineBox.reference(host, line),
@@ -166,7 +256,12 @@ async function measure(h: History): Promise<Observed[]> {
       : { baseline: Number.NaN }
     out.push({ ...s, referenceBaseline: ref.baseline })
   }
-  return out
+  return {
+    samples: out,
+    status,
+    preparedFamily: source?.prepared.family,
+    preparedBytes: source?.base64,
+  }
 }
 
 oracleProperty({
@@ -176,28 +271,75 @@ oracleProperty({
     `src/typography/native-inputs.ts#normalizeControlInputs`,
   ],
   law: {
-    statement: `For every supported host (bare input, Radix TextField, MUI TextField, shadcn input), a native single-line text input's editor line box is the larger of the theme's line height for its step (--type-line-height-n where --font-size-n is the input's font size) and the face's normal line box in every engine, within one layout unit (${unit}px); library-framed hosts (bare, Radix, MUI) size the editor's content box to that line box; and the editor baseline sits where a library-free input of the same font with that line-height and height puts it, measured from the content-box center; in Chromium, Firefox and WebKit.`,
+    statement: `For every supported host (bare input, Radix TextField, MUI TextField, shadcn input), a native single-line text input's editor line box is the larger of the theme's line height for its step (--type-line-height-n where --font-size-n is the input's font size) and the input face's normal line box in every engine (a prepared input face's own written metrics), within one layout unit (${unit}px); library-framed hosts (bare, Radix, MUI) size the editor's content box to that line box, and their editor baseline sits where a library-free input with the same font and insets, that line-height and a content box that tall puts it, measured from the content-box center (shadcn's frame and the editor's place in it are the host's); a face without vertical metrics is reported unverified and keeps the engine's own line box; in Chromium, Firefox and WebKit.`,
     authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-07: input line box is max(theme line height, the face's full ink height), consistent across engines.`,
-    limits: `Three bundled faces at weight 400 (hosted, not prepared), body base 16px, numeric leading 0.8, 1.25 and 1.6, hosts at the body step (Radix size 2 at its own step), DPR 1, the configured browser on its OS. Normal line boxes come from the measured engine models (line-box-models.ts: macOS, Windows and Linux Chromium and Firefox, macOS WebKit). The baseline is judged relative to the content-box center, so frame placement (owned by native-input) is excluded. Sizes other than body, prepared input faces and fonts beyond these are not covered.`,
+    limits: `Three bundled faces at weight 400 hosted at leading 0.8, 1.25 and 1.6; Inter and Bodoni Moda prepared (every real face of the family) and Inter without vertical metrics at 1.25; body base 16px, hosts at the body step (Radix size 2 at its own step), DPR 1, the configured browser on its OS. Normal line boxes come from the measured engine models (line-box-models.ts: macOS, Windows and Linux Chromium and Firefox, macOS WebKit). The baseline is judged relative to the content-box center, so frame placement (owned by native-input) is excluded. Other Radix and MUI sizes, Radix responsive sizes, shadcn text utilities, other fonts and weights are not covered.`,
   },
   histories: {
-    enumerated: families.flatMap((family) =>
-      leadings.map((leading) => ({ family, leading }))
-    ),
-    states: [`measured`],
+    enumerated: [
+      ...families.flatMap((family) =>
+        leadings.map((leading) => ({
+          family,
+          leading,
+          source: `hosted` as Source,
+        }))
+      ),
+      ...[`inter`, `bodoni-moda`].map((family) => ({
+        family,
+        leading: 1.25,
+        source: `prepared` as Source,
+      })),
+      { family: `inter`, leading: 1.25, source: `no-metrics` as Source },
+    ],
+    states: [`measured`, `hosted`, `prepared`, `unverified`],
   },
-  reached: () => [`measured`],
+  reached: (h: History) => [
+    `measured`,
+    h.source === `no-metrics` ? `unverified` : h.source,
+  ],
   model: () => ({ engine }),
-  label: (h: History) => `${h.family} @ ${h.leading}`,
+  label: (h: History) => `${h.family} @ ${h.leading}, ${h.source}`,
   driver: async (h, observe) => observe(`measured`, await measure(h)),
   check: (h, trace) => {
-    const samples = trace.find((t) => t.checkpoint === `measured`)?.value as
-      | Observed[]
+    const m = trace.find((t) => t.checkpoint === `measured`)?.value as
+      | Measured
       | undefined
-    if (!samples?.length) return violation(`measured`, `no samples`, law)
-    for (const s of samples) {
-      const line = lineBoxOf(h.family, s)
-      const where = `${h.family} @ ${h.leading}, ${s.host}, expected ${line.toFixed(3)}px (theme ${s.themeLine.toFixed(3)}px, ${engine})`
+    if (!m?.samples.length) return violation(`measured`, `no samples`, law)
+    // Without vertical metrics the library says so and leaves the engine's
+    // own line box: recorded as unverified, not as the law holding.
+    if (h.source === `no-metrics`) {
+      if (m.status.status !== `unverified`)
+        return violation(
+          `measured`,
+          `face without vertical metrics reported ${JSON.stringify(m.status)}`,
+          law
+        )
+      for (const s of m.samples)
+        if (!(Math.abs(s.lineBox - s.normalBox) <= unit))
+          return violation(
+            `measured`,
+            `${h.family}, ${s.host}: unverified input line box ${s.lineBox.toFixed(3)}px, not the engine's own ${s.normalBox.toFixed(3)}px`,
+            law
+          )
+      return pass
+    }
+    if (m.status.status !== `ready`)
+      return violation(
+        `measured`,
+        `input line box reported ${JSON.stringify(m.status)}`,
+        law
+      )
+    for (const s of m.samples) {
+      const line = lineBoxOf(h, m, s)
+      const where = `${h.family} @ ${h.leading} ${h.source}, ${s.host}, expected ${line.toFixed(3)}px (theme ${s.themeLine.toFixed(3)}px, ${engine})`
+      const family =
+        h.source === `prepared` ? (m.preparedFamily ?? `\0`) : h.family
+      if (!s.family.includes(family))
+        return violation(
+          `measured`,
+          `${where}: input font-family ${s.family}, not ${family}`,
+          law
+        )
       if (!(Math.abs(s.lineBox - line) <= unit))
         return violation(
           `measured`,
@@ -212,7 +354,10 @@ oracleProperty({
           law,
           { actual: s.content, expected: line }
         )
-      if (!(Math.abs(s.baseline - s.referenceBaseline) <= unit))
+      if (
+        framed.includes(s.host) &&
+        !(Math.abs(s.baseline - s.referenceBaseline) <= unit)
+      )
         return violation(
           `measured`,
           `${where}: baseline ${s.baseline.toFixed(3)}px from center, reference input ${s.referenceBaseline.toFixed(3)}px`,
@@ -232,9 +377,12 @@ oracleProperty({
           t.checkpoint === `measured`
             ? {
                 ...t,
-                value: (t.value as Observed[]).map((s, i) =>
-                  i === 0 ? { ...s, lineBox: s.lineBox + 1 } : s
-                ),
+                value: {
+                  ...(t.value as Measured),
+                  samples: (t.value as Measured).samples.map((s, i) =>
+                    i === 0 ? { ...s, lineBox: s.lineBox + 1 } : s
+                  ),
+                },
               }
             : t
         ),
@@ -248,9 +396,12 @@ oracleProperty({
           t.checkpoint === `measured`
             ? {
                 ...t,
-                value: (t.value as Observed[]).map((s, i) =>
-                  i === 0 ? { ...s, content: s.content + 1 } : s
-                ),
+                value: {
+                  ...(t.value as Measured),
+                  samples: (t.value as Measured).samples.map((s, i) =>
+                    i === 0 ? { ...s, content: s.content + 1 } : s
+                  ),
+                },
               }
             : t
         ),
@@ -264,9 +415,48 @@ oracleProperty({
           t.checkpoint === `measured`
             ? {
                 ...t,
-                value: (t.value as Observed[]).map((s, i) =>
-                  i === 0 ? { ...s, baseline: s.referenceBaseline + 1 } : s
-                ),
+                value: {
+                  ...(t.value as Measured),
+                  samples: (t.value as Measured).samples.map((s, i) =>
+                    i === 0 ? { ...s, baseline: s.referenceBaseline + 1 } : s
+                  ),
+                },
+              }
+            : t
+        ),
+    },
+    {
+      name: `a prepared input in its original face`,
+      law,
+      history: { enumerated: 9 },
+      corrupt: (trace) =>
+        trace.map((t) =>
+          t.checkpoint === `measured`
+            ? {
+                ...t,
+                value: {
+                  ...(t.value as Measured),
+                  samples: (t.value as Measured).samples.map((s, i) =>
+                    i === 0 ? { ...s, family: `inter` } : s
+                  ),
+                },
+              }
+            : t
+        ),
+    },
+    {
+      name: `missing metrics reported ready`,
+      law,
+      history: { enumerated: 11 },
+      corrupt: (trace) =>
+        trace.map((t) =>
+          t.checkpoint === `measured`
+            ? {
+                ...t,
+                value: {
+                  ...(t.value as Measured),
+                  status: { status: `ready` },
+                },
               }
             : t
         ),

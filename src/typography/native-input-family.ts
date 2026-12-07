@@ -1,4 +1,4 @@
-import type { CodeFontAnchor } from "./code-roles"
+import type { CodeFontAnchor, VerticalMetrics } from "./code-roles"
 
 export interface NativeInputFace {
   /** Hash of the prepared bytes; provenance retains the original resource. */
@@ -11,6 +11,8 @@ export interface NativeInputFace {
     instance: `static` | `variable` | `collection`
   }
   measurement: CodeFontAnchor
+  /** The prepared bytes' own vertical metrics (with the written line gaps). */
+  vertical?: VerticalMetrics
 }
 /** Serializable build metadata: no parser, Node imports or font bytes at runtime. */
 export type NativeInputFamily =

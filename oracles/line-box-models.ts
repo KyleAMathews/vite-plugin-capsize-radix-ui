@@ -9,6 +9,7 @@ import manifest from "../prototype/dist/manifest.json"
 
 const require = createRequire(import.meta.url)
 const fontkit = createRequire(require.resolve(`@capsizecss/unpack`))(`fontkit`)
+const os2 = `OS/2` as const
 
 export interface Face {
   family: string
@@ -32,7 +33,30 @@ export function face(family: string): Face {
   const record = entry?.faces.find((f) => f.weight === 400) ?? entry?.faces[0]
   if (!record) throw Error(`no face for ${family}`)
   const file = path.resolve(`prototype/dist`, record.file)
-  const font = fontkit.openSync(file)
+  return faceOf(family, file, fontkit.openSync(file))
+}
+
+/** A face from font bytes (TrueType, OpenType or WOFF2), e.g. a prepared input face. */
+export function faceFromBytes(family: string, bytes: Uint8Array): Face {
+  return faceOf(family, ``, fontkit.create(Buffer.from(bytes)))
+}
+
+function faceOf(
+  family: string,
+  file: string,
+  font: {
+    unitsPerEm: number
+    hhea: { ascent: number; descent: number; lineGap: number }
+    [os2]: {
+      typoAscender: number
+      typoDescender: number
+      typoLineGap: number
+      winAscent: number
+      winDescent: number
+      fsSelection: { useTypoMetrics?: boolean }
+    }
+  }
+): Face {
   return {
     family,
     file,

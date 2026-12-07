@@ -19,6 +19,22 @@ export interface CodeFontAnchor {
   appearance?: FontAppearance
   /** What a local fallback face must match (measureFontSource). Font units. */
   fallback?: FontFallbackMetrics
+  /**
+   * The face's vertical metric tables (measureFontSource). Optional: without
+   * them, native inputs keep the engine's own line box (unverified).
+   */
+  vertical?: VerticalMetrics
+}
+/**
+ * The vertical metrics engines read for a face's normal line height, in font
+ * units, descents positive: hhea, the OS/2 typo metrics with the
+ * USE_TYPO_METRICS flag (fsSelection bit 7), and OS/2 usWinAscent/Descent.
+ */
+export interface VerticalMetrics {
+  hhea: { ascent: number; descent: number; lineGap: number }
+  typo: { ascent: number; descent: number; lineGap: number }
+  useTypoMetrics: boolean
+  win: { ascent: number; descent: number }
 }
 /** Vertical metrics, both x-height readings and advances of `fallbackCharacters`. */
 export interface FontFallbackMetrics {

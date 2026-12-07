@@ -1,4 +1,5 @@
-import { snappedPx } from "./font-size-grid"
+import { snapFontSize, snappedPx } from "./font-size-grid"
+import { inputLineBox } from "./input-line-box"
 import { radixButtonSourceRules } from "./native-control-source"
 import { blockFontFamilies, type BlockFontFamilies } from "./portable-block"
 import {
@@ -17,10 +18,7 @@ import {
 } from "./paragraphs"
 import { responsivePatches, responsiveQuery } from "./responsive"
 import { declarationMap, scalarStylesheet } from "./internal-symbols"
-import {
-  renderScalarStylesheet,
-  renderStylesheetSnapshots,
-} from "./stylesheet"
+import { renderScalarStylesheet, renderStylesheetSnapshots } from "./stylesheet"
 import {
   createControlLabelStyle,
   controlMinimumHeight,
@@ -461,6 +459,65 @@ export class Typography {
     })
   }
 
+  /**
+   * A native input's line box at an Inter-reference size, literal px: the
+   * larger of the theme's line height there and the input face's normal line
+   * height in every engine (input-line-box.ts). A prepared input face uses its
+   * own written metrics. Undefined when the face's vertical metrics are not
+   * known: the input then keeps the engine's own line box.
+   */
+  inputLineBoxAt(reference: number, themeLine: number): number | undefined {
+    if (this.systemRole(`body`)) return
+    const o = this.options
+    const weight =
+      o.bodyWeight === `normal`
+        ? 400
+        : o.bodyWeight === `bold`
+          ? 700
+          : o.bodyWeight
+    const family = o.bodyFontFamily[0]
+    const anchor = selectFontAnchor(this.fonts, family, weight, `normal`)
+    if (!anchor) return
+    const binding = this.inputSourceBindings[0]
+    const prepared =
+      binding.status === `ready`
+        ? binding.faces.find(
+            (f) =>
+              f.provenance.weight === weight && f.provenance.style === `normal`
+          )
+        : undefined
+    const metrics =
+      binding.status === `ready`
+        ? prepared?.vertical && {
+            vertical: prepared.vertical,
+            unitsPerEm: prepared.measurement.unitsPerEm,
+          }
+        : anchor
+    return inputLineBox(
+      themeLine,
+      metrics,
+      physicalFontSize(snapFontSize(reference), anchor)
+    )
+  }
+
+  /** The input line box at scale step `step` (1-based), literal px. */
+  inputLineBox(step: number): number | undefined {
+    const token = this.tokens[step - 1]
+    return token && this.inputLineBoxAt(token.fontSize, token.bodyLineHeight!)
+  }
+
+  /** Whether native inputs get a measured line box, or keep the engine's own. */
+  get inputLineBoxStatus():
+    | { status: `ready` }
+    | { status: `unverified`; reason: string } {
+    return this.inputLineBox(3) === undefined
+      ? {
+          status: `unverified`,
+          reason: `The input face's vertical metrics are not known`,
+        }
+      : { status: `ready` }
+  }
+
   get codeFamily(): string {
     return this.fontFamily(`code`)
   }
@@ -867,7 +924,10 @@ export class Typography {
 
   /** The `@font-face` rules of this theme alone, as descriptor maps (see toJSON). */
   private fontFaceDescriptors(): Stylesheet {
-    const css = [...this.inputFaceStyles([this]), ...this.fallbackFaceStyles([this])]
+    const css = [
+      ...this.inputFaceStyles([this]),
+      ...this.fallbackFaceStyles([this]),
+    ]
     const faces: Stylesheet = {}
     for (const block of css.join(`\n`).matchAll(/@font-face\s*\{([^}]*)\}/g))
       faces[`@font-face ${Object.keys(faces).length + 1}`] = parseDescriptors(
@@ -879,11 +939,7 @@ export class Typography {
   /** Package-private: the selector map without faces; the scalar emitters use it. */
   [declarationMap](options: StylesheetOptions = {}): Stylesheet {
     if (this.referenceStatus.status === `unverified`) return {}
-    const {
-      adapter = `css`,
-      scope = `.typography`,
-      density = 1,
-    } = options
+    const { adapter = `css`, scope = `.typography`, density = 1 } = options
     const { options: o } = this,
       tokens = this.tokens,
       body = tokens[2]
@@ -1078,6 +1134,21 @@ export class Typography {
         "line-height": `normal`,
         position: `relative`,
         top: `var(--type-input-offset, 0px)`,
+      }
+      // Each TextField size step's editor is its input line box, centered in
+      // the root's frame.
+      for (const step of [1, 2, 3]) {
+        const box = this.inputLineBox(step)
+        if (box)
+          rules[
+            `${scope} :where(.rt-TextFieldRoot.rt-r-size-${step}) :where(input.rt-TextFieldInput:is(:not([type]),[type="text"]))`
+          ] = {
+            "line-height": `${box}px`,
+            // Radix's own bottom padding stays outside the line box.
+            "box-sizing": `content-box`,
+            height: `${box}px`,
+            "align-self": `center`,
+          }
       }
     }
     Object.assign(rules, createCodeStyles(this, scope))

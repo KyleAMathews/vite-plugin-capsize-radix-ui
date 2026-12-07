@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto"
 import type { FontSourceAsset } from "./font-source-build"
-import type { CodeFontAnchor } from "./code-roles"
+import type { CodeFontAnchor, VerticalMetrics } from "./code-roles"
 import { ownedWoff2 } from "./woff2-owned"
 
 type SourceIdentity = Pick<
@@ -20,6 +20,8 @@ export type NativeInputSourceResult =
       /** Original source measurements, never relabelled as measurements of the alias. */
       measurement: CodeFontAnchor
       envelope: { above: number; below: number; unitsPerEm: number }
+      /** The prepared bytes' vertical metrics, read back after writing the gaps. */
+      vertical: VerticalMetrics
     }
   | {
       status: `unverified`
@@ -239,6 +241,24 @@ export async function prepareNativeInputSource(
         return unverified(`The measured line reserve cannot be represented`)
       bytes.writeInt16BE(gap, table.offset + gapAt)
     }
+    const int16 = (at: number) => bytes.readInt16BE(at)
+    const vertical: VerticalMetrics = {
+      hhea: {
+        ascent: int16(hhea.offset + 4),
+        descent: -int16(hhea.offset + 6),
+        lineGap: int16(hhea.offset + 8),
+      },
+      typo: {
+        ascent: int16(os2.offset + 68),
+        descent: -int16(os2.offset + 70),
+        lineGap: int16(os2.offset + 72),
+      },
+      useTypoMetrics: (bytes.readUInt16BE(os2.offset + 62) & 0x80) !== 0,
+      win: {
+        ascent: bytes.readUInt16BE(os2.offset + 74),
+        descent: bytes.readUInt16BE(os2.offset + 76),
+      },
+    }
     bytes.writeUInt32BE(0, head.offset + 8)
     for (const entry of entries.values())
       bytes.writeUInt32BE(
@@ -272,6 +292,7 @@ export async function prepareNativeInputSource(
       provenance: requested,
       measurement: { ...face },
       envelope: { above, below, unitsPerEm: font.unitsPerEm },
+      vertical,
     }
   } catch (error) {
     return unverified(`Source font could not be prepared: ${String(error)}`)

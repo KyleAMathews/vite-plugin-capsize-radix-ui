@@ -76,6 +76,16 @@ function createShadcnScalarThemeOptions(
     { className, density },
     (options) => typography[scalarStylesheet](options)
   ) as Extract<ReturnType<typeof baseUIThemePacket>, { status: `ready` }>
+  // A native input's line box at a utility size (relative to the base size),
+  // or the engine's own when the input face's metrics are unknown.
+  const inputLine = (ratio: number) => {
+    const size = base * ratio
+    const box = typography.inputLineBoxAt(
+      size,
+      typography.resolveLineHeight(size, typography.options.baseLineHeight)!
+    )
+    return box ? `${box}px` : `normal`
+  }
   const tokens: Record<string, string> = {
     ...nativeFontSizeTokens(),
     "--spacing": `${(parseFloat(typography.rhythm()) * density) / 4}px`,
@@ -94,7 +104,12 @@ function createShadcnScalarThemeOptions(
     const requests = Object.entries(nativeText).map(([name, ratio]) => ({
       selector: `:scope :where(.${prefix.replace(/^[0-9]/, (digit) => `\\3${digit} `)}text-${name})`,
       size: base * ratio,
+      ratio,
     }))
+    const inputs = requests.map(
+      ({ selector, ratio }) =>
+        `${selector}:where(input[data-slot="input"]) {\n  line-height: ${inputLine(ratio)};\n}`
+    )
     // The typed captures still compute on each actual matching utility element.
     // Only their common formula is shared; every utility owns its source size.
     const captures = Object.fromEntries(
@@ -113,6 +128,7 @@ function createShadcnScalarThemeOptions(
             "--type-code-source-line-height": `${typography.resolveLineHeight(size, typography.options.baseLineHeight)!}px`,
           })}\n}`
       ),
+      ...inputs,
     ].join(`\n`)
   }
   const utilityCSS = [
@@ -156,7 +172,7 @@ ${declarations(nativeFontSizeTokens())}
 }
 :scope :where(input[data-slot="input"]) {
   font-family: var(--type-input-family, inherit);
-  line-height: normal;
+  line-height: ${inputLine(1)};
   font-size-adjust: none;
 ${declarations(nativeFontSizeTokens())}
 }
