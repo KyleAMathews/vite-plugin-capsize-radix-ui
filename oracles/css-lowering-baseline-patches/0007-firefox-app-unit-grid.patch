@@ -1,6 +1,6 @@
 --- a/src/typography/font-size-grid.ts
 +++ b/src/typography/font-size-grid.ts
-@@ -1,31 +1,49 @@
+@@ -1,22 +1,31 @@
  /**
 - * Literal font sizes sit on Firefox's size grid. Firefox stores a computed
 - * font-size with about 10 significant bits, so its step for a size is
@@ -40,14 +40,13 @@
   */
  export function snapFontSize(px: number): number {
    if (!Number.isFinite(px) || px <= 0) return px
-   const step = gridStep(px)
-   // Subnormal sizes underflow the step to 0: no grid applies, keep the value.
+@@ -25,10 +34,16 @@
    if (!(step > 0)) return px
--  const q = px / step
-+  // A size exactly on a midpoint of the grid arrives with float noise from
-+  // the physical-size path (1e-15 steps either way). Canonicalize the position
+   // A size exactly on a midpoint of the grid arrives with float noise from
+   // the physical-size path (1e-15 steps either way). Canonicalize the position
+-  // to 1e-9 of a step first, so every midpoint ties to even as decided.
 +  // to 1e-9 of a step first, so every midpoint rounds as decided.
-+  const q = Math.round((px / step) * 1e9) / 1e9
+   const q = Math.round((px / step) * 1e9) / 1e9
    const r = Math.round(q)
 -  const snapped = (Math.abs(q % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r) * step
 +  const n =
