@@ -44,9 +44,17 @@ export function receivingBrowserChoice(
   if (![`chromium`, `firefox`, `webkit`].includes(requested))
     throw Error(`Unsupported receiving engine: ${requested}`)
   const engine = requested as ReceivingEngine
-  const executablePath =
-    env[engine === `chromium` ? `CHROME_PATH` : `${engine.toUpperCase()}_PATH`]
   const channel = env.ORACLE_BROWSER_CHANNEL
+  // Firefox with no request is this Mac's pinned build when it is installed,
+  // as for oracles that launch Firefox directly: the bundled Firefox of the
+  // Playwright package is older than the Firefox the models describe.
+  const executablePath =
+    env[
+      engine === `chromium` ? `CHROME_PATH` : `${engine.toUpperCase()}_PATH`
+    ] ||
+    (engine === `firefox` && !channel && fs.existsSync(macFirefox)
+      ? macFirefox
+      : undefined)
   if (
     channel &&
     !(engine === `chromium`
