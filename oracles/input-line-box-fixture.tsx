@@ -30,22 +30,26 @@ export interface LineBoxSample {
   step: number
   /** Computed font size of the input, px. */
   fontSize: number
-  /** Selected-face correction, unused by the expectation. */
-  fontScale: number
   /** The theme's --type-line-height-n for that step, px. */
-  expected: number
-  /** Height of the input's content box (border box minus padding and border). */
-  content: number
+  themeLine: number
   /** Computed line-height reported by the browser, px. */
   computedLineHeight: number
-  /** Editor baseline below the content top, from a fresh lane input. */
-  baseline: number
-  /** Same font, line-height = expected, in a plain block. */
-  blockBaseline: number
-  /** Real input's own frame height, px. */
+  /**
+   * The editor's line box: content height of a fresh auto-height input with
+   * the real input's font and computed line-height, no padding or border.
+   */
+  lineBox: number
+  /** Height of the real input's content box (border box minus padding and border). */
+  content: number
+  /** Real input's own border-box height, px. */
   frame: number
+  /**
+   * Editor baseline below the content-box center: a fresh input with the real
+   * input's font, line-height, padding, border and height (placement offset
+   * excluded).
+   */
+  baseline: number
 }
-
 const copied = [
   `font-family`,
   `font-size`,
@@ -63,8 +67,7 @@ const copied = [
 function metrics(input: HTMLInputElement) {
   const s = getComputedStyle(input)
   const r = input.getBoundingClientRect()
-  const insetTop =
-    parseFloat(s.paddingTop) + parseFloat(s.borderTopWidth)
+  const insetTop = parseFloat(s.paddingTop) + parseFloat(s.borderTopWidth)
   const insetBottom =
     parseFloat(s.paddingBottom) + parseFloat(s.borderBottomWidth)
   const content = r.height - insetTop - insetBottom
@@ -73,18 +76,25 @@ function metrics(input: HTMLInputElement) {
   return { s, r, content, insetTop, fontSize, fontScale: scale }
 }
 
-function laneBaseline(input: HTMLInputElement, lineHeightPx: string) {
-  const s = getComputedStyle(input)
-  const r = input.getBoundingClientRect()
+/**
+ * A fresh, library-free input in an off-screen lane: the real input's font,
+ * the given line-height and box. Returns its content height and its baseline
+ * below the content-box center.
+ */
+export function probeInput(
+  s: CSSStyleDeclaration,
+  lineHeight: string,
+  box?: { height: number; width: number; insets: boolean }
+) {
   const lane = document.createElement(`div`)
   lane.style.cssText = `position:fixed;left:-5000px;top:0;visibility:hidden;font-size:0;line-height:0;white-space:nowrap;`
   const clone = document.createElement(`input`)
   clone.type = `text`
   clone.value = `H`
-  clone.style.cssText = `all:initial;display:inline-block;vertical-align:baseline;margin:0;`
+  clone.style.cssText = `all:initial;display:inline-block;vertical-align:baseline;margin:0;box-sizing:border-box;`
   for (const p of copied) clone.style.setProperty(p, s.getPropertyValue(p))
-  clone.style.setProperty(`line-height`, lineHeightPx)
-  for (const p of [
+  clone.style.setProperty(`line-height`, lineHeight)
+  const insets = [
     `padding-top`,
     `padding-bottom`,
     `padding-left`,
@@ -94,43 +104,33 @@ function laneBaseline(input: HTMLInputElement, lineHeightPx: string) {
     `border-left-width`,
     `border-right-width`,
     `border-style`,
-  ])
-    clone.style.setProperty(p, s.getPropertyValue(p))
-  clone.style.boxSizing = `border-box`
-  clone.style.width = `${r.width}px`
-  clone.style.height = `${r.height}px`
+  ]
+  if (box) {
+    if (box.insets)
+      for (const p of insets) clone.style.setProperty(p, s.getPropertyValue(p))
+    clone.style.width = `${box.width}px`
+    clone.style.height = `${box.height}px`
+  } else clone.style.width = `240px`
   const marker = document.createElement(`span`)
   marker.style.cssText = `display:inline-block;vertical-align:baseline;width:0;height:0;`
   lane.append(clone, marker)
   document.body.append(lane)
   try {
-    const top = clone.getBoundingClientRect().top +
-      parseFloat(s.paddingTop) +
-      parseFloat(s.borderTopWidth)
-    return marker.getBoundingClientRect().top - top
+    const c = getComputedStyle(clone)
+    const r = clone.getBoundingClientRect()
+    const top = r.top + parseFloat(c.paddingTop) + parseFloat(c.borderTopWidth)
+    const content =
+      r.height -
+      parseFloat(c.paddingTop) -
+      parseFloat(c.borderTopWidth) -
+      parseFloat(c.paddingBottom) -
+      parseFloat(c.borderBottomWidth)
+    return {
+      content,
+      baseline: marker.getBoundingClientRect().top - top - content / 2,
+    }
   } finally {
     lane.remove()
-  }
-}
-
-function blockBaseline(
-  fontSize: number,
-  s: CSSStyleDeclaration,
-  lineHeight: number
-) {
-  const block = document.createElement(`div`)
-  block.style.cssText = `position:absolute;left:0;top:0;width:240px;white-space:nowrap;margin:0;padding:0;border:0;`
-  for (const p of copied) block.style.setProperty(p, s.getPropertyValue(p))
-  block.style.fontSize = `${fontSize}px`
-  block.style.lineHeight = `${lineHeight}px`
-  const marker = document.createElement(`span`)
-  marker.style.cssText = `display:inline-block;vertical-align:baseline;width:0;height:0;`
-  block.append(marker, `Hgyp`)
-  document.body.append(block)
-  try {
-    return marker.getBoundingClientRect().top - block.getBoundingClientRect().top
-  } finally {
-    block.remove()
   }
 }
 
@@ -150,16 +150,20 @@ export function mount(plan: LineBoxPlan) {
     bodyColor: `black`,
     headerColor: `black`,
   }
-  const theme = (): Typography => new Typography(opts, { fonts: plan.anchors as never })
+  const theme = (): Typography =>
+    new Typography(opts, { fonts: plan.anchors as never })
   const bare = createBaseUIThemeOptions(theme(), { className: `scope-bare` })
   const radix = createRadixThemeOptions(theme(), { className: `scope-radix` })
   const mui = createMuiThemeOptions(theme(), { className: `scope-mui` })
-  const shadcn = createShadcnThemeOptions(theme(), { className: `scope-shadcn` })
+  const shadcn = createShadcnThemeOptions(theme(), {
+    className: `scope-shadcn`,
+  })
   const ready = { bare, radix, mui, shadcn }
   const missing = Object.entries(ready)
     .filter(([, v]) => v.status !== `ready`)
     .map(([k]) => k)
-  if (missing.length) throw Error(`unverified host reference: ${missing.join(`,`)}`)
+  if (missing.length)
+    throw Error(`unverified host reference: ${missing.join(`,`)}`)
 
   const container = document.getElementById(`root`)!
   root?.unmount()
@@ -262,27 +266,43 @@ export function measure(): LineBoxSample[] {
     if (!input) continue
     const m = metrics(input)
     const step = themeStep(input)
-    const expected =
+    const themeLine =
       step === undefined
         ? Number.NaN
         : parseFloat(
-            getComputedStyle(input).getPropertyValue(`--type-line-height-${step}`)
+            getComputedStyle(input).getPropertyValue(
+              `--type-line-height-${step}`
+            )
           )
-    const baseline = laneBaseline(input, m.s.lineHeight)
     out.push({
       host,
       step: step ?? 0,
       fontSize: m.fontSize,
-      fontScale: m.fontScale,
-      expected,
-      content: m.content,
+      themeLine,
       computedLineHeight: parseFloat(m.s.lineHeight),
-      baseline,
-      blockBaseline: blockBaseline(m.fontSize, m.s, expected),
+      lineBox: probeInput(m.s, m.s.lineHeight).content,
+      content: m.content,
       frame: m.r.height,
+      baseline: probeInput(m.s, m.s.lineHeight, {
+        height: m.r.height,
+        width: m.r.width,
+        insets: true,
+      }).baseline,
     })
   }
   return out
+}
+
+/** A library-free reference input: this font, line-height and height `line`. */
+export function reference(host: string, line: number) {
+  const input = document.querySelector<HTMLInputElement>(
+    `[data-host="${host}"]`
+  )!
+  return probeInput(getComputedStyle(input), `${line}px`, {
+    height: line,
+    width: 240,
+    insets: false,
+  })
 }
 
 declare global {
@@ -291,7 +311,8 @@ declare global {
       mount: typeof mount
       settle: typeof settle
       measure: typeof measure
+      reference: typeof reference
     }
   }
 }
-window.inputLineBox = { mount, settle, measure }
+window.inputLineBox = { mount, settle, measure, reference }
