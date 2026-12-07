@@ -1,22 +1,26 @@
 /**
  * The font-size grid, as the models apply it.
  *
- * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-03 (final):
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-03 (final), with
+ * the grid updated for current Firefox on 2026-12-07 ("Snap to 1/60px"):
  * 1. Literal font sizes the library writes are snapped to Firefox's storage
  *    grid at generation time, so every engine renders a literal identically.
- * 2. Models of Firefox store a computed font size with 10 significant bits:
- *    each level's computed size is `firefoxStored` of its raw value. Chrome and
- *    WebKit models stay exact and raw.
+ * 2. Models of Firefox store a computed font size as Firefox 158+ does: the
+ *    nearest app unit (1/60px, a tie away from zero) from 0.1 to 1024px, else
+ *    10 significant bits (servo FontSize::quantize_font_size, bug 2073465).
+ *    Each level's computed size is `firefoxStored` of its raw value. Chrome
+ *    and WebKit models stay exact and raw.
  * 3. No tolerance is loosened.
  *
  * ```ts
- * firefoxStored(16.03) // → 16.03125 (step 1/32 for 16–32px)
- * firefoxStored(130.3) // → 130.25 (step 1/8 for 64–128px)
+ * firefoxStored(16.03) // → 16.033333… (962/60)
+ * firefoxStored(1030.3) // → 1030 (step 2px from 1024px)
  * ```
  */
 
-/** Firefox's storage step for `px`: 2^(floor(log2 px) - 9) px. */
-export const gridStep = (px: number) => 2 ** (Math.floor(Math.log2(px)) - 9)
+/** Firefox's storage step for `px`: 1/60px from 0.1 to 1024px, else 2^(floor(log2 px) - 9) px. */
+export const gridStep = (px: number) =>
+  px >= 0.1 && px < 1024 ? 1 / 60 : 2 ** (Math.floor(Math.log2(px)) - 9)
 
 /** Nearest integer, ties to even: Firefox's storage rounds a tie to the even mantissa. */
 export const roundHalfEven = (q: number) => {
@@ -24,12 +28,14 @@ export const roundHalfEven = (q: number) => {
   return Math.abs(q % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r
 }
 
-/** The value Firefox stores for `px`, ties to even; non-positive or non-finite input is returned as is. */
+/** The value Firefox stores for `px`; non-positive or non-finite input is returned as is. */
 export const firefoxStored = (px: number) => {
   if (!Number.isFinite(px) || px <= 0) return px
   const step = gridStep(px)
   // Float noise from the physical-size path must not decide an exact midpoint.
-  return roundHalfEven(Math.round((px / step) * 1e9) / 1e9) * step
+  const q = Math.round((px / step) * 1e9) / 1e9
+  // App units: Au::from_f32_px rounds half away from zero. 10-bit grid: ties to even.
+  return step === 1 / 60 ? Math.floor(q + 0.5) / 60 : roundHalfEven(q) * step
 }
 
 /** A library literal: the snapped value the generated CSS declares. */

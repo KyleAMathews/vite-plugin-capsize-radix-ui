@@ -1,4 +1,6 @@
 import fs from "node:fs"
+import os from "node:os"
+import path from "node:path"
 import {
   chromium,
   firefox,
@@ -10,14 +12,24 @@ import {
 } from "playwright"
 import { historySignal } from "./browser-test-scope.ts"
 
-const macFirefox157 = `/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox`
+/**
+ * Firefox 159, Playwright 1.65.2's build 1572: a current Firefox, with the
+ * 1/60px font-size storage of Firefox 158+ (decision by Kyle Mathews,
+ * 2026-12-07: test against current Firefox). Install it with
+ * `npx playwright-core@1.65.2 install firefox` outside the repository.
+ */
+export const firefoxBuild = 1572
+const macFirefox = path.join(
+  os.homedir(),
+  `Library/Caches/ms-playwright/firefox-${firefoxBuild}/firefox/Nightly.app/Contents/MacOS/firefox`
+)
 /**
  * Firefox for oracles that launch it directly: FIREFOX_PATH, else this Mac's
- * Firefox 157 build when present, else Playwright's pinned Firefox.
+ * pinned Firefox build when present, else Playwright's own Firefox.
  */
 export const pinnedFirefoxPath = (): string | undefined =>
   process.env.FIREFOX_PATH ||
-  (fs.existsSync(macFirefox157) ? macFirefox157 : undefined)
+  (fs.existsSync(macFirefox) ? macFirefox : undefined)
 
 export type ReceivingEngine = `chromium` | `firefox` | `webkit`
 

@@ -111,9 +111,11 @@ receiving use `CODE_BROWSER` and `FONT_SOURCE_BROWSER`. Before this, a
 Firefox lane judged their Chrome measurements under the macOS premise.
 
 Linux lanes on Arclets: the repository's Playwright 1.62.1 installs Firefox 153,
-which lacks `text-box`. The macOS lanes use Firefox 157, which Playwright 1.64.0
-ships as build 1555; install it on each host and set
-`FIREFOX_PATH=~/.cache/ms-playwright/firefox-1555/firefox/firefox`. A Firefox
+which lacks `text-box`. The lanes use a current Firefox, Firefox 159, which
+Playwright 1.65.2 ships as build 1572 (decision by Kyle Mathews, 2026-12-07:
+test against current Firefox; 158 changed font-size storage to 1/60px). Install
+it on each host and set
+`FIREFOX_PATH=~/.cache/ms-playwright/firefox-1572/firefox/firefox`. A Firefox
 lane without it measures Firefox 153 and fails every native-trim reference.
 `partial-font-refresh` and `prepared-input-refresh` need Chromium platform-font
 evidence and are left out of Firefox and WebKit lanes.
@@ -336,7 +338,7 @@ target selection still controls; this does not invent a new version floor.
 ## Windows oracle runs (GitHub Actions)
 
 `.github/workflows/oracles-windows.yml` runs the oracles on `windows-latest` in
-Chrome, Edge and Firefox 157. A `plan` job reads the request, and one job per
+Chrome, Edge and Firefox 159. A `plan` job reads the request, and one job per
 browser-shard runs it. The planner is `scripts/windows-matrix.mjs`; each job runs
 `scripts/run-oracles.mjs --select`, which plans its own two local shards.
 
@@ -419,8 +421,8 @@ committed summary.
 ### Browsers
 
 Chrome and Edge jobs launch the installed browsers through `CHROME_PATH`, so they
-install nothing. Firefox jobs install Playwright's Firefox 157 (build 1555,
-`playwright-core@1.64.0`) into `%LOCALAPPDATA%\ms-playwright`, cached with
+install nothing. Firefox jobs install Playwright's Firefox 159 (build 1572,
+`playwright-core@1.65.2`) into `%LOCALAPPDATA%\ms-playwright`, cached with
 `actions/cache`. Firefox jobs also take `CHROME_PATH` from the runner's Chrome.
 WebKit is not installed on Windows.
 

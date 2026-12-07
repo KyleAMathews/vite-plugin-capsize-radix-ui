@@ -9,7 +9,11 @@
  * // element it sizes computes to that literal
  * ```
  *
- * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-03 (final):
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-03 (final), with
+ * two updates on 2026-12-07: the grid is current Firefox's (158+: 1/60px from
+ * 0.1 to 1024px, else 10 significant bits), and "exactly" means within one
+ * float32 step, the precision WebKit and Firefox store a size in (974/60px is
+ * 16.233334px in WebKit).
  * 1. Snap every font size the library writes literally to Firefox's grid at
  *    generation time. Then every engine renders literal sizes identically.
  * 2. No runtime round() copies.
@@ -41,7 +45,10 @@ afterAll(async () => {
   await browser?.close()
 })
 
-const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-03 (final): every font size the library writes literally is snapped to Firefox's storage grid at generation time, so every engine renders it identically. Models of Firefox store computed sizes on that grid; Chrome and WebKit models stay exact. No round() copies; no tolerance is loosened; author overrides are out of scope.`
+const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-03 (final): every font size the library writes literally is snapped to Firefox's storage grid at generation time, so every engine renders it identically. Models of Firefox store computed sizes on that grid; Chrome and WebKit models stay exact. No round() copies; no tolerance is loosened; author overrides are out of scope. Decisions by Kyle Mathews, 2026-12-07: test against current Firefox and snap to its grid, 1/60px (Firefox 158+); a computed size within one float32 step of its literal is that literal.`
+
+/** One float32 step at `px`: the precision WebKit and Firefox store a font size in. */
+const float32Step = (px: number) => 2 ** (Math.floor(Math.log2(Math.abs(px))) - 23)
 
 interface History {
   baseFontSize: number
@@ -184,7 +191,7 @@ oracleProperty({
   id: `font-size-grid`,
   owns: [`src/typography/typography.ts#Typography`],
   law: {
-    statement: `Every font size the library writes literally (font-size and --size custom properties with px values) is on Firefox's storage grid, 2^(floor(log2 size) - 9) px. And every element a literal sizes computes to exactly one of its literal declarations, in every engine.`,
+    statement: `Every font size the library writes literally (font-size and --size custom properties with px values) is on current Firefox's storage grid: 1/60px from 0.1 to 1024px, else 2^(floor(log2 size) - 9) px. And every element a literal sizes computes to one of its literal declarations, within one float32 step, in every engine.`,
     authority,
     limits: `Chromium, Firefox and WebKit engines on a fixture of headings, body with strong and em, code and pre, a button and a text field, and Radix size classes. Only literal sizes are checked for equality; calc products and author overrides are not library literals and are out of scope. Passing shows the library's literals sit on Firefox's grid, not that the browser's calc products do.`,
   },
@@ -217,7 +224,9 @@ oracleProperty({
     }
     for (const [id, el] of Object.entries(compared.elements)) {
       if (el.literals.length === 0) continue
-      const matched = el.literals.some((px) => Math.abs(px - el.computed) <= 1e-6)
+      const matched = el.literals.some(
+        (px) => Math.abs(px - el.computed) <= Math.max(1e-6, float32Step(px))
+      )
       if (!matched || !Number.isFinite(el.computed))
         return violation(
           `compared`,

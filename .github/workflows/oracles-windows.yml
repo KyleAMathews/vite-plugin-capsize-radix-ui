@@ -1,7 +1,7 @@
 name: Oracles on Windows
 
 # Receiving oracles on real Windows (DirectWrite, Windows' installed fonts) in
-# Chrome, Edge and Firefox 157. Runs on demand, or on a push to the
+# Chrome, Edge and Firefox 159. Runs on demand, or on a push to the
 # css-lowering-optimizer branch whose head commit message contains
 # [windows-oracles]. Options after the tag narrow the run, for example
 #   [windows-oracles browser=chrome files=oracles/integration.oracle tests=^integration-role-fidelity]
@@ -32,8 +32,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Playwright 1.64.0 ships Firefox 157 as build 1555; the repo pins 1.62.1 (Firefox 153).
-  PLAYWRIGHT_CORE: 1.64.0
+  # Playwright 1.65.2 ships Firefox 159 as build 1572; the repo pins 1.62.1 (Firefox 153).
+  PLAYWRIGHT_CORE: 1.65.2
 
 jobs:
   plan:
@@ -105,13 +105,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ steps.playwright.outputs.dir }}
-          key: ms-playwright-firefox-1555-core-${{ env.PLAYWRIGHT_CORE }}
+          key: ms-playwright-firefox-1572-core-${{ env.PLAYWRIGHT_CORE }}
 
-      - name: Install Firefox 157
+      - name: Install Firefox 159
         if: matrix.browser == 'firefox'
         shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/pw164" && cd "$RUNNER_TEMP/pw164"
+          mkdir -p "$RUNNER_TEMP/pw-core" && cd "$RUNNER_TEMP/pw-core"
           npm i --silent --no-save playwright-core@$PLAYWRIGHT_CORE
           node node_modules/playwright-core/cli.js install firefox
 
@@ -127,7 +127,7 @@ jobs:
           printf '%s' "$SELECTION" > "$RUNNER_TEMP/selection.json"
           CHROME="C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
           EDGE="C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
-          FIREFOX="$LOCALAPPDATA\\ms-playwright\\firefox-1555\\firefox\\firefox.exe"
+          FIREFOX="$LOCALAPPDATA\\ms-playwright\\firefox-1572\\firefox\\firefox.exe"
           case "$BROWSER" in
             chrome) export ORACLE_BROWSER=chromium CHROME_PATH="$CHROME" ;;
             msedge) export ORACLE_BROWSER=chromium CHROME_PATH="$EDGE" ;;
