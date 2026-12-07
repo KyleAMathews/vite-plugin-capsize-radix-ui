@@ -46,7 +46,7 @@ import {
 } from "./integration-browser-driver"
 import { compileIntegration } from "./integration-compiler"
 import { physical } from "./apparent-size-model"
-import { computedSize, literalSize } from "./font-size-grid-model"
+import { computedProduct, literalSize } from "./font-size-grid-model"
 import { receivingBrowserChoice } from "./browser-launch"
 import { codeAnchors } from "./code-font-inputs"
 import { historySignal } from "./browser-test-scope"
@@ -195,17 +195,17 @@ oracleProperty({
       // the computed size on that grid too (font-size-grid-model.ts).
       physicalSize:
         a.kind === `mount`
-          ? computedSize(
-              literalSize(a.base) *
-                physical(
-                  1,
-                  codeAnchors.find(
-                    (f) =>
-                      f.family === h.font &&
-                      f.weight === 400 &&
-                      f.style === `normal`
-                  )!
-                ),
+          ? computedProduct(
+              literalSize(a.base),
+              physical(
+                1,
+                codeAnchors.find(
+                  (f) =>
+                    f.family === h.font &&
+                    f.weight === 400 &&
+                    f.style === `normal`
+                )!
+              ),
               receivingBrowserChoice().engine
             )
           : null,

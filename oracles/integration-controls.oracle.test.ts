@@ -67,7 +67,7 @@ import {
   closeIntegrationBrowser,
 } from "./integration-browser-driver"
 import { fontIds } from "./font-fixtures"
-import { literalSize, computedSize } from "./font-size-grid-model"
+import { literalSize, computedProduct } from "./font-size-grid-model"
 import { receivingBrowserChoice } from "./browser-launch"
 import { anchor } from "./code-font-inputs"
 import type { IntegrationPlan } from "./integration-fixture"
@@ -387,7 +387,7 @@ function model(h: IntegrationPlan, trace: readonly Observation[]) {
         lowercase: exact ? appearanceLowercase(S, exact) : null,
         size: S,
         physicalSize: exact
-          ? computedSize(literal * appearancePhysical(1, exact), engine)
+          ? computedProduct(literal, appearancePhysical(1, exact), engine)
           : literal,
         line,
         cap: (S * 1490) / 2048,

@@ -54,3 +54,24 @@ export const offGrid = (px: number) => {
  */
 export const computedSize = (px: number, engine: string) =>
   engine === `firefox` ? firefoxStored(px) : px
+
+/**
+ * The size an engine computes for `size` × `factor`, where `size` is an
+ * already computed size (a percentage or em of the parent's font size).
+ * Firefox keeps font sizes as float32 (CSSPixelLength), multiplies in float32
+ * and then stores the product with Au::from_f32_px, also float32. At an exact
+ * app-unit midpoint the float32 product can land on either side:
+ * 1466/60 × 0.75 is 1099.5 app units exactly, and Firefox stores 1099
+ * (servo values/specified/font.rs quantize_font_size, measured 2026-12-07).
+ * Chrome and WebKit keep the exact product.
+ */
+export const computedProduct = (
+  size: number,
+  factor: number,
+  engine: string
+) => {
+  if (engine !== `firefox`) return size * factor
+  const product = Math.fround(Math.fround(size) * Math.fround(factor))
+  if (!(product >= 0.1 && product < 1024)) return firefoxStored(product)
+  return Math.round(Math.fround(product * 60)) / 60
+}

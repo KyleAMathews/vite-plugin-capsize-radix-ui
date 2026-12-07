@@ -80,7 +80,7 @@ import {
 } from "@tanstack/oracles"
 import { fontIds } from "./font-fixtures"
 import { spacingModel, controlWeightModel } from "./integration-model"
-import { literalSize, computedSize } from "./font-size-grid-model"
+import { literalSize, computedProduct } from "./font-size-grid-model"
 import { receivingBrowserChoice } from "./browser-launch"
 import {
   renderIntegration,
@@ -93,13 +93,12 @@ import type { IntegrationPlan } from "./integration-fixture"
 const engine = receivingBrowserChoice().engine
 const expectedPhysical = (size: number, family: string, weight: number) => {
   const face = anchor(family, weight)
-  const scale =
-    !face
+  const scale = !face
+    ? 1
+    : family === `inter` && weight === 400
       ? 1
-      : family === `inter` && weight === 400
-        ? 1
-        : appearancePhysical(1, face)
-  return computedSize(literalSize(size) * scale, engine)
+      : appearancePhysical(1, face)
+  return computedProduct(literalSize(size), scale, engine)
 }
 // Inline code's raw physical size; the CSS literal is its snapped value.
 const expectedRawCodePhysical = (

@@ -51,7 +51,7 @@ import {
 import { codeAnchors } from "./code-font-inputs"
 import { renderMuiBridge, closeMuiBridge } from "./demo-mui-reference-driver"
 import type { BridgePlan } from "./demo-mui-reference-fixture"
-import { literalSize, computedSize } from "./font-size-grid-model"
+import { literalSize, computedProduct } from "./font-size-grid-model"
 import { receivingBrowserChoice } from "./browser-launch"
 const engine = receivingBrowserChoice().engine
 afterAll(closeMuiBridge)
@@ -116,11 +116,11 @@ function model(h: BridgePlan) {
           weight,
           // A text run is the snapped reference times its face's scale (a calc
           // product). Inter Regular is the 16px normalization anchor: scale 1.
-          physical: computedSize(
-            literalSize(reference) *
-              (family === `inter` && weight === 400
-                ? 1
-                : appearancePhysical(1, face)),
+          physical: computedProduct(
+            literalSize(reference),
+            family === `inter` && weight === 400
+              ? 1
+              : appearancePhysical(1, face),
             engine
           ),
           style: `normal`,

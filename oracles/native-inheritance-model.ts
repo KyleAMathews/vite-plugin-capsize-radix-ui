@@ -1,4 +1,8 @@
-import { literalSize, computedSize } from "./font-size-grid-model"
+import {
+  literalSize,
+  computedSize,
+  computedProduct,
+} from "./font-size-grid-model"
 import { receivingBrowserChoice } from "./browser-launch"
 
 import { codeAnchors } from "./code-font-inputs"
@@ -53,12 +57,13 @@ const engine = receivingBrowserChoice().engine
  * The inline code under `depth` authored 75% sub levels. The browser reduces
  * the em of the element the code sits in one 75% step per level, then the code
  * is that em times its ratio. A code-role target's em is already its code
- * literal, so its ratio is 1. In Firefox each computed level is stored.
+ * literal, so its ratio is 1. In Firefox each level is a float32 product of
+ * the stored level above, then stored.
  */
 function nestedCode(sourceEm: number, ratio: number, depth: number) {
   let level = sourceEm
-  for (let n = 0; n < depth; n++) level = computedSize(0.75 * level, engine)
-  return computedSize(level * ratio, engine)
+  for (let n = 0; n < depth; n++) level = computedProduct(level, 0.75, engine)
+  return computedProduct(level, ratio, engine)
 }
 
 export function nativeInheritanceModel(h: NativeInheritanceHistory) {
