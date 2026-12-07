@@ -17,12 +17,15 @@
  * - WebKit: normal as Chromium. The baseline uses the exact metrics,
  *   A + (L - A - D) / 2, floored to 1/64px.
  * - Firefox: normal is ceil(A) + ceil(D) + G, except that a font with no
- *   leading at that size (ceil(A) + ceil(D) equal to the font size, G zero)
- *   gets 1.2em. The baseline is ceil(A) + (L - ceil(A) - ceil(D)) / 2, on
- *   Firefox's 1/60px layout unit.
+ *   leading at that size (that sum at most the font size) gets 1.2em
+ *   (Gecko's kNormalLineHeightFactor). The baseline is
+ *   ceil(A) + (L - ceil(A) - ceil(D)) / 2, on Firefox's 1/60px layout unit.
+ *   Gecko ceils ascent and descent in gfxFont::CalculateDerivedMetrics.
+ * Windows, measured the same day on the ARM64 VM: Chromium is as on macOS;
+ * Firefox rounds ascent and descent instead of ceiling them.
  * The engines can disagree by up to about 0.9px on where the same text sits
- * in the same box. Other OSes read metrics and round differently; their
- * models are not yet measured, and this oracle says so instead of guessing.
+ * in the same box. Linux is not yet measured, and this oracle says so
+ * instead of guessing.
  * Part of the Firefox premise pass (decision by Kyle Mathews, 2026-12-07).
  */
 import { afterAll } from "vitest"
@@ -43,7 +46,10 @@ afterAll(async () => {
 })
 
 const engine = receivingBrowserChoice().engine
-const platform = process.platform
+// LINE_BOX_PREMISE_AS=darwin judges this platform against another
+// platform's model: the way to measure whether a model carries over before
+// recording it for this platform.
+const platform = process.env.LINE_BOX_PREMISE_AS ?? process.platform
 /** One layout unit, rounded up (Chromium and WebKit 1/64px, Gecko 1/60px). */
 const unit = 0.02
 const sizes = [12, 13.3, 16, 18.5, 24]
@@ -153,15 +159,29 @@ const models: Record<string, Model> = {
       line ?? Math.round(a) + Math.round(d) + Math.round(f.lineGap * k)
     return { height, baseline: Math.floor((a + (height - a - d) / 2) * 64) / 64 }
   },
-  "darwin/firefox": (f, size, line) => {
-    const k = size / f.unitsPerEm
-    const a = Math.ceil(f.ascent * k),
-      d = Math.ceil(f.descent * k),
-      g = f.lineGap * k
-    const leadingless = a + d === size && g === 0
-    const height = line ?? (leadingless ? 1.2 * size : a + d + g)
-    return { height, baseline: a + (height - a - d) / 2 }
-  },
+  "darwin/firefox": (f, size, line) => gecko(f, size, line, Math.ceil),
+  // Windows Chromium matches macOS (measured 2026-12-07, Chrome on the ARM64 VM).
+  "win32/chromium": (f, size, line) => models[`darwin/chromium`](f, size, line),
+  // Windows Firefox rounds ascent and descent instead of ceiling them.
+  "win32/firefox": (f, size, line) => gecko(f, size, line, Math.round),
+}
+/**
+ * Gecko: ascent and descent are made whole (ceil on macOS, round on Windows);
+ * a font whose ascent, descent and line gap leave no leading (sum at most the
+ * font size) gets 1.2em for normal; the baseline centers the whole metrics.
+ */
+function gecko(
+  f: Face,
+  size: number,
+  line: number | null,
+  whole: (x: number) => number
+) {
+  const k = size / f.unitsPerEm
+  const a = whole(f.ascent * k),
+    d = whole(f.descent * k),
+    g = f.lineGap * k
+  const height = line ?? (a + d + g <= size ? 1.2 * size : a + d + g)
+  return { height, baseline: a + (height - a - d) / 2 }
 }
 
 const law = `line box`
@@ -169,9 +189,9 @@ oracleProperty({
   id: `line-box-premise`,
   owns: [`src/typography/text-style.ts#createTextStyle`],
   law: {
-    statement: `For every face, size and line height, the engine's normal line height and the baseline's offset inside a line box follow that engine's measured model from the font's hhea ascent, descent and line gap, within one layout unit (${unit}px): Chromium rounds each metric and floors the half-leading to whole px; WebKit rounds each metric for normal and centers the exact metrics, floored to 1/64px; Firefox ceils ascent and descent, gives a leadingless font 1.2em, and centers the ceiled metrics.`,
+    statement: `For every face, size and line height, the engine's normal line height and the baseline's offset inside a line box follow that engine's measured model from the font's hhea ascent, descent and line gap, within one layout unit (${unit}px): Chromium rounds each metric and floors the half-leading to whole px; WebKit rounds each metric for normal and centers the exact metrics, floored to 1/64px; Firefox makes ascent and descent whole (ceil on macOS, round on Windows), gives a leadingless font 1.2em, and centers the whole metrics.`,
     authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-07: measure each engine primitive the models rely on (the Firefox premise pass), then model it.`,
-    limits: `Measured on macOS only: on other platforms the oracle reports the premise as not established. Seven bundled faces at weight 400 (hhea metrics; none sets USE_TYPO_METRICS), sizes 12-24px, normal and 1-2em line heights, one line, DPR 1. Inline boxes, mixed fonts, fallback glyphs and ascent/descent overrides are not covered.`,
+    limits: `Measured on macOS (Chromium, Firefox, WebKit) and Windows (Chromium, Firefox); on Linux the oracle reports the premise as not established. Seven bundled faces at weight 400 (hhea metrics; none sets USE_TYPO_METRICS), sizes 12-24px, normal and 1-2em line heights, one line, DPR 1. Inline boxes, mixed fonts, fallback glyphs and ascent/descent overrides are not covered.`,
   },
   histories: {
     enumerated: families.map((family) => ({ family })),
