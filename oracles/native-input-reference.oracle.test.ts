@@ -32,7 +32,6 @@
  * Arbitrary raw overrides inside managed components owe no normalized geometry.
  */
 import {
-  physical as appearancePhysical,
   lowercase as appearanceLowercase,
 } from "./apparent-size-model"
 import fc from "fast-check"
@@ -45,6 +44,7 @@ import {
 } from "@tanstack/oracles"
 import { renderInputReference, closeNativeInputs } from "./native-input-driver"
 import { codeAnchors } from "./code-font-inputs"
+import { controlPhysical } from "./control-size-model"
 import type { InputPlan } from "./native-input-fixture"
 
 afterAll(closeNativeInputs)
@@ -104,7 +104,7 @@ function model(h: InputPlan) {
         return {
           key: `${host}-${size}`,
           reference,
-          physical: appearancePhysical(reference, face),
+          physical: controlPhysical(reference, face),
           resource: face.resource,
           lowercase: appearanceLowercase(reference, face),
           weight: String(weight),

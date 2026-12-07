@@ -43,7 +43,6 @@
  * for protected-face lifecycle; only settled A/B/A checkpoints are judged.
  */
 import {
-  physical as appearancePhysical,
   lowercase as appearanceLowercase,
 } from "./apparent-size-model"
 import fc from "fast-check"
@@ -66,6 +65,7 @@ import {
   type PreparedInputOutcome as InputOutcome,
 } from "./native-input-driver"
 import { historySignal } from "./browser-test-scope"
+import { controlPhysical } from "./control-size-model"
 const faces = codeAnchors
   .filter((a) => a.style === `normal` && a.synthesis === `none`)
   .map((a) => `${a.family}|${a.weight}`)
@@ -273,7 +273,7 @@ for (const law of [`geometry`, `paint`, `editing`] as const)
                 return {
                   key: `${host}-${n}`,
                   reference: size,
-                  physical: appearancePhysical(size, a),
+                  physical: controlPhysical(size, a),
                   lowercase: appearanceLowercase(size, a),
                   originalResource: a.resource,
                   weight,

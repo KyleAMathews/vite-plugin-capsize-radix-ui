@@ -54,7 +54,6 @@
  * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23.
  */
 import {
-  physical as appearancePhysical,
   lowercase as appearanceLowercase,
 } from "./apparent-size-model"
 import fc from "fast-check"
@@ -69,6 +68,7 @@ import { renderNativeInputs, closeNativeInputs } from "./native-input-driver"
 import type { InputOutcome } from "./native-input-driver"
 import { fontIds } from "./font-fixtures"
 import { codeAnchors } from "./code-font-inputs"
+import { controlPhysical } from "./control-size-model"
 import type { InputPlan } from "./native-input-fixture"
 afterAll(closeNativeInputs)
 const arbitrary = fc.record({
@@ -192,7 +192,7 @@ function model(h: InputPlan) {
             : { status: `unverified`, resource: null, lowercase: null },
           key: `${host}-${size}`,
           reference: S,
-          size: h.override || (face ? appearancePhysical(S, face) : S),
+          size: h.override || (face ? controlPhysical(S, face) : S),
           height: H,
           weight: host === `radix` ? `400` : String(h.weight),
           font: h.font,
