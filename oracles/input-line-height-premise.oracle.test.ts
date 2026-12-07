@@ -10,9 +10,12 @@
  *
  * Measured 2026-12-07 (Chrome 151, Firefox 157 and Playwright WebKit on
  * macOS, bundled faces):
- * - Chromium: an authored line height at or below the font size (1em) gives
- *   the font's normal line height; above 1em it is kept, even below normal.
- *   The computed line-height is the authored value either way.
+ * - Chromium: the inner editor gets the font's normal line height when
+ *   round(font-size) >= trunc(line-height), so 16.5px at 16px is normal too
+ *   (TextControlInnerEditorElement::CustomStyleForLayoutObject, read
+ *   2026-12-07); otherwise the authored value is kept, even below normal.
+ *   The computed line-height is the authored value either way. (A fixed
+ *   height taller than the line height also resets it; not covered here.)
  * - Firefox: the line box is max(authored, normal), and the computed
  *   line-height reports that value.
  * - WebKit: the line box is max(authored, normal), like Firefox, but the
@@ -43,6 +46,8 @@ const engine = receivingBrowserChoice().engine
 const unit = 0.02
 const sizes = [12, 16, 18.5, 24]
 const factors = [0.6, 0.8, 1, 1.1, 1.2, 1.5]
+/** Authored line heights just above the size: Chromium truncates before comparing. */
+const offsets = [0.5, 0.99, 1]
 const families = [`inter`, `source-serif-4`, `bodoni-moda`, `epilogue`, `space-mono`]
 
 interface History {
@@ -69,7 +74,7 @@ async function measure(family: string): Promise<Sample[]> {
     if (!face) throw Error(`no 400 normal face for ${family}`)
     await page.setContent(`<!doctype html><body style="margin:0"></body>`)
     return await page.evaluate(
-      async ({ face, sizes, factors }) => {
+      async ({ face, sizes, factors, offsets }) => {
         document.fonts.add(
           await new FontFace(
             face.family,
@@ -88,8 +93,10 @@ async function measure(family: string): Promise<Sample[]> {
           document.body.append(block)
           const normal = block.getBoundingClientRect().height
           block.remove()
-          for (const k of factors) {
-            const authored = size * k
+          for (const authored of [
+            ...factors.map((k) => size * k),
+            ...offsets.map((o) => size + o),
+          ]) {
             const input = document.createElement(`input`)
             input.value = `Hgyp`
             input.style.cssText = `${font(size)};line-height:${authored}px;padding:0;border:0;margin:0;height:auto;min-height:0;box-sizing:content-box;appearance:none;display:block`
@@ -106,7 +113,7 @@ async function measure(family: string): Promise<Sample[]> {
         }
         return out
       },
-      { face, sizes, factors }
+      { face, sizes, factors, offsets }
     )
   } finally {
     await page.close()
@@ -118,9 +125,9 @@ oracleProperty({
   id: `input-line-height-premise`,
   owns: [`src/typography/control-layout.ts#createControlInputStyle`],
   law: {
-    statement: `For every single-line text input with no padding, border or fixed height, its line box is, within one layout unit (${unit}px): in Chromium, the font's normal line height when the authored line-height is at most the font size, else the authored value; in Firefox and WebKit, max(authored, normal). Firefox's computed line-height is that line box; Chromium's and WebKit's is the authored value.`,
+    statement: `For every single-line text input with no padding, border or fixed height, its line box is, within one layout unit (${unit}px): in Chromium, the font's normal line height when round(font-size) >= trunc(authored line-height), else the authored value; in Firefox and WebKit, max(authored, normal). Firefox's computed line-height is that line box; Chromium's and WebKit's is the authored value.`,
     authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-07: measure each engine primitive the models rely on (the Firefox premise pass), then model it.`,
-    limits: `Chromium, Firefox and WebKit as measured on macOS; other OSes run in CI. Five bundled web faces at weight 400, sizes 12-24px, authored line heights 0.6-1.5 em, DPR 1, the configured browser on its OS. normal is measured on a same-font block in the same engine, not predicted from font metrics. No multi-line controls, textareas, selects or buttons.`,
+    limits: `Chromium, Firefox and WebKit as measured on macOS; other OSes run in CI. Five bundled web faces at weight 400, sizes 12-24px, authored line heights 0.6-1.5em and 1em + 0.5, 0.99 and 1px, DPR 1, the configured browser on its OS. normal is measured on a same-font block in the same engine, not predicted from font metrics. No multi-line controls, textareas, selects or buttons.`,
   },
   histories: {
     enumerated: families.map((family) => ({ family })),
@@ -139,7 +146,9 @@ oracleProperty({
     for (const s of samples) {
       const line =
         engine === `chromium`
-          ? s.authored <= s.size + 1e-9
+          ? // TextControlInnerEditorElement::CustomStyleForLayoutObject:
+            // normal when round(font-size) >= trunc(line-height).
+            Math.floor(s.size + 0.5) >= Math.trunc(s.authored + 1e-9)
             ? s.normal
             : s.authored
           : Math.max(s.authored, s.normal)

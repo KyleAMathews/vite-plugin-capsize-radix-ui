@@ -18,7 +18,9 @@
  *   Windows reads DirectWrite's metrics (typo, else OS/2 win plus the hhea
  *   excess as gap).
  * - Chromium (every OS): normal is round(A) + round(D) + round(G); the
- *   baseline is round(A) plus the half-leading floored to whole px.
+ *   baseline is round(A) plus the half-leading: (L - round(A) - round(D)) / 2
+ *   in 1/64px with truncation toward zero, then floored to whole px, so with
+ *   negative half-leading (L below A + D) the text sits asymmetrically.
  * - WebKit (macOS): normal as Chromium; the baseline centers the exact
  *   metrics, floored to 1/64px.
  * - Firefox, macOS: A and D ceiled; normal A + D + G.
@@ -59,7 +61,8 @@ const platform = process.env.LINE_BOX_PREMISE_AS ?? process.platform
 /** One layout unit, rounded up (Chromium and WebKit 1/64px, Gecko 1/60px). */
 const unit = 0.02
 const sizes = [12, 13.3, 16, 18.5, 24]
-const factors = [1, 1.25, 1.5, 2]
+// 0.6 and 0.8em sit below ascent + descent: negative half-leading.
+const factors = [0.6, 0.8, 1, 1.25, 1.5, 2]
 /** Every demo family's 400 face (or its first face). */
 const families = (manifest as { fonts: { id: string }[] }).fonts.map((f) => f.id)
 
@@ -126,16 +129,29 @@ async function measure(f: Face): Promise<Sample[]> {
         const out = []
         for (const size of sizes)
           for (const line of [null, ...factors.map((k) => size * k)]) {
-            const block = document.createElement(`div`)
-            block.style.cssText = `font-family:${JSON.stringify(family)};font-size:${size}px;font-weight:400;line-height:${line === null ? `normal` : `${line}px`};width:max-content`
-            // A trailing zero-size marker on the baseline: a leading one
-            // inflates tight line boxes (measured in both engines).
-            block.innerHTML = `Hgyp<span style="display:inline-block;width:0;height:0;vertical-align:baseline"></span>`
-            document.body.append(block)
-            const box = block.getBoundingClientRect()
-            const marker = (block.lastChild as HTMLElement).getBoundingClientRect()
-            out.push({ size, line, height: box.height, baseline: marker.top - box.top })
-            block.remove()
+            const style = `font-family:${JSON.stringify(family)};font-size:${size}px;font-weight:400;line-height:${line === null ? `normal` : `${line}px`};width:max-content`
+            // The height comes from a plain block. The baseline comes from a
+            // second block with a trailing zero-size marker on the baseline:
+            // with negative half-leading the baseline can fall below the line
+            // box, and the marker would then extend the box's bottom (not its
+            // top), so only the plain block's height is the line box.
+            const plain = document.createElement(`div`)
+            plain.style.cssText = style
+            plain.textContent = `Hgyp`
+            const marked = document.createElement(`div`)
+            marked.style.cssText = style
+            marked.innerHTML = `Hgyp<span style="display:inline-block;width:0;height:0;vertical-align:baseline"></span>`
+            document.body.append(plain, marked)
+            const box = marked.getBoundingClientRect()
+            const marker = (marked.lastChild as HTMLElement).getBoundingClientRect()
+            out.push({
+              size,
+              line,
+              height: plain.getBoundingClientRect().height,
+              baseline: marker.top - box.top,
+            })
+            plain.remove()
+            marked.remove()
           }
         return out
       },
@@ -169,7 +185,11 @@ const blink =
     const a = Math.round(m.ascent * k),
       d = Math.round(m.descent * k)
     const height = line ?? a + d + Math.round(m.lineGap * k)
-    return { height, baseline: a + Math.floor((height - a - d) / 2) }
+    // CalculateLeadingSpace (line_utils.cc, read 2026-12-07): the line height
+    // is a LayoutUnit (1/64px, FromFloatRound); halving it is integer division
+    // (truncation toward zero); then .Floor() to whole px.
+    const half64 = Math.trunc((Math.round(height * 64) - (a + d) * 64) / 2)
+    return { height, baseline: a + Math.floor(half64 / 64) }
   }
 
 /** The measured macOS models; other platforms are not established. */
@@ -288,7 +308,7 @@ oracleProperty({
   law: {
     statement: `For every face, size and line height, the engine's normal line height and the baseline's offset inside a line box follow that engine and platform's measured model from the font's own vertical metrics, within one layout unit (${unit}px): Chromium rounds each metric and floors the half-leading to whole px; WebKit rounds each metric for normal and centers the exact metrics, floored to 1/64px; Firefox makes ascent and descent whole by its platform's rule, gives a font with no leading 1.2em, and centers the whole metrics.`,
     authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-07: measure each engine primitive the models rely on (the Firefox premise pass), then model it.`,
-    limits: `Measured on macOS (Chromium, Firefox, WebKit), Windows and Linux (Chromium, Firefox); WebKit on other platforms reports the premise as not established. Linux results depend on the system FreeType build (GRID_FIT_METRICS). All 39 demo families (the 400 face, else the first), sizes 12-24px, normal and 1-2em line heights, one line, DPR 1. Inline boxes, mixed fonts, fallback glyphs and ascent/descent overrides are not covered.`,
+    limits: `Measured on macOS (Chromium, Firefox, WebKit), Windows and Linux (Chromium, Firefox); WebKit on other platforms reports the premise as not established. Linux results depend on the system FreeType build (GRID_FIT_METRICS). All 39 demo families (the 400 face, else the first), sizes 12-24px, normal and 0.6-2em line heights (0.6 and 0.8em give negative half-leading), one line, DPR 1. Inline boxes, mixed fonts, fallback glyphs and ascent/descent overrides are not covered.`,
   },
   histories: {
     enumerated: families.map((family) => ({ family })),
