@@ -65,7 +65,7 @@ import {
   violation,
   type Observation,
 } from "@tanstack/oracles"
-import { enginePremise, paintedHeightTolerance } from "./platform-text"
+import { paintedHeightTolerance } from "./platform-text"
 import { Typography, type TypographyOptions } from "../src/typography"
 import { literalSize } from "./font-size-grid-model"
 import { createMuiThemeOptions } from "../src/typography/mui"
@@ -853,7 +853,7 @@ oracleProperty({
   law: {
     statement: `For every measured source role, inline code has 92% of actual source lowercase x height without repeated nesting adjustment, across native source requests, emphasis and updates.`,
     authority,
-    limits: `Loaded normal/bold plus real italic and 300/500 in a five-family subset; other italics synthetic; bounded native sizes, Firefox157 stage-wise rounding and 1px painted-height rounding; no loading-stability or equal-width claim.`,
+    limits: `Loaded normal/bold plus real italic and 300/500 in a five-family subset; other italics synthetic; bounded native sizes, Firefox stage-wise rounding and 1px painted-height rounding (2px on Linux); no loading-stability or equal-width claim.`,
   },
   check: (_h, trace, m) => {
     const rs = usable(trace, m.length)
@@ -928,14 +928,7 @@ oracleProperty({
           r.paint.source <= 0 ||
           !Number.isFinite(r.paint.target) ||
           r.paint.target <= 0 ||
-          Math.abs(r.paint.code - r.paint.target) >
-            paintedHeightTolerance(
-              enginePremise(
-                process.env.CODE_BROWSER ??
-                  process.env.ORACLE_BROWSER ??
-                  `chromium`
-              )
-            ))
+          Math.abs(r.paint.code - r.paint.target) > paintedHeightTolerance())
       )
         return fail(`painted lowercase differs: ` + JSON.stringify(r.paint))
     }

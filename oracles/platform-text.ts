@@ -81,11 +81,16 @@ export const canvasInkIsOutline = (
 
 /**
  * Allowed difference, in device pixels, between the painted heights of two
- * fonts' ink that should match. Exact-size rasterization keeps 1px for the
- * dark-pixel threshold. Linux hinting snaps each font's x-height to whole
- * pixels independently, so two fonts can drift one more pixel apart. Decision
- * by Kyle Mathews (GitHub KyleAMathews), 2026-12-01: 2px on Linux.
+ * fonts' ink that should match. Unhinted rasterization (macOS, Windows) keeps
+ * 1px for the dark-pixel threshold. Linux hinting snaps each font's x-height
+ * to whole pixels independently, so two fonts can drift one more pixel apart.
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-01: 2px on Linux.
+ * It belongs to the platform's rasterizer, not the engine: Linux Firefox reads
+ * the same fontconfig hinting as Linux Chrome (hinting on, hintslight) and
+ * paints the same x-heights (4 faces at 40 sizes, 20-180px, measured
+ * 2026-12-07). Decision by Kyle Mathews, 2026-12-07: 2px for every engine on
+ * Linux.
  */
 export const paintedHeightTolerance = (
-  premise: AdvancePremise = advancePremise()
-): number => (premise === `exact-size` ? 1 : 2)
+  platform: string = process.platform
+): number => (platform === `linux` ? 2 : 1)
