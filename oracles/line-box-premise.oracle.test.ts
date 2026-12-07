@@ -8,24 +8,30 @@
  * // baseline in a 27.75px line: Chromium 20px, WebKit 20.59px, Firefox 20.37px
  * ```
  *
- * Measured 2026-12-07 on macOS (Chrome 151, Firefox 157, Playwright WebKit),
- * bundled faces at 12-24px. A, D and G are the hhea ascent, descent and line
- * gap scaled to the font size.
- * - Chromium: normal is round(A) + round(D) + round(G). The baseline is
- *   round(A) plus the half-leading (L - round(A) - round(D)) / 2 floored to a
- *   whole px.
- * - WebKit: normal as Chromium. The baseline uses the exact metrics,
- *   A + (L - A - D) / 2, floored to 1/64px.
- * - Firefox: normal is ceil(A) + ceil(D) + G, except that a font with no
- *   leading at that size (that sum at most the font size) gets 1.2em
- *   (Gecko's kNormalLineHeightFactor). The baseline is
- *   ceil(A) + (L - ceil(A) - ceil(D)) / 2, on Firefox's 1/60px layout unit.
- *   Gecko ceils ascent and descent in gfxFont::CalculateDerivedMetrics.
- * Windows, measured the same day on the ARM64 VM: Chromium is as on macOS;
- * Firefox rounds ascent and descent instead of ceiling them.
+ * Measured 2026-12-07 for all 39 demo families at 12-24px: macOS (Chrome 151,
+ * Firefox 157, Playwright WebKit), Windows (the ARM64 VM: Chrome, Firefox) and
+ * Linux (an Arclet: stock Chrome, Firefox). A, D and G are the ascent, descent
+ * and line gap scaled to the size; L is the line height.
+ * - Which metrics: Chromium on Windows and Linux, and Firefox on macOS and
+ *   Linux, read the OS/2 typo metrics when USE_TYPO_METRICS is set, else hhea.
+ *   CoreText (Chromium and WebKit on macOS) always reads hhea. Firefox on
+ *   Windows reads DirectWrite's metrics (typo, else OS/2 win plus the hhea
+ *   excess as gap).
+ * - Chromium (every OS): normal is round(A) + round(D) + round(G); the
+ *   baseline is round(A) plus the half-leading floored to whole px.
+ * - WebKit (macOS): normal as Chromium; the baseline centers the exact
+ *   metrics, floored to 1/64px.
+ * - Firefox, macOS: A and D ceiled; normal A + D + G.
+ * - Firefox, Windows (gfxDWriteFont::ComputeMetrics): A and D rounded, the em
+ *   the exact size, internal leading max(A + D - em, 0), external ceil(G).
+ * - Firefox, Linux (gfxFT2FontBase::InitMetrics, FreeType): A and D rounded
+ *   (typo) or ceiled (hhea, GRID_FIT_METRICS), in FreeType's fixed point; the
+ *   em and line height rounded.
+ * - Firefox everywhere: normal is 1.2em when internal and external leading
+ *   are both zero (ReflowInput's GetNormalLineHeight), and the baseline
+ *   centers the whole A and D, on its 1/60px layout unit.
  * The engines can disagree by up to about 0.9px on where the same text sits
- * in the same box. Linux is not yet measured, and this oracle says so
- * instead of guessing.
+ * in the same box, and Firefox's normal can differ from Chromium's by 1-2px.
  * Part of the Firefox premise pass (decision by Kyle Mathews, 2026-12-07).
  */
 import { afterAll } from "vitest"
@@ -54,15 +60,8 @@ const platform = process.env.LINE_BOX_PREMISE_AS ?? process.platform
 const unit = 0.02
 const sizes = [12, 13.3, 16, 18.5, 24]
 const factors = [1, 1.25, 1.5, 2]
-const families = [
-  `inter`,
-  `source-serif-4`,
-  `bodoni-moda`,
-  `epilogue`,
-  `space-mono`,
-  `josefin-sans`,
-  `outfit`,
-]
+/** Every demo family's 400 face (or its first face). */
+const families = (manifest as { fonts: { id: string }[] }).fonts.map((f) => f.id)
 
 interface Face {
   family: string
@@ -71,13 +70,18 @@ interface Face {
   ascent: number
   descent: number
   lineGap: number
+  /** OS/2 fsSelection bit 7, and the OS/2 typo metrics it selects. */
+  useTypoMetrics: boolean
+  typo: { ascent: number; descent: number; lineGap: number }
+  /** OS/2 usWinAscent and usWinDescent. */
+  win: { ascent: number; descent: number }
 }
 function face(family: string): Face {
   const entry = (
     manifest as { fonts: { id: string; faces: { weight: number; file: string }[] }[] }
   ).fonts.find((f) => f.id === family)
-  const record = entry?.faces.find((f) => f.weight === 400)
-  if (!record) throw Error(`no 400 face for ${family}`)
+  const record = entry?.faces.find((f) => f.weight === 400) ?? entry?.faces[0]
+  if (!record) throw Error(`no face for ${family}`)
   const file = path.resolve(`prototype/dist`, record.file)
   const font = fontkit.openSync(file)
   return {
@@ -87,6 +91,13 @@ function face(family: string): Face {
     ascent: font.hhea.ascent,
     descent: -font.hhea.descent,
     lineGap: font.hhea.lineGap,
+    useTypoMetrics: !!font[`OS/2`].fsSelection.useTypoMetrics,
+    typo: {
+      ascent: font[`OS/2`].typoAscender,
+      descent: -font[`OS/2`].typoDescender,
+      lineGap: font[`OS/2`].typoLineGap,
+    },
+    win: { ascent: font[`OS/2`].winAscent, descent: font[`OS/2`].winDescent },
   }
 }
 
@@ -142,28 +153,113 @@ async function measure(f: Face): Promise<Sample[]> {
 
 type Model = (f: Face, size: number, line: number | null) => { height: number; baseline: number }
 
+const hhea = (f: Face) => ({
+  ascent: f.ascent,
+  descent: f.descent,
+  lineGap: f.lineGap,
+})
+/** OS/2 typo metrics when USE_TYPO_METRICS is set, else hhea. CoreText (Chromium and WebKit on macOS) ignores the flag. */
+const lineMetrics = (f: Face) => (f.useTypoMetrics ? f.typo : hhea(f))
+/** Chromium: each metric rounded for normal; the half-leading floored to whole px. */
+const blink =
+  (metrics: (f: Face) => ReturnType<typeof hhea>): Model =>
+  (f, size, line) => {
+    const k = size / f.unitsPerEm,
+      m = metrics(f)
+    const a = Math.round(m.ascent * k),
+      d = Math.round(m.descent * k)
+    const height = line ?? a + d + Math.round(m.lineGap * k)
+    return { height, baseline: a + Math.floor((height - a - d) / 2) }
+  }
+
 /** The measured macOS models; other platforms are not established. */
 const models: Record<string, Model> = {
-  "darwin/chromium": (f, size, line) => {
-    const k = size / f.unitsPerEm
-    const a = Math.round(f.ascent * k),
-      d = Math.round(f.descent * k)
-    const height = line ?? a + d + Math.round(f.lineGap * k)
-    return { height, baseline: a + Math.floor((height - a - d) / 2) }
-  },
+  "darwin/chromium": blink(hhea),
   "darwin/webkit": (f, size, line) => {
-    const k = size / f.unitsPerEm
-    const a = f.ascent * k,
-      d = f.descent * k
+    const k = size / f.unitsPerEm,
+      m = hhea(f)
+    const a = m.ascent * k,
+      d = m.descent * k
     const height =
-      line ?? Math.round(a) + Math.round(d) + Math.round(f.lineGap * k)
+      line ?? Math.round(a) + Math.round(d) + Math.round(m.lineGap * k)
     return { height, baseline: Math.floor((a + (height - a - d) / 2) * 64) / 64 }
   },
   "darwin/firefox": (f, size, line) => gecko(f, size, line, Math.ceil),
   // Windows Chromium matches macOS (measured 2026-12-07, Chrome on the ARM64 VM).
-  "win32/chromium": (f, size, line) => models[`darwin/chromium`](f, size, line),
+  "win32/chromium": blink(lineMetrics),
   // Windows Firefox rounds ascent and descent instead of ceiling them.
-  "win32/firefox": (f, size, line) => gecko(f, size, line, Math.round),
+  "win32/firefox": (f, size, line) => geckoDirectWrite(f, size, line),
+  // Linux Chromium matches macOS (measured 2026-12-07, stock Chrome on an Arclet).
+  "linux/chromium": blink(lineMetrics),
+  "linux/firefox": (f, size, line) => geckoFreeType(f, size, line),
+}
+/**
+ * Gecko on Windows, gfxDWriteFont::ComputeMetrics (read 2026-12-07,
+ * gecko-dev master) over DirectWrite's font metrics: the typo metrics when
+ * USE_TYPO_METRICS is set, else usWinAscent/usWinDescent with a line gap of
+ * whatever the hhea line spacing exceeds them by. Ascent and descent are
+ * rounded, emHeight is the exact size, internal leading is
+ * max(ascent + descent - emHeight, 0) and external leading the line gap
+ * ceiled; normal is their sum with emHeight, or 1.2em when both are zero.
+ */
+function geckoDirectWrite(f: Face, size: number, line: number | null) {
+  const k = size / f.unitsPerEm
+  const m = f.useTypoMetrics
+    ? f.typo
+    : {
+        ascent: f.win.ascent,
+        descent: f.win.descent,
+        lineGap: Math.max(
+          0,
+          f.ascent + f.descent + f.lineGap - (f.win.ascent + f.win.descent)
+        ),
+      }
+  const a = Math.round(m.ascent * k),
+    d = Math.round(m.descent * k)
+  const internal = Math.max(a + d - size, 0)
+  const external = Math.ceil(m.lineGap * k)
+  const height =
+    line ??
+    (internal === 0 && external === 0 ? 1.2 * size : size + internal + external)
+  return { height, baseline: a + (height - a - d) / 2 }
+}
+/**
+ * Gecko on Linux, from gfxFT2FontBase::InitMetrics and FreeType (read
+ * 2026-12-07, gecko-dev master). The size reaches FreeType as 26.6 fixed point,
+ * round(size x 64); FreeType's y_scale is FT_DivFix(that, unitsPerEm), 16.16
+ * fixed point, so the em is not exactly the CSS size.
+ * - With OS/2 USE_TYPO_METRICS set, ascent and descent are the typo metrics
+ *   rounded (NS_round). Otherwise FreeType's hhea metrics, ascent ceiled and
+ *   descent floored in 26.6 (GRID_FIT_METRICS).
+ * - The line height is the typo ascent + descent + gap (whenever typo metrics
+ *   exist), at least ascent + descent, rounded; emHeight is rounded.
+ * - internal = round(ascent + descent - emHeight); external = line height -
+ *   internal - emHeight. ReflowInput's GetNormalLineHeight gives normal as
+ *   their sum, or 1.2 x emHeight when both are zero.
+ */
+function geckoFreeType(f: Face, size: number, line: number | null) {
+  const charSize = Math.round(size * 64)
+  const yScale16 = Math.round((charSize * 65536) / f.unitsPerEm)
+  const yScale = yScale16 / 65536 / 64
+  const mulFix = (units: number) => Math.round((units * yScale16) / 65536)
+  const nsRound = (x: number) => Math.floor(x + 0.5)
+  const typo = f.typo.ascent !== 0
+  const a = f.useTypoMetrics
+    ? nsRound(f.typo.ascent * yScale)
+    : Math.ceil(mulFix(f.ascent) / 64)
+  const d = f.useTypoMetrics
+    ? nsRound(f.typo.descent * yScale)
+    : -Math.floor(mulFix(-f.descent) / 64)
+  const rawLine = typo
+    ? (f.typo.ascent + f.typo.descent + f.typo.lineGap) * yScale
+    : Math.round(mulFix(f.ascent + f.descent + f.lineGap) / 64)
+  const em = nsRound(f.unitsPerEm * yScale)
+  const internal = nsRound(a + d - em)
+  const lineHeight = nsRound(Math.max(rawLine, a + d))
+  const external = lineHeight - internal - em
+  const height =
+    line ?? (internal === 0 && external === 0 ? 1.2 * em : em + internal + external)
+  return { height, baseline: a + (height - a - d) / 2 }
 }
 /**
  * Gecko: ascent and descent are made whole (ceil on macOS, round on Windows);
@@ -176,10 +272,11 @@ function gecko(
   line: number | null,
   whole: (x: number) => number
 ) {
-  const k = size / f.unitsPerEm
-  const a = whole(f.ascent * k),
-    d = whole(f.descent * k),
-    g = f.lineGap * k
+  const k = size / f.unitsPerEm,
+    m = lineMetrics(f)
+  const a = whole(m.ascent * k),
+    d = whole(m.descent * k),
+    g = m.lineGap * k
   const height = line ?? (a + d + g <= size ? 1.2 * size : a + d + g)
   return { height, baseline: a + (height - a - d) / 2 }
 }
@@ -189,9 +286,9 @@ oracleProperty({
   id: `line-box-premise`,
   owns: [`src/typography/text-style.ts#createTextStyle`],
   law: {
-    statement: `For every face, size and line height, the engine's normal line height and the baseline's offset inside a line box follow that engine's measured model from the font's hhea ascent, descent and line gap, within one layout unit (${unit}px): Chromium rounds each metric and floors the half-leading to whole px; WebKit rounds each metric for normal and centers the exact metrics, floored to 1/64px; Firefox makes ascent and descent whole (ceil on macOS, round on Windows), gives a leadingless font 1.2em, and centers the whole metrics.`,
+    statement: `For every face, size and line height, the engine's normal line height and the baseline's offset inside a line box follow that engine and platform's measured model from the font's own vertical metrics, within one layout unit (${unit}px): Chromium rounds each metric and floors the half-leading to whole px; WebKit rounds each metric for normal and centers the exact metrics, floored to 1/64px; Firefox makes ascent and descent whole by its platform's rule, gives a font with no leading 1.2em, and centers the whole metrics.`,
     authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-07: measure each engine primitive the models rely on (the Firefox premise pass), then model it.`,
-    limits: `Measured on macOS (Chromium, Firefox, WebKit) and Windows (Chromium, Firefox); on Linux the oracle reports the premise as not established. Seven bundled faces at weight 400 (hhea metrics; none sets USE_TYPO_METRICS), sizes 12-24px, normal and 1-2em line heights, one line, DPR 1. Inline boxes, mixed fonts, fallback glyphs and ascent/descent overrides are not covered.`,
+    limits: `Measured on macOS (Chromium, Firefox, WebKit), Windows and Linux (Chromium, Firefox); WebKit on other platforms reports the premise as not established. Linux results depend on the system FreeType build (GRID_FIT_METRICS). All 39 demo families (the 400 face, else the first), sizes 12-24px, normal and 1-2em line heights, one line, DPR 1. Inline boxes, mixed fonts, fallback glyphs and ascent/descent overrides are not covered.`,
   },
   histories: {
     enumerated: families.map((family) => ({ family })),
