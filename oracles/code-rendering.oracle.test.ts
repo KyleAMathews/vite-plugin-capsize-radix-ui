@@ -1060,6 +1060,9 @@ oracleProperty({
     `src/typography/prose-styles.ts#createProseStyles`,
   ],
   id: `code-inline-leading`,
+  // A generated run takes 33-89s on a loaded 8-vCPU Linux host and has
+  // reached the default 120s budget (2 of 19 recorded runs).
+  timeout: 300000,
   law: {
     statement: `For every inline-code substitution, authored surrounding line height is preserved.`,
     authority,
