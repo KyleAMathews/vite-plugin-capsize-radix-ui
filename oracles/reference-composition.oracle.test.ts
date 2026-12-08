@@ -209,6 +209,24 @@ function hasListLedItem(nodes: readonly CompositionNode[]): boolean {
         : false
   )
 }
+// Whether a block's first text line is reached through a list item whose first
+// content is a nested list. That nested list keeps its half-rhythm block-start
+// margin (prose-styles: li > ul/ol), and the oracle's own control applies the
+// same margin, so plain layout puts it before the block's first text line.
+// A chain of such items collapses into one margin. Measured 2026-12-08 in
+// standards mode at 16px/1.25 and one rhythm: +8px before the first baseline,
+// one or two levels deep and inside a quote, in Chromium, Firefox 159 and
+// WebKit alike; the library matches the control in each. Decision by Kyle
+// Mathews (GitHub KyleAMathews), 2026-12-07: the reference follows each
+// engine's native layout.
+function leadsThroughNestedList(node: CompositionNode): boolean {
+  if (node.kind === `quote`) return leadsThroughNestedList(node.children[0])
+  if (node.kind !== `list`) return false
+  const first = node.items[0][0]
+  return first.kind === `list` || first.kind === `bare-list`
+    ? true
+    : leadsThroughNestedList(first)
+}
 function regression(h: CompositionHistory): CompositionHistory {
   return {
     ...h,
@@ -406,6 +424,13 @@ oracleProperty({
         : h.shape === `nested`
           ? [2, 10, 4, 2]
           : [2, 2],
+    // Half-rhythm margins before each block's first text line.
+    leadMargins:
+      h.shape === `tree`
+        ? h.tree!.map((node) => (leadsThroughNestedList(node) ? 1 : 0))
+        : h.shape === `nested`
+          ? [0, 0, 0, 0]
+          : [0, 0],
   }),
   reached: (h) => [
     h.shape,
@@ -505,15 +530,19 @@ oracleProperty({
       sizeAt(i) * (h.shape === `heading` && i === 0 ? 1.1 : h.leading)
     // These local, analytic checks are tighter than the raw browser control:
     // hinting can shift its baseline, but cannot justify profile-dependent gaps.
+    // A leading nested list's margin sits before the block's first line.
+    const lead = (i: number) => (m.leadMargins[i] * h.size * h.spacing) / 2
     const first = o.managed.blocks[0]
     if (
       Math.abs(
-        first.first - (h.inset + (leadingAt(0) + sizeAt(0) * m.capRatio) / 2)
+        first.first -
+          (h.inset + (leadingAt(0) + sizeAt(0) * m.capRatio) / 2 + lead(0))
       ) > 0.1
     )
       return fail(`first reference inset differs`)
     for (let i = 1; i < o.managed.blocks.length; i++) {
       const gap =
+        lead(i) +
         h.size * h.spacing +
         (leadingAt(i - 1) - sizeAt(i - 1) * m.capRatio) / 2 +
         (leadingAt(i) + sizeAt(i) * m.capRatio) / 2
@@ -528,7 +557,9 @@ oracleProperty({
       const size = h.shape === `heading` && i === 0 ? h.size * h.ratio : h.size
       if (
         Math.abs(
-          b.above - Math.max(m.above * size * m.capRatio + m.bleed, b.trimUnit)
+          b.above -
+            Math.max(m.above * size * m.capRatio + m.bleed, b.trimUnit) -
+            lead(i)
         ) > 0.06
       )
         return fail(`missing first-baseline protection`)
@@ -608,6 +639,35 @@ oracleProperty({
                   last: b.last + 8,
                 })),
               },
+            },
+          }
+        }),
+    },
+    // Count the leading margin once per level instead of once per chain, in
+    // both receivers alike, so the raw control comparison still agrees: only
+    // the leading-margin model can reject it (8px at 16px and one rhythm).
+    {
+      name: `leading nested-list margin per level`,
+      law: `reference composition`,
+      history: { constructed: `item led by a two-deep list chain, spacing 1` },
+      corrupt: (trace) =>
+        trace.map((e) => {
+          const o = e.value as LayoutObservation
+          const shift = (r: LayoutObservation[`managed`]) => ({
+            ...r,
+            baselines: r.baselines.map((n: number) => n + 8),
+            blocks: r.blocks.map((b) => ({
+              ...b,
+              first: b.first + 8,
+              last: b.last + 8,
+            })),
+          })
+          return {
+            ...e,
+            value: {
+              ...o,
+              managed: shift(o.managed),
+              control: shift(o.control),
             },
           }
         }),
