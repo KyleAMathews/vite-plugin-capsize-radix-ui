@@ -97,6 +97,18 @@ export async function renderComposition(
         const style = document.createElement(`style`)
         style.textContent = `#managed article,#control{white-space:nowrap;width:480px;padding:${h.inset}px;margin:0;border:0} #managed .type-flow{gap:${h.size * h.spacing}px} #managed{font-family:"${h.font}"} #control{font:400 ${h.size}px/${h.size * h.leading}px Inter;display:flex;flex-direction:column} #control :where(p,h1,ul,ol,blockquote){padding:0;margin:0 0 ${h.size * h.spacing}px} #control :where(ul,ol){margin-left:${1.5 * h.size}px;list-style-position:outside} #control h1{font-size:${h.size * h.ratio}px;line-height:${h.size * h.ratio * 1.1}px;font-weight:400} #control li{margin:0 0 ${(h.size * h.spacing) / 2}px;padding:0} #control li>p{margin-bottom:${(h.size * h.spacing) / 2}px} #control li>:is(ul,ol){margin-block:${(h.size * h.spacing) / 2}px} #control :where(blockquote,li)>:last-child,#control li:last-child,#control>:last-child{margin-bottom:0} #control blockquote{margin-inline:${1.5 * h.size}px} #control li::marker{line-height:0}`
         document.querySelector(`#mount`)!.append(style)
+        // Settle a face first used after the wait (oracles/settle.ts#settleInPage).
+        for (let wait = 0; ; wait++) {
+          document.documentElement.getBoundingClientRect()
+          await document.fonts.ready
+          if (![...document.fonts].some((face) => face.status === `loading`))
+            break
+          if (wait === 100)
+            throw new Error(`Fonts still loading after 100 waits`)
+        }
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve))
+        )
         const read = (id: string) => {
           const root = (
               id === `managed`

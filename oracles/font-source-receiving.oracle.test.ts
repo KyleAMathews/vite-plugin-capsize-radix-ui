@@ -380,6 +380,20 @@ oracleProperty({
                 document.body.innerHTML = `<style data-packet></style><div class="flow" style="font-weight:${input.weight}"><p>${marker}<span data-glyph>xAgypqj</span><br>${marker}Second line</p><p>${marker}Another paragraph<br>${marker}Second line</p></div><button class="frame"><span class="label">${marker}Hgyp</span></button>`
               }
               document.querySelector(`[data-packet]`)!.textContent = packetCSS
+              // Settle a face first used after the wait (oracles/settle.ts#settleInPage).
+              for (let wait = 0; ; wait++) {
+                document.documentElement.getBoundingClientRect()
+                await document.fonts.ready
+                if (
+                  ![...document.fonts].some((face) => face.status === `loading`)
+                )
+                  break
+                if (wait === 100)
+                  throw new Error(`Fonts still loading after 100 waits`)
+              }
+              await new Promise((resolve) =>
+                requestAnimationFrame(() => requestAnimationFrame(resolve))
+              )
               const flow = document.querySelector(`.flow`)!,
                 p = flow.querySelector(`p`)!,
                 frame = document.querySelector(`.frame`)!,

@@ -32,6 +32,7 @@ import { oracleProperty, pass, violation } from "@tanstack/oracles"
 import { Typography } from "../src/typography"
 import { codeAnchors, codeFontSources } from "./code-font-inputs"
 import { literalSize } from "./font-size-grid-model"
+import { settle } from "./settle"
 const require = createRequire(
   new URL(`../example/package.json`, import.meta.url)
 )
@@ -193,6 +194,8 @@ oracleProperty<History, ReturnType<typeof model>>({
         await page.locator(`.container`).evaluate((element, width) => {
           ;(element as HTMLElement).style.width = `${width}px`
         }, width)
+        // A breakpoint can switch to a face first used at this width.
+        await settle(page)
         frames.push(
           await page.evaluate(
             (width) => ({
@@ -411,6 +414,8 @@ oracleProperty<History, ReturnType<typeof inlineModel>>({
         await page.locator(`.container`).evaluate((element, width) => {
           ;(element as HTMLElement).style.width = `${width}px`
         }, width)
+        // A breakpoint can switch to a face first used at this width.
+        await settle(page)
         frames.push(
           await page.evaluate((width) => {
             const get = (attribute: string, kind: string) =>
