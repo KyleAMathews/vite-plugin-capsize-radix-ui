@@ -81,6 +81,21 @@ requires specific rules to reject each supplemental feature, checks whitespace/c
 of counting them as feature detections. Escaped CSS property identifiers are
 outside current producer output and are not a sanitizer guarantee.
 
+## Known engine bugs
+
+- **Safari: `text-box-trim` stops at left/right padding.** The spec stops the
+  trim only at padding or borders between a trimmed container and its first
+  (or last) line, which means top (or bottom). Safari (confirmed in 27.0) stops
+  it at left/right padding or borders instead, and trims straight through top
+  padding and borders. The library's own CSS is unaffected: it indents lists
+  with margins and zeroes nested block padding. Author content inside a
+  trimmed text block that indents with padding (a padded callout, a list with
+  the browser's default indent) loses the trim in Safari. Indent with
+  `margin-inline-start` instead. Repro page:
+  [webkit-text-box-trim-padding.html](webkit-text-box-trim-padding.html); the
+  `trim-premise` oracle records Safari's behaviour, so it fails once Safari
+  fixes it.
+
 ## Enhancements and release
 
 New CSS may be used for a cosmetic enhancement when the baseline remains useful

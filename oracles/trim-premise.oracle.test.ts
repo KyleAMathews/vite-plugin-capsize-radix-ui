@@ -34,7 +34,12 @@
  *   at inline-end, and trims through block-axis padding and borders. The
  *   library indents lists with margins and sets nested block padding to 0,
  *   so its own blocks are unaffected; author CSS that indents with padding
- *   (the UA list default) loses the trim in WebKit.
+ *   (the UA list default) loses the trim in WebKit. This is a WebKit bug,
+ *   confirmed in Safari 27.0 (2026-12-08) with the repro page
+ *   docs/webkit-text-box-trim-padding.html: the spec stops the trim only at
+ *   "intervening non-zero padding or borders" (css-inline-3), i.e. on the
+ *   block axis. The premise records WebKit's actual behaviour, so this oracle
+ *   fails when Safari fixes it; then WebKit joins the block-axis rule.
  * - An edge above the line box (cap at a tight line height): Chromium and
  *   Firefox grow the line to it, WebKit keeps the line box. The ex edge the
  *   library uses stays inside the line box at the tested line heights.
@@ -178,7 +183,10 @@ for (const os of [`linux`, `win32`]) {
   models[`${os}/firefox`] = models[`darwin/firefox`]
 }
 
-/** WebKit blocks on the inline axis; Chromium and Firefox on the block axis. */
+/**
+ * WebKit blocks on the inline axis (a WebKit bug, see the header); Chromium
+ * and Firefox block on the block axis, as the spec says.
+ */
 const blocksStart = (side: `top` | `left`) =>
   engine === `webkit` ? side === `left` : side === `top`
 const blocksEnd = (side: `bottom` | `right`) =>

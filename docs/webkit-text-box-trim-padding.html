@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text-box-trim and padding: a possible WebKit bug</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #1f283c; }
+  h1 { font-size: 1.5rem; line-height: 1.2; }
+  code { font-size: 0.9em; background: #f1f3f7; padding: 0 0.2em; border-radius: 3px; }
+  .verdict { font-size: 1.1rem; padding: 0.75rem 1rem; border-radius: 6px; margin: 1rem 0; }
+  .ok { background: #e6f4ea; } .bad { background: #fdecea; } .info { background: #eef2fb; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #dde2ea; vertical-align: top; }
+  .demo { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+  .demo figure { margin: 0; }
+  .demo figcaption { font-size: 0.8rem; color: #5a6478; margin-top: 0.3rem; max-width: 10rem; }
+  /* The test boxes. The outer box is trimmed; the text lives in an inner block. */
+  .box { width: 10rem; outline: 1px solid #c33; font: 32px/48px Georgia, serif; }
+  .trim { text-box: trim-both cap alphabetic; }
+  .inner { background: #e8eefc; }
+  .pad-left { padding-left: 24px; }
+  .pad-top { padding-top: 6px; }
+  .border-top { border-top: 2px solid #8aa; }
+</style>
+</head>
+<body>
+<h1>text-box-trim and padding: a possible WebKit bug</h1>
+
+<p><code>text-box-trim</code> cuts the empty space above the first line of text
+and below the last, so a block's edge sits right on the text. The cut happens
+on the container, but it reaches the first line even when that line is inside a
+child block. The spec stops it from reaching through only one thing:
+<em>padding or a border between the container's top and that line</em>.</p>
+
+<p>The test below puts the text in a child block and gives that child one of
+three things: nothing, <strong>left</strong> padding, or <strong>top</strong>
+padding. Left padding isn't between the container's top and the line, so it
+shouldn't matter. Top padding is, so it should stop the trim.</p>
+
+<div id="verdict" class="verdict info">Running the test…</div>
+
+<table>
+  <thead><tr><th>Case</th><th>Spec says</th><th>This browser</th><th>Measured</th></tr></thead>
+  <tbody id="results"></tbody>
+</table>
+
+<p id="browser" style="color:#5a6478;font-size:0.9rem"></p>
+
+<h2>What the boxes look like</h2>
+<p>Red outline: the trimmed container. Blue: the child block holding the text.
+When the trim applies, the red outline hugs the tops of the capitals.</p>
+<div class="demo" id="demo"></div>
+
+<h2>The spec</h2>
+<p><a href="https://drafts.csswg.org/css-inline-3/#text-box-trim">CSS Inline Layout 3, <code>text-box-trim</code></a>:
+<em>"trim-start: … trims the block-start side of the first formatted line …
+If there is no such line, or if there is intervening non-zero padding or
+borders, there is no effect."</em> "Intervening" means between the container's
+block-start edge and the line, i.e. top padding or borders. Left and right
+padding run alongside the line, not between it and the top.</p>
+
+<h2>How to check this yourself</h2>
+<ol>
+  <li>Open this file in Safari, Chrome and Firefox. Each runs the same test and prints its own verdict above.</li>
+  <li>Look at the boxes: in a correct browser, the "left padding" box looks like the "no padding" box (trimmed), and the "top padding" box doesn't.</li>
+  <li>Safari Technology Preview is worth a try too: if it's fixed there, the bug is already known.</li>
+</ol>
+<h2>What I checked before calling it a bug</h2>
+<ul>
+  <li><strong>The page is in standards mode</strong> (it starts with <code>&lt;!doctype html&gt;</code>).
+    An earlier "Chromium bug" in this project turned out to be a quirks-mode artifact, so the test reports <code>document.compatMode</code> below.</li>
+  <li><strong>Same file, four browsers</strong> (macOS, 2026-12-08): Chromium 151, Chrome 158 and Firefox 159 get all four cases right.
+    Playwright's WebKit 26.5 and Safari 27.0 get three wrong: left padding stops the trim, and top padding and a top border don't.</li>
+  <li><strong>The spec text</strong> above is quoted word for word from the current editor's draft.
+    Reading "intervening" as top padding or borders is my interpretation; Chromium and Firefox agree with it.</li>
+  <li><strong>Known reports:</strong> I found no report of exactly this. Safari Technology Preview 257's notes include a related fix,
+    <em>"text-box-trim so that trimming at the start propagates through the border and padding of a block container that sets
+    text-box-trim"</em> (<a href="https://webkit.org/blog/18652/release-notes-for-safari-technology-preview-257/">release notes</a>).
+    That's the trimmed container's own padding, not a child's, but it's the same code, so the bug may already be fixed there.</li>
+</ul>
+<p><strong>Confirmed in Safari 27.0</strong> (macOS, 2026-12-08): the same three cases wrong.</p>
+
+<script>
+const cases = [
+  { id: `none`, label: `No padding on the child`, cls: ``, shouldTrim: true },
+  { id: `left`, label: `Left padding (24px) on the child`, cls: `pad-left`, shouldTrim: true },
+  { id: `top`, label: `Top padding (6px) on the child`, cls: `pad-top`, shouldTrim: false },
+  { id: `border`, label: `Top border (2px) on the child`, cls: `border-top`, shouldTrim: false },
+]
+const supported = CSS.supports(`text-box`, `trim-both cap alphabetic`)
+const demo = document.getElementById(`demo`)
+// Distance from the box's top to the top of the text range, with and without
+// the trim. A trimmed box puts the text higher (a smaller distance).
+function measure(cls, trimmed) {
+  const box = document.createElement(`div`)
+  box.className = `box` + (trimmed ? ` trim` : ``)
+  box.innerHTML = `<div class="inner ${cls}">Hxy</div>`
+  demo.append(box)
+  const range = document.createRange()
+  range.selectNodeContents(box.querySelector(`.inner`))
+  const offset = range.getBoundingClientRect().top - box.getBoundingClientRect().top
+  box.remove()
+  return offset
+}
+document.fonts.ready.then(() => {
+  const rows = []
+  let wrong = 0
+  for (const c of cases) {
+    const plain = measure(c.cls, false), trimmed = measure(c.cls, true)
+    const didTrim = plain - trimmed > 1
+    const right = didTrim === c.shouldTrim
+    if (!right) wrong++
+    rows.push(`<tr><td>${c.label}</td><td>${c.shouldTrim ? `trims` : `doesn't trim`}</td>` +
+      `<td>${didTrim ? `trims` : `doesn't trim`} ${right ? `✅` : `❌`}</td>` +
+      `<td>text moved up ${(plain - trimmed).toFixed(2)}px</td></tr>`)
+    const fig = document.createElement(`figure`)
+    fig.innerHTML = `<div class="box trim"><div class="inner ${c.cls}">Hxy</div></div><figcaption>${c.label}</figcaption>`
+    demo.append(fig)
+  }
+  document.getElementById(`results`).innerHTML = rows.join(``)
+  const v = document.getElementById(`verdict`)
+  if (!supported) {
+    v.className = `verdict info`
+    v.textContent = `This browser doesn't support text-box, so the test can't run here.`
+  } else if (wrong) {
+    v.className = `verdict bad`
+    v.textContent = `This browser gets ${wrong} of ${cases.length} cases wrong (see ❌ below).`
+  } else {
+    v.className = `verdict ok`
+    v.textContent = `This browser follows the spec in all ${cases.length} cases.`
+  }
+  document.getElementById(`browser`).textContent = `Browser: ${navigator.userAgent} · document mode: ${document.compatMode}`
+  document.body.dataset.done = `${wrong}`
+})
+</script>
+</body>
+</html>
