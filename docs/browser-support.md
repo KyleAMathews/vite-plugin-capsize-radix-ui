@@ -96,6 +96,21 @@ outside current producer output and are not a sanitizer guarantee.
   `trim-premise` oracle records Safari's behaviour, so it fails once Safari
   fixes it.
 
+- **Firefox: the size-matched fallback isn't used while a web font
+  downloads.** The library declares a fallback face (`src: local(...)` with
+  `size-adjust` and metric overrides) so text keeps its size and wraps when
+  the web font swaps in. While an earlier font in the stack is still
+  downloading, Firefox skips a `local()` face that hasn't loaded yet and shows
+  a more distant font, so lines can re-wrap when the web font arrives
+  ([bug 1887575](https://bugzilla.mozilla.org/show_bug.cgi?id=1887575), open).
+  fontaine and `next/font` emit the same pattern and are affected the same
+  way. No CSS-only arrangement avoids it (same-family-name fallbacks and
+  preload primers were tested). With the library's JS font loader running,
+  Firefox loads the fallback first and uses it. Without JS (SSR output or a
+  compiled stylesheet only), Firefox shows the jump on a first, uncached
+  visit. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: a
+  recorded Firefox limit.
+
 ## Enhancements and release
 
 New CSS may be used for a cosmetic enhancement when the baseline remains useful
