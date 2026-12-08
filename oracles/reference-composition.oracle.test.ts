@@ -193,6 +193,22 @@ function treeDepth(nodes: readonly CompositionNode[]): number {
     )
   )
 }
+// A list item whose first content is itself a list: the item's outside
+// marker then aligns to a nested line, which the trimmed list start owns.
+function hasListLedItem(nodes: readonly CompositionNode[]): boolean {
+  return nodes.some((node) =>
+    node.kind === `quote`
+      ? hasListLedItem(node.children)
+      : node.kind === `list`
+        ? node.items.some(
+            (item) =>
+              item[0]?.kind === `list` ||
+              item[0]?.kind === `bare-list` ||
+              hasListLedItem(item)
+          )
+        : false
+  )
+}
 function regression(h: CompositionHistory): CompositionHistory {
   return {
     ...h,
@@ -252,6 +268,7 @@ oracleProperty({
       `flow`,
       `nested-bare-quote`,
       `nested-bare-list`,
+      `list-led-item`,
       ...fontIds.map((font) => `font:${font}`),
     ],
     constructed: [
@@ -284,6 +301,66 @@ oracleProperty({
           ],
         }),
       })),
+      ...(
+        [
+          [
+            `item led by a nested list`,
+            [
+              {
+                kind: `list`,
+                items: [
+                  [{ kind: `bare-list`, lines: 1 }],
+                  [{ kind: `paragraph`, lines: 1 }],
+                ],
+              },
+              { kind: `paragraph`, lines: 2 },
+            ],
+          ],
+          [
+            `item led by a two-deep list chain`,
+            [
+              {
+                kind: `list`,
+                items: [
+                  [
+                    {
+                      kind: `list`,
+                      items: [[{ kind: `bare-list`, lines: 2 }]],
+                    },
+                  ],
+                ],
+              },
+              { kind: `paragraph`, lines: 2 },
+            ],
+          ],
+          [
+            `quoted item led by a nested list`,
+            [
+              {
+                kind: `quote`,
+                children: [
+                  {
+                    kind: `list`,
+                    items: [[{ kind: `bare-list`, lines: 1 }]],
+                  },
+                ],
+              },
+              { kind: `paragraph`, lines: 2 },
+            ],
+          ],
+        ] as [string, CompositionNode[]][]
+      ).flatMap(([name, tree]) =>
+        [0, 1].map((spacing) => ({
+          name: `${name}, spacing ${spacing}`,
+          enters: [`tree`, `list-led-item`, ...(spacing ? [] : [`zero`])],
+          build: (h: CompositionHistory): CompositionHistory => ({
+            ...regression(h),
+            shape: `tree`,
+            spacing,
+            tree,
+          }),
+        }))
+      ),
       ...fontIds.map((font) => ({
         name: `nested composition ${font}`,
         enters: [`font:${font}`, `nested`],
@@ -339,6 +416,7 @@ oracleProperty({
     ...(h.shape === `tree` && hasNestedLeaf(h.tree!, `bare-list`)
       ? [`nested-bare-list`]
       : []),
+    ...(h.shape === `tree` && hasListLedItem(h.tree!) ? [`list-led-item`] : []),
     ...(h.shape === `tree` && treeDepth(h.tree!) >= 16 ? [`deep-tree`] : []),
     ...(h.spacing === 0 ? [`zero`] : []),
     ...(h.above === 2.4 ? [`extended`] : []),
