@@ -24,6 +24,7 @@ import {
 } from "./browser-launch"
 import { createBrowserHost } from "./browser-history"
 import { bounded } from "./browser-test-scope"
+import { standardsDocument } from "./standards-document"
 
 const origin = `http://font-loading.test`
 const demo = path.resolve(`prototype/dist/demo`)
@@ -195,7 +196,7 @@ export async function receiveLoading(
       if (url.pathname === `/fixture.html`)
         return route.fulfill({
           contentType: `text/html`,
-          body: page(css, h.width ?? 360),
+          body: standardsDocument(page(css, h.width ?? 360)),
         })
       const rel = decodeURIComponent(url.pathname.replace(/^\/demo\//, ``))
       requests.set(rel, (requests.get(rel) ?? 0) + 1)

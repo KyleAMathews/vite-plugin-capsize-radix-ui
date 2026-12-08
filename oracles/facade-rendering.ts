@@ -106,7 +106,7 @@ export async function renderFacadeStyles(
     return withHistoryCleanup(
       async () => {
         await page.setContent(
-          `<iframe name="api"></iframe><iframe name="css"></iframe><iframe name="alias"></iframe>`
+          `<!doctype html><iframe name="api"></iframe><iframe name="css"></iframe><iframe name="alias"></iframe>`
         )
         const helperCSS = helpers
           .map(
@@ -290,7 +290,7 @@ export async function renderFacadeStyles(
       },
       async () => {
         page.off(`pageerror`, onError)
-        await page.setContent(``)
+        await page.setContent(`<!doctype html>`)
       }
     )
   })

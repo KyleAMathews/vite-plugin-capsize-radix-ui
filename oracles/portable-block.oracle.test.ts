@@ -605,7 +605,7 @@ async function receive(p: H): Promise<Reading> {
   })
   try {
     await page.setContent(
-      `<style>${readFileSync(req.resolve(`@radix-ui/themes/styles.css`), `utf8`)}\nbody{margin:0}[data-host]{padding:40px}[data-host] .type-flow{gap:${p.size}px;align-items:start}${theme.toString({ scope: `.semantic` })}\n${radix.css}\n${mui.css}\n${base.css}\n${shadcn.css}\n${referenceRadix.css}</style>${rendered}`
+      `<!doctype html><style>${readFileSync(req.resolve(`@radix-ui/themes/styles.css`), `utf8`)}\nbody{margin:0}[data-host]{padding:40px}[data-host] .type-flow{gap:${p.size}px;align-items:start}${theme.toString({ scope: `.semantic` })}\n${radix.css}\n${mui.css}\n${base.css}\n${shadcn.css}\n${referenceRadix.css}</style>${rendered}`
     )
     await page.evaluate(
       async ({ faces, origin }) => {
@@ -1219,7 +1219,7 @@ oracleProperty({
       )
       page = await browser.newPage()
       await page.setContent(
-        `<style>${readFileSync(req.resolve(`@radix-ui/themes/styles.css`), `utf8`)}${theme.toString({ scope: `.route-semantic` })}${inner.toString({ scope: `.route-inner` })}${radix.css}${mui.css}</style>${markup}`
+        `<!doctype html><style>${readFileSync(req.resolve(`@radix-ui/themes/styles.css`), `utf8`)}${theme.toString({ scope: `.route-semantic` })}${inner.toString({ scope: `.route-inner` })}${radix.css}${mui.css}</style>${markup}`
       )
       await page.evaluate(
         async ({ faces, origin }) => {

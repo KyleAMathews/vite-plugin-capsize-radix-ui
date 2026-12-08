@@ -109,7 +109,7 @@ async function run(h: FramePlan) {
     p = await receivingPage()
     p.on(`pageerror`, (e) => errors.push(String(e)))
     await p.goto(bridge.origin)
-    await p.setContent(`<div></div>`)
+    await p.setContent(`<!doctype html><div></div>`)
     if (process.env.ORACLE_DRIVER_FAULT === `dual-failure`)
       throw Error(`injected acquisition failure`)
     await p.addScriptTag({ content: bridge.bootstrap })

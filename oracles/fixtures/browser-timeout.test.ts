@@ -21,7 +21,7 @@ const pool = createBrowserHistory(async (owner) => {
   const browser = await host.get()
   owner.check()
   const p = await owner.own(await browser.newPage())
-  await p.setContent(`<div id="value"></div>`)
+  await p.setContent(`<!doctype html><div id="value"></div>`)
   return p
 })
 let oldPage: Page,

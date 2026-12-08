@@ -39,7 +39,9 @@ async function initialize(owner: HistoryOwner) {
   const p = await owner.own(
     await browser.newPage({ viewport: { width: 1200, height: 1500 } })
   )
-  await p.setContent(`<style>body{margin:0}</style><div id="mount"></div>`)
+  await p.setContent(
+    `<!doctype html><style>body{margin:0}</style><div id="mount"></div>`
+  )
   await p.evaluate(async (sources) => {
     for (const s of sources)
       document.fonts.add(

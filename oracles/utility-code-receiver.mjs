@@ -22,6 +22,7 @@ import {
   widthsFor,
   nativeCandidates,
 } from "./utility-code-plan.mjs"
+import { standardsDocument } from "./standards-document.ts"
 const require = createRequire(
   new URL(`../example/package.json`, import.meta.url)
 )
@@ -245,7 +246,10 @@ export async function receiveUtilityCode(history) {
     page.on(`pageerror`, onError)
     const url = `http://127.0.0.1/registered-utility-code`,
       serve = (route) =>
-        route.fulfill({ contentType: `text/html`, body: built.html })
+        route.fulfill({
+          contentType: `text/html`,
+          body: standardsDocument(built.html),
+        })
     return withHistoryCleanup(
       async () => {
         await page.route(url, serve)

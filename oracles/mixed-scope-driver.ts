@@ -87,7 +87,7 @@ async function initialize(owner: HistoryOwner) {
     await b.newPage({ viewport: { width: 1000, height: 1000 } })
   )
   await p.setContent(
-    `<div id="root"></div><div id="portal-root"></div><div id="portal-host"></div>`
+    `<!doctype html><div id="root"></div><div id="portal-root"></div><div id="portal-host"></div>`
   )
   await p.evaluate(
     async (sources) => {

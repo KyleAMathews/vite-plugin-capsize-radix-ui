@@ -76,7 +76,7 @@ async function initialize(owner: HistoryOwner) {
   const p = await owner.own(
     await b.newPage({ viewport: { width: 1000, height: 1000 } })
   )
-  await p.setContent(`<div id="root"></div>`)
+  await p.setContent(`<!doctype html><div id="root"></div>`)
   await p.evaluate(
     async (sources) => {
       for (const s of sources)

@@ -16,6 +16,7 @@ import { launchReceivingBrowser } from "./browser-launch"
 import { historySignal } from "./browser-test-scope"
 import type { History } from "./surface-input-model"
 import { plan, ancestorColor } from "./surface-target-model"
+import { standardsDocument } from "./standards-document"
 const root = owningRoot
 const require = createRequire(root + `/example/package.json`)
 const R = require(`@radix-ui/themes`)
@@ -194,9 +195,11 @@ export async function receive(
           await page.route(url, (route) =>
             route.fulfill({
               contentType: `text/html`,
-              body: Object.keys(styles)
-                .map((name) => `<iframe name="${name}"></iframe>`)
-                .join(``),
+              body: standardsDocument(
+                Object.keys(styles)
+                  .map((name) => `<iframe name="${name}"></iframe>`)
+                  .join(``)
+              ),
             })
           )
           await page.goto(url)

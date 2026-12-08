@@ -49,6 +49,7 @@ import type {
   InheritanceSpacingArguments,
   InheritanceSpacingCall,
 } from "./native-inheritance-client"
+import { standardsDocument } from "./standards-document"
 type NativeReadyPacket = Extract<
   ReturnType<typeof createMuiThemeOptions>,
   { status: `ready` }
@@ -332,7 +333,10 @@ export async function receiveNativeInheritance(
           stage = `browser-document`
           const htmlDocument = `<!doctype html><html><head></head><body style="margin:0"><div id="article" style="container-type:inline-size;container-name:article;width:599px"><div id="intervening" style="container-type:inline-size;container-name:unrelated;width:320px"><div id="fixture"></div></div></div></body></html>`
           await page.route(`http://127.0.0.1/native-inheritance`, (route) =>
-            route.fulfill({ contentType: `text/html`, body: htmlDocument })
+            route.fulfill({
+              contentType: `text/html`,
+              body: standardsDocument(htmlDocument),
+            })
           )
           await page.goto(`http://127.0.0.1/native-inheritance`)
           await page.addStyleTag({ content: radixCSS + `\n` + built.css })

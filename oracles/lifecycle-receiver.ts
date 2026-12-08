@@ -290,7 +290,7 @@ export async function receiveLifecycle(
           await page.route(url, (route) =>
             route.fulfill({
               contentType: `text/html`,
-              body: `<iframe name="live"></iframe><iframe name="clean"></iframe>`,
+              body: `<!doctype html><iframe name="live"></iframe><iframe name="clean"></iframe>`,
             })
           )
           await page.goto(url)

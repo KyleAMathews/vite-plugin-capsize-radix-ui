@@ -110,7 +110,7 @@ oracleProperty({
           await release.promise
         }
         await owner.own(page)
-        await page.setContent(`<div id="value"></div>`)
+        await page.setContent(`<!doctype html><div id="value"></div>`)
         return page
       } finally {
         if (old) initialized.resolve()

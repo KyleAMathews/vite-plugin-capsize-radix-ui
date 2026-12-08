@@ -83,7 +83,7 @@ async function verifyCaretCapture() {
   const errors: unknown[] = []
   try {
     await page.setContent(
-      `<style>body{background:white}input{position:absolute;left:64px;top:80px;width:240px;height:48px;font:24px Arial;color:black;caret-color:black;caret-animation:manual;background:white;border:1px solid black;outline:none}</style><input>`
+      `<!doctype html><style>body{background:white}input{position:absolute;left:64px;top:80px;width:240px;height:48px;font:24px Arial;color:black;caret-color:black;caret-animation:manual;background:white;border:1px solid black;outline:none}</style><input>`
     )
     const input = page.locator(`input`)
     await input.focus()

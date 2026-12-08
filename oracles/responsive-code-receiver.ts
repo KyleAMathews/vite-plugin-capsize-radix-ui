@@ -17,6 +17,7 @@ import {
 } from "./browser-history"
 import { historySignal } from "./browser-test-scope"
 import { paths, widths, type History } from "./responsive-code-model"
+import { standardsDocument } from "./standards-document"
 const require = createRequire(
   new URL(`../example/package.json`, import.meta.url)
 )
@@ -292,7 +293,10 @@ export async function receiveResponsiveCode(h: History): Promise<Outcome> {
     const frames: Frame[] = []
     const url = `http://127.0.0.1/responsive-code`
     const serve = (route: Route) =>
-      route.fulfill({ contentType: `text/html`, body: prepared.html! })
+      route.fulfill({
+        contentType: `text/html`,
+        body: standardsDocument(prepared.html!),
+      })
     return withHistoryCleanup(
       async () => {
         try {

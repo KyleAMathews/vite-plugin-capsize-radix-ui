@@ -12,6 +12,7 @@ import {
   widths,
   label,
 } from "./native-control-size-ownership-histories.mjs"
+import { standardsDocument } from "./standards-document.ts"
 const directory = path.dirname(fileURLToPath(import.meta.url)),
   root = path.resolve(directory, `..`),
   req = createRequire(root + `/package.json`),
@@ -275,7 +276,7 @@ async function run(batch) {
       Object.values(rows).forEach((r) => r.errors.push(error.message))
     )
     await page.route(`http://127.0.0.1/size-ownership`, (route) =>
-      route.fulfill({ contentType: `text/html`, body: html })
+      route.fulfill({ contentType: `text/html`, body: standardsDocument(html) })
     )
     await page.goto(`http://127.0.0.1/size-ownership`)
     const receipts = await page.evaluate(async (fonts) => {

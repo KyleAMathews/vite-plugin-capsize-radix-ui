@@ -69,6 +69,7 @@ import {
   describeHistoryFailure,
 } from "./browser-history"
 import { historySignal } from "./browser-test-scope"
+import { standardsDocument } from "./standards-document"
 const families = [
   `inter`,
   `work-sans`,
@@ -98,9 +99,12 @@ const pages = createBrowserHistory(
   async (owner) => {
     const browser = await host.get()
     owner.check()
-    return owner.own(
+    const page = await owner.own(
       await browser.newPage({ viewport: { width: 1000, height: 1000 } })
     )
+    // The history builds its DOM in place: start from a standards document.
+    await page.setContent(standardsDocument(``))
+    return page
   },
   { reuse: false }
 )

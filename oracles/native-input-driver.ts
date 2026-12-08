@@ -134,7 +134,7 @@ async function initialize(owner: HistoryOwner) {
       deviceScaleFactor: Number(process.env.ORACLE_DPR || 1),
     })
   )
-  await p.setContent(`<div id="root"></div>`)
+  await p.setContent(`<!doctype html><div id="root"></div>`)
   for (const asset of result.output)
     if (asset.type === `asset` && asset.fileName.endsWith(`.css`))
       await p.addStyleTag({ content: String(asset.source) })

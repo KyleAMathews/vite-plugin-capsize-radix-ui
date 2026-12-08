@@ -18,6 +18,7 @@ import {
   isolatedSourceSamplesFor,
   type IsolatedSourceHistory,
 } from "./isolated-source-model"
+import { standardsDocument } from "./standards-document"
 const hash = (bytes: string | Uint8Array) =>
   createHash(`sha256`).update(bytes).digest(`hex`)
 const host = createBrowserHost(() => launchReceivingBrowser())
@@ -240,7 +241,10 @@ export async function receiveIsolatedSources(
     page.on(`pageerror`, onError)
     const url = `http://127.0.0.1/isolated-source-fixture`
     const serve = (route: Route) =>
-      route.fulfill({ contentType: `text/html`, body: prepared.html })
+      route.fulfill({
+        contentType: `text/html`,
+        body: standardsDocument(prepared.html),
+      })
     return withHistoryCleanup(
       async () => {
         await page.route(url, serve)

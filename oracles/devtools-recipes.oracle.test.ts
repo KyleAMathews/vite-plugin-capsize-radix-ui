@@ -95,7 +95,7 @@ async function receive(h: H) {
   p.on(`pageerror`, (e) => errors.push(String(e)))
   try {
     await p.setContent(
-      `<style>${fs.readFileSync(`src/devtools/styles.css`, `utf8`)}</style><div id="root"></div>`
+      `<!doctype html><style>${fs.readFileSync(`src/devtools/styles.css`, `utf8`)}</style><div id="root"></div>`
     )
     await p.addScriptTag({ content: script })
     await p.evaluate(

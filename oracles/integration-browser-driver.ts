@@ -69,7 +69,7 @@ export async function initialize(owner: HistoryOwner) {
   )
   const startupErrors: string[] = []
   p.on(`pageerror`, (error) => startupErrors.push(String(error)))
-  await p.setContent(`<div id="root"></div>`)
+  await p.setContent(`<!doctype html><div id="root"></div>`)
   // Which x-height instrument the fixture trusts (oracles/platform-text.ts).
   await p.evaluate((outline) => {
     ;(window as { __canvasInkIsOutline?: boolean }).__canvasInkIsOutline =

@@ -15,6 +15,7 @@ import { bounded } from "./browser-test-scope"
 import type { ElementPlan, FixturePlan } from "./css-lowering-fixture"
 import type { LoweringModule } from "./css-lowering-baseline"
 import type { MediaStylesheet } from "../src/typography/css-optimizer"
+import { standardsDocument } from "./standards-document"
 
 const origin = `http://lowering.test`
 const demo = path.resolve(`prototype/dist/demo`)
@@ -178,7 +179,10 @@ async function route(page: Page, html: string, sheets: string[] = []) {
   await page.route(`${origin}/**`, async (request) => {
     const url = new URL(request.request().url())
     if (url.pathname === `/fixture.html`)
-      return request.fulfill({ contentType: `text/html`, body: html })
+      return request.fulfill({
+        contentType: `text/html`,
+        body: standardsDocument(html),
+      })
     const sheet = /^\/typography\/(\d+)\.css$/.exec(url.pathname)
     if (sheet && sheets[Number(sheet[1])] !== undefined)
       return request.fulfill({

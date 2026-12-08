@@ -58,7 +58,7 @@ async function initialize(owner: HistoryOwner) {
     await b.newPage({ viewport: { width: 1000, height: 1000 } })
   )
   await p.setContent(
-    `<div id="root"></div><div id="portal-host"><div class="type-prose" id="portal-target"></div></div>`
+    `<!doctype html><div id="root"></div><div id="portal-host"><div class="type-prose" id="portal-target"></div></div>`
   )
   // Which x-height instrument the fixture trusts (oracles/platform-text.ts).
   await p.evaluate((outline) => {

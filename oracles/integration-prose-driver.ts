@@ -84,7 +84,7 @@ async function initialize(owner: HistoryOwner) {
     await browser.newPage({ viewport: { width: 1000, height: 1200 } })
   )
   p.setDefaultTimeout(30000)
-  await p.setContent(`<div id="root"></div>`)
+  await p.setContent(`<!doctype html><div id="root"></div>`)
   await p.addStyleTag({ content: built.css })
   await p.evaluate(async (sources) => {
     for (const s of sources)
