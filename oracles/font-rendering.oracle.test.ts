@@ -68,6 +68,7 @@ import {
 } from "./font-rendering-inputs"
 import { readRasterPanels, corruptRaster } from "./font-rendering-raster"
 import { literalSize } from "./font-size-grid-model"
+import { paintedHeightTolerance } from "./platform-text"
 afterAll(closeFontRendering)
 const arbitrary = fc.record({
   face: fc.constantFrom(...renderingFaceIds),
@@ -137,7 +138,7 @@ for (const law of [`visible lowercase`, `authored line height`] as const)
           ? `For every exact measured static face, each original-size rendering matches the Inter-reference blended appearance target in advance and raster dimensions regardless of prior sizes or node replacement.`
           : `For every loaded rendering checkpoint, computed line height and actual two-line separation equal authored reference size times leading regardless of glyph normalization.`,
       authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-22/23: consistent lowercase sizing, authored line height and ordinary font-size normalization.`,
-      limits: `Direct createTextStyle boundary; exact static demo sources, five bounded size orders, two lines of 20 lowercase x glyphs; 0.35px advance, 0.05px line and 1px raster-bound tolerance at DPR2. Native component receiving, fallback, arbitrary scripts, clipping and perceptual calibration are separate.`,
+      limits: `Direct createTextStyle boundary; exact static demo sources, five bounded size orders, two lines of 20 lowercase x glyphs; 0.35px advance, 0.05px line and 1px raster-bound tolerance at DPR2 (raster height 2px on Linux, decision by Kyle Mathews, 2026-12-07). Native component receiving, fallback, arbitrary scripts, clipping and perceptual calibration are separate.`,
     },
     histories,
     // The expectation uses source shaping and authored reference dimensions.
@@ -231,7 +232,11 @@ for (const law of [`visible lowercase`, `authored line height`] as const)
               actual.pixels <= 0 ||
               plain.pixels <= 0 ||
               !near(actual.width, plain.width, 1) ||
-              !near(actual.height, plain.height, 1)
+              // Height only: Linux snaps each line's baseline and each
+              // size's x-height to whole device pixels independently
+              // (measured 2026-12-07: 19 vs 18 rows of x and 52 vs 50 rows
+              // between lines at DPR 2, layout distances equal).
+              !near(actual.height, plain.height, paintedHeightTolerance())
             )
               return fail(
                 `checkpoint ${i}/${j} painted bounds ${JSON.stringify(actual)} vs ordinary ${JSON.stringify(plain)}`

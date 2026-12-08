@@ -89,7 +89,7 @@ export const canvasInkIsOutline = (
  * the same fontconfig hinting as Linux Chrome (hinting on, hintslight) and
  * paints the same x-heights (4 faces at 40 sizes, 20-180px, measured
  * 2026-12-07). Decision by Kyle Mathews, 2026-12-07: 2px for every engine on
- * Linux.
+ * Linux, for code painted lowercase and for font-rendering raster heights.
  */
 export const paintedHeightTolerance = (
   platform: string = process.platform
