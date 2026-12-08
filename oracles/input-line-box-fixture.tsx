@@ -145,7 +145,7 @@ export function probeInput(
 let root: ReturnType<typeof createRoot> | undefined
 let status: unknown
 let cleanup: (() => void) | undefined
-const hostNames = [`bare`, `radix`, `mui`, `shadcn`] as const
+const hostNames = [`bare`, `bare-small`, `radix`, `mui`, `shadcn`] as const
 
 export function mount(plan: LineBoxPlan) {
   const { family, base, leading } = plan
@@ -203,6 +203,18 @@ export function mount(plan: LineBoxPlan) {
               data-host="bare"
               defaultValue="Hgyp"
               style={{ width: 240 }}
+            />
+          </div>
+          {/* Raw CSS makes this input's font smaller than its step. */}
+          <div {...bare.frameProps}>
+            <input
+              {...bare.inputProps}
+              data-host="bare-small"
+              defaultValue="Hgyp"
+              style={{
+                width: 240,
+                fontSize: `calc(0.75 * var(--font-size-3))`,
+              }}
             />
           </div>
         </section>

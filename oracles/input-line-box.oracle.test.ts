@@ -83,7 +83,7 @@ interface Measured {
   preparedBytes?: string
 }
 /** Hosts whose editor box the library sizes; shadcn's frame is the host's. */
-const framed = [`bare`, `radix`, `mui`]
+const framed = [`bare`, `bare-small`, `radix`, `mui`]
 /** The face whose normal bounds the line box: the prepared bytes, else the original. */
 const modelFace = (h: History, m: Pick<Measured, `preparedBytes`>) =>
   h.source === `prepared`
@@ -246,8 +246,9 @@ async function measure(h: History): Promise<Measured> {
   )) as Measured[`status`]
   const m = { preparedBytes: source?.base64 }
   const out: Observed[] = []
+  const bare = samples.find((s) => s.host === `bare`)
   for (const s of samples) {
-    const line = lineBoxOf(h, m, s)
+    const line = lineBoxOf(h, m, s.host === `bare-small` && bare ? bare : s)
     const ref = Number.isFinite(line)
       ? await page.evaluate(
           ({ host, line }) => window.inputLineBox.reference(host, line),
@@ -271,9 +272,9 @@ oracleProperty({
     `src/typography/native-inputs.ts#normalizeControlInputs`,
   ],
   law: {
-    statement: `For every supported host (bare input, Radix TextField, MUI TextField, shadcn input), a native single-line text input's editor line box is the larger of the theme's line height for its step (--type-line-height-n where --font-size-n is the input's font size) and the input face's normal line box in every engine (a prepared input face's own written metrics), within one layout unit (${unit}px); library-framed hosts (bare, Radix, MUI) size the editor's content box to that line box, and their editor baseline sits where a library-free input with the same font and insets, that line-height and a content box that tall puts it, measured from the content-box center (shadcn's frame and the editor's place in it are the host's); a face without vertical metrics is reported unverified and keeps the engine's own line box; in Chromium, Firefox and WebKit.`,
+    statement: `For every supported host (bare input, Radix TextField, MUI TextField, shadcn input), a native single-line text input's editor line box is the larger of the theme's line height for its step (--type-line-height-n where --font-size-n is the input's font size) and the input face's normal line box in every engine (a prepared input face's own written metrics), within one layout unit (${unit}px); library-framed hosts (bare, Radix, MUI) size the editor's content box to that line box, and their editor baseline sits where a library-free input with the same font and insets, that line-height and a content box that tall puts it, measured from the content-box center (shadcn's frame and the editor's place in it are the host's); an input whose raw CSS font is smaller than its step keeps the step's line box; a face without vertical metrics is reported unverified and keeps the engine's own line box; in Chromium, Firefox and WebKit.`,
     authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-07: input line box is max(theme line height, the face's full ink height), consistent across engines.`,
-    limits: `Three bundled faces at weight 400 hosted at leading 0.8, 1.25 and 1.6; Inter and Bodoni Moda prepared (every real face of the family) and Inter without vertical metrics at 1.25; body base 16px, hosts at the body step (Radix size 2 at its own step), DPR 1, the configured browser on its OS. Normal line boxes come from the measured engine models (line-box-models.ts: macOS, Windows and Linux Chromium and Firefox, macOS WebKit). The baseline is judged relative to the content-box center, so frame placement (owned by native-input) is excluded. Other Radix and MUI sizes, Radix responsive sizes, shadcn text utilities, other fonts and weights are not covered.`,
+    limits: `Three bundled faces at weight 400 hosted at leading 0.8, 1.25 and 1.6; Inter and Bodoni Moda prepared (every real face of the family) and Inter without vertical metrics at 1.25; body base 16px, hosts at the body step (Radix size 2 at its own step), DPR 1, the configured browser on its OS. Normal line boxes come from the measured engine models (line-box-models.ts: macOS, Windows and Linux Chromium and Firefox, macOS WebKit). The baseline is judged relative to the content-box center, so frame placement (owned by native-input) is excluded. Other Radix and MUI sizes, Radix responsive sizes, shadcn text utilities, other fonts and weights are not covered. A bare input whose raw CSS font is 0.75 of its step keeps the step's line box.`,
   },
   histories: {
     enumerated: [
@@ -329,8 +330,14 @@ oracleProperty({
         `input line box reported ${JSON.stringify(m.status)}`,
         law
       )
+    // An input whose raw CSS font is smaller than its step keeps the step's
+    // line box: never less than the step's, so it cannot clip.
+    const bare = m.samples.find((s) => s.host === `bare`)
     for (const s of m.samples) {
-      const line = lineBoxOf(h, m, s)
+      const line =
+        s.host === `bare-small` && bare
+          ? lineBoxOf(h, m, bare)
+          : lineBoxOf(h, m, s)
       const where = `${h.family} @ ${h.leading} ${h.source}, ${s.host}, expected ${line.toFixed(3)}px (theme ${s.themeLine.toFixed(3)}px, ${engine})`
       const family =
         h.source === `prepared` ? (m.preparedFamily ?? `\0`) : h.family
