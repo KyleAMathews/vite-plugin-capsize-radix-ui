@@ -64,7 +64,7 @@ export async function renderFontHistory(
         // A new document resets each generated history. Within that history the
         // production family is stable: freshening it at each read would hide RED.
         await page.setContent(
-          `<!doctype html><style>html,body{margin:0;background:white;color:black} .sample{position:absolute;left:16px;display:inline-block;white-space:pre;font-synthesis:none;font-kerning:normal;letter-spacing:normal} .line{font:inherit}</style><div id="root"></div>`
+          `<!doctype html><html lang="en"><style>html,body{margin:0;background:white;color:black} .sample{position:absolute;left:16px;display:inline-block;white-space:pre;font-synthesis:none;font-kerning:normal;letter-spacing:normal} .line{font:inherit}</style><div id="root"></div>`
         )
         await page.evaluate(async (f) => {
           document.fonts.clear()

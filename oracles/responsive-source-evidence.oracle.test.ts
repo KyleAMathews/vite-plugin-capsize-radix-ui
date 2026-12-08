@@ -302,7 +302,7 @@ oracleProperty<History, ReturnType<typeof model>>({
       )
       const css = theme.toString({ adapter: `radix`, scope: `.actual` })
       await page.setContent(
-        `<!doctype html><style>${radixCSS}</style><style>.container{container:article / inline-size}</style><style>${css}</style><style id="scalar-css"></style><div class="container"><div class="actual radix-themes" data-is-root-theme="true" data-typography-scope>${roles}</div></div><div class="scalar radix-themes" data-is-root-theme="true" data-typography-scope>${roles}</div>`
+        `<!doctype html><html lang="en"><style>${radixCSS}</style><style>.container{container:article / inline-size}</style><style>${css}</style><style id="scalar-css"></style><div class="container"><div class="actual radix-themes" data-is-root-theme="true" data-typography-scope>${roles}</div></div><div class="scalar radix-themes" data-is-root-theme="true" data-typography-scope>${roles}</div>`
       )
       const frames: Frame[] = []
       for (const selected of model(h)) {

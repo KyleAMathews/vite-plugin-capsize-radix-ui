@@ -112,7 +112,7 @@ export async function receive(
     page.on(`pageerror`, (error) => errors.push(String(error)))
     await page.goto(bridge.origin)
     await page.setContent(
-      `<!doctype html><html><head><style data-fixture-input="normalization">*,*::before,*::after{transition:none!important;animation:none!important}</style></head><body><div id="root"></div></body></html>`
+      `<!doctype html><html lang="en"><head><style data-fixture-input="normalization">*,*::before,*::after{transition:none!important;animation:none!important}</style></head><body><div id="root"></div></body></html>`
     )
     await page.addScriptTag({ content: bridge.bootstrap })
     await page.evaluate(async (fonts) => {

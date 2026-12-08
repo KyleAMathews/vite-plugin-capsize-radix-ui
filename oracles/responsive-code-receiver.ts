@@ -243,7 +243,7 @@ function prepare(h: History) {
   return {
     styles,
     html:
-      `<!doctype html><meta charset="utf-8"><style>html,body{margin:0}#article{container:article / inline-size;width:599px}#other{container:unrelated / inline-size;width:321px}.native-code{font-synthesis:none}[data-code-sample],[data-line]{font-kerning:normal;font-feature-settings:normal;font-variation-settings:normal;font-variant-ligatures:normal;letter-spacing:normal;word-spacing:normal;white-space:nowrap;font-stretch:normal;font-optical-sizing:none;text-rendering:auto;text-transform:none}</style>` +
+      `<!doctype html><html lang="en"><meta charset="utf-8"><style>html,body{margin:0}#article{container:article / inline-size;width:599px}#other{container:unrelated / inline-size;width:321px}.native-code{font-synthesis:none}[data-code-sample],[data-line]{font-kerning:normal;font-feature-settings:normal;font-variation-settings:normal;font-variant-ligatures:normal;letter-spacing:normal;word-spacing:normal;white-space:nowrap;font-stretch:normal;font-optical-sizing:none;text-rendering:auto;text-transform:none}</style>` +
       styles.map((s) => `<style data-code-style="${s.id}"></style>`).join(``) +
       `<section id="article"><div id="other">${html}</div></section>`,
   }

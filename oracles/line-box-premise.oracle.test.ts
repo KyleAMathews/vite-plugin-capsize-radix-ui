@@ -43,7 +43,10 @@ import { createRequire } from "node:module"
 import { oracleProperty, pass, violation } from "@tanstack/oracles"
 import type { Browser } from "playwright"
 import manifest from "../prototype/dist/manifest.json"
-import { launchReceivingBrowser, receivingBrowserChoice } from "./browser-launch"
+import {
+  launchReceivingBrowser,
+  receivingBrowserChoice,
+} from "./browser-launch"
 
 const require = createRequire(import.meta.url)
 const fontkit = createRequire(require.resolve(`@capsizecss/unpack`))(`fontkit`)
@@ -64,7 +67,9 @@ const sizes = [12, 13.3, 16, 18.5, 24]
 // 0.6 and 0.8em sit below ascent + descent: negative half-leading.
 const factors = [0.6, 0.8, 1, 1.25, 1.5, 2]
 /** Every demo family's 400 face (or its first face). */
-const families = (manifest as { fonts: { id: string }[] }).fonts.map((f) => f.id)
+const families = (manifest as { fonts: { id: string }[] }).fonts.map(
+  (f) => f.id
+)
 
 interface Face {
   family: string
@@ -81,7 +86,9 @@ interface Face {
 }
 function face(family: string): Face {
   const entry = (
-    manifest as { fonts: { id: string; faces: { weight: number; file: string }[] }[] }
+    manifest as {
+      fonts: { id: string; faces: { weight: number; file: string }[] }[]
+    }
   ).fonts.find((f) => f.id === family)
   const record = entry?.faces.find((f) => f.weight === 400) ?? entry?.faces[0]
   if (!record) throw Error(`no face for ${family}`)
@@ -116,7 +123,9 @@ async function measure(f: Face): Promise<Sample[]> {
   browser ??= await launchReceivingBrowser()
   const page = await browser.newPage()
   try {
-    await page.setContent(`<!doctype html><body style="margin:0"></body>`)
+    await page.setContent(
+      `<!doctype html><html lang="en"><body style="margin:0"></body>`
+    )
     return await page.evaluate(
       async ({ family, base64, sizes, factors }) => {
         document.fonts.add(
@@ -143,7 +152,9 @@ async function measure(f: Face): Promise<Sample[]> {
             marked.innerHTML = `Hgyp<span style="display:inline-block;width:0;height:0;vertical-align:baseline"></span>`
             document.body.append(plain, marked)
             const box = marked.getBoundingClientRect()
-            const marker = (marked.lastChild as HTMLElement).getBoundingClientRect()
+            const marker = (
+              marked.lastChild as HTMLElement
+            ).getBoundingClientRect()
             out.push({
               size,
               line,
@@ -167,7 +178,11 @@ async function measure(f: Face): Promise<Sample[]> {
   }
 }
 
-type Model = (f: Face, size: number, line: number | null) => { height: number; baseline: number }
+type Model = (
+  f: Face,
+  size: number,
+  line: number | null
+) => { height: number; baseline: number }
 
 const hhea = (f: Face) => ({
   ascent: f.ascent,
@@ -202,7 +217,10 @@ const models: Record<string, Model> = {
       d = m.descent * k
     const height =
       line ?? Math.round(a) + Math.round(d) + Math.round(m.lineGap * k)
-    return { height, baseline: Math.floor((a + (height - a - d) / 2) * 64) / 64 }
+    return {
+      height,
+      baseline: Math.floor((a + (height - a - d) / 2) * 64) / 64,
+    }
   },
   "darwin/firefox": (f, size, line) => gecko(f, size, line, Math.ceil),
   // Windows Chromium matches macOS (measured 2026-12-07, Chrome on the ARM64 VM).
@@ -278,7 +296,8 @@ function geckoFreeType(f: Face, size: number, line: number | null) {
   const lineHeight = nsRound(Math.max(rawLine, a + d))
   const external = lineHeight - internal - em
   const height =
-    line ?? (internal === 0 && external === 0 ? 1.2 * em : em + internal + external)
+    line ??
+    (internal === 0 && external === 0 ? 1.2 * em : em + internal + external)
   return { height, baseline: a + (height - a - d) / 2 }
 }
 /**
@@ -317,7 +336,8 @@ oracleProperty({
   reached: () => [`measured`],
   model: () => ({ key: `${platform}/${engine}` }),
   label: (h: { family: string }) => h.family,
-  driver: async (h, observe) => observe(`measured`, await measure(face(h.family))),
+  driver: async (h, observe) =>
+    observe(`measured`, await measure(face(h.family))),
   check: (h, trace) => {
     const model = models[`${platform}/${engine}`]
     if (!model)

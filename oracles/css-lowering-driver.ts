@@ -165,7 +165,7 @@ function page(plan: FixturePlan) {
     `prepared-fonts.css`,
     h.normalization === `asset` ? `prepared-font-names.css` : `fonts.css`,
   ]
-  return `<!doctype html><html><head>
+  return `<!doctype html><html lang="en"><head>
 ${fonts.map((f) => `<link rel="stylesheet" href="/demo/${f}">`).join(`\n`)}
 <style id="host">${h.adapter === `radix` ? radixCss : ``}</style>
 <style>html,body{margin:0}main{container:typography-page/inline-size}</style>

@@ -36,7 +36,9 @@ import type { Browser } from "playwright"
 
 /** Radix's own stylesheet: its button and text sizes come from the library's --font-size tokens. */
 const radixCss = fs.readFileSync(
-  createRequire(path.resolve(`example/package.json`)).resolve(`@radix-ui/themes/styles.css`),
+  createRequire(path.resolve(`example/package.json`)).resolve(
+    `@radix-ui/themes/styles.css`
+  ),
   `utf8`
 )
 
@@ -48,7 +50,8 @@ afterAll(async () => {
 const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-03 (final): every font size the library writes literally is snapped to Firefox's storage grid at generation time, so every engine renders it identically. Models of Firefox store computed sizes on that grid; Chrome and WebKit models stay exact. No round() copies; no tolerance is loosened; author overrides are out of scope. Decisions by Kyle Mathews, 2026-12-07: test against current Firefox and snap to its grid, 1/60px (Firefox 158+); a computed size within one float32 step of its literal is that literal.`
 
 /** One float32 step at `px`: the precision WebKit and Firefox store a font size in. */
-const float32Step = (px: number) => 2 ** (Math.floor(Math.log2(Math.abs(px))) - 23)
+const float32Step = (px: number) =>
+  2 ** (Math.floor(Math.log2(Math.abs(px))) - 23)
 
 interface History {
   baseFontSize: number
@@ -57,10 +60,30 @@ interface History {
   scaleRatio: number
 }
 const histories: History[] = [
-  { baseFontSize: 16, baseLineHeight: 1.5, headerLineHeight: 1.2, scaleRatio: 1.25 },
-  { baseFontSize: 16, baseLineHeight: 1.45, headerLineHeight: 1.1, scaleRatio: 1.2 },
-  { baseFontSize: 18, baseLineHeight: 1.6, headerLineHeight: 1.25, scaleRatio: 1.333 },
-  { baseFontSize: 20, baseLineHeight: 1.3, headerLineHeight: 1.1, scaleRatio: 1.5 },
+  {
+    baseFontSize: 16,
+    baseLineHeight: 1.5,
+    headerLineHeight: 1.2,
+    scaleRatio: 1.25,
+  },
+  {
+    baseFontSize: 16,
+    baseLineHeight: 1.45,
+    headerLineHeight: 1.1,
+    scaleRatio: 1.2,
+  },
+  {
+    baseFontSize: 18,
+    baseLineHeight: 1.6,
+    headerLineHeight: 1.25,
+    scaleRatio: 1.333,
+  },
+  {
+    baseFontSize: 20,
+    baseLineHeight: 1.3,
+    headerLineHeight: 1.1,
+    scaleRatio: 1.5,
+  },
 ]
 const label = (h: History) =>
   `${h.baseFontSize}px/${h.baseLineHeight}/${h.headerLineHeight}x${h.scaleRatio}`
@@ -106,7 +129,9 @@ function themeCss(h: History) {
 /** Every px literal the emitted CSS gives a font size: `font-size` and `--*size*` custom properties. */
 function emittedLiterals(css: string) {
   return [
-    ...css.matchAll(/(?<![\w-])(font-size|--[\w-]*size[\w-]*)\s*:\s*(-?[\d.]+)px/g),
+    ...css.matchAll(
+      /(?<![\w-])(font-size|--[\w-]*size[\w-]*)\s*:\s*(-?[\d.]+)px/g
+    ),
   ].map((m) => ({ name: m[1], value: Number(m[2]) }))
 }
 
@@ -123,21 +148,26 @@ async function elementsOf(css: string): Promise<Record<string, Element>> {
   const page = await browser.newPage()
   try {
     await page.setContent(
-      `<!doctype html><html><head><style>${radixCss}</style><style id="typography">${css}</style></head><body style="margin:0">${fixture}</body></html>`
+      `<!doctype html><html lang="en"><head><style>${radixCss}</style><style id="typography">${css}</style></head><body style="margin:0">${fixture}</body></html>`
     )
     return await page.evaluate(() => {
       // The library's own sheet: Radix's rules are not library literals. Each
       // rule's elements come from document.querySelectorAll, which resolves
       // :scope against the document as the stylesheet does.
       const library = document.getElementById(`typography`) as HTMLStyleElement
-      const matched = new Map<Element, { literals: number[]; relative: boolean }>()
+      const matched = new Map<
+        Element,
+        { literals: number[]; relative: boolean }
+      >()
       const literal = (value: string) =>
         /^-?[\d.]+px$/.test(value) ? parseFloat(value) : null
       const visit = (list: CSSRuleList) => {
         for (const rule of Array.from(list)) {
           const selector = (rule as CSSStyleRule).selectorText
           if (selector !== undefined) {
-            const value = (rule as CSSStyleRule).style.getPropertyValue(`font-size`).trim()
+            const value = (rule as CSSStyleRule).style
+              .getPropertyValue(`font-size`)
+              .trim()
             if (value) {
               let elements: Element[] = []
               try {
@@ -146,7 +176,10 @@ async function elementsOf(css: string): Promise<Record<string, Element>> {
                 // An unsupported selector matches nothing in this engine.
               }
               for (const el of elements) {
-                const entry = matched.get(el) ?? { literals: [], relative: false }
+                const entry = matched.get(el) ?? {
+                  literals: [],
+                  relative: false,
+                }
                 const px = literal(value)
                 if (px === null) entry.relative = true
                 else entry.literals.push(px)
@@ -208,8 +241,9 @@ oracleProperty({
     observe(`compared`, compared)
   },
   check: (h, trace) => {
-    const compared = trace.find((t) => t.checkpoint === `compared`)
-      ?.value as Compared | undefined
+    const compared = trace.find((t) => t.checkpoint === `compared`)?.value as
+      | Compared
+      | undefined
     if (!compared || Object.keys(compared.elements).length === 0)
       return violation(`compared`, `missing observation`, `font-size grid`)
     for (const { name, value } of compared.emitted) {

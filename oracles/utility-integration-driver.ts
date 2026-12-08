@@ -129,7 +129,7 @@ async function initialize(owner: HistoryOwner) {
   const p = await owner.own(
     await b.newPage({ viewport: { width: 1000, height: 1000 } })
   )
-  await p.setContent(`<!doctype html><div id="root"></div>`)
+  await p.setContent(`<!doctype html><html lang="en"><div id="root"></div>`)
   // Which x-height instrument the fixture trusts (oracles/platform-text.ts).
   await p.evaluate((outline) => {
     ;(window as { __canvasInkIsOutline?: boolean }).__canvasInkIsOutline =

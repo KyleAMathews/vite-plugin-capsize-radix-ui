@@ -331,7 +331,7 @@ export async function receiveNativeInheritance(
       const received = await withHistoryCleanup(
         async () => {
           stage = `browser-document`
-          const htmlDocument = `<!doctype html><html><head></head><body style="margin:0"><div id="article" style="container-type:inline-size;container-name:article;width:599px"><div id="intervening" style="container-type:inline-size;container-name:unrelated;width:320px"><div id="fixture"></div></div></div></body></html>`
+          const htmlDocument = `<!doctype html><html lang="en"><head></head><body style="margin:0"><div id="article" style="container-type:inline-size;container-name:article;width:599px"><div id="intervening" style="container-type:inline-size;container-name:unrelated;width:320px"><div id="fixture"></div></div></div></body></html>`
           await page.route(`http://127.0.0.1/native-inheritance`, (route) =>
             route.fulfill({
               contentType: `text/html`,

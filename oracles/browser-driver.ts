@@ -62,7 +62,7 @@ function getHistory(dpr: number) {
         })
       )
       await page.setContent(
-        `<!doctype html><style>html,body{margin:0;background:white;color:black}</style>`
+        `<!doctype html><html lang="en"><style>html,body{margin:0;background:white;color:black}</style>`
       )
       await page.evaluate(async (sources) => {
         await Promise.all(

@@ -34,7 +34,10 @@ import { afterAll } from "vitest"
 import { oracleProperty, pass, violation } from "@tanstack/oracles"
 import type { Browser } from "playwright"
 import { codeFontSources } from "./code-font-inputs"
-import { launchReceivingBrowser, receivingBrowserChoice } from "./browser-launch"
+import {
+  launchReceivingBrowser,
+  receivingBrowserChoice,
+} from "./browser-launch"
 
 let browser: Browser | undefined
 afterAll(async () => {
@@ -48,7 +51,13 @@ const sizes = [12, 16, 18.5, 24]
 const factors = [0.6, 0.8, 1, 1.1, 1.2, 1.5]
 /** Authored line heights just above the size: Chromium truncates before comparing. */
 const offsets = [0.5, 0.99, 1]
-const families = [`inter`, `source-serif-4`, `bodoni-moda`, `epilogue`, `space-mono`]
+const families = [
+  `inter`,
+  `source-serif-4`,
+  `bodoni-moda`,
+  `epilogue`,
+  `space-mono`,
+]
 
 interface History {
   family: string
@@ -72,7 +81,9 @@ async function measure(family: string): Promise<Sample[]> {
       (f) => f.family === family && f.weight === 400 && f.style === `normal`
     )
     if (!face) throw Error(`no 400 normal face for ${family}`)
-    await page.setContent(`<!doctype html><body style="margin:0"></body>`)
+    await page.setContent(
+      `<!doctype html><html lang="en"><body style="margin:0"></body>`
+    )
     return await page.evaluate(
       async ({ face, sizes, factors, offsets }) => {
         document.fonts.add(
@@ -141,8 +152,7 @@ oracleProperty({
     const samples = trace.find((t) => t.checkpoint === `measured`)?.value as
       | Sample[]
       | undefined
-    if (!samples?.length)
-      return violation(`measured`, `no samples`, law)
+    if (!samples?.length) return violation(`measured`, `no samples`, law)
     for (const s of samples) {
       const line =
         engine === `chromium`

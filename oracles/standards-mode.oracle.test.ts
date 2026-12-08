@@ -1,23 +1,27 @@
 /**
- * Every oracle fixture document renders in standards mode. A page loaded
- * without `<!doctype html>` renders in quirks mode, which changes line-height
- * computation and list-marker placement, so an oracle on it measures a layout
- * real apps never get (a "Chromium nested-list trim bug" was quirks-only).
+ * Every oracle fixture document renders in standards mode and declares its
+ * language. A page loaded without `<!doctype html>` renders in quirks mode,
+ * which changes line-height computation and list-marker placement, so an
+ * oracle on it measures a layout real apps never get (a "Chromium nested-list
+ * trim bug" was quirks-only). A page without `lang` picks generic families
+ * and fallback fonts by the browser's locale (WebKit's `monospace` differs).
  *
  * ```ts
  * page.setContent(`<div id="root"></div>`) // → flagged: quirks mode
- * page.setContent(`<!doctype html><div id="root"></div>`) // → standards
+ * page.setContent(`<!doctype html><div id="root"></div>`) // → flagged: no lang
+ * page.setContent(`<!doctype html><html lang="en"><div id="root"></div>`) // → standards
  * route.fulfill({ contentType: `text/html`, body: standardsDocument(html) }) // → standards
  * ```
  *
  * The static part reads every oracle source and classifies each place that
  * hands a document to a page: setContent arguments, text/html route bodies
  * and iframe srcdoc assignments. A site is standards when its argument is a
- * literal that starts with the doctype or a standardsDocument(...) call;
+ * literal that starts with the doctype and an html element with a lang, or
+ * a standardsDocument(...) call;
  * anything else (a bare literal, a variable) is flagged. Synthetic sources
  * with hand-authored verdicts check the classifier itself. The browser part
- * checks, in every engine, that the helper's output is CSS1Compat and that
- * a bare document is not.
+ * checks, in every engine, that the helper's output is CSS1Compat with
+ * lang "en" and that a bare document is neither.
  */
 import fs from "node:fs"
 import path from "node:path"
@@ -26,7 +30,7 @@ import { afterAll } from "vitest"
 import { oracleProperty, pass, violation } from "@tanstack/oracles"
 import type { Browser } from "playwright"
 import { launchReceivingBrowser } from "./browser-launch"
-import { standardsDocument } from "./standards-document"
+import { declaresLanguage, standardsDocument } from "./standards-document"
 
 type Site = { kind: string; line: number; standards: boolean; text: string }
 
@@ -38,7 +42,6 @@ const head = (n: ts.Node) =>
   ts.isTemplateExpression(n)
     ? n.head.text
     : (n as ts.StringLiteral | ts.NoSubstitutionTemplateLiteral).text
-const startsWithDoctype = (s: string) => /^\s*<!doctype html[\s>]/i.test(s)
 // The document's first characters: a concatenation starts with its leftmost operand.
 const leftmost = (n: ts.Expression): ts.Expression =>
   ts.isParenthesizedExpression(n)
@@ -50,7 +53,7 @@ const leftmost = (n: ts.Expression): ts.Expression =>
 const standards = (whole: ts.Expression) => {
   const n = leftmost(whole)
   return (
-    (literal(n) && startsWithDoctype(head(n))) ||
+    (literal(n) && declaresLanguage(head(n))) ||
     (ts.isCallExpression(n) &&
       ts.isIdentifier(n.expression) &&
       n.expression.text === `standardsDocument`)
@@ -138,12 +141,22 @@ const synthetic = [
   },
   {
     name: `doctype literal`,
-    source: `p.setContent(\`<!doctype html><div></div>\`)`,
+    source: `p.setContent(\`<!doctype html><html lang="en"><div></div>\`)`,
     verdicts: [true],
   },
   {
+    name: `doctype without lang`,
+    source: `p.setContent(\`<!doctype html><div></div>\`)`,
+    verdicts: [false],
+  },
+  {
+    name: `html element without lang`,
+    source: `p.setContent(\`<!doctype html><html><body></body></html>\`)`,
+    verdicts: [false],
+  },
+  {
     name: `uppercase doctype`,
-    source: `p.setContent("<!DOCTYPE html><p>x</p>")`,
+    source: `p.setContent("<!DOCTYPE html><HTML LANG='de'><p>x</p>")`,
     verdicts: [true],
   },
   {
@@ -169,7 +182,7 @@ const synthetic = [
   },
   {
     name: `doctype concatenation`,
-    source: `frame.srcdoc = \`<!doctype html><main>\` + html + \`</main>\``,
+    source: `frame.srcdoc = \`<!doctype html><html lang="en"><main>\` + html + \`</main>\``,
     verdicts: [true],
   },
   {
@@ -184,7 +197,7 @@ const synthetic = [
   },
   {
     name: `two sites`,
-    source: `a.setContent(\`<!doctype html>\`); b.setContent(\`<p></p>\`)`,
+    source: `a.setContent(\`<!doctype html><html lang="en">\`); b.setContent(\`<p></p>\`)`,
     verdicts: [true, false],
   },
 ] as const
@@ -209,9 +222,9 @@ oracleProperty({
   id: `standards-mode-fixtures`,
   owns: [`oracles/standards-document.ts#standardsDocument`],
   law: {
-    statement: `Every oracle fixture document renders in standards mode.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: oracle fixture pages render in standards mode (<!doctype html>).`,
-    limits: `Static: setContent arguments, text/html route bodies and srcdoc assignments in oracles/**; a site passes only as a doctype literal or a standardsDocument call. Pages served from files (demo, prototype) and pages that only build DOM in a blank page are checked by inventory, not here. Browser: the helper's output in Chromium, Firefox and WebKit.`,
+    statement: `Every oracle fixture document renders in standards mode and declares its language.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: oracle fixture pages render in standards mode (<!doctype html>). Fidelity audit, 2026-12-08: fixture pages declare lang, as real apps do.`,
+    limits: `Static: setContent arguments, text/html route bodies and srcdoc assignments in oracles/**; a site passes only as a literal starting with the doctype and an html element with a lang, or a standardsDocument call. Pages served from files (demo, prototype) and pages that only build DOM in a blank page are checked by inventory, not here. Browser: the helper's output (compatMode and documentElement.lang) in Chromium, Firefox and WebKit.`,
   },
   histories: {
     enumerated: cases,
@@ -223,7 +236,7 @@ oracleProperty({
       ? { standards: true }
       : h.kind === `synthetic`
         ? { verdicts: [...synthetic.find((s) => s.name === h.name)!.verdicts] }
-        : { modes: [`CSS1Compat`, `BackCompat`] },
+        : { modes: [`CSS1Compat en`, `BackCompat `] },
   driver: async (h, observe) => {
     if (h.kind === `file`)
       return observe(`sites`, {
@@ -240,7 +253,11 @@ oracleProperty({
       const modes: string[] = []
       for (const html of [standardsDocument(`<p>x</p>`), `<p>x</p>`]) {
         await page.setContent(html)
-        modes.push(await page.evaluate(() => document.compatMode))
+        modes.push(
+          await page.evaluate(
+            () => `${document.compatMode} ${document.documentElement.lang}`
+          )
+        )
       }
       observe(`modes`, { modes })
     } finally {
@@ -331,8 +348,41 @@ oracleProperty({
       corrupt: (trace: readonly { value: unknown }[]) =>
         trace.map((o) => ({
           ...o,
-          value: { modes: [`BackCompat`, `BackCompat`] },
+          value: { modes: [`BackCompat `, `BackCompat `] },
         })),
     })),
+    ...engines.map((engine) => ({
+      name: `helper page without lang in ${engine}`,
+      law: `standards mode`,
+      history: {
+        enumerated: cases.findIndex(
+          (h) => h.kind === `browser` && h.engine === engine
+        ),
+      },
+      corrupt: (trace: readonly { value: unknown }[]) =>
+        trace.map((o) => ({
+          ...o,
+          value: { modes: [`CSS1Compat `, `BackCompat `] },
+        })),
+    })),
+    {
+      name: `classifier accepts a doctype without lang`,
+      law: `standards mode`,
+      history: {
+        enumerated: cases.findIndex(
+          (h) => h.kind === `synthetic` && h.name === `doctype without lang`
+        ),
+      },
+      corrupt: (trace) =>
+        trace.map((o) => ({
+          ...o,
+          value: {
+            sites: (o.value as { sites: Site[] }).sites.map((s) => ({
+              ...s,
+              standards: true,
+            })),
+          },
+        })),
+    },
   ],
 })

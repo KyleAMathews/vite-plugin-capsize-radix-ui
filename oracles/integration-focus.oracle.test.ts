@@ -77,7 +77,7 @@ beforeAll(async () => {
       if (name === `/__focus_factory__.html`) {
         res
           .writeHead(200, { "content-type": `text/html` })
-          .end(`<!doctype html><html><body></body></html>`)
+          .end(`<!doctype html><html lang="en"><body></body></html>`)
         return
       }
       const file = path.resolve(root, `.${name === `/` ? `/index.html` : name}`)
@@ -533,7 +533,7 @@ async function receive(h: H) {
           .join(``)
       await page.goto(url + `__focus_factory__.html`)
       await page.setContent(
-        `<!doctype html><html><head>${links}<style>${packet.css}</style></head><body><div class="radix-themes"><main class="app-preview focus-fixture" data-typography-scope style="padding:40px;min-height:800px"></main></div></body></html>`
+        `<!doctype html><html lang="en"><head>${links}<style>${packet.css}</style></head><body><div class="radix-themes"><main class="app-preview focus-fixture" data-typography-scope style="padding:40px;min-height:800px"></main></div></body></html>`
       )
     } else {
       await page.goto(url)

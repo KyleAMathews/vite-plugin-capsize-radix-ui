@@ -179,7 +179,7 @@ oracleProperty<History, ReturnType<typeof model>>({
     const page = await browser.newPage()
     try {
       await page.setContent(
-        `<!doctype html><style>${fontCSS}${nativeCSS}.container{container:article / inline-size}</style><style>${css}</style><div class="container"><div class="target radix-themes" data-is-root-theme="true" data-typography-scope><p data-role="body" class="rt-Text rt-r-size-3 xs:rt-r-size-5 sm:rt-r-size-2">Agypqj<br>Agypqj</p><h2 data-role="heading" class="rt-Heading rt-r-size-6 xs:rt-r-size-8 sm:rt-r-size-4">Agypqj<br>Agypqj</h2></div></div>`
+        `<!doctype html><html lang="en"><style>${fontCSS}${nativeCSS}.container{container:article / inline-size}</style><style>${css}</style><div class="container"><div class="target radix-themes" data-is-root-theme="true" data-typography-scope><p data-role="body" class="rt-Text rt-r-size-3 xs:rt-r-size-5 sm:rt-r-size-2">Agypqj<br>Agypqj</p><h2 data-role="heading" class="rt-Heading rt-r-size-6 xs:rt-r-size-8 sm:rt-r-size-4">Agypqj<br>Agypqj</h2></div></div>`
       )
       await page.evaluate(() => document.fonts.ready)
       if (!(await page.evaluate(() => document.fonts.check(`14px inter`))))
@@ -397,7 +397,7 @@ oracleProperty<History, ReturnType<typeof inlineModel>>({
     const page = await browser.newPage()
     try {
       await page.setContent(
-        `<!doctype html><style>${fontCSS}${nativeCSS}.container{container:article / inline-size}</style><style>${css}</style><div class="container">${inlineMarkup}</div>`
+        `<!doctype html><html lang="en"><style>${fontCSS}${nativeCSS}.container{container:article / inline-size}</style><style>${css}</style><div class="container">${inlineMarkup}</div>`
       )
       await page.evaluate(() => document.fonts.ready)
       if (!(await page.evaluate(() => document.fonts.check(`14px inter`))))

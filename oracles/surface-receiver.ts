@@ -212,7 +212,7 @@ export async function receive(
                 iframe.style.width = `950px`
                 iframe.style.height = `1800px`
                 iframe.srcdoc =
-                  `<!doctype html><meta charset="utf-8"><style data-base></style><style data-host></style><style data-packet></style>` +
+                  `<!doctype html><html lang="en"><meta charset="utf-8"><style data-base></style><style data-host></style><style data-packet></style>` +
                   (name === `clean` ? cleanHtml : html) +
                   `<div data-ready></div>`
               }

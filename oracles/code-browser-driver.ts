@@ -97,7 +97,7 @@ async function initialize(owner: HistoryOwner) {
       deviceScaleFactor: 1,
     })
   )
-  await p.setContent(`<!doctype html><div id="root"></div>`)
+  await p.setContent(`<!doctype html><html lang="en"><div id="root"></div>`)
   await p.addStyleTag({
     content: built.output
       .filter((o) => o.type === `asset` && o.fileName.endsWith(`.css`))

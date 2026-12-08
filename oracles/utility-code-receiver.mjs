@@ -196,7 +196,7 @@ function prepare(api, history) {
         ? [activeAsset, foreignAsset]
         : [foreignAsset, activeAsset]),
     ]
-  const html = `<!doctype html><meta charset="utf-8">${styles.map((s) => `<style data-asset="${s.id}"></style>`).join(``)}<main ${attrs(packet.rootProps)}><section class="type-prose">${main}</section><div class="${e(outerClass)}"><article ${attrs(foreign.rootProps)}><section class="type-prose">${foreignMarkup}</section></article></div></main><aside ${attrs(packet.portalProps)}><section class="type-prose">${portal}</section></aside>${history.baseLineHeight ? `<div ${attrs(packet.rootProps)}><code data-direct-utility-code class="text-sm" style="display:block"><span data-direct-code-first>x</span><br><span data-direct-code-last>x</span></code></div>` : ``}`
+  const html = `<!doctype html><html lang="en"><meta charset="utf-8">${styles.map((s) => `<style data-asset="${s.id}"></style>`).join(``)}<main ${attrs(packet.rootProps)}><section class="type-prose">${main}</section><div class="${e(outerClass)}"><article ${attrs(foreign.rootProps)}><section class="type-prose">${foreignMarkup}</section></article></div></main><aside ${attrs(packet.portalProps)}><section class="type-prose">${portal}</section></aside>${history.baseLineHeight ? `<div ${attrs(packet.rootProps)}><code data-direct-utility-code class="text-sm" style="display:block"><span data-direct-code-first>x</span><br><span data-direct-code-last>x</span></code></div>` : ``}`
   const publicRoles = widths.map((width) =>
     requests.map((request) => {
       const role = requestState(width, request),

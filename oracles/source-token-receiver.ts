@@ -293,7 +293,7 @@ function prepare(h: SourceTokenHistory) {
     normalization: normalization.value,
     assets,
     html:
-      `<!doctype html><meta charset="utf-8"><style>html,body{margin:0}.joint{font-synthesis:none;--consumer-regular-weight:400}@media(min-width:640px){.joint{--consumer-regular-weight:700}}[data-sample]{font-kerning:normal;font-feature-settings:normal;font-variation-settings:normal;font-variant-ligatures:normal;letter-spacing:normal;word-spacing:normal;white-space:nowrap}</style>` +
+      `<!doctype html><html lang="en"><meta charset="utf-8"><style>html,body{margin:0}.joint{font-synthesis:none;--consumer-regular-weight:400}@media(min-width:640px){.joint{--consumer-regular-weight:700}}[data-sample]{font-kerning:normal;font-feature-settings:normal;font-variation-settings:normal;font-variant-ligatures:normal;letter-spacing:normal;word-spacing:normal;white-space:nowrap}</style>` +
       assets
         .map((a) => `<style data-source-token-asset="${a.id}"></style>`)
         .join(`\n`) +

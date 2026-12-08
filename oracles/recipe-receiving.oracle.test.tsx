@@ -448,7 +448,7 @@ async function receive(h: H, compiled: (value: unknown) => void) {
         : [],
     })
     await page.setContent(
-      `<!doctype html><style>${h.sources ? fontCSS : ``}\n${radixCSS}\n${h.host === `shadcn` ? tailwindCSS : ``}\nbody{margin:0}\n${r.css}</style>${r.styles}${r.html}`
+      `<!doctype html><html lang="en"><style>${h.sources ? fontCSS : ``}\n${radixCSS}\n${h.host === `shadcn` ? tailwindCSS : ``}\nbody{margin:0}\n${r.css}</style>${r.styles}${r.html}`
     )
     if (h.sources) {
       // With javaScriptEnabled:false, Firefox never settles a promise returned

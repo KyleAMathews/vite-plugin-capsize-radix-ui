@@ -217,7 +217,7 @@ async function run(batch) {
     `} .ownership-root code{font-family:source-code-pro;font-size:inherit;font-style:inherit;font-weight:inherit}.ownership-root pre{font-family:source-code-pro;font-size:19px;line-height:27px}.ownership-root pre :is(.rt-Heading,.rt-Text,code){font-size:inherit;font-family:inherit;line-height:inherit}`
   await fs.writeFile(output + `/nominal.css`, nominal)
   const html =
-    `<!doctype html><html><head><meta charset="utf-8"><style id="native-host">` +
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><style id="native-host">` +
     host +
     `</style><style id="packet"></style></head><body>` +
     scene +

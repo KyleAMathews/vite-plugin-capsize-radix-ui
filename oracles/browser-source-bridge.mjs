@@ -124,7 +124,7 @@ async function startBridge({ serveStatic, maxRequestBytes = 65536 } = {}) {
       } else if (!serveStatic && request.url === `/`) {
         response.writeHead(200, { "content-type": `text/html; charset=utf-8` })
         response.end(
-          `<!doctype html><meta charset=utf-8><title>Oracle transport receiving</title>`
+          `<!doctype html><html lang="en"><meta charset=utf-8><title>Oracle transport receiving</title>`
         )
       } else {
         response.writeHead(404)

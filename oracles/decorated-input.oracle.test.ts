@@ -123,7 +123,7 @@ async function receive(h: PaddingPlan) {
     p = await receivingPage()
     p.on(`pageerror`, (e) => errors.push(String(e)))
     await p.goto(bridge.origin)
-    await p.setContent(`<!doctype html><html><body></body></html>`)
+    await p.setContent(`<!doctype html><html lang="en"><body></body></html>`)
     await p.addScriptTag({ content: bridge.bootstrap })
     await p.addScriptTag({ content: script })
     const packet = createShadcnThemeOptions(

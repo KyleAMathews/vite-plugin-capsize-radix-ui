@@ -66,7 +66,7 @@ async function initialize(owner: HistoryOwner) {
   const host = await browser.get()
   owner.check()
   const page = await owner.own(await host.newPage())
-  await page.setContent(`<!doctype html><div id="root"></div>`)
+  await page.setContent(`<!doctype html><html lang="en"><div id="root"></div>`)
   await page.evaluate(
     async (fonts) => {
       for (const f of fonts)

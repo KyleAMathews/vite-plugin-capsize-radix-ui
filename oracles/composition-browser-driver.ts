@@ -40,7 +40,7 @@ async function initialize(owner: HistoryOwner) {
     await browser.newPage({ viewport: { width: 1200, height: 1500 } })
   )
   await p.setContent(
-    `<!doctype html><style>body{margin:0}</style><div id="mount"></div>`
+    `<!doctype html><html lang="en"><style>body{margin:0}</style><div id="mount"></div>`
   )
   await p.evaluate(async (sources) => {
     for (const s of sources)

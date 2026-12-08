@@ -67,7 +67,7 @@ const words = (text: string, prefix: string) =>
 const probe = `<i class="bl" style="display:inline-block;width:0;height:0"></i>`
 
 function page(css: string, width: number) {
-  return `<!doctype html><html><head>
+  return `<!doctype html><html lang="en"><head>
 <link rel="stylesheet" href="/demo/fonts.css">
 <link rel="stylesheet" href="/demo/prepared-fonts.css">
 <style>${radixCss}</style>

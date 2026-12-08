@@ -140,7 +140,7 @@ async function run(batch) {
     req.resolve(`@radix-ui/themes/styles.css`),
     `utf8`
   )
-  const html = `<!doctype html><html><head><meta charset="utf-8"><style>${host}</style><style>${css}</style></head><body>${renderToStaticMarkup(e(React.Fragment, null, content))}</body></html>`
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${host}</style><style>${css}</style></head><body>${renderToStaticMarkup(e(React.Fragment, null, content))}</body></html>`
   const sourceFiles = (await fs.readdir(root + `/src/typography`))
     .filter((file) => file.endsWith(`.ts`))
     .sort()

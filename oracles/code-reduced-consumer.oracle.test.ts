@@ -90,7 +90,7 @@ oracleProperty<History, null>({
     const page = await (await host.get()).newPage()
     try {
       await page.setContent(
-        `<!doctype html><style>${css}</style><div class="typography" data-typography-scope><p>Text <code>code <${h.tag} id="reduced" class="${h.role}">x</${h.tag}> <span id="plain" class="${h.role}">x</span></code></p></div>`
+        `<!doctype html><html lang="en"><style>${css}</style><div class="typography" data-typography-scope><p>Text <code>code <${h.tag} id="reduced" class="${h.role}">x</${h.tag}> <span id="plain" class="${h.role}">x</span></code></p></div>`
       )
       observe(
         `sizes`,

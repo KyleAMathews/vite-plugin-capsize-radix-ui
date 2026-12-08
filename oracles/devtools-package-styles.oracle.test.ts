@@ -100,7 +100,7 @@ async function driver(
       logLevel: `silent`,
     })
     await p.setContent(
-      `<!doctype html><style>body{font:${h.hostSize}px/1.6 Georgia;color:rgb(33,55,77)}@keyframes rt-fade-in{from{opacity:.3}to{opacity:.3}}.foreign{padding:7px;animation:rt-fade-in 2s paused}</style><div class="radix-themes light foreign" id="foreign">Host</div><div id="root"></div>`
+      `<!doctype html><html lang="en"><style>body{font:${h.hostSize}px/1.6 Georgia;color:rgb(33,55,77)}@keyframes rt-fade-in{from{opacity:.3}to{opacity:.3}}.foreign{padding:7px;animation:rt-fade-in 2s paused}</style><div class="radix-themes light foreign" id="foreign">Host</div><div id="root"></div>`
     )
     const outside = () =>
       p.locator(`#foreign`).evaluate((el) => {

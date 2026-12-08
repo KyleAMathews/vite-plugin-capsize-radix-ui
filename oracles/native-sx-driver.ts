@@ -454,7 +454,7 @@ async function initialize(owner: HistoryOwner) {
     })
     await page.goto(bridge.origin)
     await page.setContent(
-      `<!doctype html><html><head><style>html{font-size:${rootSize}px}body{margin:0}</style></head><body><div id="root"></div></body></html>`
+      `<!doctype html><html lang="en"><head><style>html{font-size:${rootSize}px}body{margin:0}</style></head><body><div id="root"></div></body></html>`
     )
     await page.addScriptTag({ content: bridge.bootstrap })
     const fontReceipts = await page.evaluate(async (delivered) => {

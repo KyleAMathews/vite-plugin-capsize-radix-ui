@@ -106,7 +106,7 @@ export async function renderFacadeStyles(
     return withHistoryCleanup(
       async () => {
         await page.setContent(
-          `<!doctype html><iframe name="api"></iframe><iframe name="css"></iframe><iframe name="alias"></iframe>`
+          `<!doctype html><html lang="en"><iframe name="api"></iframe><iframe name="css"></iframe><iframe name="alias"></iframe>`
         )
         const helperCSS = helpers
           .map(
@@ -145,7 +145,7 @@ export async function renderFacadeStyles(
               frame.style.width = `900px`
               frame.style.height = `1600px`
               frame.srcdoc =
-                `<!doctype html><meta charset="utf-8"><style>body{margin:0;font:27px/2.3 monospace}.typography{width:800px}</style><style>` +
+                `<!doctype html><html lang="en"><meta charset="utf-8"><style>body{margin:0;font:27px/2.3 monospace}.typography{width:800px}</style><style>` +
                 sheet +
                 `</style>` +
                 html
@@ -290,7 +290,7 @@ export async function renderFacadeStyles(
       },
       async () => {
         page.off(`pageerror`, onError)
-        await page.setContent(`<!doctype html>`)
+        await page.setContent(`<!doctype html><html lang="en">`)
       }
     )
   })

@@ -256,7 +256,7 @@ async function main() {
       })
     )
     // A standards-mode document, as every oracle fixture page.
-    await cancellable(page.setContent(`<!doctype html>`))
+    await cancellable(page.setContent(`<!doctype html><html lang="en">`))
     record.probe = await cancellable(
       page.evaluate(() => {
         const style = document.createElement(`style`),

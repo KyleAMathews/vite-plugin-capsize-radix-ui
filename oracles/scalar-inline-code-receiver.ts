@@ -187,7 +187,7 @@ function prepare(h: ScalarInlineHistory) {
     roles: roles.value,
     assets,
     html:
-      `<!doctype html><meta charset="utf-8"><style>html,body{margin:0}.scalar-inline{font-synthesis:none}[data-inline-role]{font-kerning:normal;font-feature-settings:normal;font-variation-settings:normal;font-variant-ligatures:normal;letter-spacing:normal;word-spacing:normal;white-space:nowrap}</style><style data-source-token-asset="sole-shadcn"></style>` +
+      `<!doctype html><html lang="en"><meta charset="utf-8"><style>html,body{margin:0}.scalar-inline{font-synthesis:none}[data-inline-role]{font-kerning:normal;font-feature-settings:normal;font-variation-settings:normal;font-variant-ligatures:normal;letter-spacing:normal;word-spacing:normal;white-space:nowrap}</style><style data-source-token-asset="sole-shadcn"></style>` +
       markup,
   }
 }

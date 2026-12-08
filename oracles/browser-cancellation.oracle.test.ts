@@ -37,7 +37,7 @@ it.fails(
       contextsOpened++
       try {
         const page = await context.newPage()
-        await page.setContent(`<!doctype html><p>tick</p>`)
+        await page.setContent(`<!doctype html><html lang="en"><p>tick</p>`)
         await sleep(50)
       } finally {
         await context.close()

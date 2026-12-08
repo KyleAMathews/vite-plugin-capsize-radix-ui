@@ -251,7 +251,7 @@ export async function receivePartialFont(
       if (held.size === 2) requested()
     })
     await page.goto(bridge.origin)
-    await page.setContent(`<!doctype html><style>
+    await page.setContent(`<!doctype html><html lang="en"><style>
       html,body{margin:0;background:white}body{padding:20px}
       .scope{width:400px;height:90px;contain:layout}
       .frame{width:390px;height:42px;border:1px solid transparent;box-sizing:content-box}

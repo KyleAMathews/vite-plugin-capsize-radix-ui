@@ -26,7 +26,7 @@ export async function receiveInputFamilyCSS(
 ) {
   const page = await (await host.get()).newPage()
   try {
-    await page.setContent(`<!doctype html><style>input{font:inherit;box-sizing:border-box;width:160px;height:32px} ${fonts} ${nested}</style><style id="theme"></style><main class="typography" data-typography-scope><article class="type-prose">
+    await page.setContent(`<!doctype html><html lang="en"><style>input{font:inherit;box-sizing:border-box;width:160px;height:32px} ${fonts} ${nested}</style><style id="theme"></style><main class="typography" data-typography-scope><article class="type-prose">
       <p id="prose">Agypqj <strong id="strong">bold</strong></p>
       <h1 id="heading">Heading <input class="type-control-input" id="headingInput" type="text" value="Agypqj"></h1>
       <input class="rt-TextFieldInput" id="radix" type="text" value="Agypqj">
