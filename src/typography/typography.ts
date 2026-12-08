@@ -1170,6 +1170,7 @@ export class Typography {
       }
       // Each TextField size step's editor is its input line box, centered in
       // the root's frame.
+      const radixFrame = `(max(var(--text-field-height), ${controlMinimumHeight(8)}) - 2 * var(--text-field-border-width))`
       for (const step of [1, 2, 3]) {
         const box = this.inputLineBoxCSS(step)
         if (box)
@@ -1177,10 +1178,15 @@ export class Typography {
             `${scope} :where(.rt-TextFieldRoot.rt-r-size-${step}) :where(input.rt-TextFieldInput:is(:not([type]),[type="text"]))`
           ] = {
             "line-height": box,
-            // Radix's own bottom padding stays outside the line box.
             "box-sizing": `content-box`,
+            "padding-block": `0px`,
             height: box,
-            "align-self": `center`,
+            // Center in the root's content box (the root is the larger of its
+            // height and the minimum height above), on whole pixels: the
+            // editor keeps the raster phase of the root's own edge. The
+            // margins fill the root, so the margin box is its frame.
+            "margin-block-start": `round(nearest, calc((${radixFrame} - ${box}) / 2), 1px)`,
+            "margin-block-end": `calc(${radixFrame} - ${box} - round(nearest, calc((${radixFrame} - ${box}) / 2), 1px))`,
           }
       }
     }

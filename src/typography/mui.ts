@@ -328,7 +328,11 @@ function createMuiScalarThemeOptions(
                 ? {
                     lineHeight: inputBox,
                     height: inputBox,
-                    marginBlock: `calc((${editorHeight}px - ${inputBox}) / 2)`,
+                    // Whole-pixel centering keeps the editor on the raster
+                    // phase of MUI's own padding edge; the margins fill MUI's
+                    // editor height, so the margin box is the frame.
+                    marginBlockStart: `round(nearest, calc((${editorHeight}px - ${inputBox}) / 2), 1px)`,
+                    marginBlockEnd: `calc(${editorHeight}px - ${inputBox} - round(nearest, calc((${editorHeight}px - ${inputBox}) / 2), 1px))`,
                   }
                 : { lineHeight: `normal` }),
             },

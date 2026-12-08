@@ -23,7 +23,8 @@ export function baseUIThemePacket(
   const editor = box
     ? `height: ${box};
   line-height: ${box};
-  margin-block: calc((var(--type-input-editor-height, var(--type-line-height-3)) - ${box}) / 2);`
+  margin-block-start: round(nearest, calc((var(--type-input-editor-height, var(--type-line-height-3)) - ${box}) / 2), 1px);
+  margin-block-end: calc(var(--type-input-editor-height, var(--type-line-height-3)) - ${box} - round(nearest, calc((var(--type-input-editor-height, var(--type-line-height-3)) - ${box}) / 2), 1px));`
     : `height: var(--type-input-editor-height, var(--type-line-height-3));
   line-height: normal;`
   return {

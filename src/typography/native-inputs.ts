@@ -218,11 +218,16 @@ export function normalizeControlInputs(root: ParentNode): void {
     lane.append(probe, marker)
     document.body.append(lane)
     try {
+      // The frame is the input's margin box: its block margins center the
+      // editor in its host frame.
+      const before = Number.parseFloat(style.marginTop) || 0,
+        after = Number.parseFloat(style.marginBottom) || 0
       const { offset } = createControlInputStyle({
         baseline:
+          before +
           marker.getBoundingClientRect().top -
           probe.getBoundingClientRect().top,
-        height: inputRect.height,
+        frame: before + inputRect.height + after,
         // A native size prop can select a smaller role than inherited body
         // metadata. Remove the selected face's physical-em correction to get
         // that role's reference size; unscoped inputs use ordinary CSS pixels.

@@ -26,19 +26,26 @@ export function controlMinimumHeight(inset: number) {
   return `calc((var(--type-profile-above) + var(--type-profile-below)) * ${inter.capHeight / inter.unitsPerEm} * ${referenceEm} + 2 * var(--type-profile-bleed) + ${inset}px)`
 }
 
-/** Center the reference cap inside the native editor, preserving its frame. */
+/**
+ * Center the reference cap in the editor's frame, preserving that frame. The
+ * frame is the input's margin box: the library's own margins center a
+ * line-box editor in its host frame on whole pixels, so the input's border box
+ * can sit up to half a pixel off center; the cap is centered on the frame.
+ */
 export function createControlInputStyle({
   baseline,
-  height,
+  frame,
   size,
 }: {
+  /** Editor baseline below the frame's top (the input's margin-box top). */
   baseline: number
-  height: number
+  /** The frame's height: the input's margin box. */
+  frame: number
   /** Authored Inter-reference size, rather than the selected physical em. */
   size: number
 }) {
   return {
     offset:
-      (height + size * (inter.capHeight / inter.unitsPerEm)) / 2 - baseline,
+      (frame + size * (inter.capHeight / inter.unitsPerEm)) / 2 - baseline,
   }
 }

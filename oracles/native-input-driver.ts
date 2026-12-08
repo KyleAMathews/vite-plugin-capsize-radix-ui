@@ -425,8 +425,9 @@ export async function renderNativeInputs(
         measured.map((g) => ({
           key: g.key,
           offset: createControlInputStyle({
-            baseline: g.nativeBaseline,
-            height: g.inputHeight,
+            // The frame is the input's margin box.
+            baseline: g.marginTop + g.nativeBaseline,
+            frame: g.marginTop + g.inputHeight + g.marginBottom,
             size:
               current.override ||
               (g.key.startsWith(`radix-`)

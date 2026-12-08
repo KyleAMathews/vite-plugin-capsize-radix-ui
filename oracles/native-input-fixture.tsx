@@ -307,6 +307,9 @@ function geometry(includeUnscoped = false) {
       key: row.dataset.key || `unscoped`,
       nativeBaseline: baseline - r.top + f.top,
       inputHeight: r.height,
+      /** The input's block margins: its margin box is the editor's frame. */
+      marginTop: parseFloat(s.marginTop) || 0,
+      marginBottom: parseFloat(s.marginBottom) || 0,
       rowTop: row.getBoundingClientRect().top + window.scrollY,
       rowHeight: row.getBoundingClientRect().height,
       height: f.height,
