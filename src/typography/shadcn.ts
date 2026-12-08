@@ -80,11 +80,11 @@ function createShadcnScalarThemeOptions(
   // or the engine's own when the input face's metrics are unknown.
   const inputLine = (ratio: number) => {
     const size = base * ratio
-    const box = typography.inputLineBoxAt(
+    const box = typography.inputLineBoxValue(
       size,
       typography.resolveLineHeight(size, typography.options.baseLineHeight)!
     )
-    return box ? `${box}px` : `normal`
+    return box ?? `normal`
   }
   const tokens: Record<string, string> = {
     ...nativeFontSizeTokens(),

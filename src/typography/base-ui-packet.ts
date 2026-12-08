@@ -19,11 +19,11 @@ export function baseUIThemePacket(
   const scope = `:scope`
   // The editor is the input line box; margins keep the frame at its former
   // editor height (the frame's content, else the body line height).
-  const box = typography.inputLineBox(3)
+  const box = typography.inputLineBoxCSS(3)
   const editor = box
-    ? `height: ${box}px;
-  line-height: ${box}px;
-  margin-block: calc((var(--type-input-editor-height, var(--type-line-height-3)) - ${box}px) / 2);`
+    ? `height: ${box};
+  line-height: ${box};
+  margin-block: calc((var(--type-input-editor-height, var(--type-line-height-3)) - ${box}) / 2);`
     : `height: var(--type-input-editor-height, var(--type-line-height-3));
   line-height: normal;`
   return {

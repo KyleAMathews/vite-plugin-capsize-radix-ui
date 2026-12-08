@@ -500,10 +500,43 @@ export class Typography {
     )
   }
 
+  /**
+   * The input line box as a CSS length: the literal px at the step, growing
+   * in proportion with the input's own em when raw CSS enlarges its font, so
+   * an explicit size is never clipped by the step's box.
+   */
+  inputLineBoxValue(reference: number, themeLine: number): string | undefined {
+    const box = this.inputLineBoxAt(reference, themeLine)
+    if (box === undefined) return
+    const o = this.options
+    const weight =
+      o.bodyWeight === `normal`
+        ? 400
+        : o.bodyWeight === `bold`
+          ? 700
+          : o.bodyWeight
+    const anchor = selectFontAnchor(
+      this.fonts,
+      o.bodyFontFamily[0],
+      weight,
+      `normal`
+    )
+    const physical = physicalFontSize(snapFontSize(reference), anchor)
+    return `max(${box}px, ${box / physical}em)`
+  }
+
   /** The input line box at scale step `step` (1-based), literal px. */
   inputLineBox(step: number): number | undefined {
     const token = this.tokens[step - 1]
     return token && this.inputLineBoxAt(token.fontSize, token.bodyLineHeight!)
+  }
+
+  /** The input line box at scale step `step` (1-based), as a CSS length. */
+  inputLineBoxCSS(step: number): string | undefined {
+    const token = this.tokens[step - 1]
+    return (
+      token && this.inputLineBoxValue(token.fontSize, token.bodyLineHeight!)
+    )
   }
 
   /** Whether native inputs get a measured line box, or keep the engine's own. */
@@ -1138,15 +1171,15 @@ export class Typography {
       // Each TextField size step's editor is its input line box, centered in
       // the root's frame.
       for (const step of [1, 2, 3]) {
-        const box = this.inputLineBox(step)
+        const box = this.inputLineBoxCSS(step)
         if (box)
           rules[
             `${scope} :where(.rt-TextFieldRoot.rt-r-size-${step}) :where(input.rt-TextFieldInput:is(:not([type]),[type="text"]))`
           ] = {
-            "line-height": `${box}px`,
+            "line-height": box,
             // Radix's own bottom padding stays outside the line box.
             "box-sizing": `content-box`,
-            height: `${box}px`,
+            height: box,
             "align-self": `center`,
           }
       }
