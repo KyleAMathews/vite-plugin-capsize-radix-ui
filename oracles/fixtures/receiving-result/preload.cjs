@@ -10,6 +10,8 @@ Module._load = function (id, ...rest) {
         launch: async () => ({
           version: () => `controlled-receiving-fixture`,
           newPage: async () => ({
+            // The receiving CLI loads a standards-mode document first.
+            setContent: async () => {},
             evaluate: async () => ({
               capabilities: { scope: true, textBox: true },
             }),
