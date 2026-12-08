@@ -52,6 +52,22 @@ function render(scene: CodeScene) {
                 <br />
                 {marker}After x
               </p>
+              <p data-lines="em-code">
+                {marker}Before{` `}
+                <em>
+                  <code>xgyp</code>
+                </em>
+                <br />
+                {marker}After x
+              </p>
+              <p data-lines="strong-code">
+                {marker}Before{` `}
+                <strong>
+                  <code>xgyp</code>
+                </strong>
+                <br />
+                {marker}After x
+              </p>
               <p>
                 <code>
                   <code>{sample(`nested`)}</code>

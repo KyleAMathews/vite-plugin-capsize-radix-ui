@@ -1066,7 +1066,13 @@ oracleProperty({
     if (!rs)
       return violation(`rendered`, `missing rendered lines`, `inline leading`)
     for (const [i, r] of rs.entries())
-      for (const id of [`plain`, `mixed`, `radix-mixed-em`]) {
+      for (const id of [
+        `plain`,
+        `mixed`,
+        `em-code`,
+        `strong-code`,
+        `radix-mixed-em`,
+      ]) {
         const a = r.lines[id]
         if (a?.length !== 2 || Math.abs(a[1] - a[0] - m[i].line) > 0.12)
           return violation(
