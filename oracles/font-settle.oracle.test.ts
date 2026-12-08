@@ -30,7 +30,14 @@ const manifest = JSON.parse(
 }
 const faceFile = (id: string) =>
   `${dist}/${manifest.fonts.find((f) => f.id === id)!.faces[0].file}`
-const engines = [`chromium`, `firefox`, `webkit`] as const
+// WebKit runs on macOS only: Safari has no Linux build, and Playwright's
+// Linux WebKit needs system libraries (GTK 4) that some Linux hosts lack, so
+// its result would depend on which host a shard lands on.
+const engines = (
+  process.platform === `linux`
+    ? ([`chromium`, `firefox`] as const)
+    : ([`chromium`, `firefox`, `webkit`] as const)
+) as readonly (`chromium` | `firefox` | `webkit`)[]
 const families = [`space-mono`, `inter`] as const
 type History = {
   engine: (typeof engines)[number]
@@ -73,7 +80,7 @@ oracleProperty({
   law: {
     statement: `A face first used after the font wait is measured loaded once the page settles, in every engine.`,
     authority: `Fidelity audit, 2026-12-08 (instrument): measure only after every face the page uses has loaded.`,
-    limits: `One network-served face per family (Space Mono, Inter) applied by a style change after document.fonts.ready; width of one run at 16px; Chromium, Firefox, WebKit.`,
+    limits: `One network-served face per family (Space Mono, Inter) applied by a style change after document.fonts.ready; width of one run at 16px; Chromium, Firefox, and WebKit except on Linux.`,
   },
   histories: { enumerated: cases, states: [...engines] },
   reached: (h) => [h.engine],

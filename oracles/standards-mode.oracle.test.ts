@@ -202,7 +202,14 @@ const synthetic = [
   },
 ] as const
 
-const engines = [`chromium`, `firefox`, `webkit`] as const
+// WebKit runs on macOS only: Safari has no Linux build, and Playwright's
+// Linux WebKit needs system libraries (GTK 4) that some Linux hosts lack, so
+// its result would depend on which host a shard lands on.
+const engines = (
+  process.platform === `linux`
+    ? ([`chromium`, `firefox`] as const)
+    : ([`chromium`, `firefox`, `webkit`] as const)
+) as readonly (`chromium` | `firefox` | `webkit`)[]
 type History =
   | { kind: `file`; file: string }
   | { kind: `synthetic`; name: (typeof synthetic)[number][`name`] }
@@ -224,7 +231,7 @@ oracleProperty({
   law: {
     statement: `Every oracle fixture document renders in standards mode and declares its language.`,
     authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: oracle fixture pages render in standards mode (<!doctype html>). Fidelity audit, 2026-12-08: fixture pages declare lang, as real apps do.`,
-    limits: `Static: setContent arguments, text/html route bodies and srcdoc assignments in oracles/**; a site passes only as a literal starting with the doctype and an html element with a lang, or a standardsDocument call. Pages served from files (demo, prototype) and pages that only build DOM in a blank page are checked by inventory, not here. Browser: the helper's output (compatMode and documentElement.lang) in Chromium, Firefox and WebKit.`,
+    limits: `Static: setContent arguments, text/html route bodies and srcdoc assignments in oracles/**; a site passes only as a literal starting with the doctype and an html element with a lang, or a standardsDocument call. Pages served from files (demo, prototype) and pages that only build DOM in a blank page are checked by inventory, not here. Browser: the helper's output (compatMode and documentElement.lang) in Chromium, Firefox, and WebKit except on Linux.`,
   },
   histories: {
     enumerated: cases,
