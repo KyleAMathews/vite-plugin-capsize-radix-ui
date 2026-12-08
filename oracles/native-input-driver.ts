@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url"
 import { launchReceivingBrowser } from "./browser-launch"
-import { matchInk, type InkPixel } from "./ink-transport"
+import { compareLanes } from "./raster-alignment"
 import type { NativeInputFamily } from "../src/typography/native-input-family"
 import {
   createBrowserHistory,
@@ -200,124 +200,17 @@ function paint(
   ink: InputGeometry[`paintRect`],
   lines: InputGeometry[`metricLines`] = null
 ) {
-  const p = PNG.sync.read(buffer),
-    dpr = Number(process.env.ORACLE_DPR || 1)
   // Rows judged: all, or (unmodified fonts) only those inside the font's
   // ascent and descent lines, where the browser's input editor cannot clip.
-  // Reference ink outside them is counted, not judged.
-  const first = lines ? Math.max(0, Math.ceil(lines.ascent * dpr)) : 0
-  const last = lines
-    ? Math.min(Math.round(rowHeight * dpr), Math.floor(lines.descent * dpr))
-    : Math.round(rowHeight * dpr)
-  const at = (lane: number, x: number, y: number) =>
-    ((Math.round(rowTop * dpr) + y) * p.width +
-      Math.round((12 + lane * 300) * dpr) +
-      x) *
-    4
-  const dark = (i: number) =>
-    p.data[i] < 90 && p.data[i + 1] < 90 && p.data[i + 2] < 90
-  // Ink points are pixels with every channel below 90. Where antialiasing
-  // never gets that dark in the reference lane (thin small text on Linux
-  // FreeType grayscale, light placeholders), the same relative cutoff, 65% of
-  // the reference lane's darkest coverage, applies to both lanes instead.
-  let referenceDark = false,
-    referenceMax = 0
-  for (let y = first; y < last; y++)
-    for (let x = 0; x < 280 * dpr; x++) {
-      const i = at(1, x, y)
-      referenceDark ||= dark(i)
-      referenceMax = Math.max(
-        referenceMax,
-        765 - p.data[i] - p.data[i + 1] - p.data[i + 2]
-      )
-    }
-  const isInk = referenceDark
-    ? dark
-    : (i: number) =>
-        referenceMax > 0 &&
-        765 - p.data[i] - p.data[i + 1] - p.data[i + 2] >= 0.65 * referenceMax
-  const scans = [0, 1].map((lane) => {
-    const points = new Set<string>()
-    let top = p.height,
-      bottom = -1
-    for (let y = first; y < last; y++)
-      for (let x = 0; x < 280 * dpr; x++) {
-        const i = at(lane, x, y)
-        if (isInk(i)) {
-          points.add(`${x},${y}`)
-          top = Math.min(top, y)
-          bottom = Math.max(bottom, y)
-        }
-      }
-    return { points, top, bottom }
+  // The comparison aligns the lanes by up to one device pixel (see
+  // raster-alignment.ts).
+  return compareLanes(PNG.sync.read(buffer), {
+    rowTop,
+    rowHeight,
+    ink,
+    lines,
+    dpr: Number(process.env.ORACLE_DPR || 1),
   })
-  const unmatched = (a: Set<string>, b: Set<string>) =>
-    [...a].filter((s) => {
-      const [x, y] = s.split(`,`).map(Number)
-      for (let dx = -1; dx <= 1; dx++)
-        for (let dy = -1; dy <= 1; dy++)
-          if (b.has(`${x + dx},${y + dy}`)) return false
-      return true
-    }).length
-  const [a, b] = scans
-  let actualMass = 0,
-    referenceMass = 0
-  const actualInk: InkPixel[] = [],
-    referenceInk: InkPixel[] = []
-  // The original source's measured ink bounds plus two device pixels include
-  // antialias coverage. Both lanes use this same rectangle; thresholded dark
-  // points remain spatial diagnostics and never choose the mass region.
-  if (!ink || !Object.values(ink).every(Number.isFinite)) {
-    actualMass = NaN
-    referenceMass = NaN
-  } else {
-    const left = Math.max(0, Math.floor(ink.left * dpr) - 2),
-      right = Math.min(280 * dpr, Math.ceil(ink.right * dpr) + 2)
-    const top = Math.max(first, Math.floor(ink.top * dpr) - 2),
-      bottom = Math.min(last, Math.ceil(ink.bottom * dpr) + 2)
-    for (let y = top; y < bottom; y++)
-      for (let x = left; x < right; x++)
-        for (const lane of [0, 1]) {
-          const X = Math.round((12 + lane * 300) * dpr) + x
-          const i = ((Math.round(rowTop * dpr) + y) * p.width + X) * 4
-          const alpha = 765 - p.data[i] - p.data[i + 1] - p.data[i + 2]
-          if (lane === 0) {
-            actualMass += alpha / 765
-            if (alpha > 0) actualInk.push({ x, y, alpha })
-          } else {
-            referenceMass += alpha / 765
-            if (alpha > 0) referenceInk.push({ x, y, alpha })
-          }
-        }
-  }
-  const matchedMass = matchInk(actualInk, referenceInk) / 765
-  // Reference ink rows outside the judged band, above and below it.
-  const outside = { above: 0, below: 0 }
-  if (lines)
-    for (let y = 0; y < Math.round(rowHeight * dpr); y++) {
-      if (y >= first && y < last) continue
-      for (let x = 0; x < 280 * dpr; x++)
-        if (isInk(at(1, x, y))) {
-          outside[y < first ? `above` : `below`]++
-          break
-        }
-    }
-  return {
-    outsideAbove: outside.above,
-    outsideBelow: outside.below,
-    actualMass,
-    referenceMass,
-    missingMass: Math.max(0, referenceMass - matchedMass),
-    extraMass: Math.max(0, actualMass - matchedMass),
-    actualCount: a.points.size,
-    referenceCount: b.points.size,
-    actualTop: a.top / dpr,
-    actualBottom: a.bottom / dpr,
-    referenceTop: b.top / dpr,
-    referenceBottom: b.bottom / dpr,
-    missing: unmatched(b.points, a.points),
-    extra: unmatched(a.points, b.points),
-  }
 }
 async function snapshots(p: Page, h: InputPlan, metricBand = false) {
   await p.evaluate((h) => window.nativeInputFixture.reference(h), h)

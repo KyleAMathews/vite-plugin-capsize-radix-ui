@@ -42,9 +42,7 @@
  * or cross-OS coverage. Auxiliary unprotected late-load paths are not evidence
  * for protected-face lifecycle; only settled A/B/A checkpoints are judged.
  */
-import {
-  lowercase as appearanceLowercase,
-} from "./apparent-size-model"
+import { lowercase as appearanceLowercase } from "./apparent-size-model"
 import fc from "fast-check"
 import { afterAll } from "vitest"
 import {
@@ -66,6 +64,7 @@ import {
 } from "./native-input-driver"
 import { historySignal } from "./browser-test-scope"
 import { controlPhysical } from "./control-size-model"
+import { withinDeviceRows } from "./raster-alignment"
 const faces = codeAnchors
   .filter((a) => a.style === `normal` && a.synthesis === `none`)
   .map((a) => `${a.family}|${a.weight}`)
@@ -246,7 +245,7 @@ for (const law of [`geometry`, `paint`, `editing`] as const)
         editing: `For every loaded supported prepared input, real native text entry, selection, deletion, focus and horizontal scrolling remain functional.`,
       }[law],
       authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: approved protected-input geometry, measured paint and native behavior laws.`,
-      limits: `All available normal static demo faces and finite sizes/profiles, constrained Radix/MUI text fields. Automatic binding is selected by ORACLE_INPUT_BINDING=automatic; finite selected receiving does not certify all adapters, caret paint, protected fallback lifecycle, real italic/CFF/variable or cross-OS certification.`,
+      limits: `All available normal static demo faces and finite sizes/profiles, constrained Radix/MUI text fields. Automatic binding is selected by ORACLE_INPUT_BINDING=automatic; finite selected receiving does not certify all adapters, caret paint, protected fallback lifecycle, real italic/CFF/variable or cross-OS certification. Paint lanes are aligned by up to one device row before mass is compared, and ink tops and bottoms must be within one device row unaligned (decision by Kyle Mathews, 2026-12-08).`,
     },
     histories,
     model: (h: H) => {
@@ -477,8 +476,8 @@ for (const law of [`geometry`, `paint`, `editing`] as const)
                 !k.actualCount ||
                 k.referenceMass <= 0 ||
                 k.actualMass <= 0 ||
-                Math.abs(k.actualTop - k.referenceTop) > 1 / dpr ||
-                Math.abs(k.actualBottom - k.referenceBottom) > 1 / dpr ||
+                !withinDeviceRows(k.actualTop, k.referenceTop, dpr) ||
+                !withinDeviceRows(k.actualBottom, k.referenceBottom, dpr) ||
                 k.missingMass > k.referenceMass * 0.02 ||
                 k.extraMass > k.actualMass * 0.02 ||
                 k.actualMass < k.referenceMass * 0.97

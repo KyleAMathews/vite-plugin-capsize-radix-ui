@@ -68,6 +68,7 @@ import { fontIds } from "./font-fixtures"
 import { codeAnchors } from "./code-font-inputs"
 import { controlPhysical } from "./control-size-model"
 import type { InputPlan } from "./native-input-fixture"
+import { paintComplete } from "./raster-alignment"
 afterAll(closeNativeInputs)
 const arbitrary = fc.record({
   font: fc.constantFrom(...fontIds),
@@ -220,7 +221,7 @@ for (const law of [`placement`, `paint`, `native behavior`] as const)
             ? `For every tested supported text sample and placeholder, the input retains the unclipped reference ink within device-pixel raster rounding; for an unmodified hosted font, ink beyond the font's ascent and descent lines is the browser editor's clip and is not owed (prepared, self-hosted fonts owe all of it).`
             : `For every native input size and explicit font size, native frame relationships, horizontal insets and text editing survive normalization.`,
       authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: raw CSS sizes are physical and arbitrary component overrides owe no normalized reference geometry. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-22: consistent visible control geometry across fonts/browsers, protection, native sizes, explicit overrides and editing.`,
-      limits: `Horizontal native text inputs; 39 loaded demo families, three host sizes, 12..22px base (+.5px on update), numeric .8..1.9 leading, three profiles. DPR 1 by default; ORACLE_DPR selects another, and the Windows DPR lane covers 1.25 and 1.5. Engine by ORACLE_BROWSER. No all-glyph/fallback, mobile/IME/autofill or caret-paint guarantee. Exact-face lowercase/provenance covers loaded role phases; responsive/late raw-CSS branches compare automatic versus fresh synchronization (responsive also checks physical size/family).`,
+      limits: `Horizontal native text inputs; 39 loaded demo families, three host sizes, 12..22px base (+.5px on update), numeric .8..1.9 leading, three profiles. DPR 1 by default; ORACLE_DPR selects another, and the Windows DPR lane covers 1.25 and 1.5. Paint lanes are aligned by up to one device row before counts and mass are compared (columns by the ink matcher's one-pixel neighbourhood), and ink tops and bottoms must be within one device row unaligned (decision by Kyle Mathews, 2026-12-08). Engine by ORACLE_BROWSER. No all-glyph/fallback, mobile/IME/autofill or caret-paint guarantee. Exact-face lowercase/provenance covers loaded role phases; responsive/late raw-CSS branches compare automatic versus fresh synchronization (responsive also checks physical size/family).`,
     },
     histories,
     model,
@@ -306,16 +307,7 @@ for (const law of [`placement`, `paint`, `native behavior`] as const)
             if (law === `paint`) {
               const k = a.paint,
                 dpr = Number(process.env.ORACLE_DPR || 1)
-              if (
-                !k ||
-                k.referenceCount === 0 ||
-                k.actualCount === 0 ||
-                Math.abs(k.actualTop - k.referenceTop) > 1 / dpr ||
-                Math.abs(k.actualBottom - k.referenceBottom) > 1 / dpr ||
-                k.missing > k.referenceCount * 0.02 ||
-                k.extra > k.actualCount * 0.02 ||
-                k.actualCount < k.referenceCount * 0.97
-              )
+              if (!paintComplete(k, dpr))
                 return fail(
                   `${m.key} incomplete reference paint ${JSON.stringify(k)}`
                 )

@@ -60,9 +60,29 @@ export function readRasterPanels(image: string, dpr = renderingDpr()) {
       while (!a[end]) end--
       return (end - start + 1) / dpr
     }
-    return { width: extent(columns), height: extent(panelRows), pixels }
+    // Ink lines: runs of inked rows separated by at least one blank row.
+    let lines = 0
+    for (let y = 0; y < panelRows.length; y++)
+      if (panelRows[y] && (y === 0 || !panelRows[y - 1])) lines++
+    return { width: extent(columns), height: extent(panelRows), pixels, lines }
   })
 }
+
+/**
+ * The allowed difference, in CSS px, between two panels' ink heights: the
+ * platform's painted-height tolerance, plus one device row when the panels
+ * hold more than one line. Each line's baseline snaps to the device grid on
+ * its own, so aligning each line separately (decision by Kyle Mathews,
+ * 2026-12-08: raster comparisons align by up to one device pixel row or
+ * column) moves the last line against the first by at most one device row.
+ * A rigid shift of the whole panel doesn't change its height, so one line
+ * gets nothing extra.
+ */
+export const panelHeightTolerance = (
+  tolerance: number,
+  lines: number,
+  dpr = renderingDpr()
+): number => tolerance + (lines > 1 ? 1 / dpr : 0)
 /** A bound calibration changes captured hot paint while retaining layout.
  * It either blanks the hot panel or adds a 12px shadow to its actual pixels. */
 export function corruptRaster(
