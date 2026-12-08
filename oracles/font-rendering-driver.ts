@@ -1,4 +1,5 @@
 import { launchReceivingBrowser } from "./browser-launch"
+import { renderingDpr } from "./font-rendering-raster"
 import { scale as appearanceScale } from "./apparent-size-model"
 
 import { createTextStyle } from "../src/typography/text-style"
@@ -23,7 +24,7 @@ const sessions = createBrowserHistory(
     return owner.own(
       await browser.newPage({
         viewport: { width: 1400, height: 480 },
-        deviceScaleFactor: 2,
+        deviceScaleFactor: renderingDpr(),
       })
     )
   },

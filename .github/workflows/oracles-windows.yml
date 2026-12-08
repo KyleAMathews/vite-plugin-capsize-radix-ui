@@ -23,6 +23,9 @@ on:
       shards:
         description: Jobs per browser, balanced by duration
         default: "6"
+      dpr:
+        description: Also run the DPR-sensitive oracles at 1.25x and 1.5x (true or false)
+        default: "true"
   push:
     branches: [css-lowering-optimizer]
 
@@ -163,3 +166,66 @@ jobs:
           path: ${{ runner.temp }}/measured.json
           if-no-files-found: ignore
           retention-days: 30
+
+  # Fractional device pixel ratios, common on Windows laptops: the
+  # DPR-sensitive oracles at 1.25x and 1.5x in Chrome. A full tagged run (no
+  # files= option) or a dispatch with dpr=true runs them; Edge is the same
+  # engine and is left out to keep the cost down.
+  oracles-dpr:
+    needs: plan
+    if: >-
+      needs.plan.outputs.run == 'true' && (
+        (github.event_name == 'workflow_dispatch' && inputs.dpr != 'false') ||
+        (github.event_name == 'push' && !contains(github.event.head_commit.message, 'files='))
+      )
+    name: oracles chrome dpr ${{ matrix.dpr }}
+    runs-on: windows-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        dpr: ["1.25", "1.5"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.1.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile --dangerously-allow-all-builds
+
+      - name: Build the package and fixtures
+        run: |
+          pnpm build
+          pnpm prototype:prepare
+          node demo/build.cjs
+
+      - name: Run the DPR-sensitive oracles
+        shell: bash
+        env:
+          ORACLE_DPR: ${{ matrix.dpr }}
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
+        run: |
+          export ORACLE_BROWSER=chromium CHROME_PATH="C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+          node scripts/run-oracles.mjs --no-record --shards 2 --shard-timeout 16200 \
+            oracles/native-input.oracle.test.ts oracles/font-rendering.oracle.test.ts | tee run.log
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oracles-windows-chrome-dpr-${{ matrix.dpr }}
+          path: |
+            run.log
+            ${{ runner.temp }}/oracle-shard-*
+          if-no-files-found: warn
+          retention-days: 14

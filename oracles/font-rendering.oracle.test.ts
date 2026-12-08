@@ -41,7 +41,8 @@
  *
  * Scope: static exact demo resources, synthetic faces excluded; 12..22px base,
  * .25..8px rise, .8..2 leading, 20 lowercase x glyphs on two lines, 0.35px advance/
- * 0.05px line rounding and 1px raster-bound tolerance at DPR2. This is the direct
+ * 0.05px line rounding and 1px raster-bound tolerance at DPR 2 (ORACLE_DPR selects
+ * another; the Windows DPR lane covers 1.25 and 1.5). This is the direct
  * text-style boundary, not native components, arbitrary scripts, fallback loading,
  * clipping protection, perceptual-size calibration, or universal pixel equality.
  */
@@ -138,7 +139,7 @@ for (const law of [`visible lowercase`, `authored line height`] as const)
           ? `For every exact measured static face, each original-size rendering matches the Inter-reference blended appearance target in advance and raster dimensions regardless of prior sizes or node replacement.`
           : `For every loaded rendering checkpoint, computed line height and actual two-line separation equal authored reference size times leading regardless of glyph normalization.`,
       authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-22/23: consistent lowercase sizing, authored line height and ordinary font-size normalization.`,
-      limits: `Direct createTextStyle boundary; exact static demo sources, five bounded size orders, two lines of 20 lowercase x glyphs; 0.35px advance, 0.05px line and 1px raster-bound tolerance at DPR2 (raster height 2px on Linux, decision by Kyle Mathews, 2026-12-07). Native component receiving, fallback, arbitrary scripts, clipping and perceptual calibration are separate.`,
+      limits: `Direct createTextStyle boundary; exact static demo sources, five bounded size orders, two lines of 20 lowercase x glyphs; 0.35px advance, 0.05px line and 1px raster-bound tolerance (raster height 2px on Linux, decision by Kyle Mathews, 2026-12-07). DPR 2 by default; ORACLE_DPR selects another, and the Windows DPR lane covers 1.25 and 1.5. Native component receiving, fallback, arbitrary scripts, clipping and perceptual calibration are separate.`,
     },
     histories,
     // The expectation uses source shaping and authored reference dimensions.

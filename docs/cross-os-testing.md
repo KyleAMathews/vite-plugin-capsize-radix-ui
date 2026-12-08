@@ -400,6 +400,15 @@ shards is roughly 27 minutes of tests, plus about 1.5 minutes of listing and the
 checkout, install and build. These numbers are estimates until a Windows run
 measures them.
 
+### Fractional device pixel ratios
+
+Windows laptops often run at 1.25x or 1.5x. Two more Chrome jobs (`oracles-dpr`)
+run the DPR-sensitive oracles, `native-input` (paint, placement and native
+behaviour) and `font-rendering`, with `ORACLE_DPR=1.25` and `1.5`: about 4,500
+plus 550 s of work each, roughly 45 minutes at two shards. They run on a full
+tagged run (no `files=` option) and on a dispatch unless `dpr` is `false`. The
+other lanes keep each oracle's default ratio (1x; 2x for font-rendering).
+
 ### Durations
 
 `oracles/windows-durations.json` holds per-file and per-property seconds for

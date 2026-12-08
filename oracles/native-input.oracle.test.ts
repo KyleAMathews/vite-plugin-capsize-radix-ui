@@ -53,9 +53,7 @@
  * quote insets use 1.5 body sizes, tables 1 inline and .75 vertically.
  * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23.
  */
-import {
-  lowercase as appearanceLowercase,
-} from "./apparent-size-model"
+import { lowercase as appearanceLowercase } from "./apparent-size-model"
 import fc from "fast-check"
 import { afterAll } from "vitest"
 import {
@@ -222,7 +220,7 @@ for (const law of [`placement`, `paint`, `native behavior`] as const)
             ? `For every tested supported text sample and placeholder, the input retains the unclipped reference ink within device-pixel raster rounding; for an unmodified hosted font, ink beyond the font's ascent and descent lines is the browser editor's clip and is not owed (prepared, self-hosted fonts owe all of it).`
             : `For every native input size and explicit font size, native frame relationships, horizontal insets and text editing survive normalization.`,
       authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: raw CSS sizes are physical and arbitrary component overrides owe no normalized reference geometry. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-22: consistent visible control geometry across fonts/browsers, protection, native sizes, explicit overrides and editing.`,
-      limits: `Horizontal native text inputs; 39 loaded demo families, three host sizes, 12..22px base (+.5px on update), numeric .8..1.9 leading, three profiles. DPR selected by ORACLE_DPR, engine by ORACLE_BROWSER. No all-glyph/fallback, mobile/IME/autofill or caret-paint guarantee. Exact-face lowercase/provenance covers loaded role phases; responsive/late raw-CSS branches compare automatic versus fresh synchronization (responsive also checks physical size/family).`,
+      limits: `Horizontal native text inputs; 39 loaded demo families, three host sizes, 12..22px base (+.5px on update), numeric .8..1.9 leading, three profiles. DPR 1 by default; ORACLE_DPR selects another, and the Windows DPR lane covers 1.25 and 1.5. Engine by ORACLE_BROWSER. No all-glyph/fallback, mobile/IME/autofill or caret-paint guarantee. Exact-face lowercase/provenance covers loaded role phases; responsive/late raw-CSS branches compare automatic versus fresh synchronization (responsive also checks physical size/family).`,
     },
     histories,
     model,
