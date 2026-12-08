@@ -42,6 +42,7 @@ import {
 import { codeAnchors, codeFontSources } from "./code-font-inputs"
 import type { LineBoxSample } from "./input-line-box-fixture"
 import { face, faceFromBytes, normalInEveryEngine } from "./line-box-models"
+import { settle } from "./settle"
 import crypto from "node:crypto"
 import { prepareNativeInputFamily } from "../src/typography/native-input-family-build"
 
@@ -187,7 +188,7 @@ async function measure(h: History): Promise<Measured> {
   )
   if (!face) throw Error(`no 400 normal face for ${h.family}`)
   await page.setContent(
-    `<!doctype html><body style="margin:0;background:white"><div id="root"></div></body>`
+    `<!doctype html><html lang="en"><body style="margin:0;background:white"><div id="root"></div></body></html>`
   )
   await page.addStyleTag({ content: styles! })
   await page.addStyleTag({
@@ -240,6 +241,7 @@ async function measure(h: History): Promise<Measured> {
     await document.fonts.ready
     await window.inputLineBox.settle()
   })
+  await settle(page)
   const samples = await page.evaluate(() => window.inputLineBox.measure())
   const status = (await page.evaluate(() =>
     window.inputLineBox.status()
