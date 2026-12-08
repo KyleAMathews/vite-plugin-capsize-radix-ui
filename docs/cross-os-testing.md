@@ -120,6 +120,14 @@ lane without it measures Firefox 153 and fails every native-trim reference.
 `partial-font-refresh` and `prepared-input-refresh` need Chromium platform-font
 evidence and are left out of Firefox and WebKit lanes.
 
+Firefox keeps font sizes as float32 and stores each computed size as a whole
+number of app units (1/60px, `Au::from_f32_px`). A size that is a product of a
+stored size (a nested `75%`, `calc(size × scale)`) is multiplied in float32,
+so at an exact app-unit midpoint it can round either way: 1466/60 × 0.75 is
+1099.5 app units, and Firefox stores 1099. The models use `computedProduct()`
+in `oracles/font-size-grid-model.ts` for these; a double-precision model was
+one app unit high on every Linux native-inheritance failure.
+
 Further Linux Chrome receiving findings (December 1, stock Chrome 156 on
 Ubuntu x86 against macOS Chrome 158):
 
@@ -174,6 +182,55 @@ Do not substitute a system font silently for a missing supplied asset. Keep
 exact-face geometry separate from original-size hinting/raster observations.
 Default Inter `normal` geometry is compiled deterministically during SSR. An explicitly supplied measured Inter reference is a separate input. Numeric line-height remains the authored reference size times leading. An unsupported capability is visible
 unverified evidence, not a passing typography route.
+
+## Fixture fidelity (December 7–8)
+
+A fixture page must be what a real page is, or a law measures a layout users
+never see. Decisions by Kyle Mathews (GitHub KyleAMathews), 2026-12-07/08:
+
+- **Standards mode.** Every fixture document starts with `<!doctype html>`.
+  Without one the page renders in quirks mode, where inline boxes without text
+  don't count towards the line height. A "Chromium nested-list trim bug" and
+  WebKit's "bullet on its own line" were quirks-only. `standardsDocument()` in
+  `oracles/standards-document.ts` writes the doctype; the
+  `standards-mode-fixtures` oracle fails on any `setContent`, text/html route
+  body or `srcdoc` without one.
+- **Language.** Fixture documents declare `<html lang="en">`: without `lang`,
+  WebKit's `monospace` and other generic families follow the browser locale.
+  The same oracle checks `documentElement.lang`.
+- **Font settling.** `document.fonts.ready` only covers faces already
+  requested. A family first used after it resolves is measured in its
+  fallback (111.7px instead of 146.9px, all three engines). `settle()` in
+  `oracles/settle.ts` waits until no face is loading, then two frames; the
+  `font-settle` oracle's calibrations show the hazard.
+- **Pinned browsers.** With no `FIREFOX_PATH`, receiving oracles launch the
+  pinned Firefox 159 on a Mac, not the older Firefox bundled with Playwright.
+  Local Chromium is Playwright's headless shell; on macOS its layout matches
+  stock Chrome 158 exactly (36 of 36 widths, line heights and baselines), so it
+  stays the local default. Linux lanes use stock Chrome, since the headless
+  shell rounds advances there.
+- **Installed fonts.** A test family can also be installed on the machine
+  (PT Sans ships with macOS). That's a normal visitor setup, so it's modelled,
+  not excluded: WebKit fills a style the page doesn't supply (PT Sans Italic)
+  from the installed font, while Chromium and Firefox synthesize from the loaded
+  face. Visitors needn't download extra fonts, and designers expect their
+  installed fonts to be used.
+- **WebKit on Linux.** Safari has no Linux build, and Playwright's Linux WebKit
+  needs GTK 4, which some Ubuntu 20.04 Arclets lack. Oracles that check all
+  three engines run WebKit on macOS only.
+- **Linux paint tolerance.** Linux hinting snaps each font's x-height and each
+  line's baseline to whole device pixels independently. The 2px painted-height
+  tolerance (2026-12-01) applies to every engine on Linux: code painted
+  lowercase and font-rendering raster heights. Widths and other platforms keep
+  1px.
+
+Checked and clean on macOS (fidelity audit, 2026-12-08): screenshot colors are
+exact sRGB in all three engines at DPR 1 and 2; no build applies a minimum font
+size; default fonts match between the headless shell and Chrome.
+
+Open: native-inheritance's pages overflow their viewport, so classic scrollbars
+on Linux and Windows could change its layout. Its widths are fixed in px, but
+that hasn't been measured.
 
 ## Comparisons
 
