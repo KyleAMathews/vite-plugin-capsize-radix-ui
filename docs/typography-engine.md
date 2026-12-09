@@ -262,11 +262,6 @@ KyleAMathews), 2026-12-07. An input whose font the author changes in raw CSS
 to a face the library doesn't know is the author's: it owes no normalized
 geometry (2026-11-23).
 
-Bold and italic keep the font designer's sizing: `strong`, `em`, Radix and MUI
-weight props and shadcn's `font-medium` render at the surrounding role's size.
-Only each role's base face (body, heading, code, and controls such as buttons)
-is normalized (decision by Kyle Mathews, 2026-12-08).
-
 Profiles are conservative exterior envelopes expressed in reference-cap units,
 plus a CSS-pixel bleed. They are not classifications that change font scale.
 A compact profile can clip a tall accent or deep descender; a large profile
