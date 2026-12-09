@@ -62,10 +62,13 @@ export interface FallbackSource {
   advances: readonly number[]
   /**
    * A weight the family does not supply, which browsers synthesize from this
-   * face. macOS and Linux Chromium's synthetic bold adds 1/64 em to the
-   * x-height (scaled by size-adjust, measured 2026-12-02); Firefox and WebKit
-   * keep it (see syntheticXHeightKept). The unconditional faces are sized for
-   * Chromium, and an `@supports` block resizes them for the other two.
+   * face. In the `outline` reading (macOS Chromium), synthetic bold adds
+   * 1/64 em to the x-height (scaled by size-adjust, measured 2026-12-02);
+   * Firefox and WebKit keep it (see syntheticXHeightKept), and the `os2`
+   * reading (Linux Chromium) is the OS/2 sxHeight, which it leaves (Chrome
+   * 156 on Linux, 2026-12-09: 0.510 em at 400 and 700 for Instrument
+   * Serif). The unconditional faces are sized for Chromium, and an
+   * `@supports` block resizes them for Firefox and WebKit.
    */
   synthetic?: boolean
 }
@@ -116,7 +119,7 @@ const frequency = [...fallbackCharacters].map(
   (c) => [...prose].filter((p) => p === c).length
 )
 
-/** The web face's x-height in a reading; synthetic bold adds 1/64 em in macOS and Linux Chromium. */
+/** The web face's x-height in a reading; synthetic bold adds 1/64 em to the outline reading in Chromium. */
 const sourceXHeight = (source: FallbackSource, reading: `outline` | `os2`) =>
   reading === `outline`
     ? source.outlineXHeight + (source.synthetic ? source.unitsPerEm / 64 : 0)
