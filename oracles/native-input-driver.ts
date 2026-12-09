@@ -66,7 +66,10 @@ interface LegacyInputPhase extends InputPhase {
   stopped: string[]
 }
 export interface PreparedInputReceiver {
+  /** The prepared input sources the theme is configured with. */
   families?: readonly NativeInputFamily[]
+  /** Bind inputs through the theme's families; else the receiver sets the face. */
+  automatic?: boolean
   sources: readonly Extract<NativeInputSourceResult, { status: `ready` }>[]
   /** Exercise an authored font change at the middle checkpoint, then return. */
   nextFont?: string
@@ -433,7 +436,7 @@ export async function renderNativeInputs(
           },
           {
             current,
-            automatic: !!receiver?.families,
+            automatic: receiver?.automatic ?? !!receiver?.families,
             sources:
               receiver?.sources.map(
                 ({ family, resource, css, measurement, provenance }) => ({

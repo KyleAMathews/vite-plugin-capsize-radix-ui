@@ -64,11 +64,34 @@ import {
 } from "./utility-integration-driver"
 import { codeAnchors } from "./code-font-inputs"
 import { literalSize } from "./font-size-grid-model"
-import { faceFromAnchor, normalInEveryEngine } from "./line-box-models"
+import { faceFromAnchor, models, normalInEveryEngine } from "./line-box-models"
 import type { UtilityPlan } from "./utility-integration-plan"
 import type { UtilityArea } from "./utility-integration-fixture"
 
 // Tailwind theme.css4.3.3 default rem sizes, independently of adapter tokens.
+/**
+ * A raw CSS override's input line: the library writes no line box, so each
+ * engine's native rule applies. Firefox never lets an input's line box go
+ * below the face's normal and reports that (ReflowInput::CalcLineHeight; the
+ * input-line-height premise); Chromium and WebKit report the authored value.
+ */
+function rawInputLine(
+  physicalSize: number,
+  authored: number,
+  family: string,
+  weight: number
+) {
+  if ((process.env.ORACLE_BROWSER ?? `chromium`) !== `firefox`) return authored
+  const anchor = codeAnchors.find(
+    (a) => a.family === family && a.weight === weight && a.style === `normal`
+  )!
+  const firefox = models[`${process.platform}/firefox`]
+  return Math.max(
+    authored,
+    firefox(faceFromAnchor(anchor), physicalSize, null).height
+  )
+}
+
 /** The input line box model: max(theme, the face's normal in every engine). */
 function inputLineBox(
   size: number,
@@ -653,7 +676,12 @@ for (const host of [`semantic`, `shadcn`] as const)
                   // max(theme line height, the face's full ink height),
                   // consistent across engines). Raw overrides keep 1.2.
                   line: h.overrides
-                    ? e.inputSize * 1.2
+                    ? rawInputLine(
+                        e.inputSize,
+                        e.inputSize * 1.2,
+                        e.bodyFamily,
+                        h.bodyWeight
+                      )
                     : inputLineBox(
                         e.inputSize,
                         h.leading,

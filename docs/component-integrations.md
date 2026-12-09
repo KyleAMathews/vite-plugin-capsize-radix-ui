@@ -319,6 +319,25 @@ frame or shrinks text to force a fit. Final observer cleanup restores authored
 padding, including logical/shorthand declarations and priorities. A remaining
 overlapping observer retains ownership.
 
+### Native input line box
+
+A native single-line input's line box is the larger of the theme's line height
+for its step and the input face's normal line height in every engine, written
+as a literal length (Chrome, Firefox and WebKit then draw the same line box;
+Firefox and WebKit never let an input's line box go below normal). It needs
+the face's vertical metrics (`CodeFontAnchor.vertical`, which
+`measureFontSource` fills); without them, inputs keep the engine's own line
+box and `inputLineBoxStatus` reports `unverified`. Decision by Kyle Mathews
+(GitHub KyleAMathews), 2026-12-07.
+
+A prepared (self-hosted) input face changes the line box: its line gap makes
+its normal line height at least 2em. Give the prepared input sources to the
+theme (`inputSources`), so the line box is computed for the face the input
+renders. An input set by author CSS to a font the theme doesn't know is raw
+CSS and owes no normalized geometry (decision by Kyle Mathews, 2026-11-23):
+Chrome keeps the line box written for the theme's face, so that face's ink can
+clip, and Firefox raises it to the other font's normal.
+
 The adapter imports no React or component-library runtime. The demo/test
 registry snapshot retains its MIT notice and source provenance in
 `demo/shadcn/`. Opening/closing animation lifecycles, other registry components,

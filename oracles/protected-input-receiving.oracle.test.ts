@@ -65,6 +65,11 @@ import {
 import { historySignal } from "./browser-test-scope"
 import { controlPhysical } from "./control-size-model"
 import { withinDeviceRows } from "./raster-alignment"
+import {
+  faceFromBytes,
+  normalInEveryEngine,
+  type Face,
+} from "./line-box-models"
 const faces = codeAnchors
   .filter((a) => a.style === `normal` && a.synthesis === `none`)
   .map((a) => `${a.family}|${a.weight}`)
@@ -227,6 +232,8 @@ type Reading = {
     originalFamily: string
     originalResource: string
     weight: number
+    /** The prepared bytes' own vertical metrics, read here with fontkit. */
+    face: Face
   }[]
   error?: string
 }
@@ -305,33 +312,36 @@ for (const law of [`geometry`, `paint`, `editing`] as const)
           o.error = `unverified asset: ${unavailable.status === `unverified` ? unavailable.reason : ``}`
         } else {
           let sources = results as Ready[]
-          const inputFamilies = automatic
-            ? await Promise.all(
-                families.map(async (family) => {
-                  const anchors = codeAnchors.filter(
-                    (a) => a.family === family && a.synthesis === `none`
-                  )
-                  const assets = anchors.map((a) => ({
-                    family,
-                    weight: a.weight,
-                    style: a.style,
-                    resource: a.resource,
-                    instance: `static` as const,
-                    bytes: Buffer.from(
-                      raw.find(
-                        (f) =>
-                          f.family === family &&
-                          f.weight === a.weight &&
-                          f.style === a.style
-                      )!.base64,
-                      `base64`
-                    ),
-                  }))
-                  return prepareNativeInputFamily(assets, anchors)
-                })
+          // The theme is configured with its prepared input sources, as real
+          // use does (decision by Kyle Mathews, 2026-12-09: direct receiving
+          // configures the theme with its prepared input sources, as real
+          // use does). Direct receiving then sets the artifact's own face on
+          // each input; automatic binding uses the theme's family.
+          const inputFamilies = await Promise.all(
+            families.map(async (family) => {
+              const anchors = codeAnchors.filter(
+                (a) => a.family === family && a.synthesis === `none`
               )
-            : undefined
-          if (inputFamilies)
+              const assets = anchors.map((a) => ({
+                family,
+                weight: a.weight,
+                style: a.style,
+                resource: a.resource,
+                instance: `static` as const,
+                bytes: Buffer.from(
+                  raw.find(
+                    (f) =>
+                      f.family === family &&
+                      f.weight === a.weight &&
+                      f.style === a.style
+                  )!.base64,
+                  `base64`
+                ),
+              }))
+              return prepareNativeInputFamily(assets, anchors)
+            })
+          )
+          if (automatic)
             sources = sources.map((source) => {
               const group = inputFamilies.find(
                 (f) => f.sourceFamily === source.provenance.family
@@ -346,6 +356,7 @@ for (const law of [`geometry`, `paint`, `editing`] as const)
             originalFamily: s.provenance.family,
             originalResource: s.provenance.resource,
             weight: s.provenance.weight,
+            face: faceFromBytes(s.family, s.bytes),
           }))
           o.original = await renderNativeInputs(p, historySignal(), {
             sources: [],
@@ -354,6 +365,7 @@ for (const law of [`geometry`, `paint`, `editing`] as const)
           o.prepared = await renderNativeInputs(p, historySignal(), {
             sources,
             families: inputFamilies,
+            automatic,
             nextFont: p.next,
             keyboard: true,
           })
@@ -456,7 +468,18 @@ for (const law of [`geometry`, `paint`, `editing`] as const)
               a.paddingLeft !== b.paddingLeft ||
               a.paddingRight !== b.paddingRight ||
               a.indent !== b.indent ||
-              a.line !== b.line
+              // The prepared input's line box is the decided one for its own
+              // face (decision by Kyle Mathews, 2026-12-07: input line box is
+              // max(theme line height, the face's full ink height),
+              // consistent across engines), not the original face's.
+              !near(
+                parseFloat(a.line),
+                Math.max(
+                  e.reference * plan(_h).leading,
+                  normalInEveryEngine(artifact.face, a.size)
+                ),
+                0.02
+              )
             )
               return fail(`${e.key} authored reference geometry differs`)
           }

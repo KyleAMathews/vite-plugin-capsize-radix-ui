@@ -1296,14 +1296,13 @@ export class Typography {
             `${scope} :where(.rt-TextFieldRoot.rt-r-size-${step}) :where(input.rt-TextFieldInput:is(:not([type]),[type="text"]))`
           ] = {
             "line-height": box,
-            // The content box is the line box; padding centers it in the
-            // root's content (the larger of its height and the minimum height
-            // above) on whole pixels, so the input itself still fills the
-            // root and keeps its exterior, and the editor keeps the raster
-            // phase of the root's own edge. With content-box sizing, height
-            // is the line box, so Chromium keeps the authored line-height.
+            // The input stretches to fill the root, keeping its exterior; the
+            // whole-pixel padding below centers the line box in it on the
+            // root's raster phase, and any layout-unit rounding lands in the
+            // content box, not the frame. An auto height is never "fixed", so
+            // Chromium keeps the authored line-height.
             "box-sizing": `content-box`,
-            height: box,
+            height: `auto`,
             // A line box taller than the root (a prepared face's) overflows
             // it evenly instead, through negative margins.
             "padding-block-start": `max(0px, ${radixStart(box)})`,
