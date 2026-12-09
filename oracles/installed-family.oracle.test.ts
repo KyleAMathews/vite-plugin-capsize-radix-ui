@@ -37,8 +37,13 @@ const fontkit = createRequire(require.resolve(`@capsizecss/unpack`))(
 
 const text = `Hamburgefonstiv`
 const size = 32
-const engines = [`chromium`, `firefox`, `webkit`] as const
-type Engine = (typeof engines)[number]
+type Engine = `chromium` | `firefox` | `webkit`
+// WebKit runs on macOS only, as in the other all-engine oracles: Safari has no
+// Linux build, and some Linux hosts can't launch Playwright's Linux WebKit.
+const engines: readonly Engine[] =
+  process.platform === `linux`
+    ? [`chromium`, `firefox`]
+    : [`chromium`, `firefox`, `webkit`]
 type History = { family: string; id: string; weight: number; engine: Engine }
 
 // Every manifest family with a weight but no italic at that weight.
