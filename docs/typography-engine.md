@@ -247,6 +247,26 @@ prototype's contract. Explicit Radix size and weight requests participate in
 source-role matching. Responsive Radix size props, arbitrary per-component
 font/color overrides and other component libraries need further adapter work.
 
+A text input's line box is the larger of the theme's line height for its size
+step and the input font's `normal` line height in every engine. Browsers
+disagree about inputs with a tight line height: Firefox and WebKit never go
+below the font's `normal`, while Chrome falls back to `normal` only in some
+cases. One explicit value is the same everywhere and never clips accents or
+descenders. So at tight leadings an input sits slightly taller than body text.
+The library writes it as a literal `line-height` and `height` and centers it
+in the host's frame on whole pixels, so it holds without JavaScript. It needs
+the input face's vertical metrics (hhea, OS/2 typo with `USE_TYPO_METRICS`,
+win). Without them, or when a breakpoint's face is unknown, the input keeps the
+browser's own line box and reports unverified. Decision by Kyle Mathews (GitHub
+KyleAMathews), 2026-12-07. An input whose font the author changes in raw CSS
+to a face the library doesn't know is the author's: it owes no normalized
+geometry (2026-11-23).
+
+Bold and italic keep the font designer's sizing: `strong`, `em`, Radix and MUI
+weight props and shadcn's `font-medium` render at the surrounding role's size.
+Only each role's base face (body, heading, code, and controls such as buttons)
+is normalized (decision by Kyle Mathews, 2026-12-08).
+
 Profiles are conservative exterior envelopes expressed in reference-cap units,
 plus a CSS-pixel bleed. They are not classifications that change font scale.
 A compact profile can clip a tall accent or deep descender; a large profile
