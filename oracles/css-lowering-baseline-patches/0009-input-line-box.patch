@@ -491,7 +491,7 @@
        inputSources: this.inputSources,
 +      inputLineBox,
      })
-+  }
+   }
 +
 +  /**
 +   * Inputs get the line box only when every theme of the responsive chain
@@ -510,17 +510,15 @@
 +      })
 +    }
 +    return this.responsiveInputLineBoxMemo
-   }
++  }
 +  private responsiveInputLineBoxMemo: boolean | undefined
    /** Complete scalar themes in CSS cascade order, retaining source evidence. */
    get responsiveVariants() {
      let options = this.authoredOptions
-@@ -430,8 +460,110 @@
-         faces,
-       }
+@@ -432,6 +462,108 @@
      })
-+  }
-+
+   }
+ 
 +  /**
 +   * A native input's line box at an Inter-reference size, literal px: the
 +   * larger of the theme's line height there and the input face's normal line
@@ -595,8 +593,8 @@
 +    // Firefox stores the computed size on 1/60px, which can put 1em just
 +    // above it, and the px term must win at the step's own size everywhere.
 +    return `max(${box}px, ${box / (physical + 1 / 30)}em)`
-   }
- 
++  }
++
 +  /** The input line box at scale step `step` (1-based), literal px. */
 +  inputLineBox(step: number): number | undefined {
 +    const token = this.tokens[step - 1]
@@ -626,7 +624,7 @@
    get codeFamily(): string {
      return this.fontFamily(`code`)
    }
-@@ -1032,6 +1164,38 @@
+@@ -1032,6 +1164,37 @@
          position: `relative`,
          top: `var(--type-input-offset, 0px)`,
        }
@@ -646,14 +644,13 @@
 +            `${scope} :where(.rt-TextFieldRoot.rt-r-size-${step}) :where(input.rt-TextFieldInput:is(:not([type]),[type="text"]))`
 +          ] = {
 +            "line-height": box,
-+            // The content box is the line box; padding centers it in the
-+            // root's content (the larger of its height and the minimum height
-+            // above) on whole pixels, so the input itself still fills the
-+            // root and keeps its exterior, and the editor keeps the raster
-+            // phase of the root's own edge. With content-box sizing, height
-+            // is the line box, so Chromium keeps the authored line-height.
++            // The input stretches to fill the root, keeping its exterior; the
++            // whole-pixel padding below centers the line box in it on the
++            // root's raster phase, and any layout-unit rounding lands in the
++            // content box, not the frame. An auto height is never "fixed", so
++            // Chromium keeps the authored line-height.
 +            "box-sizing": `content-box`,
-+            height: box,
++            height: `auto`,
 +            // A line box taller than the root (a prepared face's) overflows
 +            // it evenly instead, through negative margins.
 +            "padding-block-start": `max(0px, ${radixStart(box)})`,
