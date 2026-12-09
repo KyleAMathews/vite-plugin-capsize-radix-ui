@@ -48,10 +48,7 @@
  * quote insets use 1.5 body sizes, tables 1 inline and .75 vertically.
  * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23.
  */
-import {
-  physical as appearancePhysical,
-  lowercase as appearanceLowercase,
-} from "./apparent-size-model"
+import { physical as appearancePhysical } from "./apparent-size-model"
 import fc from "fast-check"
 import { afterAll } from "vitest"
 import {
@@ -577,21 +574,27 @@ for (const host of [`semantic`, `shadcn`] as const)
             family: string,
             weight: number,
             sizing: `reference` | `physical` = `reference`,
-            lineEvidence = actual.line
+            lineEvidence = actual.line,
+            // Emphasis keeps the font designer's sizing: a bold run renders at
+            // the em of its role's upright base face (decision by Kyle Mathews,
+            // GitHub KyleAMathews, 2026-12-08: bold and italic emphasis keeps
+            // the font designer's sizing; emphasis inherits the surrounding
+            // size, and only each role's base face is normalized).
+            baseWeight = weight
           ) => {
-            const face = codeAnchors.find(
-              (a) =>
-                a.family === family &&
-                a.weight === weight &&
-                a.style === `normal`
-            )
+            const find = (w: number) =>
+              codeAnchors.find(
+                (a) =>
+                  a.family === family && a.weight === w && a.style === `normal`
+              )
+            const face = find(weight),
+              base = find(baseWeight)
+            const em =
+              sizing === `physical` || !face || !base
+                ? size
+                : appearancePhysical(size, base)
             return (
-              near(
-                actual.size,
-                sizing === `physical` || !face
-                  ? size
-                  : appearancePhysical(size, face)
-              ) &&
+              near(actual.size, em) &&
               near(lineEvidence, line) &&
               actual.family === family &&
               actual.weight === weight &&
@@ -608,9 +611,7 @@ for (const host of [`semantic`, `shadcn`] as const)
               (face
                 ? near(
                     actual.measurement.lowercase ?? NaN,
-                    sizing === `physical`
-                      ? (size * face.xHeight) / face.unitsPerEm
-                      : appearanceLowercase(size, face)
+                    (em * face.xHeight) / face.unitsPerEm
                   )
                 : actual.measurement.lowercase === null)
             )
@@ -731,7 +732,10 @@ for (const host of [`semantic`, `shadcn`] as const)
                       e.utilities[t.name],
                       e.utilities[t.name] * h.leading,
                       e.bodyFamily,
-                      700
+                      700,
+                      `reference`,
+                      undefined,
+                      h.bodyWeight
                     )
                 )
               )
