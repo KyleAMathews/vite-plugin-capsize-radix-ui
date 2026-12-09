@@ -39,7 +39,11 @@ function face(family: string, weight: number, style: `normal` | `italic`) {
 }
 // Area/phase choose authored reference values, unchanged. Each text role owns
 // one source request; direct powers independently predict its physical em.
-// Reference rhythm and baseline spacing never use that physical em.
+// Emphasis keeps the font designer's sizing: bold and italic render at the em
+// of the area's upright face (decision by Kyle Mathews, GitHub KyleAMathews,
+// 2026-12-08: bold and italic emphasis keeps the font designer's sizing;
+// emphasis inherits the surrounding size, and only each role's base face is
+// normalized). Reference rhythm and baseline spacing never use that em.
 export const model = () =>
   Array.from(
     { length: 6 },
@@ -49,10 +53,11 @@ export const model = () =>
           const s = scopeInputs(area, phase)
           const physicalByRole = Object.fromEntries(
             roles.map((role) => {
-              const reference = role === `heading` ? 2 * s.size : s.size,
-                weight = role === `bold` ? 700 : s.weight,
-                style = role === `italic` ? `italic` : `normal`
-              return [role, physical(reference, face(s.family, weight, style))]
+              const reference = role === `heading` ? 2 * s.size : s.size
+              return [
+                role,
+                physical(reference, face(s.family, s.weight, `normal`)),
+              ]
             })
           ) as Record<(typeof roles)[number], number>
           const sourcesByRole = Object.fromEntries(

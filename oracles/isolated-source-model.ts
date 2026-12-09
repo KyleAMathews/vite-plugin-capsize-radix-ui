@@ -102,12 +102,26 @@ export function isolatedSourceModel(h: IsolatedSourceHistory) {
           nominal = base * (sample.alias || heading ? 2 : 1)
         if (!face)
           throw Error(`Missing trusted isolated source ${family}/${weight}`)
+        // Bold dt/th are emphasis: they keep the font designer's sizing and
+        // render at the body base face's em (decision by Kyle Mathews, GitHub
+        // KyleAMathews, 2026-12-08).
+        const baseWeight =
+            sample.role === `bold-body` ? (changed ? 700 : 400) : weight,
+          baseFace = codeAnchors.find(
+            (f) =>
+              f.family === family &&
+              f.weight === baseWeight &&
+              f.style === `normal`
+          )!,
+          baseExact =
+            h.metadata === `all` ||
+            (h.metadata === `partial` && baseWeight === 400)
         return {
           id: sample.id,
           family,
           weight,
           style: `normal`,
-          expectedEm: exact ? physical(nominal, face) : null,
+          expectedEm: baseExact ? physical(nominal, baseFace) : null,
           line: exact
             ? nominal * (sample.alias ? 1.625 : heading ? 1.2 : 1.5)
             : null,

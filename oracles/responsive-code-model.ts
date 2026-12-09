@@ -102,12 +102,21 @@ export function model(h: History) {
             style
           )
           const code = face(h.code, weight, style)
+          // Emphasis keeps the font designer's sizing: the emphasized source
+          // renders at the em of the role's upright base face, and code matches
+          // its lowercase there (decision by Kyle Mathews, GitHub KyleAMathews,
+          // 2026-12-08).
+          const baseFace = face(
+            heading ? state.headingFamily : state.bodyFamily,
+            heading ? state.headingWeight : state.bodyWeight,
+            `normal`
+          )
           const nominal = state.base * (heading ? state.ratio : 1)
           const reductions = path.tags.filter(
             (tag) => tag === `sub` || tag === `sup`
           ).length
           const em =
-            ((((physical(nominal, source) * source.xHeight) /
+            ((((physical(nominal, baseFace) * source.xHeight) /
               source.unitsPerEm) *
               0.92 *
               code.unitsPerEm) /

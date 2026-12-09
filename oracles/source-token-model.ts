@@ -100,12 +100,24 @@ export function sourceTokenModel(h: SourceTokenHistory) {
             throw Error(
               `Missing trusted source input ${family}/${weight}/${style}`
             )
+          // Emphasis keeps the font designer's sizing: every request renders
+          // at the em of the role's upright base face (decision by Kyle
+          // Mathews, GitHub KyleAMathews, 2026-12-08).
+          const baseWeight = role === `heading` ? headingWeight : bodyWeight,
+            baseFace = codeAnchors.find(
+              (f) =>
+                f.family === family &&
+                f.weight === baseWeight &&
+                f.style === `normal`
+            )!
           return {
             id: role + `-` + request.name,
             family,
             weight,
             style,
-            expectedEm: supplied(h, face) ? physical(nominal, face) : null,
+            expectedEm: supplied(h, baseFace)
+              ? physical(nominal, baseFace)
+              : null,
             advance: face.advances.Agypqj,
             unitsPerEm: face.unitsPerEm,
             line: supplied(h, face) ? nominal * 1.625 : null,

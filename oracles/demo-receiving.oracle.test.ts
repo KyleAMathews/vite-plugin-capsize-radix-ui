@@ -28,10 +28,7 @@
  * Chromium/macOS, finite static faces/weights and native default Button only.
  * Full component props, native editor paint, portals and cross-OS remain open.
  */
-import {
-  lowercase as appearanceLowercase,
-  physical as appearancePhysical,
-} from "./apparent-size-model"
+import { physical as appearancePhysical } from "./apparent-size-model"
 import fc from "fast-check"
 import { codeAnchors } from "./code-font-inputs"
 import { afterAll } from "vitest"
@@ -148,12 +145,12 @@ for (const law of [
     ],
     law: {
       statement: {
-        "source roles": `For every explicit Text/Heading weight, selected-face reference size and authored leading survive font updates.`,
+        "source roles": `For every explicit Text/Heading weight, selected-face reference size, the role base face's em (an explicit weight keeps the font designer's sizing) and authored leading survive font updates.`,
         "inline code": `For every exactly measured explicit-weight Text/Heading source, upright and emphasized inline code retain92%of its actual lowercase height through client/SSR rendering and updates.`,
         "native button": `For every supported child shape, the native Button keeps one protective text layer, native frame and icon sibling placement.`,
         "palette handoff": `For every supplied palette, compiled source semantic utilities supply native colors and remain scoped to the preview.`,
       }[law],
-      authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21/22: integration role fidelity, native control geometry and real component semantics; inline code matches92%of its surrounding actual lowercase height.`,
+      authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21/22: integration role fidelity, native control geometry and real component semantics; inline code matches92%of its surrounding actual lowercase height. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic emphasis keeps the font designer's sizing; emphasis inherits the surrounding size, and only each role's base face is normalized.`,
       limits: `Chromium/macOS, finite static-face grammar, default Button; native input paint, arbitrary props and cross-OS unverified.`,
     },
     histories,
@@ -206,6 +203,21 @@ for (const law of [
                     )[r.weight!] &&
                   f.style === `normal`
               )
+              // An explicit weight is emphasis: it keeps the font designer's
+              // sizing at the em of the role's upright base face (body 400,
+              // heading 700). Decision by Kyle Mathews (GitHub KyleAMathews),
+              // 2026-12-08.
+              const baseFace = codeAnchors.find(
+                (f) =>
+                  f.family === (r.role === `heading` ? e.heading : e.body) &&
+                  f.weight === (r.role === `heading` ? 700 : 400) &&
+                  f.style === `normal`
+              )
+              const em = baseFace
+                ? appearancePhysical(e.size, baseFace)
+                : e.size
+              const lowercaseAtBase = (f: (typeof codeAnchors)[number]) =>
+                (em * f.xHeight) / f.unitsPerEm
               if (law === `inline code`) {
                 const weight = {
                   regular: 400,
@@ -232,15 +244,14 @@ for (const law of [
                   if (
                     source &&
                     codeFace &&
+                    baseFace &&
                     (!code ||
                       code.family !== `source-code-pro` ||
                       code.weight !== weight ||
                       code.style !== style ||
                       !near(
                         code.physical,
-                        (0.92 *
-                          appearanceLowercase(e.size, source) *
-                          codeFace.unitsPerEm) /
+                        (0.92 * lowercaseAtBase(source) * codeFace.unitsPerEm) /
                           codeFace.xHeight
                       ))
                   )
@@ -264,16 +275,12 @@ for (const law of [
                       medium: 500,
                     } as Record<string, number>
                   )[r.weight!] ||
-                !near(
-                  r.size,
-                  face ? appearancePhysical(e.size, face) : e.size
-                ) ||
+                !near(r.size, em) ||
                 !near(
                   r.line,
                   e.size * (r.role === `heading` ? 1.1 : h.leading)
                 ) ||
-                (r.lower !== null &&
-                  !near(r.lower, appearanceLowercase(e.size, face!)))
+                (r.lower !== null && !near(r.lower, lowercaseAtBase(face!)))
               )
                 return fail(`source role differs: ${JSON.stringify({ r, e })}`)
             }

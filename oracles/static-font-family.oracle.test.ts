@@ -486,8 +486,8 @@ oracleProperty({
   id: `static-font-family-engine-receiving`,
   owns: [`src/typography/static-font-family.ts`],
   law: {
-    statement: `Every ready family works with unchanged Typography exact weight/style receiving; supplied final residuals apply once, unprovided slots remain unverified, and original-code correction preserves source geometry and authored sizing.`,
-    authority,
+    statement: `Every ready family works with unchanged Typography exact weight/style receiving; the upright base slot's supplied final residual applies once and sets every slot's em, since emphasis keeps the font designer's sizing; unprovided slots remain unverified, and original-code correction preserves each slot's source geometry at that em and authored sizing.`,
+    authority: `${authority} Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic emphasis keeps the font designer's sizing; emphasis inherits the surrounding size, and only each role's base face is normalized.`,
     limits: `Real Node engine at19px/1.625 leading, four supplied slots or singleton; no browser paint/platform claim.`,
   },
   histories: {
@@ -521,6 +521,13 @@ oracleProperty({
           return fail(`engine borrowed an unsupplied slot`, `engine receiving`)
       }
     }
+    // Emphasis keeps the font designer's sizing: the upright 400 slot's
+    // correction sets the em of every slot (decision by Kyle Mathews, GitHub
+    // KyleAMathews, 2026-12-08). Without that slot no em is normalized.
+    const baseSlot = o.faces!.find(
+      (f) => f.asset.weight === 400 && f.asset.style === `normal`
+    )
+    const baseCorrection = baseSlot?.independent.correction
     for (const expected of m.faces) {
       const f = o.faces!.find(
         (f) => slot(f.asset) === slot(expected.requested)
@@ -536,7 +543,7 @@ oracleProperty({
       const ratio = Number(e.ratios[`--type-font-${name}-ratio`])
       if (
         !Number.isFinite(ratio) ||
-        Math.abs(ratio - f.independent.correction) > 1e-12
+        Math.abs(ratio - (baseCorrection ?? 1)) > 1e-12
       )
         return fail(
           `final residual was omitted or applied twice`,
@@ -552,8 +559,16 @@ oracleProperty({
         physicalFontSize: number
         xHeight: number
       }
+      if (baseCorrection === undefined) {
+        if (code?.status === `ready`)
+          return fail(
+            `code certified without the base slot's em`,
+            `engine receiving`
+          )
+        continue
+      }
       const x =
-        (19 * 0.92 * f.independent.correction * f.independent.xHeight) /
+        (19 * 0.92 * baseCorrection * f.independent.xHeight) /
         f.independent.unitsPerEm
       const physical =
         (x * expected.metrics!.unitsPerEm) / expected.metrics!.xHeight

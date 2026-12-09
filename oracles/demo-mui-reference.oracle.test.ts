@@ -36,10 +36,7 @@
  * verifies occupied line-box height and line height, not its platform-dependent
  * first-baseline origin, which never chooses the normalized reference target.
  */
-import {
-  physical as appearancePhysical,
-  lowercase as appearanceLowercase,
-} from "./apparent-size-model"
+import { physical as appearancePhysical } from "./apparent-size-model"
 import fc from "fast-check"
 import { afterAll } from "vitest"
 import {
@@ -99,6 +96,17 @@ function model(h: BridgePlan) {
         (f) =>
           f.family === family && f.weight === weight && f.style === `normal`
       )!
+      // An explicit weight is emphasis: it keeps the font designer's sizing and
+      // renders at the em of the role's upright base face (body 400, heading
+      // 700). Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08.
+      const baseWeight = role === `body` ? 400 : 700
+      const baseFace = codeAnchors.find(
+        (f) =>
+          f.family === family && f.weight === baseWeight && f.style === `normal`
+      )!
+      // A face's lowercase at the base face's em.
+      const lowercaseAtBase = (f: (typeof codeAnchors)[number]) =>
+        (appearancePhysical(reference, baseFace) * f.xHeight) / f.unitsPerEm
       const code = codeAnchors.find(
         (f) =>
           f.family === `source-code-pro` &&
@@ -118,9 +126,9 @@ function model(h: BridgePlan) {
           // product). Inter Regular is the 16px normalization anchor: scale 1.
           physical: computedProduct(
             literalSize(reference),
-            family === `inter` && weight === 400
+            family === `inter` && baseWeight === 400
               ? 1
-              : appearancePhysical(1, face),
+              : appearancePhysical(1, baseFace),
             engine
           ),
           style: `normal`,
@@ -132,8 +140,7 @@ function model(h: BridgePlan) {
           family: `source-code-pro`,
           weight,
           physical: literalSize(
-            (0.92 * appearanceLowercase(reference, face) * code.unitsPerEm) /
-              code.xHeight
+            (0.92 * lowercaseAtBase(face) * code.unitsPerEm) / code.xHeight
           ),
           style: `normal`,
           hostLine: line,
@@ -156,9 +163,7 @@ function model(h: BridgePlan) {
             weight,
             style,
             physical: literalSize(
-              (0.92 *
-                appearanceLowercase(reference, source) *
-                codeFace.unitsPerEm) /
+              (0.92 * lowercaseAtBase(source) * codeFace.unitsPerEm) /
                 codeFace.xHeight
             ),
             hostLine: line,
@@ -206,11 +211,11 @@ for (const law of [
     law: {
       statement:
         law === `reference role`
-          ? `For every demo Text/Heading size prop, the selected exact source preserves reference size, source-corrected physical em, family/weight and authored line height at mount and update.`
+          ? `For every demo Text/Heading size prop, the selected exact source preserves reference size, the role base face's corrected physical em (an explicit weight keeps the font designer's sizing at that em), family/weight and authored line height at mount and update.`
           : law === `inline code`
             ? `For every demo size prop, inline code keeps92% of its surrounding reference lowercase height and its hosting role retains authored line height at mount and update.`
             : `For every supported managed demo flow, reference baselines and height follow authored Inter line boxes and one body-size gap, independently of profile and through size-prop updates.`,
-      authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21/23: shared normalized sizing across integrations; raw CSS is physical while library size props own reference sizing and geometry. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21: inline code uses92% lowercase matching and retains surrounding line height. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-03 (final): literal font sizes the library writes are snapped to Firefox's storage grid; Firefox models store each computed size, Chrome and WebKit models stay exact.`,
+      authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21/23: shared normalized sizing across integrations; raw CSS is physical while library size props own reference sizing and geometry. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21: inline code uses92% lowercase matching and retains surrounding line height. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-03 (final): literal font sizes the library writes are snapped to Firefox's storage grid; Firefox models store each computed size, Chrome and WebKit models stay exact. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic emphasis keeps the font designer's sizing; emphasis inherits the surrounding size, and only each role's base face is normalized.`,
       limits: `Chromium; five static400/700families, nine scalar steps,14..20px body sizes and numeric leading. Default and explicit regular/bold roles; raw CSS, responsive props and control/paint geometry are separate.`,
     },
     histories: {

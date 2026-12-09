@@ -51,10 +51,7 @@
  * glyphs, nor equal string widths. Other native responsive sizes are outside
  * the receiving fixture. Missing anchors are owned by the resolver oracle.
  */
-import {
-  physical as appearancePhysical,
-  lowercase as appearanceLowercase,
-} from "./apparent-size-model"
+import { physical as appearancePhysical } from "./apparent-size-model"
 import { prepareMuiCallback } from "./mui-callback-preflight"
 import fc from "fast-check"
 import { codeOrders, nativeCodeOrders } from "./code-orders"
@@ -362,9 +359,10 @@ const fontRoundError = (maximum: number) =>
   2 ** (Math.floor(Math.log2(maximum)) - 10) + 1 / 120 + maximum / 2 ** 24
 // Availability is a premise for both the default and explicit native calls.
 // A prior family in an A/B/A history can lack a requested exact bold face.
-function evidence(font: string, code: string, weight: number) {
+// The role's upright base face sets the em, so it is evidence too.
+function evidence(font: string, code: string, weight: number, base = weight) {
   const missing = [
-    ...(!anchor(font, weight) ? [`source`] : []),
+    ...(!anchor(font, weight) || !anchor(font, base) ? [`source`] : []),
     ...(!anchor(code, weight) ? [`code`] : []),
   ]
   return { status: missing.length ? `unverified` : `ready`, missing }
@@ -377,13 +375,20 @@ function model(history: H) {
       weight: number
       scale: number
       path: readonly string[]
+      /** The role's upright base weight, whose face sets the em. */
+      base: number
     }
+    // Emphasis keeps the font designer's sizing: strong, em and a native
+    // weight request render at the em of the role's upright base face, and
+    // code matches the emphasized face's lowercase there. Decision by Kyle
+    // Mathews (GitHub KyleAMathews), 2026-12-08.
     const role = (
       font = h.font,
       weight: number = h.weight,
       scale = 0,
-      path: readonly string[] = [`code`]
-    ): Role => ({ font, weight, scale, path })
+      path: readonly string[] = [`code`],
+      base: number = weight
+    ): Role => ({ font, weight, scale, path, base })
     const roles: Record<string, Role> = {
       "semantic-body": role(),
       ...Object.fromEntries(
@@ -395,7 +400,8 @@ function model(history: H) {
                 kind === `heading` ? h.headingFont : h.font,
                 nativeActual,
                 1,
-                style === `italic` ? [`code`, `em`] : [`code`]
+                style === `italic` ? [`code`, `em`] : [`code`],
+                kind === `heading` ? h.headingWeight : h.weight
               ),
             ])
           )
@@ -418,7 +424,8 @@ function model(history: H) {
                 kind === `heading` ? h.headingFont : h.font,
                 nativeActual,
                 1,
-                style === `italic` ? [`code`, `em`] : [`code`]
+                style === `italic` ? [`code`, `em`] : [`code`],
+                kind === `heading` ? h.headingWeight : h.weight
               ),
             ])
           )
@@ -455,20 +462,44 @@ function model(history: H) {
       "radix-1": role(h.font, h.weight, -0.5),
       "radix-3": role(),
       "radix-7": role(h.font, h.weight, 1),
-      "radix-heading": role(h.headingFont, nativeActual, 1),
-      "radix-weight": role(h.font, nativeActual),
-      "radix-parent-weight": role(h.font, nativeActual),
-      "radix-weight-size": role(h.font, nativeActual, 1),
-      "radix-weight-reset": role(h.font, nativeActual),
+      "radix-heading": role(
+        h.headingFont,
+        nativeActual,
+        1,
+        [`code`],
+        h.headingWeight
+      ),
+      "radix-weight": role(h.font, nativeActual, 0, [`code`], h.weight),
+      "radix-parent-weight": role(h.font, nativeActual, 0, [`code`], h.weight),
+      "radix-weight-size": role(h.font, nativeActual, 1, [`code`], h.weight),
+      "radix-weight-reset": role(h.font, nativeActual, 0, [`code`], h.weight),
       "italic-radix": role(h.font, h.weight, 0, [`em`, `code`]),
       "italic-radix-inside": role(h.font, h.weight, 0, [`code`, `em`]),
       "italic-radix-inside-paragraph": role(h.font, h.weight, 0, [
         `code`,
         `em`,
       ]),
-      "radix-reduced-weight": role(h.font, nativeActual, 0, [`reduce`, `code`]),
-      "italic-radix-weight": role(h.font, nativeActual, 0, [`em`, `code`]),
-      "italic-radix-weight-size": role(h.font, nativeActual, 1, [`em`, `code`]),
+      "radix-reduced-weight": role(
+        h.font,
+        nativeActual,
+        0,
+        [`reduce`, `code`],
+        h.weight
+      ),
+      "italic-radix-weight": role(
+        h.font,
+        nativeActual,
+        0,
+        [`em`, `code`],
+        h.weight
+      ),
+      "italic-radix-weight-size": role(
+        h.font,
+        nativeActual,
+        1,
+        [`em`, `code`],
+        h.weight
+      ),
       "radix-solo-1": role(h.font, h.weight, -0.5, [`code`, `code`]),
       "radix-solo-7": role(h.font, h.weight, 1, [`code`, `code`]),
       ...Object.fromEntries(
@@ -517,12 +548,17 @@ function model(history: H) {
           inCode = false,
           weight = r.weight,
           style: `normal` | `italic` = `normal`
+        const baseFace = anchor(r.font, r.base, `normal`)
         const ratio = () => {
           const code = anchor(h.code, weight, style)
           if (!code) return 0.92
           const source = anchor(r.font, weight, style)
-          return source
-            ? (0.92 * appearanceLowercase(1, source) * code.unitsPerEm) /
+          // The emphasized source's lowercase at the base face's em.
+          return source && baseFace
+            ? (0.92 *
+                appearancePhysical(1, baseFace) *
+                (source.xHeight / source.unitsPerEm) *
+                code.unitsPerEm) /
                 code.xHeight
             : 0.92 * appearancePhysical(1, code)
         }
@@ -678,7 +714,15 @@ function model(history: H) {
         [
           [`body`, h.font],
           [`heading`, h.headingFont],
-        ].map(([kind, font]) => [kind, evidence(font, h.code, nativeActual)])
+        ].map(([kind, font]) => [
+          kind,
+          evidence(
+            font,
+            h.code,
+            nativeActual,
+            kind === `heading` ? h.headingWeight : h.weight
+          ),
+        ])
       ),
       weight: h.weight,
       verifyPaint: h.paint && !!anchor(h.font, h.weight),
@@ -822,7 +866,7 @@ const common = {
   driver,
   reached,
 }
-const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: automatic inline code uses actual lowercase matching followed by a 0.92 role scale; native requests precede substitution; blocks have separate controls and authored line height stays fixed; block size and line height override nested managed native text roles while explicit weight and slant remain available.`
+const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: automatic inline code uses actual lowercase matching followed by a 0.92 role scale; native requests precede substitution; blocks have separate controls and authored line height stays fixed; block size and line height override nested managed native text roles while explicit weight and slant remain available. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic emphasis keeps the font designer's sizing; emphasis inherits the surrounding size, and only each role's base face is normalized.`
 function usable(trace: readonly Observation[], count: number) {
   const o = outcome(trace)
   return o && !o.error && !o.errors?.length && o.results?.length === count

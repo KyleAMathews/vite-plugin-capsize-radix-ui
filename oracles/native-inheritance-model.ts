@@ -112,10 +112,19 @@ export function nativeInheritanceModel(h: NativeInheritanceHistory) {
       const source = face(family, weight, style)
       const code = face(h.code, weight, style)
       const reference = base * (heading ? ratio : 1)
+      // Emphasis keeps the font designer's sizing: strong, b, em and an Em
+      // merger render at the em of the role's upright base face, and code
+      // matches the emphasized face's lowercase there. Decision by Kyle Mathews
+      // (GitHub KyleAMathews), 2026-12-08.
+      const baseFace = face(
+        family,
+        selected(heading ? `headerWeight` : `bodyWeight`),
+        `normal`
+      )
       // Text runs are calc products (snapped reference × font scale) whose
       // computed value is the raw physical size: exact in Chromium, stored in
       // Firefox. The code role is a snapped literal.
-      const rawSourceEm = physical(reference, source)
+      const rawSourceEm = physical(reference, baseFace)
       const sourceEm = computedSize(rawSourceEm, engine)
       const rawCodeEm =
         (((rawSourceEm * source.xHeight) / source.unitsPerEm) *

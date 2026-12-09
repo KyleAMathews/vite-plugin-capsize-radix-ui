@@ -409,9 +409,15 @@ for (const law of [`authored`, `evidence`, `code`] as const)
           for (const [i, role] of actual.code.entries()) {
             const weight = i < 2 ? 400 : 700,
               style = i % 2 ? `italic` : `normal`
+            // Emphasis keeps the font designer's sizing: the body's upright
+            // base face sets the em (decision by Kyle Mathews, GitHub
+            // KyleAMathews, 2026-12-08: bold and italic emphasis keeps the
+            // font designer's sizing; emphasis inherits the surrounding size,
+            // and only each role's base face is normalized).
             const source = selected(m.fonts, view.body, weight, style),
-              code = selected(m.fonts, names.code, weight, style)
-            if (!source || !code) {
+              code = selected(m.fonts, names.code, weight, style),
+              base = selected(m.fonts, view.body, 400, `normal`)
+            if (!source || !code || !base) {
               if (role.status !== `unverified`)
                 return violation(
                   `compiled`,
@@ -423,7 +429,7 @@ for (const law of [`authored`, `evidence`, `code`] as const)
             const physical =
               (view.size *
                 0.92 *
-                scale(source) *
+                scale(base) *
                 (source.xHeight / source.unitsPerEm) *
                 code.unitsPerEm) /
               code.xHeight

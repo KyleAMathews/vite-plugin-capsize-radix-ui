@@ -926,7 +926,7 @@ for (const law of [`spacing`, `roles`, `composition`, `vanilla`] as const)
             : law === `composition`
               ? `Managed project labels and vanilla article gaps retain authored reference composition across exterior profiles; quote decoration does not replace prose inset geometry.`
               : `Vanilla prose resets tables to the body source and leading, uses normalized bold definition/table headings, decorates plain abbreviations and removes terminal child gaps through wrappers.`,
-      authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-24: audit and repair demo token adoption and vanilla typography.js defaults. Existing normalized library role, body-size rhythm, fixed editor and profile-independent composition decisions,2026-11-21/23.`,
+      authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-24: audit and repair demo token adoption and vanilla typography.js defaults. Existing normalized library role, body-size rhythm, fixed editor and profile-independent composition decisions,2026-11-21/23. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic emphasis keeps the font designer's sizing; emphasis inherits the surrounding size, and only each role's base face is normalized.`,
       limits: `Actual four-host Chromium App at16/20, WorkSans/SourceSerif400/700, compact/extended profiles; token updates1/1.5 leave type/prose unchanged. Declared native shadcn500without exact source stays physical. Sampled roles/layouts, not every component or native paint.`,
     },
     histories: {
@@ -954,13 +954,17 @@ for (const law of [`spacing`, `roles`, `composition`, `vanilla`] as const)
           (f) =>
             f.family === h.font && f.weight === weight && f.style === `normal`
         )
-      const role = (reference: number, weight: number) => ({
+      // An explicit weight is emphasis: it keeps the font designer's sizing at
+      // the em of the role's upright base face (`base`, body 400 or heading
+      // 700); controls are their own base faces. Decision by Kyle Mathews
+      // (GitHub KyleAMathews), 2026-12-08.
+      const role = (reference: number, weight: number, base = weight) => ({
         reference,
         weight,
         family: h.font === `work-sans` ? `Work Sans` : `Source Serif 4`,
         style: `normal`,
-        size: face(weight)
-          ? appearancePhysical(reference, face(weight)!)
+        size: face(base)
+          ? appearancePhysical(reference, face(base)!)
           : reference,
       })
       const name = h.size * 2 ** -0.25,
@@ -968,9 +972,10 @@ for (const law of [`spacing`, `roles`, `composition`, `vanilla`] as const)
         cap = 1490 / 2048
       return {
         vanillaBody: role(h.size, 400),
-        vanillaBold: role(h.size, 700),
+        vanillaBold: role(h.size, 700, 400),
         vanillaCode: (() => {
           const source = face(700)!,
+            base = face(400)!,
             code = codeAnchors.find(
               (f) =>
                 f.family === `source-code-pro` &&
@@ -978,7 +983,7 @@ for (const law of [`spacing`, `roles`, `composition`, `vanilla`] as const)
                 f.style === `normal`
             )!
           return (
-            (((0.92 * appearancePhysical(h.size, source) * source.xHeight) /
+            (((0.92 * appearancePhysical(h.size, base) * source.xHeight) /
               source.unitsPerEm) *
               code.unitsPerEm) /
             code.xHeight
@@ -996,11 +1001,12 @@ for (const law of [`spacing`, `roles`, `composition`, `vanilla`] as const)
                 : 2 ** -0.25),
           h.host === `radix` || h.host === `shadcn` ? 500 : 400
         ),
-        stat: role(2 * h.size, 400),
+        stat: role(2 * h.size, 400, 700),
         heading: role(2 * h.size, 700),
         badge: role(
           h.size * (h.host === `shadcn` ? 0.75 : 2 ** -0.5),
-          h.host === `shadcn` ? 500 : 400
+          h.host === `shadcn` ? 500 : 400,
+          400
         ),
         table: role(name, 400),
         textButton: role(description, 400),
