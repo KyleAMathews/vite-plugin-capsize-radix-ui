@@ -25,9 +25,15 @@ collisions without changing those choices automatically.
 `baseFontSize: "16px"` targets the familiar apparent size of ordinary 16px
 Inter. A provisional geometric score combines actual lowercase x outline height
 (62.5%) with frequency-weighted visible glyph width (37.5%). The compiler emits
-an explicit physical `font-size` for each exactly measured face; capital height,
-line height and spacing remain independent. It preserves glyph proportions,
-natural widths and stroke character. Equal wrapping is not promised.
+an explicit physical `font-size` for each role's base face (body, heading and
+the native controls' faces); capital height, line height and spacing remain
+independent. It preserves glyph proportions, natural widths and stroke
+character. Equal wrapping is not promised.
+
+Emphasis keeps the font designer's sizing: bold, italic and other weights
+(`strong`, `em`, native weight props, weight utilities) render at the em of
+the surrounding base face, not resized to their own score. Decision by Kyle
+Mathews, 2026-12-08.
 
 `normalizationStatus` reports evidence for the default body/heading, bold and
 italic combinations. Complete records include the versioned width measurement;
@@ -153,7 +159,8 @@ evidence is a separate diagnostic and does not prevent CSS generation.
 ## Automatic inline code
 
 Inline `code`, `kbd`, `samp` and native Code roles use 92% of the surrounding
-role's actual lowercase `x` height after exact-face normalization. They keep the code font's natural width. The source
+role's actual lowercase `x` height after exact-face normalization; inside
+emphasis that is the emphasized face's `x` at the base face's em. They keep the code font's natural width. The source
 role includes size, family, weight and style; an h1 code instance follows the
 heading, and a caption follows the caption. Native size requests apply before
 matching. Repeated code nesting applies matching once; compiler-owned sub/sup
