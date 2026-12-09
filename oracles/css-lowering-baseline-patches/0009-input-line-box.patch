@@ -1,0 +1,589 @@
+--- a/src/typography/base-ui-packet.ts
++++ b/src/typography/base-ui-packet.ts
+@@ -17,6 +17,16 @@
+       missingSizes: typography.referenceStatus.missingSizes,
+     }
+   const scope = `:scope`
++  // The editor is the input line box; margins keep the frame at its former
++  // editor height (the frame's content, else the body line height).
++  const box = typography.inputLineBoxCSS(3)
++  const editor = box
++    ? `height: ${box};
++  line-height: ${box};
++  margin-block-start: round(nearest, calc((var(--type-input-editor-height, var(--type-line-height-3)) - ${box}) / 2), 1px);
++  margin-block-end: calc(var(--type-input-editor-height, var(--type-line-height-3)) - ${box} - round(nearest, calc((var(--type-input-editor-height, var(--type-line-height-3)) - ${box}) / 2), 1px));`
++    : `height: var(--type-input-editor-height, var(--type-line-height-3));
++  line-height: normal;`
+   return {
+     status: `ready` as const,
+     rootProps: { className, "data-typography-scope": `` },
+@@ -38,8 +48,7 @@
+ }
+ ${controlFocusStyles()}
+ ${scope} :where(input.type-control-input:is(:not([type]),[type="text"])) {
+-  height: var(--type-input-editor-height, var(--type-line-height-3));
+-  line-height: normal;
++  ${editor}
+   position: relative;
+   top: var(--type-input-offset, 0px);
+ }
+--- a/src/typography/code-roles.ts
++++ b/src/typography/code-roles.ts
+@@ -17,7 +17,23 @@
+   unitsPerEm: number
+   xHeight: number
+   appearance?: FontAppearance
++  /**
++   * The face's vertical metric tables (measureFontSource). Optional: without
++   * them, native inputs keep the engine's own line box (unverified).
++   */
++  vertical?: VerticalMetrics
+ }
++/**
++ * The vertical metrics engines read for a face's normal line height, in font
++ * units, descents positive: hhea, the OS/2 typo metrics with the
++ * USE_TYPO_METRICS flag (fsSelection bit 7), and OS/2 usWinAscent/Descent.
++ */
++export interface VerticalMetrics {
++  hhea: { ascent: number; descent: number; lineGap: number }
++  typo: { ascent: number; descent: number; lineGap: number }
++  useTypoMetrics: boolean
++  win: { ascent: number; descent: number }
++}
+ export interface CodeFontRequest {
+   family: string
+   weight: number
+--- a/src/typography/control-layout.ts
++++ b/src/typography/control-layout.ts
+@@ -26,19 +26,26 @@
+   return `calc((var(--type-profile-above) + var(--type-profile-below)) * ${inter.capHeight / inter.unitsPerEm} * ${referenceEm} + 2 * var(--type-profile-bleed) + ${inset}px)`
+ }
+ 
+-/** Center the reference cap inside the native editor, preserving its frame. */
++/**
++ * Center the reference cap in the editor's frame, preserving that frame. The
++ * frame is the input's margin box: the library's own margins center a
++ * line-box editor in its host frame on whole pixels, so the input's border box
++ * can sit up to half a pixel off center; the cap is centered on the frame.
++ */
+ export function createControlInputStyle({
+   baseline,
+-  height,
++  frame,
+   size,
+ }: {
++  /** Editor baseline below the frame's top (the input's margin-box top). */
+   baseline: number
+-  height: number
++  /** The frame's height: the input's margin box. */
++  frame: number
+   /** Authored Inter-reference size, rather than the selected physical em. */
+   size: number
+ }) {
+   return {
+     offset:
+-      (height + size * (inter.capHeight / inter.unitsPerEm)) / 2 - baseline,
++      (frame + size * (inter.capHeight / inter.unitsPerEm)) / 2 - baseline,
+   }
+ }
+--- a/src/typography/font-source-measure.ts
++++ b/src/typography/font-source-measure.ts
+@@ -2,9 +2,20 @@
+ import type { FontSourceAsset } from "./font-source-build"
+ import type { CodeFontAnchor } from "./code-roles"
+ import { appearanceCorpus, fontScale } from "./font-normalization"
++// fontkit names the OS/2 table by its tag.
++const os2 = `OS/2` as const
+ interface OutlineFont {
+   capHeight: number
+   unitsPerEm: number
++  hhea: { ascent: number; descent: number; lineGap: number }
++  [os2]: {
++    typoAscender: number
++    typoDescender: number
++    typoLineGap: number
++    winAscent: number
++    winDescent: number
++    fsSelection: { useTypoMetrics?: boolean }
++  }
+   variationAxes?: Record<string, unknown>
+   fonts?: unknown[]
+   layout(text: string): {
+@@ -82,6 +93,23 @@
+       unitsPerEm: font.unitsPerEm,
+       xHeight: x.maxY - x.minY,
+       appearance: { metric: `latin-prose-ui-v1`, meanGlyphWidth },
++      vertical: {
++        hhea: {
++          ascent: font.hhea.ascent,
++          descent: -font.hhea.descent,
++          lineGap: font.hhea.lineGap,
++        },
++        typo: {
++          ascent: font[`OS/2`].typoAscender,
++          descent: -font[`OS/2`].typoDescender,
++          lineGap: font[`OS/2`].typoLineGap,
++        },
++        useTypoMetrics: !!font[`OS/2`].fsSelection.useTypoMetrics,
++        win: {
++          ascent: font[`OS/2`].winAscent,
++          descent: font[`OS/2`].winDescent,
++        },
++      },
+     }
+     return fontScale(measurement) === undefined
+       ? unverified(`Unusable measured appearance geometry`)
+--- a/src/typography/input-line-box.ts
++++ b/src/typography/input-line-box.ts
+@@ -0,0 +1,114 @@
++import type { VerticalMetrics } from "./code-roles"
++
++/**
++ * A native single-line input's line box: the larger of the theme's line
++ * height and the face's normal line height in every engine. Firefox and
++ * WebKit never let an input's line box go below normal, and Chromium swaps in
++ * normal under its own rules, so a line box at least every engine's normal is
++ * kept as written everywhere and never clips ink inside ascent and descent.
++ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-07.
++ *
++ * Normal line height by engine and platform, from the face's tables:
++ * - Chromium: round(ascent) + round(descent) + round(lineGap). It reads hhea on
++ *   macOS (CoreText), and elsewhere the OS/2 typo metrics when
++ *   USE_TYPO_METRICS is set, else hhea. WebKit (macOS) as Chromium on macOS.
++ * - Firefox, macOS: ceil(ascent) + ceil(descent) + lineGap, same tables as
++ *   Chromium off macOS; 1.2em when that leaves no leading (sum at most the
++ *   size).
++ * - Firefox, Windows (DirectWrite): the typo metrics when USE_TYPO_METRICS is
++ *   set, else usWinAscent/Descent with the hhea excess as line gap; ascent
++ *   and descent rounded, internal leading max(a + d - size, 0), external
++ *   ceil(gap); 1.2em when both leadings are zero.
++ * - Firefox, Linux (FreeType): the size in 26.6 fixed point and a 16.16
++ *   y scale; typo ascent and descent rounded when USE_TYPO_METRICS is set,
++ *   else hhea ascent ceiled and descent floored in 26.6; the line height
++ *   rounded; 1.2em when both leadings are zero.
++ */
++export function normalLineHeights(
++  v: VerticalMetrics,
++  unitsPerEm: number,
++  size: number
++): number[] {
++  const k = size / unitsPerEm
++  const selected = v.useTypoMetrics ? v.typo : v.hhea
++  const rounded = (m: VerticalMetrics[`hhea`]) =>
++    Math.round(m.ascent * k) +
++    Math.round(m.descent * k) +
++    Math.round(m.lineGap * k)
++  const firefoxMac = () => {
++    const sum =
++      Math.ceil(selected.ascent * k) +
++      Math.ceil(selected.descent * k) +
++      selected.lineGap * k
++    return sum <= size ? 1.2 * size : sum
++  }
++  const firefoxWindows = () => {
++    const m = v.useTypoMetrics
++      ? v.typo
++      : {
++          ascent: v.win.ascent,
++          descent: v.win.descent,
++          lineGap: Math.max(
++            0,
++            v.hhea.ascent +
++              v.hhea.descent +
++              v.hhea.lineGap -
++              v.win.ascent -
++              v.win.descent
++          ),
++        }
++    const a = Math.round(m.ascent * k),
++      d = Math.round(m.descent * k)
++    const internal = Math.max(a + d - size, 0),
++      external = Math.ceil(m.lineGap * k)
++    return internal === 0 && external === 0
++      ? 1.2 * size
++      : size + internal + external
++  }
++  const firefoxLinux = () => {
++    const y16 = Math.round((Math.round(size * 64) * 65536) / unitsPerEm)
++    const scale = y16 / 65536 / 64
++    const fixed = (units: number) => Math.round((units * y16) / 65536)
++    const half = (x: number) => Math.floor(x + 0.5)
++    const a = v.useTypoMetrics
++      ? half(v.typo.ascent * scale)
++      : Math.ceil(fixed(v.hhea.ascent) / 64)
++    const d = v.useTypoMetrics
++      ? half(v.typo.descent * scale)
++      : -Math.floor(fixed(-v.hhea.descent) / 64)
++    const raw =
++      v.typo.ascent !== 0
++        ? (v.typo.ascent + v.typo.descent + v.typo.lineGap) * scale
++        : Math.round(
++            fixed(v.hhea.ascent + v.hhea.descent + v.hhea.lineGap) / 64
++          )
++    const em = half(unitsPerEm * scale)
++    const internal = half(a + d - em)
++    const line = half(Math.max(raw, a + d))
++    const external = line - internal - em
++    return internal === 0 && external === 0
++      ? 1.2 * em
++      : em + internal + external
++  }
++  return [
++    rounded(v.hhea), // Chromium and WebKit on macOS
++    rounded(selected), // Chromium on Windows and Linux
++    firefoxMac(),
++    firefoxWindows(),
++    firefoxLinux(),
++  ]
++}
++
++/** The input line box for a face at a physical size, or undefined without metrics. */
++export function inputLineBox(
++  theme: number,
++  face: { vertical?: VerticalMetrics; unitsPerEm: number } | undefined,
++  size: number
++): number | undefined {
++  if (!face?.vertical || !Number.isFinite(theme) || !(size > 0)) return
++  const box = Math.max(
++    theme,
++    ...normalLineHeights(face.vertical, face.unitsPerEm, size)
++  )
++  return Number.isFinite(box) && box > 0 ? box : undefined
++}
+--- a/src/typography/mui.ts
++++ b/src/typography/mui.ts
+@@ -128,6 +128,9 @@
+     }
+   const o = typography.options,
+     tokens = typography.tokens
++  // The text editor's height: MUI's frame keeps it; the input line box sits in it.
++  const editorHeight = tokens[2].fontSize * 1.4375
++  const inputBox = typography.inputLineBoxCSS(3)
+   const stylesheet = typography.toJSON({ density })
+   const root = cssObject(stylesheet[`.typography`])
+   const role = (index: number, heading = false) => {
+@@ -315,11 +318,22 @@
+         styleOverrides: {
+           root: control,
+           input: {
+-            height: `${tokens[2].fontSize * 1.4375}px`,
++            height: `${editorHeight}px`,
+             '&:is(input):is(:not([type]),[type="text"])': {
+               position: `relative`,
+               top: `var(--type-input-offset, 0px)`,
+-              lineHeight: `normal`,
++              // The editor is the input line box; margins keep MUI's frame.
++              ...(inputBox
++                ? {
++                    lineHeight: inputBox,
++                    height: inputBox,
++                    // Whole-pixel centering keeps the editor on the raster
++                    // phase of MUI's own padding edge; the margins fill MUI's
++                    // editor height, so the margin box is the frame.
++                    marginBlockStart: `round(nearest, calc((${editorHeight}px - ${inputBox}) / 2), 1px)`,
++                    marginBlockEnd: `calc(${editorHeight}px - ${inputBox} - round(nearest, calc((${editorHeight}px - ${inputBox}) / 2), 1px))`,
++                  }
++                : { lineHeight: `normal` }),
+             },
+           },
+         },
+--- a/src/typography/native-input-family-build.ts
++++ b/src/typography/native-input-family-build.ts
+@@ -52,10 +52,11 @@
+         f.css.replace(JSON.stringify(f.family), JSON.stringify(family))
+       )
+       .join(`\n\n`),
+-    faces: ready.map(({ resource, provenance, measurement }) => ({
++    faces: ready.map(({ resource, provenance, measurement, vertical }) => ({
+       resource,
+       provenance,
+       measurement,
++      vertical,
+     })),
+   }
+ }
+--- a/src/typography/native-input-family.ts
++++ b/src/typography/native-input-family.ts
+@@ -1,4 +1,4 @@
+-import type { CodeFontAnchor } from "./code-roles"
++import type { CodeFontAnchor, VerticalMetrics } from "./code-roles"
+ 
+ export interface NativeInputFace {
+   /** Hash of the prepared bytes; provenance retains the original resource. */
+@@ -11,6 +11,8 @@
+     instance: `static` | `variable` | `collection`
+   }
+   measurement: CodeFontAnchor
++  /** The prepared bytes' own vertical metrics (with the written line gaps). */
++  vertical?: VerticalMetrics
+ }
+ /** Serializable build metadata: no parser, Node imports or font bytes at runtime. */
+ export type NativeInputFamily =
+--- a/src/typography/native-input-source.ts
++++ b/src/typography/native-input-source.ts
+@@ -1,6 +1,6 @@
+ import { createHash } from "node:crypto"
+ import type { FontSourceAsset } from "./font-source-build"
+-import type { CodeFontAnchor } from "./code-roles"
++import type { CodeFontAnchor, VerticalMetrics } from "./code-roles"
+ import { ownedWoff2 } from "./woff2-owned"
+ 
+ type SourceIdentity = Pick<
+@@ -20,6 +20,8 @@
+       /** Original source measurements, never relabelled as measurements of the alias. */
+       measurement: CodeFontAnchor
+       envelope: { above: number; below: number; unitsPerEm: number }
++      /** The prepared bytes' vertical metrics, read back after writing the gaps. */
++      vertical: VerticalMetrics
+     }
+   | {
+       status: `unverified`
+@@ -239,6 +241,24 @@
+         return unverified(`The measured line reserve cannot be represented`)
+       bytes.writeInt16BE(gap, table.offset + gapAt)
+     }
++    const int16 = (at: number) => bytes.readInt16BE(at)
++    const vertical: VerticalMetrics = {
++      hhea: {
++        ascent: int16(hhea.offset + 4),
++        descent: -int16(hhea.offset + 6),
++        lineGap: int16(hhea.offset + 8),
++      },
++      typo: {
++        ascent: int16(os2.offset + 68),
++        descent: -int16(os2.offset + 70),
++        lineGap: int16(os2.offset + 72),
++      },
++      useTypoMetrics: (bytes.readUInt16BE(os2.offset + 62) & 0x80) !== 0,
++      win: {
++        ascent: bytes.readUInt16BE(os2.offset + 74),
++        descent: bytes.readUInt16BE(os2.offset + 76),
++      },
++    }
+     bytes.writeUInt32BE(0, head.offset + 8)
+     for (const entry of entries.values())
+       bytes.writeUInt32BE(
+@@ -272,6 +292,7 @@
+       provenance: requested,
+       measurement: { ...face },
+       envelope: { above, below, unitsPerEm: font.unitsPerEm },
++      vertical,
+     }
+   } catch (error) {
+     return unverified(`Source font could not be prepared: ${String(error)}`)
+--- a/src/typography/native-inputs.ts
++++ b/src/typography/native-inputs.ts
+@@ -218,11 +218,16 @@
+     lane.append(probe, marker)
+     document.body.append(lane)
+     try {
++      // The frame is the input's margin box: its block margins center the
++      // editor in its host frame.
++      const before = Number.parseFloat(style.marginTop) || 0,
++        after = Number.parseFloat(style.marginBottom) || 0
+       const { offset } = createControlInputStyle({
+         baseline:
++          before +
+           marker.getBoundingClientRect().top -
+           probe.getBoundingClientRect().top,
+-        height: inputRect.height,
++        frame: before + inputRect.height + after,
+         // A native size prop can select a smaller role than inherited body
+         // metadata. Remove the selected face's physical-em correction to get
+         // that role's reference size; unscoped inputs use ordinary CSS pixels.
+--- a/src/typography/shadcn.ts
++++ b/src/typography/shadcn.ts
+@@ -75,6 +75,16 @@
+     { className, density },
+     (options) => typography[scalarStylesheet](options)
+   ) as Extract<ReturnType<typeof baseUIThemePacket>, { status: `ready` }>
++  // A native input's line box at a utility size (relative to the base size),
++  // or the engine's own when the input face's metrics are unknown.
++  const inputLine = (ratio: number) => {
++    const size = base * ratio
++    const box = typography.inputLineBoxValue(
++      size,
++      typography.resolveLineHeight(size, typography.options.baseLineHeight)!
++    )
++    return box ?? `normal`
++  }
+   const tokens: Record<string, string> = {
+     ...nativeFontSizeTokens(),
+     "--spacing": `${(parseFloat(typography.rhythm()) * density) / 4}px`,
+@@ -93,7 +103,12 @@
+     const requests = Object.entries(nativeText).map(([name, ratio]) => ({
+       selector: `:scope :where(.${prefix.replace(/^[0-9]/, (digit) => `\\3${digit} `)}text-${name})`,
+       size: base * ratio,
++      ratio,
+     }))
++    const inputs = requests.map(
++      ({ selector, ratio }) =>
++        `${selector}:where(input[data-slot="input"]) {\n  line-height: ${inputLine(ratio)};\n}`
++    )
+     // The typed captures still compute on each actual matching utility element.
+     // Only their common formula is shared; every utility owns its source size.
+     const captures = Object.fromEntries(
+@@ -112,6 +127,7 @@
+             "--type-code-source-line-height": `${typography.resolveLineHeight(size, typography.options.baseLineHeight)!}px`,
+           })}\n}`
+       ),
++      ...inputs,
+     ].join(`\n`)
+   }
+   const utilityCSS = [
+@@ -155,7 +171,7 @@
+ }
+ :scope :where(input[data-slot="input"]) {
+   font-family: var(--type-input-family, inherit);
+-  line-height: normal;
++  line-height: ${inputLine(1)};
+   font-size-adjust: none;
+ ${declarations(nativeFontSizeTokens())}
+ }
+--- a/src/typography/typography.ts
++++ b/src/typography/typography.ts
+@@ -1,4 +1,5 @@
+-import { snappedPx } from "./font-size-grid"
++import { snapFontSize, snappedPx } from "./font-size-grid"
++import { inputLineBox } from "./input-line-box"
+ import { radixButtonSourceRules } from "./native-control-source"
+ import { blockFontFamilies, type BlockFontFamilies } from "./portable-block"
+ import {
+@@ -432,6 +433,98 @@
+     })
+   }
+ 
++  /**
++   * A native input's line box at an Inter-reference size, literal px: the
++   * larger of the theme's line height there and the input face's normal line
++   * height in every engine (input-line-box.ts). A prepared input face uses its
++   * own written metrics. Undefined when the face's vertical metrics are not
++   * known: the input then keeps the engine's own line box.
++   */
++  inputLineBoxAt(reference: number, themeLine: number): number | undefined {
++    if (this.systemRole(`body`)) return
++    const o = this.options
++    const weight =
++      o.bodyWeight === `normal`
++        ? 400
++        : o.bodyWeight === `bold`
++          ? 700
++          : o.bodyWeight
++    const family = o.bodyFontFamily[0]
++    const anchor = selectFontAnchor(this.fonts, family, weight, `normal`)
++    if (!anchor) return
++    const binding = this.inputSourceBindings[0]
++    const prepared =
++      binding.status === `ready`
++        ? binding.faces.find(
++            (f) =>
++              f.provenance.weight === weight && f.provenance.style === `normal`
++          )
++        : undefined
++    const metrics =
++      binding.status === `ready`
++        ? prepared?.vertical && {
++            vertical: prepared.vertical,
++            unitsPerEm: prepared.measurement.unitsPerEm,
++          }
++        : anchor
++    return inputLineBox(
++      themeLine,
++      metrics,
++      physicalFontSize(snapFontSize(reference), anchor)
++    )
++  }
++
++  /**
++   * The input line box as a CSS length: the literal px at the step, growing
++   * in proportion with the input's own em when raw CSS enlarges its font, so
++   * an explicit size is never clipped by the step's box.
++   */
++  inputLineBoxValue(reference: number, themeLine: number): string | undefined {
++    const box = this.inputLineBoxAt(reference, themeLine)
++    if (box === undefined) return
++    const o = this.options
++    const weight =
++      o.bodyWeight === `normal`
++        ? 400
++        : o.bodyWeight === `bold`
++          ? 700
++          : o.bodyWeight
++    const anchor = selectFontAnchor(
++      this.fonts,
++      o.bodyFontFamily[0],
++      weight,
++      `normal`
++    )
++    const physical = physicalFontSize(snapFontSize(reference), anchor)
++    return `max(${box}px, ${box / physical}em)`
++  }
++
++  /** The input line box at scale step `step` (1-based), literal px. */
++  inputLineBox(step: number): number | undefined {
++    const token = this.tokens[step - 1]
++    return token && this.inputLineBoxAt(token.fontSize, token.bodyLineHeight!)
++  }
++
++  /** The input line box at scale step `step` (1-based), as a CSS length. */
++  inputLineBoxCSS(step: number): string | undefined {
++    const token = this.tokens[step - 1]
++    return (
++      token && this.inputLineBoxValue(token.fontSize, token.bodyLineHeight!)
++    )
++  }
++
++  /** Whether native inputs get a measured line box, or keep the engine's own. */
++  get inputLineBoxStatus():
++    | { status: `ready` }
++    | { status: `unverified`; reason: string } {
++    return this.inputLineBox(3) === undefined
++      ? {
++          status: `unverified`,
++          reason: `The input face's vertical metrics are not known`,
++        }
++      : { status: `ready` }
++  }
++
+   get codeFamily(): string {
+     return this.fontFamily(`code`)
+   }
+@@ -1032,6 +1125,38 @@
+         position: `relative`,
+         top: `var(--type-input-offset, 0px)`,
+       }
++      // Each TextField size step's editor is its input line box, centered in
++      // the root's frame.
++      const radixFrame = `(max(var(--text-field-height), ${controlMinimumHeight(8)}) - 2 * var(--text-field-border-width))`
++      // The editor's whole-pixel offset from the root's content top, and the
++      // remainder below it.
++      const radixStart = (box: string) =>
++        `round(nearest, calc((${radixFrame} - ${box}) / 2), 1px)`
++      const radixEnd = (box: string) =>
++        `calc(${radixFrame} - ${box} - ${radixStart(box)})`
++      for (const step of [1, 2, 3]) {
++        const box = this.inputLineBoxCSS(step)
++        if (box)
++          rules[
++            `${scope} :where(.rt-TextFieldRoot.rt-r-size-${step}) :where(input.rt-TextFieldInput:is(:not([type]),[type="text"]))`
++          ] = {
++            "line-height": box,
++            // The content box is the line box; padding centers it in the
++            // root's content (the larger of its height and the minimum height
++            // above) on whole pixels, so the input itself still fills the
++            // root and keeps its exterior, and the editor keeps the raster
++            // phase of the root's own edge. With content-box sizing, height
++            // is the line box, so Chromium keeps the authored line-height.
++            "box-sizing": `content-box`,
++            height: box,
++            // A line box taller than the root (a prepared face's) overflows
++            // it evenly instead, through negative margins.
++            "padding-block-start": `max(0px, ${radixStart(box)})`,
++            "padding-block-end": `max(0px, ${radixEnd(box)})`,
++            "margin-block-start": `min(0px, ${radixStart(box)})`,
++            "margin-block-end": `min(0px, ${radixEnd(box)})`,
++          }
++      }
+     }
+     Object.assign(rules, createCodeStyles(this, scope))
+     if (adapter === `radix`) {
