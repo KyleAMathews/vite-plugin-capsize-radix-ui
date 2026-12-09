@@ -1180,6 +1180,12 @@ export class Typography {
       // Each TextField size step's editor is its input line box, centered in
       // the root's frame.
       const radixFrame = `(max(var(--text-field-height), ${controlMinimumHeight(8)}) - 2 * var(--text-field-border-width))`
+      // The editor's whole-pixel offset from the root's content top, and the
+      // remainder below it.
+      const radixStart = (box: string) =>
+        `round(nearest, calc((${radixFrame} - ${box}) / 2), 1px)`
+      const radixEnd = (box: string) =>
+        `calc(${radixFrame} - ${box} - ${radixStart(box)})`
       for (const step of [1, 2, 3]) {
         const box = this.inputLineBoxCSS(step)
         if (box)
@@ -1187,15 +1193,20 @@ export class Typography {
             `${scope} :where(.rt-TextFieldRoot.rt-r-size-${step}) :where(input.rt-TextFieldInput:is(:not([type]),[type="text"]))`
           ] = {
             "line-height": box,
+            // The content box is the line box; padding centers it in the
+            // root's content (the larger of its height and the minimum height
+            // above) on whole pixels, so the input itself still fills the
+            // root and keeps its exterior, and the editor keeps the raster
+            // phase of the root's own edge. With content-box sizing, height
+            // is the line box, so Chromium keeps the authored line-height.
             "box-sizing": `content-box`,
-            "padding-block": `0px`,
             height: box,
-            // Center in the root's content box (the root is the larger of its
-            // height and the minimum height above), on whole pixels: the
-            // editor keeps the raster phase of the root's own edge. The
-            // margins fill the root, so the margin box is its frame.
-            "margin-block-start": `round(nearest, calc((${radixFrame} - ${box}) / 2), 1px)`,
-            "margin-block-end": `calc(${radixFrame} - ${box} - round(nearest, calc((${radixFrame} - ${box}) / 2), 1px))`,
+            // A line box taller than the root (a prepared face's) overflows
+            // it evenly instead, through negative margins.
+            "padding-block-start": `max(0px, ${radixStart(box)})`,
+            "padding-block-end": `max(0px, ${radixEnd(box)})`,
+            "margin-block-start": `min(0px, ${radixStart(box)})`,
+            "margin-block-end": `min(0px, ${radixEnd(box)})`,
           }
       }
     }

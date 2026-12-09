@@ -36,6 +36,31 @@ export function face(family: string): Face {
   return faceOf(family, file, fontkit.openSync(file))
 }
 
+/** A face from an oracle font anchor's vertical metrics (code-font-inputs.ts). */
+export function faceFromAnchor(anchor: {
+  family: string
+  unitsPerEm: number
+  vertical: {
+    hhea: { ascent: number; descent: number; lineGap: number }
+    typo: { ascent: number; descent: number; lineGap: number }
+    useTypoMetrics: boolean
+    win: { ascent: number; descent: number }
+  }
+}): Face {
+  const v = anchor.vertical
+  return {
+    family: anchor.family,
+    file: ``,
+    unitsPerEm: anchor.unitsPerEm,
+    ascent: v.hhea.ascent,
+    descent: v.hhea.descent,
+    lineGap: v.hhea.lineGap,
+    useTypoMetrics: v.useTypoMetrics,
+    typo: v.typo,
+    win: v.win,
+  }
+}
+
 /** A face from font bytes (TrueType, OpenType or WOFF2), e.g. a prepared input face. */
 export function faceFromBytes(family: string, bytes: Uint8Array): Face {
   return faceOf(family, ``, fontkit.create(Buffer.from(bytes)))

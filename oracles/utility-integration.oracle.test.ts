@@ -66,10 +66,30 @@ import {
   type UtilityOutcome,
 } from "./utility-integration-driver"
 import { codeAnchors } from "./code-font-inputs"
+import { literalSize } from "./font-size-grid-model"
+import { faceFromAnchor, normalInEveryEngine } from "./line-box-models"
 import type { UtilityPlan } from "./utility-integration-plan"
 import type { UtilityArea } from "./utility-integration-fixture"
 
 // Tailwind theme.css4.3.3 default rem sizes, independently of adapter tokens.
+/** The input line box model: max(theme, the face's normal in every engine). */
+function inputLineBox(
+  size: number,
+  leading: number,
+  family: string,
+  weight: number
+) {
+  const anchor = codeAnchors.find(
+    (a) => a.family === family && a.weight === weight && a.style === `normal`
+  )!
+  return Math.max(
+    size * leading,
+    normalInEveryEngine(
+      faceFromAnchor(anchor),
+      appearancePhysical(literalSize(size), anchor)
+    )
+  )
+}
 const nativeText: Record<string, number> = {
   "text-xs": 12,
   "text-sm": 14,
@@ -626,7 +646,19 @@ for (const host of [`semantic`, `shadcn`] as const)
                   name: `input`,
                   actual: area.input,
                   size: e.inputSize,
-                  line: e.inputSize * (h.overrides ? 1.2 : h.leading),
+                  // A native input's line box is the larger of the theme's
+                  // line height and the face's normal in every engine
+                  // (decision by Kyle Mathews, 2026-12-07: input line box is
+                  // max(theme line height, the face's full ink height),
+                  // consistent across engines). Raw overrides keep 1.2.
+                  line: h.overrides
+                    ? e.inputSize * 1.2
+                    : inputLineBox(
+                        e.inputSize,
+                        h.leading,
+                        e.bodyFamily,
+                        h.bodyWeight
+                      ),
                   family: e.bodyFamily,
                   weight: h.bodyWeight,
                 },
@@ -640,7 +672,11 @@ for (const host of [`semantic`, `shadcn`] as const)
                   !role(
                     r.actual,
                     r.size,
-                    r.line,
+                    // The input's reference line (for code inside it) stays
+                    // the theme's; its own line box is checked above.
+                    r.name === `input` && !h.overrides
+                      ? e.inputSize * h.leading
+                      : r.line,
                     r.family,
                     r.weight,
                     h.overrides && (r.name === `button` || r.name === `input`)
