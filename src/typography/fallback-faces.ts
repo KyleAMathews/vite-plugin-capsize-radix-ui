@@ -62,8 +62,10 @@ export interface FallbackSource {
   advances: readonly number[]
   /**
    * A weight the family does not supply, which browsers synthesize from this
-   * face. macOS Chrome's synthetic bold adds 1/64 em to the x-height (scaled
-   * by size-adjust, measured 2026-12-02), so the fallback is sized to that.
+   * face. macOS and Linux Chromium's synthetic bold adds 1/64 em to the
+   * x-height (scaled by size-adjust, measured 2026-12-02); Firefox and WebKit
+   * keep it (see syntheticXHeightKept). The unconditional faces are sized for
+   * Chromium, and an `@supports` block resizes them for the other two.
    */
   synthetic?: boolean
 }
@@ -114,7 +116,7 @@ const frequency = [...fallbackCharacters].map(
   (c) => [...prose].filter((p) => p === c).length
 )
 
-/** The web face's x-height in a reading; synthetic bold adds 1/64 em in macOS Chrome. */
+/** The web face's x-height in a reading; synthetic bold adds 1/64 em in macOS and Linux Chromium. */
 const sourceXHeight = (source: FallbackSource, reading: `outline` | `os2`) =>
   reading === `outline`
     ? source.outlineXHeight + (source.synthetic ? source.unitsPerEm / 64 : 0)
@@ -211,11 +213,28 @@ const source = (names: readonly string[]) =>
   names.map((l) => `local(${JSON.stringify(l)})`).join(`,`)
 
 /**
+ * Engines whose synthetic bold keeps the face's x-height: Firefox and WebKit.
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-09: synthetic-bold
+ * fallback faces are sized per engine; Firefox and WebKit receive an
+ * @supports-conditional face without Chromium's synthetic x-height rounding.
+ * Measured 2026-12-09 on macOS at 1000px, Instrument Serif 400 drawn at 700:
+ * 1ex is 0.525625 em in Chromium 151 and Chrome 158, 0.510 em in Firefox 159
+ * and WebKit 26.5 (0.510 at 400 in all). The conditions are vendor-specific,
+ * so no Chromium matches them: `-moz-orient` and `-moz-appearance` match
+ * Firefox 159 only, `font: -apple-system-body` WebKit 26.5 only (Chromium
+ * 151, Chrome 158 match none). Windows Chromium also keeps the x-height but
+ * cannot be told apart in CSS (the recorded 2026-12-04 exception).
+ */
+export const syntheticXHeightKept = `(-moz-orient:inline) or (-moz-appearance:none) or (font:-apple-system-body)`
+
+/**
  * The fallback family for `alias`: for each source weight, one face per stack
  * member under the same family name, each sized exactly for its own font.
  * Faces are written least preferred first: browsers use the last-defined
  * face that loads, so each OS gets its best installed member (Fontaine's
- * structure).
+ * structure). A synthetic weight's faces are written again inside
+ * `@supports syntheticXHeightKept`, whole and in the same order, sized for
+ * the kept x-height: being later, they win in the engines that match.
  */
 export function fallbackFaces(
   alias: string,
@@ -224,11 +243,10 @@ export function fallbackFaces(
   candidates: readonly FallbackCandidate[] = fallbackCandidates
 ): { css: string; families: string[] } {
   const name = `${alias} fallback`
-  const rules: string[] = []
-  for (const s of sources) {
+  const faces = (s: FallbackSource) => {
     const { sized, unsized } = rankFallbacks(s, generic, candidates)
     const bold = weightClass(s.weight) === 700
-    const faces: string[] = unsized.map(
+    const out: string[] = unsized.map(
       (family) =>
         `@font-face{font-family:${JSON.stringify(name)};src:${source(
           localNames(family, bold)
@@ -236,7 +254,7 @@ export function fallbackFaces(
     )
     for (const { candidate, scale } of [...sized].reverse()) {
       const em = (units: number) => units / s.unitsPerEm / scale
-      faces.push(
+      out.push(
         `@font-face{font-family:${JSON.stringify(name)};src:${source([
           ...new Set([
             ...candidate.local,
@@ -249,8 +267,14 @@ export function fallbackFaces(
         )};line-gap-override:${percent(em(s.lineGap))}}`
       )
     }
-    rules.push(...faces)
+    return out
   }
+  const rules = sources.flatMap(faces)
+  const kept = sources
+    .filter((s) => s.synthetic)
+    .flatMap((s) => faces({ ...s, synthetic: false }))
+  if (kept.length)
+    rules.push(`@supports ${syntheticXHeightKept}{\n${kept.join(`\n`)}\n}`)
   return { css: rules.join(`\n`), families: rules.length ? [name] : [] }
 }
 
