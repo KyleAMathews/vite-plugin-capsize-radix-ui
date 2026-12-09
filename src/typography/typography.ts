@@ -177,6 +177,8 @@ export class Typography {
   private readonly inputSources: readonly NativeInputFamily[]
   private readonly fonts: readonly CodeFontAnchor[]
   private readonly originalFonts: readonly CodeFontAnchor[]
+  /** False when a theme of this responsive chain lacks input face metrics. */
+  private readonly chainInputLineBox: boolean
   private readonly preparedSources: readonly PreparedFontFamily[]
   private readonly preparedBinding: ReturnType<
     typeof resolvePreparedFontSources
@@ -190,6 +192,8 @@ export class Typography {
       fonts?: readonly CodeFontAnchor[]
       inputSources?: readonly NativeInputFamily[]
       preparedSources?: readonly PreparedFontFamily[]
+      /** Package-private: whether every theme of the responsive chain has input face metrics. */
+      inputLineBox?: boolean
     } = {}
   ) {
     responsivePatches(options.responsive)
@@ -218,6 +222,7 @@ export class Typography {
       ...supplied,
     }
     this.originalFonts = context.fonts ?? []
+    this.chainInputLineBox = context.inputLineBox ?? true
     this.preparedSources = context.preparedSources ?? []
     this.preparedBinding = resolvePreparedFontSources(
       this.originalFonts,
@@ -294,14 +299,38 @@ export class Typography {
       ),
     }
   }
-  private snapshot(options: TypographyOptions): Typography {
+  private snapshot(
+    options: TypographyOptions,
+    inputLineBox = this.responsiveInputLineBox
+  ): Typography {
     return new Typography(options, {
       reference: this.reference,
       fonts: this.originalFonts,
       preparedSources: this.preparedSources,
       inputSources: this.inputSources,
+      inputLineBox,
     })
   }
+
+  /**
+   * Inputs get the line box only when every theme of the responsive chain
+   * knows its input face's metrics: a breakpoint without them would otherwise
+   * inherit an earlier breakpoint's literal box.
+   */
+  private get responsiveInputLineBox(): boolean {
+    if (!this.chainInputLineBox) return false
+    if (this.responsiveInputLineBoxMemo === undefined) {
+      let options = this.authoredOptions
+      this.responsiveInputLineBoxMemo = responsivePatches(
+        this.config.responsive
+      ).every((patch) => {
+        options = this.mergeOptions(options, patch.options)
+        return this.snapshot(options, true).inputFaceMetrics() !== undefined
+      })
+    }
+    return this.responsiveInputLineBoxMemo
+  }
+  private responsiveInputLineBoxMemo: boolean | undefined
   /** Complete scalar themes in CSS cascade order, retaining source evidence. */
   get responsiveVariants() {
     let options = this.authoredOptions
@@ -466,7 +495,8 @@ export class Typography {
    * own written metrics. Undefined when the face's vertical metrics are not
    * known: the input then keeps the engine's own line box.
    */
-  inputLineBoxAt(reference: number, themeLine: number): number | undefined {
+  /** The input face's vertical metrics and its anchor, when known. */
+  private inputFaceMetrics() {
     if (this.systemRole(`body`)) return
     const o = this.options
     const weight =
@@ -492,11 +522,17 @@ export class Typography {
             vertical: prepared.vertical,
             unitsPerEm: prepared.measurement.unitsPerEm,
           }
-        : anchor
+        : anchor.vertical && anchor
+    return metrics && { metrics, anchor }
+  }
+
+  inputLineBoxAt(reference: number, themeLine: number): number | undefined {
+    const face = this.inputFaceMetrics()
+    if (!face || !this.responsiveInputLineBox) return
     return inputLineBox(
       themeLine,
-      metrics,
-      physicalFontSize(snapFontSize(reference), anchor)
+      face.metrics,
+      physicalFontSize(snapFontSize(reference), face.anchor)
     )
   }
 
@@ -522,7 +558,10 @@ export class Typography {
       `normal`
     )
     const physical = physicalFontSize(snapFontSize(reference), anchor)
-    return `max(${box}px, ${box / physical}em)`
+    // The em ratio is taken against a size a little above the physical one:
+    // Firefox stores the computed size on 1/60px, which can put 1em just
+    // above it, and the px term must win at the step's own size everywhere.
+    return `max(${box}px, ${box / (physical + 1 / 30)}em)`
   }
 
   /** The input line box at scale step `step` (1-based), literal px. */
@@ -546,7 +585,7 @@ export class Typography {
     return this.inputLineBox(3) === undefined
       ? {
           status: `unverified`,
-          reason: `The input face's vertical metrics are not known`,
+          reason: `The input face's vertical metrics are not known (in this theme or one of its responsive breakpoints)`,
         }
       : { status: `ready` }
   }

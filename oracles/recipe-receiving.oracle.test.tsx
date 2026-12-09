@@ -54,6 +54,8 @@ import {
 } from "@tanstack/oracles"
 import { codeAnchors, codeFontSources } from "./code-font-inputs"
 import { physical as appearancePhysical } from "./apparent-size-model"
+import { literalSize } from "./font-size-grid-model"
+import { faceFromAnchor, normalInEveryEngine } from "./line-box-models"
 import { Typography, verticalProfiles, bodySize } from "../src/typography"
 import { createRadixThemeOptions } from "../src/typography/radix"
 import { createBaseUIThemeOptions } from "../src/typography/base-ui"
@@ -836,7 +838,36 @@ for (const law of [
           utilityLine: body * 0.875 * 1.5,
           utilityTitle: body * 1.125,
           nativeFrame: body * 2.25 * density,
-          nativeInput: body * 1.4375,
+          // The MUI editor's height is the input line box when the body
+          // face's vertical metrics are known: max(theme line height, the
+          // face's normal in every engine) (decision by Kyle Mathews,
+          // 2026-12-07: input line box is max(theme line height, the face's
+          // full ink height), consistent across engines); else MUI's own.
+          nativeInput: (() => {
+            // Each breakpoint's body face: Work Sans 400, then Source Serif 4
+            // 700 from 600px, then Work Sans 400 again from 900px. Only a
+            // chain whose every face is known gets the line box.
+            const faceOf = (w: number) =>
+              supplied(h).find((f) =>
+                w >= 600 && w < 900
+                  ? f.family === sourceFamilies[1] &&
+                    f.weight === 700 &&
+                    f.style === `normal`
+                  : f.family === sourceFamilies[0] &&
+                    f.weight === 400 &&
+                    f.style === `normal`
+              )
+            const face = h.sources ? faceOf(width) : undefined
+            return face && [599, 600, 900].every((w) => faceOf(w))
+              ? Math.max(
+                  line,
+                  normalInEveryEngine(
+                    faceFromAnchor(face),
+                    appearancePhysical(literalSize(body), face)
+                  )
+                )
+              : body * 1.4375
+          })(),
           smallButton: h.sources ? null : (body * 13) / 14,
           paragraphGap: defaultGap,
           paragraphIndent: indent ? body * 1.5 : 0,
