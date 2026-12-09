@@ -1,5 +1,5 @@
 import { activeFontSize, nativeFontSizeTokens } from "./font-normalization"
-import type { Stylesheet } from "./typography"
+import type { StyleRules } from "./typography"
 
 /** typography.js prose defaults, scoped and expressed in the resolved rhythm. */
 export function createProseStyles({
@@ -18,7 +18,7 @@ export function createProseStyles({
   bodyFontStyle: Record<string, string>
   codeFamily: string
   boldWeight: string
-}): Stylesheet {
+}): StyleRules {
   const prose = `${scope} .type-prose`,
     gap = rhythm * blockMarginBottom,
     half = `${gap / 2}px`

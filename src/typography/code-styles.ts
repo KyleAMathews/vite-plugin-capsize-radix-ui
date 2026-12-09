@@ -1,5 +1,5 @@
 import { snappedPx, snapFontSize } from "./font-size-grid"
-import type { Typography, Stylesheet } from "./typography"
+import type { Typography, StyleRules } from "./typography"
 
 const variants = [
   `normal`,
@@ -19,7 +19,7 @@ const activeSize = `calc(var(--type-code-normal-size) * (1 - var(--type-code-is-
 
 // Registered lengths compute relative units at the source boundary. Untyped
 // custom properties would re-evaluate em when nested code changes font size.
-function codeLengthRegistrations(): Stylesheet {
+function codeLengthRegistrations(): StyleRules {
   return Object.fromEntries(
     variants.map((name) => [
       `@property --type-code-${name}-size`,
@@ -139,7 +139,7 @@ export function codeInlineStyle(theme: Typography): Record<string, string> {
     "line-height": `var(--type-code-inline-line-height, var(--type-code-source-line-height, inherit))`,
   }
 }
-export function createCodeStyles(theme: Typography, scope: string): Stylesheet {
+export function createCodeStyles(theme: Typography, scope: string): StyleRules {
   const code = `:is(code,kbd,samp,.rt-Code):where(:not(pre))`,
     inline = codeInlineStyle(theme),
     blockSize = Number.parseFloat(theme.options.codeBlockFontSize),
@@ -148,7 +148,7 @@ export function createCodeStyles(theme: Typography, scope: string): Stylesheet {
       theme.options.codeBlockLineHeight === `body`
         ? theme.tokens[2].bodyLineHeight!
         : theme.resolveLineHeight(blockSize, theme.options.codeBlockLineHeight)
-  const rules: Stylesheet = {
+  const rules: StyleRules = {
     ...codeLengthRegistrations(),
     [`${scope} :is(p,h1,h2,h3,h4,h5,h6,li,dt,dd,td,th,figcaption, .rt-Text,.rt-Heading,.MuiTypography-root:not(code,kbd,samp,pre))`]:
       { "--type-code-inline-line-height": `0px` },
@@ -205,8 +205,8 @@ export function createCodeStyles(theme: Typography, scope: string): Stylesheet {
 export function nativeCodeWeightStyles(
   theme: Typography,
   scope: string
-): Stylesheet {
-  const result: Stylesheet = {}
+): StyleRules {
+  const result: StyleRules = {}
   for (const [name, weight] of [
     [`regular`, theme.options.bodyWeight],
     [`bold`, theme.options.boldWeight],

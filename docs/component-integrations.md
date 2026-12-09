@@ -25,8 +25,11 @@ Mark its wrapper and any portalled copies explicitly:
 <article class="article-type" data-typography-scope>...</article>
 ```
 
-`toJSON()` retains its flat selector/declaration map. A consumer that emits that
-map itself must preserve these boundaries; the flat map alone is not isolated.
+`toJSON()` retains its selector/declaration map, with one level of nesting for
+engine-conditional at-rule keys such as `@supports (-moz-appearance: none)`
+(see [Scoped styles](typography-engine.md#scoped-styles)). A consumer that
+emits that map itself must preserve these boundaries and write each nested key
+as its at-rule; the map alone is not isolated.
 
 ## Native spacing
 

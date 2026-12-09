@@ -55,9 +55,18 @@ internal unit for this exterior protection and reference placement.
 custom `scope` selects the root; put `data-typography-scope` on each root and
 portalled copy so outer themes stop before it. Each distinct theme needs a
 distinct selector. The component adapters return marked root/portal props.
-`toJSON()` remains a flat map for stylesheet consumers and inspection; callers
-emitting that map must add their own scope boundary. Current `@scope` browser
-support is required.
+`toJSON()` remains a selector → declaration map for stylesheet consumers and
+inspection; callers emitting that map must add their own scope boundary.
+Current `@scope` browser support is required.
+
+The map's `@font-face N` keys are faces. An engine-conditional rule is one
+nested at-rule key, written at the top level like the faces: the system
+stack's Firefox override is
+`"@supports (-moz-appearance: none)": { ":root": { … } }`. Decision by Kyle
+Mathews (GitHub KyleAMathews), 2026-12-09: toJSON() carries
+engine-conditional rules as nested at-rule keys; the `Stylesheet` type allows
+one level of at-rule nesting. `isNestedRuleKey(key)` tells such a key from a
+selector, a face or an `@property` registration.
 
 ## Character coverage and exterior profiles
 
@@ -136,7 +145,7 @@ const reading = new Typography({
 })
 reading.scale(0.5) // CSS style object: { fontSize, lineHeight }
 reading.rhythm(0.5) // CSS length; 9px; half the normalized body size
-reading.toJSON() // selector → declaration map
+reading.toJSON() // selector → declaration map, plus faces and @supports rules
 reading.toString() // scoped CSS
 reading.createStyles() // same CSS string
 ```
@@ -534,7 +543,10 @@ Inter's measurements. Then:
 - Firefox rounds the size that `font-size-adjust` produces to a whole pixel,
   for every font. In Firefox only (`@supports (-moz-appearance: none)`) the
   stack drops the Apple keywords and `font-size-adjust`, so it renders only
-  exact faces; on macOS it shows Helvetica Neue instead of SF Pro.
+  exact faces; on macOS it shows Helvetica Neue instead of SF Pro. `toJSON()`
+  carries this rule as its `@supports (-moz-appearance: none)` key; a
+  consumer that emits the map without it renders Firefox with the default
+  stack and rounded sizes.
 
 The family and adjustment are custom properties (`--type-system-family`,
 `--type-system-size-adjust`) with the default values as their fallbacks, so

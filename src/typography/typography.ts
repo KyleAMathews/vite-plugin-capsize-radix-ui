@@ -18,6 +18,8 @@ import {
 } from "./paragraphs"
 import { responsivePatches, responsiveQuery } from "./responsive"
 import { declarationMap, scalarStylesheet } from "./internal-symbols"
+import { isNestedRuleKey } from "./stylesheet-shape"
+export { isNestedRuleKey, unnestedRules } from "./stylesheet-shape"
 import { renderScalarStylesheet, renderStylesheetSnapshots } from "./stylesheet"
 import {
   createControlLabelStyle,
@@ -106,8 +108,65 @@ export interface TypographyToken {
   bodyLineHeight: number | null
   headingLineHeight: number | null
 }
-export type Stylesheet = Record<string, Record<string, string>>
+/** Declarations of one selector, or descriptors of one `@font-face`. */
+export type StyleDeclarations = Record<string, string>
+/** Selector (or `@font-face N`) → declarations, with no at-rule nesting. */
+export type StyleRules = Record<string, StyleDeclarations>
+/**
+ * toJSON(): selector → declarations. An engine-conditional at-rule key such as
+ * `@supports (-moz-appearance: none)` maps one level deeper, to selector (or
+ * `@font-face N`) → declarations; emit it as that at-rule wrapping its rules.
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-09: toJSON()
+ * carries engine-conditional rules as nested at-rule keys, e.g.
+ * '@supports (-moz-appearance: none)': { ':root': {...} }; the Stylesheet type
+ * allows one level of at-rule nesting.
+ */
+export type Stylesheet = Record<string, StyleDeclarations | StyleRules>
 export { declarationMap }
+/** Top-level `prelude { body }` blocks; bodies may nest braces and quotes. */
+function cssBlocks(text: string): [prelude: string, body: string][] {
+  const blocks: [string, string][] = []
+  let start = 0
+  while (start < text.length) {
+    const open = text.indexOf(`{`, start)
+    if (open < 0) break
+    let depth = 1,
+      quote = ``,
+      i = open + 1
+    for (; i < text.length && depth; i++) {
+      const c = text[i]
+      if (quote) {
+        if (c === quote) quote = ``
+      } else if (c === `"` || c === `'`) quote = c
+      else if (c === `{`) depth++
+      else if (c === `}`) depth--
+    }
+    blocks.push([text.slice(start, open).trim(), text.slice(open + 1, i - 1)])
+    start = i
+  }
+  return blocks
+}
+/**
+ * Face CSS as toJSON() entries: each `@font-face` is `@font-face N`, numbered
+ * in emission order; a grouping at-rule (`@supports …`) is one nested key
+ * whose rules are selectors or further `@font-face N` faces.
+ */
+function faceStylesheet(css: string): Stylesheet {
+  const out: Stylesheet = {}
+  let faces = 0
+  for (const [prelude, body] of cssBlocks(css)) {
+    if (prelude === `@font-face`)
+      out[`@font-face ${++faces}`] = parseDescriptors(body)
+    else if (isNestedRuleKey(prelude)) {
+      const rules = (out[prelude] ?? {}) as StyleRules
+      for (const [inner, declarations] of cssBlocks(body))
+        rules[inner === `@font-face` ? `@font-face ${++faces}` : inner] =
+          parseDescriptors(declarations)
+      out[prelude] = rules
+    }
+  }
+  return out
+}
 /** Descriptors of one @font-face body; values may hold commas, quotes and parentheses. */
 function parseDescriptors(body: string): Record<string, string> {
   const out: Record<string, string> = {}
@@ -996,6 +1055,11 @@ export class Typography {
    * …, in the order toString() writes them, with its descriptors as the value
    * (`font-family`, `src`, `font-weight`, `size-adjust`, …). Consumers that
    * write CSS emit each key's descriptors as one `@font-face` block.
+   *
+   * Engine-conditional rules are nested at-rule keys (isNestedRuleKey): the
+   * system stack's Firefox override is
+   * `"@supports (-moz-appearance: none)": { ":root": { … } }`. Emit such a key
+   * as the at-rule wrapping its rules, at the top level like the faces.
    */
   toJSON(options: StylesheetOptions = {}): Stylesheet {
     if (this.referenceStatus.status === `unverified`) return {}
@@ -1003,22 +1067,22 @@ export class Typography {
     return { ...faces, ...this[declarationMap](options) }
   }
 
-  /** The `@font-face` rules of this theme alone, as descriptor maps (see toJSON). */
+  /**
+   * The face CSS of this theme alone (see toJSON): `@font-face N` descriptor
+   * maps, and the engine-conditional rules written with them (the Firefox
+   * system-family override) as nested at-rule keys.
+   */
   private fontFaceDescriptors(): Stylesheet {
-    const css = [
-      ...this.inputFaceStyles([this]),
-      ...this.fallbackFaceStyles([this]),
-    ]
-    const faces: Stylesheet = {}
-    for (const block of css.join(`\n`).matchAll(/@font-face\s*\{([^}]*)\}/g))
-      faces[`@font-face ${Object.keys(faces).length + 1}`] = parseDescriptors(
-        block[1]
-      )
-    return faces
+    return faceStylesheet(
+      [
+        ...this.inputFaceStyles([this]),
+        ...this.fallbackFaceStyles([this]),
+      ].join(`\n`)
+    )
   }
 
   /** Package-private: the selector map without faces; the scalar emitters use it. */
-  [declarationMap](options: StylesheetOptions = {}): Stylesheet {
+  [declarationMap](options: StylesheetOptions = {}): StyleRules {
     if (this.referenceStatus.status === `unverified`) return {}
     const { adapter = `css`, scope = `.typography`, density = 1 } = options
     const { options: o } = this,
@@ -1066,7 +1130,7 @@ export class Typography {
       "font-family": this.fontFamily(heading ? `heading` : `body`),
       "font-weight": String(heading ? o.headerWeight : o.bodyWeight),
     })
-    const rules: Stylesheet = {
+    const rules: StyleRules = {
       [scope]: root,
       [`${scope} .type-flow`]: { display: `flex`, "flex-direction": `column` },
       [`${scope} .type-flow > :where(p, h1, h2, h3, h4, h5, h6)`]: {

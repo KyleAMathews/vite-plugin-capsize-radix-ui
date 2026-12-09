@@ -35,8 +35,10 @@ body size; an explicit code-block size stays explicit. `atWidth()` returns a new
 scalar theme with the same supplied font/source evidence. Helpers on the
 original instance, including `rhythm()` and `scale()`, describe the base state.
 
-`toJSON()` also describes the base scalar stylesheet. Use `toString()`,
-`createStyles()` or an adapter factory for the complete query schedule. Native
+`toJSON()` also describes the base scalar stylesheet. Its only nested at-rule
+keys are engine-conditional rules such as `@supports (-moz-appearance: none)`;
+it holds no width queries. Use `toString()`, `createStyles()` or an adapter
+factory for the complete query schedule. Native
 MUI and shadcn output participates in the same schedule, including MUI Stack
 spacing and native control roles, and Tailwind utilities consuming `--spacing`.
 MUI's scalar theme metadata still describes the base theme; responsive CSS

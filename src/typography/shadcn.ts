@@ -1,6 +1,7 @@
 import { snappedPx } from "./font-size-grid"
 import { optimizeStylesheet, splitStylesheet } from "./css-optimizer"
 import { scopeStyles } from "./scope-styles"
+import { unnestedRules } from "./stylesheet-shape"
 import type { Typography } from "./typography"
 import { baseUIThemePacket } from "./base-ui-packet"
 import { scalarStylesheet } from "./stylesheet"
@@ -141,7 +142,7 @@ ${utilityRules(`${prefix}\\:`)}
   ].join(`\n`)
   const title = {
     ...typography.fontStyle(true, base * nativeText.lg),
-    "font-family": typography.toJSON({ scope: `:scope` })[
+    "font-family": unnestedRules(typography.toJSON({ scope: `:scope` }))[
       `:scope .type-flow > :where(h1:not(.rt-Heading):not(.MuiTypography-root))`
     ][`font-family`],
     "font-weight": String(typography.options.headerWeight),

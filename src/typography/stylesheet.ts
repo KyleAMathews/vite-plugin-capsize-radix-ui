@@ -68,6 +68,7 @@ function bindCodeCaptures(rules: CodeCaptureRules): CodeCaptureRules {
 
 import { omitRepeatedCustomProperties } from "./responsive-invariants"
 import type { Typography, StylesheetOptions } from "./typography"
+import { unnestedRules } from "./stylesheet-shape"
 import { scalarStylesheet } from "./internal-symbols"
 import { scopeStyles } from "./scope-styles"
 import { serializeStylesheetRules } from "./stylesheet-groups"
@@ -78,11 +79,13 @@ export { scalarStylesheet }
 /**
  * The theme's selector rules, read through its public toJSON() as before faces
  * joined the JSON, so a subclass that overrides toJSON still shapes toString().
- * The `@font-face N` keys are dropped: the emitters write faces themselves.
+ * The `@font-face N` keys and the nested at-rule keys (the engine-conditional
+ * rules written with the faces) are dropped: the emitters write faces and
+ * their rules themselves.
  */
 const selectorRules = (theme: Typography, options: StylesheetOptions) =>
   Object.fromEntries(
-    Object.entries(theme.toJSON(options)).filter(
+    Object.entries(unnestedRules(theme.toJSON(options))).filter(
       ([key]) => !key.startsWith(`@font-face `)
     )
   )

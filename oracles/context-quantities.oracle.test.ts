@@ -532,10 +532,16 @@ interface Snapshot {
   registrations: Record<string, Record<string, string>>
   /** The @font-face rules toJSON carries, as descriptor maps. */
   faces: Record<string, string>[]
+  /** Engine-conditional at-rule keys (`@supports …`) with their nested rules. */
+  conditional: Record<string, unknown>
 }
 /** Document-wide at-rules in a toJSON map: not selectors. */
 const registration = (key: string) => key.startsWith(`@property `)
 const face = (key: string) => key.startsWith(`@font-face `)
+// Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-09: toJSON() carries
+// engine-conditional rules as nested at-rule keys. They are page-wide, like faces.
+const conditional = (key: string) =>
+  key.startsWith(`@`) && !registration(key) && !face(key)
 /**
  * Faces are page-wide: the same family, weight, style and source is one face.
  * (A fallback family has one face per local font, the browser using the ones
@@ -606,13 +612,18 @@ function driver(
         // @property registers a type and @font-face a face, not a selector.
         // Retain these declarations separately so context-independent
         // registrations remain observable, and faces can be compared.
-        rules: Object.keys(css).filter((key) => !registration(key) && !face(key)),
+        rules: Object.keys(css).filter(
+          (key) => !registration(key) && !face(key) && !conditional(key)
+        ),
         registrations: Object.fromEntries(
           Object.entries(css).filter(([key]) => registration(key))
         ),
         faces: Object.entries(css)
           .filter(([key]) => face(key))
-          .map(([, value]) => value),
+          .map(([, value]) => value) as Record<string, string>[],
+        conditional: Object.fromEntries(
+          Object.entries(css).filter(([key]) => conditional(key))
+        ),
       })
     }
     const root = snapshot(theme),
@@ -760,6 +771,16 @@ const properties = [
             return `conflicting @font-face emitted for ${id}: ${seen} vs ${descriptors}`
           faces.set(id, descriptors)
         }
+      // A page-wide engine-conditional rule is one rule in every context.
+      const rules = new Map<string, string>()
+      for (const key of keys)
+        for (const [at, value] of Object.entries(o[key]?.conditional ?? {})) {
+          const seen = rules.get(at),
+            body = JSON.stringify(value)
+          if (seen !== undefined && seen !== body)
+            return `conflicting ${at} rule emitted: ${seen} vs ${body}`
+          rules.set(at, body)
+        }
       for (const key of keys) {
         const snapshot = o[key],
           e = m[key]
@@ -870,6 +891,32 @@ for (const p of properties)
                           ...o.local!.faces,
                           { ...first, "size-adjust": `150%` },
                         ],
+                      },
+                    },
+                  }
+                }),
+            },
+            {
+              name: `conflicting engine-conditional rule`,
+              law: p.law,
+              // Every context on the system stack emits the Firefox override.
+              history: { constructed: `defaults` },
+              corrupt: (trace: readonly Observation[]) =>
+                trace.map((item) => {
+                  const o = item.value as Outcome
+                  const at = `@supports (-moz-appearance: none)`
+                  return {
+                    ...item,
+                    value: {
+                      ...o,
+                      local: {
+                        ...o.local!,
+                        conditional: {
+                          ...o.local!.conditional,
+                          [at]: {
+                            ":root": { "--type-system-family": `serif` },
+                          },
+                        },
                       },
                     },
                   }

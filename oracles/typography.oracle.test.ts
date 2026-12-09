@@ -369,7 +369,7 @@ interface Outcome {
   defaultRhythm: string | null
   referenceSizes: number[]
   status: { status: string; missingSizes: number[] }
-  json: Record<string, Record<string, string>>
+  json: Record<string, Record<string, string | Record<string, string>>>
   css: string
   alias: string
 }

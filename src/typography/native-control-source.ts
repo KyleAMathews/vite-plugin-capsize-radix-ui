@@ -1,5 +1,5 @@
 import { snappedPx } from "./font-size-grid"
-import type { Typography, Stylesheet } from "./typography"
+import type { Typography, StyleRules } from "./typography"
 import { codeSourceStyle } from "./code-styles"
 import { createTextStyle } from "./text-style"
 import { createReferenceLayout } from "./reference-layout"
@@ -255,7 +255,7 @@ function inheritedCodeCaptures(): Record<string, string> {
 function inheritedNativeSourceRules(
   theme: Typography,
   scope: string
-): Stylesheet {
+): StyleRules {
   const style: Record<string, string> = {
     ...buttonSource(theme, theme.tokens[2].fontSize, `inherited`),
     ...inheritedCodeCaptures(),
@@ -302,7 +302,7 @@ function inheritedNativeSourceRules(
 function nativePrefixSizes(prefix: string): string {
   return `:is(${Array.from({ length: 9 }, (_, i) => `.${prefix}rt-r-size-${i + 1}`).join(`,`)})`
 }
-function plainNativeCaptureRules(scope: string): Stylesheet {
+function plainNativeCaptureRules(scope: string): StyleRules {
   const prefixes = Object.keys(breakpoints).map((prefix) => `${prefix}\\:`)
   const sizes = `:is(${prefixes.map((prefix) => nativePrefixSizes(prefix)).join(`,`)})`
   return {
@@ -318,7 +318,7 @@ function plainNativeReferenceQueries(
     `:scope :where(${role}${sizes})${nativeCodeGuard}`
   const heading = `.rt-Heading:not(.rt-Button,.rt-Strong,.rt-Quote)`
   const text = `.rt-Text:not(.rt-Button,.rt-Heading,.rt-Em,.rt-Strong,.rt-Quote)`
-  const rules: Stylesheet = {
+  const rules: StyleRules = {
     [selector(nativePrefixSizes(prefix))]: inheritedCodeCaptures(),
   }
   for (const [index, token] of theme.tokens.entries()) {
@@ -384,9 +384,9 @@ export function radixButtonSourceRules(
   scope: string,
   prefix = ``,
   queryBindings = false
-): Stylesheet {
+): StyleRules {
   const roles = nativeRoleSelectors()
-  const rules: Stylesheet = Object.fromEntries(
+  const rules: StyleRules = Object.fromEntries(
     roles.flatMap(([selector, role]) => [
       ...(!prefix
         ? [
@@ -426,7 +426,7 @@ export function radixButtonSourceRules(
 
 // Only generated native query selectors enter this serializer. Ordinary comma
 // branches keep specificity and var() resolution on every original element.
-function serializeNativeQueryRules(rules: Stylesheet): string {
+function serializeNativeQueryRules(rules: StyleRules): string {
   type Rule = [string, Record<string, string>]
   const entries = Object.entries(rules)
   const groups = new Map<
@@ -493,7 +493,7 @@ type NativeStyle = Record<string, string>
 // Four own-size roles partition native Buttons after inherited Strong/Quote
 // and Em-without-Heading are excluded. Heading may share Em and still wins.
 function nativeQueryMatrix(
-  rules: Stylesheet,
+  rules: StyleRules,
   prefix: string
 ): NativeStyle[][] | undefined {
   const roles = nativeRoleSelectors(),
@@ -577,7 +577,7 @@ function serializeDisjointNativeRoles(
     )
     .join(`\n\n`)
 }
-function serializeNativeMatrix(rules: Stylesheet, prefix: string): string {
+function serializeNativeMatrix(rules: StyleRules, prefix: string): string {
   const matrix = nativeQueryMatrix(rules, prefix)
   if (!matrix) return serializeNativeQueryRules(rules)
   const remaining = matrix.map((row) => row.map((style) => ({ ...style })))
@@ -649,7 +649,7 @@ function nativeExpressionBindings(theme: Typography) {
   const fields = nativeRoleSelectors().map(
     () => new Map<string, { value: string; alias: string }>()
   )
-  const publishers: Stylesheet = {}
+  const publishers: StyleRules = {}
   if (!sample) return { fields, publishers }
   const roles = nativeRoleSelectors()
   sample.forEach((row, r) => {
@@ -678,10 +678,10 @@ function nativeExpressionBindings(theme: Typography) {
   return { fields, publishers }
 }
 function bindNativeExpressions(
-  rules: Stylesheet,
+  rules: StyleRules,
   prefix: string,
   fields: ReturnType<typeof nativeExpressionBindings>[`fields`]
-): Stylesheet {
+): StyleRules {
   const matrix = nativeQueryMatrix(rules, prefix)
   if (!matrix) return rules
   const owners = matrix.flatMap((row, index) => row.map(() => index))

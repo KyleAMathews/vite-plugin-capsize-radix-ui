@@ -1,6 +1,6 @@
-import type { Stylesheet } from "./typography"
+import type { StyleRules } from "./typography"
 type Footprint = [selector: string, value: string][]
-const footprints = (rules: Stylesheet) => {
+const footprints = (rules: StyleRules) => {
   const result = new Map<string, Footprint>()
   for (const [selector, style] of Object.entries(rules))
     for (const [property, value] of Object.entries(style)) {
@@ -13,8 +13,8 @@ const footprints = (rules: Stylesheet) => {
 }
 /** Keep each complete constant custom-property footprint on its original base elements. */
 export function omitRepeatedCustomProperties(
-  snapshots: readonly Stylesheet[]
-): Stylesheet[] {
+  snapshots: readonly StyleRules[]
+): StyleRules[] {
   if (snapshots.length < 2) return [...snapshots]
   const collected = snapshots.map(footprints)
   const invariant = new Set(

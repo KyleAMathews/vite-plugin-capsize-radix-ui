@@ -1,4 +1,4 @@
-import type { Typography, Stylesheet } from "./typography"
+import type { Typography, StyleRules } from "./typography"
 import { serializeStylesheetRules } from "./stylesheet-groups"
 
 // Shared by separately bundled entries; this is build context, not a theme flag.
@@ -85,7 +85,7 @@ export function portableBlockStyle(
 
 // The family switch stays local to managed lines. Every explicit family in the
 // scalar producer retains its role; controls reset the inherited rendering vars.
-function sourceRules(theme: Typography, rules: Stylesheet): Stylesheet {
+function sourceRules(theme: Typography, rules: StyleRules): StyleRules {
   const sources = new Map(
     roles.map((role) => [
       theme.fontFamily(role),
@@ -105,14 +105,14 @@ function sourceRules(theme: Typography, rules: Stylesheet): Stylesheet {
 /** Receive full scalar rules, before responsive invariant pruning. */
 export function portableBlockStylesheet(
   theme: Typography,
-  rules: Stylesheet,
+  rules: StyleRules,
   force = false
 ) {
   if (!Object.keys(rules).length) return { rules, css: `` }
   if (!theme[blockFontFamilies]() && !force) return { rules, css: `` }
   const active = theme[blockFontFamilies]() !== undefined
   const control = `:scope :is(${controlTargets})${outsideCode}`
-  const fallback: Stylesheet = {
+  const fallback: StyleRules = {
     [`:scope`]: {
       "--type-block-enabled": active ? `""` : `none`,
       ...renderFamilies(theme, false),

@@ -3,12 +3,15 @@ export {
   Typography as default,
   typographySteps,
   verticalProfiles,
+  isNestedRuleKey,
 } from "./typography"
 export type {
   TypographyOptions,
   TypographyToken,
   StylesheetOptions,
   Stylesheet,
+  StyleRules,
+  StyleDeclarations,
   InterReference,
   Leading,
 } from "./typography"

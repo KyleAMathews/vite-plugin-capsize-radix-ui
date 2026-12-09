@@ -16,7 +16,8 @@ const histories = createBrowserHistory(async (owner: HistoryOwner) => {
   )
   return page
 })
-type Styles = Record<string, Record<string, string>>
+// A nested at-rule key (`@supports …`) maps to selector → declarations.
+type Styles = Record<string, Record<string, string | Record<string, string>>>
 export interface FacadeFrame {
   origin: number[]
   targets: {
@@ -32,17 +33,33 @@ export interface FacadeFrame {
   inlinePadding: number[]
   controlPadding: number[]
 }
-// toJSON() keys each @font-face rule as `@font-face N`; its descriptors are the value.
+// toJSON() keys each @font-face rule as `@font-face N`; its descriptors are the
+// value. A grouping at-rule key (`@supports …`, `@media …`) wraps one level of
+// such rules (decision 2026-12-09, src/typography/typography.ts#Stylesheet).
+const grouping = (key: string) =>
+  key.startsWith(`@`) &&
+  !key.startsWith(`@font-face`) &&
+  !key.startsWith(`@property`)
+const ruleCSS = (selector: string, declarations: Record<string, unknown>) =>
+  (selector.startsWith(`@font-face `) ? `@font-face` : selector) +
+  `{` +
+  Object.entries(declarations)
+    .map(([p, v]) => p + `:` + v + `;`)
+    .join(``) +
+  `}`
 const declarationCSS = (json: Styles) =>
   Object.entries(json)
-    .map(
-      ([selector, declarations]) =>
-        (selector.startsWith(`@font-face `) ? `@font-face` : selector) +
-        `{` +
-        Object.entries(declarations)
-          .map(([p, v]) => p + `:` + v + `;`)
-          .join(``) +
-        `}`
+    .map(([key, value]) =>
+      grouping(key)
+        ? key +
+          `{` +
+          Object.entries(value)
+            .map(([selector, declarations]) =>
+              ruleCSS(selector, declarations as Record<string, string>)
+            )
+            .join(``) +
+          `}`
+        : ruleCSS(key, value)
     )
     .join(`\n`)
 const lines = (id: string) =>

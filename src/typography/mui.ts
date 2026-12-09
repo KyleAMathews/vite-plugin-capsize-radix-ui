@@ -1,6 +1,7 @@
 import { snapFontSize } from "./font-size-grid"
 import { createMuiRolePruner } from "./mui-role-invariants"
 import { splitStylesheet } from "./css-optimizer"
+import { unnestedRules } from "./stylesheet-shape"
 import {
   portableBlockStyle,
   portableBlockQuery,
@@ -132,7 +133,7 @@ function createMuiScalarThemeOptions(
   // The text editor's height: MUI's frame keeps it; the input line box sits in it.
   const editorHeight = tokens[2].fontSize * 1.4375
   const inputBox = typography.inputLineBoxCSS(3)
-  const stylesheet = typography.toJSON({ density })
+  const stylesheet = unnestedRules(typography.toJSON({ density }))
   const root = cssObject(stylesheet[`.typography`])
   const role = (index: number, heading = false) => {
     const token = tokens[index]
