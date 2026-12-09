@@ -328,12 +328,15 @@ function createMuiScalarThemeOptions(
               ...(inputBox
                 ? {
                     lineHeight: inputBox,
-                    height: inputBox,
+                    // MUI's editor height is its frame: a taller line box
+                    // keeps that content box and extends into MUI's padding
+                    // (decision by Kyle Mathews, 2026-12-09).
+                    height: `min(${inputBox}, ${editorHeight}px)`,
                     // Whole-pixel centering keeps the editor on the raster
                     // phase of MUI's own padding edge; the margins fill MUI's
                     // editor height, so the margin box is the frame.
-                    marginBlockStart: `round(nearest, calc((${editorHeight}px - ${inputBox}) / 2), 1px)`,
-                    marginBlockEnd: `calc(${editorHeight}px - ${inputBox} - round(nearest, calc((${editorHeight}px - ${inputBox}) / 2), 1px))`,
+                    marginBlockStart: `max(0px, round(nearest, calc((${editorHeight}px - ${inputBox}) / 2), 1px))`,
+                    marginBlockEnd: `max(0px, calc(${editorHeight}px - ${inputBox} - round(nearest, calc((${editorHeight}px - ${inputBox}) / 2), 1px)))`,
                   }
                 : { lineHeight: `normal` }),
             },

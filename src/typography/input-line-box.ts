@@ -30,19 +30,24 @@ export function normalLineHeights(
   size: number
 ): number[] {
   const k = size / unitsPerEm
+  // Firefox stores a computed font size on whole app units (1/60px), so its
+  // normal is that of the stored size, not the exact one.
+  const gecko = Math.round(size * 60) / 60
   const selected = v.useTypoMetrics ? v.typo : v.hhea
   const rounded = (m: VerticalMetrics[`hhea`]) =>
     Math.round(m.ascent * k) +
     Math.round(m.descent * k) +
     Math.round(m.lineGap * k)
-  const firefoxMac = () => {
+  const firefoxMac = (size: number) => {
+    const k = size / unitsPerEm
     const sum =
       Math.ceil(selected.ascent * k) +
       Math.ceil(selected.descent * k) +
       selected.lineGap * k
     return sum <= size ? 1.2 * size : sum
   }
-  const firefoxWindows = () => {
+  const firefoxWindows = (size: number) => {
+    const k = size / unitsPerEm
     const m = v.useTypoMetrics
       ? v.typo
       : {
@@ -65,7 +70,7 @@ export function normalLineHeights(
       ? 1.2 * size
       : size + internal + external
   }
-  const firefoxLinux = () => {
+  const firefoxLinux = (size: number) => {
     const y16 = Math.round((Math.round(size * 64) * 65536) / unitsPerEm)
     const scale = y16 / 65536 / 64
     const fixed = (units: number) => Math.round((units * y16) / 65536)
@@ -93,9 +98,9 @@ export function normalLineHeights(
   return [
     rounded(v.hhea), // Chromium and WebKit on macOS
     rounded(selected), // Chromium on Windows and Linux
-    firefoxMac(),
-    firefoxWindows(),
-    firefoxLinux(),
+    firefoxMac(gecko),
+    firefoxWindows(gecko),
+    firefoxLinux(gecko),
   ]
 }
 

@@ -122,6 +122,8 @@ export type StyleRules = Record<string, StyleDeclarations>
  * allows one level of at-rule nesting.
  */
 export type Stylesheet = Record<string, StyleDeclarations | StyleRules>
+/** Which face a native input renders: the body weight, or Radix's regular 400. */
+type InputFaceKind = `body` | `regular`
 export { declarationMap }
 /** Top-level `prelude { body }` blocks; bodies may nest braces and quotes. */
 function cssBlocks(text: string): [prelude: string, body: string][] {
@@ -236,8 +238,8 @@ export class Typography {
   private readonly inputSources: readonly NativeInputFamily[]
   private readonly fonts: readonly CodeFontAnchor[]
   private readonly originalFonts: readonly CodeFontAnchor[]
-  /** False when a theme of this responsive chain lacks input face metrics. */
-  private readonly chainInputLineBox: boolean
+  /** Per input face kind: false when a theme of the responsive chain lacks its metrics. */
+  private readonly chainInputLineBox: Record<InputFaceKind, boolean>
   private readonly preparedSources: readonly PreparedFontFamily[]
   private readonly preparedBinding: ReturnType<
     typeof resolvePreparedFontSources
@@ -251,8 +253,8 @@ export class Typography {
       fonts?: readonly CodeFontAnchor[]
       inputSources?: readonly NativeInputFamily[]
       preparedSources?: readonly PreparedFontFamily[]
-      /** Package-private: whether every theme of the responsive chain has input face metrics. */
-      inputLineBox?: boolean
+      /** Package-private: whether every theme of the responsive chain has each input face's metrics. */
+      inputLineBox?: Record<InputFaceKind, boolean>
     } = {}
   ) {
     responsivePatches(options.responsive)
@@ -281,7 +283,10 @@ export class Typography {
       ...supplied,
     }
     this.originalFonts = context.fonts ?? []
-    this.chainInputLineBox = context.inputLineBox ?? true
+    this.chainInputLineBox = context.inputLineBox ?? {
+      body: true,
+      regular: true,
+    }
     this.preparedSources = context.preparedSources ?? []
     this.preparedBinding = resolvePreparedFontSources(
       this.originalFonts,
@@ -360,7 +365,10 @@ export class Typography {
   }
   private snapshot(
     options: TypographyOptions,
-    inputLineBox = this.responsiveInputLineBox
+    inputLineBox: Record<InputFaceKind, boolean> = {
+      body: this.responsiveInputLineBox(`body`),
+      regular: this.responsiveInputLineBox(`regular`),
+    }
   ): Typography {
     return new Typography(options, {
       reference: this.reference,
@@ -376,20 +384,26 @@ export class Typography {
    * knows its input face's metrics: a breakpoint without them would otherwise
    * inherit an earlier breakpoint's literal box.
    */
-  private get responsiveInputLineBox(): boolean {
-    if (!this.chainInputLineBox) return false
-    if (this.responsiveInputLineBoxMemo === undefined) {
+  private responsiveInputLineBox(kind: InputFaceKind): boolean {
+    if (!this.chainInputLineBox[kind]) return false
+    const memo = this.responsiveInputLineBoxMemo
+    if (memo[kind] === undefined) {
       let options = this.authoredOptions
-      this.responsiveInputLineBoxMemo = responsivePatches(
-        this.config.responsive
-      ).every((patch) => {
+      memo[kind] = responsivePatches(this.config.responsive).every((patch) => {
         options = this.mergeOptions(options, patch.options)
-        return this.snapshot(options, true).inputFaceMetrics() !== undefined
+        return (
+          this.snapshot(options, {
+            body: true,
+            regular: true,
+          }).inputFaceMetrics(kind) !== undefined
+        )
       })
     }
-    return this.responsiveInputLineBoxMemo
+    return memo[kind]!
   }
-  private responsiveInputLineBoxMemo: boolean | undefined
+  private readonly responsiveInputLineBoxMemo: Partial<
+    Record<InputFaceKind, boolean>
+  > = {}
   /** Complete scalar themes in CSS cascade order, retaining source evidence. */
   get responsiveVariants() {
     let options = this.authoredOptions
@@ -554,16 +568,22 @@ export class Typography {
    * own written metrics. Undefined when the face's vertical metrics are not
    * known: the input then keeps the engine's own line box.
    */
-  /** The input face's vertical metrics and its anchor, when known. */
-  private inputFaceMetrics() {
+  /**
+   * The input face's vertical metrics and its anchor, when known. A body input
+   * (Base UI, MUI, shadcn) renders the body weight; a Radix TextField renders
+   * the regular weight, 400.
+   */
+  private inputFaceMetrics(kind: InputFaceKind = `body`) {
     if (this.systemRole(`body`)) return
     const o = this.options
     const weight =
-      o.bodyWeight === `normal`
+      kind === `regular`
         ? 400
-        : o.bodyWeight === `bold`
-          ? 700
-          : o.bodyWeight
+        : o.bodyWeight === `normal`
+          ? 400
+          : o.bodyWeight === `bold`
+            ? 700
+            : o.bodyWeight
     const family = o.bodyFontFamily[0]
     const anchor = selectFontAnchor(this.fonts, family, weight, `normal`)
     if (!anchor) return
@@ -585,9 +605,13 @@ export class Typography {
     return metrics && { metrics, anchor }
   }
 
-  inputLineBoxAt(reference: number, themeLine: number): number | undefined {
-    const face = this.inputFaceMetrics()
-    if (!face || !this.responsiveInputLineBox) return
+  inputLineBoxAt(
+    reference: number,
+    themeLine: number,
+    kind: InputFaceKind = `body`
+  ): number | undefined {
+    const face = this.inputFaceMetrics(kind)
+    if (!face || !this.responsiveInputLineBox(kind)) return
     return inputLineBox(
       themeLine,
       face.metrics,
@@ -600,23 +624,15 @@ export class Typography {
    * in proportion with the input's own em when raw CSS enlarges its font, so
    * an explicit size is never clipped by the step's box.
    */
-  inputLineBoxValue(reference: number, themeLine: number): string | undefined {
-    const box = this.inputLineBoxAt(reference, themeLine)
-    if (box === undefined) return
-    const o = this.options
-    const weight =
-      o.bodyWeight === `normal`
-        ? 400
-        : o.bodyWeight === `bold`
-          ? 700
-          : o.bodyWeight
-    const anchor = selectFontAnchor(
-      this.fonts,
-      o.bodyFontFamily[0],
-      weight,
-      `normal`
-    )
-    const physical = physicalFontSize(snapFontSize(reference), anchor)
+  inputLineBoxValue(
+    reference: number,
+    themeLine: number,
+    kind: InputFaceKind = `body`
+  ): string | undefined {
+    const box = this.inputLineBoxAt(reference, themeLine, kind)
+    const face = this.inputFaceMetrics(kind)
+    if (box === undefined || !face) return
+    const physical = physicalFontSize(snapFontSize(reference), face.anchor)
     // The em ratio is taken against a size a little above the physical one:
     // Firefox stores the computed size on 1/60px, which can put 1em just
     // above it, and the px term must win at the step's own size everywhere.
@@ -624,16 +640,22 @@ export class Typography {
   }
 
   /** The input line box at scale step `step` (1-based), literal px. */
-  inputLineBox(step: number): number | undefined {
+  inputLineBox(step: number, kind: InputFaceKind = `body`): number | undefined {
     const token = this.tokens[step - 1]
-    return token && this.inputLineBoxAt(token.fontSize, token.bodyLineHeight!)
+    return (
+      token && this.inputLineBoxAt(token.fontSize, token.bodyLineHeight!, kind)
+    )
   }
 
   /** The input line box at scale step `step` (1-based), as a CSS length. */
-  inputLineBoxCSS(step: number): string | undefined {
+  inputLineBoxCSS(
+    step: number,
+    kind: InputFaceKind = `body`
+  ): string | undefined {
     const token = this.tokens[step - 1]
     return (
-      token && this.inputLineBoxValue(token.fontSize, token.bodyLineHeight!)
+      token &&
+      this.inputLineBoxValue(token.fontSize, token.bodyLineHeight!, kind)
     )
   }
 
@@ -1290,7 +1312,7 @@ export class Typography {
       const radixEnd = (box: string) =>
         `calc(${radixFrame} - ${box} - ${radixStart(box)})`
       for (const step of [1, 2, 3]) {
-        const box = this.inputLineBoxCSS(step)
+        const box = this.inputLineBoxCSS(step, `regular`)
         if (box)
           rules[
             `${scope} :where(.rt-TextFieldRoot.rt-r-size-${step}) :where(input.rt-TextFieldInput:is(:not([type]),[type="text"]))`

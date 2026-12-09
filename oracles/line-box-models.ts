@@ -6,6 +6,7 @@
 import path from "node:path"
 import { createRequire } from "node:module"
 import manifest from "../prototype/dist/manifest.json"
+import { firefoxStored } from "./font-size-grid-model"
 
 const require = createRequire(import.meta.url)
 const fontkit = createRequire(require.resolve(`@capsizecss/unpack`))(`fontkit`)
@@ -246,4 +247,10 @@ function gecko(
  * size: a line box at least this tall is never raised to normal anywhere.
  */
 export const normalInEveryEngine = (f: Face, size: number) =>
-  Math.max(...Object.values(models).map((m) => m(f, size, null).height))
+  Math.max(
+    ...Object.entries(models).map(
+      ([key, m]) =>
+        // Firefox stores a computed size on 1/60px: its normal is at that size.
+        m(f, key.endsWith(`/firefox`) ? firefoxStored(size) : size, null).height
+    )
+  )

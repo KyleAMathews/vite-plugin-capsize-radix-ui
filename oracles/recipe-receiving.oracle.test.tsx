@@ -858,12 +858,19 @@ for (const law of [
                     f.style === `normal`
               )
             const face = h.sources ? faceOf(width) : undefined
+            // MUI keeps its editor height as the frame: a taller line box
+            // extends into its padding (decision by Kyle Mathews, 2026-12-09:
+            // a host input with a fixed editor height keeps its frame; a
+            // taller line box extends into the host's padding).
             return face && [599, 600, 900].every((w) => faceOf(w))
-              ? Math.max(
-                  line,
-                  normalInEveryEngine(
-                    faceFromAnchor(face),
-                    appearancePhysical(literalSize(body), face)
+              ? Math.min(
+                  body * 1.4375,
+                  Math.max(
+                    line,
+                    normalInEveryEngine(
+                      faceFromAnchor(face),
+                      appearancePhysical(literalSize(body), face)
+                    )
                   )
                 )
               : body * 1.4375
