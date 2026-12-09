@@ -38,8 +38,10 @@
  *   confirmed in Safari 27.0 (2026-12-08) with the repro page
  *   docs/webkit-text-box-trim-padding.html: the spec stops the trim only at
  *   "intervening non-zero padding or borders" (css-inline-3), i.e. on the
- *   block axis. The premise records WebKit's actual behaviour, so this oracle
- *   fails when Safari fixes it; then WebKit joins the block-axis rule.
+ *   block axis. Safari Technology Preview already follows the spec
+ *   (2026-12-09). The premise records the shipping WebKit's behaviour, so
+ *   this oracle fails when Playwright's WebKit takes the fix; then WebKit
+ *   joins the block-axis rule.
  * - An edge above the line box (cap at a tight line height): Chromium and
  *   Firefox grow the line to it, WebKit keeps the line box. The ex edge the
  *   library uses stays inside the line box at the tested line heights.

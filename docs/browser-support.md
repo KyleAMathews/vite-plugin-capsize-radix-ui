@@ -91,7 +91,9 @@ outside current producer output and are not a sanitizer guarantee.
   with margins and zeroes nested block padding. Author content inside a
   trimmed text block that indents with padding (a padded callout, a list with
   the browser's default indent) loses the trim in Safari. Indent with
-  `margin-inline-start` instead. Repro page:
+  `margin-inline-start` instead. Already fixed in Safari Technology Preview
+  (checked 2026-12-09), so it should disappear in a later Safari release.
+  Repro page:
   [webkit-text-box-trim-padding.html](webkit-text-box-trim-padding.html); the
   `trim-premise` oracle records Safari's behaviour, so it fails once Safari
   fixes it.
