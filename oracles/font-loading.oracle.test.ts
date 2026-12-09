@@ -457,36 +457,110 @@ const descriptors = [
   `descent-override`,
   `line-gap-override`,
 ] as const
-/** Library fallback faces: @font-face rules with a local() source. */
-const fallbackRules = (css: string) =>
-  css.match(/@font-face\s*\{[^}]*local\([^}]*\}/g) ?? []
+/** A library fallback face: an @font-face rule with a local() source, where it sits, and the @supports condition around it. */
+interface FallbackRule {
+  rule: string
+  offset: number
+  condition: string | null
+}
+/** The @supports blocks of a stylesheet: condition and extent. */
+function supportsBlocks(css: string) {
+  const blocks: { condition: string; start: number; end: number }[] = []
+  for (const m of css.matchAll(/@supports\s*([^{]*)\{/g)) {
+    let depth = 1,
+      i = m.index! + m[0].length
+    for (; i < css.length && depth; i++)
+      depth += css[i] === `{` ? 1 : css[i] === `}` ? -1 : 0
+    blocks.push({ condition: m[1].trim(), start: m.index!, end: i })
+  }
+  return blocks
+}
+const fallbackRules = (css: string): FallbackRule[] => {
+  const blocks = supportsBlocks(css)
+  return [...css.matchAll(/@font-face\s*\{[^}]*local\([^}]*\}/g)].map((m) => ({
+    rule: m[0],
+    offset: m.index!,
+    condition:
+      blocks.find((b) => b.start < m.index! && m.index! < b.end)?.condition ??
+      null,
+  }))
+}
 /**
- * The fallback faces this platform renders with: those naming a local font
- * Chromium reports for fallback text, else (other engines) the most preferred
- * sized face per weight, which is the last one defined. Indices are positions
+ * What the configured browser makes of the theme's fallback faces: each
+ * @supports condition's value, and for each face (by position in
+ * fallbackRules) whether its local() source loads, read by loading the same
+ * src as a new FontFace.
+ */
+const fallbackProbe = (css: string) => {
+  const conditions = [...new Set(supportsBlocks(css).map((b) => b.condition))]
+  const sources = fallbackRules(css).map(
+    (r) => /src:\s*([^;}]*)/.exec(r.rule)?.[1] ?? ``
+  )
+  return (page: import("playwright").Page) =>
+    page.evaluate(
+      async ([cs, srcs]) => ({
+        supported: Object.fromEntries(cs.map((c) => [c, CSS.supports(c)])),
+        installed: await Promise.all(
+          srcs.map((src, i) =>
+            new FontFace(`fallback-probe-${i}`, src).load().then(
+              () => true,
+              () => false
+            )
+          )
+        ),
+      }),
+      [conditions, sources] as const
+    )
+}
+interface FallbackProbe {
+  supported: Record<string, boolean>
+  installed: boolean[]
+}
+/**
+ * The fallback faces this platform renders with. A face applies when its
+ * @supports condition (if any) holds in this browser and its local() font is
+ * installed. Of those: the faces naming a local font Chromium reports for
+ * fallback text, else (other engines) the last one defined for each family
+ * and weight, which is the one CSS font matching uses. Indices are positions
  * in `fallbackRules(css)`.
  */
-function renderedRules(css: string, clean: LoadingObservation[]) {
-  const rules = [...fallbackRules(css).entries()].filter(([, r]) =>
-    /size-adjust/.test(r)
+function renderedRules(
+  css: string,
+  clean: LoadingObservation[],
+  probe: FallbackProbe
+) {
+  const rules = [...fallbackRules(css).entries()].filter(
+    ([i, r]) =>
+      /size-adjust/.test(r.rule) &&
+      probe.installed[i] === true &&
+      (r.condition === null || probe.supported[r.condition] === true)
   )
   const used = new Set(
     clean.flatMap((o) => Object.values(o.snapshot.platform ?? {}).flat())
   )
   if (used.size) {
     const named = rules.filter(([, r]) =>
-      [...used].some((f) => r.includes(`local(${JSON.stringify(f)})`))
+      [...used].some((f) => r.rule.includes(`local(${JSON.stringify(f)})`))
     )
     if (named.length) return named
   }
-  const last = new Map<string, [number, string]>()
+  const last = new Map<string, [number, FallbackRule]>()
   for (const entry of rules)
-    last.set(/font-weight:\s*(\d+)/.exec(entry[1])?.[1] ?? ``, entry)
+    last.set(
+      `${/font-family:\s*([^;]*)/.exec(entry[1].rule)?.[1]} ${/font-weight:\s*(\d+)/.exec(entry[1].rule)?.[1]}`,
+      entry
+    )
   return [...last.values()]
 }
-function nudge(css: string, rule: string, descriptor: string, delta: number) {
+/** The stylesheet with one descriptor of the face at `r.offset` moved by `delta` points. */
+function nudge(
+  css: string,
+  r: FallbackRule,
+  descriptor: string,
+  delta: number
+) {
   const re = new RegExp(`(${descriptor}\\s*:\\s*)(-?[0-9.]+)%`)
-  const m = re.exec(rule)
+  const m = re.exec(r.rule)
   const value = m
     ? Number(m[2])
     : descriptor === `size-adjust`
@@ -495,9 +569,9 @@ function nudge(css: string, rule: string, descriptor: string, delta: number) {
   if (value === undefined) return undefined
   const next = `${descriptor}: ${(value + delta).toFixed(4)}%`
   const changed = m
-    ? rule.replace(re, `${descriptor}: ${(value + delta).toFixed(4)}%`)
-    : rule.replace(/\}$/, `;${next}}`)
-  return css.replace(rule, changed)
+    ? r.rule.replace(re, next)
+    : r.rule.replace(/\}$/, `;${next}}`)
+  return css.slice(0, r.offset) + changed + css.slice(r.offset + r.rule.length)
 }
 oracleProperty({
   id: `font-loading-no-better-neighbor`,
@@ -513,16 +587,22 @@ oracleProperty({
   driver: async (h, observe) => {
     const css = themeCss(h.family)
     const clean: unknown[] = []
+    let probe: FallbackProbe = { supported: {}, installed: [] }
     await receiveLoading(
       h,
       css,
       (c, v) => {
         if (c === `loading`) clean.push(v)
+        if (c === `probe`) probe = v as FallbackProbe
         observe(c, v)
       },
-      { start: runtime(h.family) }
+      { start: runtime(h.family), probe: fallbackProbe(css) }
     )
-    for (const [r, rule] of renderedRules(css, clean as LoadingObservation[]))
+    for (const [r, rule] of renderedRules(
+      css,
+      clean as LoadingObservation[],
+      probe
+    ))
       for (const descriptor of descriptors)
         for (const delta of [-0.5, 0.5]) {
           const variant = nudge(css, rule, descriptor, delta)
