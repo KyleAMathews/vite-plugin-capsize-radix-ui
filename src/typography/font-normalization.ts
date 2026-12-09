@@ -160,12 +160,29 @@ export function fontSourceStyle(
     "font-size-adjust": `none`,
     ...(known ? nativeFontSizeTokens() : { "--type-font-scale": activeRatio }),
   }
-  requests.forEach((request, index) => {
-    const anchor = anchors[index]
-    result[`--type-font-${request.name}-ratio`] = String(
-      anchor ? physicalFontSize(1, anchor) : 1
+  // Emphasis keeps the font designer's sizing (decision by Kyle Mathews,
+  // GitHub KyleAMathews, 2026-12-08): bold, italic and other weights render at
+  // the em of the face that owns the size. Only base faces are normalized: the
+  // role's own face, a native heading boundary's heading face, and the native
+  // controls' faces (text fields at 400, buttons at 500).
+  const ratioOf = (name: string) => {
+    const anchor = anchors[requests.findIndex((r) => r.name === name)]
+    return String(anchor ? physicalFontSize(1, anchor) : 1)
+  }
+  const owners: Record<string, string> = {
+    normal: `normal`,
+    heading: `heading`,
+    input: `input`,
+    button: `medium`,
+  }
+  for (const request of requests) {
+    const base = request.name.replace(/-?italic$/, ``) || `normal`
+    result[`--type-font-${request.name}-ratio`] = ratioOf(
+      base in owners ? owners[base] : `normal`
     )
-  })
+  }
+  for (const name of [`button`, `button-italic`])
+    result[`--type-font-${name}-ratio`] = ratioOf(owners.button)
   return result
 }
 
@@ -235,12 +252,15 @@ export function fontNormalizationRules(
     ...nativeFontSizeTokens(),
     "font-size-adjust": adjust,
   }
-  for (const [selector, name] of controls)
+  for (const [selector, name] of controls) {
+    // Buttons own the medium face's size (a control base face, not emphasis).
+    const owner = name === `medium` ? `button` : name
     rules[selector] = {
       ...sourceWeightContext(name as (typeof sourceWeights)[number]),
       "--type-font-is-bold": `0`,
-      "--type-font-normal-ratio": `var(--type-font-${name}-ratio)`,
-      "--type-font-italic-ratio": `var(--type-font-${name}-italic-ratio)`,
+      "--type-font-normal-ratio": `var(--type-font-${owner}-ratio)`,
+      "--type-font-italic-ratio": `var(--type-font-${owner}-italic-ratio)`,
     }
+  }
   return rules
 }

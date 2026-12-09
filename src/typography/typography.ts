@@ -794,31 +794,40 @@ export class Typography {
     codeBlock = false,
     weight,
     style = `normal`,
+    baseWeight,
   }: {
     fontSize?: number
     heading?: boolean
     codeBlock?: boolean
     weight?: number | `normal` | `bold`
     style?: `normal` | `italic`
+    /** The role's base weight, whose upright face sets the em. */
+    baseWeight?: number | `normal` | `bold`
   } = {}) {
-    const w =
-      weight ?? (heading ? this.options.headerWeight : this.options.bodyWeight)
+    const roleWeight = heading
+      ? this.options.headerWeight
+      : this.options.bodyWeight
+    const w = weight ?? roleWeight
     const numeric = w === `normal` ? 400 : w === `bold` ? 700 : w
+    const b = baseWeight ?? roleWeight
+    const baseNumeric = b === `normal` ? 400 : b === `bold` ? 700 : b
+    const family = (
+      codeBlock
+        ? this.options.codeFontFamily
+        : heading
+          ? this.options.headerFontFamily
+          : this.options.bodyFontFamily
+    )[0]
     return resolveCodeRole(
       {
         // Normalize exact outlines, then keep inline code visually subordinate.
         // Blocks have a separately authored size and bypass this role scale.
         fontSize: codeBlock ? fontSize : fontSize * 0.92,
         codeBlock,
-        source: {
-          family: (codeBlock
-            ? this.options.codeFontFamily
-            : heading
-              ? this.options.headerFontFamily
-              : this.options.bodyFontFamily)[0],
-          weight: numeric,
-          style,
-        },
+        source: { family, weight: numeric, style },
+        // Emphasis keeps the designer's sizing: the role's upright base face
+        // sets the em (decision by Kyle Mathews, 2026-12-08).
+        base: { family, weight: baseNumeric, style: `normal` },
         code: {
           family: this.options.codeFontFamily[0],
           weight: numeric,

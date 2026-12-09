@@ -22,7 +22,11 @@ function weightContext(
     options: theme.options,
     resolveLineHeight: theme.resolveLineHeight.bind(theme),
     codeRole: (request = {}) =>
-      theme.codeRole({ ...request, weight: request.weight ?? weight }),
+      theme.codeRole({
+        ...request,
+        weight: request.weight ?? weight,
+        baseWeight: request.baseWeight ?? weight,
+      }),
   }
 }
 
@@ -95,7 +99,14 @@ function buttonSource(
   queryBindings = false
 ): Record<string, string> {
   const inherited = role === `inherited`
-  const source = role === `ghost` ? weightContext(theme, 400) : theme
+  // Native controls are base faces: text-field ghost buttons at 400, buttons
+  // at 500. Their code sizes follow that face at its own em.
+  const source =
+    role === `ghost`
+      ? weightContext(theme, 400)
+      : role === `button`
+        ? weightContext(theme, 500)
+        : theme
   const result = {
     ...Object.fromEntries(
       Object.entries(codeSourceStyle(source, size, role === `heading`)).filter(
@@ -124,12 +135,8 @@ function buttonSource(
     ...(role === `button`
       ? {
           ...sourceWeightContext(`medium`),
-          "--type-font-normal-ratio": `var(--type-font-medium-ratio)`,
-          "--type-font-italic-ratio": `var(--type-font-medium-italic-ratio)`,
-          "--type-code-normal-size": `var(--type-code-medium-size)`,
-          "--type-code-italic-size": `var(--type-code-medium-italic-size)`,
-          "--type-source-code-normal-ratio": `var(--type-source-code-medium-ratio)`,
-          "--type-source-code-italic-ratio": `var(--type-source-code-medium-italic-ratio)`,
+          "--type-font-normal-ratio": `var(--type-font-button-ratio)`,
+          "--type-font-italic-ratio": `var(--type-font-button-italic-ratio)`,
         }
       : {}),
   }

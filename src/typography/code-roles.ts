@@ -60,6 +60,14 @@ export interface CodeRoleRequest {
   code: CodeFontRequest
   /** Blocks use their own reference size; inline code follows surrounding x. */
   codeBlock?: boolean
+  /**
+   * The role's base face, whose normalization sets the surrounding em. Emphasis
+   * (bold, italic, another weight) keeps the font designer's sizing: it renders
+   * at the base face's em, so inline code matches the emphasized face's
+   * lowercase at that em. Decision by Kyle Mathews (GitHub KyleAMathews),
+   * 2026-12-08. Defaults to `source`.
+   */
+  base?: CodeFontRequest
 }
 export type CodeRole =
   | {
@@ -95,8 +103,9 @@ export function resolveCodeRole(
   const find = (r: CodeFontRequest) =>
     selectFontAnchor(fonts, r.family, r.weight, r.style)
   const source = find(request.source),
-    code = find(request.code)
-  if (!source || !code) {
+    code = find(request.code),
+    base = request.base ? find(request.base) : source
+  if (!source || !code || !base) {
     const fallback = code ? normalizedFontSize(fontSize, code) : null
     return {
       status: `unverified`,
@@ -107,16 +116,19 @@ export function resolveCodeRole(
           : null,
       reason: `Missing, ambiguous or invalid exact-face lowercase anchor`,
       missing: [
-        ...(!source ? [`source` as const] : []),
+        ...(!source || !base ? [`source` as const] : []),
         ...(!code ? [`code` as const] : []),
       ],
     }
   }
   const target = request.codeBlock ? code : source
+  // The em is set by the face that owns the size: the code face for blocks,
+  // the role's base face for inline code; the lowercase is the target's.
+  const owner = request.codeBlock ? code : base
   const xHeight =
     2 **
     (Math.log2(fontSize) +
-      Math.log2(fontScale(target)!) +
+      Math.log2(fontScale(owner)!) +
       Math.log2(target.xHeight) -
       Math.log2(target.unitsPerEm))
   const size = fontSize

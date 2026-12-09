@@ -165,8 +165,8 @@ ${declarations(tokens)}
 :scope :where([data-slot="button"]) {
   font-family: inherit;
   --type-font-is-bold: 0;
-  --type-font-normal-ratio: var(--type-font-medium-ratio);
-  --type-font-italic-ratio: var(--type-font-medium-italic-ratio);
+  --type-font-normal-ratio: var(--type-font-button-ratio);
+  --type-font-italic-ratio: var(--type-font-button-italic-ratio);
   font-size-adjust: none;
 ${declarations(nativeFontSizeTokens())}
 }
@@ -177,8 +177,9 @@ ${declarations(nativeFontSizeTokens())}
 ${declarations(nativeFontSizeTokens())}
 }
 ${utilityCSS}
-/* Native medium-weight utilities select the exact source instead of inheriting
-   the body correction. This also carries the matching inline-code evidence. */
+/* A medium-weight utility is emphasis: it keeps the font designer's sizing at
+   the surrounding em (the published medium ratio is the base face's), and its
+   inline code matches the medium face there. */
 :scope :where(.font-medium) {
   --type-font-is-bold: 0;
   --type-font-normal-ratio: var(--type-font-medium-ratio);
@@ -188,6 +189,13 @@ ${utilityCSS}
   --type-code-italic-size: var(--type-code-medium-italic-size);
   --type-source-code-normal-ratio: var(--type-source-code-medium-ratio);
   --type-source-code-italic-ratio: var(--type-source-code-medium-italic-ratio);
+${declarations(nativeFontSizeTokens())}
+}
+/* A button is a native control whose base face is medium, also when it carries
+   the medium utility: it keeps the button's own em. */
+:scope :where([data-slot="button"].font-medium) {
+  --type-font-normal-ratio: var(--type-font-button-ratio);
+  --type-font-italic-ratio: var(--type-font-button-italic-ratio);
 ${declarations(nativeFontSizeTokens())}
 }
 :scope :where([data-slot="dialog-title"]) {
