@@ -1,0 +1,246 @@
+--- a/src/typography/code-roles.ts
++++ b/src/typography/code-roles.ts
+@@ -30,6 +30,14 @@
+   code: CodeFontRequest
+   /** Blocks use their own reference size; inline code follows surrounding x. */
+   codeBlock?: boolean
++  /**
++   * The role's base face, whose normalization sets the surrounding em. Emphasis
++   * (bold, italic, another weight) keeps the font designer's sizing: it renders
++   * at the base face's em, so inline code matches the emphasized face's
++   * lowercase at that em. Decision by Kyle Mathews (GitHub KyleAMathews),
++   * 2026-12-08. Defaults to `source`.
++   */
++  base?: CodeFontRequest
+ }
+ export type CodeRole =
+   | {
+@@ -65,8 +73,9 @@
+   const find = (r: CodeFontRequest) =>
+     selectFontAnchor(fonts, r.family, r.weight, r.style)
+   const source = find(request.source),
+-    code = find(request.code)
+-  if (!source || !code) {
++    code = find(request.code),
++    base = request.base ? find(request.base) : source
++  if (!source || !code || !base) {
+     const fallback = code ? normalizedFontSize(fontSize, code) : null
+     return {
+       status: `unverified`,
+@@ -77,16 +86,19 @@
+           : null,
+       reason: `Missing, ambiguous or invalid exact-face lowercase anchor`,
+       missing: [
+-        ...(!source ? [`source` as const] : []),
++        ...(!source || !base ? [`source` as const] : []),
+         ...(!code ? [`code` as const] : []),
+       ],
+     }
+   }
+   const target = request.codeBlock ? code : source
++  // The em is set by the face that owns the size: the code face for blocks,
++  // the role's base face for inline code; the lowercase is the target's.
++  const owner = request.codeBlock ? code : base
+   const xHeight =
+     2 **
+     (Math.log2(fontSize) +
+-      Math.log2(fontScale(target)!) +
++      Math.log2(fontScale(owner)!) +
+       Math.log2(target.xHeight) -
+       Math.log2(target.unitsPerEm))
+   const size = fontSize
+--- a/src/typography/font-normalization.ts
++++ b/src/typography/font-normalization.ts
+@@ -160,12 +160,29 @@
+     "font-size-adjust": `none`,
+     ...(known ? nativeFontSizeTokens() : { "--type-font-scale": activeRatio }),
+   }
+-  requests.forEach((request, index) => {
+-    const anchor = anchors[index]
+-    result[`--type-font-${request.name}-ratio`] = String(
+-      anchor ? physicalFontSize(1, anchor) : 1
++  // Emphasis keeps the font designer's sizing (decision by Kyle Mathews,
++  // GitHub KyleAMathews, 2026-12-08): bold, italic and other weights render at
++  // the em of the face that owns the size. Only base faces are normalized: the
++  // role's own face, a native heading boundary's heading face, and the native
++  // controls' faces (text fields at 400, buttons at 500).
++  const ratioOf = (name: string) => {
++    const anchor = anchors[requests.findIndex((r) => r.name === name)]
++    return String(anchor ? physicalFontSize(1, anchor) : 1)
++  }
++  const owners: Record<string, string> = {
++    normal: `normal`,
++    heading: `heading`,
++    input: `input`,
++    button: `medium`,
++  }
++  for (const request of requests) {
++    const base = request.name.replace(/-?italic$/, ``) || `normal`
++    result[`--type-font-${request.name}-ratio`] = ratioOf(
++      base in owners ? owners[base] : `normal`
+     )
+-  })
++  }
++  for (const name of [`button`, `button-italic`])
++    result[`--type-font-${name}-ratio`] = ratioOf(owners.button)
+   return result
+ }
+ 
+@@ -235,12 +252,15 @@
+     ...nativeFontSizeTokens(),
+     "font-size-adjust": adjust,
+   }
+-  for (const [selector, name] of controls)
++  for (const [selector, name] of controls) {
++    // Buttons own the medium face's size (a control base face, not emphasis).
++    const owner = name === `medium` ? `button` : name
+     rules[selector] = {
+       ...sourceWeightContext(name as (typeof sourceWeights)[number]),
+       "--type-font-is-bold": `0`,
+-      "--type-font-normal-ratio": `var(--type-font-${name}-ratio)`,
+-      "--type-font-italic-ratio": `var(--type-font-${name}-italic-ratio)`,
++      "--type-font-normal-ratio": `var(--type-font-${owner}-ratio)`,
++      "--type-font-italic-ratio": `var(--type-font-${owner}-italic-ratio)`,
+     }
++  }
+   return rules
+ }
+--- a/src/typography/native-control-source.ts
++++ b/src/typography/native-control-source.ts
+@@ -22,7 +22,11 @@
+     options: theme.options,
+     resolveLineHeight: theme.resolveLineHeight.bind(theme),
+     codeRole: (request = {}) =>
+-      theme.codeRole({ ...request, weight: request.weight ?? weight }),
++      theme.codeRole({
++        ...request,
++        weight: request.weight ?? weight,
++        baseWeight: request.baseWeight ?? weight,
++      }),
+   }
+ }
+ 
+@@ -95,7 +99,14 @@
+   queryBindings = false
+ ): Record<string, string> {
+   const inherited = role === `inherited`
+-  const source = role === `ghost` ? weightContext(theme, 400) : theme
++  // Native controls are base faces: text-field ghost buttons at 400, buttons
++  // at 500. Their code sizes follow that face at its own em.
++  const source =
++    role === `ghost`
++      ? weightContext(theme, 400)
++      : role === `button`
++        ? weightContext(theme, 500)
++        : theme
+   const result = {
+     ...Object.fromEntries(
+       Object.entries(codeSourceStyle(source, size, role === `heading`)).filter(
+@@ -124,12 +135,8 @@
+     ...(role === `button`
+       ? {
+           ...sourceWeightContext(`medium`),
+-          "--type-font-normal-ratio": `var(--type-font-medium-ratio)`,
+-          "--type-font-italic-ratio": `var(--type-font-medium-italic-ratio)`,
+-          "--type-code-normal-size": `var(--type-code-medium-size)`,
+-          "--type-code-italic-size": `var(--type-code-medium-italic-size)`,
+-          "--type-source-code-normal-ratio": `var(--type-source-code-medium-ratio)`,
+-          "--type-source-code-italic-ratio": `var(--type-source-code-medium-italic-ratio)`,
++          "--type-font-normal-ratio": `var(--type-font-button-ratio)`,
++          "--type-font-italic-ratio": `var(--type-font-button-italic-ratio)`,
+         }
+       : {}),
+   }
+--- a/src/typography/shadcn.ts
++++ b/src/typography/shadcn.ts
+@@ -148,8 +148,8 @@
+ :scope :where([data-slot="button"]) {
+   font-family: inherit;
+   --type-font-is-bold: 0;
+-  --type-font-normal-ratio: var(--type-font-medium-ratio);
+-  --type-font-italic-ratio: var(--type-font-medium-italic-ratio);
++  --type-font-normal-ratio: var(--type-font-button-ratio);
++  --type-font-italic-ratio: var(--type-font-button-italic-ratio);
+   font-size-adjust: none;
+ ${declarations(nativeFontSizeTokens())}
+ }
+@@ -160,8 +160,9 @@
+ ${declarations(nativeFontSizeTokens())}
+ }
+ ${utilityCSS}
+-/* Native medium-weight utilities select the exact source instead of inheriting
+-   the body correction. This also carries the matching inline-code evidence. */
++/* A medium-weight utility is emphasis: it keeps the font designer's sizing at
++   the surrounding em (the published medium ratio is the base face's), and its
++   inline code matches the medium face there. */
+ :scope :where(.font-medium) {
+   --type-font-is-bold: 0;
+   --type-font-normal-ratio: var(--type-font-medium-ratio);
+@@ -173,6 +174,13 @@
+   --type-source-code-italic-ratio: var(--type-source-code-medium-italic-ratio);
+ ${declarations(nativeFontSizeTokens())}
+ }
++/* A button is a native control whose base face is medium, also when it carries
++   the medium utility: it keeps the button's own em. */
++:scope :where([data-slot="button"].font-medium) {
++  --type-font-normal-ratio: var(--type-font-button-ratio);
++  --type-font-italic-ratio: var(--type-font-button-italic-ratio);
++${declarations(nativeFontSizeTokens())}
++}
+ :scope :where([data-slot="dialog-title"]) {
+ ${declarations(title)}
+ }
+--- a/src/typography/typography.ts
++++ b/src/typography/typography.ts
+@@ -675,31 +675,40 @@
+     codeBlock = false,
+     weight,
+     style = `normal`,
++    baseWeight,
+   }: {
+     fontSize?: number
+     heading?: boolean
+     codeBlock?: boolean
+     weight?: number | `normal` | `bold`
+     style?: `normal` | `italic`
++    /** The role's base weight, whose upright face sets the em. */
++    baseWeight?: number | `normal` | `bold`
+   } = {}) {
+-    const w =
+-      weight ?? (heading ? this.options.headerWeight : this.options.bodyWeight)
++    const roleWeight = heading
++      ? this.options.headerWeight
++      : this.options.bodyWeight
++    const w = weight ?? roleWeight
+     const numeric = w === `normal` ? 400 : w === `bold` ? 700 : w
++    const b = baseWeight ?? roleWeight
++    const baseNumeric = b === `normal` ? 400 : b === `bold` ? 700 : b
++    const family = (
++      codeBlock
++        ? this.options.codeFontFamily
++        : heading
++          ? this.options.headerFontFamily
++          : this.options.bodyFontFamily
++    )[0]
+     return resolveCodeRole(
+       {
+         // Normalize exact outlines, then keep inline code visually subordinate.
+         // Blocks have a separately authored size and bypass this role scale.
+         fontSize: codeBlock ? fontSize : fontSize * 0.92,
+         codeBlock,
+-        source: {
+-          family: (codeBlock
+-            ? this.options.codeFontFamily
+-            : heading
+-              ? this.options.headerFontFamily
+-              : this.options.bodyFontFamily)[0],
+-          weight: numeric,
+-          style,
+-        },
++        source: { family, weight: numeric, style },
++        // Emphasis keeps the designer's sizing: the role's upright base face
++        // sets the em (decision by Kyle Mathews, 2026-12-08).
++        base: { family, weight: baseNumeric, style: `normal` },
+         code: {
+           family: this.options.codeFontFamily[0],
+           weight: numeric,
