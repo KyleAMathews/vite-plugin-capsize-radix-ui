@@ -73,11 +73,21 @@ export function textAdvance(
  * local ARM64 VM alike). Decision by Kyle Mathews, 2026-12-04: the same
  * premise as Linux; canvas ink is recorded but not judged on Windows. The
  * painted-height tolerance stays tied to the advance premise only.
+ *
+ * Linux Firefox: canvas ink is hinted to whole pixels like Linux Chrome's
+ * (measured 2026-12-09 at about 1022px: alegreya 474 against outline 473.09,
+ * playfair-display 529 against 527.36; macOS Firefox and Chrome match the
+ * outline). A size-adjusted face's canvas ink is hinted at its nominal size,
+ * so an alias and its raw face at the adjusted size read a pixel apart
+ * (source-serif-4 700: 9 and 8 at 16.5px). Decision by Kyle Mathews,
+ * 2026-12-09: the Linux canvas premise covers every engine; canvas ink is
+ * recorded but not judged on Linux. Advances stay judged everywhere.
  */
 export const canvasInkIsOutline = (
   premise: AdvancePremise = advancePremise(),
   platform: string = process.platform
-): boolean => premise === `exact-size` && platform !== `win32`
+): boolean =>
+  premise === `exact-size` && platform !== `win32` && platform !== `linux`
 
 /**
  * Allowed difference, in device pixels, between the painted heights of two

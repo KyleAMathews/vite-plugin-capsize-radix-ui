@@ -547,7 +547,14 @@ oracleProperty({
             ink[0] + ink[1] > 0 &&
             ink[2] > 0
         ) ||
-        !p.ink.every((v, j) => near(v, p.rawInk[j])) ||
+        // Canvas ascent and descent are outline evidence only where
+        // canvasInkIsOutline holds (oracles/platform-text.ts); the advance is
+        // judged everywhere.
+        !p.ink.every(
+          (v, j) =>
+            (j < 2 && !canvasInkIsOutline(enginePremise(engine))) ||
+            near(v, p.rawInk[j])
+        ) ||
         // The cap-unit lowercase is judged on every platform; canvas ink only
         // where it is outline evidence (oracles/platform-text.ts).
         !near((p.cap * anchor.xHeight) / anchor.capHeight, ideal, 0.03) ||
