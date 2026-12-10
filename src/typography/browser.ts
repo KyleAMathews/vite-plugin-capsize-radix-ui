@@ -158,6 +158,39 @@ export async function loadFallbackFonts(
     for (const { fallbacks = [] } of theme.renderedFamilies(role))
       for (const name of fallbacks) names.add(name)
   await Promise.allSettled(loadFamilies(names, weights))
+  if (names.size) rematchFonts()
+}
+
+/**
+ * Make the browser match fonts again, so text laid out before a local
+ * fallback face loaded picks it up now. Firefox applies a local() face that
+ * finishes loading while the web face it stands in for is downloading only
+ * at that web face's font-display timer (for swap, 100 ms after its download
+ * starts; Firefox 159, measured 2026-12-09), so until then the text stays in
+ * the generic family. Changing the font set makes it re-match at once.
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-10: after the local
+ * fallbacks load, loadFonts() adds and deletes a placeholder FontFace so
+ * Firefox re-matches and applies the sized fallback before the web face's
+ * swap timer.
+ *
+ * Every engine runs it: no feature tells Firefox's timing apart, and in
+ * Chromium and WebKit it only re-matches what already matched. The
+ * placeholder is never loaded and is removed at once, so no loading events
+ * fire and `document.fonts.status`, `size` and `ready` stay as they were
+ * (checked in Chromium 151, Firefox 159 and WebKit 26.5); calling it again
+ * does the same.
+ */
+function rematchFonts() {
+  try {
+    const placeholder = new FontFace(
+      `typography rematch`,
+      `local("typography rematch")`
+    )
+    document.fonts.add(placeholder)
+    document.fonts.delete(placeholder)
+  } catch {
+    // No FontFace constructor or font set: nothing to re-match.
+  }
 }
 
 const loadFamilies = (names: Set<string>, weights: readonly number[]) =>
