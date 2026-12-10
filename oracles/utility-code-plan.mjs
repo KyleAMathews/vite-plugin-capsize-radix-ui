@@ -198,6 +198,8 @@ export function requestState(width, request) {
     family,
     base,
     weight: request.medium ? 500 : weight,
+    // The role's base face: font-medium is emphasis and renders at its em.
+    baseWeight: weight,
     leading,
     nominal,
     winner: winner?.name ?? null,

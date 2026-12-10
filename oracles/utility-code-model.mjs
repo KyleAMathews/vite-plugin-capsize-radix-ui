@@ -6,6 +6,12 @@ import {
   widthsFor,
 } from "./utility-code-plan.mjs"
 export { appearance }
+// Emphasis keeps the font designer's sizing: strong, em and font-medium
+// render at the em of the role's upright base face, and inline code inside
+// them matches the emphasized face's lowercase at that em. Decision by Kyle Mathews (GitHub
+// KyleAMathews), 2026-12-08: bold and italic emphasis keeps the font
+// designer's sizing; emphasis inherits the surrounding size, and only each
+// role's base face is normalized.
 export function prediction(anchors, h) {
   const face = (family, weight, style) => {
     const result = anchors.find(
@@ -24,6 +30,7 @@ export function prediction(anchors, h) {
     roles: requestsFor(h).map((request) => {
       const role = requestState(width, request),
         source = face(role.family, role.weight, `normal`),
+        base = face(role.family, role.baseWeight, `normal`),
         paths =
           request.paths === `short`
             ? codeCases.filter((c) => [`plain`, `nested`].includes(c.id))
@@ -47,7 +54,7 @@ export function prediction(anchors, h) {
             kind,
             face: f,
             exact: exact(request, weight, style),
-            physical: appearance(role.nominal, f),
+            physical: appearance(role.nominal, base),
           }
         }),
         cases: paths.map((c) => {
@@ -58,7 +65,7 @@ export function prediction(anchors, h) {
             s = face(role.family, weight, style),
             code = face(`source-code-pro`, weight, style),
             physical =
-              (((appearance(nominal, s) * s.xHeight) / s.unitsPerEm) *
+              (((appearance(nominal, base) * s.xHeight) / s.unitsPerEm) *
                 0.92 *
                 code.unitsPerEm) /
               code.xHeight
