@@ -128,6 +128,17 @@ outside current producer output and are not a sanitizer guarantee.
   The placeholder fires no loading events. Decision by Kyle Mathews,
   2026-12-10.
 
+  Both Firefox entries mean the runtime has to run before the first layout:
+  an app bundle that calls `loadFonts(theme)` runs too late (a 160 ms
+  bundle: the generic family for the first 8–10 frames in every run, the
+  sized fallback at about 236 ms on Linux and 294 ms on macOS). Put
+  `fontLoadingSnippet(theme)` inline in the head, right after the theme's
+  stylesheet (or use `typographyHead` in Vite): then Firefox shows the sized
+  fallback from the first frame (0 of 200 runs on Linux, 0 of 60 on macOS
+  showed anything else). On macOS, Firefox's first paint came about 100 ms
+  later with the snippet (148 ms against 48 ms, median); on Linux it didn't
+  move (98 ms against 94 ms).
+
 ## Enhancements and release
 
 New CSS may be used for a cosmetic enhancement when the baseline remains useful

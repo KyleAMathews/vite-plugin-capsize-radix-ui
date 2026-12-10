@@ -349,6 +349,35 @@ sidebar retains its own styles. Semantic palette names are registered at build
 time; runtime palette values remain local to the preview. Wider demo components
 have behavior/palette smoke coverage rather than all-variant geometry coverage.
 
+## Font runtime in the document head
+
+The local fallback faces keep text in place while web fonts download. Firefox
+needs a small script for them, and it has to run before the first layout, so
+it goes inline in the head rather than in the app bundle (see "Font loading
+stability" in [typography-engine.md](typography-engine.md)).
+
+- **Vite:** add `typographyHead({ theme })` from
+  `vite-plugin-capsize-radix/typography/vite` to `plugins`. It inserts the
+  snippet once, right after the last stylesheet in `<head>`.
+- **SSR, static HTML or any framework:** render
+  `fontLoadingSnippet(theme, { nonce })` (from
+  `vite-plugin-capsize-radix/typography`) into the head, right after the
+  theme's stylesheet:
+
+  ```ts
+  const head = `<style>${theme.toString()}</style>${fontLoadingSnippet(theme, { nonce })}`
+  ```
+
+  React and other frameworks that render the script element themselves can
+  use `fontLoadingScript(theme)`, the script's text alone.
+- **Content Security Policy:** an inline script needs a nonce (`nonce` above)
+  or a hash of `fontLoadingScript(theme)` in `script-src`.
+- **Later `loadFonts(theme)`:** safe to call as well; it repeats the snippet's
+  loads harmlessly and reports status.
+
+Without the snippet, Chromium and WebKit still use the fallback faces;
+Firefox shows the generic family until the web font arrives.
+
 ## Readiness and verification
 
 Numeric and default Inter-reference `normal` leading compile synchronously,

@@ -503,6 +503,23 @@ before the stylesheet.
   generic family until then. The placeholder fires no loading events and
   leaves `document.fonts` as it was. Decision by Kyle Mathews, 2026-12-10;
   the `font-loading-fallback-applied` law checks it.
+- **Deliver the runtime inline in the head.** Firefox loads no `local()`
+  fallback on its own while a web face downloads, and applies one that loads
+  then only at the web face's swap timer (100 ms into its download). An app
+  bundle that calls `loadFonts(theme)` usually runs later: measured with a
+  favorable 160 ms bundle (a median desktop bundle's download and parse),
+  Firefox shows the generic family for the first 8–10 frames in every run
+  and the sized fallback only at about 236 ms (Linux) and 294 ms (macOS).
+  `fontLoadingSnippet(theme, { nonce })` returns a synchronous inline
+  `<script>` (about 900 bytes: the theme's fallback family names and weights
+  are baked in) that starts the fallbacks and re-matches before the first
+  layout; put it in the head right after the theme's stylesheet. With it,
+  0 of 200 runs (Linux) and 0 of 60 (macOS) show anything but the sized
+  fallback from the first frame. In Vite, `typographyHead({ theme, nonce })`
+  from `vite-plugin-capsize-radix/typography/vite` inserts it.
+  `fontLoadingScript(theme)` is the script alone, for a CSP hash. Chromium
+  uses the fallback without any script. Decisions by Kyle Mathews,
+  2026-12-10.
 - **Runtime status.** `fontStatus(theme)` (`typography/browser`) reports each
   rendered face's load state by authored family, `failed` for a 404;
   `theme.renderedFamilies(role)` lists the names a role renders under.
