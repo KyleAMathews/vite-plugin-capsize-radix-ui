@@ -48,40 +48,63 @@ function inheritedSource(
   return Object.fromEntries(
     [false, true].flatMap((italic) => {
       const suffix = italic ? `-italic` : ``,
-        normal = italic ? `italic` : `normal`
+        normal = italic ? `italic` : `normal`,
+        ratio = choose(
+          font[`--type-font-${normal}-ratio`],
+          Object.fromEntries(
+            sourceWeights.map((name) => [
+              name,
+              font[`--type-font-${name}${suffix}-ratio`],
+            ])
+          ) as Weights
+        )
+      // Emphasis keeps the font designer's sizing (decision by Kyle Mathews,
+      // GitHub KyleAMathews, 2026-12-08): Strong's bold renders at the
+      // surrounding base face's em, as Em's italic and Quote do.
       return [
-        [
-          `--type-font-${normal}-ratio`,
-          choose(
-            font[`--type-font-${normal}-ratio`],
-            Object.fromEntries(
-              sourceWeights.map((name) => [
-                name,
-                font[`--type-font-${name}${suffix}-ratio`],
-              ])
-            ) as Weights
-          ),
-        ],
-        ...[`size`, `ratio`].map((kind) => {
+        [`--type-font-${normal}-ratio`, ratio],
+        [`--type-font-bold${suffix}-ratio`, ratio],
+        ...[`size`, `ratio`].flatMap((kind) => {
           const key = (name: string) =>
             kind === `size`
               ? `--type-code-${name}-size`
               : `--type-source-code-${name}-ratio`
+          // Bold code inside Strong follows the surrounding base face's em too
+          // (a Heading's, or the root's), matching the bold face's lowercase.
+          const bold = `bold${suffix}`
           return [
-            key(normal),
-            choose(
-              code[key(normal)],
-              Object.fromEntries(
-                sourceWeights.map((name) => [
-                  name,
-                  name === `heading`
-                    ? heading[key(normal)]
-                    : name === `input`
-                      ? input[key(normal)]
-                      : code[key(`${name}${suffix}`)],
-                ])
-              ) as Weights
-            ),
+            [
+              key(normal),
+              choose(
+                code[key(normal)],
+                Object.fromEntries(
+                  sourceWeights.map((name) => [
+                    name,
+                    name === `heading`
+                      ? heading[key(normal)]
+                      : name === `input`
+                        ? input[key(normal)]
+                        : code[key(`${name}${suffix}`)],
+                  ])
+                ) as Weights
+              ),
+            ],
+            [
+              key(bold),
+              choose(
+                code[key(bold)],
+                Object.fromEntries(
+                  sourceWeights.map((name) => [
+                    name,
+                    name === `heading`
+                      ? heading[key(bold)]
+                      : name === `input`
+                        ? input[key(bold)]
+                        : code[key(bold)],
+                  ])
+                ) as Weights
+              ),
+            ],
           ]
         }),
       ]
@@ -130,6 +153,8 @@ function buttonSource(
           ...sourceWeightContext(`input`),
           "--type-font-normal-ratio": `var(--type-font-input-ratio)`,
           "--type-font-italic-ratio": `var(--type-font-input-italic-ratio)`,
+          "--type-font-bold-ratio": `var(--type-font-input-ratio)`,
+          "--type-font-bold-italic-ratio": `var(--type-font-input-italic-ratio)`,
         }
       : {}),
     ...(role === `button`
@@ -137,6 +162,8 @@ function buttonSource(
           ...sourceWeightContext(`medium`),
           "--type-font-normal-ratio": `var(--type-font-button-ratio)`,
           "--type-font-italic-ratio": `var(--type-font-button-italic-ratio)`,
+          "--type-font-bold-ratio": `var(--type-font-button-ratio)`,
+          "--type-font-bold-italic-ratio": `var(--type-font-button-italic-ratio)`,
         }
       : {}),
   }

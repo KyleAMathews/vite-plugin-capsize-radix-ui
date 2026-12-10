@@ -96,13 +96,12 @@ function model(h, trace) {
     (step) => 16 * 2 ** step
   )
   // Emphasis keeps the font designer's sizing: Em, Strong and Quote render at
-  // the em of the surrounding upright base face (a Radix Button's medium face,
-  // a Heading's face, or the root's regular face), and their code matches the
+  // the em of the surrounding upright base face (a Heading's face, or the
+  // root's regular face), and their code matches the
   // emphasized face's lowercase at that em. Decision by Kyle Mathews (GitHub
   // KyleAMathews), 2026-12-08: bold and italic emphasis keeps the font
   // designer's sizing; emphasis inherits the surrounding size, and only each
   // role's base face is normalized.
-  const emphasis = [`em`, `strong`, `quote`].includes(h.role)
   const prediction = (native, baseWeight = native.weight) => {
     const family = native.family.replaceAll(/["']/g, ``),
       source = face(family, native.weight, native.slant),
@@ -118,15 +117,13 @@ function model(h, trace) {
         code.xHeight
     return { R, source, code, sourceEm, codeEm }
   }
-  // The surrounding weight: Radix Button sets font-weight medium on the
-  // merged element (styles.css .rt-Button), Strong's own bold is emphasis; Em
-  // and Quote inherit their weight.
+  // The surrounding weight. A Radix Button merged into Em, Quote or Strong
+  // (asChild) loses its medium weight to the inline role in Radix's own CSS
+  // (measured natively: Em and Quote at 400, Strong at 700, body family), so
+  // the surrounding face is the parent's: a Heading ancestor's, or the root's
+  // regular face. Em and Quote inherit that weight; Strong's bold is emphasis.
   const surrounding = (native) =>
-    !emphasis || h.role !== `strong`
-      ? native.weight
-      : h.button !== null || h.stack
-        ? 500
-        : (native.ancestor?.weight ?? 400)
+    h.role !== `strong` ? native.weight : (native.ancestor?.weight ?? 400)
   return r.nativeInputs.map((native) => ({
     ...prediction(native, surrounding(native)),
     ancestor: native.ancestor ? prediction(native.ancestor) : null,

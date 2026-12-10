@@ -260,6 +260,9 @@ export function fontNormalizationRules(
       "--type-font-is-bold": `0`,
       "--type-font-normal-ratio": `var(--type-font-${owner}-ratio)`,
       "--type-font-italic-ratio": `var(--type-font-${owner}-italic-ratio)`,
+      // Bold and bold italic emphasis inside a control keep its em too.
+      "--type-font-bold-ratio": `var(--type-font-${owner}-ratio)`,
+      "--type-font-bold-italic-ratio": `var(--type-font-${owner}-italic-ratio)`,
     }
   }
   return rules

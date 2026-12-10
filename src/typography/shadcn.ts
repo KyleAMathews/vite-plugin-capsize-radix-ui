@@ -168,6 +168,8 @@ ${declarations(tokens)}
   --type-font-is-bold: 0;
   --type-font-normal-ratio: var(--type-font-button-ratio);
   --type-font-italic-ratio: var(--type-font-button-italic-ratio);
+  --type-font-bold-ratio: var(--type-font-button-ratio);
+  --type-font-bold-italic-ratio: var(--type-font-button-italic-ratio);
   font-size-adjust: none;
 ${declarations(nativeFontSizeTokens())}
 }
@@ -185,6 +187,8 @@ ${utilityCSS}
   --type-font-is-bold: 0;
   --type-font-normal-ratio: var(--type-font-medium-ratio);
   --type-font-italic-ratio: var(--type-font-medium-italic-ratio);
+  --type-font-bold-ratio: var(--type-font-medium-ratio);
+  --type-font-bold-italic-ratio: var(--type-font-medium-italic-ratio);
   --type-code-is-bold: 0;
   --type-code-normal-size: var(--type-code-medium-size);
   --type-code-italic-size: var(--type-code-medium-italic-size);
@@ -197,6 +201,8 @@ ${declarations(nativeFontSizeTokens())}
 :scope :where([data-slot="button"].font-medium) {
   --type-font-normal-ratio: var(--type-font-button-ratio);
   --type-font-italic-ratio: var(--type-font-button-italic-ratio);
+  --type-font-bold-ratio: var(--type-font-button-ratio);
+  --type-font-bold-italic-ratio: var(--type-font-button-italic-ratio);
 ${declarations(nativeFontSizeTokens())}
 }
 :scope :where([data-slot="dialog-title"]) {
