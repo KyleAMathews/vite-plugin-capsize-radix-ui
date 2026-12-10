@@ -39,6 +39,7 @@ import {
   closeLoadingBrowser,
   faceFiles,
   receiveLoading,
+  type Delivery,
   type LoadingObservation,
 } from "./font-loading-driver"
 import {
@@ -53,6 +54,7 @@ import {
   type GenericClass,
 } from "./font-loading-model"
 import { receivingBrowserChoice } from "./browser-launch"
+import { fontLoadingSnippet } from "../src/typography/font-loading-snippet"
 
 afterAll(closeLoadingBrowser)
 
@@ -167,6 +169,42 @@ const browserBundle = () =>
     write: false,
   }).outputFiles[0].text)
 
+/**
+ * The bundled app's delay before its module runs: a median desktop page's
+ * 613 KB of JavaScript (Web Almanac 2024, JavaScript chapter) over a 50 Mbps
+ * link (about 100 ms) plus about 60 ms to parse it (about 100 ms per MB on a
+ * modern desktop; V8 and Cloudflare, 2019). The favorable case: a median
+ * phone takes about a second.
+ */
+const bundleDelayMs = 160
+type DeliveryKind = `none` | `bundled` | `inline`
+const deliveryKinds: readonly DeliveryKind[] = [`none`, `bundled`, `inline`]
+/** The app's module: the library's browser bundle, then loadFonts(theme), not awaited. */
+const bundledApp = (family: string) => {
+  const theme = themeObject(family)
+  const byRole = ([`body`, `heading`, `code`] as const).map((role) =>
+    theme.renderedFamilies(role)
+  )
+  return `${browserBundle()}
+const families = ${JSON.stringify(byRole)}
+__typographyBrowser.loadFonts({ renderedFamilies: (role = "body") => families[["body", "heading", "code"].indexOf(role)] })`
+}
+/** The runtime as a page delivers it (see Delivery in the driver). */
+const delivery = (kind: DeliveryKind, family: string): Delivery =>
+  kind === `none`
+    ? { kind }
+    : kind === `bundled`
+      ? { kind, script: bundledApp(family), delayMs: bundleDelayMs }
+      : { kind, html: fontLoadingSnippet(themeObject(family)) }
+/** Release states only: the fallback and each weight's arrival, not the frames between. */
+const releases = (obs: LoadingObservation[]) =>
+  obs.filter((o) => !o.state.startsWith(`frame:`))
+/**
+ * Recorded Firefox limit (decision by Kyle Mathews, 2026-12-08): without the
+ * font runtime, Firefox uses no local fallback face while a web face loads.
+ */
+const firefoxWithoutRuntime = (h: { delivery?: DeliveryKind }) =>
+  h.delivery === `none` && receivingBrowserChoice().engine === `firefox`
 const states = (trace: readonly Observation[], name = `loading`) =>
   trace
     .filter((o) => o.checkpoint === name)
@@ -183,9 +221,11 @@ const total = (obs: LoadingObservation[]): Cost | undefined =>
   obs.length > 1 ? cost(obs[0].snapshot, obs.at(-1)!.snapshot) : undefined
 
 const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-01: font loading is an optimization problem (vertical movement at its known optimum, local optimality of each override, no worse than per-family metric matching, per weight). Decision by Kyle Mathews, 2026-12-02: fallbacks keep the web face's generic class.`
+/** How long the web faces stay held after navigation in delivered histories (the driver's default). */
+const holdMs = 1500
 /** Same text in the same face lays out to the same width; this only absorbs float noise. */
 const wordTolerance = 0.01
-const limits = `With the library's runtime loader (loadFonts) started at page load: without it Firefox uses no local fallback face while web faces load. Radix adapter, prepared CSS sources, 16px body, 360px frame, demo families at 400 body and 700 heading, DPR 1, the configured browser and its OS's installed fonts. Single-line probes for vertical movement; one wrapping paragraph for width and rewrap. No italic, code, cold-cache or failure histories (separate laws).`
+const limits = `With the library's font runtime delivered as a page delivers it: the inline head snippet (fontLoadingSnippet(theme)) unless a history names another delivery (none; or the app bundle calling loadFonts, run ${bundleDelayMs}ms after its request). The page is observed as a user sees it: from its first frame, every frame whose layout changes, with the web faces held ${holdMs}ms after navigation. Without a runtime Firefox uses no local fallback face while web faces load (a recorded limit; those histories are not judged in Firefox). Radix adapter, prepared CSS sources, 16px body, 360px frame, demo families at 400 body and 700 heading, DPR 1, the configured browser and its OS's installed fonts. Single-line probes for vertical movement; one wrapping paragraph for width and rewrap. No italic, code, cold-cache or failure histories (separate laws).`
 
 // 1. Known optimum: every release step leaves vertical geometry in place.
 oracleProperty({
@@ -196,29 +236,34 @@ oracleProperty({
     authority,
     limits: `${limits} ${windowsSyntheticLimits}`,
   },
-  histories: { enumerated, states: [`loaded`] },
+  histories: {
+    enumerated: enumerated.flatMap((h) =>
+      deliveryKinds.map((d) => ({ ...h, delivery: d }))
+    ),
+    states: [`loaded`],
+  },
   reached: () => [`loaded`],
   model: (h) => ({ family: h.family }),
   driver: (h, observe) =>
     receiveLoading(h, themeCss(h.family), observe, {
-      start: runtime(h.family),
+      delivery: delivery(h.delivery, h.family),
     }),
   check: (h, trace) => {
     const obs = states(trace)
-    if (obs.length !== h.order.length + 1)
+    if (releases(obs).length !== h.order.length + 1)
       return violation(
         `loading`,
-        `expected ${h.order.length + 1} states, got ${obs.length}`,
+        `expected ${h.order.length + 1} release states, got ${releases(obs).length}`,
         `vertical optimum`
       )
-    // The recorded platform exception (see limits).
-    if (windowsSyntheticBold(h)) return pass
+    // The recorded platform exception and Firefox limit (see limits).
+    if (windowsSyntheticBold(h) || firefoxWithoutRuntime(h)) return pass
     for (const s of steps(obs)) {
       const v = verticalExcess(s.from.snapshot, s.to.snapshot)
       if (v.excess > 1e-6)
         return violation(
           s.to.state,
-          `${label(h)}: ${v.id} moved ${v.move.toFixed(3)}px from ${s.from.state} to ${s.to.state}, past rounding`,
+          `${label(h)} (${h.delivery}): ${v.id} moved ${v.move.toFixed(3)}px from ${s.from.state} to ${s.to.state}, past rounding`,
           `vertical optimum`,
           { actual: v.move, expected: 0 }
         )
@@ -229,10 +274,10 @@ oracleProperty({
     {
       name: `fallback snapshot shifted 1px`,
       law: `vertical optimum`,
-      history: { enumerated: 0 },
+      history: { enumerated: 2 },
       corrupt: (trace) =>
         trace.map((t, i) =>
-          i === 0
+          i === trace.findIndex((o) => o.checkpoint === `loading`)
             ? {
                 ...t,
                 value: {
@@ -402,14 +447,19 @@ if (receivingBrowserChoice().engine === `chromium`)
     model: (h) => ({ expected: webClass(h.family) }),
     driver: (h, observe) =>
       receiveLoading(h, themeCss(h.family), observe, {
-        start: runtime(h.family),
+        delivery: delivery(`inline`, h.family),
       }),
     check: (h, trace, m) => {
       const obs = states(trace)
       // Fallback state: every probe; after 400 arrives, the 700 heading is still on its fallback.
       const pending: [LoadingObservation | undefined, string[]][] = [
         [obs[0], [`heading`, `body`, `after`, `wrap`]],
-        [h.order.includes(700) ? obs[1] : undefined, [`heading`]],
+        [
+          h.order.includes(700)
+            ? obs.find((o) => o.state === `400`)
+            : undefined,
+          [`heading`],
+        ],
       ]
       for (const [o, ids] of pending) {
         if (!o) continue
@@ -522,7 +572,9 @@ oracleProperty({
   model: (h) => ({ family: h.family }),
   driver: async (h, observe) => {
     const css = themeCss(h.family)
-    await receiveLoading(h, css, observe, { start: runtime(h.family) })
+    await receiveLoading(h, css, observe, {
+      delivery: delivery(`inline`, h.family),
+    })
     for (const [name, variant] of [
       [`unadjusted`, unadjusted(css)],
       [`capsize`, capsizeVariant(css, h.family)],
@@ -530,7 +582,8 @@ oracleProperty({
       await receiveLoading(
         h,
         variant,
-        (c, v) => c === `loading` && observe(`variant:${name}`, v)
+        (c, v) => c === `loading` && observe(`variant:${name}`, v),
+        { delivery: delivery(`inline`, h.family) }
       )
   },
   check: (h, trace) => {
@@ -729,7 +782,7 @@ oracleProperty({
         if (c === `probe`) probe = v as FallbackProbe
         observe(c, v)
       },
-      { start: runtime(h.family), probe: fallbackProbe(css) }
+      { delivery: delivery(`inline`, h.family), probe: fallbackProbe(css) }
     )
     for (const [r, rule] of renderedRules(
       css,
@@ -746,7 +799,7 @@ oracleProperty({
             (c, v) =>
               c === `loading` &&
               observe(`neighbor:${r}:${descriptor}:${delta}`, v),
-            { start: runtime(h.family) }
+            { delivery: delivery(`inline`, h.family) }
           )
         }
   },
@@ -825,7 +878,7 @@ oracleProperty({
       theme.renderedFamilies(role)
     )
     return receiveLoading(h, themeCss(h.family), observe, {
-      start: runtime(h.family),
+      delivery: delivery(`inline`, h.family),
       fail: [400],
       probe: async (page) => {
         await page.addScriptTag({ content: browserBundle() })
@@ -938,7 +991,9 @@ oracleProperty({
   model: (h) => ({ family: h.family }),
   driver: async (h, observe) => {
     const css = themeCss(h.family)
-    await receiveLoading(h, css, observe, { start: runtime(h.family) })
+    await receiveLoading(h, css, observe, {
+      delivery: delivery(`inline`, h.family),
+    })
     await receiveLoading(
       h,
       css,

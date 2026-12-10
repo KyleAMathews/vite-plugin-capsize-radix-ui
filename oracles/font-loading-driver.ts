@@ -66,13 +66,32 @@ const words = (text: string, prefix: string) =>
     .join(` `)
 const probe = `<i class="bl" style="display:inline-block;width:0;height:0"></i>`
 
-function page(css: string, width: number) {
+/**
+ * How the page receives the library's font runtime, as real pages do:
+ * - `none`: no script (server output or a compiled stylesheet alone).
+ * - `bundled`: the app's module script at the end of body, served after
+ *   `delayMs` (download, parse and execute of an app bundle); module scripts
+ *   run after parsing, and the first paint may come first.
+ * - `inline`: the library's head snippet (`fontLoadingSnippet(theme)`, a
+ *   synchronous inline script), right after the theme's stylesheet.
+ */
+export type Delivery =
+  | { kind: `none` }
+  | { kind: `bundled`; script: string; delayMs: number }
+  | { kind: `inline`; html: string }
+
+function page(css: string, width: number, delivery?: Delivery) {
+  const head = delivery?.kind === `inline` ? `\n${delivery.html}` : ``
+  const body =
+    delivery?.kind === `bundled`
+      ? `\n<script type="module" src="/app.js"></script>`
+      : ``
   return `<!doctype html><html lang="en"><head>
 <link rel="stylesheet" href="/demo/fonts.css">
 <link rel="stylesheet" href="/demo/prepared-fonts.css">
 <style>${radixCss}</style>
 <style>html,body{margin:0}#frame{width:${width}px}</style>
-<style id="typography">${css}</style>
+<style id="typography">${css}</style>${head}
 </head><body class="radix-themes"><div id="frame" class="typography" data-typography-scope>
 <h1 class="rt-Heading rt-r-size-9" data-block="display" style="font-size:64px">${probe}${words(`Display`, `display`)}</h1>
 <h2 class="rt-Heading rt-r-size-6" data-block="heading">${probe}${words(`Loading heading`, `heading`)}</h2>
@@ -81,7 +100,7 @@ function page(css: string, width: number) {
 <div class="rt-TextFieldRoot rt-r-size-2 rt-variant-surface" data-control="field"><input class="rt-reset rt-TextFieldInput" value="Text field"></div>
 <p class="rt-Text" data-block="after">${probe}${words(`After the controls`, `after`)}</p>
 <p class="rt-Text" data-block="wrap">${probe}${words(paragraph, `wrap`)}</p>
-</div></body></html>`
+</div>${body}</body></html>`
 }
 
 export interface Box {
@@ -103,6 +122,12 @@ export interface Snapshot {
   words: Word[]
   /** Chromium only: platform font family that rendered each probe. */
   platform?: Record<string, string[]>
+}
+/** A run of animation frames with one layout: when it began (ms since navigation) and how many frames it lasted. */
+export interface RecordedFrame {
+  t: number
+  frames: number
+  snapshot: Snapshot
 }
 export interface LoadingObservation {
   state: string
@@ -151,6 +176,34 @@ const snapshotProgram = () => {
 }
 
 /**
+ * An init script that lays out and records the page in every animation
+ * frame, from the first frame that has the fixture's blocks, until
+ * `__stopFrames`: one entry per run of frames with the same layout, with the
+ * time it began and how many frames it lasted. Reading the boxes in the
+ * frame's callback is the layout that frame paints.
+ */
+const frameRecorder = () => `(() => {
+  const snapshot = ${snapshotProgram.toString()}
+  const w = window
+  w.__frames = []
+  let last = ""
+  const tick = () => {
+    if (w.__stopFrames) return
+    if (document.querySelector("[data-block]")) {
+      const s = snapshot()
+      const key = JSON.stringify(s)
+      if (key === last) w.__frames[w.__frames.length - 1].frames++
+      else {
+        w.__frames.push({ t: performance.now(), frames: 1, snapshot: s })
+        last = key
+      }
+    }
+    requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+})()`
+
+/**
  * Loads the page with `family`'s faces held, observes `fallback`, then
  * releases each weight of `order` in turn and observes after each.
  */
@@ -175,6 +228,17 @@ export async function receiveLoading(
     lateMs?: number
     /** Start the runtime only once the page has requested every held face (its script runs after first layout). */
     startAfterRequest?: boolean
+    /**
+     * Deliver the runtime as a page does, and observe the page as a user sees
+     * it: `fallback` is the first frame laid out with the fixture's blocks,
+     * then one `frame:<ms>` state for each later frame whose layout differs,
+     * while the web faces stay held for `holdMs` after navigation.
+     */
+    delivery?: Delivery
+    /** With `delivery`: how long the web faces stay held (default 1500). */
+    holdMs?: number
+    /** With `delivery`: the recorded frames with their times, outside the trace (timing measurements). */
+    onFrames?: (frames: RecordedFrame[]) => void
   } = {}
 ) {
   const files = faceFiles(h.family)
@@ -204,8 +268,13 @@ export async function receiveLoading(
       if (url.pathname === `/fixture.html`)
         return route.fulfill({
           contentType: `text/html`,
-          body: standardsDocument(page(css, h.width ?? 360)),
+          body: standardsDocument(page(css, h.width ?? 360, mode.delivery)),
         })
+      if (url.pathname === `/app.js` && mode.delivery?.kind === `bundled`) {
+        const { script, delayMs } = mode.delivery
+        await new Promise((r) => setTimeout(r, delayMs))
+        return route.fulfill({ contentType: `text/javascript`, body: script })
+      }
       const rel = decodeURIComponent(url.pathname.replace(/^\/demo\//, ``))
       requests.set(rel, (requests.get(rel) ?? 0) + 1)
       // A face that already failed fails again; other requests for a held
@@ -225,6 +294,7 @@ export async function receiveLoading(
         return route.fulfill({ path: file })
       return route.fulfill({ status: 404, body: `` })
     })
+    if (mode.delivery) await p.addInitScript({ content: frameRecorder() })
     await p.goto(`${origin}/fixture.html`, { waitUntil: `domcontentloaded` })
     if (mode.startAfterRequest)
       await bounded(
@@ -279,10 +349,26 @@ export async function receiveLoading(
       Promise.all([...heldUrls].map((u) => waits.get(u)!)),
       30000
     )
+    if (mode.delivery) {
+      const holdMs = mode.holdMs ?? 1500
+      await bounded(
+        `hold`,
+        p.evaluate(
+          (ms) =>
+            new Promise<void>((r) => {
+              const wait = () =>
+                performance.now() >= ms ? r() : setTimeout(wait, 10)
+              wait()
+            }),
+          holdMs
+        ),
+        holdMs + 30000
+      )
+    }
     // Local fallback faces load asynchronously when a runtime starts them
     // (Firefox uses none until loaded): with a runtime, observe once one has
     // loaded and none is still loading.
-    if (mode.start)
+    if (mode.start && !mode.delivery)
       await bounded(
         `runtime fallback faces`,
         p.evaluate(async () => {
@@ -332,7 +418,27 @@ export async function receiveLoading(
       snapshot.platform = await platform()
       observe(`loading`, { state, snapshot } satisfies LoadingObservation)
     }
-    await snap(`fallback`)
+    if (mode.delivery) {
+      const frames = (await bounded(
+        `frames`,
+        p.evaluate(() => {
+          const w = window as unknown as {
+            __frames: RecordedFrame[]
+            __stopFrames: boolean
+          }
+          w.__stopFrames = true
+          return w.__frames
+        })
+      )) as RecordedFrame[]
+      if (!frames.length) throw Error(`setup: no frame was laid out`)
+      mode.onFrames?.(frames)
+      const platformFonts = await platform()
+      for (const [i, f] of frames.entries())
+        observe(`loading`, {
+          state: i === 0 ? `fallback` : `frame:${i}`,
+          snapshot: { ...f.snapshot, platform: platformFonts },
+        } satisfies LoadingObservation)
+    } else await snap(`fallback`)
     if (mode.lateMs !== undefined) {
       await p.waitForTimeout(mode.lateMs)
       await settle()
