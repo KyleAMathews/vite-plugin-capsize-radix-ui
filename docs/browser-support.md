@@ -113,6 +113,21 @@ outside current producer output and are not a sanitizer guarantee.
   visit. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: a
   recorded Firefox limit.
 
+- **Firefox: a loaded fallback applies only at the web font's swap timer.**
+  When a `local()` fallback face finishes loading while the web font it
+  stands in for is still downloading, Firefox keeps the text it already laid
+  out in the generic family until that web font's `font-display` timer fires
+  (for `swap`, 100 ms after its download starts; measured in Firefox 159 on
+  Linux and macOS). Then the text moves twice: generic to fallback, fallback
+  to web font. It shows most when the stack's most preferred fallback is
+  installed (Liberation on Linux), because a failed earlier `local()` face
+  otherwise triggers a reflow that applies the fallback sooner.
+  `loadFonts(theme)` works around it: once the fallbacks load it adds and
+  deletes a placeholder FontFace, which makes Firefox re-match at once
+  (Linux: 27 of 200 runs showed the generic without it, 0 of 200 with it).
+  The placeholder fires no loading events. Decision by Kyle Mathews,
+  2026-12-10.
+
 ## Enhancements and release
 
 New CSS may be used for a cosmetic enhancement when the baseline remains useful

@@ -484,9 +484,25 @@ before the stylesheet.
   (Arial, Times New Roman or Georgia, Courier New); Linux uses a later source
   with the same overrides.
 - **Synthesized weights.** A weight the theme uses but the family lacks (a
-  heading at 700 over a 400-only family) gets its own face, sized to the
-  synthetic-bold x-height: macOS Chrome's synthetic bold adds 1/64 em, scaled
-  by `size-adjust`.
+  heading at 700 over a 400-only family) gets its own faces, sized to the
+  synthetic-bold x-height, which engines read differently. Chromium reading
+  the `x` outline (macOS fonts) adds 1/64 em, scaled by `size-adjust`; Linux
+  Chromium reads OS/2 `sxHeight`, which synthetic bold leaves; Firefox and
+  WebKit keep the x-height. The unconditional faces are sized for Chromium,
+  and an `@supports` block that only Firefox and WebKit match (`-moz-orient`,
+  `-moz-appearance`, `font: -apple-system-body`) repeats them, whole and in
+  order, sized for the kept x-height. Decision by Kyle Mathews, 2026-12-09.
+  `toJSON()` carries that block as a nested `@supports` key. Windows
+  Chromium also keeps the x-height but can't be told apart in CSS (a
+  recorded exception, 2026-12-04).
+- **Fallbacks apply as soon as they load.** `loadFonts(theme)` (and
+  `loadFallbackFonts`) adds and deletes a never-loaded placeholder FontFace
+  once the local fallbacks have loaded. Firefox otherwise applies a local
+  face that loads while the web face is downloading only at the web face's
+  `font-display` timer (100 ms into its download for `swap`), and shows the
+  generic family until then. The placeholder fires no loading events and
+  leaves `document.fonts` as it was. Decision by Kyle Mathews, 2026-12-10;
+  the `font-loading-fallback-applied` law checks it.
 - **Runtime status.** `fontStatus(theme)` (`typography/browser`) reports each
   rendered face's load state by authored family, `failed` for a 404;
   `theme.renderedFamilies(role)` lists the names a role renders under.
