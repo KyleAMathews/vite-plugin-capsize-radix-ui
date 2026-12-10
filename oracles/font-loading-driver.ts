@@ -167,6 +167,14 @@ export async function receiveLoading(
     start?: (page: Page) => Promise<void>
     /** Runs in the page after the last state; its result is observed as `probe`. */
     probe?: (page: Page) => Promise<unknown>
+    /**
+     * Observe `early` two frames after `start` resolves, and `late` this many
+     * ms after the fallback state, every web face still held: the fallback as
+     * the runtime leaves it, and after the web faces' font-display timers.
+     */
+    lateMs?: number
+    /** Start the runtime only once the page has requested every held face (its script runs after first layout). */
+    startAfterRequest?: boolean
   } = {}
 ) {
   const files = faceFiles(h.family)
@@ -218,6 +226,12 @@ export async function receiveLoading(
       return route.fulfill({ status: 404, body: `` })
     })
     await p.goto(`${origin}/fixture.html`, { waitUntil: `domcontentloaded` })
+    if (mode.startAfterRequest)
+      await bounded(
+        `held faces requested`,
+        Promise.all([...heldUrls].map((u) => waits.get(u)!)),
+        30000
+      )
     if (mode.start) await bounded(`runtime start`, mode.start(p))
     // Every in-page wait is bounded: Playwright's evaluate has no timeout of its
     // own, so a wait that never settles would hold this driver forever.
@@ -231,6 +245,16 @@ export async function receiveLoading(
             )
         )
       )
+    if (mode.lateMs !== undefined) {
+      await settle()
+      observe(`loading`, {
+        state: `early`,
+        snapshot: (await bounded(
+          `snapshot`,
+          p.evaluate(snapshotProgram)
+        )) as Snapshot,
+      } satisfies LoadingObservation)
+    }
     if (mode.warm) {
       await bounded(
         `fonts ready`,
@@ -309,6 +333,11 @@ export async function receiveLoading(
       observe(`loading`, { state, snapshot } satisfies LoadingObservation)
     }
     await snap(`fallback`)
+    if (mode.lateMs !== undefined) {
+      await p.waitForTimeout(mode.lateMs)
+      await settle()
+      await snap(`late`)
+    }
     for (const weight of h.order) {
       const url = files.get(weight)!
       if (mode.fail?.includes(weight)) {

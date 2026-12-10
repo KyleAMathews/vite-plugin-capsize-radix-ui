@@ -183,6 +183,8 @@ const total = (obs: LoadingObservation[]): Cost | undefined =>
   obs.length > 1 ? cost(obs[0].snapshot, obs.at(-1)!.snapshot) : undefined
 
 const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-01: font loading is an optimization problem (vertical movement at its known optimum, local optimality of each override, no worse than per-family metric matching, per weight). Decision by Kyle Mathews, 2026-12-02: fallbacks keep the web face's generic class.`
+/** Same text in the same face lays out to the same width; this only absorbs float noise. */
+const wordTolerance = 0.01
 const limits = `With the library's runtime loader (loadFonts) started at page load: without it Firefox uses no local fallback face while web faces load. Radix adapter, prepared CSS sources, 16px body, 360px frame, demo families at 400 body and 700 heading, DPR 1, the configured browser and its OS's installed fonts. Single-line probes for vertical movement; one wrapping paragraph for width and rewrap. No italic, code, cold-cache or failure histories (separate laws).`
 
 // 1. Known optimum: every release step leaves vertical geometry in place.
@@ -239,6 +241,137 @@ oracleProperty({
                     ...(t.value as LoadingObservation).snapshot,
                     blocks: (t.value as LoadingObservation).snapshot.blocks.map(
                       (b) => ({ ...b, top: b.top + 1 })
+                    ),
+                  },
+                },
+              }
+            : t
+        ),
+    },
+  ],
+  timeout: 300000,
+})
+
+// 1b. Applied at once: the sized fallback is what the page shows as soon as
+// the runtime's fallback loads resolve, not only after the web faces'
+// font-display timers.
+const appliedAuthority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-10: after the local fallbacks load, loadFonts() adds and deletes a placeholder FontFace so Firefox re-matches and applies the sized fallback before the web face's swap timer.`
+/** Largest change in any word's width between two snapshots. */
+const wordShift = (a: LoadingObservation, b: LoadingObservation) => {
+  let worst = { id: ``, move: 0 }
+  for (const w of a.snapshot.words) {
+    const v = b.snapshot.words.find((x) => x.id === w.id)
+    const move = v ? Math.abs(v.width - w.width) : Infinity
+    if (move > worst.move) worst = { id: w.id, move }
+  }
+  return worst
+}
+/**
+ * Fallback faces: the theme's, or only those whose local() font this OS
+ * has. The second is any OS where the stack's most preferred member is
+ * installed (Linux with Liberation): no earlier face fails, and a failure's
+ * reflow is what otherwise applies the loaded fallback early.
+ */
+const appliedHistories = enumerated.flatMap((h) =>
+  ([`emitted`, `installed`] as const).map((faces) => ({ ...h, faces }))
+)
+const fallbackFaceRe = /@font-face\s*\{[^}]*local\([^}]*\}/g
+/** The theme CSS without the fallback faces whose local() font does not load in the configured browser. */
+async function installedOnly(h: History, css: string) {
+  const faces = css.match(fallbackFaceRe) ?? []
+  let loads: boolean[] | undefined
+  await receiveLoading(
+    h,
+    css,
+    (c, v) => {
+      if (c === `probe`) loads = v as boolean[]
+    },
+    {
+      warm: true,
+      probe: (page) =>
+        page.evaluate(
+          (srcs) =>
+            Promise.all(
+              srcs.map((src, i) =>
+                new FontFace(`installed-probe-${i}`, src).load().then(
+                  () => true,
+                  () => false
+                )
+              )
+            ),
+          faces.map((r) => /src:\s*([^;}]*)/.exec(r)?.[1] ?? ``)
+        ),
+    }
+  )
+  if (!loads) throw Error(`setup: installed faces not probed`)
+  const kept = new Set(faces.filter((_, i) => loads![i]))
+  return css.replace(fallbackFaceRe, (r) => (kept.has(r) ? r : ``))
+}
+oracleProperty({
+  id: `font-loading-fallback-applied`,
+  owns: [`src/typography/browser.ts#loadFallbackFonts`],
+  law: {
+    statement: `For every demo family, two frames after loadFallbackFonts(theme) resolves, started while the web faces download and with every web face still loading, the page is laid out as it is one second later: every single-line block's top, height and first baseline and every control's top and height within rounding (${tolerance.vertical}px for each box at or above it), and every word's width within ${wordTolerance}px. The sized fallback applies when it has loaded, not at the web faces' font-display timers.`,
+    authority: `${authority} ${appliedAuthority}`,
+    limits: `${limits} The runtime starts once the page has requested every web face (an app whose script runs after first layout), so its local fallbacks load inside the web faces' swap period; one second covers that period (Firefox: 100ms after each download starts). The web faces stay held throughout, so this judges the fallback state only.`,
+  },
+  histories: { enumerated: appliedHistories, states: [`applied`] },
+  reached: () => [`applied`],
+  model: (h) => ({ family: h.family }),
+  driver: async (h, observe) => {
+    const css = themeCss(h.family)
+    await receiveLoading(
+      h,
+      h.faces === `installed` ? await installedOnly(h, css) : css,
+      observe,
+      { start: runtime(h.family), startAfterRequest: true, lateMs: 1000 }
+    )
+  },
+  check: (h, trace) => {
+    const obs = states(trace)
+    const early = obs.find((o) => o.state === `early`)
+    const late = obs.find((o) => o.state === `late`)
+    if (!early || !late)
+      return violation(
+        `loading`,
+        `${label(h)} (${h.faces} faces): no early or late state`,
+        `applied at once`
+      )
+    const v = verticalExcess(early.snapshot, late.snapshot)
+    if (v.excess > 1e-6)
+      return violation(
+        `late`,
+        `${label(h)} (${h.faces} faces): ${v.id} moved ${v.move.toFixed(3)}px between the frame after the fallback loads and one second later, web faces still loading`,
+        `applied at once`,
+        { actual: v.move, expected: 0 }
+      )
+    const w = wordShift(early, late)
+    if (w.move > wordTolerance)
+      return violation(
+        `late`,
+        `${label(h)} (${h.faces} faces): word ${w.id} changed width by ${w.move.toFixed(3)}px between the frame after the fallback loads and one second later, web faces still loading`,
+        `applied at once`,
+        { actual: w.move, expected: 0 }
+      )
+    return pass
+  },
+  calibrations: [
+    {
+      name: `early snapshot in the generic family`,
+      law: `applied at once`,
+      history: { enumerated: 0 },
+      corrupt: (trace) =>
+        trace.map((t) =>
+          t.checkpoint === `loading` &&
+          (t.value as LoadingObservation).state === `early`
+            ? {
+                ...t,
+                value: {
+                  ...(t.value as LoadingObservation),
+                  snapshot: {
+                    ...(t.value as LoadingObservation).snapshot,
+                    words: (t.value as LoadingObservation).snapshot.words.map(
+                      (w) => ({ ...w, width: w.width + 1 })
                     ),
                   },
                 },
