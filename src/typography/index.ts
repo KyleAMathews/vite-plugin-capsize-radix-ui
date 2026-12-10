@@ -55,3 +55,8 @@ export type {
 } from "./prepared-font-family"
 
 export type { ParagraphSeparation } from "./paragraphs"
+export {
+  fontLoadingScript,
+  fontLoadingSnippet,
+  type FontLoadingTheme,
+} from "./font-loading-snippet"
