@@ -27,6 +27,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
+      # Real Linux users install fonts: Lato (a manifest family without
+      # italics) gives the installed-family oracle an installed copy, as PT Sans
+      # does on macOS (docs/cross-os-testing.md).
+      - name: Install system fonts
+        timeout-minutes: 5
+        run: |
+          sudo apt-get update -q
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends fonts-lato
+
       - name: Check formatting
         run: pnpm format:check
 

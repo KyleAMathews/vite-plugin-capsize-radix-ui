@@ -214,7 +214,13 @@ never see. Decisions by Kyle Mathews (GitHub KyleAMathews), 2026-12-07/08:
   not excluded: WebKit fills a style the page doesn't supply (PT Sans Italic)
   from the installed font, while Chromium and Firefox synthesize from the loaded
   face. Visitors needn't download extra fonts, and designers expect their
-  installed fonts to be used.
+  installed fonts to be used. Linux test machines install one too, as real
+  Linux users do: the Arclet bootstrap and the Ubuntu CI job install the
+  `fonts-lato` package (Lato Italic and Bold Italic; Lato is a manifest family
+  without italics), so the installed-family oracle enters its installed state
+  on Linux as PT Sans makes it do on macOS. Without it, a Linux run reports
+  `{"installed":0}` and fails its reach check; the oracle's reach stays the
+  same on every platform.
 - **WebKit on Linux.** Safari has no Linux build, and Playwright's Linux WebKit
   needs GTK 4, which some Ubuntu 20.04 Arclets lack. Oracles that check all
   three engines run WebKit on macOS only.
