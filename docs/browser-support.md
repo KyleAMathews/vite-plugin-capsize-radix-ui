@@ -146,6 +146,41 @@ outside current producer output and are not a sanitizer guarantee.
   bundled Firefox histories still show the shift, so it notices if Firefox
   changes.
 
+- **WebKit: no first paint until the page is visually non-empty.** WebKit
+  paints nothing until more than 200 visible non-whitespace characters
+  (`visualCharacterThreshold`), or more than 32 × 32 pixels of images
+  (`visualPixelThreshold`), are on the page in fonts that are not loading,
+  or until parsing has finished with the load complete or no stylesheet or
+  font still loading (`LocalFrameView::checkAndDispatchDidReachVisuallyNonEmptyState`,
+  `Source/WebCore/page/LocalFrameView.cpp`). Text attached while its web
+  font is loading never counts, even though it is drawn in the fallback:
+  "FIXME: Find out how to increment the visually non empty character count
+  when the font becomes available" (`RenderTreeBuilder::reportVisuallyNonEmptyContent`).
+  There's no timeout, so a page whose text is in a downloading web font
+  can show nothing until the font arrives; Chromium and Firefox paint the
+  fallback at once. Confirmed in Safari (2026-12-11): 180 characters in
+  a system font waited for an 8 s font; 250 characters, or an image alone,
+  painted at once. Whether a page holds depends on when its text is
+  attached relative to the font's request (the first-paint premise has
+  both cases). The library's fallback faces can't help a held page: nothing
+  is painted to keep in place. What helps is content in system fonts (site
+  chrome often is), an image, or getting the font sooner: preload it.
+  Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: model the
+  rule in the premise, and make preloading easy.
+
+- **Preloading web fonts.** `fontPreloadLinks(theme, { css })` (and
+  `typographyHead`, by default in a build) preloads the body and heading
+  faces. Measured with a local server (stylesheet after 100 ms, font 300 ms
+  after its request, median of 15–20 loads): when the `@font-face` rules
+  are in an external stylesheet, a preload brings the font about 105–110 ms
+  sooner in WebKit, Firefox and Chromium (WebKit 425 → 313 ms, Firefox 425
+  → 320 ms, Chromium 417 → 309 ms), so a page WebKit holds paints that much
+  sooner and Firefox's fallback phase ends sooner. With the `@font-face`
+  rules inline the font is requested during parsing anyway, and a preload
+  gains nothing. The cost is in Chromium, which holds its first paint for a
+  preloaded font for about 100 ms (112 → 210 ms with a stylesheet, 6 →
+  110 ms inline); WebKit and Firefox paint as before.
+
 - **Firefox: loaded fallbacks reset once, about 8 s after the browser
   starts.** Firefox's deferred font-info loader runs
   `gfx.font_loader.delay` after launch (8 s on macOS and Linux, 60 s on

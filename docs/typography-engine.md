@@ -524,6 +524,26 @@ before the stylesheet.
   shows the shift). The cost: on macOS, Firefox's first contentful paint
   comes about 85 ms later with the snippet (55 against 143 ms median),
   from its font loads; not on Linux.
+- **WebKit's first paint.** WebKit paints nothing until the page is
+  visually non-empty: more than 200 characters in fonts that are not
+  loading, or 32 × 32 image pixels, or the page done loading with no font
+  pending (`LocalFrameView.cpp`; text attached while its web font loads
+  never counts, the FIXME in `RenderTreeBuilder::reportVisuallyNonEmptyContent`).
+  A page whose text is in a downloading web font can stay blank until the
+  font arrives; no fallback face helps then. `oracles/first-paint-premise.oracle.test.ts`
+  records the rule, and the font-loading laws judge only the states WebKit
+  paints, on pages with and without system-font site chrome.
+- **Preload the first paint's faces.** `fontPreloadLinks(theme, { css })`
+  returns `<link rel="preload" as="font" crossorigin>` elements for the body
+  family at the body weight and the heading family at the heading weight
+  (the faces the first screen is laid out in; more would compete with them
+  for bandwidth). The theme doesn't know where files are served, so it
+  reads the URLs from the web fonts' `@font-face` CSS, or takes an `href`
+  resolver. `typographyHead` preloads by default in a build, from the
+  bundle's CSS (`preload: false` turns it off). With an external
+  stylesheet it brings the font about 105–110 ms sooner in every engine;
+  Chromium holds its first paint about 100 ms for a preloaded font.
+  Decision by Kyle Mathews, 2026-12-11: make preloading easy.
 - **Recorded Firefox cold-start limit.** About 8 s after Firefox starts
   (`gfx.font_loader.delay`; 60 s on Windows) its font-info loader rebuilds
   the font list and resets loaded `local()` faces; a page whose web font is

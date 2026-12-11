@@ -370,6 +370,14 @@ stability" in [typography-engine.md](typography-engine.md)).
 
   React and other frameworks that render the script element themselves can
   use `fontLoadingScript(theme)`, the script's text alone.
+- **Preload the first paint's fonts:** `typographyHead` adds the preload
+  links in a Vite build (`preload: false` to opt out). Elsewhere, put
+  `fontPreloadLinks(theme, { css: fontFaceCss })` first in the head, where
+  `fontFaceCss` is the stylesheet with the web fonts' `@font-face` rules (or
+  pass `href: (face) => url`). Without it, WebKit may show nothing until the
+  web font arrives on a page with little system-font text (see "WebKit: no
+  first paint until the page is visually non-empty" in
+  [browser-support.md](browser-support.md)).
 - **Content Security Policy:** an inline script needs a nonce (`nonce` above)
   or a hash of `fontLoadingScript(theme)` in `script-src`.
 - **Later `loadFonts(theme)`:** safe to call as well; it repeats the snippet's
