@@ -316,7 +316,15 @@ export async function receiveLoading(
         return route.fulfill({
           contentType: `text/html`,
           body: standardsDocument(
-            page(css, h.width ?? 360, mode.delivery, h.chrome)
+            // A delivered page without a stated chrome has the system-font
+            // footer, so WebKit paints its fallback and the law has frames to
+            // judge (vertical-optimum states both).
+            page(
+              css,
+              h.width ?? 360,
+              mode.delivery,
+              h.chrome ?? (mode.delivery ? `system` : `web`)
+            )
           ),
         })
       if (url.pathname === `/app.js` && mode.delivery?.kind === `bundled`) {
