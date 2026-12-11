@@ -34,28 +34,22 @@ function Composition({
   flow?: boolean
   defaultText?: boolean
 }) {
-  const marker = (
-    <span
-      data-composition-baseline
-      style={{
-        display: `inline`,
-        width: 0,
-        height: 0,
-        fontSize: 0,
-        lineHeight: 0,
-        fontSizeAdjust: `none`,
-        verticalAlign: `baseline`,
-      }}
-    />
-  )
+  // An empty inline with the line's own font and line height: it has the
+  // strut's box, so it cannot grow the line it marks (inlineBaseline). It sits
+  // before each line's span, not inside it: Chromium splits an inline's client
+  // rects around an empty child, which the line count would read as a wrap.
+  const marker = <span data-composition-baseline />
+
   const lines = (
     <>
+      {marker}
       <span data-composition-line style={{ whiteSpace: `nowrap` }}>
-        {marker}Ågypqj
+        Ågypqj
       </span>
       <br />
+      {marker}
       <span data-composition-line style={{ whiteSpace: `nowrap` }}>
-        {marker}Another line gjpq
+        Another line gjpq
       </span>
     </>
   )

@@ -1,4 +1,5 @@
 import {
+  inlineBaseline,
   withMeasurementProbe,
   withMeasurementProbes,
 } from "./measurement-probes"
@@ -216,15 +217,15 @@ function geometry(id: string) {
         )
       ),
       baselines: [...el.querySelectorAll(`[data-composition-baseline]`)].map(
-        (e) => e.getBoundingClientRect().top - r.top
+        (e) => inlineBaseline(e) - r.top
       ),
       bounds: [...el.children].map((e) => {
         const b = e.getBoundingClientRect(),
           markers = [...e.querySelectorAll(`[data-composition-baseline]`)]
         const cs = getComputedStyle(e)
         return {
-          above: markers[0].getBoundingClientRect().top - b.top,
-          below: b.bottom - markers[1].getBoundingClientRect().top,
+          above: inlineBaseline(markers[0]) - b.top,
+          below: b.bottom - inlineBaseline(markers[1]),
           size: cs.fontSize,
           line: cs.lineHeight,
           marginStart: cs.marginBlockStart,
