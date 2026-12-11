@@ -519,7 +519,17 @@ before the stylesheet.
   from `vite-plugin-capsize-radix/typography/vite` inserts it.
   `fontLoadingScript(theme)` is the script alone, for a CSP hash. Chromium
   uses the fallback without any script. Decisions by Kyle Mathews,
-  2026-12-10.
+  2026-12-10: the snippet is the supported delivery, and bundled-only
+  delivery in Firefox is a recorded limit (the oracle checks that it still
+  shows the shift). The cost: on macOS, Firefox's first contentful paint
+  comes about 85 ms later with the snippet (55 against 143 ms median),
+  from its font loads; not on Linux.
+- **Recorded Firefox cold-start limit.** About 8 s after Firefox starts
+  (`gfx.font_loader.delay`; 60 s on Windows) its font-info loader rebuilds
+  the font list and resets loaded `local()` faces; a page whose web font is
+  still downloading then shows the generic family until it arrives.
+  Decision by Kyle Mathews, 2026-12-10: a recorded limit; the oracle warms
+  each launched Firefox past the loader.
 - **Runtime status.** `fontStatus(theme)` (`typography/browser`) reports each
   rendered face's load state by authored family, `failed` for a 404;
   `theme.renderedFamilies(role)` lists the names a role renders under.

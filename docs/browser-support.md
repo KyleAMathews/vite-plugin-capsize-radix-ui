@@ -135,9 +135,28 @@ outside current producer output and are not a sanitizer guarantee.
   `fontLoadingSnippet(theme)` inline in the head, right after the theme's
   stylesheet (or use `typographyHead` in Vite): then Firefox shows the sized
   fallback from the first frame (0 of 200 runs on Linux, 0 of 60 on macOS
-  showed anything else). On macOS, Firefox's first paint came about 100 ms
-  later with the snippet (148 ms against 48 ms, median); on Linux it didn't
-  move (98 ms against 94 ms).
+  showed anything else). On macOS, Firefox's first paint comes about 85 ms
+  later with the snippet: first contentful paint 55 ms without it and 143 ms
+  with it (median of 20). The cause is the snippet's `document.fonts.load()`
+  calls (an empty inline script costs nothing, and loading the local faces
+  without the re-match costs the same); on Linux first paint didn't move
+  (98 ms against 94 ms). Decision by Kyle Mathews (GitHub KyleAMathews),
+  2026-12-10: bundled-only delivery in Firefox is a recorded limit; the head
+  snippet is the supported delivery. The font-loading oracle checks that
+  bundled Firefox histories still show the shift, so it notices if Firefox
+  changes.
+
+- **Firefox: loaded fallbacks reset once, about 8 s after the browser
+  starts.** Firefox's deferred font-info loader runs
+  `gfx.font_loader.delay` after launch (8 s on macOS and Linux, 60 s on
+  Windows). When it finishes it rebuilds the font list, which resets
+  loaded `local()` faces; if a web font is still downloading at that
+  moment, Firefox doesn't load them again and the text falls back to the
+  generic family until the web font arrives. Seen on macOS in 1 of 60 and
+  1 of 150 loads (MOZ_LOG: the loader's last pass, then the page's font
+  rules update, then the drop, within 4 ms). Only a page loading in that
+  window after launch is affected. Decision by Kyle Mathews, 2026-12-10: a
+  recorded Firefox limit; the oracle warms each launched Firefox past it.
 
 ## Enhancements and release
 
