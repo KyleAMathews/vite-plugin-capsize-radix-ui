@@ -899,9 +899,9 @@ oracleProperty({
       ],
     },
   ],
-  // Every nudge is a whole delivered load (the web faces held 1.5s); the
-  // determinism check runs the first history twice.
-  timeout: 1800000,
+  // Every nudge is a whole delivered load (the web faces held 1.5s), about
+  // 120s per history; the determinism check runs 8 of them twice.
+  timeout: 3600000,
 })
 
 // 5. Selected-font failure: the page keeps its geometry, the face is
