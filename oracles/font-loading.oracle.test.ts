@@ -196,6 +196,14 @@ const delivery = (kind: DeliveryKind, family: string): Delivery =>
     : kind === `bundled`
       ? { kind, script: bundledApp(family), delayMs: bundleDelayMs }
       : { kind, html: fontLoadingSnippet(themeObject(family)) }
+/**
+ * The states a user sees: in delivered histories, those the page painted.
+ * WebKit paints nothing until the page is visually non-empty (see the
+ * first-paint premise), so a page below its threshold is judged from its
+ * first painted frame on.
+ */
+const visible = (obs: LoadingObservation[]) =>
+  obs.filter((o) => o.painted !== false)
 /** Release states only: the fallback and each weight's arrival, not the frames between. */
 const releases = (obs: LoadingObservation[]) =>
   obs.filter((o) => !o.state.startsWith(`frame:`))
@@ -227,15 +235,21 @@ const steps = (obs: LoadingObservation[]) =>
     cost: cost(obs[i].snapshot, o.snapshot),
   }))
 /** Whole-load cost: first paint to every face loaded. */
-const total = (obs: LoadingObservation[]): Cost | undefined =>
-  obs.length > 1 ? cost(obs[0].snapshot, obs.at(-1)!.snapshot) : undefined
+const total = (all: LoadingObservation[]): Cost | undefined => {
+  const obs = visible(all)
+  return obs.length > 1
+    ? cost(obs[0].snapshot, obs.at(-1)!.snapshot)
+    : obs.length === 1 && all.length > 1
+      ? cost(obs[0].snapshot, obs[0].snapshot)
+      : undefined
+}
 
 const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-01: font loading is an optimization problem (vertical movement at its known optimum, local optimality of each override, no worse than per-family metric matching, per weight). Decision by Kyle Mathews, 2026-12-02: fallbacks keep the web face's generic class.`
 /** How long the web faces stay held after navigation in delivered histories (the driver's default). */
 const holdMs = 1500
 /** Same text in the same face lays out to the same width; this only absorbs float noise. */
 const wordTolerance = 0.01
-const limits = `With the library's font runtime delivered as a page delivers it: the inline head snippet (fontLoadingSnippet(theme)) unless a history names another delivery (none; or the app bundle calling loadFonts, run ${bundleDelayMs}ms after its request). The page is observed as a user sees it: from its first frame, every frame whose layout changes, with the web faces held ${holdMs}ms after navigation. Without a runtime Firefox uses no local fallback face while web faces load (a recorded limit; those histories are not judged in Firefox). ${bundledLimit} Those bundled histories must still show the shift in Firefox (calibrated). Each launched Firefox is warmed past its deferred font-info loader (gfx.font_loader.delay) before its first load: the reset of loaded local() faces when that loader finishes is a recorded Firefox limit (decision by Kyle Mathews, 2026-12-10). Radix adapter, prepared CSS sources, 16px body, 360px frame, demo families at 400 body and 700 heading, DPR 1, the configured browser and its OS's installed fonts. Single-line probes for vertical movement; one wrapping paragraph for width and rewrap. No italic, code, cold-cache or failure histories (separate laws).`
+const limits = `With the library's font runtime delivered as a page delivers it: the inline head snippet (fontLoadingSnippet(theme)) unless a history names another delivery (none; or the app bundle calling loadFonts, run ${bundleDelayMs}ms after its request). The page is observed as a user sees it: from its first frame, every frame whose layout changes, with the web faces held ${holdMs}ms after navigation. Without a runtime Firefox uses no local fallback face while web faces load (a recorded limit; those histories are not judged in Firefox). ${bundledLimit} Those bundled histories must still show the shift in Firefox (calibrated). WebKit paints nothing until the page is visually non-empty (more than 200 characters in fonts that are not loading, or 32x32 image pixels; the first-paint premise): states it did not paint are not judged, and vertical-optimum runs each history with every word in the web family and with system-font site chrome (about 300 characters) that lets WebKit paint the fallback. Each launched Firefox is warmed past its deferred font-info loader (gfx.font_loader.delay) before its first load: the reset of loaded local() faces when that loader finishes is a recorded Firefox limit (decision by Kyle Mathews, 2026-12-10). Radix adapter, prepared CSS sources, 16px body, 360px frame, demo families at 400 body and 700 heading, DPR 1, the configured browser and its OS's installed fonts. Single-line probes for vertical movement; one wrapping paragraph for width and rewrap. No italic, code, cold-cache or failure histories (separate laws).`
 
 // 1. Known optimum: every release step leaves vertical geometry in place.
 oracleProperty({
@@ -248,7 +262,13 @@ oracleProperty({
   },
   histories: {
     enumerated: enumerated.flatMap((h) =>
-      deliveryKinds.map((d) => ({ ...h, delivery: d }))
+      deliveryKinds.flatMap((d) =>
+        ([`web`, `system`] as const).map((chrome) => ({
+          ...h,
+          delivery: d,
+          chrome,
+        }))
+      )
     ),
     states: [`loaded`],
   },
@@ -283,16 +303,16 @@ oracleProperty({
         ? pass
         : violation(
             `fallback`,
-            `${label(h)} (bundled): Firefox kept the sized fallback from the first frame, so the recorded bundled-delivery limit no longer holds`,
+            `${label(h)} (bundled, ${h.chrome} chrome): Firefox kept the sized fallback from the first frame, so the recorded bundled-delivery limit no longer holds`,
             `bundled limit observed`
           )
     }
-    for (const s of steps(obs)) {
+    for (const s of steps(visible(obs))) {
       const v = verticalExcess(s.from.snapshot, s.to.snapshot)
       if (v.excess > 1e-6)
         return violation(
           s.to.state,
-          `${label(h)} (${h.delivery}): ${v.id} moved ${v.move.toFixed(3)}px from ${s.from.state} to ${s.to.state}, past rounding`,
+          `${label(h)} (${h.delivery}, ${h.chrome} chrome): ${v.id} moved ${v.move.toFixed(3)}px from ${s.from.state} to ${s.to.state}, past rounding`,
           `vertical optimum`,
           { actual: v.move, expected: 0 }
         )
@@ -303,7 +323,7 @@ oracleProperty({
     {
       name: `fallback snapshot shifted 1px`,
       law: `vertical optimum`,
-      history: { enumerated: 2 },
+      history: { enumerated: 5 },
       corrupt: (trace) =>
         trace.map((t, i) =>
           i === trace.findIndex((o) => o.checkpoint === `loading`)
@@ -328,7 +348,7 @@ oracleProperty({
           {
             name: `bundled history without its shift`,
             law: `bundled limit observed`,
-            history: { enumerated: 1 },
+            history: { enumerated: 2 },
             corrupt: (trace: readonly Observation[]) =>
               trace.filter(
                 (t) =>
@@ -948,7 +968,7 @@ oracleProperty({
   },
   check: (h, trace, m) => {
     const obs = states(trace)
-    for (const s of steps(obs)) {
+    for (const s of steps(visible(obs))) {
       const v = verticalExcess(s.from.snapshot, s.to.snapshot)
       if (v.excess > 1e-6)
         return violation(

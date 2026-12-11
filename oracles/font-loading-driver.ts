@@ -80,7 +80,21 @@ export type Delivery =
   | { kind: `bundled`; script: string; delayMs: number }
   | { kind: `inline`; html: string }
 
-function page(css: string, width: number, delivery?: Delivery) {
+/**
+ * Site chrome in the system font, after the measured frame: a footer of about
+ * 300 (298) non-whitespace characters, enough for WebKit to paint the
+ * fallback while the web faces load (its visually-non-empty threshold is
+ * 200, see the first-paint premise). Without it every word is in the web
+ * family, and WebKit holds its first frame until the faces settle.
+ */
+const systemChrome = `<footer style="font:14px/1.5 system-ui,sans-serif;margin-top:24px;width:360px">The type on this page loads as a web font. While it downloads the text above uses a sized local fallback, and this footer uses the system font, as site chrome often does: navigation, the footer's links, cookie and privacy notices, and the copyright line. Readers see the page at once, and the text moves as little as the fallback allows when the web font arrives.</footer>`
+
+function page(
+  css: string,
+  width: number,
+  delivery?: Delivery,
+  chrome?: `web` | `system`
+) {
   const head = delivery?.kind === `inline` ? `\n${delivery.html}` : ``
   const body =
     delivery?.kind === `bundled`
@@ -100,7 +114,7 @@ function page(css: string, width: number, delivery?: Delivery) {
 <div class="rt-TextFieldRoot rt-r-size-2 rt-variant-surface" data-control="field"><input class="rt-reset rt-TextFieldInput" value="Text field"></div>
 <p class="rt-Text" data-block="after">${probe}${words(`After the controls`, `after`)}</p>
 <p class="rt-Text" data-block="wrap">${probe}${words(paragraph, `wrap`)}</p>
-</div>${body}</body></html>`
+</div>${chrome === `system` ? systemChrome : ``}${body}</body></html>`
 }
 
 export interface Box {
@@ -132,6 +146,8 @@ export interface RecordedFrame {
 export interface LoadingObservation {
   state: string
   snapshot: Snapshot
+  /** Delivered histories: whether the page painted this state (WebKit may not, see the first-paint premise). */
+  painted?: boolean
 }
 
 // A crashed browser is relaunched by the next load (createBrowserHost).
@@ -233,7 +249,13 @@ const frameRecorder = () => `(() => {
  * releases each weight of `order` in turn and observes after each.
  */
 export async function receiveLoading(
-  h: { family: string; order: readonly number[]; width?: number },
+  h: {
+    family: string
+    order: readonly number[]
+    width?: number
+    /** System-font site chrome on the page (see systemChrome). */
+    chrome?: `web` | `system`
+  },
   css: string,
   observe: (checkpoint: string, value: unknown) => void,
   mode: {
@@ -293,7 +315,9 @@ export async function receiveLoading(
       if (url.pathname === `/fixture.html`)
         return route.fulfill({
           contentType: `text/html`,
-          body: standardsDocument(page(css, h.width ?? 360, mode.delivery)),
+          body: standardsDocument(
+            page(css, h.width ?? 360, mode.delivery, h.chrome)
+          ),
         })
       if (url.pathname === `/app.js` && mode.delivery?.kind === `bundled`) {
         const { script, delayMs } = mode.delivery
@@ -330,14 +354,18 @@ export async function receiveLoading(
     if (mode.start) await bounded(`runtime start`, mode.start(p))
     // Every in-page wait is bounded: Playwright's evaluate has no timeout of its
     // own, so a wait that never settles would hold this driver forever.
+    // Two frames. A delivered page that WebKit isn't painting yet (see the
+    // first-paint premise) runs no frames: then a second is long enough.
     const settle = () =>
       bounded(
         `frame`,
         p.evaluate(
-          () =>
-            new Promise<void>((r) =>
+          (unpaintedMs) =>
+            new Promise<void>((r) => {
               requestAnimationFrame(() => requestAnimationFrame(() => r()))
-            )
+              if (unpaintedMs) setTimeout(() => r(), unpaintedMs)
+            }),
+          mode.delivery ? 1000 : 0
         )
       )
     if (mode.lateMs !== undefined) {
@@ -389,16 +417,6 @@ export async function receiveLoading(
         ),
         holdMs + 30000
       )
-      const painted = (await bounded(
-        `frames painted`,
-        p.evaluate(
-          () => (window as unknown as { __frames: unknown[] }).__frames.length
-        )
-      )) as number
-      if (!painted)
-        throw Error(
-          `setup: the page painted no frame in ${holdMs}ms while its web faces were held (WebKit does not render a page with a script while its web fonts load; see the report)`
-        )
     }
     // Local fallback faces load asynchronously when a runtime starts them
     // (Firefox uses none until loaded): with a runtime, observe once one has
@@ -445,34 +463,44 @@ export async function receiveLoading(
       }
       return out
     }
+    // Delivered: states wait for the recorded frames, which say whether
+    // each one was painted (see the end of the history).
+    const delivered: (LoadingObservation & { t: number })[] = []
     const snap = async (state: string) => {
-      const snapshot = (await bounded(
+      const [snapshot, t] = (await bounded(
         `snapshot`,
-        p.evaluate(snapshotProgram)
-      )) as Snapshot
+        p.evaluate(
+          (program) => [
+            (0, eval)(`(${program})`)() as unknown,
+            performance.now(),
+          ],
+          snapshotProgram.toString()
+        )
+      )) as [Snapshot, number]
       snapshot.platform = await platform()
-      observe(`loading`, { state, snapshot } satisfies LoadingObservation)
+      if (mode.delivery) delivered.push({ state, snapshot, t })
+      else observe(`loading`, { state, snapshot } satisfies LoadingObservation)
     }
     if (mode.delivery) {
+      // The frames painted while the faces were held: the first is the
+      // fallback state, each later change a frame state. None painted (WebKit
+      // below its visually-non-empty threshold): the fallback state is the
+      // layout, and it is marked unpainted at the end.
       const frames = (await bounded(
         `frames`,
-        p.evaluate(() => {
-          const w = window as unknown as {
-            __frames: RecordedFrame[]
-            __stopFrames: boolean
-          }
-          w.__stopFrames = true
-          return w.__frames
-        })
+        p.evaluate(() =>
+          (window as unknown as { __frames: RecordedFrame[] }).__frames.slice()
+        )
       )) as RecordedFrame[]
-      if (!frames.length) throw Error(`setup: no frame was laid out`)
-      mode.onFrames?.(frames)
       const platformFonts = await platform()
       for (const [i, f] of frames.entries())
-        observe(`loading`, {
+        delivered.push({
           state: i === 0 ? `fallback` : `frame:${i}`,
           snapshot: { ...f.snapshot, platform: platformFonts },
-        } satisfies LoadingObservation)
+          painted: true,
+          t: f.t,
+        })
+      if (!frames.length) await snap(`fallback`)
     } else await snap(`fallback`)
     if (mode.lateMs !== undefined) {
       await p.waitForTimeout(mode.lateMs)
@@ -546,6 +574,33 @@ export async function receiveLoading(
       if (!loaded) throw Error(`setup: released ${weight} face did not load`)
       await settle()
       await snap(String(weight))
+    }
+    if (mode.delivery) {
+      const frames = (await bounded(
+        `frames`,
+        p.evaluate(() => {
+          const w = window as unknown as {
+            __frames: RecordedFrame[]
+            __stopFrames: boolean
+          }
+          w.__stopFrames = true
+          return w.__frames
+        })
+      )) as RecordedFrame[]
+      mode.onFrames?.(frames)
+      const layout = (s: Snapshot) =>
+        JSON.stringify([s.blocks, s.controls, s.words])
+      for (const { t, ...o } of delivered) {
+        // Painted: the last frame painted by the time of this state shows it.
+        const shown = frames.filter((f) => f.t <= t).at(-1)
+        observe(`loading`, {
+          ...o,
+          painted:
+            o.painted ??
+            (shown !== undefined &&
+              layout(shown.snapshot) === layout(o.snapshot)),
+        } satisfies LoadingObservation)
+      }
     }
     if (mode.probe) observe(`probe`, await bounded(`probe`, mode.probe(p)))
     observe(
