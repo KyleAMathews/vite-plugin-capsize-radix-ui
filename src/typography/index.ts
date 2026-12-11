@@ -60,3 +60,10 @@ export {
   fontLoadingSnippet,
   type FontLoadingTheme,
 } from "./font-loading-snippet"
+export {
+  firstPaintFaces,
+  fontPreloadLinks,
+  type FontPreloadOptions,
+  type FontPreloadTheme,
+  type PreloadFace,
+} from "./font-preload"
