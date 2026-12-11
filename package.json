@@ -181,7 +181,7 @@
     "build": "pnpm run clean && tsup --external @capsizecss/core --external mustache --external @capsizecss/metrics && node scripts/build-devtools.mjs",
     "check": "tsc",
     "clean": "shx rm -rf dist *.d.ts",
-    "lint": "eslint src tests --ext .ts,.tsx",
+    "lint": "eslint src --ext .ts,.tsx",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepublishOnly": "pnpm run lint:css",

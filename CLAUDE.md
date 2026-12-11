@@ -31,7 +31,7 @@ pnpm run lint       # Lint TypeScript files
 ## Project Structure
 
 - `src/index.ts` - Main plugin implementation
-- `tests/` - Vitest tests
+- `oracles/` - Oracle tests (laws over generated inputs; `pnpm test` runs them)
 - `example/` - Demo React app with Radix UI showing various font configurations
 
 ## Code Conventions

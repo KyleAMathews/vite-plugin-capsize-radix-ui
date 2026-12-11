@@ -1,0 +1,4 @@
+{
+  "extends": "./integration.tsconfig.json",
+  "include": ["legacy-plugin.oracle.test.ts", "../src/index.ts"]
+}
