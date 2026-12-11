@@ -1325,12 +1325,13 @@ export class Typography {
             // Chromium keeps the authored line-height.
             "box-sizing": `content-box`,
             height: `auto`,
-            // A line box taller than the root (a prepared face's) overflows
-            // it evenly instead, through negative margins.
+            // The input keeps filling the root's content box: a taller line
+            // box (a prepared face's) is centered in it and extends past it
+            // (decisions by Kyle Mathews, 2026-12-09 and 2026-12-11: a
+            // fixed-height host keeps its content box; the line box is
+            // centered in it).
             "padding-block-start": `max(0px, ${radixStart(box)})`,
             "padding-block-end": `max(0px, ${radixEnd(box)})`,
-            "margin-block-start": `min(0px, ${radixStart(box)})`,
-            "margin-block-end": `min(0px, ${radixEnd(box)})`,
           }
       }
     }

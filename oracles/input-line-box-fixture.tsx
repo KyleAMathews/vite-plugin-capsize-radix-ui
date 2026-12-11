@@ -51,6 +51,8 @@ export interface LineBoxSample {
   content: number
   /** Real input's own border-box height, px. */
   frame: number
+  /** The host frame's content height (Radix root), px; NaN without one. */
+  hostContent: number
   /**
    * Editor baseline below the content-box center: a fresh input with the real
    * input's font, line-height, padding, border and height (placement offset
@@ -317,6 +319,18 @@ export function measure(): LineBoxSample[] {
       lineBox: probeInput(m.s, m.s.lineHeight).content,
       content: m.content,
       frame: m.r.height,
+      hostContent: (() => {
+        const root = input.closest<HTMLElement>(`.rt-TextFieldRoot`)
+        if (!root) return Number.NaN
+        const c = getComputedStyle(root)
+        return (
+          root.getBoundingClientRect().height -
+          parseFloat(c.paddingTop) -
+          parseFloat(c.paddingBottom) -
+          parseFloat(c.borderTopWidth) -
+          parseFloat(c.borderBottomWidth)
+        )
+      })(),
       baseline: probeInput(m.s, m.s.lineHeight, {
         height: m.r.height,
         width: m.r.width,

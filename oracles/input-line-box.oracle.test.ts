@@ -397,8 +397,8 @@ oracleProperty({
     `src/typography/native-inputs.ts#normalizeControlInputs`,
   ],
   law: {
-    statement: `For every supported host (bare input, Radix TextField, MUI TextField, shadcn input), a native single-line text input's editor line box is the larger of the theme's line height for its step (--type-line-height-n where --font-size-n is the input's font size) and the input face's normal line box in every engine (a prepared input face's own written metrics), within one layout unit (${unit}px); library-framed hosts (bare, Radix, MUI) size the editor's content box to the line box, or the host's editor height when the line box is taller (MUI's 1.4375 × its reference size), and with a prepared face paint the input's text ink unclipped, and their editor baseline sits where a library-free input with the same font and insets, that line-height and a content box that tall puts it, measured from the content-box center (shadcn's frame and the editor's place in it are the host's); an input whose raw CSS font is smaller than its step keeps the step's line box; a face without vertical metrics is reported unverified and keeps the engine's own line box; in Chromium, Firefox and WebKit.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-07: input line box is max(theme line height, the face's full ink height), consistent across engines. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-09: a host input with a fixed editor height keeps its frame; a taller line box extends into the host's padding.`,
+    statement: `For every supported host (bare input, Radix TextField, MUI TextField, shadcn input), a native single-line text input's editor line box is the larger of the theme's line height for its step (--type-line-height-n where --font-size-n is the input's font size) and the input face's normal line box in every engine (a prepared input face's own written metrics), within one layout unit (${unit}px); library-framed hosts (bare, Radix, MUI) size the editor: the Base UI editor's content box is the line box, and a fixed-height host keeps its content box with the line box centered in it (MUI's input content box is its editor height, 1.4375 × its reference size; Radix's input border box fills its root's content box), and with a prepared face paint the input's text ink unclipped, and their editor baseline sits where a library-free input with the same font and insets, that line-height and a content box that tall puts it, measured from the content-box center (shadcn's frame and the editor's place in it are the host's); an input whose raw CSS font is smaller than its step keeps the step's line box; a face without vertical metrics is reported unverified and keeps the engine's own line box; in Chromium, Firefox and WebKit.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-07: input line box is max(theme line height, the face's full ink height), consistent across engines. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-09: a host input with a fixed editor height keeps its frame; a taller line box extends into the host's padding. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host (MUI's editor height, Radix's root content) keeps its content box; the line box is centered in it.`,
     limits: `Three bundled faces at weight 400 hosted at leading 0.8, 1.25 and 1.6; Inter and Bodoni Moda prepared (every real face of the family) and Inter without vertical metrics at 1.25; body base 16px, hosts at the body step (Radix size 2 at its own step), DPR 1, the configured browser on its OS. Normal line boxes come from the measured engine models (line-box-models.ts: macOS, Windows and Linux Chromium and Firefox, macOS WebKit). The baseline is judged relative to the content-box center, so frame placement (owned by native-input) is excluded. Other Radix and MUI sizes, Radix responsive sizes, shadcn text utilities, other fonts and weights are not covered. A bare input whose raw CSS font is 0.75 of its step keeps the step's line box.`,
   },
   histories: {
@@ -479,13 +479,21 @@ oracleProperty({
           law,
           { actual: s.lineBox, expected: line }
         )
-      const content = Math.min(line, hostEditorHeight(s.host, 16))
-      if (framed.includes(s.host) && !(Math.abs(s.content - content) <= unit))
+      // A fixed-height host keeps its box (MUI: the input's content box at
+      // its editor height; Radix: the input's border box at the root's
+      // content); the Base UI editor's content box is the line box.
+      const [box, content] =
+        s.host === `mui`
+          ? [s.content, hostEditorHeight(s.host, 16)]
+          : s.host === `radix`
+            ? [s.frame, s.hostContent]
+            : [s.content, line]
+      if (framed.includes(s.host) && !(Math.abs(box - content) <= unit))
         return violation(
           `measured`,
-          `${where}: content box ${s.content.toFixed(3)}px, expected ${content.toFixed(3)}px`,
+          `${where}: editor box ${box.toFixed(3)}px, expected ${content.toFixed(3)}px`,
           law,
-          { actual: s.content, expected: content }
+          { actual: box, expected: content }
         )
       // A prepared face owes all its ink; a hosted face's ink beyond its
       // ascent and descent is the engine editor's clip (native-input paint).

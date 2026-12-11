@@ -328,15 +328,15 @@ function createMuiScalarThemeOptions(
               ...(inputBox
                 ? {
                     lineHeight: inputBox,
-                    // MUI's editor height is its frame: a taller line box
-                    // keeps that content box and extends into MUI's padding
-                    // (decision by Kyle Mathews, 2026-12-09).
-                    height: `min(${inputBox}, ${editorHeight}px)`,
-                    // Whole-pixel centering keeps the editor on the raster
-                    // phase of MUI's own padding edge; the margins fill MUI's
-                    // editor height, so the margin box is the frame.
-                    marginBlockStart: `max(0px, round(nearest, calc((${editorHeight}px - ${inputBox}) / 2), 1px))`,
-                    marginBlockEnd: `max(0px, calc(${editorHeight}px - ${inputBox} - round(nearest, calc((${editorHeight}px - ${inputBox}) / 2), 1px)))`,
+                    // MUI's content box stays its editor height, and the
+                    // engine centers the line box in it, shorter or taller
+                    // (decision by Kyle Mathews, 2026-12-11: a fixed-height
+                    // host keeps its content box; the line box is centered
+                    // in it). An auto height is never "fixed", so Chromium
+                    // keeps the authored line-height.
+                    height: `auto`,
+                    minHeight: `${editorHeight}px`,
+                    maxHeight: `${editorHeight}px`,
                   }
                 : { lineHeight: `normal` }),
             },
