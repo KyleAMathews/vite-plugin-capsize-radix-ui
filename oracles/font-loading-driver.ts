@@ -136,6 +136,31 @@ export interface LoadingObservation {
 
 // A crashed browser is relaunched by the next load (createBrowserHost).
 const host = createBrowserHost(() => launchReceivingBrowser())
+/**
+ * Firefox's deferred font-info loader starts gfx.font_loader.delay after
+ * launch (modules/libpref/init/StaticPrefList.yaml: 60000 ms on Windows, 8000
+ * elsewhere) and, when it finishes, rebuilds the font list, which resets
+ * loaded local() faces (gfxUserFontSet::ForgetLocalFace); a web face still
+ * downloading then keeps them from loading again, and text falls back to the
+ * generic family (MOZ_LOG userfonts/fontinit, Firefox 159 macOS, 2026-12-10:
+ * "fontloader load pass … done true" at +1022.5 ms, the content process's
+ * user font rules updated at +1026.2 ms, the fallback lost at that frame).
+ * Real browsers are usually open longer than that: each launched Firefox is
+ * warmed past it (plus 2 s for its passes, which took about 420 ms) before
+ * its first load. Decision by Kyle Mathews, 2026-12-10: the cold-start reset
+ * is a recorded Firefox limit. Chromium and WebKit have no such loader.
+ */
+const firefoxFontLoaderMs = (process.platform === `win32` ? 60000 : 8000) + 2000
+const warmed = new WeakMap<object, Promise<void>>()
+/** The host's browser, once it is warm (a relaunched browser warms again). */
+async function warmBrowser() {
+  const browser = await host.get()
+  if (receivingBrowserChoice().engine !== `firefox`) return browser
+  if (!warmed.has(browser))
+    warmed.set(browser, new Promise((r) => setTimeout(r, firefoxFontLoaderMs)))
+  await warmed.get(browser)
+  return browser
+}
 export async function closeLoadingBrowser() {
   await host.close()
 }
@@ -247,7 +272,7 @@ export async function receiveLoading(
   // The context belongs to the running test: its timeout closes it, and no
   // further load starts (see launchReceivingBrowser).
   const context = await (
-    await host.get()
+    await warmBrowser()
   ).newContext({
     viewport: { width: 800, height: 900 },
   })
@@ -364,6 +389,16 @@ export async function receiveLoading(
         ),
         holdMs + 30000
       )
+      const painted = (await bounded(
+        `frames painted`,
+        p.evaluate(
+          () => (window as unknown as { __frames: unknown[] }).__frames.length
+        )
+      )) as number
+      if (!painted)
+        throw Error(
+          `setup: the page painted no frame in ${holdMs}ms while its web faces were held (WebKit does not render a page with a script while its web fonts load; see the report)`
+        )
     }
     // Local fallback faces load asynchronously when a runtime starts them
     // (Firefox uses none until loaded): with a runtime, observe once one has

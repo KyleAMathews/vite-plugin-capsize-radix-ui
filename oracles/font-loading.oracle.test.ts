@@ -205,6 +205,16 @@ const releases = (obs: LoadingObservation[]) =>
  */
 const firefoxWithoutRuntime = (h: { delivery?: DeliveryKind }) =>
   h.delivery === `none` && receivingBrowserChoice().engine === `firefox`
+/**
+ * Recorded Firefox limit (decision by Kyle Mathews, 2026-12-10): bundled-only
+ * delivery. Firefox applies a loaded local() fallback only at the web face's
+ * swap timer, which a bundle runs after; the head snippet is the supported
+ * delivery. These histories must still show the shift: if Firefox keeps the
+ * sized fallback from the first frame, the limit no longer holds.
+ */
+const firefoxBundled = (h: { delivery?: DeliveryKind }) =>
+  h.delivery === `bundled` && receivingBrowserChoice().engine === `firefox`
+const bundledLimit = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-10: bundled-only delivery in Firefox is a recorded limit: Firefox applies a loaded local() fallback only at the web face's swap timer, which a bundle runs after; the head snippet is the supported delivery.`
 const states = (trace: readonly Observation[], name = `loading`) =>
   trace
     .filter((o) => o.checkpoint === name)
@@ -225,7 +235,7 @@ const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-01: f
 const holdMs = 1500
 /** Same text in the same face lays out to the same width; this only absorbs float noise. */
 const wordTolerance = 0.01
-const limits = `With the library's font runtime delivered as a page delivers it: the inline head snippet (fontLoadingSnippet(theme)) unless a history names another delivery (none; or the app bundle calling loadFonts, run ${bundleDelayMs}ms after its request). The page is observed as a user sees it: from its first frame, every frame whose layout changes, with the web faces held ${holdMs}ms after navigation. Without a runtime Firefox uses no local fallback face while web faces load (a recorded limit; those histories are not judged in Firefox). Radix adapter, prepared CSS sources, 16px body, 360px frame, demo families at 400 body and 700 heading, DPR 1, the configured browser and its OS's installed fonts. Single-line probes for vertical movement; one wrapping paragraph for width and rewrap. No italic, code, cold-cache or failure histories (separate laws).`
+const limits = `With the library's font runtime delivered as a page delivers it: the inline head snippet (fontLoadingSnippet(theme)) unless a history names another delivery (none; or the app bundle calling loadFonts, run ${bundleDelayMs}ms after its request). The page is observed as a user sees it: from its first frame, every frame whose layout changes, with the web faces held ${holdMs}ms after navigation. Without a runtime Firefox uses no local fallback face while web faces load (a recorded limit; those histories are not judged in Firefox). ${bundledLimit} Those bundled histories must still show the shift in Firefox (calibrated). Each launched Firefox is warmed past its deferred font-info loader (gfx.font_loader.delay) before its first load: the reset of loaded local() faces when that loader finishes is a recorded Firefox limit (decision by Kyle Mathews, 2026-12-10). Radix adapter, prepared CSS sources, 16px body, 360px frame, demo families at 400 body and 700 heading, DPR 1, the configured browser and its OS's installed fonts. Single-line probes for vertical movement; one wrapping paragraph for width and rewrap. No italic, code, cold-cache or failure histories (separate laws).`
 
 // 1. Known optimum: every release step leaves vertical geometry in place.
 oracleProperty({
@@ -256,8 +266,27 @@ oracleProperty({
         `expected ${h.order.length + 1} release states, got ${releases(obs).length}`,
         `vertical optimum`
       )
-    // The recorded platform exception and Firefox limit (see limits).
+    // The recorded platform exception and Firefox limits (see limits).
     if (windowsSyntheticBold(h) || firefoxWithoutRuntime(h)) return pass
+    if (firefoxBundled(h)) {
+      // The limit is recorded, not assumed: the bundle's shift is observed.
+      const before = obs.slice(
+        0,
+        obs.findIndex(
+          (o) => !o.state.startsWith(`frame:`) && o.state !== `fallback`
+        )
+      )
+      const shifted = steps(before).some(
+        (s) => verticalExcess(s.from.snapshot, s.to.snapshot).excess > 1e-6
+      )
+      return shifted
+        ? pass
+        : violation(
+            `fallback`,
+            `${label(h)} (bundled): Firefox kept the sized fallback from the first frame, so the recorded bundled-delivery limit no longer holds`,
+            `bundled limit observed`
+          )
+    }
     for (const s of steps(obs)) {
       const v = verticalExcess(s.from.snapshot, s.to.snapshot)
       if (v.excess > 1e-6)
@@ -293,6 +322,24 @@ oracleProperty({
             : t
         ),
     },
+    // Firefox only: a bundled history whose shift is gone must be reported.
+    ...(receivingBrowserChoice().engine === `firefox`
+      ? [
+          {
+            name: `bundled history without its shift`,
+            law: `bundled limit observed`,
+            history: { enumerated: 1 },
+            corrupt: (trace: readonly Observation[]) =>
+              trace.filter(
+                (t) =>
+                  !(
+                    t.checkpoint === `loading` &&
+                    (t.value as LoadingObservation).state.startsWith(`frame:`)
+                  )
+              ),
+          },
+        ]
+      : []),
   ],
   timeout: 300000,
 })
