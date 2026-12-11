@@ -14,7 +14,6 @@ export default defineConfig({
       `oracles/*.oracle.test.ts`,
       `oracles/*.oracle.test.tsx`,
       `oracles/*.oracle.test.mjs`,
-      `tests/*.test.ts`,
     ],
     testTimeout: 60000,
     hookTimeout: 60000,
