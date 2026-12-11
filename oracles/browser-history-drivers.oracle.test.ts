@@ -270,6 +270,8 @@ oracleProperty({
     const page = {
       on() {},
       off() {},
+      // The drivers read the launched engine through page.context().browser().
+      context: () => ({ browser: () => null }),
       async close() {},
       async setContent() {},
       async addStyleTag() {},
@@ -380,6 +382,8 @@ oracleProperty({
     const page = {
       on() {},
       off() {},
+      // The drivers read the launched engine through page.context().browser().
+      context: () => ({ browser: () => null }),
       setDefaultTimeout() {},
       async close() {},
       async setContent() {},
@@ -517,6 +521,8 @@ oracleProperty({
     const page = {
       on() {},
       off() {},
+      // The drivers read the launched engine through page.context().browser().
+      context: () => ({ browser: () => null }),
       async close() {},
       async setContent() {},
       async addStyleTag() {},
