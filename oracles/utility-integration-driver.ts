@@ -135,6 +135,14 @@ async function initialize(owner: HistoryOwner) {
     ;(window as { __canvasInkIsOutline?: boolean }).__canvasInkIsOutline =
       outline
   }, canvasInkIsOutline())
+  // Which engine shapes the page: tracked runs follow its source-shaping
+  // policy (advancePolicyFor in oracles/source-text-observation.ts).
+  await p.evaluate(
+    (engine) => {
+      ;(window as { __shapingEngine?: string }).__shapingEngine = engine
+    },
+    p.context().browser()?.browserType().name() ?? `chromium`
+  )
   await p.addStyleTag({ content: compiled.build([...candidates]) })
   await p.evaluate(
     async (sources) => {

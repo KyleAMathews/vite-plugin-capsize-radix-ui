@@ -70,6 +70,7 @@ import { fontIds } from "./font-fixtures"
 import { literalSize, computedProduct } from "./font-size-grid-model"
 import { receivingBrowserChoice } from "./browser-launch"
 import { anchor } from "./code-font-inputs"
+import { advancePolicyFor } from "./source-text-observation"
 import type { IntegrationPlan } from "./integration-fixture"
 afterAll(closeIntegrationBrowser)
 function debug(value: unknown) {
@@ -455,9 +456,15 @@ for (const law of [
               anchor(h.font, h.bodyWeight)?.resource &&
             Number.isFinite(row.measurement?.context?.tracking) &&
             row.measurement.context!.tracking !== 0 &&
-            [`trackedAdvances`, `trackedUnkernedAdvances`].includes(
-              row.measurement.advancePolicy ?? ``
-            )
+            // Work Sans's tracked tables differ from its ordinary advances in
+            // Blink and from Blink's tracked table in Gecko and WebKit, so a
+            // wrong policy is visible in every engine (advancePolicyFor).
+            [
+              `trackedAdvances`,
+              `trackedUnkernedAdvances`,
+              `trackedKeepCaltAdvances`,
+              `trackedKeepCaltUnkernedAdvances`,
+            ].includes(row.measurement.advancePolicy ?? ``)
         )
       )
         ? [`tracked-shaping`]
@@ -528,14 +535,13 @@ for (const law of [
               if (r.measuredResource) {
                 const face = anchor(local.font, r.weight),
                   context = a.measurement.context,
-                  policy =
-                    context?.tracking !== 0
-                      ? context?.kerning === `none`
-                        ? `trackedUnkernedAdvances`
-                        : `trackedAdvances`
-                      : context?.kerning === `none`
-                        ? `unkernedAdvances`
-                        : `advances`
+                  // The engine's own tracked-shaping policy: Blink drops
+                  // calt under tracking, Gecko and WebKit keep it.
+                  policy = advancePolicyFor(
+                    context?.tracking ?? 0,
+                    context?.kerning ?? ``,
+                    engine
+                  )
                 if (
                   !context ||
                   !Number.isFinite(context.tracking) ||

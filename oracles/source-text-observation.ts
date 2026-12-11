@@ -9,9 +9,44 @@ export interface SourceTextAnchor {
   trackedAdvances: Record<string, number>
   unkernedAdvances: Record<string, number>
   trackedUnkernedAdvances: Record<string, number>
+  trackedKeepCaltAdvances: Record<string, number>
+  trackedKeepCaltUnkernedAdvances: Record<string, number>
   xHeight: number
   resource: string
 }
+
+/**
+ * The source-shaping table a run's width follows. Under nonzero tracking Blink
+ * suppresses liga, clig and calt (trackedAdvances). Gecko suppresses only the
+ * optional ligatures and keeps calt (gfxFont.cpp disableOptionalLigatures,
+ * mozilla-firefox/firefox main 98c13f22). WebKit 26.5 keeps calt as well:
+ * Work Sans "Ågypqj" at 11.5px with .02875em tracking is 39.106px wide, its
+ * untracked width plus six spacings, and only font-variant-ligatures: none
+ * widens it (measured 2026-12-11). Kerning follows font-kerning in each.
+ */
+export type AdvancePolicy =
+  | `advances`
+  | `unkernedAdvances`
+  | `trackedAdvances`
+  | `trackedUnkernedAdvances`
+  | `trackedKeepCaltAdvances`
+  | `trackedKeepCaltUnkernedAdvances`
+export const advancePolicyFor = (
+  tracking: number,
+  kerning: string,
+  engine: string
+): AdvancePolicy =>
+  tracking === 0
+    ? kerning === `none`
+      ? `unkernedAdvances`
+      : `advances`
+    : engine === `chromium`
+      ? kerning === `none`
+        ? `trackedUnkernedAdvances`
+        : `trackedAdvances`
+      : kerning === `none`
+        ? `trackedKeepCaltUnkernedAdvances`
+        : `trackedKeepCaltAdvances`
 
 // Original-size whole-run advances use source shaping, not cap/ex units or a
 // magnified probe. Advance and rendered run must share tracking/kerning policy.
@@ -92,14 +127,12 @@ export function observeSourceText(
     wordSpacing: s.wordSpacing,
     textRendering: s.textRendering,
   }
-  const advancePolicy =
-    tracking !== 0
-      ? s.fontKerning === `none`
-        ? `trackedUnkernedAdvances`
-        : `trackedAdvances`
-      : s.fontKerning === `none`
-        ? `unkernedAdvances`
-        : `advances`
+  // The driver names the engine that renders the page (__shapingEngine).
+  const advancePolicy = advancePolicyFor(
+    tracking,
+    s.fontKerning,
+    (window as { __shapingEngine?: string }).__shapingEngine ?? `chromium`
+  )
   const supportedContext =
     Number.isFinite(tracking) &&
     [`auto`, `normal`, `none`].includes(context.kerning) &&

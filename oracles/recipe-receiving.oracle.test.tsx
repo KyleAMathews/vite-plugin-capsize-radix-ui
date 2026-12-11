@@ -53,6 +53,7 @@ import {
   type Observation,
 } from "@tanstack/oracles"
 import { codeAnchors, codeFontSources } from "./code-font-inputs"
+import { advancePolicyFor } from "./source-text-observation"
 import { physical as appearancePhysical } from "./apparent-size-model"
 import { literalSize } from "./font-size-grid-model"
 import { faceFromAnchor, normalInEveryEngine } from "./line-box-models"
@@ -780,6 +781,8 @@ for (const law of [
                               `trackedAdvances`,
                               `unkernedAdvances`,
                               `trackedUnkernedAdvances`,
+                              `trackedKeepCaltAdvances`,
+                              `trackedKeepCaltUnkernedAdvances`,
                             ].map((policy) => [
                               policy,
                               face[policy as `advances`][text] /
@@ -1096,14 +1099,12 @@ for (const law of [
               return fail(
                 `${i}/upright native source differs: ${JSON.stringify(context)}`
               )
-            const policy =
-              context.tracking !== 0
-                ? context.kerning === `none`
-                  ? `trackedUnkernedAdvances`
-                  : `trackedAdvances`
-                : context.kerning === `none`
-                  ? `unkernedAdvances`
-                  : `advances`
+            // The engine's tracked-shaping policy (advancePolicyFor).
+            const policy = advancePolicyFor(
+              context.tracking,
+              context.kerning,
+              process.env.ORACLE_BROWSER ?? `chromium`
+            )
             const sample =
               context.textTransform === `uppercase`
                 ? profile.sample.toUpperCase()

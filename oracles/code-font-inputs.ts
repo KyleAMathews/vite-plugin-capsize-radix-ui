@@ -174,6 +174,31 @@ const parsed = resources.map((r) => {
           .positions.reduce((sum, p) => sum + p.xAdvance, 0),
       ])
     ),
+    // Gecko and WebKit suppress only optional ligatures under tracking (liga,
+    // clig, dlig, hlig) and keep calt (advancePolicyFor). Work Sans's calt
+    // shortens j after q: "Ågypqj" is 3228 units there, 3268 in Blink.
+    trackedKeepCaltAdvances: Object.fromEntries(
+      sourceRuns.map((text) => [
+        text,
+        font
+          .layout(text, { liga: false, clig: false, dlig: false, hlig: false })
+          .positions.reduce((sum, p) => sum + p.xAdvance, 0),
+      ])
+    ),
+    trackedKeepCaltUnkernedAdvances: Object.fromEntries(
+      sourceRuns.map((text) => [
+        text,
+        font
+          .layout(text, {
+            liga: false,
+            clig: false,
+            dlig: false,
+            hlig: false,
+            kern: false,
+          })
+          .positions.reduce((sum, p) => sum + p.xAdvance, 0),
+      ])
+    ),
   }
 })
 export const codeAnchors = parsed.flatMap((r) =>
