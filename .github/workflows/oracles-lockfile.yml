@@ -1,0 +1,46 @@
+# One-off: resolve @tanstack/oracles 0.0.7 against the default npm registry and
+# upload the resulting manifest and lockfile. Nothing is committed from CI; the
+# workflow is deleted in the commit that takes its lockfile.
+name: Oracles lockfile
+
+on:
+  # Runs only for a pushed commit whose message contains [oracles-lockfile].
+  push:
+    branches: [css-lowering-optimizer]
+
+permissions:
+  contents: read
+
+jobs:
+  lockfile:
+    if: contains(github.event.head_commit.message, '[oracles-lockfile]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.1.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Resolve @tanstack/oracles 0.0.7
+        run: |
+          npm pkg set "devDependencies.@tanstack/oracles=0.0.7"
+          pnpm install --lockfile-only --registry=https://registry.npmjs.org/
+          git diff --stat
+
+      - name: Upload manifest and lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: oracles-lockfile
+          path: |
+            package.json
+            pnpm-lock.yaml
