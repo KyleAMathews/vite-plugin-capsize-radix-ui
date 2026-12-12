@@ -27,7 +27,7 @@ async function main() {
           `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`
         : name === `firefox`
           ? process.env.FIREFOX_PATH ||
-            `/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox`
+            `${require('os').homedir()}/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox`
           : undefined
     const browser = await type.launch({
       headless: true,

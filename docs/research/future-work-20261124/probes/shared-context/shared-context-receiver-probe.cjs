@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { createRequire } = require('node:module');
-const repo = '/Users/kyle.mathews/programs/typography-next';
+const repo = require('path').resolve(__dirname,'../../../../..');
 const hostRequire = createRequire(repo + '/example/package.json');
 const React = hostRequire('react');
 const { renderToString } = hostRequire('react-dom/server');

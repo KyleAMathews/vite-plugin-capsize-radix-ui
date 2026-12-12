@@ -2,7 +2,7 @@
 // margin callback are read; no production/oracle edits or build campaigns.
 const fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
 const {createRequire}=Module;
-const repo='/Users/kyle.mathews/programs/typography-next';
+const repo=require('path').resolve(__dirname,'../../../../..');
 const req=createRequire(repo+'/example/package.json');
 const React=req('react'),{renderToString}=req('react-dom/server'),M=req('@mui/material');
 const {chromium}=require(repo+'/node_modules/playwright');

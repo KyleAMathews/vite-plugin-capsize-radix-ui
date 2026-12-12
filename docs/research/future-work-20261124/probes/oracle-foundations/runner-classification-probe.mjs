@@ -1,4 +1,4 @@
-import { outcomeOf } from '/Users/kyle.mathews/programs/typography-next/node_modules/@tanstack/oracles/oracle-gaps/classify.mjs'
+import { outcomeOf } from '../../../../../node_modules/@tanstack/oracles/oracle-gaps/classify.mjs'
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
 const unit = (change={}) => ({file:'controlled.oracle.test.ts',tests:[],rows:[],setupErrors:[],unhandled:[],timedOut:false,...change})

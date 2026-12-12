@@ -1,6 +1,6 @@
 // Independent post-receiving arithmetic, reading raw geometry and exact glyphs.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{createRequire}=require('node:module');
-const here=__dirname,rq=createRequire('/Users/kyle.mathews/programs/typography-next/package.json'),fontkit=rq('fontkit'),input=JSON.parse(fs.readFileSync(path.join(here,'generated-v3-inputs.json'),'utf8')),sum=b=>crypto.createHash('sha256').update(b).digest('hex');
+const here=__dirname,rq=createRequire(require('path').resolve(__dirname,'../../../package.json')),fontkit=rq('fontkit'),input=JSON.parse(fs.readFileSync(path.join(here,'generated-v3-inputs.json'),'utf8')),sum=b=>crypto.createHash('sha256').update(b).digest('hex');
 const originals=JSON.parse(fs.readFileSync(path.join(here,'../research-legacy-symmetric/inputs.json'),'utf8'));
 const metrics=Object.fromEntries(originals.fonts.map(f=>{const bytes=fs.readFileSync(f.file),font=fontkit.create(bytes),g=font.layout('x').glyphs[0];return [f.id,{resource:'sha256:'+sum(bytes),x:g.bbox.maxY-g.bbox.minY,u:font.unitsPerEm}]}));
 const failures=[],counts={blocks:0,firstInset:0,adjacent:0,codeRelationship:0},rows=[];

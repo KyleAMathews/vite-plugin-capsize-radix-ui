@@ -5,7 +5,7 @@ import crypto from 'node:crypto'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { symmetricMetricSource } from '../../compatibility-20261128/claude-font-backend/font-backend/symmetric-metric-source.ts'
-const root=path.dirname(fileURLToPath(import.meta.url)),rq=createRequire('/Users/kyle.mathews/programs/typography-next/package.json')
+const root=path.dirname(fileURLToPath(import.meta.url)),rq=createRequire(new URL('../../../package.json', import.meta.url))
 const {decompress,compress}=rq('wawoff2'),sha=b=>crypto.createHash('sha256').update(b).digest('hex')
 if(fs.existsSync(path.join(root,'inputs.json')))throw Error('Preserve frozen candidate inputs')
 const originalFile=path.join(root,'../research-legacy/inputs.json'),original=fs.readFileSync(originalFile),input=JSON.parse(original),audits=[]

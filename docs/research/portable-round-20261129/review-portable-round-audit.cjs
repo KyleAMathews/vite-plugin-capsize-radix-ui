@@ -1,6 +1,6 @@
 // Independent read-only audit. Only this review's new result file is written.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{createRequire}=require('node:module'),vm=require('node:vm');
-const base=__dirname,dir=path.join(base,'research-legacy-round'),repo='/Users/kyle.mathews/programs/typography-next',rq=createRequire(repo+'/package.json'),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const base=__dirname,dir=path.join(base,'research-legacy-round'),repo=require('path').resolve(__dirname,'../../..'),rq=createRequire(repo+'/package.json'),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const failures=[],checks=[];function check(name,ok,detail){checks.push({name,ok,...(detail===undefined?{}:{detail})});if(!ok)failures.push(name)}
 const inputFile=path.join(base,'research-legacy-symmetric/inputs.json'),input=JSON.parse(fs.readFileSync(inputFile));
 for(const f of input.fonts){check(`served/file ${f.id}`,Buffer.from(f.base64,'base64').equals(fs.readFileSync(f.file)));}

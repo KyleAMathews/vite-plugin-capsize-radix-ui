@@ -1,6 +1,6 @@
 // Bounded mechanism experiment, not a registered oracle or product implementation.
 const fs=require('node:fs'), path=require('node:path'), {createRequire}=require('node:module');
-const root='/Users/kyle.mathews/programs/typography-next', rq=createRequire(root+'/package.json');
+const root=require('path').resolve(__dirname,'../../../../..'), rq=createRequire(root+'/package.json');
 const {chromium}=rq('playwright');
 const source=require('./source-metrics.json');
 const manifest=JSON.parse(fs.readFileSync(root+'/prototype/dist/manifest.json'));

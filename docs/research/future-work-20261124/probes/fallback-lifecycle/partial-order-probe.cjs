@@ -3,7 +3,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const {createRequire}=require('node:module');
-const root='/Users/kyle.mathews/programs/typography-next';
+const root=require('path').resolve(__dirname,'../../../../..');
 const req=createRequire(path.join(root,'package.json'));
 const {chromium}=req('playwright');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'prototype/dist/manifest.json')));

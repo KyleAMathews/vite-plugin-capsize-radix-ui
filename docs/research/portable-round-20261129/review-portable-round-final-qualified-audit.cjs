@@ -1,6 +1,6 @@
 // Independent follow-up. Captures replay writes; changes no experiment artifact.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),{createRequire}=require('node:module');
-const base=__dirname,dir=path.join(base,'research-legacy-round'),repo='/Users/kyle.mathews/programs/typography-next',rq=createRequire(repo+'/package.json'),postcss=rq('postcss'),fontkit=rq('fontkit'),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const base=__dirname,dir=path.join(base,'research-legacy-round'),repo=require('path').resolve(__dirname,'../../..'),rq=createRequire(repo+'/package.json'),postcss=rq('postcss'),fontkit=rq('fontkit'),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const failures=[],checks=[];function test(name,ok,detail){checks.push({name,ok,...(detail===undefined?{}:{detail})});if(!ok)failures.push(name)}
 const original=JSON.parse(fs.readFileSync(path.join(base,'research-legacy-symmetric/inputs.json'))),holdFile=path.join(dir,'holdout-inputs.json'),holdBytes=fs.readFileSync(holdFile),hold=JSON.parse(holdBytes),g2=JSON.parse(fs.readFileSync(path.join(dir,'generated-v2-inputs.json'))),g3File=path.join(dir,'generated-v3-inputs.json'),g3Bytes=fs.readFileSync(g3File),g3=JSON.parse(g3Bytes);
 const guard='(margin-top:round(down,1.25px,1px))',addGuard=css=>css.replaceAll('(-webkit-app-region:drag)','(-webkit-app-region:drag) and '+guard);

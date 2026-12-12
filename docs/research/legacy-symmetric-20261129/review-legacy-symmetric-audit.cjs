@@ -1,6 +1,6 @@
 // Independent read-only audit of retained research receipts. Writes its own result only.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), {createRequire} = require('node:module');
-const req=createRequire('/Users/kyle.mathews/programs/typography-next/package.json'), {decompress}=req('wawoff2'), fontkit=req('fontkit');
+const req=createRequire(require('path').resolve(__dirname,'../../../package.json')), {decompress}=req('wawoff2'), fontkit=req('fontkit');
 const root=path.join(__dirname,'research-legacy-symmetric'), ordinaryRoot=path.join(__dirname,'research-legacy'), read=p=>fs.readFileSync(p), sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const input=JSON.parse(read(path.join(root,'inputs.json'))), ordinary=JSON.parse(read(path.join(ordinaryRoot,'inputs.json'))), freeze=JSON.parse(read(path.join(root,'freeze.json'))), failures=[],notes=[],fonts=[],runs=[];
 function need(ok,label){if(!ok)failures.push(label)}

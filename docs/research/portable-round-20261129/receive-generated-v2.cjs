@@ -1,10 +1,10 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),os=require('node:os'),{createRequire}=require('node:module');
-const here=__dirname,rq=createRequire('/Users/kyle.mathews/programs/typography-next/package.json'),pw=rq('playwright'),engine=process.argv[2],tag=process.argv[3]||'first';
+const here=__dirname,rq=createRequire(require('path').resolve(__dirname,'../../../package.json')),pw=rq('playwright'),engine=process.argv[2],tag=process.argv[3]||'first';
 if(!['chrome125','chrome132','firefox153','chrome','webkit'].includes(engine)||!/^[a-z0-9-]+$/.test(tag))throw Error('Explicit engine/tag required');
 const out=path.join(here,'generated-v2-'+engine+'-'+tag+'.json');if(fs.existsSync(out))throw Error('Preserve earlier receiving');
 const file=path.join(here,'generated-v2-inputs.json'),bytes=fs.readFileSync(file),input=JSON.parse(bytes),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
-const executable=engine==='firefox153'?'/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox':engine==='webkit'?pw.webkit.executablePath():engine==='chrome'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':`/private/tmp/typography-browser-${engine.slice(6)}/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
-const native=fs.readFileSync(createRequire('/Users/kyle.mathews/programs/typography-next/example/package.json').resolve('@radix-ui/themes/styles.css'),'utf8');
+const executable=engine==='firefox153'?require('os').homedir()+'/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox':engine==='webkit'?pw.webkit.executablePath():engine==='chrome'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':`/private/tmp/typography-browser-${engine.slice(6)}/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
+const native=fs.readFileSync(createRequire(require('path').resolve(__dirname,'../../../example/package.json')).resolve('@radix-ui/themes/styles.css'),'utf8');
 const record={scope:'Current public compiler CSS + isolated fallback extension, actual SSR semantic/Radix/MUI DOM; inherited-leading model, independent native leading diagnostic; no production change/automatic source-mutant/paint certificate',engine,started:new Date().toISOString(),inputSha256:sha(bytes),sourceHashes:input.sourceHashes,bundleSha256:input.bundleSha256,browserExecutable:{file:executable,sha256:sha(fs.readFileSync(executable))},probeSha256:sha(fs.readFileSync(__filename)),radixCssSha256:sha(native),platform:process.platform,arch:process.arch,osRelease:os.release(),results:[]};
 let browser;const errors=[];
 (async()=>{try{

@@ -1,6 +1,6 @@
 // Isolated candidate over current public SSR compiler output and real host DOM.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{createRequire}=require('node:module');
-const repo='/Users/kyle.mathews/programs/typography-next',rq=createRequire(repo+'/package.json'),eq=createRequire(repo+'/example/package.json'),here=__dirname;
+const repo=require('path').resolve(__dirname,'../../..'),rq=createRequire(repo+'/package.json'),eq=createRequire(repo+'/example/package.json'),here=__dirname;
 const {buildSync}=rq('esbuild'),postcss=rq('postcss'),selectorParser=rq('postcss-selector-parser');
 const {createElement:h,Fragment}=eq('react'),{renderToStaticMarkup}=eq('react-dom/server'),R=eq('@radix-ui/themes'),M=eq('@mui/material');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');

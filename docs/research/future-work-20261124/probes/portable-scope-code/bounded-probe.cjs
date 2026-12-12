@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const Module = require('node:module');
 const path = require('node:path');
-const repo = '/Users/kyle.mathews/programs/typography-next';
+const repo = require('path').resolve(__dirname,'../../../../..');
 const { buildSync } = require(repo + '/node_modules/esbuild');
 const { chromium } = require(repo + '/node_modules/playwright');
 const bundle = buildSync({

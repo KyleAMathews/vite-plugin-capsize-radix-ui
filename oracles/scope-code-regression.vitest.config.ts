@@ -4,11 +4,8 @@ export default defineConfig({
     testNamePattern: process.env.ORACLE_CASE ?? `code-block-controls`,
     setupFiles: [
       `oracles/browser-test-setup.ts`,
-      ...(process.env.OLD_SCOPE_EMITTER
-        ? [
-            `/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/scope-20261123/old-emitter.setup.ts`,
-          ]
-        : []),
+      // OLD_SCOPE_EMITTER: path to a setup file that installs the old scope emitter.
+      ...(process.env.OLD_SCOPE_EMITTER ? [process.env.OLD_SCOPE_EMITTER] : []),
     ],
     include: [`oracles/code-rendering.oracle.test.ts`],
     maxWorkers: 1,

@@ -1,10 +1,10 @@
 // Local experiment only; all writes remain in this research subtree.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),os=require('node:os'),{createRequire}=require('node:module');
-const base=__dirname,rq=createRequire('/Users/kyle.mathews/programs/typography-next/package.json'),pw=rq('playwright');
+const base=__dirname,rq=createRequire(require('path').resolve(__dirname,'../../../package.json')),pw=rq('playwright');
 const engine=process.argv[2],runTag=process.argv[3]||'first';if(!['firefox153','chrome'].includes(engine)||!/^[a-z0-9-]+$/.test(runTag))throw Error('Supply firefox153|chrome and optional new run tag');
 const out=path.join(base,engine+'-'+runTag+'.json');if(fs.existsSync(out))throw Error('Preserve prior run');
 const inputFile=path.join(base,'inputs.json'),bytes=fs.readFileSync(inputFile),input=JSON.parse(bytes),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
-const executable=engine==='firefox153'?'/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox':'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const executable=engine==='firefox153'?require('os').homedir()+'/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox':'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 function identity(){return {scriptSha256:sha(fs.readFileSync(__filename)),inputSha256:sha(fs.readFileSync(inputFile)),executable,executableSha256:sha(fs.readFileSync(executable)),node:process.version,playwright:rq('playwright/package.json').version,platform:process.platform,arch:process.arch,osRelease:os.release(),fonts:input.fonts.map(f=>({id:f.id,preparedSha256:sha(fs.readFileSync(f.file)),originalSha256:sha(fs.readFileSync(f.source))}))};}
 const record={started:new Date().toISOString(),scope:'bounded symmetric block-font candidate over final prepared assets; no production, native-input or full-browser certificate',engine,runTag,identityBefore:identity(),status:'acquiring',inputSha256:sha(bytes)};
 let browser;
