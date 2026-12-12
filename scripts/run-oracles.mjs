@@ -585,9 +585,9 @@ async function runSlice(s, indexes) {
       if (placed && !banned.test(placed)) {
         start = await runner([`-H`, placed, ...runArgs], true)
         if (start.code === 0) {
-          start.text = start.text.includes(`started`)
-            ? start.text
-            : `started ${name} on ${placed}\n${start.text}`
+          // A pinned run may print `started <name>` without its host.
+          if (!/started \S+ on \S+/.test(start.text))
+            start.text = `started ${name} on ${placed}\n${start.text}`
           break
         }
       }
