@@ -295,9 +295,11 @@ function geometry(includeUnscoped = false) {
         ascent: marker.top - rowRect.top - ink.fontBoundingBoxAscent,
         descent: marker.top - rowRect.top + ink.fontBoundingBoxDescent,
       }
+      // The text starts at the reference's own text-indent.
+      const origin = text.left - lane.left + (parseFloat(style.textIndent) || 0)
       paintRect = {
-        left: text.left - lane.left - ink.actualBoundingBoxLeft,
-        right: text.left - lane.left + ink.actualBoundingBoxRight,
+        left: origin - ink.actualBoundingBoxLeft,
+        right: origin + ink.actualBoundingBoxRight,
         top: marker.top - rowRect.top - ink.actualBoundingBoxAscent,
         bottom: marker.top - rowRect.top + ink.actualBoundingBoxDescent,
       }
@@ -361,7 +363,11 @@ function reference(h: InputPlan) {
       h.override ||
       (face ? appearancePhysical(literalSize(S), face) : literalSize(S))
     text.style.cssText = `position:absolute;white-space:pre;display:block;line-height:1.5;font-family:${JSON.stringify(h.font)};font-weight:${host === `radix` ? 400 : h.weight};font-size:${physical}px;font-size-adjust:none;color:black;`
-    text.style.left = `${r.left - f.left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft) + parseFloat(s.textIndent)}px`
+    // The input's own text-indent, not a left offset that includes it: WebKit
+    // snaps an indent and a position to layout units differently, and a
+    // 1/64px difference moves a glyph to another sub-pixel raster.
+    text.style.left = `${r.left - f.left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft)}px`
+    text.style.textIndent = s.textIndent
     text.style.letterSpacing = s.letterSpacing
     text.style.fontKerning = s.fontKerning
     text.style.fontFeatureSettings = s.fontFeatureSettings
