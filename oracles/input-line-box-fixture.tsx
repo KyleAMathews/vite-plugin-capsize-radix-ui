@@ -110,8 +110,14 @@ function holdHeight(probe: HTMLElement, input: HTMLElement, height: number) {
   } catch {
     fixed = false
   }
-  if (fixed) probe.style.height = `${height}px`
-  else {
+  if (fixed) {
+    // Chromium compares the height property as specified, so the probe
+    // takes the input's own box model, width and height.
+    const style = getComputedStyle(input)
+    probe.style.boxSizing = style.boxSizing
+    probe.style.width = style.width
+    probe.style.height = style.height
+  } else {
     probe.style.height = `auto`
     probe.style.minHeight = `${height}px`
     probe.style.maxHeight = `${height}px`
@@ -397,11 +403,18 @@ export function reference(host: string, line: number) {
     s.borderTopWidth,
     s.borderBottomWidth,
   ].reduce((sum, v) => sum + parseFloat(v), 0)
-  return probeInput(s, `${line}px`, {
-    height: line + insets,
-    width: input.getBoundingClientRect().width,
-    insets: true,
-  })
+  return probeInput(
+    s,
+    `${line}px`,
+    {
+      height: line + insets,
+      width: input.getBoundingClientRect().width,
+      insets: true,
+    },
+    // The reference holds its height as the real input does (a fixed height
+    // or an auto one), so Chromium treats both line-heights alike.
+    input
+  )
 }
 
 declare global {

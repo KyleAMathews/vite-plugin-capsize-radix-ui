@@ -250,9 +250,9 @@ function geometry(includeUnscoped = false) {
       `appearance`,
     ])
       clone.style.setProperty(property, s.getPropertyValue(property))
+    clone.style.boxSizing = `border-box`
     clone.style.width = `${r.width}px`
     holdHeight(clone, input, r.height)
-    clone.style.boxSizing = `border-box`
     const marker = document.createElement(`span`)
     marker.style.cssText = `display:inline-block;vertical-align:baseline;width:0;height:0;`
     lane.append(clone, marker)
@@ -356,8 +356,14 @@ function holdHeight(probe: HTMLElement, input: HTMLElement, height: number) {
   } catch {
     fixed = false
   }
-  if (fixed) probe.style.height = `${height}px`
-  else {
+  if (fixed) {
+    // Chromium compares the height property as specified, so the probe
+    // takes the input's own box model, width and height.
+    const style = getComputedStyle(input)
+    probe.style.boxSizing = style.boxSizing
+    probe.style.width = style.width
+    probe.style.height = style.height
+  } else {
     probe.style.height = `auto`
     probe.style.minHeight = `${height}px`
     probe.style.maxHeight = `${height}px`
