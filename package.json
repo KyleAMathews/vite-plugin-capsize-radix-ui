@@ -40,6 +40,7 @@
     "tailwindcss": "4.3.3",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",
+    "typography-plugin-code": "1.0.0-alpha.0",
     "vite": "^6.4.1",
     "vitest": "^4.1.12",
     "browserslist": "4.29.5"
