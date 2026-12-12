@@ -5,6 +5,18 @@
 //     (--select: file -> null, a test-name regex, or {properties, tests}; see below)
 //   node scripts/run-oracles.mjs --hosts a.ssh,b.ssh --per-host 3 --remote-dir ~/work/repo
 //     [--env CHROME_PATH=/usr/bin/google-chrome,...] [--no-record]
+//   node scripts/run-oracles.mjs --pool 6 [--per-host 3] [--pool-cores 5] [--pool-mem 16]
+//     [--ref <sha>] [--env ...] [--no-record]
+//
+// --pool N runs the shards on the arca-offload warm pool: N jobs (`arca.sh run
+// --repo`), one per slice of --per-host shards, so each job pays for its clone,
+// install and build once. A slice job builds the package and fixtures, prepares
+// the host (the repo's Playwright browsers, Firefox 159, fonts-lato), runs its
+// shards side by side, and lists its files on the host; the runner waits for
+// each job in bounded steps and copies its reports back. Without --ref the jobs
+// run the working tree as it is now. Remote shards (--hosts, --pool) list their
+// own files where they run, so "listed tests not run" compares with the tests
+// that platform and environment register, not the laptop's.
 //
 // Scheduling units come from `vitest list`. A file with one property is one
 // unit. A generated oracle property (its tests are independent fixed-seed,
@@ -89,7 +101,9 @@ async function stopShard(shard) {
 // Shard mode: run one planned shard here and write its JSON reports.
 const shardFile = option(`--shard`, undefined)
 if (shardFile) {
-  const { units, out, quick } = JSON.parse(fs.readFileSync(shardFile, `utf8`))
+  const { units, out, quick, list } = JSON.parse(
+    fs.readFileSync(shardFile, `utf8`)
+  )
   fs.mkdirSync(out, { recursive: true })
   const whole = [
     ...new Set(units.filter((u) => !u.property).map((u) => u.file)),
@@ -139,6 +153,24 @@ if (shardFile) {
         }
       ).on(`exit`, resolve)
     })
+  // The tests this platform and environment register for the shard's files,
+  // for the runner's "listed tests not run" check.
+  if (list)
+    spawnSync(
+      process.execPath,
+      [
+        `node_modules/vitest/vitest.mjs`,
+        `list`,
+        `--config`,
+        config,
+        `--json=${path.join(out, `list.json`)}`,
+        ...new Set(units.map((u) => u.file)),
+      ],
+      {
+        stdio: `ignore`,
+        env: { ...process.env, ...(quick ? { CSS_ORACLE_QUICK: `1` } : {}) },
+      }
+    )
   process.exit(0)
 }
 
@@ -148,9 +180,25 @@ const remoteDir = option(`--remote-dir`, `~/work/typography-next`)
 // Receiving premises for the shards (for example the browser executable).
 const env = option(`--env`, ``).split(`,`).filter(Boolean)
 const shellQuote = (s) => `'${s.replace(/'/g, `'\\''`)}'`
-const shards = hosts.length
-  ? hosts.length * perHost
-  : Number(option(`--shards`, 4))
+const envPairs = env.map((e) => e.split(/=(.*)/s).slice(0, 2))
+// --pool: slices of --per-host shards, one warm-pool job each.
+const pool = Number(option(`--pool`, 0))
+const poolCores = Number(option(`--pool-cores`, 5))
+// Measured 2026-12-12: a two-shard slice peaked at 3.5 cores and 4.7 GiB; a
+// protected-input worker with its browsers peaks near 3.4 GiB. Five cores keep
+// one slice per standard Arclet, which its slowest units need.
+const poolMem = Number(option(`--pool-mem`, 16))
+const poolRef = option(`--ref`, ``)
+const arcaScript = option(
+  `--arca`,
+  path.join(os.homedir(), `.claude/skills/arca-offload/scripts/arca.sh`)
+)
+const remote = pool > 0 || hosts.length > 0
+const shards = pool
+  ? pool * perHost
+  : hosts.length
+    ? hosts.length * perHost
+    : Number(option(`--shards`, 4))
 const chunk = Number(option(`--chunk`, 90))
 // Seconds a local shard may run; by default three times its predicted time plus
 // ten minutes. A shard past its budget is stopped, with its browsers.
@@ -205,8 +253,15 @@ let files = selection
 
 // Units: one per property id (the first name segment) of each file.
 // Listing imports every file (about 90s), so it is cached by file contents.
+// The listing sees the lane's environment (which engine a file registers tests
+// for). For remote shards, executable paths name the remote host's files, so
+// *_PATH variables are left out here; the shards list on their host as well.
+const listEnv = Object.fromEntries(
+  envPairs.filter(([k]) => !(remote && k.endsWith(`_PATH`)))
+)
 const listHash = createHash(`sha256`)
 for (const f of files) listHash.update(f).update(fs.readFileSync(f))
+listHash.update(JSON.stringify(Object.entries(listEnv).sort()))
 const listing = `oracles/.cache/oracle-list-${listHash.digest(`hex`).slice(0, 16)}.json`
 if (!fs.existsSync(listing)) {
   fs.mkdirSync(path.dirname(listing), { recursive: true })
@@ -220,7 +275,7 @@ if (!fs.existsSync(listing)) {
       `--json=${listing}`,
       ...files,
     ],
-    { stdio: `ignore` }
+    { stdio: `ignore`, env: { ...process.env, ...listEnv } }
   )
 }
 const listed = fs.existsSync(listing) ? readJson(listing) : []
@@ -399,11 +454,151 @@ process.on(`exit`, () => {
   }
 })
 const host0 = (i) => hosts[Math.floor(i / perHost)]
+// Where shard i's reports end up on this machine.
+const reportDir = (i) =>
+  pool
+    ? path.join(
+        out,
+        `slice-${Math.floor(i / perHost)}`,
+        `oracle-pool-out`,
+        `shard-${i}`
+      )
+    : path.join(host0(i) ? `/tmp` : tmp, `oracle-shard-${process.pid}-${i}`)
+const predictedOf = (keys) =>
+  keys.reduce((sum, k) => sum + (estimate[k] ?? 60), 0)
+// One warm-pool job per slice of --per-host shards.
+async function runSlice(s, indexes) {
+  const name = `oracles-${process.pid}-${s}`
+  const lines = [
+    `#!/usr/bin/env bash`,
+    `# run-oracles.mjs pool slice ${s}: build, prepare the host, run shards ${indexes.join(` `)}.`,
+    `set -uo pipefail`,
+    `export PATH="$HOME/.local/bin:$PATH"`,
+    ...envPairs.map(([k, v]) => `export ${k}=${shellQuote(v)}`),
+    `mkdir -p oracle-pool-out`,
+    `log=oracle-pool-out/setup.log`,
+    `step() { echo "== $1 $(date -u +%T)"; }`,
+    `step build`,
+    `{ rm -rf dist && node_modules/.bin/tsup --external @capsizecss/core --external mustache --external @capsizecss/metrics && node scripts/build-devtools.mjs && node prototype/prepare.cjs && node demo/build.cjs; } >> "$log" 2>&1`,
+    `rc=$?; echo "build exit $rc"; [ "$rc" = 0 ] || exit 1`,
+    `step browsers`,
+    `timeout 1200 node node_modules/playwright/cli.js install chromium firefox >> "$log" 2>&1; echo "browsers exit $?"`,
+    // Firefox 159 (Playwright build 1572), the Firefox the lanes measure.
+    `ff="$HOME/.cache/ms-playwright/firefox-1572/firefox/firefox"`,
+    `if [ ! -x "$ff" ]; then (mkdir -p /tmp/pw-core && cd /tmp/pw-core && timeout 300 npm i --silent --no-save playwright-core@1.65.2 && timeout 900 node node_modules/playwright-core/cli.js install firefox) >> "$log" 2>&1; fi`,
+    `echo "firefox 159 $([ -x "$ff" ] && "$ff" --version 2>/dev/null || echo missing)"`,
+    `step system`,
+    `if sudo -n true 2>/dev/null; then`,
+    `  timeout 900 sudo -n env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a NEEDRESTART_SUSPEND=1 PATH="$PATH" node node_modules/playwright/cli.js install-deps chromium firefox < /dev/null >> "$log" 2>&1; echo "deps exit $?"`,
+    // Linux users install fonts; installed-family needs one (docs/cross-os-testing.md).
+    `  timeout 600 sudo -n env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a NEEDRESTART_SUSPEND=1 apt-get install -y -q fonts-lato < /dev/null >> "$log" 2>&1; echo "fonts-lato exit $?"`,
+    `else echo "system: no sudo"; fi`,
+    `step shards`,
+  ]
+  for (const i of indexes) {
+    const spec = {
+      units: plan.shards[i].map((k) => byKey.get(k)),
+      quick,
+      list: true,
+      out: `oracle-pool-out/shard-${i}`,
+    }
+    lines.push(
+      `echo ${Buffer.from(JSON.stringify(spec)).toString(`base64`)} | base64 -d > oracle-pool-out/shard-${i}.json`
+    )
+  }
+  lines.push(
+    ...indexes.map(
+      (i) =>
+        `node scripts/run-oracles.mjs --shard oracle-pool-out/shard-${i}.json > oracle-pool-out/shard-${i}.log 2>&1 &`
+    ),
+    `wait`,
+    `step done`
+  )
+  const script = path.join(out, `slice-${s}.sh`)
+  fs.writeFileSync(script, `${lines.join(`\n`)}\n`, { mode: 0o755 })
+  const arca = (argv, capture) =>
+    new Promise((resolve) => {
+      const child = spawn(`bash`, [arcaScript, ...argv], {
+        stdio: [`ignore`, capture ? `pipe` : `ignore`, `pipe`],
+      })
+      let text = ``
+      child.stdout?.on(`data`, (d) => (text += d))
+      child.stderr.on(`data`, (d) => (text += d))
+      child.on(`exit`, (code) => resolve({ code, text }))
+    })
+  const start = await arca(
+    [
+      `run`,
+      `--cores`,
+      String(poolCores),
+      `--mem`,
+      String(poolMem),
+      `--repo`,
+      root,
+      ...(poolRef ? [`--ref`, poolRef] : []),
+      name,
+      script,
+    ],
+    true
+  )
+  const host = /started \S+ on (\S+)/.exec(start.text)?.[1]
+  if (start.code !== 0 || !host) {
+    console.log(`  slice ${s} (${name}) did not start: ${start.text.trim()}`)
+    return
+  }
+  console.log(`  slice ${s} started as ${name} on ${host}`)
+  // Setup (build, browsers) plus three times the predicted shard time.
+  const predicted = Math.max(...indexes.map((i) => predictedOf(plan.shards[i])))
+  const budget = shardTimeout || 3 * predicted + 2400
+  const begun = Date.now()
+  for (;;) {
+    const left = budget - (Date.now() - begun) / 1000
+    if (left <= 0) {
+      timedOut.push(s)
+      console.log(
+        `  slice ${s} stopped: past its ${Math.round(budget)}s budget`
+      )
+      await arca([`stop`, name])
+      break
+    }
+    const waited = await arca(
+      [`wait`, name, String(Math.ceil(Math.min(600, left)))],
+      true
+    )
+    if (waited.code !== 124) break
+  }
+  const dir = path.join(out, `slice-${s}`)
+  fs.mkdirSync(dir, { recursive: true })
+  await arca(
+    [`-J`, name, `get`, `jobs/${name}/checkout/oracle-pool-out`, dir],
+    true
+  )
+  await arca([`-J`, name, `get`, `logs/${name}.log`, dir], true)
+  console.log(
+    `  slice ${s} (${name}) done after ${Math.round((Date.now() - started) / 1000)}s`
+  )
+}
+if (pool) {
+  const slices = new Map()
+  for (const i of plan.shards.keys()) {
+    const s = Math.floor(i / perHost)
+    slices.set(s, [...(slices.get(s) ?? []), i])
+  }
+  // Staggered: each `run` call clones and ships the code before it returns.
+  await Promise.all(
+    [...slices].map(async ([s, indexes], n) => {
+      await sleep(n * 3000)
+      await runSlice(s, indexes)
+    })
+  )
+}
 await Promise.all(
   plan.shards.map(async (keys, i) => {
+    if (pool) return
     const shard = {
       units: keys.map((k) => byKey.get(k)),
       quick,
+      ...(host0(i) ? { list: true } : {}),
       out: host0(i)
         ? `/tmp/oracle-shard-${process.pid}-${i}`
         : path.join(tmp, `oracle-shard-${process.pid}-${i}`),
@@ -475,22 +670,32 @@ await Promise.all(
 // Merge reports: per-test durations and per-file outcomes.
 const outcomes = new Map()
 const measured = {}
-for (const i of plan.shards.keys())
-  for (const name of [`whole`, `split`]) {
-    const report = path.join(
-      host0(i) ? `/tmp` : tmp,
-      `oracle-shard-${process.pid}-${i}`,
-      `${name}.json`
+// A path from any host's checkout, as this checkout's forward-slash file name.
+const localFile = (name) =>
+  path
+    .relative(
+      root,
+      name
+        .replace(/\\/g, `/`)
+        .replace(/^.*?\/oracles\//, `${root}oracles/`)
+        .replace(/^.*?\/tests\//, `${root}tests/`)
     )
+    .replace(/\\/g, `/`) // Windows: match the forward-slash file list
+// Tests that remote shards' own hosts list, by file.
+const hostListed = new Map()
+for (const i of plan.shards.keys()) {
+  const list = path.join(reportDir(i), `list.json`)
+  if (fs.existsSync(list))
+    for (const t of readJson(list)) {
+      const file = localFile(t.file)
+      if (!hostListed.has(file)) hostListed.set(file, new Set())
+      hostListed.get(file).add(t.name)
+    }
+  for (const name of [`whole`, `split`]) {
+    const report = path.join(reportDir(i), `${name}.json`)
     if (!fs.existsSync(report)) continue
     for (const t of JSON.parse(fs.readFileSync(report, `utf8`)).testResults) {
-      const file = path.relative(
-        root,
-        t.name
-          .replace(/\\/g, `/`)
-          .replace(/^.*?\/oracles\//, `${root}oracles/`)
-          .replace(/^.*?\/tests\//, `${root}tests/`)
-      ).replace(/\\/g, `/`) // Windows: match the forward-slash file list
+      const file = localFile(t.name)
       for (const a of t.assertionResults) {
         if (a.status === `skipped` || a.status === `pending`) continue
         const name = [...a.ancestorTitles, a.title].join(` > `)
@@ -501,6 +706,7 @@ for (const i of plan.shards.keys())
       }
     }
   }
+}
 if (measuredOut)
   fs.writeFileSync(measuredOut, JSON.stringify(measured, null, 2))
 if (!quick && !noRecord) {
@@ -511,12 +717,14 @@ if (!quick && !noRecord) {
 const failing = [...outcomes].filter(([, o]) => o.failed)
 const missing = files.filter((f) => !outcomes.has(f))
 // A listed test of a file with results that no shard ran or failed: a planning
-// or filter fault (or a test the file skips itself).
+// or filter fault (or a test the file skips itself). Remote shards' own
+// listings stand in for this machine's, which can register other tests
+// (another platform, or *_PATH premises left out of the local listing).
 const unrun = [...tests].flatMap(([file, byProperty]) =>
   outcomes.has(file)
-    ? [...byProperty.values()]
-        .flat()
-        .filter((n) => kept(file, n) && !(`${file}::${n}` in measured))
+    ? [...(hostListed.get(file) ?? [...byProperty.values()].flat())].filter(
+        (n) => kept(file, n) && !(`${file}::${n}` in measured)
+      )
     : []
 )
 console.log(

@@ -398,6 +398,59 @@ succeeded. This resolves acquisition for these two binaries, without modifying
 the installed browser or establishing Windows/Linux/Safari coverage. Query-based
 target selection still controls; this does not invent a new version floor.
 
+## Linux lanes on the warm pool
+
+`scripts/run-oracles.mjs --pool N` runs a full lane on the arca-offload warm
+pool (Linux Arclets) instead of hosts prepared by hand:
+
+```sh
+node scripts/run-oracles.mjs --pool 6 --per-host 3 --no-record \
+  --env CHROME_PATH=/usr/bin/google-chrome            # the Chrome lane
+node scripts/run-oracles.mjs --pool 6 --per-host 3 --no-record \
+  --env ORACLE_BROWSER=firefox,FONT_SOURCE_BROWSER=firefox,CODE_BROWSER=firefox,COMPOSITION_BROWSER=firefox,FIREFOX_PATH=$HOME/.cache/ms-playwright/firefox-1572/firefox/firefox,CHROME_PATH=/usr/bin/google-chrome \
+  $(cat lane-files.txt)                               # the Firefox lane
+```
+
+- **Planning is unchanged:** CP-SAT cuts the suite into N × `--per-host`
+  shards. Each slice of `--per-host` shards is one `arca.sh run --repo` job,
+  so each job pays for its own clone, install and build once.
+- **What a slice job does:** builds the package and fixtures (tsup, devtools,
+  `prototype/prepare.cjs`, `demo/build.cjs`); installs the repo's Playwright
+  Chromium and Firefox, Firefox 159 (Playwright build 1572) and their system
+  libraries, plus `fonts-lato` (installed-family needs an installed family, as
+  Linux users have); runs its shards side by side; and lists its files there.
+- **Declarations:** `--pool-cores` (default 5) and `--pool-mem` (default 16
+  GiB) per slice. A shard is at most two Vitest processes in sequence with one
+  worker each, so three shards are about three workers plus their browsers.
+  Measured 2026-12-12: a two-shard slice peaked at 3.5 cores and 4.7 GiB, and a
+  protected-input worker with its browsers near 3.4 GiB. Five cores keep one
+  slice per standard Arclet, which protected-input's slowest units need (its
+  generated units ran into their 600 s test timeout on a shared host).
+- **Measured:** a four-file lane (standards-mode, installed-family,
+  legacy-plugin, typography) in two slices took 122–143 s, setup included
+  (about 45 s on a warm pool Arclet), and ran exactly the 465 tests a direct
+  single-process run of the same files ran, with the same results, in Chrome
+  and in Firefox 159.
+- **Code:** without `--ref`, the jobs run the working tree as it is when the
+  runner starts; `--ref <sha>` runs that commit.
+- **Waiting:** the runner waits for each job in steps of at most ten minutes
+  (`arca.sh wait`), stops a slice past three times its predicted time plus 40
+  minutes of setup, and copies its reports back with `arca.sh -J <job> get`.
+  The summary lines are the same as the other modes'.
+- **The install:** the pool's staged install is a frozen pnpm 11 install, which
+  refuses unlisted dependency build scripts. `pnpm-workspace.yaml`'s
+  `allowBuilds` lists the only two (`@swc/core`, `esbuild`) as not built:
+  both ship their binaries as optional platform packages.
+
+"Listed tests not run" compares each file's measured tests with the tests its
+own host lists, where it runs (`--hosts` and `--pool` shards list their files
+on the host). The laptop's listing registers other tests: on macOS, the WebKit
+cases that Linux skips (78 in installed-family, 3 each in font-settle and
+standards-mode); without the lane's environment, Chromium-only properties in a
+Firefox lane (42 in font-loading, 2 native-inheritance calibrations). The
+laptop's listing, now made with the lane's environment less its `*_PATH`
+values, is used only to plan.
+
 ## Windows oracle runs (GitHub Actions)
 
 `.github/workflows/oracles-windows.yml` runs the oracles on `windows-latest` in
