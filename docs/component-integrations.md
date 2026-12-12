@@ -185,6 +185,60 @@ The optional integration modules import neither React nor component-library
 runtimes. Install the host in the consuming app. The demo uses Radix Themes3
 and MUI9.5.0 with React18; broader version compatibility is not certified yet.
 
+## Mantine (initial adapter)
+
+Mantine (v8, the React 18 and 19 line) themes through CSS variables. The
+adapter imports neither React nor Mantine. Inside its scope it binds Mantine's
+variables (font sizes and line heights `xs`–`xl`, the `h1`–`h6` sizes, line
+heights and weights, the families and the spacing scale) to the theme's
+tokens, and binds Text, Title, List, Code, Button and TextInput to the face
+normalization. Mantine's `size` and `order` props keep selecting their sizes:
+they resolve to Mantine's variables, which point at the theme here.
+
+```tsx
+import { MantineProvider, Text, TextInput, Title } from "@mantine/core"
+import "@mantine/core/styles.css"
+import { createMantineThemeOptions } from "vite-plugin-capsize-radix/typography/mantine"
+
+const mantine = createMantineThemeOptions(typography, { className: "app-type" })
+if (mantine.status === "ready") {
+  return (
+    <MantineProvider theme={mantine.theme}>
+      <style>{mantine.css}</style>
+      <div {...mantine.rootProps}>
+        <Title order={2}>Settings</Title>
+        <Text size="sm">Your app keeps its own character.</Text>
+        <TextInput label="Project name" />
+      </div>
+    </MantineProvider>
+  )
+}
+```
+
+- **Roles.** Text is the body role, Text sizes `xs`–`xl` are the theme's steps
+  1–5, and Title order N is the library's `hN`. List is the body role, and
+  Code is the library's inline code.
+- **Controls keep Mantine's frames.** Button and TextInput keep Mantine's
+  heights (30, 36, 42, 50 and 60px for `xs`–`xl`). TextInput's editor is the
+  input line box, centered in Mantine's editor. If the line box is taller than
+  the editor, it takes Mantine's vertical padding first and then grows the
+  frame by the remainder (decisions by Kyle Mathews, 2026-12-11 and
+  2026-12-12).
+- **Emphasis** inside Text keeps the Text's size, as everywhere else.
+- **Load order.** The adapter's rules carry the scope class, so they win over
+  Mantine's single-class rules whether its CSS loads before or after Mantine's,
+  or Mantine's loads in `@layer mantine`.
+- **Portals.** Pass `mantine.portalProps` to each portal (`portalProps` on
+  Modal, Popover, Menu and Combobox), as with the other adapters.
+- **`mantine.theme`** sets Mantine's own families, for components rendered
+  outside the scope.
+
+Verification: `oracles/mantine-integration.oracle.test.ts` (roles, frames and
+emphasis) and the Mantine host of `oracles/input-line-box.oracle.test.ts`, in
+Chromium, Firefox and WebKit. Not yet covered: Badge, Anchor and other
+components, custom (non-token) sizes, responsive breakpoints in Mantine's
+variables beyond the shared tokens, portals and color schemes.
+
 ## Base UI (initial headless adapter)
 
 Base UI supplies native behavior without a visual typography or spacing scale.

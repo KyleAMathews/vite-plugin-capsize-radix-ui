@@ -89,6 +89,14 @@
       "import": "./dist/typography/mui.mjs",
       "require": "./dist/typography/mui.js"
     },
+    "./typography/mantine": {
+      "types": {
+        "import": "./dist/typography/mantine.d.mts",
+        "require": "./dist/typography/mantine.d.ts"
+      },
+      "import": "./dist/typography/mantine.mjs",
+      "require": "./dist/typography/mantine.js"
+    },
     "./typography/radix": {
       "types": {
         "import": "./dist/typography/radix.d.mts",
@@ -215,6 +223,7 @@
       "typography/browser": "src/typography/browser.ts",
       "typography/vite": "src/typography/vite.ts",
       "typography/mui": "src/typography/mui.ts",
+      "typography/mantine": "src/typography/mantine.ts",
       "typography/radix": "src/typography/radix.ts",
       "typography/base-ui": "src/typography/base-ui.ts",
       "typography/shadcn": "src/typography/shadcn.ts",

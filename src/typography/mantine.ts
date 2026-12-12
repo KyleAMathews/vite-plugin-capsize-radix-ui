@@ -87,10 +87,7 @@ function mantineStyles(
   // these carry the scope class too, so they win in either load order.
   rules.push(
     rule(`${scope} .mantine-Text-root`, {
-      ...faceContext(
-        typography,
-        `var(--text-fz, var(--mantine-font-size-md))`
-      ),
+      ...faceContext(typography, `var(--text-fz, var(--mantine-font-size-md))`),
       "line-height": `var(--text-lh, var(--mantine-line-height-md))`,
     })
   )
