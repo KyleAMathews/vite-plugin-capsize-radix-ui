@@ -58,6 +58,8 @@
     "@fontsource/space-mono": "^5.2.9",
     "@fontsource/work-sans": "^5.2.8",
     "@headlessui/react": "2.2.10",
+    "@mantine/core": "8.3.18",
+    "@mantine/hooks": "8.3.18",
     "@mui/material": "9.5.0",
     "@radix-ui/themes": "^3.0.1",
     "@types/mustache": "^4.2.6",

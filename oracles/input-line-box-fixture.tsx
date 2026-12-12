@@ -14,6 +14,14 @@ import { createRadixThemeOptions } from "../src/typography/radix"
 import { createMuiThemeOptions } from "../src/typography/mui"
 import { createShadcnThemeOptions } from "../src/typography/shadcn"
 import { createBaseUIThemeOptions } from "../src/typography/base-ui"
+import { createMantineThemeOptions } from "../src/typography/mantine"
+import { MantineProvider, TextInput } from "@mantine/core"
+// Mantine's variables, global helpers and component CSS. Its baseline (the
+// global box-sizing and font resets) is applied to the Mantine section only,
+// below, so it cannot reach the other hosts on this page.
+import "@mantine/core/styles/default-css-variables.css"
+import "@mantine/core/styles/global.css"
+import "@mantine/core/styles/Input.css"
 import {
   normalizeControlInputs,
   observeControlInputs,
@@ -154,7 +162,14 @@ export function probeInput(
 let root: ReturnType<typeof createRoot> | undefined
 let status: unknown
 let cleanup: (() => void) | undefined
-const hostNames = [`bare`, `bare-small`, `radix`, `mui`, `shadcn`] as const
+const hostNames = [
+  `bare`,
+  `bare-small`,
+  `radix`,
+  `mui`,
+  `shadcn`,
+  `mantine`,
+] as const
 
 export function mount(plan: LineBoxPlan) {
   const { family, base, leading } = plan
@@ -187,7 +202,10 @@ export function mount(plan: LineBoxPlan) {
   const shadcn = createShadcnThemeOptions(theme(), {
     className: `scope-shadcn`,
   })
-  const ready = { bare, radix, mui, shadcn }
+  const mantine = createMantineThemeOptions(theme(), {
+    className: `scope-mantine`,
+  })
+  const ready = { bare, radix, mui, shadcn, mantine }
   const missing = Object.entries(ready)
     .filter(([, v]) => v.status !== `ready`)
     .map(([k]) => k)
@@ -267,6 +285,20 @@ export function mount(plan: LineBoxPlan) {
             }}
           />
         </section>
+        <MantineProvider>
+          <style>{`.scope-mantine *, .scope-mantine *::before, .scope-mantine *::after { box-sizing: border-box; } .scope-mantine input { font: inherit; }`}</style>
+          <style>{mantine.status === `ready` ? mantine.css : ``}</style>
+          <section
+            {...(mantine.status === `ready` ? mantine.rootProps : {})}
+            style={{ width: 280, margin: 12 }}
+          >
+            <TextInput
+              defaultValue="Hgyp"
+              style={{ width: 240 }}
+              data-host="mantine"
+            />
+          </section>
+        </MantineProvider>
       </React.Fragment>
     )
   )

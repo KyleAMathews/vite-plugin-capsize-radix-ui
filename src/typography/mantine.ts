@@ -1,0 +1,226 @@
+import { splitStylesheet } from "./css-optimizer"
+import { codeInlineStyle } from "./code-styles"
+import {
+  activeFontSize,
+  nativeFontSizeTokens,
+  sourceWeightContext,
+} from "./font-normalization"
+import { integrationSpacingUnit } from "./integration-spacing"
+import { portableFontFamily } from "./portable-block"
+import type { Typography } from "./typography"
+
+/** Mantine's size names, and the library scale step each one takes. */
+const sizes = [
+  [`xs`, 1],
+  [`sm`, 2],
+  [`md`, 3],
+  [`lg`, 4],
+  [`xl`, 5],
+] as const
+/** Title order N takes the library's hN step (the core's semantic mapping). */
+const headingSteps = [7, 6, 5, 4, 3, 2] as const
+/** Mantine's default spacing scale, native px. */
+const spacing = { xs: 10, sm: 12, md: 16, lg: 20, xl: 32 }
+
+const declarations = (style: Record<string, string>) =>
+  Object.entries(style)
+    .map(([property, value]) => `  ${property}: ${value};`)
+    .join(`\n`)
+const rule = (selector: string, style: Record<string, string>) =>
+  `${selector} {\n${declarations(style)}\n}`
+
+/**
+ * The face context of an element whose size is a Mantine size variable:
+ * `reference` is the element's unnormalized (reference) size, and the font
+ * size is that size times the face's normalization at this element.
+ */
+function faceContext(
+  typography: Typography,
+  reference: string,
+  heading = false
+): Record<string, string> {
+  return {
+    ...typography.fontStyle(heading, typography.tokens[2].fontSize),
+    "--type-reference-size": reference,
+    "font-size": activeFontSize,
+  }
+}
+
+/**
+ * The Mantine stylesheet layer: Mantine's CSS variables bound to the theme's
+ * scale inside the scope, and Mantine's text components bound to the face
+ * normalization. Size props keep working: Mantine resolves `size` to its own
+ * size variables, which point at the theme's tokens here.
+ */
+function mantineStyles(
+  typography: Typography,
+  scope: string,
+  density: number
+): string {
+  const o = typography.options
+  const unit = integrationSpacingUnit(
+    Number.parseFloat(typography.rhythm()),
+    density
+  )
+  const root: Record<string, string> = {
+    "--mantine-font-family": portableFontFamily(typography, `body`),
+    "--mantine-font-family-headings": portableFontFamily(typography, `heading`),
+    "--mantine-font-family-monospace": typography.codeFamily,
+    "--mantine-line-height": `var(--type-line-height-3)`,
+    "--mantine-heading-font-weight": String(o.headerWeight),
+  }
+  for (const [name, step] of sizes) {
+    root[`--mantine-font-size-${name}`] = `var(--type-size-${step})`
+    root[`--mantine-line-height-${name}`] = `var(--type-line-height-${step})`
+  }
+  for (const [i, step] of headingSteps.entries()) {
+    root[`--mantine-h${i + 1}-font-size`] = `var(--type-size-${step})`
+    root[`--mantine-h${i + 1}-line-height`] =
+      `var(--type-heading-line-height-${step})`
+    root[`--mantine-h${i + 1}-font-weight`] = String(o.headerWeight)
+  }
+  for (const [name, px] of Object.entries(spacing))
+    root[`--mantine-spacing-${name}`] = `${px * unit}px`
+
+  const rules = [rule(scope, root)]
+  // Mantine's own rules are single classes (or a class in @layer mantine);
+  // these carry the scope class too, so they win in either load order.
+  rules.push(
+    rule(`${scope} .mantine-Text-root`, {
+      ...faceContext(
+        typography,
+        `var(--text-fz, var(--mantine-font-size-md))`
+      ),
+      "line-height": `var(--text-lh, var(--mantine-line-height-md))`,
+    })
+  )
+  rules.push(
+    rule(`${scope} .mantine-Title-root`, {
+      ...faceContext(typography, `var(--title-fz)`, true),
+      "font-family": `var(--mantine-font-family-headings)`,
+      "line-height": `var(--title-lh)`,
+    })
+  )
+  rules.push(
+    rule(`${scope} .mantine-List-root`, {
+      ...faceContext(typography, `var(--list-fz, var(--mantine-font-size-md))`),
+      "line-height": `var(--list-lh, var(--mantine-line-height-md))`,
+    })
+  )
+  rules.push(rule(`${scope} .mantine-Code-root`, codeInlineStyle(typography)))
+
+  // Controls: buttons take the button face and editors the input face, as
+  // every adapter's controls do. Frames (heights, paddings) stay Mantine's.
+  const control = (owner: `button` | `input`) => ({
+    ...nativeFontSizeTokens(),
+    "font-size-adjust": typography.normalizedFontSizeAdjust,
+    ...sourceWeightContext(owner),
+    "--type-font-is-bold": `0`,
+    "--type-font-normal-ratio": `var(--type-font-${owner}-ratio)`,
+    "--type-font-italic-ratio": `var(--type-font-${owner}-italic-ratio)`,
+    "--type-font-bold-ratio": `var(--type-font-${owner}-ratio)`,
+    "--type-font-bold-italic-ratio": `var(--type-font-${owner}-italic-ratio)`,
+  })
+  rules.push(
+    rule(`${scope} .mantine-Button-root`, {
+      ...control(`button`),
+      "font-family": `var(--mantine-font-family)`,
+      "--type-reference-size": `var(--button-fz, var(--mantine-font-size-sm))`,
+      "font-size": activeFontSize,
+    })
+  )
+  const editor = `${scope} input.mantine-Input-input:is(:not([type]),[type="text"])`
+  rules.push(
+    rule(editor, {
+      ...control(`input`),
+      "--type-reference-size": `var(--_input-fz, var(--input-fz, var(--mantine-font-size-md)))`,
+      "font-size": activeFontSize,
+      // Without the face's vertical metrics the line box is unverified: the
+      // editor keeps the engine's own (the size rules below replace it).
+      "line-height": `normal`,
+      position: `relative`,
+      top: `var(--type-input-offset, 0px)`,
+      ...(typography.inputSourceStatus.some(
+        (binding) => binding.status === `ready`
+      )
+        ? { "font-family": `var(--type-input-family, inherit)` }
+        : {}),
+    })
+  )
+  // The editor is the input line box. Mantine's editor has a fixed height
+  // (its content box is the frame less its 1px border); an auto height held
+  // by min/max-height keeps the authored line-height in Chromium, which
+  // otherwise lays a fixed-height editor's line out at normal. The engine
+  // centers the line box in the content box. A taller line box grows the
+  // content box into Mantine's vertical padding first, then the frame
+  // (decisions by Kyle Mathews, 2026-12-11: a fixed-height host keeps its
+  // content box; 2026-12-12: a taller line box trades padding for content).
+  for (const [name, step] of sizes) {
+    const box = typography.inputLineBoxCSS(step)
+    if (!box) continue
+    const wrapper =
+      name === `sm`
+        ? `:is([data-size="sm"], :not([data-size]))`
+        : `[data-size="${name}"]`
+    const frame = `max(var(--input-size), calc(${box} + 2 * 0.0625rem * var(--mantine-scale, 1)))`
+    rules.push(
+      rule(
+        `${scope} .mantine-Input-wrapper${wrapper} input.mantine-Input-input:is(:not([type]),[type="text"])`,
+        {
+          "line-height": box,
+          height: `auto`,
+          "min-height": frame,
+          "max-height": frame,
+          "padding-block": `max(0px, min(var(--input-padding-y, 0px), calc((var(--input-size) - 2 * 0.0625rem * var(--mantine-scale, 1) - ${box}) / 2)))`,
+        }
+      )
+    )
+  }
+  return rules.join(`\n\n`)
+}
+
+/**
+ * Scoped CSS for Mantine (v8, CSS-variable theming), plus props for its root
+ * and each portalled popup. Mantine's variables (font sizes, line heights,
+ * headings, families, spacing) take the theme's values inside the scope, and
+ * Text, Title, List, Code, Button and TextInput take its face normalization;
+ * Mantine's size props keep selecting their sizes. Controls keep Mantine's
+ * frames. Spread rootProps on a wrapper inside MantineProvider and pass
+ * portalProps to each portal (`portalProps` on Modal, Popover, Menu,
+ * Combobox). Load the CSS after Mantine's styles, or Mantine's in
+ * `@layer mantine`; its rules win in either order. No Mantine or React
+ * runtime is imported. Unverified Inter-normal evidence returns no CSS.
+ */
+export function createMantineThemeOptions(
+  typography: Typography,
+  {
+    className = `typography`,
+    density = 1,
+  }: { className?: string; density?: number } = {}
+) {
+  if (typography.referenceStatus.status !== `ready`)
+    return {
+      status: `unverified` as const,
+      missingSizes: typography.referenceStatus.missingSizes,
+    }
+  const scope = `.${className}`
+  const css = `${typography.toString({ scope, density })}\n\n${mantineStyles(
+    typography,
+    scope,
+    density
+  )}`
+  return {
+    status: `ready` as const,
+    /** For MantineProvider's `theme`: the families, for components outside the scope. */
+    theme: {
+      fontFamily: portableFontFamily(typography, `body`),
+      fontFamilyMonospace: typography.codeFamily,
+      headings: { fontFamily: portableFontFamily(typography, `heading`) },
+    },
+    rootProps: { className, "data-typography-scope": `` },
+    portalProps: { className, "data-typography-scope": `` },
+    css,
+    /** `css` split for `<link rel="stylesheet" media>`, in order. */
+    stylesheets: splitStylesheet(css),
+  }
+}
