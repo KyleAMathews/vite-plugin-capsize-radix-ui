@@ -19,6 +19,8 @@ const sizes = [
 ] as const
 /** Title order N takes the library's hN step (the core's semantic mapping). */
 const headingSteps = [7, 6, 5, 4, 3, 2] as const
+/** Mantine's button weight (its `--button-fw` default). */
+const mantineButtonWeight = 600
 /** Mantine's default spacing scale, native px. */
 const spacing = { xs: 10, sm: 12, md: 16, lg: 20, xl: 32 }
 
@@ -118,9 +120,21 @@ function mantineStyles(
     "--type-font-bold-ratio": `var(--type-font-${owner}-ratio)`,
     "--type-font-bold-italic-ratio": `var(--type-font-${owner}-italic-ratio)`,
   })
+  // Mantine's buttons keep its 600 weight, sized from the face the browser
+  // renders at 600 (that face, or the nearest by CSS font matching), not the
+  // library's 500 button face (decision by Kyle Mathews, 2026-12-12).
+  const buttonRatio = String(typography.faceRatio(mantineButtonWeight))
+  const buttonItalicRatio = String(
+    typography.faceRatio(mantineButtonWeight, `body`, `italic`)
+  )
   rules.push(
     rule(`${scope} .mantine-Button-root`, {
       ...control(`button`),
+      "--type-font-normal-ratio": buttonRatio,
+      "--type-font-italic-ratio": buttonItalicRatio,
+      "--type-font-bold-ratio": buttonRatio,
+      "--type-font-bold-italic-ratio": buttonItalicRatio,
+      "font-weight": String(mantineButtonWeight),
       "font-family": `var(--mantine-font-family)`,
       "--type-reference-size": `var(--button-fz, var(--mantine-font-size-sm))`,
       "font-size": activeFontSize,
@@ -146,12 +160,13 @@ function mantineStyles(
   )
   // The editor is the input line box. Mantine's editor has a fixed height
   // (its content box is the frame less its 1px border); an auto height held
-  // by min/max-height keeps the authored line-height in Chromium, which
-  // otherwise lays a fixed-height editor's line out at normal. The engine
-  // centers the line box in the content box. A taller line box grows the
-  // content box into Mantine's vertical padding first, then the frame
-  // (decisions by Kyle Mathews, 2026-12-11: a fixed-height host keeps its
-  // content box; 2026-12-12: a taller line box trades padding for content).
+  // at that height by min/max-height keeps the authored line-height in
+  // Chromium, which otherwise lays a fixed-height editor's line out at
+  // normal. The engine centers the line box in the content box, and a
+  // taller line box spills past it: content boxes do not clip (decisions by
+  // Kyle Mathews, 2026-12-11: a fixed-height host keeps its content box;
+  // 2026-12-12: the input line box covers the face's ink in every clipping
+  // engine, and a taller line box spills into the padding).
   for (const [name, step] of sizes) {
     const box = typography.inputLineBoxCSS(step)
     if (!box) continue
@@ -159,16 +174,14 @@ function mantineStyles(
       name === `sm`
         ? `:is([data-size="sm"], :not([data-size]))`
         : `[data-size="${name}"]`
-    const frame = `max(var(--input-size), calc(${box} + 2 * 0.0625rem * var(--mantine-scale, 1)))`
     rules.push(
       rule(
         `${scope} .mantine-Input-wrapper${wrapper} input.mantine-Input-input:is(:not([type]),[type="text"])`,
         {
           "line-height": box,
           height: `auto`,
-          "min-height": frame,
-          "max-height": frame,
-          "padding-block": `max(0px, min(var(--input-padding-y, 0px), calc((var(--input-size) - 2 * 0.0625rem * var(--mantine-scale, 1) - ${box}) / 2)))`,
+          "min-height": `var(--input-size)`,
+          "max-height": `var(--input-size)`,
         }
       )
     )

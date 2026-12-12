@@ -220,10 +220,12 @@ if (mantine.status === "ready") {
   Code is the library's inline code.
 - **Controls keep Mantine's frames.** Button and TextInput keep Mantine's
   heights (30, 36, 42, 50 and 60px for `xs`–`xl`). TextInput's editor is the
-  input line box, centered in Mantine's editor. If the line box is taller than
-  the editor, it takes Mantine's vertical padding first and then grows the
-  frame by the remainder (decisions by Kyle Mathews, 2026-12-11 and
-  2026-12-12).
+  input line box, centered in Mantine's editor; a taller line box spills past
+  the editor's content box, which does not clip (decisions by Kyle Mathews,
+  2026-12-11 and 2026-12-12).
+- **Buttons keep Mantine's 600 weight.** The label is sized from the face the
+  browser renders at 600: that face, or the nearest one by CSS font matching
+  (decision by Kyle Mathews, 2026-12-12).
 - **Emphasis** inside Text keeps the Text's size, as everywhere else.
 - **Load order.** The adapter's rules carry the scope class, so they win over
   Mantine's single-class rules whether its CSS loads before or after Mantine's,
@@ -233,8 +235,8 @@ if (mantine.status === "ready") {
 - **`mantine.theme`** sets Mantine's own families, for components rendered
   outside the scope.
 
-Verification: `oracles/mantine-integration.oracle.test.ts` (roles, frames and
-emphasis) and the Mantine host of `oracles/input-line-box.oracle.test.ts`, in
+Verification: `oracles/mantine-integration.oracle.test.ts` (roles, frames,
+button labels and emphasis) and the Mantine host of `oracles/input-line-box.oracle.test.ts`, in
 Chromium, Firefox and WebKit. Not yet covered: Badge, Anchor and other
 components, custom (non-token) sizes, responsive breakpoints in Mantine's
 variables beyond the shared tokens, portals and color schemes.

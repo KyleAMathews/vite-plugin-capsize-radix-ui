@@ -8,9 +8,10 @@
  *   the theme's step for that size (xs..xl: steps 1..5) at the body face's
  *   normalization, each Title order the library's matching heading (`hN`),
  *   List the body role and Code the library's inline code;
- * - controls keep Mantine's frames: Button heights are Mantine's own (30, 36,
- *   42, 50, 60px for xs..xl), and TextInput's frame is Mantine's unless the
- *   input line box is taller than its editor, when it grows by the remainder;
+ * - controls keep Mantine's frames: Button and TextInput heights are
+ *   Mantine's own (30, 36, 42, 50, 60px for xs..xl), whatever the input line
+ *   box (a taller one spills past the editor's content box, which does not
+ *   clip);
  * - emphasis keeps the surrounding em: strong and em inside Text have the
  *   Text's font size and family.
  *
@@ -36,9 +37,9 @@ import {
 } from "./browser-launch"
 import { codeAnchors, codeFontSources } from "./code-font-inputs"
 import type { Box } from "./mantine-integration-fixture"
-import { face, normalInEveryEngine } from "./line-box-models"
 import { settle } from "./settle"
 import { Typography } from "../src/typography/typography"
+import { physicalFontSize } from "../src/typography/font-normalization"
 
 let browser: Browser | undefined
 let page: Page | undefined
@@ -55,8 +56,6 @@ const leadings = [0.8, 1.25, 1.6]
 const sizes = [`xs`, `sm`, `md`, `lg`, `xl`] as const
 /** Mantine's own control frames, px (Button and Input heights). */
 const frames = { xs: 30, sm: 36, md: 42, lg: 50, xl: 60 }
-/** Input borders: 1px each side. */
-const border = 2
 
 interface History {
   family: string
@@ -171,6 +170,27 @@ const themeOf = (h: History) =>
     { fonts: codeAnchors as never }
   )
 
+/** Mantine's button weight. */
+const buttonWeight = 600
+/**
+ * The scale of the face a browser renders at `weight` for this family: CSS
+ * font matching among the loaded faces (above 500: up, then down), then that
+ * face's physical-em ratio.
+ */
+function renderedFaceRatio(family: string, weight: number) {
+  const faces = (
+    codeAnchors as { family: string; weight: number; style: string }[]
+  ).filter((a) => a.family === family && a.style === `normal`)
+  const up = faces
+    .filter((f) => f.weight >= weight)
+    .sort((a, b) => a.weight - b.weight)
+  const down = faces
+    .filter((f) => f.weight < weight)
+    .sort((a, b) => b.weight - a.weight)
+  const chosen = [...up, ...down][0]
+  return chosen ? physicalFontSize(1, chosen as never) : 1
+}
+
 const near = (a: number, b: number, tolerance = unit) =>
   Math.abs(a - b) <= tolerance
 
@@ -277,8 +297,25 @@ function check(
 
   if (!only || only === laws.controls) {
     const r = laws.controls
+    // The button label keeps Mantine's weight and is sized from the face that
+    // renders at it (decision 2026-12-12), at the step its size selects.
+    const ratio = renderedFaceRatio(h.family, buttonWeight)
     for (const [i, size] of sizes.entries()) {
       const button = b[`button-${size}`]
+      const label = tokens[i].fontSize * ratio
+      if (button.weight !== String(buttonWeight))
+        return violation(
+          `measured`,
+          `${where}: Button ${size} label weight ${button.weight}, Mantine's is ${buttonWeight}`,
+          r
+        )
+      if (!near(button.fontSize, label))
+        return violation(
+          `measured`,
+          `${where}: Button ${size} label ${button.fontSize}px, expected step ${i + 1} at the ${buttonWeight} face ${label.toFixed(3)}px`,
+          r,
+          { actual: button.fontSize, expected: label }
+        )
       if (!near(button.height, frames[size]))
         return violation(
           `measured`,
@@ -286,21 +323,15 @@ function check(
           r,
           { actual: button.height, expected: frames[size] }
         )
-      // The input frame is Mantine's, or the input line box plus the border
-      // when that is taller (decision 2026-12-12: the frame grows by the
-      // remainder when there is no padding to trade).
+      // The input frame is Mantine's whatever the line box (decision
+      // 2026-12-12: a taller line box spills into the padding).
       const input = b[`input-${size}`]
-      const line = Math.max(
-        tokens[i].bodyLineHeight!,
-        normalInEveryEngine(face(h.family), input.fontSize)
-      )
-      const frame = Math.max(frames[size], line + border)
-      if (!near(input.height, frame))
+      if (!near(input.height, frames[size]))
         return violation(
           `measured`,
-          `${where}: TextInput ${size} frame ${input.height}px, expected ${frame.toFixed(3)}px (Mantine ${frames[size]}px, line box ${line.toFixed(3)}px)`,
+          `${where}: TextInput ${size} frame ${input.height}px, Mantine's is ${frames[size]}px`,
           r,
-          { actual: input.height, expected: frame }
+          { actual: input.height, expected: frames[size] }
         )
     }
   }
@@ -337,9 +368,9 @@ oracleProperty({
   id: `mantine-integration`,
   owns: [`src/typography/mantine.ts#createMantineThemeOptions`],
   law: {
-    statement: `For every ready theme, real Mantine components in the library's Mantine scope keep the theme's roles: Text is the body role, each Text size xs..xl the theme's steps 1..5 at the body face's normalization and the step's line height, each Title order the library's matching heading, List the body role and Code the library's inline code; Button and TextInput keep Mantine's frames (30, 36, 42, 50, 60px), and a TextInput grows only by the remainder when its input line box is taller than its editor; strong and em inside Text keep its font size and family; within one layout unit (${unit}px), in Chromium, Firefox and WebKit.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: cover Mantine. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic keep the font designer's sizing. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host keeps its content box. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: a taller line box trades padding for content, then grows the frame by the remainder.`,
-    limits: `Mantine 8.3.18 at its default theme, base 16px, three bundled faces at weight 400 and leading 0.8, 1.25 and 1.6, DPR 1, the configured browser on its OS. Mantine's baseline CSS is applied inside the scope only. Badge, Anchor, other components, custom (non-token) sizes, responsive breakpoints, portals and color schemes are not covered; button label size is not judged.`,
+    statement: `For every ready theme, real Mantine components in the library's Mantine scope keep the theme's roles: Text is the body role, each Text size xs..xl the theme's steps 1..5 at the body face's normalization and the step's line height, each Title order the library's matching heading, List the body role and Code the library's inline code; Button and TextInput keep Mantine's frames (30, 36, 42, 50, 60px) whatever the input line box, and the Button label keeps Mantine's 600 weight at its size's step, sized from the face that renders at 600; strong and em inside Text keep its font size and family; within one layout unit (${unit}px), in Chromium, Firefox and WebKit.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: cover Mantine. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: Mantine buttons keep their 600 weight, sized from the 600 face or the nearest available weight. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic keep the font designer's sizing. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host keeps its content box. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the input line box covers the face's ink in every clipping engine, and a taller line box spills into the padding (the padding-for-content trade is withdrawn: content boxes do not clip).`,
+    limits: `Mantine 8.3.18 at its default theme, base 16px, three bundled faces at weight 400 and leading 0.8, 1.25 and 1.6, DPR 1, the configured browser on its OS. Mantine's baseline CSS is applied inside the scope only. Badge, Anchor, other components, custom (non-token) sizes, responsive breakpoints, portals and color schemes are not covered.`,
   },
   histories: {
     enumerated: families.flatMap((family) =>
@@ -387,6 +418,15 @@ oracleProperty({
       corrupt: corrupt(`input-lg`, (box) => ({
         ...box,
         height: box.height - 1,
+      })),
+    },
+    {
+      name: `a Button label sized from another face`,
+      law: laws.controls,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`button-md`, (box) => ({
+        ...box,
+        fontSize: box.fontSize * 1.03,
       })),
     },
     {

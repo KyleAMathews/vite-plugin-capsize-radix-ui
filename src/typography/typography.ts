@@ -532,6 +532,56 @@ export class Typography {
     return this.preparedBinding.blockStatus
   }
 
+  /**
+   * The physical-em ratio of the role's face at `weight`: the face the
+   * browser renders for that weight (CSS font matching among the family's
+   * known faces), or 1 without evidence. For a host that sizes a control at
+   * its own weight (Mantine's buttons at 600).
+   */
+  faceRatio(
+    weight: number,
+    role: `body` | `heading` = `body`,
+    style: `normal` | `italic` = `normal`
+  ): number {
+    const o = this.options
+    const family = this.systemRole(role)
+      ? `Inter`
+      : (role === `heading` ? o.headerFontFamily : o.bodyFontFamily)[0]
+    const weights = [
+      ...new Set(
+        this.fonts
+          .filter(
+            (f) =>
+              f.family.toLowerCase() === family.toLowerCase() &&
+              f.style === style
+          )
+          .map((f) => f.weight)
+      ),
+    ]
+    // CSS font matching: 400–500 look up to 500, then down, then up; below
+    // 400 down, then up; above 500 up, then down.
+    const above = weights.filter((w) => w >= weight).sort((a, b) => a - b)
+    const below = weights.filter((w) => w < weight).sort((a, b) => b - a)
+    const order =
+      weight >= 400 && weight <= 500
+        ? [
+            ...above.filter((w) => w <= 500),
+            ...below,
+            ...above.filter((w) => w > 500),
+          ]
+        : weight < 400
+          ? [
+              ...weights.filter((w) => w <= weight).sort((a, b) => b - a),
+              ...above.filter((w) => w > weight),
+            ]
+          : [...above, ...below]
+    for (const w of order) {
+      const anchor = selectFontAnchor(this.fonts, family, w, style)
+      if (anchor) return physicalFontSize(1, anchor)
+    }
+    return 1
+  }
+
   get normalizationStatus() {
     return [false, true].map((heading) => {
       const o = this.options

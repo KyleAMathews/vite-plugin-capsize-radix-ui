@@ -27,7 +27,7 @@ the same pattern for the next library, such as Chakra UI or Ant Design.
 5. **Text inputs.**
    - The editor's line-height is `typography.inputLineBoxCSS(step)` at the step its size maps to, or `normal` when that's unverified.
    - Hold a fixed-height editor with `height: auto` and `min-height`/`max-height`, so Chromium keeps the authored line-height.
-   - A taller line box trades vertical padding first, then grows the frame by the remainder.
+   - The frame stays the library's: a taller line box spills past the content box, which does not clip.
    - Add `position: relative; top: var(--type-input-offset, 0px)`, the runtime cap offset, and `font-family: var(--type-input-family, inherit)` when `typography.inputSourceStatus` has a ready binding.
 6. **Selectors** use the library's stable class names (Mantine's `mantine-*-root`, not its hashed `m_*` classes), plus its `data-size` and `data-order` attributes. Each carries the scope class, so it beats the library's single-class rules in either load order, or when the library's CSS is in a cascade layer.
 
@@ -40,7 +40,7 @@ the same pattern for the next library, such as Chakra UI or Ant Design.
   - It renders real components beside the library's own prose roles (`p`, `h1`–`h6` and inline `code` inside `.type-prose`), which are the references.
   - Its laws:
     - **roles:** body, sizes and headings;
-    - **control frames:** the library's own heights, with the input growing only by the remainder;
+    - **control frames:** the library's own heights, whatever the input line box;
     - **emphasis:** `strong` and `em` keep the surrounding size.
   - Every element is required, and each law has a calibration that fails.
 
@@ -48,11 +48,11 @@ Work RED first. Run each oracle without the adapter's library layer, show that i
 
 ## Laws every adapter keeps
 
-| Law                                                                                      | Decision      |
-| ---------------------------------------------------------------------------------------- | ------------- |
-| The reference scale, fonts, leading and rhythm                                           | 2026-11-21/23 |
-| Native controls keep their frames                                                        | 2026-11-22    |
-| Bold and italic keep the font designer's sizing                                          | 2026-12-08    |
-| The input line box is max(theme line height, the face's normal line box in every engine) | 2026-12-07    |
-| A fixed-height host keeps its content box, with the line box centered in it              | 2026-12-11    |
-| A taller line box trades padding for content, then grows the frame                       | 2026-12-12    |
+| Law                                                                                                                                                                   | Decision      |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| The reference scale, fonts, leading and rhythm                                                                                                                        | 2026-11-21/23 |
+| Native controls keep their frames                                                                                                                                     | 2026-11-22    |
+| Bold and italic keep the font designer's sizing                                                                                                                       | 2026-12-08    |
+| The input line box is max(theme line height, the face's normal line box in every engine, the smallest box covering the face's ascent line in each engine's placement) | 2026-12-07    |
+| A fixed-height host keeps its content box, with the line box centered in it                                                                                           | 2026-12-11    |
+| A taller line box spills into the padding (no padding trade)                                                                                                          | 2026-12-12    |
