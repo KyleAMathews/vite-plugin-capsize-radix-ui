@@ -1,0 +1,65 @@
+--- a/src/typography/input-line-box.ts
++++ b/src/typography/input-line-box.ts
+@@ -111,7 +111,12 @@
+  * baseline at round(ascent) plus the half-leading in 1/64px, truncated, then
+  * floored to whole px; WebKit centers the exact metrics, floored to 1/64px.
+  * CoreText (macOS) reads hhea; Chromium elsewhere the selected metrics.
++ * Chromium clips at the line box's edges rounded to whole CSS px, so its box
++ * keeps half a CSS px beyond each line (decision by Kyle Mathews, GitHub
++ * KyleAMathews, 2026-12-12).
+  */
++export const chromiumClipRoom = 0.5
++
+ function coversInk(
+   v: VerticalMetrics,
+   unitsPerEm: number,
+@@ -133,13 +138,14 @@
+   }
+   return (
+     [
+-      [chromium(v.hhea), v.hhea],
+-      [chromium(selected), selected],
+-      [webkit(v.hhea), v.hhea],
++      [chromium(v.hhea), v.hhea, chromiumClipRoom],
++      [chromium(selected), selected, chromiumClipRoom],
++      [webkit(v.hhea), v.hhea, 0],
+     ] as const
+   ).every(
+-    ([baseline, m]) =>
+-      baseline >= m.ascent * k - 1e-9 && line - baseline >= m.descent * k - 1e-9
++    ([baseline, m, room]) =>
++      baseline >= m.ascent * k + room - 1e-9 &&
++      line - baseline >= m.descent * k + room - 1e-9
+   )
+ }
+ 
+@@ -185,10 +191,12 @@
+  * line box each clipping engine needs, in closed form, equal to inkCover's
+  * search from zero (checked over every bundled face, 8..40px by 1/8px).
+  * - Chromium, per metrics read, with a and d the rounded ascent and descent
+- *   and n = 1 when a falls short of the ascent line, else 0: its half-leading
+- *   reaches n px once the box is a + d - 1/64 + n (2 + 1/64) (the halved
+- *   1/64px count truncates toward zero), and its bottom keeps the descent
+- *   line once the box is a + n + descent, rounded up to 1/64px.
++ *   and n the whole px a falls short of the ascent line plus its half-px clip
++ *   room, ceil(max(0, ascent + 1/2 - a)): its half-leading reaches n px once
++ *   the box is a + d - 1/64 + n (2 + 1/64) when n > 0, else a + d - 1/64 (the
++ *   halved 1/64px count truncates toward zero), and its bottom keeps the
++ *   descent line and its room once the box is a + n + descent + 1/2, rounded
++ *   up to 1/64px.
+  * - WebKit: its baseline, floored to 1/64px, is at or below the ascent line
+  *   once the box is descent + 2 ceil64(ascent) - ascent, rounded up to 1/64px.
+  */
+@@ -202,10 +210,10 @@
+   const chromium = (m: VerticalMetrics[`hhea`]) => {
+     const a = `round(nearest, ${em(m.ascent)}, 1px)`,
+       d = `round(nearest, ${em(m.descent)}, 1px)`,
+-      n = `round(up, max(0px, ${em(m.ascent)} - ${a}), 1px)`
++      n = `round(up, max(0px, ${em(m.ascent)} + ${chromiumClipRoom}px - ${a}), 1px)`
+     return [
+       `calc(${a} + ${d} - ${unit} + 2.015625 * ${n})`,
+-      `round(up, calc(${a} + ${n} + ${em(m.descent)}), ${unit})`,
++      `round(up, calc(${a} + ${n} + ${em(m.descent)} + ${chromiumClipRoom}px), ${unit})`,
+     ]
+   }
+   const webkit = (m: VerticalMetrics[`hhea`]) =>

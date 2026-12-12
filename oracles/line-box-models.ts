@@ -267,7 +267,11 @@ export const normalInEveryEngine = (f: Face, size: number) =>
  * reads hhea on macOS; Chromium elsewhere reads the typo metrics with
  * USE_TYPO_METRICS. Measured 2026-12-12 on a plain page: an Epilogue 18.5px Å
  * loses 2-3 device rows above a 22.2px line box in Chromium and WebKit
- * whatever the content box, and none in Firefox.
+ * whatever the content box, and none in Firefox. Chromium clips at the line
+ * box's edges rounded to whole CSS px (line-box tops 30.5..31.375px at DPR
+ * 1.25 all clip at 31px; WebKit rounds to device px), so its placement owes
+ * half a CSS px beyond each line (decision by Kyle Mathews, GitHub
+ * KyleAMathews, 2026-12-12).
  */
 const clipping: [string, (f: Face) => ReturnType<typeof hhea>][] = [
   [`darwin/chromium`, hhea],
@@ -288,9 +292,10 @@ export function inkCoverInEveryEngine(f: Face, size: number, from: number) {
     clipping.every(([key, metrics]) => {
       const m = metrics(f)
       const { baseline } = models[key](f, size, line)
+      const room = key.endsWith(`/chromium`) ? 0.5 : 0
       return (
-        baseline >= m.ascent * k - 1e-9 &&
-        line - baseline >= m.descent * k - 1e-9
+        baseline >= m.ascent * k + room - 1e-9 &&
+        line - baseline >= m.descent * k + room - 1e-9
       )
     })
   if (covers(from)) return from
