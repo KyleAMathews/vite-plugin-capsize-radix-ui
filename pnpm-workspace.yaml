@@ -3,3 +3,11 @@ packages:
   - "example"
   - "mcp"
   - "packages/devtools"
+
+# Dependency install scripts. pnpm 11 refuses to install while one is unlisted
+# (ERR_PNPM_IGNORED_BUILDS). Neither needs to run: esbuild and @swc/core ship
+# their binaries as optional platform packages, and these scripts only verify
+# that binary or fall back to downloading one.
+allowBuilds:
+  "@swc/core": false
+  esbuild: false
