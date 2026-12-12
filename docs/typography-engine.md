@@ -543,7 +543,8 @@ before the stylesheet.
   bundle's CSS (`preload: false` turns it off). With an external
   stylesheet it brings the font about 105–110 ms sooner in every engine;
   Chromium holds its first paint about 100 ms for a preloaded font.
-  Decision by Kyle Mathews, 2026-12-11: make preloading easy.
+  Decision by Kyle Mathews, 2026-12-11: make preloading easy, and keep it
+  on by default despite Chromium's first-paint cost.
 - **Recorded Firefox cold-start limit.** About 8 s after Firefox starts
   (`gfx.font_loader.delay`; 60 s on Windows) its font-info loader rebuilds
   the font list and resets loaded `local()` faces; a page whose web font is

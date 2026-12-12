@@ -64,7 +64,12 @@ export function typographyHead(options: {
   theme: FontLoadingTheme & FontPreloadTheme
   /** A CSP nonce for the inline script. */
   nonce?: string
-  /** Preload the first paint's web font files (default true), or choose their weights. */
+  /**
+   * Preload the first paint's web font files (default true), or choose their
+   * weights. On by default (decision by Kyle Mathews, 2026-12-11): fonts in an
+   * external stylesheet arrive about 110 ms sooner in every engine, while
+   * Chromium holds its first paint about 100 ms for a preloaded font.
+   */
   preload?: boolean | { weights?: readonly number[] }
 }): Plugin {
   let base = `/`
