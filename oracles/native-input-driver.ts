@@ -220,11 +220,54 @@ async function snapshots(p: Page, h: InputPlan, metricBand = false) {
   await p.evaluate((h) => window.nativeInputFixture.reference(h), h)
   const geometry = await p.evaluate(() => window.nativeInputFixture.geometry())
   const buffer = await p.screenshot({ fullPage: true })
-  if (process.env.NATIVE_INPUT_CAPTURE)
-    writeFileSync(
-      `${process.env.NATIVE_INPUT_CAPTURE}-${Date.now()}.png`,
-      buffer
+  if (process.env.NATIVE_INPUT_CAPTURE) {
+    const stamp = `${process.env.NATIVE_INPUT_CAPTURE}-${Date.now()}`
+    writeFileSync(`${stamp}.png`, buffer)
+    // Probe for the fractional-DPR investigation: each row's vertical boxes
+    // in page CSS px, so a reader can place them on the device grid.
+    const boxes = await p.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>(`.input-row`)].map((row) => {
+        const input = row.querySelector(`input`)!
+        const frame = row.querySelector<HTMLElement>(
+          `.rt-TextFieldRoot,.MuiInputBase-root`
+        )!
+        const fs = getComputedStyle(frame),
+          is = getComputedStyle(input)
+        const fr = frame.getBoundingClientRect(),
+          ir = input.getBoundingClientRect()
+        const text = row.querySelector<HTMLElement>(`[data-reference-text]`)
+        const marker = text?.querySelector<HTMLElement>(`[data-baseline]`)
+        const y = window.scrollY
+        return {
+          key: row.dataset.key,
+          rowTop: row.getBoundingClientRect().top + y,
+          frameTop: fr.top + y,
+          frameBorderTop: parseFloat(fs.borderTopWidth),
+          framePaddingTop: parseFloat(fs.paddingTop),
+          inputTop: ir.top + y,
+          inputBorderTop: parseFloat(is.borderTopWidth),
+          inputPaddingTop: parseFloat(is.paddingTop),
+          inputMarginTop: parseFloat(is.marginTop),
+          inputHeight: ir.height,
+          lineHeight: is.lineHeight,
+          fontSize: is.fontSize,
+          offset: is.getPropertyValue(`--type-input-offset`),
+          referenceTop: text ? text.getBoundingClientRect().top + y : null,
+          referenceBaseline: marker
+            ? marker.getBoundingClientRect().top + y
+            : null,
+        }
+      })
     )
+    writeFileSync(
+      `${stamp}.json`,
+      JSON.stringify({
+        dpr: Number(process.env.ORACLE_DPR || 1),
+        geometry,
+        boxes,
+      })
+    )
+  }
   return geometry.map((g) => ({
     ...g,
     paint: paint(
