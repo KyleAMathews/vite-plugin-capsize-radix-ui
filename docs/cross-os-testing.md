@@ -128,6 +128,17 @@ so at an exact app-unit midpoint it can round either way: 1466/60 × 0.75 is
 in `oracles/font-size-grid-model.ts` for these; a double-precision model was
 one app unit high on every Linux native-inheritance failure.
 
+Firefox glyph advances (macOS, measured 2026-12-12 with Firefox 159): with
+`font-kerning: none`, a run's width is the sum of each glyph's hmtx advance at
+the stored size, rounded to the nearest app unit, exactly (36 of 36 runs: 9
+fonts, 4 sizes, `docs/evidence/firefox-glyph-advances-20261212/`). HarfBuzz
+shapes on every platform; `gfxMacFont` does not provide its own glyph widths,
+and `gfxHarfBuzzShaper` rounds each advance to the nearest app unit. An earlier
+1–5 app-unit gap on proportional fonts was kerning left on: the 7 fonts with
+kern pairs differ with kerning on, monospace and kern-free fonts don't. Oracles
+that judge Firefox advances turn kerning off and allow half an app unit per
+glyph (installed-family).
+
 Further Linux Chrome receiving findings (December 1, stock Chrome 156 on
 Ubuntu x86 against macOS Chrome 158):
 
