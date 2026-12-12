@@ -1,5 +1,5 @@
 import { snapFontSize, snappedPx } from "./font-size-grid"
-import { inputLineBox } from "./input-line-box"
+import { inkCoverTerms, inputLineBox } from "./input-line-box"
 import { radixButtonSourceRules } from "./native-control-source"
 import { blockFontFamilies, type BlockFontFamilies } from "./portable-block"
 import {
@@ -636,7 +636,14 @@ export class Typography {
     // The em ratio is taken against a size a little above the physical one:
     // Firefox stores the computed size on 1/60px, which can put 1em just
     // above it, and the px term must win at the step's own size everywhere.
-    return `max(${box}px, ${box / (physical + 1 / 30)}em)`
+    // A raw CSS size also keeps the face's ink inside the line box in every
+    // clipping engine (decision by Kyle Mathews, 2026-12-12): the ink cover
+    // does not scale with the size, since each engine rounds the metrics.
+    return `max(${[
+      `${box}px`,
+      `${box / (physical + 1 / 30)}em`,
+      ...inkCoverTerms(face.metrics.vertical!, face.metrics.unitsPerEm),
+    ].join(`, `)})`
   }
 
   /** The input line box at scale step `step` (1-based), literal px. */

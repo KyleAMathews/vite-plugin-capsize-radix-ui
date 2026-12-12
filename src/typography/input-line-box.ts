@@ -178,3 +178,41 @@ export function inputLineBox(
   )
   return Number.isFinite(box) && box > 0 ? box : undefined
 }
+
+/**
+ * The ink cover at the input's own font size, as CSS terms of `1em`, for a
+ * raw CSS size the step's literal box was not computed for: the smallest
+ * line box each clipping engine needs, in closed form, equal to inkCover's
+ * search from zero (checked over every bundled face, 8..40px by 1/8px).
+ * - Chromium, per metrics read, with a and d the rounded ascent and descent
+ *   and n = 1 when a falls short of the ascent line, else 0: its half-leading
+ *   reaches n px once the box is a + d - 1/64 + n (2 + 1/64) (the halved
+ *   1/64px count truncates toward zero), and its bottom keeps the descent
+ *   line once the box is a + n + descent, rounded up to 1/64px.
+ * - WebKit: its baseline, floored to 1/64px, is at or below the ascent line
+ *   once the box is descent + 2 ceil64(ascent) - ascent, rounded up to 1/64px.
+ */
+export function inkCoverTerms(
+  v: VerticalMetrics,
+  unitsPerEm: number
+): string[] {
+  const selected = v.useTypoMetrics ? v.typo : v.hhea
+  const em = (units: number) => `${units / unitsPerEm}em`
+  const unit = `0.015625px`
+  const chromium = (m: VerticalMetrics[`hhea`]) => {
+    const a = `round(nearest, ${em(m.ascent)}, 1px)`,
+      d = `round(nearest, ${em(m.descent)}, 1px)`,
+      n = `round(up, max(0px, ${em(m.ascent)} - ${a}), 1px)`
+    return [
+      `calc(${a} + ${d} - ${unit} + 2.015625 * ${n})`,
+      `round(up, calc(${a} + ${n} + ${em(m.descent)}), ${unit})`,
+    ]
+  }
+  const webkit = (m: VerticalMetrics[`hhea`]) =>
+    `round(up, calc(${em(m.descent)} + 2 * round(up, ${em(m.ascent)}, ${unit}) - ${em(m.ascent)}), ${unit})`
+  const metrics =
+    selected.ascent === v.hhea.ascent && selected.descent === v.hhea.descent
+      ? [v.hhea]
+      : [v.hhea, selected]
+  return [...metrics.flatMap(chromium), webkit(v.hhea)]
+}
