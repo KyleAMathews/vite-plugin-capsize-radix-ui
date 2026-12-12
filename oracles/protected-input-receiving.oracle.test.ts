@@ -242,8 +242,9 @@ for (const law of [`geometry`, `paint`, `editing`] as const)
   oracleProperty({
     id: `protected-input-${automatic ? `automatic-` : ``}${law}`,
     // A generated test takes about 160s on macOS and over 300s on a loaded
-    // 8-vCPU Linux host; the default 120s budget is too tight everywhere.
-    timeout: 600000,
+    // 8-vCPU Linux host; on a shared pool Arclet (2026-12-12) some exceeded
+    // 600s. A time budget only: the laws are unchanged.
+    timeout: 1800000,
     owns: [`src/typography/native-input-source.ts`],
     law: {
       statement: {
