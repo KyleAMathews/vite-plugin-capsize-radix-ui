@@ -15,6 +15,14 @@ import {
 } from "../demo/shadcn/dialog"
 import type { createShadcnThemeOptions } from "../src/typography/shadcn"
 import type { UtilityPlan } from "./utility-integration-plan"
+import { isLibraryHost } from "./headless-library-names"
+import {
+  UtilityLibraryButton,
+  UtilityLibraryDescription,
+  UtilityLibraryDialog,
+  UtilityLibraryInput,
+  UtilityLibraryTitle,
+} from "./utility-library-hosts"
 
 type Packet = Extract<
   ReturnType<typeof createShadcnThemeOptions>,
@@ -117,7 +125,15 @@ export function Roles({
         <span>Spacing</span>
         <span>Sibling</span>
       </div>
-      {host === `shadcn` ? (
+      {isLibraryHost(host) ? (
+        <UtilityLibraryButton
+          host={host}
+          size={h.nativeSize}
+          style={buttonStyle}
+        >
+          {label}
+        </UtilityLibraryButton>
+      ) : host === `shadcn` ? (
         <Button data-role="button" size={h.nativeSize} style={buttonStyle}>
           {label}
         </Button>
@@ -132,7 +148,9 @@ export function Roles({
           {label}
         </button>
       )}
-      {host === `shadcn` ? (
+      {isLibraryHost(host) ? (
+        <UtilityLibraryInput host={host} style={inputStyle} />
+      ) : host === `shadcn` ? (
         <Input
           data-role="input"
           aria-label="Utility input"
@@ -167,30 +185,32 @@ export function Scope({
   id: string
   h: UtilityPlan
 }) {
-  const title =
-    host === `shadcn` ? (
-      <DialogTitle data-role="dialog-title">Dialog title</DialogTitle>
-    ) : (
-      <h2
-        data-slot="dialog-title"
-        data-role="dialog-title"
-        className="text-lg leading-none font-semibold"
-      >
-        Dialog title
-      </h2>
-    )
-  const description =
-    host === `shadcn` ? (
-      <DialogDescription data-role="description">Description</DialogDescription>
-    ) : (
-      <p
-        data-slot="dialog-description"
-        data-role="description"
-        className="text-sm"
-      >
-        Description
-      </p>
-    )
+  const title = isLibraryHost(host) ? (
+    <UtilityLibraryTitle host={host} />
+  ) : host === `shadcn` ? (
+    <DialogTitle data-role="dialog-title">Dialog title</DialogTitle>
+  ) : (
+    <h2
+      data-slot="dialog-title"
+      data-role="dialog-title"
+      className="text-lg leading-none font-semibold"
+    >
+      Dialog title
+    </h2>
+  )
+  const description = isLibraryHost(host) ? (
+    <UtilityLibraryDescription host={host} />
+  ) : host === `shadcn` ? (
+    <DialogDescription data-role="description">Description</DialogDescription>
+  ) : (
+    <p
+      data-slot="dialog-description"
+      data-role="description"
+      className="text-sm"
+    >
+      Description
+    </p>
+  )
   const popup = (
     <>
       {title}
@@ -220,7 +240,13 @@ export function Scope({
         </div>
       )}
       {id === `nested` && <p data-role="unmanaged">A nested paragraph</p>}
+      {id === `main` && isLibraryHost(host) && (
+        <UtilityLibraryDialog host={host} portalProps={packet.portalProps}>
+          {popup}
+        </UtilityLibraryDialog>
+      )}
       {id === `main` &&
+        !isLibraryHost(host) &&
         (host === `shadcn` ? (
           <Dialog open modal={false}>
             <DialogContent
@@ -359,6 +385,10 @@ async function mount({
     const main = document.getElementById(`main`)!
     main.append(main.querySelector(`:scope >style`)!)
   }
+  // Some libraries mount their portal after an effect (Headless UI, React
+  // Aria's Popover): wait, a bounded number of frames, for the popup.
+  for (let i = 0; i < 60 && !document.getElementById(`portal`); i++)
+    await new Promise(requestAnimationFrame)
   await document.fonts.ready
   // Native transition-all animates font/height updates. The mounted checkpoint
   // is settled rendering, so await the actual finite animations, not a timer.

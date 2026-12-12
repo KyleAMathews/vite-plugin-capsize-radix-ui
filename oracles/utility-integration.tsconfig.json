@@ -18,7 +18,10 @@
       "clsx": ["example/node_modules/clsx"],
       "tailwind-merge": ["example/node_modules/tailwind-merge"],
       "lucide-react": ["example/node_modules/lucide-react"],
-      "radix-ui": ["example/node_modules/radix-ui"]
+      "radix-ui": ["example/node_modules/radix-ui"],
+      "react-aria-components": ["example/node_modules/react-aria-components"],
+      "@headlessui/react": ["example/node_modules/@headlessui/react"],
+      "@ark-ui/react/*": ["example/node_modules/@ark-ui/react/dist/components/*"]
     }
   }
 }

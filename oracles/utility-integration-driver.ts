@@ -20,11 +20,13 @@ import {
 } from "./browser-history"
 import { historySignal } from "./browser-test-scope"
 import type { UtilityPlan } from "./utility-integration-plan"
+import type { LibraryHost } from "./headless-library-names"
 import type { UtilityObservation } from "./utility-integration-fixture"
 
-const require = createRequire(
+const examplePackage = fileURLToPath(
   new URL(`../example/package.json`, import.meta.url)
 )
+const require = createRequire(examplePackage)
 const browser = createBrowserHost(() => launchReceivingBrowser())
 const histories = createBrowserHistory(initialize)
 function packageRoot(name: string) {
@@ -60,6 +62,7 @@ async function initialize(owner: HistoryOwner) {
     `../demo/shadcn/input.tsx`,
     `../demo/shadcn/dialog.tsx`,
     `./utility-integration-fixture.tsx`,
+    `./utility-library-hosts.tsx`,
   ]) {
     const filename = fileURLToPath(new URL(name, import.meta.url)),
       source = ts.createSourceFile(
@@ -96,6 +99,24 @@ async function initialize(owner: HistoryOwner) {
     logLevel: `error`,
     esbuild: { jsxDev: false },
     define: { "process.env.NODE_ENV": JSON.stringify(`production`) },
+    plugins: [
+      {
+        // The unstyled libraries live in the example workspace: resolve them
+        // as the example app would, honoring their package exports.
+        name: `example-workspace-libraries`,
+        async resolveId(id, _importer, options) {
+          if (
+            /^(react-aria-components|@headlessui\/react|@ark-ui\/react)(\/|$)/.test(
+              id
+            )
+          )
+            return this.resolve(id, examplePackage, {
+              ...options,
+              skipSelf: true,
+            })
+        },
+      },
+    ],
     resolve: {
       alias: Object.fromEntries(
         [
@@ -137,12 +158,9 @@ async function initialize(owner: HistoryOwner) {
   }, canvasInkIsOutline())
   // Which engine shapes the page: tracked runs follow its source-shaping
   // policy (advancePolicyFor in oracles/source-text-observation.ts).
-  await p.evaluate(
-    (engine) => {
-      ;(window as { __shapingEngine?: string }).__shapingEngine = engine
-    },
-    p.context().browser()?.browserType().name() ?? `chromium`
-  )
+  await p.evaluate((engine) => {
+    ;(window as { __shapingEngine?: string }).__shapingEngine = engine
+  }, p.context().browser()?.browserType().name() ?? `chromium`)
   await p.addStyleTag({ content: compiled.build([...candidates]) })
   await p.evaluate(
     async (sources) => {
@@ -236,7 +254,7 @@ type UtilityPhase = {
     | null
 }
 export async function renderUtilityIntegration(
-  host: `semantic` | `shadcn`,
+  host: `semantic` | `shadcn` | LibraryHost,
   h: UtilityPlan
 ) {
   return histories.run(historySignal(), async (p, check) => {

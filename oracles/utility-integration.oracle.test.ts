@@ -1,7 +1,12 @@
 /**
  * This oracle owns shadcn's reference typography and native Tailwind relationships
  * at createShadcnThemeOptions's CSS/props receiving checkpoint. Semantic DOM and
- * the pinned new-york-v4 Button/Input/Dialog receive the same four properties.
+ * the pinned new-york-v4 Button/Input/Dialog receive the same four properties,
+ * as do shadcn-style Button/Input/popup built on React Aria Components, Headless
+ * UI and Ark UI with the same classes and data-slot hooks
+ * (oracles/utility-library-hosts.tsx). Decision by Kyle Mathews (GitHub
+ * KyleAMathews), 2026-12-12: prove the unstyled libraries through the existing
+ * adapters.
  *
  * ```ts
  * createShadcnThemeOptions(theme16px145) // → native text-sm14px; gap-4 one16px rhythm
@@ -57,6 +62,7 @@ import {
   violation,
   type Observation,
 } from "@tanstack/oracles"
+import { libraryHosts } from "./headless-library-names"
 import {
   renderUtilityIntegration,
   closeUtilityIntegration,
@@ -424,7 +430,7 @@ const laws = [
   `control placement`,
   `scope readiness`,
 ] as const
-for (const host of [`semantic`, `shadcn`] as const)
+for (const host of [`semantic`, `shadcn`, ...libraryHosts] as const)
   for (const law of laws)
     oracleProperty({
       id: `${host}-utility-${law.replaceAll(` `, `-`)}`,
@@ -442,7 +448,7 @@ for (const host of [`semantic`, `shadcn`] as const)
           "scope readiness": `For every marked scope, nested roots/portals retain their own theme in either stylesheet order; missing evidence and unresolved editable-input geometry remain visible.`,
         }[law],
         authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21/22: shared integration roles, native scale relationships, rhythm, profile/control placement and scope laws, including shadcn. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: raw CSS font-size remains physical; normalized sizing comes from the library; arbitrary component CSS overrides do not owe normalized placement.`,
-        limits: `Chromium/macOS, pinned new-york-v4/Tailwind4.3.3 and finite grammar. Complete-normal rendering, other registry styles, arbitrary utility overrides, native input baseline/paint and cross-OS unverified.`,
+        limits: `Chromium/macOS, pinned new-york-v4/Tailwind4.3.3 and finite grammar. Complete-normal rendering, other registry styles, arbitrary utility overrides, native input baseline/paint and cross-OS unverified. Library hosts: React Aria Components 1.23, Headless UI 2.2, Ark UI 5.40, each with a non-modal popup (React Aria: a plain element in a non-modal Popover; Headless UI: a PopoverPanel).`,
       },
       histories,
       model,
