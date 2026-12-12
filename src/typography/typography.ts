@@ -288,6 +288,23 @@ function parseDescriptors(body: string): Record<string, string> {
 export const typographySteps = [
   -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2,
 ] as const
+/**
+ * h1–h6 scale steps of the default theme, as typography.js sizes headings
+ * (typography.js 0.16.24, createStyles.js "Set header sizes": h1 = scale(5/5)
+ * … h6 = scale(-1.5/5)). Decision by Kyle Mathews (GitHub KyleAMathews),
+ * 2026-12-12: the default scale is typography.js's; Radix's token steps apply
+ * only with the Radix adapter; each adapter follows its host's scale.
+ */
+export const typographyJsHeadingSteps = [
+  5 / 5,
+  3 / 5,
+  2 / 5,
+  0 / 5,
+  -1 / 5,
+  -1.5 / 5,
+] as const
+/** h1–h6 on Radix's token steps (typographySteps indexes 6..1). */
+const radixHeadingSteps = [1, 0.75, 0.5, 0.25, 0, -0.25] as const
 export const verticalProfiles = {
   compact: { above: 1.3, below: 0.3, bleed: 2 },
   regular: { above: 1.5, below: 0.45, bleed: 2 },
@@ -1129,21 +1146,31 @@ export class Typography {
   }
 
   get tokens(): TypographyToken[] {
-    return typographySteps.map((step) => {
-      const fontSize = this.measures.scale(step)
-      return {
-        step,
+    return typographySteps.map((step) => this.stepToken(step))
+  }
+
+  /** A token at any scale step (the nine-step scale's tokens are these). */
+  private stepToken(step: number): TypographyToken {
+    const fontSize = this.measures.scale(step)
+    return {
+      step,
+      fontSize,
+      bodyLineHeight: this.resolveLineHeight(
         fontSize,
-        bodyLineHeight: this.resolveLineHeight(
-          fontSize,
-          this.options.baseLineHeight
-        ),
-        headingLineHeight: this.resolveLineHeight(
-          fontSize,
-          this.options.headerLineHeight
-        ),
-      }
-    })
+        this.options.baseLineHeight
+      ),
+      headingLineHeight: this.resolveLineHeight(
+        fontSize,
+        this.options.headerLineHeight
+      ),
+    }
+  }
+
+  /** h1–h6 tokens: typography.js's steps, or Radix's with the Radix adapter. */
+  private headingTokens(adapter: string): TypographyToken[] {
+    return (
+      adapter === `radix` ? radixHeadingSteps : typographyJsHeadingSteps
+    ).map((step) => this.stepToken(step))
   }
 
   /** Optional browser-snapshot sizes; ordinary compilation needs no measurement. */
@@ -1153,7 +1180,9 @@ export class Typography {
       this.options.headerLineHeight !== `normal` &&
       this.options.codeBlockLineHeight !== `normal`
         ? []
-        : [...typographySteps, ...extraSteps]
+        : // A normal heading leading needs Inter's normal at typography.js's
+          // heading steps too (they fall between the nine token steps).
+          [...typographySteps, ...typographyJsHeadingSteps, ...extraSteps]
             .map((step) => this.measures.scale(step))
             .concat(
               this.options.codeBlockLineHeight === `normal`
@@ -1388,19 +1417,20 @@ export class Typography {
       }),
       [`${scope} .type-control-label`]: createControlLabelStyle(),
     }
-    for (const [i, index] of [6, 5, 4, 3, 2, 1].entries())
+    const headingTokens = this.headingTokens(adapter)
+    for (const [i, token] of headingTokens.entries())
       rules[
         `:where(${scope}) h${i + 1}:where(:not(.rt-Heading):not(.MuiTypography-root))`
       ] = {
-        ...block(tokens[index], true),
+        ...block(token, true),
         color: o.headerColor,
         "margin-block": `0 ${this.rhythm(o.blockMarginBottom)}`,
       }
-    for (const [i, index] of [6, 5, 4, 3, 2, 1].entries())
+    for (const [i, token] of headingTokens.entries())
       rules[
         `:where(${scope} .type-flow) > :where(h${i + 1}:not(.rt-Heading):not(.MuiTypography-root))`
       ] = {
-        ...block(tokens[index], true),
+        ...block(token, true),
         color: o.headerColor,
       }
     // .type-flow's own margins outrank the prose element rules, which now reach
