@@ -464,6 +464,14 @@ node scripts/run-oracles.mjs --pool 6 --runner "$ORACLE_RUNNER" --per-host 3 --n
   Chromium and Firefox, Firefox 159 (Playwright build 1572) and their system
   libraries, plus `fonts-lato` (installed-family needs an installed family, as
   Linux users have); runs its shards side by side; and lists its files there.
+- **Keeping slices off a host:** a pool whose fallback host is not
+  representative (an older OS, no system package installs, shared load) can be
+  excluded with `--runner-exclude <host regex>` and `--runner-place <command>`,
+  a command that prints one host with room for `--cores N --mem GiB`. Each
+  slice then starts with `-H <host>` on a placed host the pattern allows, and
+  waits (up to `--runner-wait` minutes, default 120) when there is none. On
+  2026-12-12 a lane without it ran five of six slices on such a host: a system
+  font install failed there and tests ran into their 120 s timeout.
 - **Declarations:** `--pool-cores` (default 5) and `--pool-mem` (default 16
   GiB) per slice. A shard is at most two Vitest processes in sequence with one
   worker each, so three shards are about three workers plus their browsers.

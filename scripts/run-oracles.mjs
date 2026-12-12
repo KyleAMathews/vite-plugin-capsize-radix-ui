@@ -6,6 +6,7 @@
 //   node scripts/run-oracles.mjs --hosts a.ssh,b.ssh --per-host 3 --remote-dir ~/work/repo
 //     [--env CHROME_PATH=/usr/bin/google-chrome,...] [--no-record]
 //   node scripts/run-oracles.mjs --pool 6 --runner <script> [--per-host 3]
+//     [--runner-place <command> --runner-exclude <host regex> [--runner-wait 120]]
 //     [--pool-cores 5] [--pool-mem 16] [--ref <sha>] [--env ...] [--no-record]
 //
 // --pool N runs the shards on a pool of remote Linux hosts through a runner
@@ -198,6 +199,19 @@ const poolRef = option(`--ref`, ``)
 //   status <name>, stop <name>;
 //   -J <name> get <path> <local-dir>   copy <path> (under ~/work) back.
 const runnerScript = option(`--runner`, process.env.ORACLE_RUNNER ?? ``)
+// Hosts a lane must not use (a regex over the runner's host names), for a pool
+// whose fallback host is not representative (an older OS, no system package
+// installs, shared load). It needs --runner-place: a command that, given
+// `--cores N --mem GiB`, prints one host with room for that, or exits nonzero
+// when none has; the runner must accept `-H <host> run ...`. A slice then
+// starts only on a host the pattern does not match, and otherwise waits.
+const runnerExclude = option(`--runner-exclude`, ``)
+const runnerPlace = option(`--runner-place`, ``)
+const runnerWaitMin = Number(option(`--runner-wait`, 120))
+if (runnerExclude && !runnerPlace) {
+  console.error(`--runner-exclude needs --runner-place <command>`)
+  process.exit(2)
+}
 const runnerContract = `--pool needs a runner script (--runner <script> or ORACLE_RUNNER) that implements: run --cores N --mem GiB --repo <dir> [--ref <sha>] <name> <script> (prints "started <name> on <host>"); wait <name> <seconds> (124 on timeout); status <name>; stop <name>; -J <name> get <path> <local-dir>.`
 if (pool && !runnerScript) {
   console.error(runnerContract)
@@ -540,21 +554,53 @@ async function runSlice(s, indexes) {
       child.stderr.on(`data`, (d) => (text += d))
       child.on(`exit`, (code) => resolve({ code, text }))
     })
-  const start = await runner(
-    [
-      `run`,
-      `--cores`,
-      String(poolCores),
-      `--mem`,
-      String(poolMem),
-      `--repo`,
-      root,
-      ...(poolRef ? [`--ref`, poolRef] : []),
-      name,
-      script,
-    ],
-    true
-  )
+  const runArgs = [
+    `run`,
+    `--cores`,
+    String(poolCores),
+    `--mem`,
+    String(poolMem),
+    `--repo`,
+    root,
+    ...(poolRef ? [`--ref`, poolRef] : []),
+    name,
+    script,
+  ]
+  let start
+  if (runnerExclude) {
+    // Pin the slice to a placed host the pattern allows; wait for one otherwise.
+    const banned = new RegExp(runnerExclude)
+    const until = Date.now() + runnerWaitMin * 60_000
+    for (;;) {
+      const placed = await new Promise((resolve) => {
+        const child = spawn(
+          `bash`,
+          [`-c`, `${runnerPlace} --cores ${poolCores} --mem ${poolMem}`],
+          { stdio: [`ignore`, `pipe`, `ignore`] }
+        )
+        let text = ``
+        child.stdout.on(`data`, (d) => (text += d))
+        child.on(`exit`, (code) => resolve(code === 0 ? text.trim() : ``))
+      })
+      if (placed && !banned.test(placed)) {
+        start = await runner([`-H`, placed, ...runArgs], true)
+        if (start.code === 0) {
+          start.text = start.text.includes(`started`)
+            ? start.text
+            : `started ${name} on ${placed}\n${start.text}`
+          break
+        }
+      }
+      if (Date.now() > until) {
+        start = {
+          code: 3,
+          text: `no allowed host with room within ${runnerWaitMin} minutes`,
+        }
+        break
+      }
+      await new Promise((r) => setTimeout(r, 60_000))
+    }
+  } else start = await runner(runArgs, true)
   const host = /started \S+ on (\S+)/.exec(start.text)?.[1]
   if (start.code !== 0 || !host) {
     console.log(`  slice ${s} (${name}) did not start: ${start.text.trim()}`)
