@@ -1,0 +1,16 @@
+{
+  "name": "typography-next-gatsby-fixture",
+  "private": true,
+  "description": "A minimal Gatsby 5 site that the gatsby-plugin oracle builds. The oracle copies it to a temporary directory and links the plugin and the library from this checkout.",
+  "scripts": {
+    "build": "gatsby build"
+  },
+  "dependencies": {
+    "@fontsource/literata": "5.3.1",
+    "gatsby": "5.16.1",
+    "gatsby-plugin-typography-next": "file:../../../packages/gatsby-plugin",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "vite-plugin-capsize-radix": "link:../../.."
+  }
+}

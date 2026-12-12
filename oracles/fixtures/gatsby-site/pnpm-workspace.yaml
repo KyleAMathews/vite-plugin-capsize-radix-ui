@@ -1,0 +1,17 @@
+# The fixture is its own workspace, apart from the repository's.
+packages:
+  - "."
+
+# Dependency install scripts. None needs to run for this fixture: lmdb and
+# msgpackr-extract load prebuilt binaries, sharp is unused (no images), and the
+# rest print notices or set up the develop server's file watcher.
+allowBuilds:
+  "@parcel/watcher": false
+  core-js: false
+  core-js-pure: false
+  es5-ext: false
+  gatsby: false
+  gatsby-cli: false
+  lmdb: false
+  msgpackr-extract: false
+  sharp: false

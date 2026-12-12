@@ -1,0 +1,36 @@
+{
+  "name": "gatsby-plugin-typography-next",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Gatsby plugin for the typography-next engine: theme CSS, the font-loading head snippet and font preloads at build time",
+  "license": "MIT",
+  "author": "Kyle Mathews <mathews.kyle@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KyleAMathews/vite-plugin-capsize-radix-ui.git",
+    "directory": "packages/gatsby-plugin"
+  },
+  "keywords": [
+    "gatsby",
+    "gatsby-plugin",
+    "typography"
+  ],
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "head.js",
+    "gatsby-node.js",
+    "gatsby-ssr.js",
+    "gatsby-browser.js",
+    "measure-fonts.js",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "gatsby": "^5.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "vite-plugin-capsize-radix": "*"
+  },
+  "bin": {
+    "typography-next-measure-fonts": "measure-fonts.js"
+  }
+}

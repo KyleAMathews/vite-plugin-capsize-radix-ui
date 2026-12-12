@@ -4,3 +4,9 @@ example/node_modules/
 example/dist/
 example/public/*.css
 pnpm-lock.yaml
+
+# The Gatsby fixture site: its install and build output, and its lockfile
+oracles/fixtures/gatsby-site/node_modules/
+oracles/fixtures/gatsby-site/.cache/
+oracles/fixtures/gatsby-site/public/
+oracles/fixtures/gatsby-site/pnpm-lock.yaml
