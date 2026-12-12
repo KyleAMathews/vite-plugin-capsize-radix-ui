@@ -234,9 +234,26 @@ Checked and clean on macOS (fidelity audit, 2026-12-08): screenshot colors are
 exact sRGB in all three engines at DPR 1 and 2; no build applies a minimum font
 size; default fonts match between the headless shell and Chrome.
 
-Open: native-inheritance's pages overflow their viewport, so classic scrollbars
-on Linux and Windows could change its layout. Its widths are fixed in px, but
-that hasn't been measured.
+- **Scrollbar gutters.** Playwright launches headless Chromium with
+  `--hide-scrollbars` on every OS, so the Chromium fixtures never lay a page
+  out with a classic scrollbar gutter. Real Windows and Linux users have one
+  (15–17px), which narrows the content width but not the viewport width media
+  queries use. The oracles' models read the quantity the layout uses: every
+  `@media` breakpoint is judged from the viewport width (`innerWidth`, which
+  includes a gutter), and every `@container` breakpoint from a container with
+  an explicit width, which a gutter can't change. Probe (2026-12-12, macOS
+  Chromium, Decision by Kyle Mathews: a quick probe that the models are right
+  for the driver setup): at a 610px viewport with a forced 15px gutter,
+  `clientWidth` is 595, the `@media (min-width: 600px)` rule still applies, a
+  width-auto `@container` drops below 600px and stops applying, and an
+  explicit 610px container still applies. With real scrollbars and a forced
+  gutter on every page (`clientWidth` 1085 of 1100), all six width-reading
+  oracle files pass: responsive-code 38/38, isolated-source 17/17,
+  scalar-inline-code 15/15, source-token-consumers 18/18, native-inheritance
+  203/203, integration-focus 75/75. The lanes keep `--hide-scrollbars`.
+  Recorded limit: a container query on a width-auto container near a
+  breakpoint switches at a different window width with a classic gutter; no
+  fixture covers that case.
 
 ## Comparisons
 
