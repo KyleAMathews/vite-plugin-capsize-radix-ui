@@ -10,8 +10,8 @@
   {
     "id": "composition-nested-quote-double-protection",
     "source": "src/typography/prose-styles.ts",
-    "find": "${prose} :where(ul, ol, blockquote) blockquote`",
-    "replace": "${prose} .oracle-no-nested-quote`",
+    "find": "${flow} :where(ul, ol, blockquote) blockquote`",
+    "replace": "${flow} .oracle-no-nested-quote`",
     "intent": "Lose the nested quote padding reset found by the deep recursive case.",
     "author": "Codex; approved composition-law regression"
   },
@@ -26,7 +26,7 @@
   {
     "id": "composition-plain-flow-role-lost",
     "source": "src/typography/typography.ts",
-    "find": "${scope} .type-flow > :where(p:not(.rt-Text):not(.MuiTypography-root))",
+    "find": ":where(${scope} .type-flow) > :where(p:not(.rt-Text):not(.MuiTypography-root))",
     "replace": "${scope} .oracle-no-plain-flow-role",
     "intent": "Stop normalizing and protecting semantic paragraphs in managed flow.",
     "author": "Codex; approved composition-law regression"
@@ -34,7 +34,7 @@
   {
     "id": "composition-prose-offsets-lost",
     "source": "src/typography/typography.ts",
-    "find": "${scope} .type-prose > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)",
+    "find": ":where(${scope} .type-prose) > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)",
     "replace": "${scope} .oracle-no-prose-offsets",
     "intent": "Restore profile padding on top of authored paragraph/list gaps.",
     "author": "Codex; approved composition-law regression"
@@ -42,7 +42,7 @@
   {
     "id": "composition-prose-trailing-space",
     "source": "src/typography/typography.ts",
-    "find": "${scope} .type-prose > :last-child",
+    "find": ":where(${scope} .type-prose) > :last-child",
     "replace": "${scope} .oracle-no-trailing-cleanup",
     "intent": "Add an unwanted final paragraph gap to the reference frame.",
     "author": "Codex; approved composition-law regression"

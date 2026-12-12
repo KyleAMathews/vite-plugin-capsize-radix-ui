@@ -23,18 +23,20 @@ export function paragraphTokens(theme: Typography): Record<string, string> {
 
 /** Only the implicit end gap of an immediately preceding paragraph is spent. */
 export function paragraphStyles(theme: Typography, scope: string): Stylesheet {
-  const prose = `${scope} .type-prose`
+  const prose = `${scope} .type-prose`,
+    // Plain-element rules weigh only their own selector (see prose-styles.ts).
+    flow = `:where(${prose})`
   const rules: Stylesheet = {
-    [`${prose} p`]: { "text-indent": `0px` },
-    [`${prose} p + p`]: { "text-indent": `var(--type-paragraph-indent)` },
+    [`${flow} p`]: { "text-indent": `0px` },
+    [`${flow} p + p`]: { "text-indent": `var(--type-paragraph-indent)` },
   }
   const gap =
     theme.options.paragraphSeparation.mode === `indent`
       ? `0px`
       : theme.rhythm(theme.options.blockMarginBottom)
   Object.assign(rules, {
-    [`${prose} p:has(+ p)`]: { "--type-prose-gap": gap },
-    [`${prose} > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]: {
+    [`${flow} p:has(+ p)`]: { "--type-prose-gap": gap },
+    [`${flow} > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]: {
       "margin-block-end": `calc(${gap} + var(--type-after-offset, 0px))`,
     },
     [`${prose} > p.rt-Text:has(+ p)`]: {
@@ -46,9 +48,9 @@ export function paragraphStyles(theme: Typography, scope: string): Stylesheet {
     [`${prose} li > p:is(.rt-Text,.MuiTypography-root):has(+ p)`]: {
       "margin-block-end": `var(--type-margin-end, var(--margin-bottom, ${theme.options.paragraphSeparation.mode === `indent` ? `0px` : theme.rhythm(theme.options.blockMarginBottom / 2)}))`,
     },
-    [`${prose} :where(blockquote, dd) > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]:
+    [`${flow} :where(blockquote, dd) > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]:
       { "margin-block-end": gap },
-    [`${prose} li > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]:
+    [`${flow} li > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]:
       {
         "margin-block-end":
           theme.options.paragraphSeparation.mode === `indent`

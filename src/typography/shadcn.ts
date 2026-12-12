@@ -143,7 +143,7 @@ ${utilityRules(`${prefix}\\:`)}
   const title = {
     ...typography.fontStyle(true, base * nativeText.lg),
     "font-family": unnestedRules(typography.toJSON({ scope: `:scope` }))[
-      `:scope .type-flow > :where(h1:not(.rt-Heading):not(.MuiTypography-root))`
+      `:where(:scope .type-flow) > :where(h1:not(.rt-Heading):not(.MuiTypography-root))`
     ][`font-family`],
     "font-weight": String(typography.options.headerWeight),
     color: typography.options.headerColor,

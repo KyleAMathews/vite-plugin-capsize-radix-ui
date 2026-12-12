@@ -223,8 +223,11 @@ oracleProperty({
     }))
       if (o.json[prose]?.[key] !== value)
         return fail(`prose root ${key} differs`)
+    // Element rules weigh only their own selector: the flow prefix is in
+    // :where() (2026-12-12), so their keys carry it that way.
+    const flow = `:where(${prose})`
     const paragraph =
-      o.json[`${prose} p:where(:not(.rt-Text):not(.MuiTypography-root))`]
+      o.json[`${flow} p:where(:not(.rt-Text):not(.MuiTypography-root))`]
     if (!paragraph) return fail(`missing semantic paragraph receiving packet`)
     if (
       Math.abs(
@@ -244,10 +247,10 @@ oracleProperty({
         `font-family`,
         `font-weight`,
       ])
-        if (o.json[`${prose} ${suffix}`]?.[key] !== paragraph?.[key])
+        if (o.json[`${flow} ${suffix}`]?.[key] !== paragraph?.[key])
           return fail(`${suffix} loses paragraph geometry ${key}`)
     for (const [suffix, declarations] of Object.entries(expected)) {
-      const selector = `${h.scope} .type-prose ${suffix}`,
+      const selector = `:where(${h.scope} .type-prose) ${suffix}`,
         style = o.json[selector]
       if (!style) return fail(`missing ${selector}`)
       for (const [key, value] of Object.entries(declarations)) {
@@ -282,8 +285,8 @@ oracleProperty({
               ...o,
               json: {
                 ...o.json,
-                [`#article .type-prose li:last-child`]: {},
-                [`.typography .type-prose li:last-child`]: {},
+                [`:where(#article .type-prose) li:last-child`]: {},
+                [`:where(.typography .type-prose) li:last-child`]: {},
               },
             },
           }

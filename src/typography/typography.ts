@@ -1320,12 +1320,12 @@ export class Typography {
     const rules: StyleRules = {
       [scope]: root,
       [`${scope} .type-flow`]: { display: `flex`, "flex-direction": `column` },
-      [`${scope} .type-flow > :where(p, h1, h2, h3, h4, h5, h6)`]: {
+      [`:where(${scope} .type-flow) > :where(p, h1, h2, h3, h4, h5, h6)`]: {
         "margin-block-start": `var(--type-before-offset, 0px)`,
         "margin-block-end": `var(--type-after-offset, 0px)`,
         "flex-shrink": `0`,
       },
-      [`${scope} .type-flow > :where(p:not(.rt-Text):not(.MuiTypography-root))`]:
+      [`:where(${scope} .type-flow) > :where(p:not(.rt-Text):not(.MuiTypography-root))`]:
         block(body),
       ...createProseStyles({
         scope,
@@ -1340,7 +1340,7 @@ export class Typography {
     }
     for (const [i, index] of [6, 5, 4, 3, 2, 1].entries())
       rules[
-        `${scope} .type-prose h${i + 1}:where(:not(.rt-Heading):not(.MuiTypography-root))`
+        `:where(${scope} .type-prose) h${i + 1}:where(:not(.rt-Heading):not(.MuiTypography-root))`
       ] = {
         ...block(tokens[index], true),
         color: o.headerColor,
@@ -1348,7 +1348,7 @@ export class Typography {
       }
     for (const [i, index] of [6, 5, 4, 3, 2, 1].entries())
       rules[
-        `${scope} .type-flow > :where(h${i + 1}:not(.rt-Heading):not(.MuiTypography-root))`
+        `:where(${scope} .type-flow) > :where(h${i + 1}:not(.rt-Heading):not(.MuiTypography-root))`
       ] = {
         ...block(tokens[index], true),
         color: o.headerColor,
@@ -1356,7 +1356,7 @@ export class Typography {
     // A noncollapsing parent makes both profile corrections additive. The
     // heading reset above remains the authored margin outside managed flow.
     rules[
-      `${scope} .type-prose > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)`
+      `:where(${scope} .type-prose) > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)`
     ] = {
       "margin-block-start": `var(--type-before-offset, 0px)`,
       "margin-block-end": `calc(${this.rhythm(o.blockMarginBottom)} + var(--type-after-offset, 0px))`,
@@ -1364,11 +1364,11 @@ export class Typography {
     }
     // Match the heading selector specificity while keeping this rule last.
     for (let i = 1; i <= 6; i++)
-      rules[`${scope} .type-prose > h${i}`] = {
+      rules[`:where(${scope} .type-prose) > h${i}`] = {
         "margin-block-start": `var(--type-before-offset, 0px)`,
         "margin-block-end": `calc(${this.rhythm(o.blockMarginBottom)} + var(--type-after-offset, 0px))`,
       }
-    rules[`${scope} .type-prose > :last-child`] = {
+    rules[`:where(${scope} .type-prose) > :last-child`] = {
       "margin-block-end": `var(--type-after-offset, 0px)`,
     }
     if (adapter === `radix` || adapter === `base-ui`)

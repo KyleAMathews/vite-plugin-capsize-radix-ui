@@ -126,8 +126,8 @@ const receivingHistories = {
 }
 function changed(h: History, o: RawSuccess) {
   const m = model(h),
-    before = `${m.scope} .type-prose h6:where(:not(.rt-Heading):not(.MuiTypography-root))`,
-    after = `${m.scope} .type-prose h6:where(:not(.MuiTypography-root):not(.rt-Heading))`
+    before = `:where(${m.scope} .type-prose) h6:where(:not(.rt-Heading):not(.MuiTypography-root))`,
+    after = `:where(${m.scope} .type-prose) h6:where(:not(.MuiTypography-root):not(.rt-Heading))`
   let json = o.json,
     css = o.css,
     alias = o.alias
@@ -140,8 +140,8 @@ function changed(h: History, o: RawSuccess) {
         value,
       ])
     )
-    const a = `.type-prose h6:where(:not(.rt-Heading):not(.MuiTypography-root))`,
-      b = `.type-prose h6:where(:not(.MuiTypography-root):not(.rt-Heading))`
+    const a = `.type-prose) h6:where(:not(.rt-Heading):not(.MuiTypography-root))`,
+      b = `.type-prose) h6:where(:not(.MuiTypography-root):not(.rt-Heading))`
     if (!css.includes(a) || !alias.includes(a))
       throw Error(`Positive rewrite string premise missing`)
     css = css.replaceAll(a, b)
