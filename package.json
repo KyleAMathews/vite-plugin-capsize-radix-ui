@@ -203,6 +203,7 @@
     "demo:test:prose": "node demo/test-prose.cjs",
     "demo:test:contrast": "node demo/test-contrast.cjs",
     "demo:test:integrations": "node demo/test-integrations.mjs",
+    "demo:share": "node demo/share/build.mjs",
     "demo:test:reference-spacing": "node demo/test-reference-spacing.cjs",
     "lint:css": "pnpm run build && node scripts/check-css-compat.mjs",
     "build:devtools": "node scripts/build-devtools.mjs"
