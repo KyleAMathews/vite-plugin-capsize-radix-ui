@@ -5,12 +5,12 @@
 //     (--select: file -> null, a test-name regex, or {properties, tests}; see below)
 //   node scripts/run-oracles.mjs --hosts a.ssh,b.ssh --per-host 3 --remote-dir ~/work/repo
 //     [--env CHROME_PATH=/usr/bin/google-chrome,...] [--no-record]
-//   node scripts/run-oracles.mjs --pool 6 [--per-host 3] [--pool-cores 5] [--pool-mem 16]
-//     [--ref <sha>] [--env ...] [--no-record]
+//   node scripts/run-oracles.mjs --pool 6 --runner <script> [--per-host 3]
+//     [--pool-cores 5] [--pool-mem 16] [--ref <sha>] [--env ...] [--no-record]
 //
-// --pool N runs the shards on the arca-offload warm pool: N jobs (`arca.sh run
-// --repo`), one per slice of --per-host shards, so each job pays for its clone,
-// install and build once. A slice job builds the package and fixtures, prepares
+// --pool N runs the shards on a pool of remote Linux hosts through a runner
+// script (--runner, or ORACLE_RUNNER): N jobs, one per slice of --per-host
+// shards, so each job pays for its clone, install and build once. A slice job builds the package and fixtures, prepares
 // the host (the repo's Playwright browsers, Firefox 159, fonts-lato), runs its
 // shards side by side, and lists its files on the host; the runner waits for
 // each job in bounded steps and copies its reports back. Without --ref the jobs
@@ -181,18 +181,32 @@ const remoteDir = option(`--remote-dir`, `~/work/typography-next`)
 const env = option(`--env`, ``).split(`,`).filter(Boolean)
 const shellQuote = (s) => `'${s.replace(/'/g, `'\\''`)}'`
 const envPairs = env.map((e) => e.split(/=(.*)/s).slice(0, 2))
-// --pool: slices of --per-host shards, one warm-pool job each.
+// --pool: slices of --per-host shards, one pool job each.
 const pool = Number(option(`--pool`, 0))
 const poolCores = Number(option(`--pool-cores`, 5))
 // Measured 2026-12-12: a two-shard slice peaked at 3.5 cores and 4.7 GiB; a
 // protected-input worker with its browsers peaks near 3.4 GiB. Five cores keep
-// one slice per standard Arclet, which its slowest units need.
+// one slice per 8-vCPU host, which its slowest units need.
 const poolMem = Number(option(`--pool-mem`, 16))
 const poolRef = option(`--ref`, ``)
-const arcaScript = option(
-  `--arca`,
-  path.join(os.homedir(), `.claude/skills/arca-offload/scripts/arca.sh`)
-)
+// The pool's runner script. It must implement:
+//   run --cores N --mem GiB --repo <dir> [--ref <sha>] <name> <script>
+//     start <script> in a fresh clone of <dir> (at <ref>) on a host with room,
+//     under ~/work/jobs/<name>/checkout, logging to ~/work/logs/<name>.log,
+//     and print `started <name> on <host>`;
+//   wait <name> <seconds>   exit with the job's status, or 124 on timeout;
+//   status <name>, stop <name>;
+//   -J <name> get <path> <local-dir>   copy <path> (under ~/work) back.
+const runnerScript = option(`--runner`, process.env.ORACLE_RUNNER ?? ``)
+const runnerContract = `--pool needs a runner script (--runner <script> or ORACLE_RUNNER) that implements: run --cores N --mem GiB --repo <dir> [--ref <sha>] <name> <script> (prints "started <name> on <host>"); wait <name> <seconds> (124 on timeout); status <name>; stop <name>; -J <name> get <path> <local-dir>.`
+if (pool && !runnerScript) {
+  console.error(runnerContract)
+  process.exit(2)
+}
+if (pool && !fs.existsSync(runnerScript)) {
+  console.error(`--pool: runner script not found: ${runnerScript}`)
+  process.exit(2)
+}
 const remote = pool > 0 || hosts.length > 0
 const shards = pool
   ? pool * perHost
@@ -466,7 +480,7 @@ const reportDir = (i) =>
     : path.join(host0(i) ? `/tmp` : tmp, `oracle-shard-${process.pid}-${i}`)
 const predictedOf = (keys) =>
   keys.reduce((sum, k) => sum + (estimate[k] ?? 60), 0)
-// One warm-pool job per slice of --per-host shards.
+// One pool job per slice of --per-host shards.
 async function runSlice(s, indexes) {
   const name = `oracles-${process.pid}-${s}`
   const lines = [
@@ -516,9 +530,9 @@ async function runSlice(s, indexes) {
   )
   const script = path.join(out, `slice-${s}.sh`)
   fs.writeFileSync(script, `${lines.join(`\n`)}\n`, { mode: 0o755 })
-  const arca = (argv, capture) =>
+  const runner = (argv, capture) =>
     new Promise((resolve) => {
-      const child = spawn(`bash`, [arcaScript, ...argv], {
+      const child = spawn(`bash`, [runnerScript, ...argv], {
         stdio: [`ignore`, capture ? `pipe` : `ignore`, `pipe`],
       })
       let text = ``
@@ -526,7 +540,7 @@ async function runSlice(s, indexes) {
       child.stderr.on(`data`, (d) => (text += d))
       child.on(`exit`, (code) => resolve({ code, text }))
     })
-  const start = await arca(
+  const start = await runner(
     [
       `run`,
       `--cores`,
@@ -558,10 +572,10 @@ async function runSlice(s, indexes) {
       console.log(
         `  slice ${s} stopped: past its ${Math.round(budget)}s budget`
       )
-      await arca([`stop`, name])
+      await runner([`stop`, name])
       break
     }
-    const waited = await arca(
+    const waited = await runner(
       [`wait`, name, String(Math.ceil(Math.min(600, left)))],
       true
     )
@@ -569,11 +583,11 @@ async function runSlice(s, indexes) {
   }
   const dir = path.join(out, `slice-${s}`)
   fs.mkdirSync(dir, { recursive: true })
-  await arca(
+  await runner(
     [`-J`, name, `get`, `jobs/${name}/checkout/oracle-pool-out`, dir],
     true
   )
-  await arca([`-J`, name, `get`, `logs/${name}.log`, dir], true)
+  await runner([`-J`, name, `get`, `logs/${name}.log`, dir], true)
   console.log(
     `  slice ${s} (${name}) done after ${Math.round((Date.now() - started) / 1000)}s`
   )

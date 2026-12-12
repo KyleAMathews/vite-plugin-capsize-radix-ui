@@ -149,7 +149,7 @@ export const models: Record<string, Model> = {
   "win32/chromium": blink(lineMetrics),
   // Windows Firefox rounds ascent and descent instead of ceiling them.
   "win32/firefox": (f, size, line) => geckoDirectWrite(f, size, line),
-  // Linux Chromium matches macOS (measured 2026-12-07, stock Chrome on an Arclet).
+  // Linux Chromium matches macOS (measured 2026-12-07, stock Chrome on a remote Linux host).
   "linux/chromium": blink(lineMetrics),
   "linux/firefox": (f, size, line) => geckoFreeType(f, size, line),
 }

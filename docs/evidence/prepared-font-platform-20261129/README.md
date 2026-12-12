@@ -24,7 +24,7 @@ identity, capabilities, individual observations, errors and its summary.
 Linux ran in the existing offline Docker image
 `sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f`
 with networking disabled, read-only staged inputs and disposable containers.
-The work did not install browsers or start an Arca VM.
+The work did not install browsers or start a remote VM.
 
 ## Probe correction and limits
 

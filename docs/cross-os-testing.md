@@ -2,7 +2,7 @@
 
 Current receiving: the full oracle suite runs on macOS locally (Chromium,
 Firefox 159, Playwright WebKit), on Linux in Chrome and Firefox 159 lanes
-([Linux lanes on the warm pool](#linux-lanes-on-the-warm-pool)), and on Windows
+([Linux lanes on a host pool](#linux-lanes-on-a-host-pool)), and on Windows
 in Chrome, Edge and Firefox 159 through GitHub Actions
 ([Windows oracle runs](#windows-oracle-runs-github-actions)). Real Safari has
 been checked by hand for specific findings only. The dated sections below keep
@@ -116,7 +116,7 @@ and query boundary, responsive code) pass `chromium`; code and font-source
 receiving use `CODE_BROWSER` and `FONT_SOURCE_BROWSER`. Before this, a
 Firefox lane judged their Chrome measurements under the macOS premise.
 
-Linux lanes on Arclets: the repository's Playwright 1.62.1 installs Firefox 153,
+Linux lanes on remote hosts: the repository's Playwright 1.62.1 installs Firefox 153,
 which lacks `text-box`. The lanes use a current Firefox, Firefox 159, which
 Playwright 1.65.2 ships as build 1572 (decision by Kyle Mathews, 2026-12-07:
 test against current Firefox; 158 changed font-size storage to 1/60px). Install
@@ -238,14 +238,14 @@ never see. Decisions by Kyle Mathews (GitHub KyleAMathews), 2026-12-07/08:
   from the installed font, while Chromium and Firefox synthesize from the loaded
   face. Visitors needn't download extra fonts, and designers expect their
   installed fonts to be used. Linux test machines install one too, as real
-  Linux users do: the Arclet bootstrap and the Ubuntu CI job install the
+  Linux users do: the remote-host setup and the Ubuntu CI job install the
   `fonts-lato` package (Lato Italic and Bold Italic; Lato is a manifest family
   without italics), so the installed-family oracle enters its installed state
   on Linux as PT Sans makes it do on macOS. Without it, a Linux run reports
   `{"installed":0}` and fails its reach check; the oracle's reach stays the
   same on every platform.
 - **WebKit on Linux.** Safari has no Linux build, and Playwright's Linux WebKit
-  needs GTK 4, which some Ubuntu 20.04 Arclets lack. Oracles that check all
+  needs GTK 4, which some Ubuntu 20.04 test hosts lack. Oracles that check all
   three engines run WebKit on macOS only.
 - **Linux paint tolerance.** Linux hinting snaps each font's x-height and each
   line's baseline to whole device pixels independently. The 2px painted-height
@@ -438,21 +438,26 @@ succeeded. This resolves acquisition for these two binaries, without modifying
 the installed browser or establishing Windows/Linux/Safari coverage. Query-based
 target selection still controls; this does not invent a new version floor.
 
-## Linux lanes on the warm pool
+## Linux lanes on a host pool
 
-`scripts/run-oracles.mjs --pool N` runs a full lane on the arca-offload warm
-pool (Linux Arclets) instead of hosts prepared by hand:
+`scripts/run-oracles.mjs --pool N --runner <script>` runs a full lane on a
+pool of remote Linux hosts instead of hosts prepared by hand. The runner script
+(`--runner`, or `ORACLE_RUNNER`) starts and collects jobs; it implements
+`run --cores N --mem GiB --repo <dir> [--ref <sha>] <name> <script>` (printing
+`started <name> on <host>`), `wait <name> <seconds>` (124 on timeout),
+`status <name>`, `stop <name>` and `-J <name> get <path> <local-dir>`. Without
+one, `--pool` exits and names these commands.
 
 ```sh
-node scripts/run-oracles.mjs --pool 6 --per-host 3 --no-record \
+node scripts/run-oracles.mjs --pool 6 --runner "$ORACLE_RUNNER" --per-host 3 --no-record \
   --env CHROME_PATH=/usr/bin/google-chrome            # the Chrome lane
-node scripts/run-oracles.mjs --pool 6 --per-host 3 --no-record \
+node scripts/run-oracles.mjs --pool 6 --runner "$ORACLE_RUNNER" --per-host 3 --no-record \
   --env ORACLE_BROWSER=firefox,FONT_SOURCE_BROWSER=firefox,CODE_BROWSER=firefox,COMPOSITION_BROWSER=firefox,FIREFOX_PATH=$HOME/.cache/ms-playwright/firefox-1572/firefox/firefox,CHROME_PATH=/usr/bin/google-chrome \
   $(cat lane-files.txt)                               # the Firefox lane
 ```
 
 - **Planning is unchanged:** CP-SAT cuts the suite into N × `--per-host`
-  shards. Each slice of `--per-host` shards is one `arca.sh run --repo` job,
+  shards. Each slice of `--per-host` shards is one runner `run --repo` job,
   so each job pays for its own clone, install and build once.
 - **What a slice job does:** builds the package and fixtures (tsup, devtools,
   `prototype/prepare.cjs`, `demo/build.cjs`); installs the repo's Playwright
@@ -464,18 +469,19 @@ node scripts/run-oracles.mjs --pool 6 --per-host 3 --no-record \
   worker each, so three shards are about three workers plus their browsers.
   Measured 2026-12-12: a two-shard slice peaked at 3.5 cores and 4.7 GiB, and a
   protected-input worker with its browsers near 3.4 GiB. Five cores keep one
-  slice per standard Arclet, which protected-input's slowest units need (its
+  slice per 8-vCPU host, which protected-input's slowest units need (its
   generated units ran into their 600 s test timeout on a shared host).
 - **Measured:** a four-file lane (standards-mode, installed-family,
   legacy-plugin, typography) in two slices took 122–143 s, setup included
-  (about 45 s on a warm pool Arclet), and ran exactly the 465 tests a direct
+  (about 45 s on a prepared pool host), and ran exactly the 465 tests a direct
   single-process run of the same files ran, with the same results, in Chrome
   and in Firefox 159.
 - **Code:** without `--ref`, the jobs run the working tree as it is when the
   runner starts; `--ref <sha>` runs that commit.
 - **Waiting:** the runner waits for each job in steps of at most ten minutes
-  (`arca.sh wait`), stops a slice past three times its predicted time plus 40
-  minutes of setup, and copies its reports back with `arca.sh -J <job> get`.
+  (the runner's `wait`), stops a slice past three times its predicted time
+  plus 40 minutes of setup, and copies its reports back with the runner's
+  `-J <job> get`.
   The summary lines are the same as the other modes'.
 - **The install:** the pool's staged install is a frozen pnpm 11 install, which
   refuses unlisted dependency build scripts. `pnpm-workspace.yaml`'s

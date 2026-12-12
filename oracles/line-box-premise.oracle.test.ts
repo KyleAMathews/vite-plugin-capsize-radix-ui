@@ -10,7 +10,7 @@
  *
  * Measured 2026-12-07 for all 39 demo families at 12-24px: macOS (Chrome 151,
  * Firefox 157, Playwright WebKit), Windows (the ARM64 VM: Chrome, Firefox) and
- * Linux (an Arclet: stock Chrome, Firefox). A, D and G are the ascent, descent
+ * Linux (a remote host: stock Chrome, Firefox). A, D and G are the ascent, descent
  * and line gap scaled to the size; L is the line height.
  * - Which metrics: Chromium on Windows and Linux, and Firefox on macOS and
  *   Linux, read the OS/2 typo metrics when USE_TYPO_METRICS is set, else hhea.
