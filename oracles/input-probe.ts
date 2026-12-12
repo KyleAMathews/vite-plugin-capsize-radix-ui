@@ -19,22 +19,29 @@ export function holdHeight(
   input: HTMLElement,
   height: number
 ) {
-  // Whether the input's own height is a fixed length: set it to auto for a
-  // moment and see whether the box changes. (Chromium's computedStyleMap
-  // reports a used length for height: auto, so it cannot tell.) An input
-  // whose fixed height equals its auto height has no taller fixed height to
-  // swap on, so both read as auto.
-  const before = input.style.getPropertyValue(`height`),
-    priority = input.style.getPropertyPriority(`height`)
-  input.style.setProperty(`height`, `auto`, `important`)
-  const auto = input.getBoundingClientRect().height
-  if (before) input.style.setProperty(`height`, before, priority)
-  else input.style.removeProperty(`height`)
-  const fixed = Math.abs(auto - height) > 0.01
+  // Whether the input's own height is a fixed length, read without touching
+  // the input (a style write would reach mutation observers, the library's
+  // own among them). The library's editors hold theirs by min/max-height
+  // (MUI) or by stretching in a row flex container (Radix); any other input
+  // is taken to have a fixed height. (Chromium's computedStyleMap reports a
+  // used length for height: auto, so it cannot tell.) A fixed height equal to
+  // the auto one has no taller height to swap on, so it reads either way.
+  const style = getComputedStyle(input)
+  const held =
+    style.minHeight === style.maxHeight && parseFloat(style.minHeight) > 0
+  const parent = input.parentElement
+  const outer = parent ? getComputedStyle(parent) : null
+  const stretched =
+    !!outer &&
+    /flex/.test(outer.display) &&
+    outer.flexDirection.startsWith(`row`) &&
+    (style.alignSelf === `stretch` ||
+      ((style.alignSelf === `auto` || style.alignSelf === `normal`) &&
+        (outer.alignItems === `stretch` || outer.alignItems === `normal`)))
+  const fixed = !held && !stretched
   if (fixed) {
     // Chromium and WebKit compare the height property as specified, so the
     // probe takes the input's own box model, width and height.
-    const style = getComputedStyle(input)
     probe.style.boxSizing = style.boxSizing
     probe.style.width = style.width
     probe.style.height = style.height
