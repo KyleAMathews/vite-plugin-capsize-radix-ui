@@ -3,6 +3,7 @@
 // size. Measurements are taken in the page; the Node driver only supplies the
 // font faces and anchors.
 import React from "react"
+import { holdHeight } from "./input-probe"
 import { createRoot } from "react-dom/client"
 import { flushSync } from "react-dom"
 import * as R from "@radix-ui/themes"
@@ -84,44 +85,6 @@ function metrics(input: HTMLInputElement) {
   const fontSize = parseFloat(s.fontSize)
   const scale = parseFloat(s.getPropertyValue(`--type-font-scale`)) || 1
   return { s, r, content, insetTop, fontSize, fontScale: scale }
-}
-
-/**
- * Hold a measurement probe at an input's border-box height the way the input
- * holds its own. Chromium replaces an input's line-height with normal when
- * its height property is a fixed length taller than the line-height
- * (TextControlInnerEditorElement), so a probe given a fixed height where the
- * input's height is auto measures a different baseline: half a CSS pixel off
- * for the library's line-box editors. A fixed height is copied only when the
- * input's own computed height is a fixed length (Typed OM; engines without it
- * don't make that substitution).
- */
-function holdHeight(probe: HTMLElement, input: HTMLElement, height: number) {
-  let fixed = false
-  try {
-    const value = (
-      input as HTMLElement & {
-        computedStyleMap?: () => { get(property: string): unknown }
-      }
-    )
-      .computedStyleMap?.()
-      .get(`height`)
-    fixed = typeof CSSUnitValue !== `undefined` && value instanceof CSSUnitValue
-  } catch {
-    fixed = false
-  }
-  if (fixed) {
-    // Chromium compares the height property as specified, so the probe
-    // takes the input's own box model, width and height.
-    const style = getComputedStyle(input)
-    probe.style.boxSizing = style.boxSizing
-    probe.style.width = style.width
-    probe.style.height = style.height
-  } else {
-    probe.style.height = `auto`
-    probe.style.minHeight = `${height}px`
-    probe.style.maxHeight = `${height}px`
-  }
 }
 
 /**
