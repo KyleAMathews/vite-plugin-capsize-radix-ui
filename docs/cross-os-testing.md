@@ -1,9 +1,13 @@
 # Cross-OS typography testing
 
-The current receiving matrix includes macOS and one real local Linux arm64
-container. Only selected geometry laws have been exercised; Windows and native
-Safari/Edge receiving remain open. Font rasterization, system fallback selection,
-native editors and font loading can differ across operating systems.
+Current receiving: the full oracle suite runs on macOS locally (Chromium,
+Firefox 159, Playwright WebKit), on Linux in Chrome and Firefox 159 lanes
+([Linux lanes on the warm pool](#linux-lanes-on-the-warm-pool)), and on Windows
+in Chrome, Edge and Firefox 159 through GitHub Actions
+([Windows oracle runs](#windows-oracle-runs-github-actions)). Real Safari has
+been checked by hand for specific findings only. The dated sections below keep
+their original records. Font rasterization, system fallback selection, native
+editors and font loading can differ across operating systems.
 
 ## November24 acquisition update
 
@@ -18,9 +22,10 @@ executable instead. Unsupported/conflicting selections fail without substitution
 
 Install missing pinned builds with `pnpm exec playwright install`. Do not infer
 browser version from the npm package: actual path/version/hash are receiving
-observations. On this Mac the pinned Firefox is153; an explicit older cache path
-selects157. Firefox153 lacks the current `text-box` primitive and the CLI reports
-unverified capability. Firefox157 supports it. This does not satisfy our much
+observations. On this Mac the pinned Firefox was153; an explicit older cache path
+selected157. Firefox153 lacks the current `text-box` primitive and the CLI reports
+unverified capability. Firefox157 supports it. (Since December 7 the receiving
+oracles launch Firefox 159; see [Fixture fidelity](#fixture-fidelity-december-78).) This does not satisfy our much
 older declared support floors; critical-CSS repair remains open.
 
 Firefox caret receiving uses compositor frames because Gecko's protocol
@@ -102,7 +107,8 @@ advance and width checks use the size floored to 1/64 px and allow 1/64 px per
 glyph (`oracles/platform-text.ts`, premise `linux-freetype-size-floor`).
 Clipping, overflow and vertical checks keep the macOS bounds, and computed
 font-size still pins the authored size. Open: one Chrome version per OS (156 vs
-158); Linux Firefox is unmeasured and keeps the exact-size premise.
+158). Linux Firefox keeps the exact-size premise: its sizes and advances follow
+the app-unit model below.
 
 The premise follows the engine that renders the measured page
 (`enginePremise`). Oracles that always launch Chromium (native-control size
@@ -149,7 +155,10 @@ Ubuntu x86 against macOS Chrome 158):
   magnification: x ink differs from the outline by up to 6.2% over 39 faces at
   8–40px. The CSS `cap` unit matches macOS exactly. On Linux, absolute x-height
   checks use `1cap` times the outline's x/cap ratio; canvas ink is recorded but
-  not judged (`canvasInkIsOutline`).
+  not judged (`canvasInkIsOutline`). Linux Firefox hints canvas ink the same
+  way, and hints a size-adjusted face at its nominal size. Decision by Kyle
+  Mathews, 2026-12-09: the Linux canvas premise covers every engine; canvas
+  ink is recorded but not judged on Linux. Advances stay judged everywhere.
 - Hinting snaps each font's painted x-height to whole pixels independently, so
   two fonts that should match may differ by 2px (`paintedHeightTolerance`).
 - Screenshots use subpixel (LCD) antialiasing, which colors stroke edges.
@@ -296,7 +305,8 @@ runner does not make that comparator sound.
 6. Widen font/repertoire/components and schedule larger sweeps after the focused
    matrix is stable. Review oracle changes independently after each slice.
 
-This document is a test design. No cross-OS certification or CI run is claimed.
+This section is a test design. The Linux lanes and Windows runs below are
+receiving evidence, not cross-OS certification.
 
 ## Local portable command
 
@@ -335,7 +345,8 @@ Actual Linux receiving now exists in a local Ubuntu24.04/arm64 container using
 an immutable Playwright-image digest, explicit Chromium156 and read-only exact
 fonts. It is not a bare-metal/desktop Linux or controlled same-browser-build OS
 comparison. Windows path/process execution, actual Edge/Windows and Safari/macOS,
-asset/license transport and CI remain open.
+asset/license transport and CI were open then; the Windows runs below have
+since covered Windows, Edge and CI.
 
 Reviewed local receiving: macOS Chrome157 passes165selected spacing checks and rejects1/1retained fault, with0nondeterministic routes. See [archived evidence](evidence/cross-os-20261123/README.md). Firefox/WebKit probes establish capabilities only.
 
@@ -388,7 +399,6 @@ passes at reviewed checkpoints; retain all failed/partial runs and state that
 this is combined evidence rather than manufacturing one full-suite green report.
 See [the November 25 record](evidence/linux-fixture-probes-20261125/README.md).
 
-
 ## Stock Firefox through BiDi
 
 The shared receiving launcher accepts `ORACLE_BROWSER_CHANNEL=moz-firefox`
@@ -417,7 +427,6 @@ does not establish typography or native-caret compatibility.
 The existing portable identity-recording CLI still requires an explicit
 executable and accepts no channel option; this helper change does not widen
 that CLI's argument contract.
-
 
 ## Older Chrome acquired — November 29, 2026
 
@@ -494,12 +503,12 @@ browser-shard runs it. The planner is `scripts/windows-matrix.mjs`; each job run
 Put a tag in the head commit message of a push to `css-lowering-optimizer`.
 Plain `[windows-oracles]` is the full run. Options narrow it:
 
-| option | meaning | default |
-| --- | --- | --- |
-| `browser=` | comma list of `chrome`, `msedge`, `firefox` | all three |
-| `files=` | comma substrings of oracle paths, or `all` | `font-loading,geometry.oracle,integration.oracle,css-lowering.oracle` |
-| `tests=` | JavaScript regex over full test names (see below) | none: whole files |
-| `shards=` | jobs per browser | 6 |
+| option     | meaning                                           | default                                                               |
+| ---------- | ------------------------------------------------- | --------------------------------------------------------------------- |
+| `browser=` | comma list of `chrome`, `msedge`, `firefox`       | all three                                                             |
+| `files=`   | comma substrings of oracle paths, or `all`        | `font-loading,geometry.oracle,integration.oracle,css-lowering.oracle` |
+| `tests=`   | JavaScript regex over full test names (see below) | none: whole files                                                     |
+| `shards=`  | jobs per browser                                  | 6                                                                     |
 
 Examples:
 
@@ -544,8 +553,8 @@ property subset, through run-oracles with two shards.
 With the current summary, every browser gets jobs of about 1,950, 1,955, 2,110,
 3,200, 3,260 and 3,230 s of work. The slowest is about 3,260 s, which at two
 shards is roughly 27 minutes of tests, plus about 1.5 minutes of listing and the
-checkout, install and build. These numbers are estimates until a Windows run
-measures them.
+checkout, install and build. Measured on 2026-12-10 (run 48571153465): the 18
+browser jobs took 9 to 44 minutes and the two DPR jobs 43 and 54 minutes.
 
 ### Fractional device pixel ratios
 
@@ -582,5 +591,5 @@ install nothing. Firefox jobs install Playwright's Firefox 159 (build 1572,
 `actions/cache`. Firefox jobs also take `CHROME_PATH` from the runner's Chrome.
 WebKit is not installed on Windows.
 
-This is a planning change, not yet a measured one: the job layout, the artifact
-names and the Firefox-only install are verified only by a real run.
+Real runs (for example 48571153465 on 2026-12-10) exercise the job layout,
+the duration artifacts and the Firefox-only install.
