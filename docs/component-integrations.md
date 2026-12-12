@@ -349,6 +349,61 @@ sidebar retains its own styles. Semantic palette names are registered at build
 time; runtime palette values remain local to the preview. Wider demo components
 have behavior/palette smoke coverage rather than all-variant geometry coverage.
 
+## Unstyled libraries (React Aria, Headless UI, Ark UI)
+
+Unstyled component libraries need no adapter of their own. Use the Base UI
+packet (`createBaseUIThemeOptions`) for plain CSS, or the shadcn adapter for
+Tailwind, and spread its props on the library's own elements, as with Base UI.
+Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: prove the unstyled
+libraries through the existing adapters.
+
+With the Base UI packet:
+
+- `rootProps` on your wrapper; `portalProps` on the popup element the library
+  portals: React Aria's `Dialog` (inside `Modal`), Headless UI's `DialogPanel`,
+  Ark's `Dialog.Content`.
+- `controlProps` on every element that renders a native `<button>`, because a
+  button does not inherit the page font: `Button`, select triggers (React
+  Aria's `Select` button, Headless UI's `ListboxButton`, Ark's
+  `Select.Trigger`), button tabs (Headless UI `Tab`, Ark `Tabs.Trigger`) and
+  button menu items. Wrap button text in `labelProps` where it must be centered.
+  Elements that are not buttons (React Aria `Tab`, `MenuItem`, checkbox labels)
+  inherit the body role with no props.
+- `frameProps` on the field that wraps the input (React Aria `TextField`,
+  Headless UI `Field`, Ark `Field.Root`) and `inputProps` on the input.
+- Headings take the heading role inside `.type-prose` or as children of
+  `.type-flow`, as everywhere else. Put a dialog's title and body in one: a bare
+  `<h2>` from a dialog title keeps the browser's own heading styles.
+
+With the shadcn adapter, build your Tailwind components on the library with
+shadcn's classes and its `data-slot` hooks: `data-slot="button"` on buttons,
+`data-slot="input"` on inputs, `data-slot="dialog-title"` on dialog titles.
+The adapter styles those hooks; the rest is ordinary Tailwind.
+
+Library notes, measured with the oracles below:
+
+- **Headless UI**'s `Dialog` always portals to its own root under `<body>`; it
+  cannot portal into a chosen container, so the "portal inside another scope"
+  case does not apply to it. Its `Dialog` is always modal; a non-modal popup is
+  a `PopoverPanel` with `portal`.
+- **React Aria**'s `Popover` positions itself and does not forward `id`; style
+  the element inside it. With a React Aria `Dialog` mounted inside a non-modal
+  `Popover`, the page's other inputs could not take focus in the receiving
+  fixture, so the Tailwind oracle's non-modal popup is a plain element inside
+  the `Popover`.
+- Some libraries (Headless UI's `Dialog`, React Aria's `Popover`) mount their
+  portal a frame or more after the first render. The fixtures wait, a bounded
+  number of frames, for the popup before measuring.
+
+Verification: `oracles/headless-integration.oracle.test.ts` receives the Base UI
+packet through each library (Button, TextField or Input, Dialog, plus a select
+trigger, a tab, a checkbox label and a menu item, each owing its role) under the
+same four laws as Base UI: role fidelity, reference composition, control
+placement and scope readiness. `oracles/utility-integration.oracle.test.ts`
+receives the shadcn adapter through each library's Button, Input and popup under
+its four laws. Versions: React Aria Components 1.23.0, Headless UI 2.2.10, Ark UI
+5.40.1.
+
 ## Font runtime in the document head
 
 The local fallback faces keep text in place while web fonts download. Firefox
