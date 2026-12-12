@@ -87,6 +87,38 @@ function metrics(input: HTMLInputElement) {
 }
 
 /**
+ * Hold a measurement probe at an input's border-box height the way the input
+ * holds its own. Chromium replaces an input's line-height with normal when
+ * its height property is a fixed length taller than the line-height
+ * (TextControlInnerEditorElement), so a probe given a fixed height where the
+ * input's height is auto measures a different baseline: half a CSS pixel off
+ * for the library's line-box editors. A fixed height is copied only when the
+ * input's own computed height is a fixed length (Typed OM; engines without it
+ * don't make that substitution).
+ */
+function holdHeight(probe: HTMLElement, input: HTMLElement, height: number) {
+  let fixed = false
+  try {
+    const value = (
+      input as HTMLElement & {
+        computedStyleMap?: () => { get(property: string): unknown }
+      }
+    )
+      .computedStyleMap?.()
+      .get(`height`)
+    fixed = typeof CSSUnitValue !== `undefined` && value instanceof CSSUnitValue
+  } catch {
+    fixed = false
+  }
+  if (fixed) probe.style.height = `${height}px`
+  else {
+    probe.style.height = `auto`
+    probe.style.minHeight = `${height}px`
+    probe.style.maxHeight = `${height}px`
+  }
+}
+
+/**
  * A fresh, library-free input in an off-screen lane: the real input's font,
  * the given line-height and box. Returns its content height and its baseline
  * below the content-box center.
@@ -94,7 +126,9 @@ function metrics(input: HTMLInputElement) {
 export function probeInput(
   s: CSSStyleDeclaration,
   lineHeight: string,
-  box?: { height: number; width: number; insets: boolean }
+  box?: { height: number; width: number; insets: boolean },
+  /** The input whose height mechanism the probe copies; none: min/max-held. */
+  like?: HTMLElement
 ) {
   const lane = document.createElement(`div`)
   lane.style.cssText = `position:fixed;left:-5000px;top:0;visibility:hidden;font-size:0;line-height:0;white-space:nowrap;`
@@ -119,7 +153,11 @@ export function probeInput(
     if (box.insets)
       for (const p of insets) clone.style.setProperty(p, s.getPropertyValue(p))
     clone.style.width = `${box.width}px`
-    clone.style.height = `${box.height}px`
+    if (like) holdHeight(clone, like, box.height)
+    else {
+      clone.style.minHeight = `${box.height}px`
+      clone.style.maxHeight = `${box.height}px`
+    }
   } else clone.style.width = `240px`
   const marker = document.createElement(`span`)
   marker.style.cssText = `display:inline-block;vertical-align:baseline;width:0;height:0;`
@@ -331,11 +369,12 @@ export function measure(): LineBoxSample[] {
           parseFloat(c.borderBottomWidth)
         )
       })(),
-      baseline: probeInput(m.s, m.s.lineHeight, {
-        height: m.r.height,
-        width: m.r.width,
-        insets: true,
-      }).baseline,
+      baseline: probeInput(
+        m.s,
+        m.s.lineHeight,
+        { height: m.r.height, width: m.r.width, insets: true },
+        input
+      ).baseline,
     })
   }
   return out
