@@ -445,6 +445,77 @@ stability" in [typography-engine.md](typography-engine.md)).
 Without the snippet, Chromium and WebKit still use the fallback faces;
 Firefox shows the generic family until the web font arrives.
 
+## Gatsby
+
+`packages/gatsby-plugin` (working name `gatsby-plugin-typography-next`)
+writes the theme into every page Gatsby builds. It takes the same
+`pathToConfigModule` as gatsby-plugin-typography: a module that exports a
+`Typography` instance.
+
+```js
+// gatsby-config.js
+plugins: [
+  {
+    resolve: `gatsby-plugin-typography-next`,
+    options: { pathToConfigModule: `src/utils/typography` },
+  },
+]
+```
+
+```js
+// src/utils/typography.js
+const { Typography } = require(`vite-plugin-capsize-radix/typography`)
+const fonts = require(`./font-metrics.json`) // see below
+module.exports = new Typography(
+  {
+    baseFontSize: `18px`,
+    baseLineHeight: 1.45,
+    bodyFontFamily: [`Literata`, `serif`],
+  },
+  { fonts }
+)
+```
+
+At build time each page gets, in `<head>`:
+
+- the preload links for the body and heading faces first, read from the
+  `@font-face` CSS Gatsby inlines (the Basic Latin file when the CSS has
+  `unicode-range` subsets);
+- `theme.toString()` as `<style id="typography.js">`, before Gatsby's own
+  CSS;
+- the font-loading snippet right after the last stylesheet.
+
+`<html>` gets the scope's class and `data-typography-scope`. All of it is
+static HTML and CSS; in `gatsby develop` the browser re-injects the CSS when
+the theme changes. Options: `adapter`, `scope`, `density` (passed to
+`toString()`), `nonce` (for the snippet), `preload` (`false`, or
+`{ weights }`) and `htmlAttributes` (`false` to leave `<html>` alone).
+
+**Measure the fonts once.** Without measurements of its faces a theme can't
+size them or write their local fallback faces, and the page gets no snippet.
+Run the plugin's helper on the font files the site loads and commit the
+JSON; the theme module then behaves the same at build time and in the
+browser:
+
+```sh
+typography-next-measure-fonts src/utils/font-metrics.json \
+  "Cooper Hewitt" 400 normal node_modules/typeface-cooper-hewitt/files/cooper-hewitt-400.woff2 \
+  "Cooper Hewitt" 700 normal node_modules/typeface-cooper-hewitt/files/cooper-hewitt-700.woff2
+```
+
+**Packaging.** Gatsby resolves a plugin by name to a directory with
+`gatsby-node.js` and `gatsby-ssr.js` at its root, so the plugin is its own
+package rather than a subpath of this one; it peer-depends on
+`vite-plugin-capsize-radix`, `gatsby` and `react`. (A `resolve:` path into
+this package would also work, but every site would need
+`path.dirname(require.resolve(...))`.) Its name and publishing are
+undecided. `oracles/gatsby-plugin` builds `oracles/fixtures/gatsby-site`
+with Gatsby 5.16.1 and judges the head, the page against the theme's own
+CSS route, and destructured `rhythm` and `scale`.
+
+Moving a site from gatsby-plugin-typography: see
+[gatsby-migration.md](gatsby-migration.md).
+
 ## Readiness and verification
 
 Numeric and default Inter-reference `normal` leading compile synchronously,
