@@ -19,6 +19,7 @@ import { createTextStyle } from "./text-style"
 import type { Typography } from "./typography"
 import { fontNormalizationRules } from "./font-normalization"
 import { integrationSpacingUnit } from "./integration-spacing"
+import { hostTextColor } from "./internal-symbols"
 
 // Native Emotion rules live outside emitted CSS scopes. Exclude every marked
 // descendant root before decorating labels, including foreign host themes.
@@ -133,7 +134,9 @@ function createMuiScalarThemeOptions(
   // The text editor's height: MUI's frame keeps it; the input line box sits in it.
   const editorHeight = tokens[2].fontSize * 1.4375
   const inputBox = typography.inputLineBoxCSS(3)
-  const stylesheet = unnestedRules(typography.toJSON({ density }))
+  const stylesheet = unnestedRules(
+    typography.toJSON({ density, [hostTextColor]: true })
+  )
   const root = cssObject(stylesheet[`.typography`])
   const role = (index: number, heading = false) => {
     const token = tokens[index]
@@ -356,7 +359,11 @@ function createMuiScalarThemeOptions(
     options,
     rootProps: { className, "data-typography-scope": `` },
     portalProps: { className, "data-typography-scope": `` },
-    css: typography.toString({ scope: `.${className}`, density }),
+    css: typography.toString({
+      scope: `.${className}`,
+      density,
+      [hostTextColor]: true,
+    }),
   }
 }
 

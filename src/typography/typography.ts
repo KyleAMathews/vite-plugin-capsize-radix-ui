@@ -17,7 +17,22 @@ import {
   type ParagraphSeparation,
 } from "./paragraphs"
 import { responsivePatches, responsiveQuery } from "./responsive"
-import { declarationMap, scalarStylesheet } from "./internal-symbols"
+import {
+  declarationMap,
+  hostTextColor,
+  scalarStylesheet,
+  themeStyleHookKeys,
+  themeStyleHooks,
+} from "./internal-symbols"
+import {
+  classSpecificity,
+  themeStyleCSS,
+  themeStyleEntries,
+  themeStyleRules,
+  type ThemeStyleHooks,
+  type ThemeStyleObject,
+} from "./theme-overrides"
+import { scopeStyles } from "./scope-styles"
 import { isNestedRuleKey } from "./stylesheet-shape"
 export { isNestedRuleKey, unnestedRules } from "./stylesheet-shape"
 import { renderScalarStylesheet, renderStylesheetSnapshots } from "./stylesheet"
@@ -94,13 +109,36 @@ export interface TypographyOptions {
   paragraphSeparation?: ParagraphSeparation
   profile?: VerticalProfile
   coverage?: FontCoverage
+  /**
+   * typography.js's theme-style hooks, called as typography.js calls them with
+   * this theme's rhythm and scale (see theme-overrides.ts). Their rules come
+   * after the theme's, inside its scope.
+   */
+  plugins?: ThemeStyleHooks[`plugins`]
+  overrideStyles?: ThemeStyleHooks[`overrideStyles`]
+  overrideThemeStyles?: ThemeStyleHooks[`overrideThemeStyles`]
 }
+/**
+ * typography.js's default text color, used by the plain-CSS stylesheet when a
+ * theme sets no bodyColor. Decision by Kyle Mathews (GitHub KyleAMathews),
+ * 2026-12-12: default bodyColor is typography.js's hsla(0,0%,0%,0.8).
+ * Component-library adapters keep their host's text color.
+ */
+export const typographyJsBodyColor = `hsla(0,0%,0%,0.8)`
+/** A theme's options with defaults applied; the hooks stay optional. */
+export type ResolvedTypographyOptions = Required<
+  Omit<TypographyOptions, `plugins` | `overrideStyles` | `overrideThemeStyles`>
+> &
+  ThemeStyleHooks
+const warnedHooks = new WeakSet<object>()
 export interface StylesheetOptions {
   adapter?: `css` | `radix` | `base-ui`
   /** Valid root selector. Mark nested roots with data-typography-scope. */
   scope?: string
   /** Scale layout spacing; 1 maps native 16px to the normalized body size. */
   density?: number
+  /** Package-private: the adapter's host owns the text color. */
+  [hostTextColor]?: boolean
 }
 export interface TypographyToken {
   step: number
@@ -232,7 +270,7 @@ const family = (names: readonly string[]) =>
 
 /** A typography.js-shaped theme with Inter-reference geometry and scoped CSS. */
 export class Typography {
-  readonly options: Required<TypographyOptions>
+  readonly options: ResolvedTypographyOptions
   private readonly config: TypographyConfig
   private readonly reference?: InterReference
   private readonly inputSources: readonly NativeInputFamily[]
@@ -1146,8 +1184,71 @@ export class Typography {
    */
   toJSON(options: StylesheetOptions = {}): Stylesheet {
     if (this.referenceStatus.status === `unverified`) return {}
-    const faces = this.fontFaceDescriptors()
-    return { ...faces, ...this[declarationMap](options) }
+    const faces = this.fontFaceDescriptors(),
+      rules = this[declarationMap](options),
+      scope = options.scope ?? `.typography`,
+      hooks = this[themeStyleHooks](scope, rules)
+    this[themeStyleHookKeys].set(scope, hooks.keys)
+    return { ...faces, ...rules, ...hooks.entries } as Stylesheet
+  }
+
+  /** Package-private: which toJSON() keys are hook rules, by scope. */
+  readonly [themeStyleHookKeys] = new Map<string, Set<string>>()
+
+  /** The typography.js hooks' merged rules, computed once per theme. */
+  private hookRules?: ThemeStyleObject
+  /** Extra scope repeats that rank hook rules above the theme's (toJSON sets it). */
+  private hookBoost = 0;
+  /**
+   * Package-private: the hooks' rules for `scope`, as toJSON() entries (keys
+   * that would repeat a theme selector gain `:where(*)`, which matches the
+   * same elements at the same specificity) and as CSS for toString().
+   */
+  [themeStyleHooks](
+    scope: string,
+    theme: Record<string, unknown> = {}
+  ): { entries: Stylesheet; keys: Set<string>; css: string } {
+    const o = this.options
+    if (!o.plugins?.length && !o.overrideStyles && !o.overrideThemeStyles)
+      return { entries: {}, keys: new Set(), css: `` }
+    // Hook rules outrank every theme rule: their scope repeats once more than
+    // the most specific theme selector's class count (typography.js merged
+    // overrides into the theme's own selectors, so they always won).
+    for (const key of Object.keys(theme))
+      if (!key.startsWith(`@`))
+        this.hookBoost = Math.max(this.hookBoost, classSpecificity(key))
+    this.hookRules ??= themeStyleRules(
+      o,
+      { rhythm: this.rhythm, scale: this.scale },
+      o as unknown as Record<string, unknown>,
+      (message) => {
+        // Once per plugins array: responsive variants share their base's.
+        const plugins = o.plugins as object
+        if (warnedHooks.has(plugins)) return
+        warnedHooks.add(plugins)
+        console.warn(message)
+      }
+    )
+    const raw = themeStyleEntries(this.hookRules, scope, this.hookBoost),
+      entries: Record<string, unknown> = {}
+    for (const [key, value] of Object.entries(raw)) {
+      const unique =
+        key in theme && !key.startsWith(`@`)
+          ? key
+              .split(`, `)
+              .map((part) => `${part}:where(*)`)
+              .join(`, `)
+          : key
+      entries[unique] = value
+    }
+    return {
+      entries: entries as Stylesheet,
+      keys: new Set(Object.keys(entries)),
+      css: scopeStyles(
+        scope,
+        themeStyleCSS(this.hookRules, `:scope`, this.hookBoost)
+      ),
+    }
   }
 
   /**
@@ -1181,7 +1282,11 @@ export class Typography {
     }
     const root: Record<string, string> = {
       ...bodyFontStyle,
-      color: o.bodyColor,
+      color:
+        this.authoredOptions.bodyColor ??
+        (adapter === `css` && !options[hostTextColor]
+          ? typographyJsBodyColor
+          : o.bodyColor),
       ...typographySpacing(body.fontSize, o.blockMarginBottom, density),
       ...paragraphTokens(this),
       "--type-profile-above": String(o.profile.above),
@@ -1454,7 +1559,10 @@ export class Typography {
       ...this.inputFaceStyles(themes),
       ...this.fallbackFaceStyles(themes),
       rules,
-    ].join(`\n\n`)
+      this[themeStyleHooks](options?.scope ?? `.typography`).css,
+    ]
+      .filter(Boolean)
+      .join(`\n\n`)
   }
 
   toString(options?: StylesheetOptions): string {
@@ -1469,7 +1577,7 @@ export class Typography {
     )
     // A theme that emits no rules (unresolved normal face) emits no faces.
     if (snapshots.every((snapshot) => !snapshot.trim())) return ``
-    return optimizeStylesheet(
+    const optimized = optimizeStylesheet(
       [
         ...faces,
         snapshots[0],
@@ -1478,6 +1586,9 @@ export class Typography {
         ),
       ].join(`\n\n`)
     )
+    // typography.js's hooks come after every theme rule, in their own scope.
+    const hooks = this[themeStyleHooks](options?.scope ?? `.typography`).css
+    return hooks ? `${optimized}\n\n${hooks}` : optimized
   }
 
   createStyles(options?: StylesheetOptions): string {

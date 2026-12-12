@@ -1,6 +1,6 @@
 import {
   Typography,
-  type TypographyOptions,
+  type ResolvedTypographyOptions,
   type TypographyToken,
 } from "./typography"
 import type { TypographyConfig } from "./theme-context"
@@ -11,7 +11,7 @@ export interface TypographyProject {
   measurements?: ConstructorParameters<typeof Typography>[1]
 }
 export interface TypographyThemeReport {
-  options: Required<TypographyOptions>
+  options: ResolvedTypographyOptions
   tokens: TypographyToken[]
   referenceStatus: Typography[`referenceStatus`]
   normalizationStatus: Typography[`normalizationStatus`]

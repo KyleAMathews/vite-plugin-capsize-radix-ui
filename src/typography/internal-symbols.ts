@@ -14,3 +14,19 @@ export const scalarStylesheet = Symbol.for(
 export const declarationMap = Symbol.for(
   `typography.js.internal.declaration-map.v1`
 )
+/** The theme's typography.js hook rules (plugins, overrideStyles, overrideThemeStyles). */
+export const themeStyleHooks = Symbol.for(
+  `typography.js.internal.theme-style-hooks.v1`
+)
+/**
+ * A StylesheetOptions key an adapter sets when its host owns the text color
+ * (component libraries with their own palettes and color schemes): the root
+ * then keeps `bodyColor` or inherits, never typography.js's default.
+ */
+export const hostTextColor = Symbol.for(
+  `typography.js.internal.host-text-color.v1`
+)
+/** Keys of the hook entries in the last toJSON() for a scope (scope → keys). */
+export const themeStyleHookKeys = Symbol.for(
+  `typography.js.internal.theme-style-hook-keys.v1`
+)

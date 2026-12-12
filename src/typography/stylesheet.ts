@@ -73,7 +73,7 @@ function bindCodeCaptures(rules: CodeCaptureRules): CodeCaptureRules {
 import { omitRepeatedCustomProperties } from "./responsive-invariants"
 import type { Typography, StylesheetOptions } from "./typography"
 import { unnestedRules } from "./stylesheet-shape"
-import { scalarStylesheet } from "./internal-symbols"
+import { scalarStylesheet, themeStyleHookKeys } from "./internal-symbols"
 import { scopeStyles } from "./scope-styles"
 import { serializeStylesheetRules } from "./stylesheet-groups"
 import { portableBlockStylesheet, blockFontFamilies } from "./portable-block"
@@ -87,12 +87,18 @@ export { scalarStylesheet }
  * rules written with the faces) are dropped: the emitters write faces and
  * their rules themselves.
  */
-const selectorRules = (theme: Typography, options: StylesheetOptions) =>
-  Object.fromEntries(
-    Object.entries(unnestedRules(theme.toJSON(options))).filter(
-      ([key]) => !key.startsWith(`@font-face `)
+const selectorRules = (theme: Typography, options: StylesheetOptions) => {
+  const sheet = unnestedRules(theme.toJSON(options)),
+    // typography.js hook rules: toString() writes them after the theme's own.
+    hooks =
+      theme[themeStyleHookKeys]?.get(options.scope ?? `.typography`) ??
+      new Set<string>()
+  return Object.fromEntries(
+    Object.entries(sheet).filter(
+      ([key]) => !key.startsWith(`@font-face `) && !hooks.has(key)
     )
   )
+}
 
 function renderSnapshot(
   theme: Typography,

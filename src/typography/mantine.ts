@@ -8,6 +8,7 @@ import {
 import { integrationSpacingUnit } from "./integration-spacing"
 import { portableFontFamily } from "./portable-block"
 import type { Typography } from "./typography"
+import { hostTextColor } from "./internal-symbols"
 
 /** Mantine's size names, and the library scale step each one takes. */
 const sizes = [
@@ -214,7 +215,7 @@ export function createMantineThemeOptions(
       missingSizes: typography.referenceStatus.missingSizes,
     }
   const scope = `.${className}`
-  const css = `${typography.toString({ scope, density })}\n\n${mantineStyles(
+  const css = `${typography.toString({ scope, density, [hostTextColor]: true })}\n\n${mantineStyles(
     typography,
     scope,
     density
