@@ -41,7 +41,12 @@ import {
 } from "./browser-launch"
 import { codeAnchors, codeFontSources } from "./code-font-inputs"
 import type { LineBoxSample } from "./input-line-box-fixture"
-import { face, faceFromBytes, normalInEveryEngine } from "./line-box-models"
+import {
+  face,
+  faceFromBytes,
+  inkCoverInEveryEngine,
+  normalInEveryEngine,
+} from "./line-box-models"
 import { settle } from "./settle"
 import { PNG } from "pngjs"
 import crypto from "node:crypto"
@@ -57,7 +62,7 @@ afterAll(async () => {
 const engine = receivingBrowserChoice().engine
 /** One layout unit (Chromium 1/64px, Gecko 1/60px), rounded up. */
 const unit = 0.02
-const families = [`inter`, `source-serif-4`, `bodoni-moda`]
+const families = [`inter`, `source-serif-4`, `bodoni-moda`, `epilogue`]
 const leadings = [0.8, 1.25, 1.6]
 
 /**
@@ -82,7 +87,7 @@ interface Observed extends LineBoxSample {
   /** Baseline below the content center of the library-free reference input. */
   referenceBaseline: number
   /** The input's painted text ink, and the same text painted unclipped. */
-  ink: { input: Ink; reference: Ink }
+  ink: { input: Ink; reference: Ink; inputBand: Ink; referenceBand: Ink }
 }
 interface Measured {
   samples: Observed[]
@@ -99,7 +104,7 @@ interface Measured {
 const hostEditorHeight = (host: string, base: number) =>
   host === `mui` ? base * 1.4375 : Infinity
 /** Ink counts as clipped below 97% of the unclipped mass or a row short (protected-input paint). */
-const inkKept = (ink: Observed[`ink`]) =>
+const inkKept = (ink: { input: Ink; reference: Ink }) =>
   ink.input.mass >= ink.reference.mass * 0.97 &&
   ink.input.rows >= ink.reference.rows - 1
 /** Hosts whose editor box the library sizes; shadcn's frame is the host's. */
@@ -114,7 +119,14 @@ const lineBoxOf = (
   h: History,
   m: Pick<Measured, `preparedBytes`>,
   s: LineBoxSample
-) => Math.max(s.themeLine, normalInEveryEngine(modelFace(h, m), s.fontSize))
+) => {
+  const f = modelFace(h, m)
+  return inkCoverInEveryEngine(
+    f,
+    s.fontSize,
+    Math.max(s.themeLine, normalInEveryEngine(f, s.fontSize))
+  )
+}
 
 /** The library's prepared input family for every real face of a family. */
 async function preparedSource(family: string) {
@@ -225,72 +237,116 @@ async function inkOf(clip: {
  * same text unclipped in a tall library-free block of the input's font; the
  * input's region is its padding box, where the engine clips its editor.
  */
-async function inkSample(host: string) {
-  const regions = await page!.evaluate((host) => {
-    const input = document.querySelector<HTMLInputElement>(
-      `[data-host="${host}"]`
-    )!
-    input.value = `Ågypqj`
-    input.blur()
-    for (const [p, v] of [
-      [`color`, `black`],
-      [`caret-color`, `transparent`],
-      [`background`, `white`],
-      [`-webkit-text-fill-color`, `black`],
-    ])
-      input.style.setProperty(p, v, `important`)
-    for (const el of document.querySelectorAll<HTMLElement>(
-      `fieldset, .rt-TextFieldRoot`
-    ))
-      (el.style.setProperty(`box-shadow`, `none`, `important`),
-        el.tagName === `FIELDSET` &&
-          el.style.setProperty(`visibility`, `hidden`))
-    const s = getComputedStyle(input)
-    const r = input.getBoundingClientRect()
-    const reference = document.createElement(`div`)
-    reference.style.cssText = `position:absolute;left:330px;top:${r.top + window.scrollY - 40}px;padding:20px;background:white;color:black;white-space:pre;line-height:4;`
-    for (const p of [
-      `font-family`,
-      `font-size`,
-      `font-weight`,
-      `font-style`,
-      `font-stretch`,
-      `font-feature-settings`,
-      `font-variation-settings`,
-      `font-kerning`,
-      `letter-spacing`,
-      `font-size-adjust`,
-      `-webkit-font-smoothing`,
-      `-moz-osx-font-smoothing`,
-      `text-rendering`,
-      `font-synthesis`,
-    ])
-      reference.style.setProperty(p, s.getPropertyValue(p))
-    reference.textContent = `Ågypqj`
-    reference.dataset.inkReference = ``
-    document.body.append(reference)
-    const b = reference.getBoundingClientRect()
-    const left = r.left + parseFloat(s.borderLeftWidth),
-      top = r.top + parseFloat(s.borderTopWidth)
-    return {
-      input: {
-        x: left,
-        y: top,
-        width:
+async function inkSample(host: string, baselineFromCenter: number) {
+  const regions = await page!.evaluate(
+    ({ host, baselineFromCenter }) => {
+      const input = document.querySelector<HTMLInputElement>(
+        `[data-host="${host}"]`
+      )!
+      input.value = `Ågypqj`
+      input.blur()
+      for (const [p, v] of [
+        [`color`, `black`],
+        [`caret-color`, `transparent`],
+        [`background`, `white`],
+        [`-webkit-text-fill-color`, `black`],
+      ])
+        input.style.setProperty(p, v, `important`)
+      for (const el of document.querySelectorAll<HTMLElement>(
+        `fieldset, .rt-TextFieldRoot`
+      ))
+        (el.style.setProperty(`box-shadow`, `none`, `important`),
+          el.tagName === `FIELDSET` &&
+            el.style.setProperty(`visibility`, `hidden`))
+      const s = getComputedStyle(input)
+      const r = input.getBoundingClientRect()
+      const reference = document.createElement(`div`)
+      reference.style.cssText = `position:absolute;left:330px;top:${r.top + window.scrollY - 40}px;padding:20px;background:white;color:black;white-space:pre;line-height:4;`
+      for (const p of [
+        `font-family`,
+        `font-size`,
+        `font-weight`,
+        `font-style`,
+        `font-stretch`,
+        `font-feature-settings`,
+        `font-variation-settings`,
+        `font-kerning`,
+        `letter-spacing`,
+        `font-size-adjust`,
+        `-webkit-font-smoothing`,
+        `-moz-osx-font-smoothing`,
+        `text-rendering`,
+        `font-synthesis`,
+      ])
+        reference.style.setProperty(p, s.getPropertyValue(p))
+      reference.innerHTML = `Ågypqj<span style="display:inline-block;vertical-align:baseline;width:0;height:0"></span>`
+      reference.dataset.inkReference = ``
+      document.body.append(reference)
+      const left = r.left + parseFloat(s.borderLeftWidth),
+        top = r.top + parseFloat(s.borderTopWidth)
+      // The font's ascent and descent lines around each element's baseline: a
+      // hosted face owes the ink between them (native-input paint law).
+      const context = document.createElement(`canvas`).getContext(`2d`)!
+      context.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`
+      const metrics = context.measureText(`Ågypqj`)
+      const ascent = metrics.fontBoundingBoxAscent,
+        descent = metrics.fontBoundingBoxDescent
+      const contentTop = top + parseFloat(s.paddingTop)
+      const content =
+        r.height -
+        parseFloat(s.borderTopWidth) -
+        parseFloat(s.borderBottomWidth) -
+        parseFloat(s.paddingTop) -
+        parseFloat(s.paddingBottom)
+      const inputBaseline = contentTop + content / 2 + baselineFromCenter
+      // The reference's baseline sits a whole 120px from the input's, so both
+      // band crops fall on the same sub-pixel phase.
+      const marker = reference.lastChild as HTMLElement
+      reference.style.top = `${inputBaseline + window.scrollY + 120 - (marker.getBoundingClientRect().top - reference.getBoundingClientRect().top)}px`
+      const referenceBaseline = marker.getBoundingClientRect().top
+      const moved = reference.getBoundingClientRect()
+      const band = (x: number, width: number, baseline: number) => ({
+        x,
+        y: Math.ceil(baseline - ascent),
+        width,
+        height: Math.floor(baseline + descent) - Math.ceil(baseline - ascent),
+      })
+      return {
+        inputBand: band(
+          left,
           r.width -
-          parseFloat(s.borderLeftWidth) -
-          parseFloat(s.borderRightWidth),
-        height:
-          r.height -
-          parseFloat(s.borderTopWidth) -
-          parseFloat(s.borderBottomWidth),
-      },
-      reference: { x: b.left, y: b.top, width: b.width, height: b.height },
-    }
-  }, host)
+            parseFloat(s.borderLeftWidth) -
+            parseFloat(s.borderRightWidth),
+          inputBaseline
+        ),
+        referenceBand: band(moved.left, moved.width, referenceBaseline),
+        input: {
+          x: left,
+          y: top,
+          width:
+            r.width -
+            parseFloat(s.borderLeftWidth) -
+            parseFloat(s.borderRightWidth),
+          height:
+            r.height -
+            parseFloat(s.borderTopWidth) -
+            parseFloat(s.borderBottomWidth),
+        },
+        reference: {
+          x: moved.left,
+          y: moved.top,
+          width: moved.width,
+          height: moved.height,
+        },
+      }
+    },
+    { host, baselineFromCenter }
+  )
   const ink = {
     input: await inkOf(regions.input),
     reference: await inkOf(regions.reference),
+    inputBand: await inkOf(regions.inputBand),
+    referenceBand: await inkOf(regions.referenceBand),
   }
   await page!.evaluate(() =>
     document.querySelector(`[data-ink-reference]`)?.remove()
@@ -379,7 +435,7 @@ async function measure(h: History): Promise<Measured> {
     out.push({
       ...s,
       referenceBaseline: ref.baseline,
-      ink: await inkSample(s.host),
+      ink: await inkSample(s.host, s.baseline),
     })
   }
   return {
@@ -397,9 +453,9 @@ oracleProperty({
     `src/typography/native-inputs.ts#normalizeControlInputs`,
   ],
   law: {
-    statement: `For every supported host (bare input, Radix TextField, MUI TextField, shadcn input), a native single-line text input's editor line box is the larger of the theme's line height for its step (--type-line-height-n where --font-size-n is the input's font size) and the input face's normal line box in every engine (a prepared input face's own written metrics), within one layout unit (${unit}px); library-framed hosts (bare, Radix, MUI) size the editor: the Base UI editor's content box is the line box, and a fixed-height host keeps its content box with the line box centered in it (MUI's input content box is its editor height, 1.4375 × its reference size; Radix's input border box fills its root's content box), and with a prepared face paint the input's text ink unclipped, and their editor baseline sits where a library-free input with the same font and insets, that line-height and a content box that tall puts it, measured from the content-box center (shadcn's frame and the editor's place in it are the host's); an input whose raw CSS font is smaller than its step keeps the step's line box; a face without vertical metrics is reported unverified and keeps the engine's own line box; in Chromium, Firefox and WebKit.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-07: input line box is max(theme line height, the face's full ink height), consistent across engines. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-09: a host input with a fixed editor height keeps its frame; a taller line box extends into the host's padding. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host (MUI's editor height, Radix's root content) keeps its content box; the line box is centered in it.`,
-    limits: `Three bundled faces at weight 400 hosted at leading 0.8, 1.25 and 1.6; Inter and Bodoni Moda prepared (every real face of the family) and Inter without vertical metrics at 1.25; body base 16px, hosts at the body step (Radix size 2 at its own step), DPR 1, the configured browser on its OS. Normal line boxes come from the measured engine models (line-box-models.ts: macOS, Windows and Linux Chromium and Firefox, macOS WebKit). The baseline is judged relative to the content-box center, so frame placement (owned by native-input) is excluded. Other Radix and MUI sizes, Radix responsive sizes, shadcn text utilities, other fonts and weights are not covered. A bare input whose raw CSS font is 0.75 of its step keeps the step's line box.`,
+    statement: `For every supported host (bare input, Radix TextField, MUI TextField, shadcn input), a native single-line text input's editor line box is the larger of the theme's line height for its step (--type-line-height-n where --font-size-n is the input's font size) and the input face's normal line box in every engine (a prepared input face's own written metrics), raised until its top and bottom, in the placement of every engine that clips an input's text at its line box (Chromium and WebKit), are at or beyond the face's ascent and descent lines, within one layout unit (${unit}px); library-framed hosts (bare, Radix, MUI) size the editor: the Base UI editor's content box is the line box, and a fixed-height host keeps its content box with the line box centered in it (MUI's input content box is its editor height, 1.4375 × its reference size; Radix's input border box fills its root's content box), and paint the input's text ink unclipped (a hosted face's between its ascent and descent lines, a prepared face's all of it), and their editor baseline sits where a library-free input with the same font and insets, that line-height and a content box that tall puts it, measured from the content-box center (shadcn's frame and the editor's place in it are the host's); an input whose raw CSS font is smaller than its step keeps the step's line box; a face without vertical metrics is reported unverified and keeps the engine's own line box; in Chromium, Firefox and WebKit.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-07: input line box is max(theme line height, the face's full ink height), consistent across engines. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-09: a host input with a fixed editor height keeps its frame; a taller line box extends into the host's padding. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host (MUI's editor height, Radix's root content) keeps its content box; the line box is centered in it. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the input line box is max(theme, the face's normal, the smallest box whose top in each engine's placement is at or above the face's ascent line); the earlier padding-for-content trade is withdrawn because content boxes do not clip. Measured 2026-12-12 on a plain page: Chromium and WebKit clip an input's text at its line box whatever its content box (an Epilogue 18.5px Å loses 2-3 device rows above a 22.2px line box with a 31.6, 22.2 or 15px content box, none above a 27px one), and Firefox does not.`,
+    limits: `Four bundled faces at weight 400 hosted at leading 0.8, 1.25 and 1.6 (Epilogue, whose rounded ascent falls short, among them); Inter and Bodoni Moda prepared (every real face of the family) and Inter without vertical metrics at 1.25; body base 16px, hosts at the body step (Radix size 2 at its own step), DPR 1, the configured browser on its OS. Normal line boxes come from the measured engine models (line-box-models.ts: macOS, Windows and Linux Chromium and Firefox, macOS WebKit). The baseline is judged relative to the content-box center, so frame placement (owned by native-input) is excluded. Other Radix and MUI sizes, Radix responsive sizes, shadcn text utilities, other fonts and weights are not covered. A bare input whose raw CSS font is 0.75 of its step keeps the step's line box.`,
   },
   histories: {
     enumerated: [
@@ -497,6 +553,19 @@ oracleProperty({
         )
       // A prepared face owes all its ink; a hosted face's ink beyond its
       // ascent and descent is the engine editor's clip (native-input paint).
+      // A hosted face owes the ink between its ascent and descent lines; the
+      // engine's editor clips at its line box (Chromium, WebKit), so the line
+      // box has to cover them.
+      if (
+        h.source === `hosted` &&
+        framed.includes(s.host) &&
+        !inkKept({ input: s.ink.inputBand, reference: s.ink.referenceBand })
+      )
+        return violation(
+          `measured`,
+          `${where}: text ink inside the ascent and descent lines clipped ${JSON.stringify({ input: s.ink.inputBand, reference: s.ink.referenceBand })}`,
+          law
+        )
       if (h.source === `prepared` && framed.includes(s.host) && !inkKept(s.ink))
         return violation(
           `measured`,
@@ -520,7 +589,7 @@ oracleProperty({
     {
       name: `a prepared MUI input with its ink clipped`,
       law,
-      history: { enumerated: 9 },
+      history: { enumerated: 12 },
       corrupt: (trace) =>
         trace.map((t) =>
           t.checkpoint === `measured`
@@ -607,7 +676,7 @@ oracleProperty({
     {
       name: `a prepared input in its original face`,
       law,
-      history: { enumerated: 9 },
+      history: { enumerated: 12 },
       corrupt: (trace) =>
         trace.map((t) =>
           t.checkpoint === `measured`
@@ -626,7 +695,7 @@ oracleProperty({
     {
       name: `missing metrics reported ready`,
       law,
-      history: { enumerated: 11 },
+      history: { enumerated: 14 },
       corrupt: (trace) =>
         trace.map((t) =>
           t.checkpoint === `measured`

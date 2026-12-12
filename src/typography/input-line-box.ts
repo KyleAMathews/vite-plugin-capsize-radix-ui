@@ -104,6 +104,65 @@ export function normalLineHeights(
   ]
 }
 
+/**
+ * Whether a line box `line` px tall keeps the face's ink between its ascent
+ * and descent lines inside it in every engine that clips an input's text at
+ * its line box (Chromium and WebKit; Firefox does not). Chromium places the
+ * baseline at round(ascent) plus the half-leading in 1/64px, truncated, then
+ * floored to whole px; WebKit centers the exact metrics, floored to 1/64px.
+ * CoreText (macOS) reads hhea; Chromium elsewhere the selected metrics.
+ */
+function coversInk(
+  v: VerticalMetrics,
+  unitsPerEm: number,
+  size: number,
+  line: number
+) {
+  const k = size / unitsPerEm
+  const selected = v.useTypoMetrics ? v.typo : v.hhea
+  const chromium = (m: VerticalMetrics[`hhea`]) => {
+    const a = Math.round(m.ascent * k),
+      d = Math.round(m.descent * k)
+    const half = Math.trunc((Math.round(line * 64) - (a + d) * 64) / 2)
+    return a + Math.floor(half / 64)
+  }
+  const webkit = (m: VerticalMetrics[`hhea`]) => {
+    const a = m.ascent * k,
+      d = m.descent * k
+    return Math.floor((a + (line - a - d) / 2) * 64) / 64
+  }
+  return (
+    [
+      [chromium(v.hhea), v.hhea],
+      [chromium(selected), selected],
+      [webkit(v.hhea), v.hhea],
+    ] as const
+  ).every(
+    ([baseline, m]) =>
+      baseline >= m.ascent * k - 1e-9 && line - baseline >= m.descent * k - 1e-9
+  )
+}
+
+/**
+ * The smallest line box at least `from` that keeps the ink between the
+ * face's ascent and descent lines in every clipping engine, searched in
+ * 1/64px steps. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12:
+ * the input line box is max(theme, the face's normal, the smallest box whose
+ * top in each engine's placement is at or above the face's ascent line).
+ */
+export function inkCover(
+  v: VerticalMetrics,
+  unitsPerEm: number,
+  size: number,
+  from: number
+): number {
+  if (coversInk(v, unitsPerEm, size, from)) return from
+  const start = Math.ceil(from * 64)
+  for (let n = start; n < start + 64 * 64; n++)
+    if (coversInk(v, unitsPerEm, size, n / 64)) return n / 64
+  return from
+}
+
 /** The input line box for a face at a physical size, or undefined without metrics. */
 export function inputLineBox(
   theme: number,
@@ -111,9 +170,11 @@ export function inputLineBox(
   size: number
 ): number | undefined {
   if (!face?.vertical || !Number.isFinite(theme) || !(size > 0)) return
-  const box = Math.max(
-    theme,
-    ...normalLineHeights(face.vertical, face.unitsPerEm, size)
+  const box = inkCover(
+    face.vertical,
+    face.unitsPerEm,
+    size,
+    Math.max(theme, ...normalLineHeights(face.vertical, face.unitsPerEm, size))
   )
   return Number.isFinite(box) && box > 0 ? box : undefined
 }

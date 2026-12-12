@@ -260,3 +260,41 @@ export const normalInEveryEngine = (f: Face, size: number) =>
         m(f, key.endsWith(`/firefox`) ? firefoxStored(size) : size, null).height
     )
   )
+
+/**
+ * Engines whose input editor clips its text at the line box (Chromium and
+ * WebKit; Firefox does not), with the metrics each places the line by: CoreText
+ * reads hhea on macOS; Chromium elsewhere reads the typo metrics with
+ * USE_TYPO_METRICS. Measured 2026-12-12 on a plain page: an Epilogue 18.5px Å
+ * loses 2-3 device rows above a 22.2px line box in Chromium and WebKit
+ * whatever the content box, and none in Firefox.
+ */
+const clipping: [string, (f: Face) => ReturnType<typeof hhea>][] = [
+  [`darwin/chromium`, hhea],
+  [`win32/chromium`, lineMetrics],
+  [`linux/chromium`, lineMetrics],
+  [`darwin/webkit`, hhea],
+]
+
+/**
+ * The smallest line box at least `from` whose top, in every clipping engine's
+ * placement, is at or above the face's ascent line and whose bottom is at or
+ * below its descent line, so no ink inside them is clipped. Searched in 1/64px
+ * steps (the engines' layout unit).
+ */
+export function inkCoverInEveryEngine(f: Face, size: number, from: number) {
+  const k = size / f.unitsPerEm
+  const covers = (line: number) =>
+    clipping.every(([key, metrics]) => {
+      const m = metrics(f)
+      const { baseline } = models[key](f, size, line)
+      return (
+        baseline >= m.ascent * k - 1e-9 &&
+        line - baseline >= m.descent * k - 1e-9
+      )
+    })
+  if (covers(from)) return from
+  for (let n = Math.ceil(from * 64); n < Math.ceil(from * 64) + 64 * 64; n++)
+    if (covers(n / 64)) return n / 64
+  return Number.NaN
+}
