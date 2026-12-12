@@ -4,6 +4,17 @@ The new compiler now includes the content defaults from typography.js's
 `packages/typography/src/utils/createStyles.js`, scoped beneath `.typography` at any depth.
 Source: [typography.js v0.16.24, commit 497b7128](https://github.com/KyleAMathews/typography.js/blob/497b7128fa4d00b2a9db3a473b8096d11f3fa85f/packages/typography/src/utils/createStyles.js).
 
+Headings follow typography.js's sizes in the default theme: h1–h6 at
+`scale(5/5)`, `scale(3/5)`, `scale(2/5)`, `scale(0)`, `scale(-1/5)` and
+`scale(-1.5/5)`, each with `headerLineHeight`. The Radix adapter keeps Radix's
+token steps. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the
+default scale is typography.js's; Radix's token steps apply only with the
+Radix adapter; each adapter follows its host's scale. One difference stays on
+purpose: `scale()`'s returned line height is the size times the leading, while
+typography.js rounded it up to whole or half rhythm lines. Decision by Kyle
+Mathews (GitHub KyleAMathews), 2026-12-12: "we're not trying to do vertical
+rhythm here so the snapping isn't useful".
+
 The spacing unit is the normalized body font size, independent of measured
 Inter `normal` or numeric line height. `blockMarginBottom` multiplies that unit. Indentation and table
 padding use the rhythm itself, independently of the block margin setting.

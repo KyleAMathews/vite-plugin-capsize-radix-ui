@@ -65,6 +65,14 @@ inherit }` and normalize's `body { margin: 0 }`. `baseReset: false`
    works as before. `scale(step)` returns `fontSize` and `lineHeight` plus the
    engine's custom properties for inline code; spreading it into a style
    object carries those along, which is harmless.
+   `scale()`'s `lineHeight` is the size times the body leading, with no
+   snapping. typography.js's `scale()` rounded it up to whole or half rhythm
+   lines (compass-vertical-rhythm's `linesForFontSize`), so a small step such
+   as `scale(-1/4)` at 18px/1.45 got 26.1px there and gets 21.9px here. That
+   difference is on purpose. Decision by Kyle Mathews (GitHub KyleAMathews),
+   2026-12-12: "we're not trying to do vertical rhythm here so the snapping
+   isn't useful". Headings are unaffected: typography.js set h1–h6 to
+   `headerLineHeight` times their size, as the engine does.
 4. **`rhythm` inside the hooks is the engine's.** The `rhythm` and `scale`
    handed to `overrideThemeStyles` and plugins are the theme's own:
    `rhythm(1)` is one body size there too, not typography.js's one line.
