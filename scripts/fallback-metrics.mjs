@@ -27,6 +27,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { createRequire } from "node:module"
+import { spawnSync } from "node:child_process"
 import { fileURLToPath } from "node:url"
 
 const root = fileURLToPath(new URL(`../`, import.meta.url))
@@ -131,5 +132,14 @@ export const fallbackCharacters = ${JSON.stringify(ascii)}
 
 export const fallbackCandidates: readonly FallbackCandidate[] = ${JSON.stringify(rows, null, 1)}
 `
-fs.writeFileSync(path.join(root, `src/typography/fallback-metrics.ts`), out)
+const target = path.join(root, `src/typography/fallback-metrics.ts`)
+fs.writeFileSync(target, out)
+// The repo's ESLint (Prettier, backtick quotes) formats the written file, as
+// the committed copy is, so a regeneration leaves `pnpm lint` clean.
+const lint = spawnSync(
+  path.join(root, `node_modules/.bin/eslint`),
+  [`--fix`, target],
+  { stdio: `inherit` }
+)
+if (lint.status !== 0) throw Error(`eslint --fix failed on ${target}`)
 console.log(`${rows.length} faces`)
