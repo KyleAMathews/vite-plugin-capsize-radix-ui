@@ -107,10 +107,10 @@ outside current producer output and are not a sanitizer guarantee.
   ([bug 1887575](https://bugzilla.mozilla.org/show_bug.cgi?id=1887575), open).
   fontaine and `next/font` emit the same pattern and are affected the same
   way. No CSS-only arrangement avoids it (same-family-name fallbacks and
-  preload primers were tested). With the library's JS font loader running,
-  Firefox loads the fallback first and uses it. Without JS (SSR output or a
-  compiled stylesheet only), Firefox shows the jump on a first, uncached
-  visit. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: a
+  preload primers were tested). With the library's font runtime running
+  before the first layout (the inline head snippet, below), Firefox loads the
+  fallback first and uses it. Without JS (SSR output or a compiled stylesheet
+  only), Firefox shows the jump on a first, uncached visit. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: a
   recorded Firefox limit.
 
 - **Firefox: a loaded fallback applies only at the web font's swap timer.**

@@ -212,7 +212,8 @@ inline role scale and without claiming verified lowercase matching. The demo's
 italic anchors describe synthesized oblique faces, not separately measured
 italic files. The default reflects a visual comparison of the demo pairings;
 no x-height ratio guarantees perceptual equality for all glyphs. Font loading
-and fallback are separate pending work.
+and fallback faces are described in
+[Font loading stability](#font-loading-stability).
 
 Block code does not use inline matching. `codeBlockFontSize` is a familiar
 Inter-reference size, defaulting to `.85 * baseFontSize`; `codeBlockLineHeight`
@@ -262,8 +263,14 @@ disagree about inputs with a tight line height: Firefox and WebKit never go
 below the font's `normal`, while Chrome falls back to `normal` only in some
 cases. One explicit value is the same everywhere and never clips accents or
 descenders. So at tight leadings an input sits slightly taller than body text.
-The library writes it as a literal `line-height` and `height` and centers it
-in the host's frame on whole pixels, so it holds without JavaScript. It needs
+The library writes it as a literal `line-height`, so it holds without
+JavaScript. A host with a fixed editor height keeps it: MUI's input keeps its
+editor height and Radix's input fills the root's content box, and the line box
+is centered in that box, extending past it when it is taller. Decision by Kyle
+Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host (MUI's editor
+height, Radix's root content) keeps its content box; the line box is centered
+in it. Base UI's editor is the line box itself, with whole-pixel margins that
+keep its frame. It needs
 the input face's vertical metrics (hhea, OS/2 typo with `USE_TYPO_METRICS`,
 win). Without them, or when a breakpoint's face is unknown, the input keeps the
 browser's own line box and reports unverified. Decision by Kyle Mathews (GitHub
@@ -463,7 +470,7 @@ names follow each rendered family in every stack, and the faces are emitted
 before the stylesheet.
 
 - **Vertical first.** Blocks trim to x-height (`text-box-edge: ex
-  alphabetic`), so `size-adjust` gives the local font the web face's x-height
+alphabetic`), so `size-adjust` gives the local font the web face's x-height
   as macOS Chrome reads it (the `x` outline; Linux Chrome reads OS/2
   `sxHeight`). The
   ascent, descent and line-gap overrides reproduce the metrics the alias uses:
@@ -566,8 +573,8 @@ face, resource, instance and repertoire covered by the evidence; unavailable
 platform fallbacks remain unverified. Do not silently alter authored size,
 spacing or line height to hide a transition.
 
-This is a queued boundary, not an implemented stability guarantee. Concrete
-laws and tolerances will follow the probes, with oracle review after the slice.
+The font-loading laws above are the stability guarantee; what they don't
+judge, including wrapping for arbitrary text, stays unverified.
 
 Every resolved core/adapter output includes the [shared spacing and prose tokens](spacing-tokens.md). Base UI also exposes the Radix-compatible aliases described in [its setup guide](base-ui-spacing.md).
 
