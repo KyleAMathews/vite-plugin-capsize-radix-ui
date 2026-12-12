@@ -1355,6 +1355,15 @@ export class Typography {
       fontNormalizationRules(scope, this.normalizedFontSizeAdjust)
     ))
       rules[selector] = { ...rules[selector], ...style }
+    // WebKit clips a placeholder at its own box, which a fractional DPR can
+    // put a device row inside the line box; the editor still clips it at its
+    // line box like the value, and horizontally it stays clipped.
+    rules[
+      `${scope} :where(input.rt-TextFieldInput,input.MuiInputBase-input,input.type-control-input,input[data-slot="input"]):is(:not([type]),[type="text"])::placeholder`
+    ] = {
+      "overflow-x": `clip`,
+      "overflow-y": `visible`,
+    }
     if (this.inputSourceBindings.some((binding) => binding.status === `ready`))
       rules[
         `${scope} :where(input.rt-TextFieldInput,input.MuiInputBase-input,input.type-control-input):is(:not([type]),[type="text"]):not(pre *,code *,kbd *,samp *,.rt-Code *,pre,code,kbd,samp,.rt-Code)`
