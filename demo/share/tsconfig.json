@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "../..",
+    "resolveJsonModule": true
+  },
+  "include": [
+    "*.ts",
+    "*.tsx",
+    "../*.ts",
+    "../*.tsx",
+    "../shadcn",
+    "../../src/typography"
+  ]
+}

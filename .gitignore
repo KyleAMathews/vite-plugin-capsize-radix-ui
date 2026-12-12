@@ -142,3 +142,6 @@ docs/evidence/
 
 # Match workspace dependency symlinks as well as directories.
 node_modules
+
+# Shareable demo build output
+demo/share/.generated/

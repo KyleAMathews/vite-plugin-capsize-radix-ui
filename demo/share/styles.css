@@ -1,0 +1,343 @@
+/* Page chrome for the shareable demo. The library's own CSS styles only the
+   specimen, the "with" panels and the stack preview. */
+:root {
+  --ink: #1d1f1c;
+  --muted: #565c52;
+  --paper: #f7f6f2;
+  --card: #ffffff;
+  --line: #d9d8cf;
+  --accent: #3a46b8;
+  --before: #c2412d;
+  --after: #2b46c2;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    16px/1.5 system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+a {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hero {
+  padding: 3.5rem 0 2.5rem;
+}
+.kicker {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.hero-specimen {
+  max-width: 44rem;
+}
+.hero-specimen h1 {
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+}
+.pairings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.6rem;
+  margin: 2rem 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+.pairings legend {
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+.pairing {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.pairing[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.pairing-title {
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+.pairing-fonts {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.jump {
+  font-weight: 600;
+}
+
+.compare,
+.stack {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.compare-head {
+  max-width: 44rem;
+  margin-bottom: 1.25rem;
+}
+.compare-head h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+.compare-head p {
+  margin: 0;
+  color: var(--muted);
+}
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1rem;
+}
+.panel {
+  margin: 0;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.panel figcaption {
+  margin-bottom: 0.9rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Font arrival: the paragraph swaps between the font shown while loading
+   and the web font (a discrete font-family animation; works without JS). */
+@keyframes font-swap {
+  0% {
+    font-family: var(--loading);
+    color: var(--before);
+  }
+  50% {
+    font-family: var(--loaded);
+    color: var(--after);
+  }
+}
+.swap {
+  min-height: 7.5rem;
+}
+.swap p {
+  margin: 0 0 0.6rem;
+  animation: font-swap 2.4s steps(1, end) infinite;
+}
+.paused .swap p,
+.paused .swap-marker {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .swap p {
+    animation: none;
+  }
+}
+.swap-marker {
+  display: block;
+  width: fit-content;
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  background: #ece9dd;
+  color: var(--ink);
+  font:
+    600 0.8rem/1.4 system-ui,
+    sans-serif;
+}
+.swatch-loading {
+  color: var(--before);
+  font-weight: 600;
+}
+.swatch-loaded {
+  color: var(--after);
+  font-weight: 600;
+}
+.pause {
+  margin-top: 0.8rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+}
+.plain-text p {
+  font-size: 17px;
+  line-height: 1.5;
+}
+.measure {
+  min-height: 1.5em;
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Rhythm: dashed boxes show each block's box. */
+.flow > * {
+  outline: 1px dashed #9aa3c9;
+}
+.plain-flow h3 {
+  margin: 0 0 0.5em;
+  font-family: var(--heading-family);
+  font-size: var(--heading-size);
+  line-height: 1.2;
+}
+.plain-flow p {
+  margin: 0 0 1em;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.theme-flow {
+  display: grid;
+  gap: var(--type-rhythm);
+}
+.theme-flow > * {
+  margin: 0;
+}
+
+/* Nested Radix Theme roots, not whole pages. */
+.controls.radix-themes,
+.preview-card.radix-themes {
+  min-height: 0;
+}
+.control-row,
+.preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Try it in your stack. */
+.stack-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.stack-libraries {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.stack-libraries legend,
+.stack-controls label {
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.stack-controls label {
+  display: grid;
+  gap: 0.3rem;
+}
+.stack-libraries button,
+.code-tabs button,
+.stack-controls select {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+}
+.stack-libraries button[aria-pressed="true"],
+.code-tabs button[aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.stack-libraries button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.soon {
+  font-size: 0.75rem;
+}
+.stack-preview {
+  margin-bottom: 1rem;
+}
+.preview-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.preview-card > * {
+  margin: 0;
+}
+.code {
+  border: 1px solid #2a2d28;
+  border-radius: 12px;
+  background: #1d1f1c;
+  color: #eceae2;
+}
+.code-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.6rem;
+  border-bottom: 1px solid #3a3d37;
+}
+.code-tabs button {
+  border-color: #3a3d37;
+  background: transparent;
+  color: #eceae2;
+}
+.code-tabs .copy {
+  margin-left: auto;
+}
+.code pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow: auto;
+  font:
+    13px/1.55 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+}
+.site-footer {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pairing {
+    transition: border-color 0.15s;
+  }
+}
