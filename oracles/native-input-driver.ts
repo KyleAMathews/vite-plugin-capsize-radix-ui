@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import { fileURLToPath } from "node:url"
 import { launchReceivingBrowser } from "./browser-launch"
 import { compareLanes } from "./raster-alignment"
@@ -312,11 +313,22 @@ export async function renderNativeInputs(
           await document.fonts.ready
         }, requestedFaces)
       }
-      const key = JSON.stringify({
-        compiled,
-        sources: receiver?.sources.map((s) => [s.family, s.resource, s.css]),
-        keyboard: receiver?.keyboard,
-      })
+      // The outcome cache is keyed by a digest: the compiled themes and the
+      // sources' CSS (base64 fonts) run to 9-53 MB of JSON per history, and
+      // keeping that JSON as the key grew a worker to several GB.
+      const key = createHash(`sha256`)
+        .update(
+          JSON.stringify({
+            compiled,
+            sources: receiver?.sources.map((s) => [
+              s.family,
+              s.resource,
+              s.css,
+            ]),
+            keyboard: receiver?.keyboard,
+          })
+        )
+        .digest(`hex`)
       const resolve = (measured: InputGeometry[], current: InputPlan) =>
         measured.map((g) => ({
           key: g.key,
