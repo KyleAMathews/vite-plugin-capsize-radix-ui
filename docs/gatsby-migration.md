@@ -23,15 +23,34 @@ one that blog needed.
      typography.js: each is called with `({ rhythm, scale }, options, styles)`
      in typography.js's order, and its rules come after the theme's, inside
      its scope, outranking the theme's own rules. `plugins: [new CodePlugin()]`
-     from `typography-plugin-code` works unchanged: its chip, `pre` box and
-     no-break spaces apply. A plugin's `font-size`, `line-height`, margins and
-     `font-family` on text elements the engine sizes are left out, with one
-     console warning naming them; for the code plugin that is its font stack,
-     so set `codeFontFamily` to it (`SFMono-Regular, Consolas, Roboto Mono,
+     from `typography-plugin-code` works unchanged: its chip, `pre` box, code
+     block line height (`pre` and `pre code` at 1.42), `pre code`
+     background reset and no-break spaces apply. A plugin's `font-size`,
+     margins and `font-family` on text elements the engine sizes are left
+     out, and so is its `line-height` outside a code block, with one console
+     warning naming them; for the code plugin that is its font stack, so set
+     `codeFontFamily` to it (`SFMono-Regular, Consolas, Roboto Mono,
 Droid Sans Mono, Liberation Mono, Menlo, Courier, monospace`). Your own
      `overrideThemeStyles` rules are kept as written, including such
      properties: `pre { lineHeight: 1.22 }` applies, but the engine still
-     sizes inline code to 92% of the surrounding lowercase.
+     sizes inline code to 92% of the surrounding lowercase. A hook rule
+     outranks a theme rule only for the properties they both set, so merging
+     a site rule into a plugin's (for example `tt,code { fontSize }` into the
+     code plugin's) does not lift the plugin's other declarations over its
+     own more specific rules.
+   - Your own class rules win over the theme's prose rules, as they won over
+     typography.js's element rules: the theme's rules for headings,
+     paragraphs, lists and other elements carry only the element part of
+     their selector's weight (`h3` is (0,0,1)), so a class (0,1,0) such as
+     emotion's sets their margins and sizes. Blog-port fix, 2026-12-12.
+   - The plain-CSS stylesheet starts with typography.js's base reset:
+     `html { box-sizing: border-box }`, `*, *::before, *::after { box-sizing:
+inherit }` and normalize's `body { margin: 0 }`. `baseReset: false`
+     leaves your own reset; `includeNormalize: false` drops only the body
+     margin, as in typography.js. The rest of normalize.css is not emitted.
+     The adapters (Radix, MUI, Mantine, shadcn, Base UI) keep their host's
+     reset, and `toJSON()` does not include it. Decision by Kyle Mathews
+     (GitHub KyleAMathews), 2026-12-12.
    - Measure the site's font files once (`typography-next-measure-fonts`) and
      pass them as `{ fonts }`. Without them the faces are not sized and the
      page gets no local fallback faces or font-loading snippet.

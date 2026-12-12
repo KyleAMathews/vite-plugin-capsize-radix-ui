@@ -45,12 +45,19 @@ Native font kerning,
 ligature and tabular-number properties replace legacy prefixed feature flags.
 
 The current scale steps, explicit line-height rules and Inter normalization
-remain the new engine's contract. This does not add global normalize.css,
-forced page scrollbars, old rhythm snapping or the old integer font-size
-parsing. typography.js's `plugins`, `overrideStyles` and
-`overrideThemeStyles` are supported (decision by Kyle Mathews, 2026-12-12;
-see `src/typography/theme-overrides.ts` and docs/gatsby-migration.md), with
-the theme's own `rhythm` and `scale`. Demo-specific quote colors, inline-code
+remain the new engine's contract. This does not add the rest of
+normalize.css, forced page scrollbars, old rhythm snapping or the old integer
+font-size parsing. The plain-CSS stylesheet does carry typography.js's base
+reset (`html` box-sizing border-box, everything else inheriting it, and
+normalize's `body { margin: 0 }`), with `baseReset: false` to leave it out
+and `includeNormalize: false` to drop the body margin, as in typography.js;
+the adapters keep their host's reset (decision by Kyle Mathews, GitHub
+KyleAMathews, 2026-12-12). The prose rules weigh only their element part, as
+typography.js's bare element rules did, so a site's class rule sets a prose
+heading's or paragraph's margins and size. typography.js's `plugins`,
+`overrideStyles` and `overrideThemeStyles` are supported (decision by Kyle
+Mathews, 2026-12-12; see `src/typography/theme-overrides.ts` and
+docs/gatsby-migration.md), with the theme's own `rhythm` and `scale`. Demo-specific quote colors, inline-code
 backgrounds and article metadata spacing stay in the demo stylesheet.
 
 ## Oracle design and verification

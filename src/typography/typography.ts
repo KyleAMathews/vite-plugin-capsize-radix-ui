@@ -118,6 +118,14 @@ export interface TypographyOptions {
   plugins?: ThemeStyleHooks[`plugins`]
   overrideStyles?: ThemeStyleHooks[`overrideStyles`]
   overrideThemeStyles?: ThemeStyleHooks[`overrideThemeStyles`]
+  /**
+   * typography.js's base reset in the plain-CSS stylesheet (default true):
+   * `html` box-sizing border-box, everything else inheriting it, and
+   * normalize's `body { margin: 0 }`. `false` leaves the page's own reset.
+   */
+  baseReset?: boolean
+  /** typography.js's option: `false` drops the reset's normalize part (body margin). */
+  includeNormalize?: boolean
 }
 /**
  * typography.js's default text color, used by the plain-CSS stylesheet when a
@@ -128,9 +136,34 @@ export interface TypographyOptions {
 export const typographyJsBodyColor = `hsla(0,0%,0%,0.8)`
 /** A theme's options with defaults applied; the hooks stay optional. */
 export type ResolvedTypographyOptions = Required<
-  Omit<TypographyOptions, `plugins` | `overrideStyles` | `overrideThemeStyles`>
+  Omit<
+    TypographyOptions,
+    | `plugins`
+    | `overrideStyles`
+    | `overrideThemeStyles`
+    | `baseReset`
+    | `includeNormalize`
+  >
 > &
-  ThemeStyleHooks
+  ThemeStyleHooks &
+  Pick<TypographyOptions, `baseReset` | `includeNormalize`>
+/**
+ * typography.js's base reset, as typography.js 0.16 emits it: createStyles'
+ * `html { box-sizing: border-box }` and `*, *:before, *:after { box-sizing:
+ * inherit }`, and normalize's `body { margin: 0 }` (dropped with
+ * includeNormalize: false). Unscoped, before the theme, so a page's own rules
+ * win. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the
+ * typography.js-style API emits it by default, with an option to turn it off;
+ * the adapters keep their host's reset.
+ */
+function typographyJsReset(o: ResolvedTypographyOptions) {
+  if (o.baseReset === false) return ``
+  return [
+    `html {\n  box-sizing: border-box;\n}`,
+    `*, *::before, *::after {\n  box-sizing: inherit;\n}`,
+    ...(o.includeNormalize === false ? [] : [`body {\n  margin: 0;\n}`]),
+  ].join(`\n`)
+}
 const warnedHooks = new WeakSet<object>()
 export interface StylesheetOptions {
   adapter?: `css` | `radix` | `base-ui`
@@ -1587,7 +1620,13 @@ export class Typography {
     )
     // typography.js's hooks come after every theme rule, in their own scope.
     const hooks = this[themeStyleHooks](options?.scope ?? `.typography`).css
-    return hooks ? `${optimized}\n\n${hooks}` : optimized
+    // The plain-CSS stylesheet is the typography.js-style one: it starts with
+    // typography.js's base reset. Adapters keep their host's reset.
+    const reset =
+      (options?.adapter ?? `css`) === `css` && !options?.[hostTextColor]
+        ? typographyJsReset(this.options)
+        : ``
+    return [reset, optimized, hooks].filter(Boolean).join(`\n\n`)
   }
 
   createStyles(options?: StylesheetOptions): string {
