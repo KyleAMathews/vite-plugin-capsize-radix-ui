@@ -229,8 +229,20 @@ export function mount(input: {
         el.remove()
         return n
       })
+    // An open end edge lets the last child's end margin collapse out of the
+    // flow root; it is part of the flow's extent (decision by Kyle Mathews,
+    // 2026-12-12: the flow root's end edge is open, as in typography.js).
+    const ps = getComputedStyle(parent),
+      lastChild = parent.lastElementChild,
+      trailing =
+        ps.display === `block` &&
+        parseFloat(ps.paddingBottom) === 0 &&
+        parseFloat(ps.borderBottomWidth) === 0 &&
+        lastChild
+          ? parseFloat(getComputedStyle(lastChild).marginBottom)
+          : 0
     return {
-      height: p.height,
+      height: p.height + trailing,
       baselines,
       requests,
       trimFloors,

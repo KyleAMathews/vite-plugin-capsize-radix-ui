@@ -29,8 +29,6 @@ export function createProseStyles({
     half = `${gap / 2}px`
   return {
     [prose]: {
-      display: `flex`,
-      "flex-direction": `column`,
       "overflow-wrap": `break-word`,
       "font-kerning": `normal`,
       "font-variant-ligatures": `common-ligatures contextual`,

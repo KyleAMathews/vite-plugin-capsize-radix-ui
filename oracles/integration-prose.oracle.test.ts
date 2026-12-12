@@ -104,8 +104,9 @@ function model(h: ProsePlan, trace: readonly Observation[]) {
                 rawSize * (j === 0 && p.targetHeading ? p.heading : p.leading),
               cap = (size * 1490) / 2048,
               input = raw?.requests[j],
-              gap =
-                p.context === `prose` && j < p.count - 1 ? p.base * p.gap : 0
+              // Prose's end edge is open: the last block keeps its gap too
+              // (decision by Kyle Mathews, 2026-12-12).
+              gap = p.context === `prose` ? p.base * p.gap : 0
             return {
               size,
               line,
@@ -125,7 +126,20 @@ function model(h: ProsePlan, trace: readonly Observation[]) {
           origin += n.start + 2 * n.line + n.end
           return [first, first + n.line]
         })
-        return [host, { nodes, baselines, height: Math.max(0, origin) }]
+        // The root box can't be shorter than 0; in prose the last end
+        // margin then collapses out of the open end edge (2026-12-12).
+        const trailing =
+          p.context === `prose` && nodes.length
+            ? nodes[nodes.length - 1].end
+            : 0
+        return [
+          host,
+          {
+            nodes,
+            baselines,
+            height: Math.max(0, origin - trailing) + trailing,
+          },
+        ]
       })
     )
   )

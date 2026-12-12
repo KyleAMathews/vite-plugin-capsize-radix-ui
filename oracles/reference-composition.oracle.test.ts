@@ -48,6 +48,13 @@
  * General spacing uses normalized body size independently of leading; list and
  * quote insets use 1.5 body sizes, tables 1 inline and .75 vertically.
  * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23.
+ *
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the flow root is
+ * not a flex column — display: flow-root at its start edge with one-sided
+ * margins; its end edge is open, so the last child keeps its normal bottom
+ * margin and collapses with following content as in typography.js; .type-flow
+ * (author-written gap) stays flex. The raw Inter control is therefore ordinary
+ * block flow with an open end for prose, and a flex column only for .type-flow.
  */
 import fc from "fast-check"
 import { codeAnchors } from "./code-font-inputs"
@@ -267,7 +274,7 @@ oracleProperty({
   ],
   law: {
     statement: `Managed prose preserves authored Inter reference positions while retaining profile protection and accounting for nested boundaries once.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: profiles consume surrounding authored space rather than enlarging it; keep size, line height and rhythm fixed.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: profiles consume surrounding authored space rather than enlarging it; keep size, line height and rhythm fixed. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the flow root is not a flex column; its start edge is contained with one-sided margins and its end edge is open as in typography.js (.type-flow stays flex).`,
     limits: `Finite loaded faces and explicit multiline paragraph/heading/nested-list/quote trees; Raw Inter baseline rounding .55px per block; local reference positions .12px; envelope .06px. Not arbitrary CSS or universal ink safety.`,
   },
   histories: {

@@ -14,12 +14,13 @@ import {
   codeInlineStyle,
   resizedCodeSourceStyle,
 } from "./code-styles"
+import { flowEnd, flowFirst, flowLast, flowStart } from "./block-flow"
 import { createReferenceLayout } from "./reference-layout"
 import { createTextStyle } from "./text-style"
 import type { Typography } from "./typography"
 import { fontNormalizationRules } from "./font-normalization"
 import { integrationSpacingUnit } from "./integration-spacing"
-import { hostTextColor } from "./internal-symbols"
+import { flowNativeMargin, hostTextColor } from "./internal-symbols"
 
 // Native Emotion rules live outside emitted CSS scopes. Exclude every marked
 // descendant root before decorating labels, including foreign host themes.
@@ -135,7 +136,11 @@ function createMuiScalarThemeOptions(
   const editorHeight = tokens[2].fontSize * 1.4375
   const inputBox = typography.inputLineBoxCSS(3)
   const stylesheet = unnestedRules(
-    typography.toJSON({ density, [hostTextColor]: true })
+    typography.toJSON({
+      density,
+      [hostTextColor]: true,
+      [flowNativeMargin]: muiMarginBound(typography, density),
+    })
   )
   const root = cssObject(stylesheet[`.typography`])
   const role = (index: number, heading = false) => {
@@ -176,12 +181,20 @@ function createMuiScalarThemeOptions(
           marginBlockEnd: `calc(var(--type-margin-end, 0px) + var(--type-after-offset))`,
           flexShrink: 0,
         },
+      // Managed block flow (block-flow.ts): the carry keeps sibling pairs
+      // additive; the first child's start and the last child's end carry none.
       ".type-prose > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)": {
-        marginBlockStart: `calc(var(--type-margin-start, 0px) + var(--type-before-offset))`,
-        marginBlockEnd: `calc(var(--type-margin-end, var(--type-prose-gap, ${typography.rhythm(o.blockMarginBottom)})) + var(--type-after-offset))`,
-        flexShrink: 0,
-        "&:last-child": {
-          marginBlockEnd: `calc(var(--type-margin-end, 0px) + var(--type-after-offset))`,
+        marginBlockStart: flowStart(
+          `var(--type-margin-start, 0px) + var(--type-before-offset)`
+        ),
+        marginBlockEnd: flowEnd(
+          `var(--type-margin-end, var(--type-prose-gap, ${typography.rhythm(o.blockMarginBottom)})) + var(--type-after-offset)`
+        ),
+        [`&${flowFirst}`]: {
+          marginBlockStart: `calc(var(--type-margin-start, 0px) + var(--type-before-offset))`,
+        },
+        [`&${flowLast}`]: {
+          marginBlockEnd: `calc(var(--type-margin-end, ${typography.rhythm(o.blockMarginBottom)}) + var(--type-after-offset))`,
         },
       },
       "&.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)": {
@@ -363,8 +376,16 @@ function createMuiScalarThemeOptions(
       scope: `.${className}`,
       density,
       [hostTextColor]: true,
+      [flowNativeMargin]: muiMarginBound(typography, density),
     }),
   }
+}
+
+/** MUI's spacing(8): the native margin bound for managed prose (block-flow.ts). */
+function muiMarginBound(typography: Typography, density: number) {
+  return (
+    64 * integrationSpacingUnit(Number.parseFloat(typography.rhythm()), density)
+  )
 }
 
 /** Compile native MUI roles and spacing at the same CSS queries as core prose. */

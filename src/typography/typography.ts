@@ -20,6 +20,7 @@ import { responsivePatches, responsiveQuery } from "./responsive"
 import {
   declarationMap,
   hostTextColor,
+  flowNativeMargin,
   scalarStylesheet,
   themeStyleHookKeys,
   themeStyleHooks,
@@ -61,9 +62,13 @@ import {
 import { createTextStyle, type VerticalProfile } from "./text-style"
 import { createReferenceLayout } from "./reference-layout"
 import {
-  blockFlowEnabled,
-  blockFlowManaged,
-  blockFlowRules,
+  flowBlocks,
+  flowCarry,
+  flowEnd,
+  flowFirst,
+  flowLast,
+  flowRootRules,
+  flowStart,
 } from "./block-flow"
 import { resolveThemeMeasures } from "./theme-measures"
 import { createProseStyles } from "./prose-styles"
@@ -178,6 +183,8 @@ export interface StylesheetOptions {
   density?: number
   /** Package-private: the adapter's host owns the text color. */
   [hostTextColor]?: boolean
+  /** Package-private: native margin bound for the prose flow carry. */
+  [flowNativeMargin]?: number
 }
 export interface TypographyToken {
   step: number
@@ -1391,65 +1398,58 @@ export class Typography {
         ...block(tokens[index], true),
         color: o.headerColor,
       }
-    // A noncollapsing parent makes both profile corrections additive. The
-    // heading reset above remains the authored margin outside managed flow.
-    rules[
-      `:where(${scope} .type-prose) > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)`
-    ] = {
-      "margin-block-start": `var(--type-before-offset, 0px)`,
-      "margin-block-end": `calc(${this.rhythm(o.blockMarginBottom)} + var(--type-after-offset, 0px))`,
-      "flex-shrink": `0`,
-    }
-    // Match the heading selector specificity while keeping this rule last.
-    for (let i = 1; i <= 6; i++)
-      rules[`:where(${scope} .type-prose) > h${i}`] = {
-        "margin-block-start": `var(--type-before-offset, 0px)`,
-        "margin-block-end": `calc(${this.rhythm(o.blockMarginBottom)} + var(--type-after-offset, 0px))`,
-      }
-    rules[`:where(${scope} .type-prose) > :last-child`] = {
-      "margin-block-end": `var(--type-after-offset, 0px)`,
-    }
-    if (blockFlowEnabled()) {
-      // PROTOTYPE (flow-flex): block flow with one-sided margins; see block-flow.ts.
+    // Managed flow in block layout (block-flow.ts): one-sided carry keeps every
+    // sibling pair additive; the first child's start and the last child's end
+    // carry nothing, and the end edge stays open as in typography.js.
+    {
       const gap = this.rhythm(o.blockMarginBottom)
-      const prose = `${scope} .type-prose`
-      const managedSel = `${prose} > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)`
-      rules[managedSel] = { ...rules[managedSel], ...blockFlowManaged(gap) }
-      for (let i = 1; i <= 6; i++)
-        rules[`${prose} > h${i}`] = blockFlowManaged(gap)
-      rules[`${prose} > :first-child`] = {
+      // Plain-element rules weigh only their own selector (prose-styles.ts).
+      const flow = `:where(${scope} .type-prose)`
+      const base = Object.keys(rules).find((k) =>
+        k.startsWith(`${flow} :where(h1, h2, h3, h4, h5, h6, hgroup`)
+      )
+      if (base) delete rules[base][`flex-shrink`]
+      rules[
+        `${flow} > :where(${flowBlocks}):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))`
+      ] = {
+        "margin-block-start": flowStart(`0px`),
+        "margin-block-end": flowEnd(gap),
+      }
+      rules[`${flow} > hr`] = {
+        "margin-block-start": flowStart(`0px`),
+        "margin-block-end": flowEnd(`${parseFloat(gap) - 1}px`),
+      }
+      const managed = {
+        "margin-block-start": flowStart(`var(--type-before-offset, 0px)`),
+        "margin-block-end": flowEnd(`${gap} + var(--type-after-offset, 0px)`),
+      }
+      rules[`${flow} > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)`] =
+        managed
+      // Match the heading selector specificity while keeping this rule last.
+      for (let i = 1; i <= 6; i++) rules[`${flow} > h${i}`] = managed
+      rules[`${flow} > ${flowFirst}`] = {
         "margin-block-start": `var(--type-before-offset, 0px)`,
       }
-      const base = Object.keys(rules).find((k) =>
-        k.startsWith(`${prose} :where(h1, h2, h3, h4, h5, h6, hgroup`)
-      )
-      if (base)
-        rules[base] = {
-          ...rules[base],
-          "margin-block-end": `calc(${gap} + var(--type-next-before, 0px))`,
-        }
-      const roleOf = (t: TypographyToken, heading: boolean) => ({
-        fontSize: t.fontSize,
-        lineHeight:
-          (heading ? t.headingLineHeight! : t.bodyLineHeight!) / t.fontSize,
-      })
-      const roles = [
-        {
-          next: `:where(p, ul, ol, blockquote):not(.rt-Text):not(.MuiTypography-root)`,
-          ...roleOf(body, false),
-        },
-        ...[6, 5, 4, 3, 2, 1].map((index, i) => ({
-          next: `h${i + 1}:not(.rt-Heading):not(.MuiTypography-root)`,
-          ...roleOf(tokens[index], true),
-        })),
-      ]
-      const {
-        display: _d,
-        "flex-direction": _f,
-        ...rootRest
-      } = rules[prose] ?? {}
-      Object.assign(rules, blockFlowRules(scope, roles, o.profile))
-      rules[prose] = { ...rootRest, ...rules[prose] }
+      rules[`${flow} > ${flowLast}`] = {
+        "margin-block-end": `calc(${gap} + var(--type-after-offset, 0px))`,
+      }
+      rules[`${flow} > hr${flowLast}`] = {
+        "margin-block-end": `${parseFloat(gap) - 1}px`,
+      }
+      for (const [selector, declarations] of Object.entries(
+        flowRootRules(
+          scope,
+          flowCarry(
+            tokens,
+            o.profile,
+            options[flowNativeMargin] ??
+              (adapter === `radix` || adapter === `base-ui`
+                ? parseFloat(radixSpacing(body.fontSize, density)[`--space-9`])
+                : 0)
+          )
+        )
+      ))
+        rules[selector] = { ...rules[selector], ...declarations }
     }
     if (adapter === `radix` || adapter === `base-ui`)
       Object.assign(root, radixSpacing(body.fontSize, density))
@@ -1521,17 +1521,20 @@ export class Typography {
       }
       // Native margin presence stays distinct from zero at each breakpoint.
       // A terminal child discards only the implicit prose gap.
+      // Managed block flow (block-flow.ts): the same carry as plain blocks.
+      const radixFlowStart = `var(--margin-top, 0px) + var(--type-before-offset, 0px)`,
+        radixFlowEnd = `var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)}) + var(--type-after-offset, 0px)`
       rules[`${scope} .type-prose > :is(p.rt-Text, div.rt-Text, .rt-Heading)`] =
         {
-          "margin-block-start": `calc(var(--margin-top, 0px) + var(--type-before-offset, 0px))`,
-          "margin-block-end": `calc(var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)}) + var(--type-after-offset, 0px))`,
-          "flex-shrink": `0`,
+          "margin-block-start": flowStart(radixFlowStart),
+          "margin-block-end": flowEnd(radixFlowEnd),
         }
       rules[
-        `${scope} .type-prose > :is(p.rt-Text, div.rt-Text, .rt-Heading):last-child`
-      ] = {
-        "margin-block-end": `calc(var(--margin-bottom, 0px) + var(--type-after-offset, 0px))`,
-      }
+        `${scope} .type-prose > :is(p.rt-Text, div.rt-Text, .rt-Heading)${flowFirst}`
+      ] = { "margin-block-start": `calc(${radixFlowStart})` }
+      rules[
+        `${scope} .type-prose > :is(p.rt-Text, div.rt-Text, .rt-Heading)${flowLast}`
+      ] = { "margin-block-end": `calc(${radixFlowEnd})` }
       rules[
         `${scope} :where(.rt-TextFieldRoot, .rt-BaseButton, .rt-SelectTrigger)`
       ] = {
@@ -1611,17 +1614,6 @@ export class Typography {
     if (adapter === `radix`)
       Object.assign(rules, radixButtonSourceRules(this, scope))
     Object.assign(rules, paragraphStyles(this, scope))
-    if (blockFlowEnabled())
-      // PROTOTYPE (flow-flex): a paragraph's end also carries the next block's before-offset.
-      for (const key of Object.keys(rules))
-        if (/\.type-prose > p[^ ]*:has\(\+ p\)$/.test(key)) {
-          const end = rules[key][`margin-block-end`]
-          if (end?.startsWith(`calc(`))
-            rules[key] = {
-              ...rules[key],
-              "margin-block-end": `${end.slice(0, -1)} + var(--type-next-before, 0px))`,
-            }
-        }
     return rules
   }
 

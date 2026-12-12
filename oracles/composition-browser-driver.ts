@@ -95,7 +95,7 @@ export async function renderComposition(
         document.querySelector(`#mount`)!.innerHTML =
           `<style>${css}</style><div id="managed"><article class="${h.shape === `flow` ? `type-flow` : `type-prose`}">${content}</article></div><article id="control">${content}</article>`
         const style = document.createElement(`style`)
-        style.textContent = `#managed article,#control{white-space:nowrap;width:480px;padding:${h.inset}px;margin:0;border:0} #managed .type-flow{gap:${h.size * h.spacing}px} #managed{font-family:"${h.font}"} #control{font:400 ${h.size}px/${h.size * h.leading}px Inter;display:flex;flex-direction:column} #control :where(p,h1,ul,ol,blockquote){padding:0;margin:0 0 ${h.size * h.spacing}px} #control :where(ul,ol){margin-left:${1.5 * h.size}px;list-style-position:outside} #control h1{font-size:${h.size * h.ratio}px;line-height:${h.size * h.ratio * 1.1}px;font-weight:400} #control li{margin:0 0 ${(h.size * h.spacing) / 2}px;padding:0} #control li>p{margin-bottom:${(h.size * h.spacing) / 2}px} #control li>:is(ul,ol){margin-block:${(h.size * h.spacing) / 2}px} #control :where(blockquote,li)>:last-child,#control li:last-child,#control>:last-child{margin-bottom:0} #control blockquote{margin-inline:${1.5 * h.size}px} #control li::marker{line-height:0}`
+        style.textContent = `#managed article,#control{white-space:nowrap;width:480px;padding:${h.inset}px;margin:0;border:0} #managed .type-flow{gap:${h.size * h.spacing}px} #managed{font-family:"${h.font}"} #control{font:400 ${h.size}px/${h.size * h.leading}px Inter;${h.shape === `flow` ? `display:flex;flex-direction:column` : `display:block`}} #control :where(p,h1,ul,ol,blockquote){padding:0;margin:0 0 ${h.size * h.spacing}px} #control :where(ul,ol){margin-left:${1.5 * h.size}px;list-style-position:outside} #control h1{font-size:${h.size * h.ratio}px;line-height:${h.size * h.ratio * 1.1}px;font-weight:400} #control li{margin:0 0 ${(h.size * h.spacing) / 2}px;padding:0} #control li>p{margin-bottom:${(h.size * h.spacing) / 2}px} #control li>:is(ul,ol){margin-block:${(h.size * h.spacing) / 2}px} #control :where(blockquote,li)>:last-child,#control li:last-child${h.shape === `flow` ? `,#control>:last-child` : ``}{margin-bottom:0} #control blockquote{margin-inline:${1.5 * h.size}px} #control li::marker{line-height:0}`
         document.querySelector(`#mount`)!.append(style)
         // Settle a face first used after the wait (oracles/settle.ts#settleInPage).
         for (let wait = 0; ; wait++) {
@@ -116,8 +116,20 @@ export async function renderComposition(
                 : document.getElementById(id)
             )!,
             rect = root.getBoundingClientRect()
+          // An open end edge (block flow without bottom padding or border)
+          // lets the last child's end margin collapse out of the root; that
+          // margin is part of the flow's extent (decision 2026-12-12: the flow
+          // root's end edge is open, as in typography.js).
+          const rs = getComputedStyle(root),
+            last = root.lastElementChild,
+            open =
+              rs.display === `block` &&
+              parseFloat(rs.paddingBottom) === 0 &&
+              parseFloat(rs.borderBottomWidth) === 0,
+            trailing =
+              open && last ? parseFloat(getComputedStyle(last).marginBottom) : 0
           return {
-            height: rect.height,
+            height: rect.height + trailing,
             baselines: [...root.querySelectorAll(`[data-baseline]`)].map(
               (e) => e.getBoundingClientRect().top - rect.top
             ),

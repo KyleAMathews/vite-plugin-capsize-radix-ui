@@ -124,14 +124,18 @@ function compileProseScenes(h: ProsePlan) {
         className: `managed-radix`,
         density: current.density,
       }),
-      m = createMuiThemeOptions(t, { density: current.density })
+      m = createMuiThemeOptions(t, {
+        className: `managed-mui`,
+        density: current.density,
+      })
     if (r.status !== `ready` || m.status !== `ready`)
       throw new Error(`Unexpected unverified numeric theme`)
     return {
       initial: h,
       h: current,
       width: [519, 520, 521, 599, 600, 601, 519][i],
-      css: `${r.css}\n${t.toString({ scope: `.managed-mui` })}`,
+      // The adapter's own stylesheet, as an MUI app loads it.
+      css: `${r.css}\n${m.css}`,
       radix: r.rootProps,
       mui: prepareMuiCallback(m.options, [
         {},
