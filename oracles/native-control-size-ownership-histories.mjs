@@ -89,6 +89,18 @@ export const inheritanceHistories = [
       ancestorSize: `6`,
     },
   ]),
+  // Em, Strong and Quote nested (not merged) inside a Radix Button inherit the
+  // button's em and medium face: the button is their surrounding base face.
+  ...[`em`, `strong`, `quote`].flatMap((role) =>
+    [`1`, `3`].map((size) => ({
+      button: null,
+      standalone: true,
+      role,
+      child: null,
+      ancestor: `button`,
+      ancestorSize: size,
+    }))
+  ),
   ...[
     [`heading`, `em`],
     [`heading`, `quote`],

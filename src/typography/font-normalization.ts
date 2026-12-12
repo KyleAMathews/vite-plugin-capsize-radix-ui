@@ -187,6 +187,8 @@ export function fontSourceStyle(
 }
 
 // Carry the authored weight through a native family-only source boundary.
+// `button` is the native button's own base face (500 at the button's em),
+// separate from `medium`, the medium-weight emphasis at the surrounding em.
 export const sourceWeights = [
   `heading`,
   `regular`,
@@ -194,6 +196,7 @@ export const sourceWeights = [
   `medium`,
   `input`,
   `bold`,
+  `button`,
 ] as const
 export function sourceWeightContext(
   name?: (typeof sourceWeights)[number]
@@ -256,7 +259,7 @@ export function fontNormalizationRules(
     // Buttons own the medium face's size (a control base face, not emphasis).
     const owner = name === `medium` ? `button` : name
     rules[selector] = {
-      ...sourceWeightContext(name as (typeof sourceWeights)[number]),
+      ...sourceWeightContext(owner as (typeof sourceWeights)[number]),
       "--type-font-is-bold": `0`,
       "--type-font-normal-ratio": `var(--type-font-${owner}-ratio)`,
       "--type-font-italic-ratio": `var(--type-font-${owner}-italic-ratio)`,

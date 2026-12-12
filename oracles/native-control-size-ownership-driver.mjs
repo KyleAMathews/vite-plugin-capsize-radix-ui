@@ -174,6 +174,16 @@ async function run(batch) {
         e(`code`, null, leaf(i + `-ancestor`, `code`)),
         node
       )
+    if (h.ancestor === `button`)
+      node = e(
+        Radix.Button,
+        { size: h.ancestorSize ?? `2`, [`data-native-ancestor`]: i },
+        leaf(i + `-ancestor`, `source`),
+        ` `,
+        e(`code`, null, leaf(i + `-ancestor`, `code`)),
+        ` `,
+        node
+      )
     if (h.codeBlock) node = e(`pre`, { [`data-code-block`]: i }, node)
     return e(React.Fragment, { key: i }, node)
   }

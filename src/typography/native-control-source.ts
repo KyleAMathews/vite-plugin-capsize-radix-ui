@@ -42,6 +42,8 @@ function inheritedSource(
     size
   )
   const input = codeSourceStyle(weightContext(theme, 400), size)
+  // A native button's base face is 500 at the button's own em.
+  const button = codeSourceStyle(weightContext(theme, 500), size)
   type Weights = Record<(typeof sourceWeights)[number], string>
   const choose = (normal: string, values: Weights) =>
     `calc(${normal} * (1 - ${sourceWeights.map((name) => `var(--type-source-weight-${name}, 0)`).join(` - `)}) + ${sourceWeights.map((name) => `${values[name]} * var(--type-source-weight-${name}, 0)`).join(` + `)})`
@@ -84,7 +86,9 @@ function inheritedSource(
                       ? heading[key(normal)]
                       : name === `input`
                         ? input[key(normal)]
-                        : code[key(`${name}${suffix}`)],
+                        : name === `button`
+                          ? button[key(normal)]
+                          : code[key(`${name}${suffix}`)],
                   ])
                 ) as Weights
               ),
@@ -100,7 +104,9 @@ function inheritedSource(
                       ? heading[key(bold)]
                       : name === `input`
                         ? input[key(bold)]
-                        : code[key(bold)],
+                        : name === `button`
+                          ? button[key(bold)]
+                          : code[key(bold)],
                   ])
                 ) as Weights
               ),
@@ -159,7 +165,7 @@ function buttonSource(
       : {}),
     ...(role === `button`
       ? {
-          ...sourceWeightContext(`medium`),
+          ...sourceWeightContext(`button`),
           "--type-font-normal-ratio": `var(--type-font-button-ratio)`,
           "--type-font-italic-ratio": `var(--type-font-button-italic-ratio)`,
           "--type-font-bold-ratio": `var(--type-font-button-ratio)`,

@@ -30,6 +30,8 @@
  * nominal request; the check compares absolute source/code advances after
  * native animation and font completion.
  *
+ * Em, Strong and Quote nested in a Button (not merged) take the button's em
+ * and medium face as their surrounding base face.
  * Native Em, Strong and Quote keep inherited requests where native CSS gives
  * them1em; Heading wins an Em overlap, while Quote/Strong override Heading.
  * Strong keeps nativebold/inheritedslant, Quote nativeitalic/inheritedweight.
@@ -59,7 +61,7 @@ const input = JSON.parse(
   )
 )
 const authority = `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21/22/23/24: blended source normalization and native controls preserve native size choices; inline code is .92 actual normalized source lowercase. Existing native-source/lowercase and inline-code/lowercase laws.`
-const limits = `Finite exact-face Radix Button/Heading/Text/Em/Strong/Quote/Link SSR in Chromium at16px;80 static/default/responsive, ancestor, standalone and six actual asChild overlap histories with retained threshold returns. No other host, OS, loading/fallback, frame or focus claim.`
+const limits = `Finite exact-face Radix Button/Heading/Text/Em/Strong/Quote/Link SSR in Chromium at16px;86 static/default/responsive, Heading and Button ancestor (Em, Strong and Quote nested in a Button), standalone and six actual asChild overlap histories with retained threshold returns. No other host, OS, loading/fallback, frame or focus claim.`
 const observed = (trace) =>
   trace.find((o) => o.checkpoint === `rendered`)?.value
 const physical = (R, f) =>
@@ -143,6 +145,7 @@ const states = [
   `Quote-inherited`,
   `Link-native-size`,
   `plain-native-prefix`,
+  `Button-nested-inheritance`,
 ]
 const shared = {
   histories: { enumerated: histories, states },
@@ -189,6 +192,7 @@ const shared = {
           ]
         : []),
       ...(h.standalone ? [`plain-native-prefix`] : []),
+      ...(h.ancestor === `button` ? [`Button-nested-inheritance`] : []),
       `return`,
     ]
   },
