@@ -12,7 +12,12 @@
       "react/*": ["example/node_modules/@types/react/*"],
       "react-dom": ["example/node_modules/@types/react-dom"],
       "react-dom/*": ["example/node_modules/@types/react-dom/*"],
-      "@base-ui/react/*": ["example/node_modules/@base-ui/react/*"]
+      "@base-ui/react/*": ["example/node_modules/@base-ui/react/*"],
+      "react-aria-components": ["example/node_modules/react-aria-components"],
+      "@headlessui/react": ["example/node_modules/@headlessui/react"],
+      "@ark-ui/react/*": [
+        "example/node_modules/@ark-ui/react/dist/components/*"
+      ]
     }
   }
 }

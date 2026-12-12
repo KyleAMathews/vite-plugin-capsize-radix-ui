@@ -29,7 +29,12 @@
  * from the exact selected face's lowercase outline. A pure arithmetic model
  * reads authored inputs and independent font-file geometry; no CSS/token output enters
  * it. Semantic HTML and Base UI Button/Input/Dialog are receiving drivers for
- * the same properties. Constructed states require mixed fonts, profiles,
+ * the same properties, as are three unstyled libraries through the same packet
+ * (React Aria Components, Headless UI, Ark UI; oracles/headless-library-hosts.tsx):
+ * their Button, field Input and Dialog, plus a select trigger, a tab, a checkbox
+ * label and a menu item, each owing the body/control role, and a dialog title
+ * the heading role. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12:
+ * prove the unstyled libraries through the existing adapters. Constructed states require mixed fonts, profiles,
  * fractional sizes, live updates and missing evidence. Errors are observations.
  *
  * Chromium; sizes14..20 in half-pixel steps, ratio1.5..2.5, leading1.1..1.6,
@@ -47,12 +52,18 @@ import {
 import fc from "fast-check"
 import { afterAll } from "vitest"
 import { oracleProperty, pass, violation } from "@tanstack/oracles"
+import type { Observation } from "@tanstack/oracles"
 import {
   renderHeadlessIntegration,
   closeHeadlessIntegration,
 } from "./headless-integration-driver"
 import type { HeadlessPlan } from "./headless-integration-plan"
 import { codeAnchors } from "./code-font-inputs"
+import {
+  libraryHosts,
+  isLibraryHost,
+  libraryWidgets,
+} from "./headless-library-names"
 
 // Each axis has a distinct observable: size/ratio/leading affect role boxes;
 // fonts affect family selection, profile affects only exterior reserves, scope
@@ -192,6 +203,18 @@ const histories = {
     },
   ],
 }
+// Headless UI's Dialog always portals to its own root under <body>, so a
+// portal inside a neighboring scope cannot be constructed there (a limit).
+const historiesFor = (host: string) =>
+  host === `headless-ui`
+    ? {
+        ...histories,
+        states: histories.states.filter((s) => s !== `portal-nested`),
+        constructed: histories.constructed.filter(
+          (c) => !c.enters.includes(`portal-nested`)
+        ),
+      }
+    : histories
 const laws = [
   `role fidelity`,
   `reference composition`,
@@ -222,7 +245,7 @@ function model(h: HeadlessPlan) {
   })
 }
 afterAll(closeHeadlessIntegration)
-for (const host of [`semantic`, `base-ui`] as const)
+for (const host of [`semantic`, `base-ui`, ...libraryHosts] as const)
   for (const law of laws)
     oracleProperty<HeadlessPlan, ReturnType<typeof model>>({
       id: `${host}-headless-${law.replaceAll(` `, `-`)}`,
@@ -241,9 +264,9 @@ for (const host of [`semantic`, `base-ui`] as const)
           "scope readiness": `For every receiving scope, root/portal ownership matches the requested class, neighbors and nested scopes stay independent in either stylesheet order, and missing normal evidence returns visible structured unverified results.`,
         }[law],
         authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: raw CSS font-size is physical; normalized reference size governs library leading, spacing, profile and control geometry. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21/22: shared integration role, rhythm, profile, scope/control contracts and Base UI support.`,
-        limits: `Chromium, finite14..20px/four-family/three-profile domain and42px frames. Native-input paint, selects, custom render props and responsive recipes unfinished.`,
+        limits: `Chromium, finite14..20px/four-family/three-profile domain and42px frames. Native-input paint, select popups, custom render props and responsive recipes unfinished. Library hosts: React Aria Components 1.23, Headless UI 2.2, Ark UI 5.40; Headless UI cannot portal into a chosen container, so it has no portal-inside-a-neighboring-scope history.`,
       },
-      histories,
+      histories: historiesFor(host),
       model,
       reached: (h: HeadlessPlan) => [
         ...(h.body !== h.heading && !h.missing ? [`mixed`] : []),
@@ -253,7 +276,9 @@ for (const host of [`semantic`, `base-ui`] as const)
         ...(h.missing ? [`missing`] : []),
         ...(!h.explicit && !h.missing ? [`default`] : []),
         ...(h.outerLast && !h.missing ? [`reordered`] : []),
-        ...(h.portalInside && !h.missing ? [`portal-nested`] : []),
+        ...(h.portalInside && !h.missing && host !== `headless-ui`
+          ? [`portal-nested`]
+          : []),
         ...(h.childUpdate && h.updates && !h.missing ? [`child-updated`] : []),
         ...(!h.missing && h.body === `source-serif-4`
           ? [h.bodyWeight === 400 ? `serif-regular` : `serif-bold`]
@@ -294,42 +319,42 @@ for (const host of [`semantic`, `base-ui`] as const)
           )
             return fail(`ready scope missing`)
           if (law === `role fidelity`) {
-            for (const area of [p.root, p.portal])
-              for (const [key, size, line, font, weight, color] of [
-                [
-                  `body`,
-                  e.size,
-                  e.body,
-                  e.bodyFamily,
-                  h.bodyWeight,
-                  h.bodyColor,
-                ],
-                [
-                  `heading`,
-                  e.headingSize,
-                  e.heading,
-                  e.headingFamily,
-                  h.headingWeight,
-                  h.headingColor,
-                ],
-                [
-                  `button`,
-                  e.size,
-                  e.body,
-                  e.bodyFamily,
-                  h.bodyWeight,
-                  h.bodyColor,
-                ],
-                [
-                  `input`,
-                  e.size,
-                  e.body,
-                  e.bodyFamily,
-                  h.bodyWeight,
-                  h.bodyColor,
-                ],
-              ] as const) {
-                const t = area[key]
+            const bodyRole = [
+              e.size,
+              e.body,
+              e.bodyFamily,
+              h.bodyWeight,
+              h.bodyColor,
+            ] as const
+            const headingRole = [
+              e.headingSize,
+              e.heading,
+              e.headingFamily,
+              h.headingWeight,
+              h.headingColor,
+            ] as const
+            for (const [name, area] of [
+              [`root`, p.root],
+              [`portal`, p.portal],
+            ] as const) {
+              const roles: [string, Text | undefined, typeof bodyRole][] = [
+                [`body`, area.body, bodyRole],
+                [`heading`, area.heading, headingRole],
+                [`button`, area.button, bodyRole],
+                [`input`, area.input, bodyRole],
+              ]
+              // Every library widget the host renders owes its role: native
+              // button triggers (controlProps) and inherited text the body's,
+              // a dialog title (h1) the heading's. Dialog widgets are portal-only.
+              if (isLibraryHost(host))
+                for (const widget of libraryWidgets)
+                  if (name === `portal` || !widget.startsWith(`dialog-`))
+                    roles.push([
+                      `${name} ${widget}`,
+                      area.widgets?.[widget],
+                      widget === `dialog-title` ? headingRole : bodyRole,
+                    ])
+              for (const [key, t, [size, line, font, weight, color]] of roles) {
                 if (
                   !t ||
                   !near(t.size, physicalSize(size, font, weight)) ||
@@ -360,6 +385,7 @@ for (const host of [`semantic`, `base-ui`] as const)
                 )
                   return fail(`${key} role differs: ${JSON.stringify(t)}`)
               }
+            }
           } else if (law === `reference composition`) {
             for (const a of [p.root, p.portal])
               if (!near(a.gap, e.gap) || !near(a.flow, e.flow))
@@ -449,6 +475,36 @@ for (const host of [`semantic`, `base-ui`] as const)
               }
             }),
         },
+        // A library widget that loses its role, or is not observed at all, fails.
+        ...(isLibraryHost(host) && law === `role fidelity`
+          ? ([`wrong`, `missing`] as const).map((kind) => ({
+              name: `${kind} library widget role`,
+              law,
+              history: { constructed: `mixed fractional update` },
+              corrupt: (trace: readonly Observation[]) =>
+                trace.map((item) => {
+                  const o = item.value as HeadlessOutcome
+                  return {
+                    ...item,
+                    value: {
+                      ...o,
+                      phases: o.phases.map((p) => {
+                        const widgets = { ...p.root?.widgets }
+                        if (kind === `missing`) delete widgets[`menu-item`]
+                        else
+                          widgets[`select-trigger`] = {
+                            ...widgets[`select-trigger`]!,
+                            size: 13.333,
+                          }
+                        return p.root
+                          ? { ...p, root: { ...p.root, widgets } }
+                          : p
+                      }),
+                    },
+                  }
+                }),
+            }))
+          : []),
       ],
     })
 
@@ -470,6 +526,7 @@ interface Area {
   unmanaged: Text | null
   button: Text
   input: Text
+  widgets?: Record<string, Text>
   flow: number
   gap: number
   frameHeight: number

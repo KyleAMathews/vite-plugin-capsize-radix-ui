@@ -1,4 +1,5 @@
 import { canvasInkIsOutline } from "./platform-text"
+import type { LibraryHost } from "./headless-library-names"
 import { fileURLToPath } from "node:url"
 import { launchReceivingBrowser } from "./browser-launch"
 import { build } from "vite"
@@ -21,14 +22,33 @@ import type { HeadlessPlan } from "./headless-integration-plan"
 const browser = createBrowserHost(() => launchReceivingBrowser())
 const histories = createBrowserHistory(initialize)
 async function initialize(owner: HistoryOwner) {
-  const require = createRequire(
+  const examplePackage = fileURLToPath(
     new URL(`../example/package.json`, import.meta.url)
   )
+  const require = createRequire(examplePackage)
   const bundle = await build({
     configFile: false,
     logLevel: `error`,
     esbuild: { jsxDev: false },
     define: { "process.env.NODE_ENV": JSON.stringify(`production`) },
+    plugins: [
+      {
+        // The unstyled libraries live in the example workspace: resolve them
+        // as the example app would, honoring their package exports.
+        name: `example-workspace-libraries`,
+        async resolveId(id, _importer, options) {
+          if (
+            /^(react-aria-components|@headlessui\/react|@ark-ui\/react)(\/|$)/.test(
+              id
+            )
+          )
+            return this.resolve(id, examplePackage, {
+              ...options,
+              skipSelf: true,
+            })
+        },
+      },
+    ],
     resolve: {
       alias: Object.fromEntries(
         [`react`, `react-dom`, `@base-ui/react`].map((name) => [
@@ -67,12 +87,9 @@ async function initialize(owner: HistoryOwner) {
   }, canvasInkIsOutline())
   // Which engine shapes the page: tracked runs follow its source-shaping
   // policy (advancePolicyFor in oracles/source-text-observation.ts).
-  await p.evaluate(
-    (engine) => {
-      ;(window as { __shapingEngine?: string }).__shapingEngine = engine
-    },
-    p.context().browser()?.browserType().name() ?? `chromium`
-  )
+  await p.evaluate((engine) => {
+    ;(window as { __shapingEngine?: string }).__shapingEngine = engine
+  }, p.context().browser()?.browserType().name() ?? `chromium`)
   await p.evaluate(
     async (sources) => {
       for (const s of sources) {
@@ -98,7 +115,7 @@ async function initialize(owner: HistoryOwner) {
   return p
 }
 export async function renderHeadlessIntegration(
-  host: `semantic` | `base-ui`,
+  host: `semantic` | `base-ui` | LibraryHost,
   h: HeadlessPlan
 ) {
   return histories.run(historySignal(), async (p, check) => {

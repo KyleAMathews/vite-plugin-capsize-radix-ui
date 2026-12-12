@@ -6,6 +6,13 @@ import { Input } from "@base-ui/react/input"
 import { Dialog } from "@base-ui/react/dialog"
 import { normalizeControlInputs } from "../src/typography/native-inputs"
 import type { createBaseUIThemeOptions } from "../src/typography/base-ui"
+import { isLibraryHost } from "./headless-library-names"
+import {
+  LibraryButton,
+  LibraryDialog,
+  LibraryInput,
+  LibraryWidgets,
+} from "./headless-library-hosts"
 
 type Packet = Extract<
   ReturnType<typeof createBaseUIThemeOptions>,
@@ -14,6 +21,23 @@ type Packet = Extract<
 const root = createRoot(document.getElementById(`root`)!)
 export function Roles({ packet, host }: { packet: Packet; host: string }) {
   const ButtonComponent = host === `base-ui` ? Button : `button`
+  const buttonStyle = {
+    display: `inline-flex`,
+    alignItems: `center`,
+    width: 180,
+    height: 42,
+    padding: 0,
+    border: 0,
+  } as const
+  const libraryLabel = (
+    <span {...packet.labelProps}>
+      <span
+        data-baseline
+        style={{ fontSize: 0, lineHeight: 0, fontSizeAdjust: `none` }}
+      />
+      Hgyp
+    </span>
+  )
   const InputComponent = host === `base-ui` ? Input : `input`
   return (
     <>
@@ -33,41 +57,58 @@ export function Roles({ packet, host }: { packet: Packet; host: string }) {
           Another line
         </h1>
       </div>
-      <ButtonComponent
-        {...packet.controlProps}
-        data-role="button"
-        style={{
-          display: `inline-flex`,
-          alignItems: `center`,
-          width: 180,
-          height: 42,
-          padding: 0,
-          border: 0,
-        }}
-      >
-        <span {...packet.labelProps}>
-          <span
-            data-baseline
-            style={{ fontSize: 0, lineHeight: 0, fontSizeAdjust: `none` }}
+      {isLibraryHost(host) ? (
+        <>
+          <LibraryButton host={host} packet={packet} style={buttonStyle}>
+            {libraryLabel}
+          </LibraryButton>
+          <LibraryInput
+            host={host}
+            packet={packet}
+            frameStyle={{ width: 180, height: 42 }}
+            inputStyle={{ width: `100%`, padding: 0, border: 0 }}
           />
-          Hgyp
-        </span>
-      </ButtonComponent>
-      <div
-        {...packet.frameProps}
-        data-input-frame
-        style={{
-          width: 180,
-          height: 42,
-        }}
-      >
-        <InputComponent
-          {...packet.inputProps}
-          data-role="input"
-          defaultValue="Hgyp"
-          style={{ width: `100%`, padding: 0, border: 0 }}
-        />
-      </div>
+          <LibraryWidgets host={host} packet={packet} />
+        </>
+      ) : (
+        <>
+          <ButtonComponent
+            {...packet.controlProps}
+            data-role="button"
+            style={{
+              display: `inline-flex`,
+              alignItems: `center`,
+              width: 180,
+              height: 42,
+              padding: 0,
+              border: 0,
+            }}
+          >
+            <span {...packet.labelProps}>
+              <span
+                data-baseline
+                style={{ fontSize: 0, lineHeight: 0, fontSizeAdjust: `none` }}
+              />
+              Hgyp
+            </span>
+          </ButtonComponent>
+          <div
+            {...packet.frameProps}
+            data-input-frame
+            style={{
+              width: 180,
+              height: 42,
+            }}
+          >
+            <InputComponent
+              {...packet.inputProps}
+              data-role="input"
+              defaultValue="Hgyp"
+              style={{ width: `100%`, padding: 0, border: 0 }}
+            />
+          </div>
+        </>
+      )}
     </>
   )
 }
@@ -97,7 +138,22 @@ export function Scope({
       {id === `nested` && (
         <p data-role="unmanaged">Unmanaged inner paragraph</p>
       )}
+      {id === `main` && isLibraryHost(host) && (
+        <LibraryDialog
+          host={host}
+          portalProps={packet.portalProps}
+          container={
+            portalInside
+              ? (document.getElementById(`portal-target`) ?? undefined)
+              : undefined
+          }
+        >
+          {content}
+          <p data-role="unmanaged">Unmanaged portal paragraph</p>
+        </LibraryDialog>
+      )}
       {id === `main` &&
+        !isLibraryHost(host) &&
         (host === `base-ui` ? (
           <Dialog.Root open modal={false}>
             <Dialog.Portal
@@ -185,8 +241,8 @@ type Anchor = {
 let anchors: readonly Anchor[] = []
 function area(id: string) {
   const el = document.getElementById(id)!
-  const text = (key: string) => {
-    const node = el.querySelector(`[data-role="${key}"]`)!
+  const text = (key: string, found?: Element) => {
+    const node = found ?? el.querySelector(`[data-role="${key}"]`)!
     const s = getComputedStyle(node)
     const family = s.fontFamily.split(`,`)[0].replaceAll(`"`, ``).trim()
     const face = anchors.find(
@@ -230,7 +286,7 @@ function area(id: string) {
     r = frame.getBoundingClientRect()
   return {
     inputBaseline: inputBaseline(
-      el.querySelector(`input`)!,
+      el.querySelector(`input[data-role="input"]`)!,
       el.querySelector(`[data-input-frame]`)!
     ),
     inputFrameHeight: el
@@ -243,6 +299,16 @@ function area(id: string) {
     unmanaged: id === `nested` || id === `portal` ? text(`unmanaged`) : null,
     button: text(`button`),
     input: text(`input`),
+    // Library hosts' widgets, by data-widget (oracles/headless-library-hosts.tsx).
+    widgets: Object.fromEntries(
+      [...el.querySelectorAll(`[data-widget]`)]
+        .filter(
+          (node) =>
+            node.closest(`[data-typography-scope]`) === el ||
+            (id === `portal` && el.contains(node))
+        )
+        .map((node) => [node.getAttribute(`data-widget`), text(``, node)])
+    ),
     flow: flow.getBoundingClientRect().height,
     gap: parseFloat(getComputedStyle(flow).gap),
     frameHeight: r.height,
@@ -292,6 +358,11 @@ async function mount({
   }
   await document.fonts.ready
   await new Promise(requestAnimationFrame)
+  // Some libraries mount their portal after hydration-like effects (Headless
+  // UI's Dialog does): wait, a bounded number of frames, for the popup.
+  for (let i = 0; i < 60 && !document.getElementById(`portal`); i++)
+    await new Promise(requestAnimationFrame)
+  await document.fonts.ready
   normalizeControlInputs(document)
   return {
     status: `ready`,
