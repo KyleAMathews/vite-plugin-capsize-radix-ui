@@ -510,14 +510,14 @@ async function runSlice(s, indexes) {
     `{ rm -rf dist && node_modules/.bin/tsup --external @capsizecss/core --external mustache --external @capsizecss/metrics && node scripts/build-devtools.mjs && node prototype/prepare.cjs && node demo/build.cjs; } >> "$log" 2>&1`,
     `rc=$?; echo "build exit $rc"; [ "$rc" = 0 ] || exit 1`,
     `step browsers`,
-    `timeout 1200 node node_modules/playwright/cli.js install chromium firefox >> "$log" 2>&1; echo "browsers exit $?"`,
+    `timeout 1200 node node_modules/playwright/cli.js install chromium firefox webkit >> "$log" 2>&1; echo "browsers exit $?"`,
     // Firefox 159 (Playwright build 1572), the Firefox the lanes measure.
     `ff="$HOME/.cache/ms-playwright/firefox-1572/firefox/firefox"`,
     `if [ ! -x "$ff" ]; then (mkdir -p /tmp/pw-core && cd /tmp/pw-core && timeout 300 npm i --silent --no-save playwright-core@1.65.2 && timeout 900 node node_modules/playwright-core/cli.js install firefox) >> "$log" 2>&1; fi`,
     `echo "firefox 159 $([ -x "$ff" ] && "$ff" --version 2>/dev/null || echo missing)"`,
     `step system`,
     `if sudo -n true 2>/dev/null; then`,
-    `  timeout 900 sudo -n env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a NEEDRESTART_SUSPEND=1 PATH="$PATH" node node_modules/playwright/cli.js install-deps chromium firefox < /dev/null >> "$log" 2>&1; echo "deps exit $?"`,
+    `  timeout 900 sudo -n env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a NEEDRESTART_SUSPEND=1 PATH="$PATH" node node_modules/playwright/cli.js install-deps chromium firefox webkit < /dev/null >> "$log" 2>&1; echo "deps exit $?"`,
     // Linux users install fonts; installed-family needs one (docs/cross-os-testing.md).
     `  timeout 600 sudo -n env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a NEEDRESTART_SUSPEND=1 apt-get install -y -q fonts-lato < /dev/null >> "$log" 2>&1; echo "fonts-lato exit $?"`,
     `else echo "system: no sudo"; fi`,

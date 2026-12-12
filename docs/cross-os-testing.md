@@ -461,7 +461,8 @@ node scripts/run-oracles.mjs --pool 6 --runner "$ORACLE_RUNNER" --per-host 3 --n
   so each job pays for its own clone, install and build once.
 - **What a slice job does:** builds the package and fixtures (tsup, devtools,
   `prototype/prepare.cjs`, `demo/build.cjs`); installs the repo's Playwright
-  Chromium and Firefox, Firefox 159 (Playwright build 1572) and their system
+  Chromium, Firefox and WebKit (oracles that judge every engine launch WebKit
+  on Linux too), Firefox 159 (Playwright build 1572) and their system
   libraries, plus `fonts-lato` (installed-family needs an installed family, as
   Linux users have); runs its shards side by side; and lists its files there.
 - **Keeping slices off a host:** a pool whose fallback host is not
