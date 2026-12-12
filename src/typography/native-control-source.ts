@@ -189,6 +189,10 @@ const queryCaptureVariants = [
   `light-italic`,
   `medium`,
   `medium-italic`,
+  `button`,
+  `button-italic`,
+  `button-bold`,
+  `button-bold-italic`,
 ] as const
 // The existing D guard establishes the unit-coefficient premise. Unverified
 // and extreme paths keep their complete original physical captures.
@@ -234,15 +238,16 @@ function bindNativeQueryCaptures(
       capture = original[key],
       ratio = original[`--type-source-code-${name}-ratio`],
       style = name.includes(`italic`) ? `italic` : `normal`
-    const weight = name.startsWith(`bold`)
-      ? theme.options.boldWeight
-      : name.startsWith(`regular`)
-        ? theme.options.bodyWeight
-        : name.startsWith(`light`)
-          ? 300
-          : name.startsWith(`medium`)
-            ? 500
-            : undefined
+    const weight =
+      name.startsWith(`bold`) || name.startsWith(`button-bold`)
+        ? theme.options.boldWeight
+        : name.startsWith(`regular`)
+          ? theme.options.bodyWeight
+          : name.startsWith(`light`)
+            ? 300
+            : name.startsWith(`medium`) || name.startsWith(`button`)
+              ? 500
+              : undefined
     let eligible = false
     if (/^[+\-0-9.eE]+px$/.test(capture) && Number.isFinite(Number(ratio)))
       eligible = hasQueryUnit(source, size, role === `heading`, weight, style)
@@ -672,6 +677,10 @@ const nativeExpressionFields = [
     `light-italic`,
     `medium`,
     `medium-italic`,
+    `button`,
+    `button-italic`,
+    `button-bold`,
+    `button-bold-italic`,
   ].map((name) => `--type-sub-code-${name}-ratio`),
 ]
 function nativeExpressionBindings(theme: Typography) {

@@ -12,6 +12,10 @@ const variants = [
   `light-italic`,
   `medium`,
   `medium-italic`,
+  `button`,
+  `button-italic`,
+  `button-bold`,
+  `button-bold-italic`,
 ] as const
 // These flags belong to the current source role. A native role that sets its
 // own weight resets the bold flag; a size-only inline request inherits it.
@@ -71,23 +75,37 @@ export function codeSourceStyle(
       leading === null ? `normal` : `${leading}px`,
   }
   for (const name of variants) {
-    const weight = name.startsWith(`bold`)
-      ? theme.options.boldWeight
-      : name.startsWith(`regular`)
-        ? theme.options.bodyWeight
-        : name.startsWith(`light`)
-          ? 300
-          : name.startsWith(`medium`)
-            ? 500
-            : undefined
+    const weight =
+      name.startsWith(`bold`) || name.startsWith(`button-bold`)
+        ? theme.options.boldWeight
+        : name.startsWith(`regular`)
+          ? theme.options.bodyWeight
+          : name.startsWith(`light`)
+            ? 300
+            : name.startsWith(`medium`) || name.startsWith(`button`)
+              ? 500
+              : undefined
     const style = name.includes(`italic`) ? `italic` : `normal`
-    const r = theme.codeRole({ fontSize: size, heading, weight, style })
+    const baseWeight = name.startsWith(`button`) ? 500 : undefined
+    const r = theme.codeRole({
+      fontSize: size,
+      heading,
+      weight,
+      style,
+      ...(baseWeight ? { baseWeight } : {}),
+    })
     const physical = r.physicalFontSize ?? r.fontSize ?? size
     result[`--type-code-${name}-size`] = snappedPx(physical)
     const originalRatio = physical / size
     const unit =
       r.status === `ready`
-        ? theme.codeRole({ fontSize: 1, heading, weight, style })
+        ? theme.codeRole({
+            fontSize: 1,
+            heading,
+            weight,
+            style,
+            ...(baseWeight ? { baseWeight } : {}),
+          })
         : undefined
     const coefficient = unit?.status === `ready` ? unit.physicalFontSize : NaN
     const unitSourceX = unit?.status === `ready` ? unit.xHeight : NaN

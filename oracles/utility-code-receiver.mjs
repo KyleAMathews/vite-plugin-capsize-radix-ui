@@ -118,7 +118,9 @@ function sampleMarkup(request, all) {
     .filter((r) => r.parent === request.id)
     .map((r) => sampleMarkup(r, all))
     .join(``)
-  return `<div data-specimen="${e(request.id)}" class="${e(classes)}"><div data-line><span data-source-first>Agypqj</span> <code>x</code><br><span data-source-last>Agypqj</span> <code>x</code></div><div data-source-only><span data-only-first>Agypqj</span><br><span data-only-last>Agypqj</span></div><div data-source-variants><span data-source-variant="normal">Agypqj</span> <strong><span data-source-variant="strong">Agypqj</span></strong> <em><span data-source-variant="em">Agypqj</span></em></div><div data-samples>${code} <code><span style="font-size:18.5px" data-raw-code>x</span></code> <span style="font-size:18.5px" data-raw-source>Agypqj</span></div>${children}</div>`
+  const tag = request.button ? `button` : `div`
+  const slot = request.button ? ` type="button" data-slot="button"` : ``
+  return `<${tag}${slot} data-specimen="${e(request.id)}" class="${e(classes)}"><div data-line><span data-source-first>Agypqj</span> <code>x</code><br><span data-source-last>Agypqj</span> <code>x</code></div><div data-source-only><span data-only-first>Agypqj</span><br><span data-only-last>Agypqj</span></div><div data-source-variants><span data-source-variant="normal">Agypqj</span> <strong><span data-source-variant="strong">Agypqj</span></strong> <em><span data-source-variant="em">Agypqj</span></em></div><div data-samples>${code} <code><span style="font-size:18.5px" data-raw-code>x</span></code> <span style="font-size:18.5px" data-raw-source>Agypqj</span></div>${children}</${tag}>`
 }
 function prepare(api, history) {
   const metadata = history.metadata,
@@ -205,7 +207,12 @@ function prepare(api, history) {
       return {
         id: request.id,
         role: publicRole(
-          active.codeRole({ fontSize: role.nominal, weight: role.weight })
+          active.codeRole({
+            fontSize: role.nominal,
+            weight: role.weight,
+            // A button's code role is sized against its own base face.
+            ...(request.button ? { baseWeight: role.baseWeight } : {}),
+          })
         ),
       }
     })

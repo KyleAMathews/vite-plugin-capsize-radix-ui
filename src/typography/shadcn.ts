@@ -203,6 +203,14 @@ ${declarations(nativeFontSizeTokens())}
   --type-font-italic-ratio: var(--type-font-button-italic-ratio);
   --type-font-bold-ratio: var(--type-font-button-ratio);
   --type-font-bold-italic-ratio: var(--type-font-button-italic-ratio);
+  --type-code-normal-size: var(--type-code-button-size);
+  --type-code-italic-size: var(--type-code-button-italic-size);
+  --type-code-bold-size: var(--type-code-button-bold-size);
+  --type-code-bold-italic-size: var(--type-code-button-bold-italic-size);
+  --type-source-code-normal-ratio: var(--type-source-code-button-ratio);
+  --type-source-code-italic-ratio: var(--type-source-code-button-italic-ratio);
+  --type-source-code-bold-ratio: var(--type-source-code-button-bold-ratio);
+  --type-source-code-bold-italic-ratio: var(--type-source-code-button-bold-italic-ratio);
 ${declarations(nativeFontSizeTokens())}
 }
 :scope :where([data-slot="dialog-title"]) {

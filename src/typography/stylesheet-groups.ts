@@ -16,6 +16,10 @@ const closedRatios = new Set(
     `light-italic`,
     `medium`,
     `medium-italic`,
+    `button`,
+    `button-italic`,
+    `button-bold`,
+    `button-bold-italic`,
   ].map((name) => `--type-sub-code-` + name + `-ratio`)
 )
 const supported = new Set([`:scope`, `:is`, `:where`, `:not`])

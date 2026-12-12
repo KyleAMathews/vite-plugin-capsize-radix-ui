@@ -11,6 +11,10 @@ const captureVariants = [
   `light-italic`,
   `medium`,
   `medium-italic`,
+  `button`,
+  `button-italic`,
+  `button-bold`,
+  `button-bold-italic`,
 ] as const
 const pixelLength = /^-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?px$/i
 

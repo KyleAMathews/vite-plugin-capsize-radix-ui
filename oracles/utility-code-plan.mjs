@@ -142,6 +142,16 @@ export function requestsFor(h) {
           medium: false,
           paths: `short`,
         })),
+        // A shadcn button carrying the medium utility (as buttonVariants
+        // does): a native control whose base face is medium at its own em.
+        {
+          id: `button/medium`,
+          scope: `main`,
+          classes: [`text-sm`, `md:text-7xl`],
+          medium: true,
+          button: true,
+          paths: `full`,
+        },
         {
           id: `nested/outer`,
           scope: `main`,
@@ -198,8 +208,10 @@ export function requestState(width, request) {
     family,
     base,
     weight: request.medium ? 500 : weight,
-    // The role's base face: font-medium is emphasis and renders at its em.
-    baseWeight: weight,
+    // The role's base face: font-medium is emphasis and renders at its em; a
+    // button's base face is its own medium face (decision by Kyle Mathews,
+    // 2026-12-08: buttons are controls at the medium face's ratio).
+    baseWeight: request.button ? 500 : weight,
     leading,
     nominal,
     winner: winner?.name ?? null,

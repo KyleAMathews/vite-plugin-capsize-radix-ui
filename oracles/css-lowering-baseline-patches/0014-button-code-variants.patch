@@ -1,0 +1,165 @@
+diff --git a/src/typography/code-styles.ts b/src/typography/code-styles.ts
+index 51d3f92..a2ebfea 100644
+--- a/src/typography/code-styles.ts
++++ b/src/typography/code-styles.ts
+@@ -12,6 +12,10 @@ const variants = [
+   `light-italic`,
+   `medium`,
+   `medium-italic`,
++  `button`,
++  `button-italic`,
++  `button-bold`,
++  `button-bold-italic`,
+ ] as const
+ // These flags belong to the current source role. A native role that sets its
+ // own weight resets the bold flag; a size-only inline request inherits it.
+@@ -71,23 +75,37 @@ export function codeSourceStyle(
+       leading === null ? `normal` : `${leading}px`,
+   }
+   for (const name of variants) {
+-    const weight = name.startsWith(`bold`)
+-      ? theme.options.boldWeight
+-      : name.startsWith(`regular`)
+-        ? theme.options.bodyWeight
+-        : name.startsWith(`light`)
+-          ? 300
+-          : name.startsWith(`medium`)
+-            ? 500
+-            : undefined
++    const weight =
++      name.startsWith(`bold`) || name.startsWith(`button-bold`)
++        ? theme.options.boldWeight
++        : name.startsWith(`regular`)
++          ? theme.options.bodyWeight
++          : name.startsWith(`light`)
++            ? 300
++            : name.startsWith(`medium`) || name.startsWith(`button`)
++              ? 500
++              : undefined
+     const style = name.includes(`italic`) ? `italic` : `normal`
+-    const r = theme.codeRole({ fontSize: size, heading, weight, style })
++    const baseWeight = name.startsWith(`button`) ? 500 : undefined
++    const r = theme.codeRole({
++      fontSize: size,
++      heading,
++      weight,
++      style,
++      ...(baseWeight ? { baseWeight } : {}),
++    })
+     const physical = r.physicalFontSize ?? r.fontSize ?? size
+     result[`--type-code-${name}-size`] = snappedPx(physical)
+     const originalRatio = physical / size
+     const unit =
+       r.status === `ready`
+-        ? theme.codeRole({ fontSize: 1, heading, weight, style })
++        ? theme.codeRole({
++            fontSize: 1,
++            heading,
++            weight,
++            style,
++            ...(baseWeight ? { baseWeight } : {}),
++          })
+         : undefined
+     const coefficient = unit?.status === `ready` ? unit.physicalFontSize : NaN
+     const unitSourceX = unit?.status === `ready` ? unit.xHeight : NaN
+diff --git a/src/typography/native-control-source.ts b/src/typography/native-control-source.ts
+index b105355..1102e9c 100644
+--- a/src/typography/native-control-source.ts
++++ b/src/typography/native-control-source.ts
+@@ -189,6 +189,10 @@ const queryCaptureVariants = [
+   `light-italic`,
+   `medium`,
+   `medium-italic`,
++  `button`,
++  `button-italic`,
++  `button-bold`,
++  `button-bold-italic`,
+ ] as const
+ // The existing D guard establishes the unit-coefficient premise. Unverified
+ // and extreme paths keep their complete original physical captures.
+@@ -234,15 +238,16 @@ function bindNativeQueryCaptures(
+       capture = original[key],
+       ratio = original[`--type-source-code-${name}-ratio`],
+       style = name.includes(`italic`) ? `italic` : `normal`
+-    const weight = name.startsWith(`bold`)
+-      ? theme.options.boldWeight
+-      : name.startsWith(`regular`)
+-        ? theme.options.bodyWeight
+-        : name.startsWith(`light`)
+-          ? 300
+-          : name.startsWith(`medium`)
+-            ? 500
+-            : undefined
++    const weight =
++      name.startsWith(`bold`) || name.startsWith(`button-bold`)
++        ? theme.options.boldWeight
++        : name.startsWith(`regular`)
++          ? theme.options.bodyWeight
++          : name.startsWith(`light`)
++            ? 300
++            : name.startsWith(`medium`) || name.startsWith(`button`)
++              ? 500
++              : undefined
+     let eligible = false
+     if (/^[+\-0-9.eE]+px$/.test(capture) && Number.isFinite(Number(ratio)))
+       eligible = hasQueryUnit(source, size, role === `heading`, weight, style)
+@@ -672,6 +677,10 @@ const nativeExpressionFields = [
+     `light-italic`,
+     `medium`,
+     `medium-italic`,
++    `button`,
++    `button-italic`,
++    `button-bold`,
++    `button-bold-italic`,
+   ].map((name) => `--type-sub-code-${name}-ratio`),
+ ]
+ function nativeExpressionBindings(theme: Typography) {
+diff --git a/src/typography/shadcn.ts b/src/typography/shadcn.ts
+index 61f373e..b358f2c 100644
+--- a/src/typography/shadcn.ts
++++ b/src/typography/shadcn.ts
+@@ -201,6 +201,14 @@ ${declarations(nativeFontSizeTokens())}
+   --type-font-italic-ratio: var(--type-font-button-italic-ratio);
+   --type-font-bold-ratio: var(--type-font-button-ratio);
+   --type-font-bold-italic-ratio: var(--type-font-button-italic-ratio);
++  --type-code-normal-size: var(--type-code-button-size);
++  --type-code-italic-size: var(--type-code-button-italic-size);
++  --type-code-bold-size: var(--type-code-button-bold-size);
++  --type-code-bold-italic-size: var(--type-code-button-bold-italic-size);
++  --type-source-code-normal-ratio: var(--type-source-code-button-ratio);
++  --type-source-code-italic-ratio: var(--type-source-code-button-italic-ratio);
++  --type-source-code-bold-ratio: var(--type-source-code-button-bold-ratio);
++  --type-source-code-bold-italic-ratio: var(--type-source-code-button-bold-italic-ratio);
+ ${declarations(nativeFontSizeTokens())}
+ }
+ :scope :where([data-slot="dialog-title"]) {
+diff --git a/src/typography/stylesheet-groups.ts b/src/typography/stylesheet-groups.ts
+index 72ce199..fd6b36f 100644
+--- a/src/typography/stylesheet-groups.ts
++++ b/src/typography/stylesheet-groups.ts
+@@ -16,6 +16,10 @@ const closedRatios = new Set(
+     `light-italic`,
+     `medium`,
+     `medium-italic`,
++    `button`,
++    `button-italic`,
++    `button-bold`,
++    `button-bold-italic`,
+   ].map((name) => `--type-sub-code-` + name + `-ratio`)
+ )
+ const supported = new Set([`:scope`, `:is`, `:where`, `:not`])
+diff --git a/src/typography/stylesheet.ts b/src/typography/stylesheet.ts
+index 85fda29..b91da95 100644
+--- a/src/typography/stylesheet.ts
++++ b/src/typography/stylesheet.ts
+@@ -11,6 +11,10 @@ const captureVariants = [
+   `light-italic`,
+   `medium`,
+   `medium-italic`,
++  `button`,
++  `button-italic`,
++  `button-bold`,
++  `button-bold-italic`,
+ ] as const
+ const pixelLength = /^-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?px$/i
+ 
