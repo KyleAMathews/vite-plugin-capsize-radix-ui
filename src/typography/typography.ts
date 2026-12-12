@@ -320,6 +320,10 @@ export class Typography {
       baseFontSize: this.options.baseFontSize,
       scaleRatio: this.options.scaleRatio,
     })
+    // typography.js returned rhythm and scale bound to their theme, and sites
+    // destructure them (`const { rhythm, scale } = typography`); keep that.
+    this.rhythm = this.rhythm.bind(this)
+    this.scale = this.scale.bind(this)
   }
 
   /** Select a recipe without changing this theme or its other contexts. */
