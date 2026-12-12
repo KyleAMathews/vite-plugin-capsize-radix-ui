@@ -39,6 +39,8 @@ import { launchReceivingBrowser } from "./browser-launch"
 import { Typography } from "../src/typography"
 import { createBaseUIThemeOptions } from "../src/typography/base-ui"
 import fs from "node:fs/promises"
+import { mkdtempSync, rmSync } from "node:fs"
+import os from "node:os"
 import path from "node:path"
 import http from "node:http"
 import { execFileSync } from "node:child_process"
@@ -55,13 +57,24 @@ const { PNG } = require(`pngjs`) as {
   }
 }
 let browser: Browser, server: http.Server, url: string
-const root = path.resolve(`prototype/dist/demo`)
+// The demo is built into this file's own directory: rebuilding
+// prototype/dist/demo in place empties it while other oracle files running
+// beside this one (in another shard of the same checkout) read its assets.
+const ownBuild = process.env.DEMO_SKIP_BUILD !== `1`
+const root = ownBuild
+  ? mkdtempSync(path.join(os.tmpdir(), `integration-focus-demo-`))
+  : path.resolve(`prototype/dist/demo`)
 beforeAll(async () => {
-  if (process.env.DEMO_SKIP_BUILD !== `1`)
-    execFileSync(process.execPath, [`demo/build.cjs`], {
-      stdio: `pipe`,
-      timeout: 90000,
-    })
+  if (ownBuild)
+    execFileSync(
+      process.execPath,
+      [
+        `-e`,
+        `require("./demo/build.cjs").build({ outDir: process.argv[1] }).catch((e) => { console.error(e); process.exit(1) })`,
+        root,
+      ],
+      { cwd: process.cwd(), stdio: `pipe`, timeout: 90000 }
+    )
   const mime: Record<string, string> = {
     ".html": `text/html`,
     ".js": `text/javascript`,
@@ -113,6 +126,7 @@ afterAll(async () => {
         : resolve()
     ),
   ])
+  if (ownBuild) rmSync(root, { recursive: true, force: true })
   const errors = out.filter((x) => x.status === `rejected`)
   if (errors.length) throw new AggregateError(errors, `editor harness cleanup`)
 })
