@@ -236,8 +236,8 @@ export function mount(input: {
       lastChild = parent.lastElementChild,
       trailing =
         ps.display === `block` &&
-        parseFloat(ps.paddingBottom) === 0 &&
-        parseFloat(ps.borderBottomWidth) === 0 &&
+        parseFloat(ps.paddingBottom) < 1 / 64 &&
+        parseFloat(ps.borderBottomWidth) < 1 / 64 &&
         lastChild
           ? parseFloat(getComputedStyle(lastChild).marginBottom)
           : 0

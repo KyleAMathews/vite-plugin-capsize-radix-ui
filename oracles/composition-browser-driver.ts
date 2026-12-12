@@ -124,8 +124,8 @@ export async function renderComposition(
             last = root.lastElementChild,
             open =
               rs.display === `block` &&
-              parseFloat(rs.paddingBottom) === 0 &&
-              parseFloat(rs.borderBottomWidth) === 0,
+              parseFloat(rs.paddingBottom) < 1 / 64 &&
+              parseFloat(rs.borderBottomWidth) < 1 / 64,
             trailing =
               open && last ? parseFloat(getComputedStyle(last).marginBottom) : 0
           return {
