@@ -115,6 +115,19 @@ function sizesRole(selector: string) {
     })
 }
 
+/**
+ * Whether every comma part sits in a code block (a `pre` compound): there a
+ * plugin's line-height is the code block's own, as typography-plugin-code's
+ * `pre` and `pre code` rules set it, not the engine's text metrics.
+ */
+function inCodeBlock(selector: string) {
+  return splitTop(selector, /,/).every((part) =>
+    splitTop(part, /[\s>+~]/).some((compound) =>
+      /^pre(?![\w-])/i.test(compound)
+    )
+  )
+}
+
 /** A plugin's rules without the engine-owned properties of sized roles. */
 function withoutEngineProperties(
   rules: ThemeStyleObject,
@@ -128,9 +141,15 @@ function withoutEngineProperties(
       continue
     }
     const sized = sizesRole(selector),
+      codeBlock = inCodeBlock(selector),
       kept: Record<string, unknown> = {}
     for (const [property, value] of Object.entries(body))
-      if (sized && !isObject(value) && engineOwned(property))
+      if (
+        sized &&
+        !isObject(value) &&
+        engineOwned(property) &&
+        !(codeBlock && kebab(property) === `line-height`)
+      )
         skipped.add(`${selector} { ${kebab(property)} }`)
       else kept[property] = value
     out[selector] = kept
@@ -308,6 +327,28 @@ export function scopedSelector(
     .join(`, `)
 }
 
+/**
+ * A rule's declarations grouped by the scoped selector each one needs: a
+ * declaration outranks only the theme rules it competes with, so the rest of
+ * the rule keeps its own selector's weight (typography-plugin-code's
+ * `pre code { background: none }` still beats its `tt,code` background when a
+ * site's `tt,code { font-size }` merges into that rule and is raised).
+ */
+function rankedGroups(
+  selector: string,
+  body: Record<string, unknown>,
+  scope: string,
+  rank: readonly RankedRule[]
+) {
+  const groups = new Map<string, Record<string, unknown>>()
+  for (const [property, value] of Object.entries(body)) {
+    if (isObject(value)) continue
+    const key = scopedSelector(selector, scope, rank, [property])
+    groups.set(key, { ...groups.get(key), [property]: value })
+  }
+  return groups
+}
+
 const declarations = (body: Record<string, unknown>) =>
   Object.entries(body)
     .filter(([, v]) => !isObject(v) && v !== undefined && v !== null)
@@ -343,8 +384,9 @@ export function themeStyleEntries(
       out[selector] = inner
       continue
     }
+    for (const [group, own] of rankedGroups(selector, body, scope, rank))
+      out[group] = { ...(out[group] as Record<string, string>), ...flat(own) }
     const key = scopedSelector(selector, scope, rank, Object.keys(body))
-    out[key] = { ...(out[key] as Record<string, string>), ...flat(body) }
     for (const [nested, value] of Object.entries(body))
       if (isObject(value) && nested.startsWith(`@`))
         out[nested] = {
@@ -369,9 +411,11 @@ export function themeStyleCSS(
       if (inner) blocks.push(`${selector} {\n${inner}\n}`)
       continue
     }
-    const scoped = scopedSelector(selector, scope, rank, Object.keys(body)),
-      own = declarations(body)
-    if (own) blocks.push(`${scoped} {\n${own}\n}`)
+    for (const [group, part] of rankedGroups(selector, body, scope, rank)) {
+      const own = declarations(part)
+      if (own) blocks.push(`${group} {\n${own}\n}`)
+    }
+    const scoped = scopedSelector(selector, scope, rank, Object.keys(body))
     for (const [nested, value] of Object.entries(body))
       if (isObject(value) && nested.startsWith(`@`)) {
         const inner = declarations(value)
