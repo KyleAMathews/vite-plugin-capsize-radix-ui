@@ -36,7 +36,7 @@ Rerun one mutant with `--only <id>`.
     "padding-block-end": ` $ { profile . below * cap + profile . bleed } px `,
   }~2 ``; rerun: `--only typography/text-style.ts:M4`
   - Add an owner history that reads the property dropped on line 34, so that its absence changes an asserted result, and assert on the result.
-  - Owners: /Users/kyle.mathews/programs/typography-next/oracles/geometry.oracle.test.ts, /Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts
+  - Owners: oracles/geometry.oracle.test.ts, oracles/theme-style.oracle.test.ts
 
 ## First law to reject, by law
 

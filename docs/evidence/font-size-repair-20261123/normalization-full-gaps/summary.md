@@ -30,11 +30,11 @@ Rerun one mutant with `--only <id>`.
 - **not-distinguished**, line 31: ` && ` → ` || `
   - Key: ` src/typography/font-normalization.ts#physicalFontSize:binary-swap:return Number . isFinite ( physical ) && physical > 0 ? physical : size `; rerun: `--only typography/font-normalization.ts:M20`
   - Add an owner history where one operand of `&&` on line 31 is falsy and the other is truthy, so `&&` and `||` give different results, and assert on the result.
-  - Owners: /Users/kyle.mathews/programs/typography-next/oracles/normalization-premise.oracle.test.ts
+  - Owners: oracles/normalization-premise.oracle.test.ts
 - **not-infected**, line 31: ` > ` → ` >= `
   - Key: ` src/typography/font-normalization.ts#physicalFontSize:binary-swap:return Number . isFinite ( physical ) && physical > 0 ? physical : size~2 `; rerun: `--only typography/font-normalization.ts:M22`
   - Add a history whose operands are equal, where `>` and `>=` disagree. Operands seen: ` 59.29678805785003 ` and ` 0 `; ` 0.011939805471517857 ` and ` 0 `; ` 94.938858695652 ` and ` 0 `.
-  - Owners: /Users/kyle.mathews/programs/typography-next/oracles/normalization-premise.oracle.test.ts
+  - Owners: oracles/normalization-premise.oracle.test.ts
 
 ## Unowned (warnings)
 

@@ -48,7 +48,7 @@
         "exec",
         "tsc",
         "--project",
-        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-oracle-slice/canonical-adoption.tsconfig.json",
+        "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-oracle-slice/canonical-adoption.tsconfig.json",
         "--noEmit"
       ],
       "exit": 0,
@@ -74,7 +74,7 @@
         "--config",
         "oracles/adapter-package.vitest.config.ts",
         "--reporter=json",
-        "--outputFile=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-final-build/package-entry.json"
+        "--outputFile=~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-final-build/package-entry.json"
       ],
       "exit": 0,
       "seconds": 0.8073008060455322
@@ -95,7 +95,7 @@
         "node",
         "scripts/measure-typography-css.mjs",
         "--out",
-        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-final-build/size"
+        "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-final-build/size"
       ],
       "exit": 0,
       "seconds": 3.989737033843994

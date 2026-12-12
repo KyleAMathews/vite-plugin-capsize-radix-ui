@@ -412,7 +412,7 @@
     "oracles/utility-integration.vitest.config.ts",
     "oracles/utility-integration.oracle.test.ts",
     "--reporter=json",
-    "--outputFile=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261124/utility-full-browser-results.json"
+    "--outputFile=~/Documents/Codex/2026-11-20/lo/work/implementation-20261124/utility-full-browser-results.json"
   ],
   "replaySeed": "20261121",
   "exit": {

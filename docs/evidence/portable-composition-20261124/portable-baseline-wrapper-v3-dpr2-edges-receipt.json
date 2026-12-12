@@ -249,7 +249,7 @@
       "arch": "arm64",
       "osRelease": "25.6.0",
       "playwrightVersion": "1.62.1",
-      "executablePath": "/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox",
+      "executablePath": "~/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox",
       "headless": true,
       "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
       "display": {
@@ -367,7 +367,7 @@
       "arch": "arm64",
       "osRelease": "25.6.0",
       "playwrightVersion": "1.62.1",
-      "executablePath": "/Users/kyle.mathews/Library/Caches/ms-playwright/webkit-2336/pw_run.sh",
+      "executablePath": "~/Library/Caches/ms-playwright/webkit-2336/pw_run.sh",
       "headless": true,
       "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
       "display": {

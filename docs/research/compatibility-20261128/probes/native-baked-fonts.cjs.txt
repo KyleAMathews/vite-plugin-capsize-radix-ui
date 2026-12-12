@@ -1,7 +1,7 @@
 // Native-framework experiment only: no typography engine CSS, font rewriter,
 // source edits or publication. Reads the retained Inter-metric baked artifacts.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{createRequire}=require('node:module')
-const repo='/Users/kyle.mathews/programs/typography-next',req=createRequire(repo+'/example/package.json'),rootReq=createRequire(repo+'/package.json')
+const repo='.',req=createRequire(repo+'/example/package.json'),rootReq=createRequire(repo+'/package.json')
 const React=req('react'),{renderToStaticMarkup}=req('react-dom/server'),R=req('@radix-ui/themes'),M=req('@mui/material'),pw=rootReq('playwright')
 const prior=path.resolve(__dirname,'../implementation-20261125/baked-normalization-uvx')
 const manifest=JSON.parse(fs.readFileSync(prior+'/manifest.json','utf8'))

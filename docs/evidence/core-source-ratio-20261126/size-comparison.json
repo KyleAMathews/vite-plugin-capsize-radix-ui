@@ -3,12 +3,12 @@
   "records": [
     {
       "arm": "before",
-      "cwd": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/packages/before",
+      "cwd": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/packages/before",
       "startedAt": "2026-11-26T07:46:15.268Z",
       "script": "scripts/measure-typography-css.mjs",
       "args": [
         "--out",
-        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/size-before"
+        "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/size-before"
       ],
       "status": "finished",
       "exitCode": 0,
@@ -17,12 +17,12 @@
     },
     {
       "arm": "candidate",
-      "cwd": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/packages/candidate",
+      "cwd": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/packages/candidate",
       "startedAt": "2026-11-26T07:46:19.385Z",
       "script": "scripts/measure-typography-css.mjs",
       "args": [
         "--out",
-        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/size-candidate"
+        "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/size-candidate"
       ],
       "status": "finished",
       "exitCode": 0,

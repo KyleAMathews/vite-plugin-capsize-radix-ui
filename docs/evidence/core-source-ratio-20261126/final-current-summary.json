@@ -80,7 +80,7 @@
         "raw-evidence.tar.gz::final-current/receiving.vitest.config.mts",
         "--reporter=default",
         "--reporter=json",
-        "--outputFile.json=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/receiving.json"
+        "--outputFile.json=~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/receiving.json"
       ],
       "exit": 0,
       "seconds": 37.106993198394775
@@ -96,7 +96,7 @@
         "oracles/recipe-receiving.vitest.config.ts",
         "--reporter=default",
         "--reporter=json",
-        "--outputFile.json=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/recipe-neighbors.json"
+        "--outputFile.json=~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/recipe-neighbors.json"
       ],
       "exit": 0,
       "seconds": 51.37544226646423
@@ -121,7 +121,7 @@
         "--config",
         "oracles/adapter-package.vitest.config.ts",
         "--reporter=json",
-        "--outputFile=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/package-entry.json"
+        "--outputFile=~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/package-entry.json"
       ],
       "exit": 0,
       "seconds": 0.8014698028564453
@@ -142,7 +142,7 @@
         "node",
         "scripts/measure-typography-css.mjs",
         "--out",
-        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/size"
+        "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/size"
       ],
       "exit": 0,
       "seconds": 3.734391212463379
@@ -153,7 +153,7 @@
         "node",
         "scripts/check-css-compat.mjs",
         "--out",
-        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/compatibility"
+        "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-source-ratio-adoption/final-current/compatibility"
       ],
       "exit": 1,
       "seconds": 1.4068243503570557

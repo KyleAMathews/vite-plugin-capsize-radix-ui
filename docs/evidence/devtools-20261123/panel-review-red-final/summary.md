@@ -315,7 +315,7 @@ Rerun one mutant with `--only <id>`.
             className="profile-diagram"
             role="img"
             aria-label={` $ { settings . body } : shaded box shows the $ { settings . profile } profile 's reserved space; dotted lines mark the text baseline.`} > < i aria - hidden = "true" / > < span style = { { ... Object . fromEntries ( Object . entries ( { ... createTextStyle ( { fontSize : 28 , lineHeight : 1.1 , profile : verticalProfiles [ settings . profile ] , } ) , ... theme ?. fontStyle ( ) , } ) . map ( ( [ property , value ] ) => [ property . replace ( / - ( [ a - z ] ) / g , ( _ , letter ) => letter . toUpperCase ( ) ) , value , ] ) ) , fontFamily : `"${ settings . body } "`, } } > Ågyp < / span > < i aria - hidden = "true" / > < / div > < p className = "profile-caption" > Shaded box : reserved room · Dotted line : baseline < / p > < / Flex > { children } < / aside > < / Theme > )~36 ``; rerun: `--only devtools/panel.tsx:M128`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/devtools-panel.oracle.test.tsx` pass with no mutant active, then check again: this mutant waits for it.
+  - Make `oracles/devtools-panel.oracle.test.tsx` pass with no mutant active, then check again: this mutant waits for it.
 
 ## First law to reject, by law
 

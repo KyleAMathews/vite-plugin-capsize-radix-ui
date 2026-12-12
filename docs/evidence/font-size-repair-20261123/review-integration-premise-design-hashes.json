@@ -1,10 +1,10 @@
 {
-  "/Users/kyle.mathews/programs/typography-next/oracles/integration-control-geometry.ts": "b0f5bec2b4e309a5c5df7210676d5f134522d7e9dc2300acdf60b96dab71fdfc",
-  "/Users/kyle.mathews/programs/typography-next/oracles/integration-fixture.tsx": "a1cf3cedf6ea1932f37aadf706cdce4d07c439710402be99a0ef674a8ed40022",
-  "/Users/kyle.mathews/programs/typography-next/oracles/headless-integration-fixture.tsx": "4fea34780e93e74ce527e396f84813888dc3db7781a8b1b6abb150c50f3f94f4",
-  "/Users/kyle.mathews/programs/typography-next/oracles/utility-integration-fixture.tsx": "eb191add7b0141c12c81c9ee7f792faf8c990a57ed2e939f12e48195ef8c1795",
-  "/Users/kyle.mathews/programs/typography-next/oracles/native-input-fixture.tsx": "162e87e77df9208e90c25216d157f20b8accf19df526d7c26e43a34151a8416d",
-  "/Users/kyle.mathews/programs/typography-next/oracles/code-font-inputs.ts": "9eb4baaf676cb985cffff1ba50d941750262b7efd1badb2cdc8f2c6475674ad7",
-  "/Users/kyle.mathews/programs/typography-next/oracles/integration-controls.oracle.test.ts": "65809e12e3a7552a1217b164e1936d3056f25e2bc2c8e2034d706cf828ca6d4d",
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/review-integration-premise-design.md": "b389a4c05102a08f12565e62aa0b8adbcff7625d7570471a69f41f0be31578f4"
+  "oracles/integration-control-geometry.ts": "b0f5bec2b4e309a5c5df7210676d5f134522d7e9dc2300acdf60b96dab71fdfc",
+  "oracles/integration-fixture.tsx": "a1cf3cedf6ea1932f37aadf706cdce4d07c439710402be99a0ef674a8ed40022",
+  "oracles/headless-integration-fixture.tsx": "4fea34780e93e74ce527e396f84813888dc3db7781a8b1b6abb150c50f3f94f4",
+  "oracles/utility-integration-fixture.tsx": "eb191add7b0141c12c81c9ee7f792faf8c990a57ed2e939f12e48195ef8c1795",
+  "oracles/native-input-fixture.tsx": "162e87e77df9208e90c25216d157f20b8accf19df526d7c26e43a34151a8416d",
+  "oracles/code-font-inputs.ts": "9eb4baaf676cb985cffff1ba50d941750262b7efd1badb2cdc8f2c6475674ad7",
+  "oracles/integration-controls.oracle.test.ts": "65809e12e3a7552a1217b164e1936d3056f25e2bc2c8e2034d706cf828ca6d4d",
+  "~/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/review-integration-premise-design.md": "b389a4c05102a08f12565e62aa0b8adbcff7625d7570471a69f41f0be31578f4"
 }

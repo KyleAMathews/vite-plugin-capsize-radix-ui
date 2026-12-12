@@ -9,7 +9,7 @@ Reviewed final staged engine and clean installed consumer for experimental versi
 - SNAPSHOT SHA256: `bfa4932dcf4a404785076162306eed692c46b6875f5da9e15047f1d2ae302296`.
 - Repository base: `f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856`; oracle pin `6d05f05`.
 - SNAPSHOT explicitly identifies an uncommitted working-tree distribution. A base tag alone is not presented as its complete source.
-- Installed package: `/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/release-20261126-01/release/consumer-core/node_modules/.pnpm/vite-plugin-capsize-radix@file+..+vite-plugin-capsize-radix-db038b335df28e84.tgz/node_modules/vite-plugin-capsize-radix`.
+- Installed package: `~/Documents/Codex/2026-11-20/lo/work/release-20261126-01/release/consumer-core/node_modules/.pnpm/vite-plugin-capsize-radix@file+..+vite-plugin-capsize-radix-db038b335df28e84.tgz/node_modules/vite-plugin-capsize-radix`.
 
 ## Run results
 

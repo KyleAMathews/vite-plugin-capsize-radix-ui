@@ -3,9 +3,9 @@
   "records": [
     {
       "name": "tsc-production",
-      "cwd": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/packages/candidate",
+      "cwd": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/packages/candidate",
       "args": [
-        "/Users/kyle.mathews/programs/typography-next/node_modules/typescript/bin/tsc",
+        "node_modules/typescript/bin/tsc",
         "--noEmit",
         "--project",
         "tsconfig.json"
@@ -17,9 +17,9 @@
     },
     {
       "name": "tsc-isolated",
-      "cwd": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/packages/candidate",
+      "cwd": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/packages/candidate",
       "args": [
-        "/Users/kyle.mathews/programs/typography-next/node_modules/typescript/bin/tsc",
+        "node_modules/typescript/bin/tsc",
         "--noEmit",
         "--project",
         "oracles/isolated-source-consumers.tsconfig.json"
@@ -31,9 +31,9 @@
     },
     {
       "name": "tsc-scalar-inline",
-      "cwd": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/packages/candidate",
+      "cwd": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/packages/candidate",
       "args": [
-        "/Users/kyle.mathews/programs/typography-next/node_modules/typescript/bin/tsc",
+        "node_modules/typescript/bin/tsc",
         "--noEmit",
         "--project",
         "oracles/scalar-inline-code.tsconfig.json"
@@ -45,9 +45,9 @@
     },
     {
       "name": "lint-promoted-typescript",
-      "cwd": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/packages/candidate",
+      "cwd": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/packages/candidate",
       "args": [
-        "/Users/kyle.mathews/programs/typography-next/node_modules/eslint/bin/eslint.js",
+        "node_modules/eslint/bin/eslint.js",
         "src/typography/stylesheet.ts",
         "oracles/code-rendering.oracle.test.ts",
         "oracles/source-token-consumers.oracle.test.ts",

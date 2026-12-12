@@ -163,7 +163,7 @@ candidate. The reviewer's earlier static zero-glyph prediction was too strong
 and is superseded by actual browser evidence.
 
 The trusted parent decision is recorded in
-[HELP-008](/Users/kyle.mathews/programs/typography-next/docs/decisions-needed.md:305).
+[HELP-008](docs/decisions-needed.md:305).
 Its exact section is copied and SHA-bound by `final-binding-audit-results.json`
 (`9153d570a09899234cddca534c849db91a3333bf0005ee1c2fed23d877191817`).
 The parent explicitly keeps M17 open and its healthy production code intact,

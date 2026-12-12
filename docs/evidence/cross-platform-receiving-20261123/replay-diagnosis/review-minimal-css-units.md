@@ -48,7 +48,7 @@ The probe's A constant approximates the full history's exact nominal 23.83499020
 
 ## Relationship to the existing work
 
-The probe strengthens the plausibility of the order-sensitive CSS font-size-adjust mechanism already documented by the [source-face normalization research](/Users/kyle.mathews/programs/typography-next/docs/evidence/font-normalization-research-20261123/README.md). The FontFace candidate deserves oracle-first source/provenance, once-only normalization, native geometry and loading design; this experiment does not adopt a source API or change the size target.
+The probe strengthens the plausibility of the order-sensitive CSS font-size-adjust mechanism already documented by the [source-face normalization research](docs/evidence/font-normalization-research-20261123/README.md). The FontFace candidate deserves oracle-first source/provenance, once-only normalization, native geometry and loading design; this experiment does not adopt a source API or change the size target.
 
 Keep the Source Serif original-size advance failure, full-fixture Bodoni unit-only/padding distinction, full-fixture Space Grotesk cap/ex/reconstructed-lowercase distinction, and this pure-CSS B/A repro as separate witnesses. The new probe does not repair any of them by itself, and its stable alternative does not excuse replacing actual-size evidence with magnified ideal measurements.
 

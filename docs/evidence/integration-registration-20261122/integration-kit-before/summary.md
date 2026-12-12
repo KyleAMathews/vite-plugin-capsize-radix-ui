@@ -35,19 +35,19 @@ Rerun one mutant with `--only <id>`.
 
 - **blocked**, line 3: ` Original defect: fixed native spacing ignores body rhythm. ` (authored by Codex, self-generated semantic fault, 2026-11-21)
   - Key: ` src/typography/integration-spacing.ts#authored:integration-fixed-gap `; rerun: `--only authored:integration-fixed-gap`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/integration.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
+  - Make `oracles/integration.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
 
 ### authored mutants (src/typography/mui.ts)
 
 - **blocked**, line 186: ` Give MUI Radix's smallest coefficient instead of its own8... ` (authored by Codex, self-generated semantic fault, 2026-11-21)
   - Key: ` src/typography/mui.ts#authored:integration-wrong-mui-unit `; rerun: `--only authored:integration-wrong-mui-unit`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/integration.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
+  - Make `oracles/integration.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
 
 ### authored mutants (src/typography/radix.ts)
 
 - **blocked**, line 24: ` Lose active Radix typography in portalled content. ` (authored by Codex, self-generated semantic fault, 2026-11-21)
   - Key: ` src/typography/radix.ts#authored:integration-lost-portal-scope `; rerun: `--only authored:integration-lost-portal-scope`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/integration.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
+  - Make `oracles/integration.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
 
 ## First law to reject, by law
 

@@ -10,7 +10,7 @@ Reviewed 2026-11-24 by `/root/platform_runner_review` using the installed oracle
 
 `review-css-size-verify.cjs` independently rereads22 CSS files across the initial/final directories and recomputes raw byte count, CSS minified count, raw-CSS gzip/Brotli sizes and SHA256. All match. It also verifies26 end-of-run source fingerprints against current source as reviewed, each MUI combined payload's exact core-prefix plus newline plus native-SSR suffix, and the net-subtraction arithmetic. Receipt: `review-css-size-verification.json`.
 
-`review-css-size-original-baseline.json` compares the final report directly with `/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/css-plan-20261124/baseline.json`: all six original raw/gzip/Brotli rows and all three target values match exactly.
+`review-css-size-original-baseline.json` compares the final report directly with `~/Documents/Codex/2026-11-20/lo/work/css-plan-20261124/baseline.json`: all six original raw/gzip/Brotli rows and all three target values match exactly.
 
 | Adapter | Scalar raw CSS | Three-snapshot raw CSS |
 | --- | ---: | ---: |
@@ -56,8 +56,8 @@ Claim: the CLI can run from any directory and record hashes of the source actual
 Smallest observed invocation:
 
 ```text
-cwd=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261124
-node /Users/kyle.mathews/programs/typography-next/scripts/measure-typography-css.mjs --out /private/tmp/typography-css-review-cwd
+cwd=~/Documents/Codex/2026-11-20/lo/work/implementation-20261124
+node scripts/measure-typography-css.mjs --out /private/tmp/typography-css-review-cwd
 ```
 
 The actual unmodified script exits1 at its final source-hash pass with ENOENT opening `/programs/typography-next/css-size-benchmark.ts`. It does emit CSS first, but never writes its completed results receipt. This is an infrastructure/setup failure, not a measurement result or an oracle kill. The observation is saved in `review-css-size-outside-cwd-failure.json`; reviewed failing script SHA256 is `ed3b1f89d6678ceb9bc887e5bc969ae26879ddf4fb2b890765c8df2be35fd943`.
@@ -72,7 +72,7 @@ This is a measurement/infrastructure slice, not a new product oracle, generated 
 
 ## Final addendum — 2026-11-24: outside-cwd finding closed
 
-The parent added only `absWorkingDir: root` to esbuild's build request and ran the actual repository script from `/Users/kyle.mathews/Documents/Codex/2026-11-20/lo`, outside the repository. The returned process status was exit0 (session92844) and completed `css-size-reviewed/results.json` contains all eight rows. This is the actual repaired CLI witness; the earlier review-local fixed copy is not substituted for it.
+The parent added only `absWorkingDir: root` to esbuild's build request and ran the actual repository script from `~/Documents/Codex/2026-11-20/lo`, outside the repository. The returned process status was exit0 (session92844) and completed `css-size-reviewed/results.json` contains all eight rows. This is the actual repaired CLI witness; the earlier review-local fixed copy is not substituted for it.
 
 I independently reran byte/hash/minification/raw gzip/Brotli verification over the22 prior-final/reviewed CSS files and checked all26 reviewed source fingerprints. All measurements and CSS payload hashes match the previous valid final output. The source receipt differs only for `scripts/measure-typography-css.mjs`; all compiled production/font-input source fingerprints remain identical. `review-css-size-reviewed-verification.json` holds that verification, and `review-css-size-final-receipt.json` ties the new report/script hashes to the preserved original ENOENT receipt and parent's actual process completion.
 

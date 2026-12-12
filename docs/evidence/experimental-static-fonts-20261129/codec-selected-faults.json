@@ -4,7 +4,7 @@
   "inputs": "3 source files, 2 oracle files, 0 ordinary test files, 9 authored mutants, seed 20261129, pool threads; a partial run (--only or --sample)"
  },
  "options": {
-  "pkg": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/family",
+  "pkg": "~/Documents/Codex/2026-11-20/lo/work/night-20261128/family",
   "envPrefix": "ORACLE",
   "daemon": false,
   "ordinary": false,
@@ -15,7 +15,7 @@
    "src/typography/native-input-source.ts"
   ],
   "seed": "20261129",
-  "out": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/family/codec-isolation-20261129/selected-faults",
+  "out": "~/Documents/Codex/2026-11-20/lo/work/night-20261128/family/codec-isolation-20261129/selected-faults",
   "only": [
    "authored:codec-no-owned-copy",
    "authored:codec-no-queue",
@@ -32,7 +32,7 @@
   "firstLimit": 2000,
   "mutantLimit": 30000,
   "pool": "threads",
-  "mutants": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/family/codec-isolation-20261129/mutants",
+  "mutants": "~/Documents/Codex/2026-11-20/lo/work/night-20261128/family/codec-isolation-20261129/mutants",
   "config": "oracles/woff2-isolation-faults.vitest.config.ts"
  },
  "provisional": false,

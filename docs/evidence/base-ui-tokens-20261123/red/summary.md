@@ -38,7 +38,7 @@ Rerun one mutant with `--only <id>`.
   - Key: ``` src/typography/base-ui.ts#createBaseUIThemeOptions:return-undefined:return { status : `ready` as const , rootProps : { className , "data-typography-scope" : `` } , portalProps : { className , "data-typography-scope" : `` } , controlProps : { className : `type-control` } , frameProps : { className : `type-control-frame` } , inputProps : { className : `type-control type-control-input` } , labelProps : { className : `type-control-label` } , css : `${ typography . toString ( { scope : `.${ className } ` })}\n${ scopeStyles ( `.${ className } `,
       ` $ { scope } : where ( . type - control ) { font : inherit ; font - size - adjust : inherit ; color : inherit ; } $ { scope } : where ( . type - control - frame ) { display : inline - flex ; align - items : center ; } $ { scope } : where ( input . type - control - input : is ( : not ( [ type ] ) , [ type = "text" ] ) ) { height : var ( -- type - line - height - 3 ) ; line - height : normal ; position : relative ; top : var ( -- type - input - offset , 0 px ) ; } `
     )}` , } ```; rerun: `--only typography/base-ui.ts:M7`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/base-ui-spacing.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
+  - Make `oracles/base-ui-spacing.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
 
 ## First law to reject, by law
 

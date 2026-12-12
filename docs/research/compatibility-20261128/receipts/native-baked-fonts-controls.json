@@ -6,49 +6,49 @@
       "id": "reference",
       "alias": "NFReference",
       "scale": 1,
-      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/inter-400-normal.woff2",
+      "file": "prototype/dist/assets/inter-400-normal.woff2",
       "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
     },
     {
       "id": "inter",
       "alias": "NFBaked_inter",
       "scale": 1,
-      "file": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx/assets/inter.baked.ttf",
+      "file": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx/assets/inter.baked.ttf",
       "sha256": "ce08d60fd1ef450b34e22de069928f55b0332ff9fc2eef67fe51a87d608ce9d1"
     },
     {
       "id": "original-inter",
       "alias": "NFOriginal_inter",
       "scale": 1,
-      "file": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx/assets/inter.original.woff2",
+      "file": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx/assets/inter.original.woff2",
       "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
     },
     {
       "id": "josefin-sans",
       "alias": "NFBaked_josefin_sans",
       "scale": 1.2302956800506293,
-      "file": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx/assets/josefin-sans.baked.ttf",
+      "file": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx/assets/josefin-sans.baked.ttf",
       "sha256": "b6c2a2d341f977d9d8b74b0bb0aaf84201d6ebead6f9a92c29cabe721d6a821d"
     },
     {
       "id": "original-josefin-sans",
       "alias": "NFOriginal_josefin_sans",
       "scale": 1,
-      "file": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx/assets/josefin-sans.original.woff2",
+      "file": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx/assets/josefin-sans.original.woff2",
       "sha256": "242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a"
     },
     {
       "id": "source-serif-4",
       "alias": "NFBaked_source_serif_4",
       "scale": 1.0299998749791521,
-      "file": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx/assets/source-serif-4.baked.ttf",
+      "file": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx/assets/source-serif-4.baked.ttf",
       "sha256": "9b65e6e19f4cf93f0a5f5c66f187a8348ba1cdfddec7eb9908eaa7658c1ec8cd"
     },
     {
       "id": "original-source-serif-4",
       "alias": "NFOriginal_source_serif_4",
       "scale": 1,
-      "file": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx/assets/source-serif-4.original.woff2",
+      "file": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx/assets/source-serif-4.original.woff2",
       "sha256": "02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95"
     }
   ],

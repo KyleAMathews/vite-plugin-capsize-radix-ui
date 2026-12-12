@@ -308,6 +308,6 @@
   ],
   "failure": {
     "message": "chromium/Inter/16/normal heading1 line height: 19.359375 vs 13.6875",
-    "stack": "AssertionError [ERR_ASSERTION]: chromium/Inter/16/normal heading1 line height: 19.359375 vs 13.6875\n    at near (/Users/kyle.mathews/programs/typography-next/demo/test-demo.cjs:40:10)\n    at judge (/Users/kyle.mathews/programs/typography-next/demo/test-demo.cjs:266:5)\n    at main (/Users/kyle.mathews/programs/typography-next/demo/test-demo.cjs:692:13)"
+    "stack": "AssertionError [ERR_ASSERTION]: chromium/Inter/16/normal heading1 line height: 19.359375 vs 13.6875\n    at near (demo/test-demo.cjs:40:10)\n    at judge (demo/test-demo.cjs:266:5)\n    at main (demo/test-demo.cjs:692:13)"
   }
 }

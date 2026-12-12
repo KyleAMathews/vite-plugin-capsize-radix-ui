@@ -5,7 +5,7 @@
     {
       "engine": "firefox",
       "version": "153.0",
-      "executable": "/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox",
+      "executable": "~/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox",
       "os": "darwin",
       "observed": {
         "ready": false,
@@ -69,7 +69,7 @@
     {
       "engine": "chromium",
       "version": "151.0.7922.34",
-      "executable": "/Users/kyle.mathews/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "executable": "~/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
       "os": "darwin",
       "observed": {
         "ready": true,

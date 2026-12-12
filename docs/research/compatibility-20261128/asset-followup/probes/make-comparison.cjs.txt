@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
-const rq=Module.createRequire('/Users/kyle.mathews/programs/typography-next/package.json'),{PNG}=rq('pngjs'),pw=rq('playwright');
+const rq=Module.createRequire('package.json'),{PNG}=rq('pngjs'),pw=rq('playwright');
 const dir=__dirname+'/appearance-review/diffs';
 const groups=[['Josefin Sans · 17.3 reference px · Chromium · DPR 2','chromium_2_17.3_accent_josefin-sans_baked'],['Source Serif 4 · 24 reference px · Chromium · DPR 2','chromium_2_24_accent_source-serif-4_baked']];
 let html='<!doctype html><style>*{box-sizing:border-box}body{margin:0;padding:28px;width:960px;background:#fff;color:#202124;font:14px/1.4 Arial,sans-serif}h1{font-size:20px;margin:0 0 8px}p{margin:0 0 24px;color:#555}section{border-top:1px solid #ddd;padding-top:16px;margin-top:24px}h2{font-size:15px;margin:0 0 16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}.label{color:#555;font-size:12px;margin-bottom:12px}.diff{margin-top:16px}img{display:block;max-width:100%;height:auto}</style><h1>CSS and asset normalization</h1><p>Original fonts at adjusted CSS sizes versus transformed fonts at the reference size. Each pair shares a measured baseline. Presentation crops retain all glyph ink.</p>';

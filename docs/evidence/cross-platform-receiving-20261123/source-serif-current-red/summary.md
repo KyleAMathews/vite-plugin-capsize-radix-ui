@@ -35,7 +35,7 @@ Rerun one mutant with `--only <id>`.
 
 - **blocked**, line 6: ` Normalize control reference placement against the wrong c... ` (authored by Codex, semantic fault for native controls, 2026-11-22)
   - Key: ` src/typography/control-layout.ts#authored:control-wrong-reference-cap `; rerun: `--only authored:control-wrong-reference-cap`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/integration-controls.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
+  - Make `oracles/integration-controls.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
 
 ## First law to reject, by law
 

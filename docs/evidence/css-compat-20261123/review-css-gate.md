@@ -1,6 +1,6 @@
 # CSS compatibility gate review
 
-Independent reviewer: `/root/review_css_gate`, 2026-11-23. Reviewed dirty working-tree infrastructure in `/Users/kyle.mathews/programs/typography-next` on base `f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856`. Parent was editing the gate during review; statuses below distinguish original findings from rechecked repairs. No production, oracle, font asset or frozen study files were edited by this reviewer.
+Independent reviewer: `/root/review_css_gate`, 2026-11-23. Reviewed dirty working-tree infrastructure in `.` on base `f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856`. Parent was editing the gate during review; statuses below distinguish original findings from rechecked repairs. No production, oracle, font asset or frozen study files were edited by this reviewer.
 
 Read the pinned `oracles-review` skill, glossary and checklist in full after handoff. This is a development lint gate, not an `oracleProperty`, rendering oracle, oracle repair or bug-class closure audit. ORC-001/002/005/006 motivate the authority, independently reconstructed observations, real emission paths and negative controls reviewed here; the framework-specific law/history/reach/mutant requirements do not apply to this bounded infrastructure review. No actual oracle campaign was run directly or indirectly.
 

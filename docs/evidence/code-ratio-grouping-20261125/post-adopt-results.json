@@ -19,7 +19,7 @@
       "node",
       "scripts/measure-typography-css.mjs",
       "--out",
-      "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/ordered-ratio-adoption/after-size"
+      "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/ordered-ratio-adoption/after-size"
     ],
     "exit": 0
   },
@@ -43,7 +43,7 @@
       "oracles/adapter-package.vitest.config.ts",
       "--reporter=json",
       "--outputFile",
-      "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/ordered-ratio-adoption/built-package.json"
+      "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/ordered-ratio-adoption/built-package.json"
     ],
     "exit": 0
   },

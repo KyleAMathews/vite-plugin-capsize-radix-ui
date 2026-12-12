@@ -46,7 +46,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 1.318,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/root-types.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/root-types.log"
       },
       {
         "label": "targeted-lint",
@@ -69,7 +69,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 1.073,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/targeted-lint.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/targeted-lint.log"
       },
       {
         "label": "lifecycle-types",
@@ -82,7 +82,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 1.104,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/lifecycle-types.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/lifecycle-types.log"
       },
       {
         "label": "package-build",
@@ -93,7 +93,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 4.092,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/package-build.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/package-build.log"
       },
       {
         "label": "demo-types",
@@ -104,7 +104,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 2.521,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/demo-types.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/demo-types.log"
       },
       {
         "label": "demo-build",
@@ -115,7 +115,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 2.914,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/demo-build.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/demo-build.log"
       },
       {
         "label": "canonical-native179",
@@ -130,11 +130,11 @@
           "oracles/native-control-query-boundary.oracle.test.mjs",
           "--reporter=json",
           "--outputFile",
-          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/canonical-native179.json"
+          "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/canonical-native179.json"
         ],
         "exitCode": 0,
         "elapsedSeconds": 79.691,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/canonical-native179.log",
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/canonical-native179.log",
         "passedTests": 179
       },
       {
@@ -148,11 +148,11 @@
           "oracles/adapter-package.vitest.config.ts",
           "--reporter=json",
           "--outputFile",
-          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/package35.json"
+          "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/package35.json"
         ],
         "exitCode": 0,
         "elapsedSeconds": 0.823,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/package35.log",
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/package35.log",
         "passedTests": 35
       },
       {
@@ -161,11 +161,11 @@
           "node",
           "scripts/measure-typography-css.mjs",
           "--out",
-          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/css-size"
+          "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/css-size"
         ],
         "exitCode": 0,
         "elapsedSeconds": 4.469,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/fixed-eight-css.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/fixed-eight-css.log"
       },
       {
         "label": "compatibility-floor",
@@ -173,11 +173,11 @@
           "node",
           "scripts/check-css-compat.mjs",
           "--out",
-          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/css-compatibility"
+          "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/css-compatibility"
         ],
         "exitCode": 1,
         "elapsedSeconds": 1.496,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/compatibility-floor.log",
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-inheritance-canonical-adoption-20261126/compatibility-floor.log",
         "knownCompatibilityStatus": {
           "sheets": 23,
           "findings": 1206

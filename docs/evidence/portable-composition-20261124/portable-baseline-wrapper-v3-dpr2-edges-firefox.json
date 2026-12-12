@@ -7,11 +7,11 @@
   "arch": "arm64",
   "osRelease": "25.6.0",
   "playwrightVersion": "1.62.1",
-  "executablePath": "/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox",
+  "executablePath": "~/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox",
   "headless": true,
   "scriptSha256": "c894994872dd86872628d79fd1c4e8c5079e557bd8a83498083f846baed9d761",
   "v3SourceSha256": "ecd989914a7d3b28ea1519734d3a41098c57f5096c4e363fefce89d05723d0f5",
-  "fontPath": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/inter-400-normal.woff2",
+  "fontPath": "prototype/dist/assets/inter-400-normal.woff2",
   "resource": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
   "fontRequest": {
     "family": "wrapper-inter",

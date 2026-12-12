@@ -9,8 +9,8 @@ The candidate preserves the small semantic composition fixture, including Aâ†’Bâ
 - [Probe source](probes/shared-context/shared-context-receiver-probe.cjs)
 - [Exact observations](probes/shared-context/shared-context-receiver-probe.json)
 - [Actual MUI SSR sample](probes/shared-context/shared-context-mui-native-sample.html)
-- Existing repository dossier: `/Users/kyle.mathews/programs/typography-next/docs/research/future-work-20261124/portable-scope-and-code.md`
-- Rejected prior designs: `/Users/kyle.mathews/programs/typography-next/docs/evidence/css-compat-20261123/review-portability-design.md`
+- Existing repository dossier: `docs/research/future-work-20261124/portable-scope-and-code.md`
+- Rejected prior designs: `docs/evidence/css-compat-20261123/review-portability-design.md`
 
 Execution used one local Chromium151.0.7922.34 process on macOS, four tiny documents plus the two retained old negative-design pairs. There was no external app build or full receiving suite. Real MUI9.5.0/React18.3.1 SSR supplied the native class/declaration output. The composition styles and 2px profile offset were controlled, deliberately simple declarations. The probe does not call the actual typography adapter or establish font geometry, paint, native editor, portal lifecycle, or old-browser behavior.
 

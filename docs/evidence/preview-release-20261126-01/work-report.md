@@ -66,6 +66,6 @@ These remain logged, without reopening approval requests during your trip:
 
 Technical follow-ups such as marker-free mixed-font line-height verification and additional Code/Kbd native-role receiving are tracked separately; they are not automatically product decisions.
 
-Full [decision log](/Users/kyle.mathews/programs/typography-next/docs/decisions-needed.md), [TODOs](/Users/kyle.mathews/programs/typography-next/TODO.md), and [queue](/Users/kyle.mathews/programs/typography-next/docs/implementation-queue-20261124.md).
+Full [decision log](docs/decisions-needed.md), [TODOs](TODO.md), and [queue](docs/implementation-queue-20261124.md).
 
-Release receipts: [validation](/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/release-20261126-01/final-release-validation.json), [public-download verification](/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/release-20261126-01/public-download-verification.json), [checksums](/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/release-20261126-01/release/SHA256SUMS).
+Release receipts: [validation](~/Documents/Codex/2026-11-20/lo/work/release-20261126-01/final-release-validation.json), [public-download verification](~/Documents/Codex/2026-11-20/lo/work/release-20261126-01/public-download-verification.json), [checksums](~/Documents/Codex/2026-11-20/lo/work/release-20261126-01/release/SHA256SUMS).

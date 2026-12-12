@@ -36,7 +36,7 @@ Rerun one mutant with `--only <id>`.
 - **blocked**, line 24: ` className ` → `  `
   - Key: `` src/typography/base-ui.ts#createBaseUIThemeOptions:field-drop:return { status : `ready` as const , rootProps : { className } , portalProps : { className } , controlProps : { className : `type-control` } , frameProps : { className : `type-control-frame` } , inputProps : { className : `type-control type-control-input` } , labelProps : { className : `type-control-label` } , css : `${ typography . toString ( { scope } ) } \ n \ n$ { scope } : where ( . type - control ) { font : inherit ; font - size - adjust : inherit ; color : inherit ; } $ { scope } : where ( . type - control - frame ) { display : inline - flex ; align - items : center ; } $ { scope } : where ( input . type - control - input : is ( : not ( [ type ] ) , [ type = "text" ] ) ) { height : var ( -- type - line - height - 3 ) ; line - height : normal ; position : relative ; top : var ( -- type - input - offset , 0 px ) ; } `,
   }~5 ``; rerun: `--only typography/base-ui.ts:M12`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/headless-integration.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
+  - Make `oracles/headless-integration.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
 
 ## First law to reject, by law
 

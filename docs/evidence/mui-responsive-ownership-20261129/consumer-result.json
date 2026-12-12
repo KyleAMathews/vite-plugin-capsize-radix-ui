@@ -1,5 +1,5 @@
 {
-  "packageRoot": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/canonical-mui-adoption/consumer-reused-dependencies/packed/package",
+  "packageRoot": "~/Documents/Codex/2026-11-20/lo/work/night-20261128/canonical-mui-adoption/consumer-reused-dependencies/packed/package",
   "dependencyReceiving": "Copied previous installed dependency tree; fresh install unavailable (npm503).",
   "publicEntries": [
     "vite-plugin-capsize-radix",

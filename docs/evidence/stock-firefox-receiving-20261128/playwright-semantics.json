@@ -2,7 +2,7 @@
   "playwrightVersion": "1.62.1",
   "inspected": [
     {
-      "path": "/Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/playwright-core@1.62.1/node_modules/playwright-core/lib/coreBundle.js",
+      "path": "node_modules/.pnpm/playwright-core@1.62.1/node_modules/playwright-core/lib/coreBundle.js",
       "sha256": "9393fa79e1c67c74edc26b610d65a4f7ed73d345a762465cc88340a33a2454ac",
       "excerpts": [
         {
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "path": "/Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/playwright-core@1.62.1/node_modules/playwright-core/types/types.d.ts",
+      "path": "node_modules/.pnpm/playwright-core@1.62.1/node_modules/playwright-core/types/types.d.ts",
       "sha256": "6c688250f2b7061cec3a17ab8797671137b653f8c4e81a6df3190cb112a7579a",
       "excerpts": [
         {

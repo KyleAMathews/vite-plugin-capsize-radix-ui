@@ -4,7 +4,7 @@
   "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 17 authored mutants, seed (none), pool threads; a partial run (--only or --sample)"
  },
  "options": {
-  "pkg": "/Users/kyle.mathews/programs/typography-next",
+  "pkg": ".",
   "envPrefix": "ORACLE",
   "daemon": false,
   "ordinary": false,
@@ -12,7 +12,7 @@
   "sources": [
    "src/typography/prose-styles.ts"
   ],
-  "out": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/demo-token-audit-20261124/automatic-gaps",
+  "out": "~/Documents/Codex/2026-11-20/lo/work/demo-token-audit-20261124/automatic-gaps",
   "only": [
    "authored:table-missing-body-source",
    "authored:plain-abbr-omitted",
@@ -23,7 +23,7 @@
   "firstLimit": 60000,
   "mutantLimit": 60000,
   "pool": "threads",
-  "mutants": "/Users/kyle.mathews/programs/typography-next/oracles/mutants/demo-token-adoption",
+  "mutants": "oracles/mutants/demo-token-adoption",
   "config": "oracles/demo-support.vitest.config.ts"
  },
  "provisional": false,

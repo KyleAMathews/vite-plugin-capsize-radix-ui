@@ -80,7 +80,7 @@
     "inputs": "6 source files, 6 oracle files, 1 ordinary test files, 60 authored mutants, seed (none), pool threads"
   },
   "options": {
-    "pkg": "/Users/kyle.mathews/programs/typography-next",
+    "pkg": ".",
     "envPrefix": "ORACLE",
     "daemon": false,
     "ordinary": true,
@@ -99,7 +99,7 @@
     "firstLimit": 2000,
     "mutantLimit": 30000,
     "pool": "threads",
-    "mutants": "/Users/kyle.mathews/programs/typography-next/oracles/mutants"
+    "mutants": "oracles/mutants"
   },
   "baseline": [
     {
@@ -176,8 +176,8 @@
         "function": "createTextStyle",
         "key": "src/typography/text-style.ts#createTextStyle:return-undefined:return { \"font-size\" : `${ fontSize } px `,\n    \"font-size-adjust\": ` cap - height $ { referenceRatio } `,\n    \"line-height\": ` $ { fontSize * lineHeight } px `,\n    \"text-box\": ` trim - both cap alphabetic `,\n    \"padding-block-start\": ` calc ( $ { profile . above * cap + profile . bleed } px - 1 cap ) `,\n    \"padding-block-end\": ` $ { profile . below * cap + profile . bleed } px `,\n  }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/geometry.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/geometry.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -201,8 +201,8 @@
         "function": "createTextStyle",
         "key": "src/typography/text-style.ts#createTextStyle:field-drop:return { \"font-size\" : `${ fontSize } px `,\n    \"font-size-adjust\": ` cap - height $ { referenceRatio } `,\n    \"line-height\": ` $ { fontSize * lineHeight } px `,\n    \"text-box\": ` trim - both cap alphabetic `,\n    \"padding-block-start\": ` calc ( $ { profile . above * cap + profile . bleed } px - 1 cap ) `,\n    \"padding-block-end\": ` $ { profile . below * cap + profile . bleed } px `,\n  }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/geometry.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/geometry.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -224,8 +224,8 @@
         "function": "createTextStyle",
         "key": "src/typography/text-style.ts#createTextStyle:field-drop:return { \"font-size\" : `${ fontSize } px `,\n    \"font-size-adjust\": ` cap - height $ { referenceRatio } `,\n    \"line-height\": ` $ { fontSize * lineHeight } px `,\n    \"text-box\": ` trim - both cap alphabetic `,\n    \"padding-block-start\": ` calc ( $ { profile . above * cap + profile . bleed } px - 1 cap ) `,\n    \"padding-block-end\": ` $ { profile . below * cap + profile . bleed } px `,\n  }~2",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/geometry.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/geometry.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -249,8 +249,8 @@
         "function": "createTextStyle",
         "key": "src/typography/text-style.ts#createTextStyle:field-drop:return { \"font-size\" : `${ fontSize } px `,\n    \"font-size-adjust\": ` cap - height $ { referenceRatio } `,\n    \"line-height\": ` $ { fontSize * lineHeight } px `,\n    \"text-box\": ` trim - both cap alphabetic `,\n    \"padding-block-start\": ` calc ( $ { profile . above * cap + profile . bleed } px - 1 cap ) `,\n    \"padding-block-end\": ` $ { profile . below * cap + profile . bleed } px `,\n  }~3",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/geometry.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/geometry.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -274,8 +274,8 @@
         "function": "createTextStyle",
         "key": "src/typography/text-style.ts#createTextStyle:field-drop:return { \"font-size\" : `${ fontSize } px `,\n    \"font-size-adjust\": ` cap - height $ { referenceRatio } `,\n    \"line-height\": ` $ { fontSize * lineHeight } px `,\n    \"text-box\": ` trim - both cap alphabetic `,\n    \"padding-block-start\": ` calc ( $ { profile . above * cap + profile . bleed } px - 1 cap ) `,\n    \"padding-block-end\": ` $ { profile . below * cap + profile . bleed } px `,\n  }~4",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/geometry.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/geometry.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -299,8 +299,8 @@
         "function": "createTextStyle",
         "key": "src/typography/text-style.ts#createTextStyle:field-drop:return { \"font-size\" : `${ fontSize } px `,\n    \"font-size-adjust\": ` cap - height $ { referenceRatio } `,\n    \"line-height\": ` $ { fontSize * lineHeight } px `,\n    \"text-box\": ` trim - both cap alphabetic `,\n    \"padding-block-start\": ` calc ( $ { profile . above * cap + profile . bleed } px - 1 cap ) `,\n    \"padding-block-end\": ` $ { profile . below * cap + profile . bleed } px `,\n  }~5",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/geometry.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/geometry.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -324,8 +324,8 @@
         "function": "createTextStyle",
         "key": "src/typography/text-style.ts#createTextStyle:field-drop:return { \"font-size\" : `${ fontSize } px `,\n    \"font-size-adjust\": ` cap - height $ { referenceRatio } `,\n    \"line-height\": ` $ { fontSize * lineHeight } px `,\n    \"text-box\": ` trim - both cap alphabetic `,\n    \"padding-block-start\": ` calc ( $ { profile . above * cap + profile . bleed } px - 1 cap ) `,\n    \"padding-block-end\": ` $ { profile . below * cap + profile . bleed } px `,\n  }~6",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/geometry.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/geometry.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -349,8 +349,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:if-true:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -372,8 +372,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:if-false:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -397,8 +397,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:binary-swap:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -422,8 +422,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:drop-not:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -445,8 +445,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:value-undefined:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -470,8 +470,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:drop-not:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }~2",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -493,8 +493,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:return-undefined:return { status : `unverified` }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -518,8 +518,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:field-drop:return { status : `unverified` }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -543,8 +543,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:if-true:if ( faces . some ( ( face ) => face . above > profile . above || face . below > profile . below ) ) { return { status : `requires-larger-profile` } }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -566,8 +566,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:if-false:if ( faces . some ( ( face ) => face . above > profile . above || face . below > profile . below ) ) { return { status : `requires-larger-profile` } }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -589,8 +589,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:value-undefined:if ( faces . some ( ( face ) => face . above > profile . above || face . below > profile . below ) ) { return { status : `requires-larger-profile` } }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -612,8 +612,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:binary-swap:if ( faces . some ( ( face ) => face . above > profile . above || face . below > profile . below ) ) { return { status : `requires-larger-profile` } }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -635,8 +635,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:binary-swap:if ( faces . some ( ( face ) => face . above > profile . above || face . below > profile . below ) ) { return { status : `requires-larger-profile` } }~2",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -658,8 +658,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:binary-swap:if ( faces . some ( ( face ) => face . above > profile . above || face . below > profile . below ) ) { return { status : `requires-larger-profile` } }~3",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -681,8 +681,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:return-undefined:return { status : `requires-larger-profile` }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -704,8 +704,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:field-drop:return { status : `requires-larger-profile` }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -727,8 +727,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:return-undefined:return { status : `compatible` }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -750,8 +750,8 @@
         "function": "assessVerticalProfile",
         "key": "src/typography/vertical-profile.ts#assessVerticalProfile:field-drop:return { status : `compatible` }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/profile.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/profile.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -773,9 +773,9 @@
         "function": "resolveThemeMeasures",
         "key": "src/typography/theme-measures.ts#resolveThemeMeasures:value-undefined:const baseFontSize = Number . parseFloat ( options . baseFontSize ?? `16px` )",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -799,9 +799,9 @@
         "function": "resolveThemeMeasures",
         "key": "src/typography/theme-measures.ts#resolveThemeMeasures:binary-swap:const baseFontSize = Number . parseFloat ( options . baseFontSize ?? `16px` )",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -825,9 +825,9 @@
         "function": "resolveThemeMeasures",
         "key": "src/typography/theme-measures.ts#resolveThemeMeasures:binary-swap:const baseLineHeight = options . baseLineHeight ?? 1.45",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -851,9 +851,9 @@
         "function": "resolveThemeMeasures",
         "key": "src/typography/theme-measures.ts#resolveThemeMeasures:binary-swap:const headerLineHeight = options . headerLineHeight ?? 1.1",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -877,9 +877,9 @@
         "function": "resolveThemeMeasures",
         "key": "src/typography/theme-measures.ts#resolveThemeMeasures:binary-swap:const scaleRatio = options . scaleRatio ?? 2",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -903,9 +903,9 @@
         "function": "resolveThemeMeasures",
         "key": "src/typography/theme-measures.ts#resolveThemeMeasures:return-undefined:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -929,9 +929,9 @@
         "function": "resolveThemeMeasures",
         "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -953,9 +953,9 @@
         "function": "resolveThemeMeasures",
         "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }~2",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -977,9 +977,9 @@
         "function": "resolveThemeMeasures",
         "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }~3",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1001,9 +1001,9 @@
         "function": "resolveThemeMeasures",
         "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }~4",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1025,9 +1025,9 @@
         "function": "resolveThemeMeasures",
         "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }~5",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1049,9 +1049,9 @@
         "function": "resolveThemeMeasures",
         "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }~6",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1075,9 +1075,9 @@
         "function": "resolveThemeMeasures",
         "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }~7",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1101,9 +1101,9 @@
         "function": "resolveThemeMeasures",
         "key": "src/typography/theme-measures.ts#resolveThemeMeasures:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }~8",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1125,9 +1125,9 @@
         "function": "rhythm",
         "key": "src/typography/theme-measures.ts#rhythm:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1149,9 +1149,9 @@
         "function": "heading",
         "key": "src/typography/theme-measures.ts#heading:field-drop:return { baseFontSize , baseLineHeight , headerLineHeight , scaleRatio , body : { fontSize : baseFontSize , lineHeight : baseFontSize * baseLineHeight , } satisfies TextMeasure , scale , rhythm : ( multiplier = 1 ) => multiplier * baseFontSize * baseLineHeight , heading : ( step : number ) : TextMeasure => { const fontSize = scale ( step ) return { fontSize , lineHeight : fontSize * headerLineHeight } } , }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1175,9 +1175,9 @@
         "function": "heading",
         "key": "src/typography/theme-measures.ts#heading:value-undefined:const fontSize = scale ( step )",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1201,9 +1201,9 @@
         "function": "heading",
         "key": "src/typography/theme-measures.ts#heading:return-undefined:return { fontSize , lineHeight : fontSize * headerLineHeight }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1227,9 +1227,9 @@
         "function": "heading",
         "key": "src/typography/theme-measures.ts#heading:field-drop:return { fontSize , lineHeight : fontSize * headerLineHeight }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1253,9 +1253,9 @@
         "function": "heading",
         "key": "src/typography/theme-measures.ts#heading:field-drop:return { fontSize , lineHeight : fontSize * headerLineHeight }~2",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-measures.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts",
+          "oracles/theme-measures.oracle.test.ts",
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1279,7 +1279,7 @@
         "function": "createThemeTextStyle",
         "key": "src/typography/theme-style.ts#createThemeTextStyle:value-undefined:const theme = resolveThemeMeasures ( options . theme )",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1303,7 +1303,7 @@
         "function": "createThemeTextStyle",
         "key": "src/typography/theme-style.ts#createThemeTextStyle:binary-swap:const measure = options . role === `body` ? theme . body : theme . heading ( options . step )",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1325,7 +1325,7 @@
         "function": "createThemeTextStyle",
         "key": "src/typography/theme-style.ts#createThemeTextStyle:value-undefined:const measure = options . role === `body` ? theme . body : theme . heading ( options . step )",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1349,7 +1349,7 @@
         "function": "createThemeTextStyle",
         "key": "src/typography/theme-style.ts#createThemeTextStyle:return-undefined:return createTextStyle ( { fontSize : measure . fontSize , lineHeight : measure . lineHeight / measure . fontSize , profile : options . profile , } )",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1373,7 +1373,7 @@
         "function": "createThemeTextStyle",
         "key": "src/typography/theme-style.ts#createThemeTextStyle:value-undefined:return createTextStyle ( { fontSize : measure . fontSize , lineHeight : measure . lineHeight / measure . fontSize , profile : options . profile , } )",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1397,7 +1397,7 @@
         "function": "createThemeTextStyle",
         "key": "src/typography/theme-style.ts#createThemeTextStyle:field-drop:return createTextStyle ( { fontSize : measure . fontSize , lineHeight : measure . lineHeight / measure . fontSize , profile : options . profile , } )",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1419,7 +1419,7 @@
         "function": "createThemeTextStyle",
         "key": "src/typography/theme-style.ts#createThemeTextStyle:field-drop:return createTextStyle ( { fontSize : measure . fontSize , lineHeight : measure . lineHeight / measure . fontSize , profile : options . profile , } )~2",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1441,7 +1441,7 @@
         "function": "createThemeTextStyle",
         "key": "src/typography/theme-style.ts#createThemeTextStyle:field-drop:return createTextStyle ( { fontSize : measure . fontSize , lineHeight : measure . lineHeight / measure . fontSize , profile : options . profile , } )~3",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-style.oracle.test.ts"
+          "oracles/theme-style.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1465,8 +1465,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:if-true:if ( ! multiline ) return { status : `not-applicable` }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1488,8 +1488,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:if-false:if ( ! multiline ) return { status : `not-applicable` }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1511,8 +1511,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:drop-not:if ( ! multiline ) return { status : `not-applicable` }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1534,8 +1534,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:return-undefined:return { status : `not-applicable` }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1557,8 +1557,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:field-drop:return { status : `not-applicable` }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1580,8 +1580,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:if-true:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1603,8 +1603,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:if-false:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1626,8 +1626,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:binary-swap:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1649,8 +1649,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:drop-not:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1672,8 +1672,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:value-undefined:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1697,8 +1697,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:drop-not:if ( ! faces . length || faces . some ( ( face ) => ! face . known ) ) { return { status : `unverified` } }~2",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1720,8 +1720,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:return-undefined:return { status : `unverified` }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1743,8 +1743,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:field-drop:return { status : `unverified` }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1766,8 +1766,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:value-undefined:const above = Math . max ( ... faces . map ( ( face ) => face . above ) )",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1789,8 +1789,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:value-undefined:const above = Math . max ( ... faces . map ( ( face ) => face . above ) )~2",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1812,8 +1812,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:value-undefined:const below = Math . max ( ... faces . map ( ( face ) => face . below ) )",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1835,8 +1835,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:value-undefined:const below = Math . max ( ... faces . map ( ( face ) => face . below ) )~2",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1858,8 +1858,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:return-undefined:return { status : clearance < 0 ? `potential-overlap` : `no-envelope-overlap` , minimumAdvance , clearance , }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1881,8 +1881,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:field-drop:return { status : clearance < 0 ? `potential-overlap` : `no-envelope-overlap` , minimumAdvance , clearance , }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1906,8 +1906,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:binary-swap:return { status : clearance < 0 ? `potential-overlap` : `no-envelope-overlap` , minimumAdvance , clearance , }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1931,8 +1931,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:field-drop:return { status : clearance < 0 ? `potential-overlap` : `no-envelope-overlap` , minimumAdvance , clearance , }~2",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1954,8 +1954,8 @@
         "function": "assessLineSpacing",
         "key": "src/typography/line-spacing.ts#assessLineSpacing:field-drop:return { status : clearance < 0 ? `potential-overlap` : `no-envelope-overlap` , minimumAdvance , clearance , }~3",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/line-spacing.oracle.test.ts",
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/line-spacing.oracle.test.ts",
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -1977,7 +1977,7 @@
         "function": "inspectThemeText",
         "key": "src/typography/theme-inspection.ts#inspectThemeText:value-undefined:const theme = resolveThemeMeasures ( options . theme )",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -2001,7 +2001,7 @@
         "function": "inspectThemeText",
         "key": "src/typography/theme-inspection.ts#inspectThemeText:binary-swap:const measure = options . role === `body` ? theme . body : theme . heading ( options . step )",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -2025,7 +2025,7 @@
         "function": "inspectThemeText",
         "key": "src/typography/theme-inspection.ts#inspectThemeText:value-undefined:const measure = options . role === `body` ? theme . body : theme . heading ( options . step )",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -2049,7 +2049,7 @@
         "function": "inspectThemeText",
         "key": "src/typography/theme-inspection.ts#inspectThemeText:return-undefined:return { measure , profileAssessment : assessVerticalProfile ( options . faces , options . profile ) , leadingAssessment : assessLineSpacing ( { measure , faces : options . faces , multiline : options . multiline , } ) , }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -2073,7 +2073,7 @@
         "function": "inspectThemeText",
         "key": "src/typography/theme-inspection.ts#inspectThemeText:field-drop:return { measure , profileAssessment : assessVerticalProfile ( options . faces , options . profile ) , leadingAssessment : assessLineSpacing ( { measure , faces : options . faces , multiline : options . multiline , } ) , }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -2097,7 +2097,7 @@
         "function": "inspectThemeText",
         "key": "src/typography/theme-inspection.ts#inspectThemeText:field-drop:return { measure , profileAssessment : assessVerticalProfile ( options . faces , options . profile ) , leadingAssessment : assessLineSpacing ( { measure , faces : options . faces , multiline : options . multiline , } ) , }~2",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -2121,7 +2121,7 @@
         "function": "inspectThemeText",
         "key": "src/typography/theme-inspection.ts#inspectThemeText:value-undefined:return { measure , profileAssessment : assessVerticalProfile ( options . faces , options . profile ) , leadingAssessment : assessLineSpacing ( { measure , faces : options . faces , multiline : options . multiline , } ) , }",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -2145,7 +2145,7 @@
         "function": "inspectThemeText",
         "key": "src/typography/theme-inspection.ts#inspectThemeText:field-drop:return { measure , profileAssessment : assessVerticalProfile ( options . faces , options . profile ) , leadingAssessment : assessLineSpacing ( { measure , faces : options . faces , multiline : options . multiline , } ) , }~3",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -2169,7 +2169,7 @@
         "function": "inspectThemeText",
         "key": "src/typography/theme-inspection.ts#inspectThemeText:value-undefined:return { measure , profileAssessment : assessVerticalProfile ( options . faces , options . profile ) , leadingAssessment : assessLineSpacing ( { measure , faces : options . faces , multiline : options . multiline , } ) , }~2",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -2193,7 +2193,7 @@
         "function": "inspectThemeText",
         "key": "src/typography/theme-inspection.ts#inspectThemeText:field-drop:return { measure , profileAssessment : assessVerticalProfile ( options . faces , options . profile ) , leadingAssessment : assessLineSpacing ( { measure , faces : options . faces , multiline : options . multiline , } ) , }~4",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -2217,7 +2217,7 @@
         "function": "inspectThemeText",
         "key": "src/typography/theme-inspection.ts#inspectThemeText:field-drop:return { measure , profileAssessment : assessVerticalProfile ( options . faces , options . profile ) , leadingAssessment : assessLineSpacing ( { measure , faces : options . faces , multiline : options . multiline , } ) , }~5",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",
@@ -2241,7 +2241,7 @@
         "function": "inspectThemeText",
         "key": "src/typography/theme-inspection.ts#inspectThemeText:field-drop:return { measure , profileAssessment : assessVerticalProfile ( options . faces , options . profile ) , leadingAssessment : assessLineSpacing ( { measure , faces : options . faces , multiline : options . multiline , } ) , }~6",
         "oracleFiles": [
-          "/Users/kyle.mathews/programs/typography-next/oracles/theme-inspection.oracle.test.ts"
+          "oracles/theme-inspection.oracle.test.ts"
         ],
         "ordinaryFiles": [],
         "outcome": "killed",

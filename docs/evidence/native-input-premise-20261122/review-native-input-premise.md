@@ -1,6 +1,6 @@
 # Independent native-input normalization premise review
 
-Review date: 2026-11-22. Scope: the oracle-only premise repair in `oracles/native-input.oracle.test.ts`, `native-input-fixture.tsx` and `native-input-driver.ts` in `/Users/kyle.mathews/programs/typography-next`. Reviewer made no repository edits. Read `oracles-review/SKILL.md`, glossary and checklist v1 in full after handoff. This is an independent child-agent review, not the author's self-review.
+Review date: 2026-11-22. Scope: the oracle-only premise repair in `oracles/native-input.oracle.test.ts`, `native-input-fixture.tsx` and `native-input-driver.ts` in `.`. Reviewer made no repository edits. Read `oracles-review/SKILL.md`, glossary and checklist v1 in full after handoff. This is an independent child-agent review, not the author's self-review.
 
 Reviewed working-tree snapshot based on HEAD `f9d823ee20b15b9e2d5b7c2e3392a8d5c252f856` (work is uncommitted): oracle SHA256 `579ba390c31059657cc117acf3a0a6035a0f441b4e753d2a9abd1693a6d668ae`; fixture `3e59e848b2d34eb67731e7693d8bda3369bc3a1ad4d7973cbd7a131b067b13e9`; driver `f9fb668cbd3487277bd39aa18f5678332c1815dedafe515cf1e874aeb67cf1d1`.
 

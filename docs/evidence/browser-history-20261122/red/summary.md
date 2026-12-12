@@ -34,8 +34,8 @@ Rerun one mutant with `--only <id>`.
 ### fn initialize (oracles/composition-browser-driver.ts)
 
 - **blocked**, line 33: ` || ` → ` && `
-  - Key: `` oracles/composition-browser-driver.ts#initialize:binary-swap:const executablePath = name === `chromium` ? process . env . CHROME_PATH || `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` : name === `firefox` ? process . env . FIREFOX_PATH || `/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox` : undefined~4 ``; rerun: `--only oracles/composition-browser-driver.ts:M8`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/browser-history-isolation.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
+  - Key: `` oracles/composition-browser-driver.ts#initialize:binary-swap:const executablePath = name === `chromium` ? process . env . CHROME_PATH || `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` : name === `firefox` ? process . env . FIREFOX_PATH || `~/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox` : undefined~4 ``; rerun: `--only oracles/composition-browser-driver.ts:M8`
+  - Make `oracles/browser-history-isolation.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
 
 ## First law to reject, by law
 

@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
-const repo='/Users/kyle.mathews/programs/typography-next',rq=Module.createRequire(repo+'/package.json'),eq=Module.createRequire(repo+'/example/package.json'),pw=rq('playwright');
+const repo='.',rq=Module.createRequire(repo+'/package.json'),eq=Module.createRequire(repo+'/example/package.json'),pw=rq('playwright');
 const React=eq('react'),{renderToStaticMarkup}=eq('react-dom/server'),R=eq('@radix-ui/themes'),M=eq('@mui/material');
 const {Typography,createRadixThemeOptions,createMuiThemeOptions}=require('./load-engine.cjs')();
 const faces=JSON.parse(fs.readFileSync(__dirname+'/faces.json','utf8'));

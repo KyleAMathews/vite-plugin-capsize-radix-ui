@@ -1,7 +1,7 @@
 {
   "adapter": "radix",
   "a": "research/baseline-src",
-  "b": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/compatibility-20261128/parent-core-intern/src",
+  "b": "~/Documents/Codex/2026-11-20/lo/work/compatibility-20261128/parent-core-intern/src",
   "cssBytes": {
     "a": 1039374,
     "b": 440889

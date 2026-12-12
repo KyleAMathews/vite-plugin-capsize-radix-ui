@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
-const repo='/Users/kyle.mathews/programs/typography-next',rq=Module.createRequire(repo+'/package.json');
+const repo='.',rq=Module.createRequire(repo+'/package.json');
 module.exports=function(){
 const bundle=rq('esbuild').buildSync({stdin:{resolveDir:__dirname,contents:`export {Typography} from './src/typography/typography.ts';export {createTextStyle} from './src/typography/text-style.ts';export {createRadixThemeOptions} from './src/typography/radix.ts';export {createMuiThemeOptions} from './src/typography/mui.ts';`},bundle:true,write:false,platform:'node',format:'cjs',nodePaths:[repo+'/node_modules'],logLevel:'silent'}).outputFiles[0].text;
 const file=__dirname+'/engine-snapshot.cjs';fs.writeFileSync(file,bundle);const mod=new Module(file);mod.filename=file;mod.paths=Module._nodeModulePaths(repo);mod._compile(bundle,file);return mod.exports;

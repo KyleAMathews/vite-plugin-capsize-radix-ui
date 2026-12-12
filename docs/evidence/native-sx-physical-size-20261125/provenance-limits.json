@@ -1,21 +1,21 @@
 {
   "ephemeralRuntimeCapturePaths": [
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/number0/gaps/run-17368-1.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/number0/gaps/run-17368-2.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/number11/gaps/run-15974-1.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/number11/gaps/run-15974-2.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/object11/gaps/run-18124-1.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/object11/gaps/run-18124-2.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/px11/gaps/run-19193-1.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/px11/gaps/run-19193-2.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/recipe-m58-existing-mui/gaps/run-19304-1.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/recipe-m58-existing-mui/gaps/run-19304-2.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/recipe-positive/gaps/run-18834-1.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/recipe-positive/gaps/run-18834-2.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/recipe-with-receipts/gaps/run-17205-1.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/recipe-with-receipts/gaps/run-17205-2.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/rem11/gaps/run-19734-1.jsonl",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/rem11/gaps/run-19734-2.jsonl"
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/number0/gaps/run-17368-1.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/number0/gaps/run-17368-2.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/number11/gaps/run-15974-1.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/number11/gaps/run-15974-2.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/object11/gaps/run-18124-1.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/object11/gaps/run-18124-2.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/px11/gaps/run-19193-1.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/px11/gaps/run-19193-2.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/recipe-m58-existing-mui/gaps/run-19304-1.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/recipe-m58-existing-mui/gaps/run-19304-2.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/recipe-positive/gaps/run-18834-1.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/recipe-positive/gaps/run-18834-2.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/recipe-with-receipts/gaps/run-17205-1.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/recipe-with-receipts/gaps/run-17205-2.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/rem11/gaps/run-19734-1.jsonl",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-current-fault-verification/rem11/gaps/run-19734-2.jsonl"
   ],
   "note": "The framework removed these internal baseline capture paths after execution. They remain original provided-context provenance labels, not archive links. Actual receiver source/bundle/DOM receipts and raw native RPC audits are archived. No missing internal capture is counted as a separate kill or source-delivery proof."
 }

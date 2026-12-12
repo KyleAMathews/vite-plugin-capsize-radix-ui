@@ -16,7 +16,7 @@
       "node",
       "scripts/measure-typography-css.mjs",
       "--out",
-      "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-custom-pruning/after-size"
+      "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-custom-pruning/after-size"
     ],
     "exit": 0
   },
@@ -40,7 +40,7 @@
       "oracles/adapter-package.vitest.config.ts",
       "--reporter=json",
       "--outputFile",
-      "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-custom-pruning/built-package.json"
+      "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-custom-pruning/built-package.json"
     ],
     "exit": 0
   },
@@ -96,7 +96,7 @@
       "node",
       "scripts/check-css-compat.mjs",
       "--out",
-      "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-custom-pruning/css-compat"
+      "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-custom-pruning/css-compat"
     ],
     "exit": 1
   }

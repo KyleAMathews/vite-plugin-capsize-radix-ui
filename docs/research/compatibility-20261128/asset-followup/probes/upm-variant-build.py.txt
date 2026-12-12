@@ -4,7 +4,7 @@ from fontTools.ttLib import TTFont
 base=Path(__file__).resolve().parent
 prior=base.parents[2]/'implementation-20261125/baked-normalization-uvx'
 # Fall back to the explicitly retained research directory, independent of cwd.
-prior=Path('/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx')
+prior=Path('~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx')
 old=json.loads((prior/'manifest.json').read_text())
 sha=lambda b:hashlib.sha256(b).hexdigest()
 assets=base/'assets';assets.mkdir(exist_ok=False)

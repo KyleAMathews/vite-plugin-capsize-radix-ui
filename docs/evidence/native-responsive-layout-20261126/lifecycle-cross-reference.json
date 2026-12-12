@@ -9,37 +9,37 @@
   "crossReferenceOnly": true,
   "records": {
     "review": {
-      "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-c7f-receiving-20261126/independent-review/closing-review.md",
+      "originalPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-c7f-receiving-20261126/independent-review/closing-review.md",
       "sha256": "675d206faef562cb5631629377f8b5d3415397dcda3b966c9c3ab2a88b7e165e",
       "bytes": 7955,
       "bytesBundledHere": false
     },
     "sharedIndex": {
-      "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-c7f-receiving-20261126/independent-review/shared-hashes.json",
+      "originalPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-c7f-receiving-20261126/independent-review/shared-hashes.json",
       "sha256": "1603b2dc6184c168d9aa3227d0242f9d0615241734785fbb21d81893f2b38659",
       "bytes": 306608,
       "bytesBundledHere": false
     },
     "fullReport": {
-      "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-c7f-receiving-20261126/runs/canonical-full271/report.json",
+      "originalPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-c7f-receiving-20261126/runs/canonical-full271/report.json",
       "sha256": "fdb9feec247aaa2d3dfbd226e9c2e9fd5050c117d939c59e0090267f6e454c62",
       "bytes": 80242,
       "bytesBundledHere": false
     },
     "fullAudit": {
-      "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-c7f-receiving-20261126/runs/canonical-full271/audit.json",
+      "originalPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-c7f-receiving-20261126/runs/canonical-full271/audit.json",
       "sha256": "1b9fa564320b52ab1d5a18d509e304d2b92baea4517da7fa9229c5a5494a80e2",
       "bytes": 698944,
       "bytesBundledHere": false
     },
     "runtime": {
-      "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-c7f-receiving-20261126/audit-runtime.json",
+      "originalPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-c7f-receiving-20261126/audit-runtime.json",
       "sha256": "a1ed8ff83cd7a9c9e72c2b6deb2d4294e0205c472279e15c690e0030ee096ca1",
       "bytes": 7325,
       "bytesBundledHere": false
     },
     "derived": {
-      "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-c7f-receiving-20261126/derived-append.json",
+      "originalPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-c7f-receiving-20261126/derived-append.json",
       "sha256": "381152ed85a56b6f5b71eb656ecb717b4d0e3a337800d1f8075de49a976813c3",
       "bytes": 1121,
       "bytesBundledHere": false

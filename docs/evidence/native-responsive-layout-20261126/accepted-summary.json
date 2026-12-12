@@ -70,7 +70,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 0.974,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/root-types.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/root-types.log"
       },
       {
         "label": "targeted-lint",
@@ -97,7 +97,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 0.971,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/targeted-lint.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/targeted-lint.log"
       },
       {
         "label": "lifecycle-types",
@@ -110,7 +110,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 0.89,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/lifecycle-types.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/lifecycle-types.log"
       },
       {
         "label": "package-build",
@@ -121,7 +121,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 3.163,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/package-build.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/package-build.log"
       },
       {
         "label": "demo-types",
@@ -132,7 +132,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 1.802,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/demo-types.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/demo-types.log"
       },
       {
         "label": "demo-build",
@@ -143,7 +143,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 2.347,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/demo-build.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/demo-build.log"
       },
       {
         "label": "canonical-native296",
@@ -159,11 +159,11 @@
           "oracles/native-role-responsive-layout.oracle.test.mjs",
           "--reporter=json",
           "--outputFile",
-          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/canonical-native296.json"
+          "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/canonical-native296.json"
         ],
         "exitCode": 0,
         "elapsedSeconds": 115.803,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/canonical-native296.log",
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/canonical-native296.log",
         "passedTests": 296
       },
       {
@@ -177,11 +177,11 @@
           "oracles/adapter-package.vitest.config.ts",
           "--reporter=json",
           "--outputFile",
-          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/package35.json"
+          "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/package35.json"
         ],
         "exitCode": 0,
         "elapsedSeconds": 0.809,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/package35.log",
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/package35.log",
         "passedTests": 35
       },
       {
@@ -190,11 +190,11 @@
           "node",
           "scripts/measure-typography-css.mjs",
           "--out",
-          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/css-size"
+          "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/css-size"
         ],
         "exitCode": 0,
         "elapsedSeconds": 4.782,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/fixed-eight-css.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/fixed-eight-css.log"
       },
       {
         "label": "compatibility-floor",
@@ -202,11 +202,11 @@
           "node",
           "scripts/check-css-compat.mjs",
           "--out",
-          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/css-compatibility"
+          "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/css-compatibility"
         ],
         "exitCode": 1,
         "elapsedSeconds": 1.544,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/compatibility-floor.log",
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-responsive-layout-canonical-adoption-20261126/compatibility-floor.log",
         "knownCompatibilityStatus": {
           "sheets": 23,
           "findings": 1566

@@ -33,7 +33,7 @@ Rerun one mutant with `--only <id>`.
 
 - **blocked**, line 17: `` { status: `unverified` as const, missingSizes: typography... `` → ` undefined `
   - Key: `` src/typography/radix.ts#createRadixThemeOptions:return-undefined:return { status : `unverified` as const , missingSizes : typography . referenceStatus . missingSizes , } ``; rerun: `--only typography/radix.ts:M4`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/integration.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
+  - Make `oracles/integration.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
 
 ## First law to reject, by law
 

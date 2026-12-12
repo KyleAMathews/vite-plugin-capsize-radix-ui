@@ -4,7 +4,7 @@
   "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed 20261124, pool threads"
  },
  "options": {
-  "pkg": "/Users/kyle.mathews/programs/typography-next",
+  "pkg": ".",
   "envPrefix": "ORACLE",
   "daemon": false,
   "ordinary": false,
@@ -13,7 +13,7 @@
    "src/typography/responsive.ts"
   ],
   "seed": "20261124",
-  "out": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/responsive-20261124/edges-gaps-verified-final",
+  "out": "~/Documents/Codex/2026-11-20/lo/work/responsive-20261124/edges-gaps-verified-final",
   "testTimeout": 15000,
   "hangLimit": 10000,
   "firstLimit": 2000,
@@ -58,7 +58,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:if-true:if ( ! recipe ) return [ ]",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -84,7 +84,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:if-false:if ( ! recipe ) return [ ]",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -110,7 +110,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:drop-not:if ( ! recipe ) return [ ]",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -136,7 +136,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:return-undefined:return [ ]",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -162,7 +162,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:if-true:if ( recipe . container !== undefined && ( ! / ^ [ a - zA - Z_ ] [ a - zA - Z0 - 9_ - ] * $ / . test ( recipe . container ) || / ^ ( none | initial | inherit | unset | revert | revert - layer | default | and | or | not ) $ / i . test ( recipe . container ) ) ) throw new RangeError ( `Expected a CSS container name` )",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -188,7 +188,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:if-false:if ( recipe . container !== undefined && ( ! / ^ [ a - zA - Z_ ] [ a - zA - Z0 - 9_ - ] * $ / . test ( recipe . container ) || / ^ ( none | initial | inherit | unset | revert | revert - layer | default | and | or | not ) $ / i . test ( recipe . container ) ) ) throw new RangeError ( `Expected a CSS container name` )",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -214,7 +214,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:binary-swap:if ( recipe . container !== undefined && ( ! / ^ [ a - zA - Z_ ] [ a - zA - Z0 - 9_ - ] * $ / . test ( recipe . container ) || / ^ ( none | initial | inherit | unset | revert | revert - layer | default | and | or | not ) $ / i . test ( recipe . container ) ) ) throw new RangeError ( `Expected a CSS container name` )",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -240,7 +240,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:binary-swap:if ( recipe . container !== undefined && ( ! / ^ [ a - zA - Z_ ] [ a - zA - Z0 - 9_ - ] * $ / . test ( recipe . container ) || / ^ ( none | initial | inherit | unset | revert | revert - layer | default | and | or | not ) $ / i . test ( recipe . container ) ) ) throw new RangeError ( `Expected a CSS container name` )~2",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -266,7 +266,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:binary-swap:if ( recipe . container !== undefined && ( ! / ^ [ a - zA - Z_ ] [ a - zA - Z0 - 9_ - ] * $ / . test ( recipe . container ) || / ^ ( none | initial | inherit | unset | revert | revert - layer | default | and | or | not ) $ / i . test ( recipe . container ) ) ) throw new RangeError ( `Expected a CSS container name` )~3",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -292,7 +292,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:drop-not:if ( recipe . container !== undefined && ( ! / ^ [ a - zA - Z_ ] [ a - zA - Z0 - 9_ - ] * $ / . test ( recipe . container ) || / ^ ( none | initial | inherit | unset | revert | revert - layer | default | and | or | not ) $ / i . test ( recipe . container ) ) ) throw new RangeError ( `Expected a CSS container name` )",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -318,7 +318,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:value-undefined:if ( recipe . container !== undefined && ( ! / ^ [ a - zA - Z_ ] [ a - zA - Z0 - 9_ - ] * $ / . test ( recipe . container ) || / ^ ( none | initial | inherit | unset | revert | revert - layer | default | and | or | not ) $ / i . test ( recipe . container ) ) ) throw new RangeError ( `Expected a CSS container name` )",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -344,7 +344,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:value-undefined:if ( recipe . container !== undefined && ( ! / ^ [ a - zA - Z_ ] [ a - zA - Z0 - 9_ - ] * $ / . test ( recipe . container ) || / ^ ( none | initial | inherit | unset | revert | revert - layer | default | and | or | not ) $ / i . test ( recipe . container ) ) ) throw new RangeError ( `Expected a CSS container name` )~2",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -370,7 +370,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:if-true:if ( recipe . breakpoints . some ( ( p ) => ! Number . isFinite ( p . minWidth ) || p . minWidth < 0 ) ) throw new RangeError ( `Expected finite nonnegative responsive minimum widths` )",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -396,7 +396,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:if-false:if ( recipe . breakpoints . some ( ( p ) => ! Number . isFinite ( p . minWidth ) || p . minWidth < 0 ) ) throw new RangeError ( `Expected finite nonnegative responsive minimum widths` )",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -422,7 +422,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:value-undefined:if ( recipe . breakpoints . some ( ( p ) => ! Number . isFinite ( p . minWidth ) || p . minWidth < 0 ) ) throw new RangeError ( `Expected finite nonnegative responsive minimum widths` )",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -448,7 +448,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:binary-swap:if ( recipe . breakpoints . some ( ( p ) => ! Number . isFinite ( p . minWidth ) || p . minWidth < 0 ) ) throw new RangeError ( `Expected finite nonnegative responsive minimum widths` )",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -474,7 +474,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:drop-not:if ( recipe . breakpoints . some ( ( p ) => ! Number . isFinite ( p . minWidth ) || p . minWidth < 0 ) ) throw new RangeError ( `Expected finite nonnegative responsive minimum widths` )",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -500,7 +500,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:value-undefined:if ( recipe . breakpoints . some ( ( p ) => ! Number . isFinite ( p . minWidth ) || p . minWidth < 0 ) ) throw new RangeError ( `Expected finite nonnegative responsive minimum widths` )~2",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -526,7 +526,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:binary-swap:if ( recipe . breakpoints . some ( ( p ) => ! Number . isFinite ( p . minWidth ) || p . minWidth < 0 ) ) throw new RangeError ( `Expected finite nonnegative responsive minimum widths` )~2",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -552,7 +552,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:return-undefined:return [ ... recipe . breakpoints ] . sort ( ( a , b ) => a . minWidth - b . minWidth )",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -578,7 +578,7 @@
    "function": "responsivePatches",
    "key": "src/typography/responsive.ts#responsivePatches:value-undefined:return [ ... recipe . breakpoints ] . sort ( ( a , b ) => a . minWidth - b . minWidth )",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -604,7 +604,7 @@
    "function": "responsiveQuery",
    "key": "src/typography/responsive.ts#responsiveQuery:return-undefined:return `${ container === undefined ? `@media` : `@container ${ container } `} (min-width: ${ minWidth } px ) `",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",
@@ -630,7 +630,7 @@
    "function": "responsiveQuery",
    "key": "src/typography/responsive.ts#responsiveQuery:binary-swap:return `${ container === undefined ? `@media` : `@container ${ container } `} (min-width: ${ minWidth } px ) `",
    "oracleFiles": [
-    "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts"
+    "oracles/responsive-edges.oracle.test.ts"
    ],
    "ordinaryFiles": [],
    "outcome": "killed",

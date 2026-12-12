@@ -1,6 +1,6 @@
 {
   "readyByParentHandoff": true,
-  "expectedRoot": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current",
+  "expectedRoot": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current",
   "includedRecords": [
     "raw-evidence.tar.gz::final-current/before-source/oracles/source-token-consumers.oracle.test.ts",
     "raw-evidence.tar.gz::final-current/before-source/src/typography/stylesheet-groups.ts",
@@ -85,7 +85,7 @@
     "raw-evidence.tar.gz::final-current/utility.receipt.json",
     "raw-evidence.tar.gz::final-current/utility.vitest.config.mts"
   ],
-  "code626Proof": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/code-graph-proof.json",
+  "code626Proof": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-code-bindings-adoption/code-graph-proof.json",
   "finalSummary": "final-current-summary.json",
   "codeChronology": "code626-chronology.json",
   "code626Records": [

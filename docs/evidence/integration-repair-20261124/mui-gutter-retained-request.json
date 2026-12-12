@@ -3,7 +3,7 @@
     "exec",
     "oracle-gaps",
     "--package",
-    "/Users/kyle.mathews/programs/typography-next",
+    ".",
     "--source",
     "src/typography/mui.ts",
     "--config",
@@ -17,7 +17,7 @@
     "--test-timeout",
     "60000",
     "--out",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261124/mui-gutter-retained-gap"
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261124/mui-gutter-retained-gap"
   ],
   "replay": {
     "seed": "20261121",

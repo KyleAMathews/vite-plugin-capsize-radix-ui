@@ -10,7 +10,7 @@ With the same normalized reference size R and the same measured glyph baseline, 
 The baked faces change both outline size and vertical metrics. Because the probe aligns each render to a measured baseline, the change in vertical metrics only moves the line box. The probe cancels that movement and does not measure it. What remains is the effect of baking the outline size. This is not the same thing as metric-only or symmetric-alias approaches, and nothing here describes those.
 
 ## Inputs (hash gate passed; the probe stops if any hash differs)
-- Manifest `/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx/manifest.json`, sha256 recorded in `results.json` (`manifest.sha256`).
+- Manifest `~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx/manifest.json`, sha256 recorded in `results.json` (`manifest.sha256`).
 - All 12 checks matched (woff2, decoded ttf and baked ttf for each face, plus each canonical `prototype/dist/assets/*-400-normal.woff2` checked against both `sourceSha256` and `fileSHA256.woff2`):
 
 | face | correction | original woff2 sha256 | baked ttf sha256 |

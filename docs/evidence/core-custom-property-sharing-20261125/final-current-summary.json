@@ -61,7 +61,7 @@
         "oracles/isolated-source.vitest.config.ts",
         "--reporter=default",
         "--reporter=json",
-        "--outputFile.json=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/isolated-source.json"
+        "--outputFile.json=~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/isolated-source.json"
       ],
       "exit": 0,
       "seconds": 3.402650833129883
@@ -88,7 +88,7 @@
         "--config",
         "oracles/adapter-package.vitest.config.ts",
         "--reporter=json",
-        "--outputFile=/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/package-entry.json"
+        "--outputFile=~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/package-entry.json"
       ],
       "exit": 0,
       "seconds": 0.9122061729431152
@@ -109,7 +109,7 @@
         "node",
         "scripts/measure-typography-css.mjs",
         "--out",
-        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size"
+        "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/size"
       ],
       "exit": 0,
       "seconds": 4.25203013420105
@@ -120,7 +120,7 @@
         "node",
         "scripts/check-css-compat.mjs",
         "--out",
-        "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/compatibility"
+        "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/core-structural-next/final-current/compatibility"
       ],
       "exit": 1,
       "seconds": 1.5359890460968018

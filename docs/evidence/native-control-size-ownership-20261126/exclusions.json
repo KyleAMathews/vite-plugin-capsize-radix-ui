@@ -2,8 +2,8 @@
   "selectedOmissions": [
     {
       "logical": "canonical-adoption/css-compatibility/core-source-metrics.css",
-      "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-compatibility/core-source-metrics.css",
-      "resolvedInputPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-compatibility/core-source-metrics.css",
+      "originalPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-compatibility/core-source-metrics.css",
+      "resolvedInputPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-compatibility/core-source-metrics.css",
       "sha256": "5152fed5c0188750022bf84a5e4d752794c256201a88d410f2bea4655b3cc75f",
       "bytes": 26852,
       "role": "Parent completed final canonical checks; package-consumer successor is a separate stage",
@@ -14,8 +14,8 @@
     },
     {
       "logical": "canonical-adoption/css-compatibility/core-source.css",
-      "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-compatibility/core-source.css",
-      "resolvedInputPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-compatibility/core-source.css",
+      "originalPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-compatibility/core-source.css",
+      "resolvedInputPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-compatibility/core-source.css",
       "sha256": "6e17c395649125a699194f0ffd63a8d3f2becaf519f039664e2333ce2a957e08",
       "bytes": 26778,
       "role": "Parent completed final canonical checks; package-consumer successor is a separate stage",

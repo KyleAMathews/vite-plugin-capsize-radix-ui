@@ -4,7 +4,7 @@
   "inputs": "2 source files, 4 oracle files, 0 ordinary test files, 7 authored mutants, seed (none), pool threads; a partial run (--only or --sample)"
  },
  "options": {
-  "pkg": "/Users/kyle.mathews/programs/typography-next",
+  "pkg": ".",
   "envPrefix": "ORACLE",
   "daemon": false,
   "ordinary": false,
@@ -13,7 +13,7 @@
    "src/typography/project-inspection.ts",
    "mcp/src/schema.ts"
   ],
-  "out": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/overnight-20261124/mcp-handoff-gaps",
+  "out": "~/Documents/Codex/2026-11-20/lo/work/overnight-20261124/mcp-handoff-gaps",
   "only": [
    "authored:static-only-rejected-source",
    "authored:discard-input-status",
@@ -28,7 +28,7 @@
   "firstLimit": 2000,
   "mutantLimit": 30000,
   "pool": "threads",
-  "mutants": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/overnight-20261124/mcp-mutants",
+  "mutants": "~/Documents/Codex/2026-11-20/lo/work/overnight-20261124/mcp-mutants",
   "config": "oracles/project-source-handoff.vitest.config.ts"
  },
  "provisional": false,

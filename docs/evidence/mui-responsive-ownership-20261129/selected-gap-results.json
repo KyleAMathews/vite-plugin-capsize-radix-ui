@@ -4,7 +4,7 @@
   "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 4 authored mutants, seed (none), pool threads; a partial run (--only or --sample)"
  },
  "options": {
-  "pkg": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/composition",
+  "pkg": "~/Documents/Codex/2026-11-20/lo/work/night-20261128/composition",
   "envPrefix": "ORACLE",
   "daemon": false,
   "ordinary": false,
@@ -12,7 +12,7 @@
   "sources": [
    "src/typography/mui.ts"
   ],
-  "out": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/composition/.scratch-vite/mui-ownership-mui-only-gaps",
+  "out": "~/Documents/Codex/2026-11-20/lo/work/night-20261128/composition/.scratch-vite/mui-ownership-mui-only-gaps",
   "only": [
    "authored:original-flat-role-color",
    "authored:original-query-color-order",
@@ -24,7 +24,7 @@
   "firstLimit": 2000,
   "mutantLimit": 30000,
   "pool": "threads",
-  "mutants": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/composition/oracles/mutants/mui-responsive-ownership",
+  "mutants": "~/Documents/Codex/2026-11-20/lo/work/night-20261128/composition/oracles/mutants/mui-responsive-ownership",
   "config": "oracles/mui-responsive-ownership.vitest.config.ts"
  },
  "provisional": false,

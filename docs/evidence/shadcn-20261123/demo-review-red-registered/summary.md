@@ -35,7 +35,7 @@ Rerun one mutant with `--only <id>`.
 
 - **blocked**, line 83: ` && ` → ` || `
   - Key: `` demo/tailwind-preview.ts#load:binary-swap:if ( node . type === `atrule` && node . name === `layer` && node . nodes ) { const scope = postcss . atRule ( { name : `scope` , params : `(.shadcn-preview)` , } ) scope . append ( ... node . nodes . map ( ( n ) => n . clone ( ) ) ) node . removeAll ( ) node . append ( scope ) } else { const scope = postcss . atRule ( { name : `scope` , params : `(.shadcn-preview)` , } ) node . replaceWith ( scope ) scope . append ( node ) } ``; rerun: `--only demo/tailwind-preview.ts:M70`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/demo-receiving.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
+  - Make `oracles/demo-receiving.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
 
 ## Unowned (warnings)
 

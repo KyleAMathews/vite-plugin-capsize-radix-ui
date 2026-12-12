@@ -492,12 +492,12 @@
   },
   "sourceSha256": {
     "work/implementation-20261124/portable-composition-probe.cjs": "5a8c9ac197cfb8ee1e1d4f584389088a0cc3bb88238a43c3d00346b542e8293c",
-    "/Users/kyle.mathews/programs/typography-next/src/typography/typography.ts": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
-    "/Users/kyle.mathews/programs/typography-next/src/typography/text-style.ts": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe",
-    "/Users/kyle.mathews/programs/typography-next/src/typography/prose-styles.ts": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0",
-    "/Users/kyle.mathews/programs/typography-next/src/typography/scope-styles.ts": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960",
-    "/Users/kyle.mathews/programs/typography-next/src/typography/font-normalization.ts": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
-    "/Users/kyle.mathews/programs/typography-next/docs/evidence/portable-geometry-20261124/portable-leaf-v2.cjs": "8ce4c3455b8191ee341207bce488afaf8cf9a7b831e11c691b039553ac03e67f",
-    "/Users/kyle.mathews/programs/typography-next/docs/research/future-work-20261124/probes/portable-text-geometry/source-metrics.json": "12640d7a09a939921b3468d042aaa2d1bf599cf97d8f3e014e94c9745e1c32e8"
+    "src/typography/typography.ts": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963",
+    "src/typography/text-style.ts": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe",
+    "src/typography/prose-styles.ts": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0",
+    "src/typography/scope-styles.ts": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960",
+    "src/typography/font-normalization.ts": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c",
+    "docs/evidence/portable-geometry-20261124/portable-leaf-v2.cjs": "8ce4c3455b8191ee341207bce488afaf8cf9a7b831e11c691b039553ac03e67f",
+    "docs/research/future-work-20261124/probes/portable-text-geometry/source-metrics.json": "12640d7a09a939921b3468d042aaa2d1bf599cf97d8f3e014e94c9745e1c32e8"
   }
 }

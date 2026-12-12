@@ -2,35 +2,35 @@
   "scope": "Independent read-only artifact/observation review; no browser reruns, registered oracle, mutant kills, product repair or broad compatibility certificate",
   "sourceHashes": [
     {
-      "file": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261124/portable-composition-probe.cjs",
+      "file": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261124/portable-composition-probe.cjs",
       "actual": "5a8c9ac197cfb8ee1e1d4f584389088a0cc3bb88238a43c3d00346b542e8293c"
     },
     {
-      "file": "/Users/kyle.mathews/programs/typography-next/src/typography/typography.ts",
+      "file": "src/typography/typography.ts",
       "actual": "ae3fe21b8a13031c378ab30b7e0b1b171a589028a9764e48a5d935e6831c8963"
     },
     {
-      "file": "/Users/kyle.mathews/programs/typography-next/src/typography/text-style.ts",
+      "file": "src/typography/text-style.ts",
       "actual": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe"
     },
     {
-      "file": "/Users/kyle.mathews/programs/typography-next/src/typography/prose-styles.ts",
+      "file": "src/typography/prose-styles.ts",
       "actual": "d4a069b36ab5214c2599ac0d0571ed9f3f446545cef7d2dfd039d69fe4355dd0"
     },
     {
-      "file": "/Users/kyle.mathews/programs/typography-next/src/typography/scope-styles.ts",
+      "file": "src/typography/scope-styles.ts",
       "actual": "5d6fd7a54978478c0607cf8cddeedb61a35640c55b53afb83d519b45cb7be960"
     },
     {
-      "file": "/Users/kyle.mathews/programs/typography-next/src/typography/font-normalization.ts",
+      "file": "src/typography/font-normalization.ts",
       "actual": "62dfbe8880d9deaea70f97020797e552043011fe76bf3483cfecbdf910bee12c"
     },
     {
-      "file": "/Users/kyle.mathews/programs/typography-next/docs/evidence/portable-geometry-20261124/portable-leaf-v2.cjs",
+      "file": "docs/evidence/portable-geometry-20261124/portable-leaf-v2.cjs",
       "actual": "8ce4c3455b8191ee341207bce488afaf8cf9a7b831e11c691b039553ac03e67f"
     },
     {
-      "file": "/Users/kyle.mathews/programs/typography-next/docs/research/future-work-20261124/probes/portable-text-geometry/source-metrics.json",
+      "file": "docs/research/future-work-20261124/probes/portable-text-geometry/source-metrics.json",
       "actual": "12640d7a09a939921b3468d042aaa2d1bf599cf97d8f3e014e94c9745e1c32e8"
     }
   ],

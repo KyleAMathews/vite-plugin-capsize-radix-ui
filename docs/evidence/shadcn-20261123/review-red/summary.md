@@ -36,7 +36,7 @@ Rerun one mutant with `--only <id>`.
 - **blocked**, line 96: `` status: `unverified` as const `` → `  `
   - Key: `` src/typography/shadcn.ts#createShadcnThemeOptions:field-drop:return { status : `ready` as const , rootProps : core . rootProps , portalProps : core . portalProps , labelProps : core . labelProps , nativeInputGeometry : { status : `unverified` as const , reason : `decorated-editor` as const , } , css : `${ core . css } \ n @ scope ( . $ { className } ) to ( [ data - typography - scope ] ) { : scope { $ { declarations ( tokens ) } } : scope : where ( [ data - slot = "button" ] ) { font - family : inherit ; -- type - font - is - bold : 0 ; -- type - font - normal - ratio : var ( -- type - font - medium - ratio ) ; -- type - font - italic - ratio : var ( -- type - font - medium - italic - ratio ) ; font - size - adjust : $ { activeFontAdjustment } ; } : scope : where ( input [ data - slot = "input" ] ) { font - family : inherit ; font - weight : 400 ; -- type - font - is - bold : 0 ; -- type - font - normal - ratio : var ( -- type - font - input - ratio ) ; -- type - font - italic - ratio : var ( -- type - font - input - italic - ratio ) ; font - size - adjust : $ { activeFontAdjustment } ; } : scope : where ( [ data - slot = "dialog-title" ] ) { $ { declarations ( title ) } } } `,
   }~6 ``; rerun: `--only typography/shadcn.ts:M50`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/utility-integration.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
+  - Make `oracles/utility-integration.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
 
 ## First law to reject, by law
 

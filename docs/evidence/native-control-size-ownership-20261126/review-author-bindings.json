@@ -1,97 +1,97 @@
 {
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/final-source/source-sha256.json": {
-    "retainedPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/final-source/source-sha256.json",
+  "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/final-source/source-sha256.json": {
+    "retainedPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/final-source/source-sha256.json",
     "sha256": "85fd42dd5386e0175054e7383ea727dfb4b380681a6f610a82cb666854340e30",
     "bytes": 4428,
     "historicalPathNowDiffersOnlyByTwoQuoteDelimiters": false,
     "record": "review-bound-author/source-sha256.json"
   },
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/candidate-source.json": {
-    "retainedPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/candidate-source.json",
+  "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/candidate-source.json": {
+    "retainedPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/candidate-source.json",
     "sha256": "70da14aef8813cb03c4256aebbb16c19204685c112b54242803243ee97fea1f6",
     "bytes": 4948,
     "historicalPathNowDiffersOnlyByTwoQuoteDelimiters": false,
     "record": "review-bound-author/candidate-source.json"
   },
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership.oracle.test.mjs": {
-    "retainedPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership.oracle.test.mjs",
+  "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership.oracle.test.mjs": {
+    "retainedPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership.oracle.test.mjs",
     "sha256": "aa70afb40ff1c7093659f24eac6019d8a89ebd54997811f2ab9e959196eeb50b",
     "bytes": 8555,
     "historicalPathNowDiffersOnlyByTwoQuoteDelimiters": false,
     "record": "review-bound-author/size-ownership.oracle.test.mjs"
   },
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-driver.mjs": {
-    "retainedPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-driver.mjs",
+  "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-driver.mjs": {
+    "retainedPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-driver.mjs",
     "sha256": "454ac550da162c11b9f87e6ed59ae2fb3f88dcd2b0eb0d7e13696c93799fb6cc",
     "bytes": 10979,
     "historicalPathNowDiffersOnlyByTwoQuoteDelimiters": false,
     "record": "review-bound-author/size-ownership-driver.mjs"
   },
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-histories.mjs": {
-    "retainedPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-histories.mjs",
+  "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-histories.mjs": {
+    "retainedPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-histories.mjs",
     "sha256": "63541fe7df70f309373ab267dcf590cadd485b1717fb220fc67c8b9be3b1bb95",
     "bytes": 1348,
     "historicalPathNowDiffersOnlyByTwoQuoteDelimiters": false,
     "record": "review-bound-author/size-ownership-histories.mjs"
   },
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership.vitest.config.mjs": {
-    "retainedPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership.vitest.config.mjs",
+  "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership.vitest.config.mjs": {
+    "retainedPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership.vitest.config.mjs",
     "sha256": "9d92826a0bf5ef85a31339a046d11803346d82f8623f4345afae5260c51057cd",
     "bytes": 190,
     "historicalPathNowDiffersOnlyByTwoQuoteDelimiters": false,
     "record": "review-bound-author/size-ownership.vitest.config.mjs"
   },
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-fault.vitest.config.mjs": {
-    "retainedPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/accepted-review-v1-fault-config.mjs",
+  "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-fault.vitest.config.mjs": {
+    "retainedPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/accepted-review-v1-fault-config.mjs",
     "sha256": "94684397f5c922b8406996343b7e0eb851bf72ef766a2f85c940dbe1263bc7ec",
     "bytes": 437,
     "historicalPathNowDiffersOnlyByTwoQuoteDelimiters": true,
     "record": "review-bound-author/size-ownership-fault.vitest.config.mjs"
   },
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-red.json": {
-    "retainedPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-red.json",
+  "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-red.json": {
+    "retainedPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-red.json",
     "sha256": "884980c74e6beb4ace777e46ab8bb7686b9718d441219ac79c2392ed05fd8329",
     "bytes": 138815,
     "historicalPathNowDiffersOnlyByTwoQuoteDelimiters": false,
     "record": "review-bound-author/size-ownership-red.json"
   },
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-green.json": {
-    "retainedPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-green.json",
+  "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-green.json": {
+    "retainedPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-green.json",
     "sha256": "57181f678006a1dbc1d7adae3c361f59f620cbc973f70a09c08d24b9049031c0",
     "bytes": 25733,
     "historicalPathNowDiffersOnlyByTwoQuoteDelimiters": false,
     "record": "review-bound-author/size-ownership-green.json"
   },
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-original-helper-fault.json": {
-    "retainedPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-original-helper-fault.json",
+  "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-original-helper-fault.json": {
+    "retainedPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/size-ownership-original-helper-fault.json",
     "sha256": "ff8ebe8e709d96695b4dddfdec29219dee625fde063493e382923f7ddf0b3e29",
     "bytes": 138791,
     "historicalPathNowDiffersOnlyByTwoQuoteDelimiters": false,
     "record": "review-bound-author/size-ownership-original-helper-fault.json"
   },
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/bounded-size-gap-runtime/results.json": {
-    "retainedPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/bounded-size-gap-runtime/results.json",
+  "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/bounded-size-gap-runtime/results.json": {
+    "retainedPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/bounded-size-gap-runtime/results.json",
     "sha256": "d7acac2cc97035a72a89f3cbf87308a5ab561c385e0f6f052c5f90bd5e823def",
     "bytes": 2338,
     "historicalPathNowDiffersOnlyByTwoQuoteDelimiters": false,
     "record": "review-bound-author/results.json"
   },
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/bounded-size-gap-runtime/summary.md": {
-    "retainedPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/bounded-size-gap-runtime/summary.md",
+  "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/bounded-size-gap-runtime/summary.md": {
+    "retainedPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/bounded-size-gap-runtime/summary.md",
     "sha256": "ce44354bf5a01fdc48a0132804f0dfa83265467c4a527be63ea8bfe280de6e88",
     "bytes": 1367,
     "historicalPathNowDiffersOnlyByTwoQuoteDelimiters": false,
     "record": "review-bound-author/summary.md"
   },
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/promotion/manifest.json": {
-    "retainedPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/promotion/manifest.json",
+  "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/promotion/manifest.json": {
+    "retainedPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/promotion/manifest.json",
     "sha256": "a1d7560da0740cc27a16473049c3a908f6eddd3677f4e6a65f9c8c7128de1307",
     "bytes": 612,
     "historicalPathNowDiffersOnlyByTwoQuoteDelimiters": false,
     "record": "review-bound-author/manifest.json"
   },
-  "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/receiving/native-control-size-ownership-discovery.json": {
-    "retainedPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/receiving/native-control-size-ownership-discovery.json",
+  "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/receiving/native-control-size-ownership-discovery.json": {
+    "retainedPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-control-size-ownership-repair-20261126/receiving/native-control-size-ownership-discovery.json",
     "sha256": "5d42bf10445da027149b467fdadd0ca85e810fafd93ae394f9a8b66b671c3a5a",
     "bytes": 23060,
     "historicalPathNowDiffersOnlyByTwoQuoteDelimiters": false,

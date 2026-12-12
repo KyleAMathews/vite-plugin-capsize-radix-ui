@@ -1,23 +1,23 @@
 {
   "moduleHashesAtProbeLoad": {
-    "/Users/kyle.mathews/programs/typography-next/oracles/normalization-premise.oracle.test.ts": "8fa340324bb82b942dd180847de5005b35ba341311f69e9f9c0fe2708cd9a2d2",
-    "/Users/kyle.mathews/programs/typography-next/src/typography/text-style.ts": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe",
-    "/Users/kyle.mathews/programs/typography-next/src/typography/font-normalization.ts": "5c12cc5706c90fa4a31fa3cf2812be5b6fd91e213b4548b11b640b6446079a61"
+    "oracles/normalization-premise.oracle.test.ts": "8fa340324bb82b942dd180847de5005b35ba341311f69e9f9c0fe2708cd9a2d2",
+    "src/typography/text-style.ts": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe",
+    "src/typography/font-normalization.ts": "5c12cc5706c90fa4a31fa3cf2812be5b6fd91e213b4548b11b640b6446079a61"
   },
   "hashesAtReviewCompletion": {
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/review-premise-addendum.md": "51a5ac4919e628eaccc16fcef0a78dcc4b0a3b7a86dd9681aff1d3309846c6ec",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/review-premise-addendum-probe.cjs": "b76698187a69ecce7a530845f1bc4b9a71a4b5caad6060c9993a734c7515473c",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/review-premise-addendum-probe.json": "237375ca15b757d1732059ea3dcb14112505ba4ac05da28f794f620d1c2bc079",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/standalone-green/summary.md": "b316b106a9e04464b033d811043ce7d552572d4a3f9f50d3f1a2196468be2903",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/original-defect-mutant/summary.md": "cf32fbb8e711deb24e8f52b0773f53b5f65a72910252e6a39a9f5a7dbfc59c67",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/normalization-full-final/summary.md": "f3a58f865ef08ca978077cd8cf8cd5e81f0053d3d8eff3437833691499e9328d",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/text-style-full-final/summary.md": "0f1fd0d6fa0cce3953779f10d37d6f45b18251421a1540f27dc7e3b0de6eeb36",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/premise-authored-final/summary.md": "9725608581e0916019a16affa99cd2a059b2e5cbb0baea641e8f4bbecd4f9f18",
-    "/Users/kyle.mathews/programs/typography-next/oracles/font-size-repair.vitest.config.ts": "04c13b3114f31c4a7172cd507fc6b0681e017d5ccecb865dcfd325a9e2be4e7b",
-    "/Users/kyle.mathews/programs/typography-next/package.json": "2b467c56ea3acce3d557a09dbc6fc013ca7f7b914c43fd602f69401d1ba84c2e",
-    "/Users/kyle.mathews/programs/typography-next/src/typography/index.ts": "5d8826420d4c1b5d719485c559ede71e3cca4ea2636d9d4be1cd2ad01ce3f99e",
-    "/Users/kyle.mathews/programs/typography-next/oracles/normalization-premise.oracle.test.ts": "8fa340324bb82b942dd180847de5005b35ba341311f69e9f9c0fe2708cd9a2d2",
-    "/Users/kyle.mathews/programs/typography-next/src/typography/text-style.ts": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe",
-    "/Users/kyle.mathews/programs/typography-next/src/typography/font-normalization.ts": "5c12cc5706c90fa4a31fa3cf2812be5b6fd91e213b4548b11b640b6446079a61"
+    "~/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/review-premise-addendum.md": "51a5ac4919e628eaccc16fcef0a78dcc4b0a3b7a86dd9681aff1d3309846c6ec",
+    "~/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/review-premise-addendum-probe.cjs": "b76698187a69ecce7a530845f1bc4b9a71a4b5caad6060c9993a734c7515473c",
+    "~/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/review-premise-addendum-probe.json": "237375ca15b757d1732059ea3dcb14112505ba4ac05da28f794f620d1c2bc079",
+    "~/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/standalone-green/summary.md": "b316b106a9e04464b033d811043ce7d552572d4a3f9f50d3f1a2196468be2903",
+    "~/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/original-defect-mutant/summary.md": "cf32fbb8e711deb24e8f52b0773f53b5f65a72910252e6a39a9f5a7dbfc59c67",
+    "~/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/normalization-full-final/summary.md": "f3a58f865ef08ca978077cd8cf8cd5e81f0053d3d8eff3437833691499e9328d",
+    "~/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/text-style-full-final/summary.md": "0f1fd0d6fa0cce3953779f10d37d6f45b18251421a1540f27dc7e3b0de6eeb36",
+    "~/Documents/Codex/2026-11-20/lo/work/font-size-repair-20261123/premise-authored-final/summary.md": "9725608581e0916019a16affa99cd2a059b2e5cbb0baea641e8f4bbecd4f9f18",
+    "oracles/font-size-repair.vitest.config.ts": "04c13b3114f31c4a7172cd507fc6b0681e017d5ccecb865dcfd325a9e2be4e7b",
+    "package.json": "2b467c56ea3acce3d557a09dbc6fc013ca7f7b914c43fd602f69401d1ba84c2e",
+    "src/typography/index.ts": "5d8826420d4c1b5d719485c559ede71e3cca4ea2636d9d4be1cd2ad01ce3f99e",
+    "oracles/normalization-premise.oracle.test.ts": "8fa340324bb82b942dd180847de5005b35ba341311f69e9f9c0fe2708cd9a2d2",
+    "src/typography/text-style.ts": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe",
+    "src/typography/font-normalization.ts": "5c12cc5706c90fa4a31fa3cf2812be5b6fd91e213b4548b11b640b6446079a61"
   }
 }

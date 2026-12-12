@@ -1,6 +1,6 @@
 {
   "reviewedAt": "2026-11-23T06:05:22.155Z",
-  "repo": "/Users/kyle.mathews/programs/typography-next",
+  "repo": ".",
   "sources": [
     {
       "path": "oracles/native-input.oracle.test.ts",

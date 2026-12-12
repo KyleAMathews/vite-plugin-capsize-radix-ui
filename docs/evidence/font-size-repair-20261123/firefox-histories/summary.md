@@ -10,7 +10,7 @@ Provisional: 1 mutant is blocked by failing oracle files; the rest are judged.
 
 ```text
 oracle-gaps: baseline fail oracles/font-rendering.oracle.test.ts: 49 of 49 tests failed
-  failing: ` font-rendering-visible-lowercase > fixed seed 20261123: order cold `: ` Error: browserType.launch: Executable doesn't exist at /Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox `
+  failing: ` font-rendering-visible-lowercase > fixed seed 20261123: order cold `: ` Error: browserType.launch: Executable doesn't exist at ~/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox `
   replay: vitest run --config oracles/font-rendering.vitest.config.ts oracles/font-rendering.oracle.test.ts -t '^font-rendering-visible-lowercase(?: | > )fixed seed 20261123: order cold$'
 oracle-gaps: baseline 1 of 1 oracle file failed (provisional)
 oracle-gaps: blocked ` oracles/font-rendering.oracle.test.ts ` fails with no mutant active at ` font-rendering-visible-lowercase > fixed seed 20261123: order cold `, so the mutants it owns wait for it: make it pass (its replay is above), then check again.
@@ -39,7 +39,7 @@ Rerun one mutant with `--only <id>`.
     "padding-block-start": ` calc ( $ { profile . above * cap + profile . bleed } px - 1e x ) `,
     "padding-block-end": ` $ { profile . below * cap + profile . bleed } px `,
   } ``; rerun: `--only typography/text-style.ts:M1`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/font-rendering.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
+  - Make `oracles/font-rendering.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
 
 ## First law to reject, by law
 

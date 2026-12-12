@@ -10,25 +10,25 @@
   "crossReferenceOnly": true,
   "records": {
     "review": {
-      "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-successor-receiving-20261126/independent-review/closing-review.md",
+      "originalPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-successor-receiving-20261126/independent-review/closing-review.md",
       "sha256": "ba041bc56813cd921d800da7aa33675ea87f0442edf3d0ab325a2ff1363f5cb3",
       "bytes": 7681,
       "bytesBundledHere": false
     },
     "sharedIndex": {
-      "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-successor-receiving-20261126/independent-review/shared-hashes.json",
+      "originalPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-successor-receiving-20261126/independent-review/shared-hashes.json",
       "sha256": "8d7ae003eeccd1603914f8d8831453b5f3295f552b95c3c54dbacf67c825a6a4",
       "bytes": 304383,
       "bytesBundledHere": false
     },
     "fullReport": {
-      "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-successor-receiving-20261126/runs/canonical-full271/report.json",
+      "originalPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-successor-receiving-20261126/runs/canonical-full271/report.json",
       "sha256": "87ec2568c8a9cd800df101a7a0a31637b2fe4568afa40c0a60f98e1d5d1f0fa8",
       "bytes": 80243,
       "bytesBundledHere": false
     },
     "fullAudit": {
-      "originalPath": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-successor-receiving-20261126/independent-review/audit-full.json",
+      "originalPath": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-successor-receiving-20261126/independent-review/audit-full.json",
       "sha256": "2e53ec42b1586e51ca84829762b57f08898569b340f7a43da13c253f64be9521",
       "bytes": 10840,
       "bytesBundledHere": false

@@ -30,7 +30,7 @@ Rerun one mutant with `--only <id>`.
   - Key: ``` src/typography/base-ui.ts#createBaseUIThemeOptions:field-drop:return { status : `ready` as const , rootProps : { className , "data-typography-scope" : `` } , portalProps : { className , "data-typography-scope" : `` } , controlProps : { className : `type-control` } , frameProps : { className : `type-control-frame` } , inputProps : { className : `type-control type-control-input` } , labelProps : { className : `type-control-label` } , css : `@scope (.${ className } ) to ( [ data - typography - scope ] ) { \ n$ { typography . toString ( { scope } ) } \ n \ n$ { scope } : where ( . type - control ) { font : inherit ; font - size - adjust : inherit ; color : inherit ; } $ { scope } : where ( . type - control - frame ) { display : inline - flex ; align - items : center ; } $ { scope } : where ( input . type - control - input : is ( : not ( [ type ] ) , [ type = "text" ] ) ) { height : var ( -- type - line - height - 3 ) ; line - height : normal ; position : relative ; top : var ( -- type - input - offset , 0 px ) ; } } `,
   }~7 ```; rerun: `--only typography/base-ui.ts:M14`
   - Add an owner history that reads the property dropped on line 27, so that its absence changes an asserted result, and assert on the result.
-  - Owners: /Users/kyle.mathews/programs/typography-next/oracles/headless-integration.oracle.test.ts
+  - Owners: oracles/headless-integration.oracle.test.ts
 
 ## First law to reject, by law
 

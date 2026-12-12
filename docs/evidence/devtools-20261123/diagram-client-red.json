@@ -7,6 +7,6 @@
   "errors": [],
   "failure": {
     "message": "Expected values to be strictly equal:\n\n'' !== 'cap-height'\n",
-    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'' !== 'cap-height'\n\n    at /Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/devtools-20261123/receiving.cjs:25:189\n    at check (/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/devtools-20261123/receiving.cjs:15:27)\n    at /Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/devtools-20261123/receiving.cjs:25:125"
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'' !== 'cap-height'\n\n    at ~/Documents/Codex/2026-11-20/lo/work/devtools-20261123/receiving.cjs:25:189\n    at check (~/Documents/Codex/2026-11-20/lo/work/devtools-20261123/receiving.cjs:15:27)\n    at ~/Documents/Codex/2026-11-20/lo/work/devtools-20261123/receiving.cjs:25:125"
   }
 }

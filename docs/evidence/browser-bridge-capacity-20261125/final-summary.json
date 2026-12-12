@@ -66,7 +66,7 @@
     },
     "callCount": 294530,
     "sourceInstrumented": [
-      "/Users/kyle.mathews/programs/typography-next/src/typography/mui.ts"
+      "src/typography/mui.ts"
     ]
   },
   "lowCap": {
@@ -127,7 +127,7 @@
     "seconds": 0.02221199999999999
   },
   "validation": {
-    "strictTypeScript": "pnpm exec tsc --project /Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-oracle-slice/bridge-transport-repair/tsconfig.json; exit0",
+    "strictTypeScript": "pnpm exec tsc --project ~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-sx-oracle-slice/bridge-transport-repair/tsconfig.json; exit0",
     "eslint": "Targeted repository ESLint over changed executable harness/oracle files; exit0"
   },
   "openGap": "open-browser-codec-gap.json; browser encoder undefined remains pending; no MUI kill credited."

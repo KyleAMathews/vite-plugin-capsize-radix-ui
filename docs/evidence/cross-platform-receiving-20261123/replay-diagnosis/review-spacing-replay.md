@@ -81,7 +81,7 @@ The original full Chrome run remains `../chrome-spacing-neighbor` (5d2450ab2ec9)
 
 ## Related research and next boundary
 
-The existing [font-normalization research record](/Users/kyle.mathews/programs/typography-next/docs/evidence/font-normalization-research-20261123/README.md) separately establishes an original-size, order-sensitive **Source Serif glyph-advance** failure and explores supplied-asset FontFace `size-adjust`. Its source-face boundary remains a proposal. That research is relevant context for an order-sensitive CSS font-sizing mechanism; it does not prove that the Bodoni1ex discrepancy has the same cause or the same visible consequence.
+The existing [font-normalization research record](docs/evidence/font-normalization-research-20261123/README.md) separately establishes an original-size, order-sensitive **Source Serif glyph-advance** failure and explores supplied-asset FontFace `size-adjust`. Its source-face boundary remains a proposal. That research is relevant context for an order-sensitive CSS font-sizing mechanism; it does not prove that the Bodoni1ex discrepancy has the same cause or the same visible consequence.
 
 Keep the Source Serif original-size advance failure, Bodoni CSS-unit discrepancy, and Space Grotesk DOM-unit/reconstructed-lowercase discrepancy separate. Do not substitute a64x ideal measurement for actual-size advance evidence, infer paint from a cap probe, or change the human-study target.
 

@@ -20,7 +20,7 @@
   "commands": [
     {
       "label": "snapshot-verify",
-      "executable": "/Users/kyle.mathews/.n/bin/node",
+      "executable": "~/.n/bin/node",
       "arguments": [
         "scripts/receiving-snapshot.cjs",
         "--verify"

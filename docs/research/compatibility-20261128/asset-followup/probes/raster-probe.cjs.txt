@@ -5,13 +5,13 @@ const { createRequire } = require('module');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const REPO = '/Users/kyle.mathews/programs/typography-next';
+const REPO = '.';
 const rq = createRequire(path.join(REPO, 'package.json'));
 const pw = rq('playwright');
 const { PNG } = rq('pngjs');
 
 const OUT = __dirname;
-const ASSET_DIR = '/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx';
+const ASSET_DIR = '~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/baked-normalization-uvx';
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const manifestBytes = fs.readFileSync(path.join(ASSET_DIR, 'manifest.json'));
 const manifest = JSON.parse(manifestBytes);

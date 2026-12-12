@@ -36,7 +36,7 @@ Rerun one mutant with `--only <id>`.
 - **blocked**, line 3: `` css ? `@scope (${scope}) to ([data-typography-scope]) {\n... `` → ` undefined `
   - Key: `` src/typography/scope-styles.ts#scopeStyles:return-undefined:return css ? `@scope (${ scope } ) to ( [ data - typography - scope ] ) { \ n$ { css } \ n } `
     : css ``; rerun: `--only typography/scope-styles.ts:M1`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/code-rendering.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
+  - Make `oracles/code-rendering.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
 
 ## First law to reject, by law
 

@@ -1,7 +1,7 @@
 // Strengthening the experiment's observations: glyph advances, rather than
 // padded boxes, must expose missing/double appearance corrections.
 const fs=require('node:fs'),Module=require('node:module');
-const repo='/Users/kyle.mathews/programs/typography-next',rq=Module.createRequire(repo+'/package.json'),pw=rq('playwright'),fk=rq('fontkit');
+const repo='.',rq=Module.createRequire(repo+'/package.json'),pw=rq('playwright'),fk=rq('fontkit');
 const {createTextStyle}=require('./load-engine.cjs')();
 const faces=JSON.parse(fs.readFileSync(__dirname+'/faces.json','utf8')).filter(f=>f.id!=='source-code-pro');
 const directScale=f=>Math.pow((1118/2048)/(f.xHeight/f.unitsPerEm),5/8)*Math.pow(((214949/238)/2048)/(f.appearance.meanGlyphWidth/f.unitsPerEm),3/8);

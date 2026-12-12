@@ -28,37 +28,37 @@
   "fontHashReferences": [
     {
       "id": "inter",
-      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/inter-400-normal.woff2",
+      "file": "prototype/dist/assets/inter-400-normal.woff2",
       "matchesCurrentLocalFont": true
     },
     {
       "id": "work-sans",
-      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/work-sans-400-normal.woff2",
+      "file": "prototype/dist/assets/work-sans-400-normal.woff2",
       "matchesCurrentLocalFont": true
     },
     {
       "id": "source-sans-3",
-      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/source-sans-3-400-normal.woff2",
+      "file": "prototype/dist/assets/source-sans-3-400-normal.woff2",
       "matchesCurrentLocalFont": true
     },
     {
       "id": "dm-sans",
-      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/dm-sans-400-normal.woff2",
+      "file": "prototype/dist/assets/dm-sans-400-normal.woff2",
       "matchesCurrentLocalFont": true
     },
     {
       "id": "figtree",
-      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/figtree-400-normal.woff2",
+      "file": "prototype/dist/assets/figtree-400-normal.woff2",
       "matchesCurrentLocalFont": true
     },
     {
       "id": "instrument-sans",
-      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/instrument-sans-400-normal.woff2",
+      "file": "prototype/dist/assets/instrument-sans-400-normal.woff2",
       "matchesCurrentLocalFont": true
     },
     {
       "id": "josefin-sans",
-      "file": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/josefin-sans-400-normal.woff2",
+      "file": "prototype/dist/assets/josefin-sans-400-normal.woff2",
       "matchesCurrentLocalFont": true
     }
   ],

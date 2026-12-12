@@ -1,15 +1,15 @@
 {
   "scope": "read-only independent source review, no execution",
   "files": {
-    "/Users/kyle.mathews/programs/typography-next/src/typography/stylesheet-groups.ts": "c99d2a9382d71664a3811460cb6d2f934b2909fb4a4a527f4f9572c10128808f",
-    "/Users/kyle.mathews/programs/typography-next/src/typography/stylesheet.ts": "2b093c7f70c7de8bbfcc24817fb4e5093d1336c2f3d4c8443c112e2b7369d3b8",
-    "/Users/kyle.mathews/programs/typography-next/src/typography/code-styles.ts": "989d58a25f0fb2dcdb88560d769f4639a5c4ac393db05e67dab8d32d78e5d24a",
-    "/Users/kyle.mathews/programs/typography-next/src/typography/font-normalization.ts": "a982ff23fd91bfe87156d5911c3d9983ed4bcd868f210ffce9e12860c6da9ef7",
-    "/Users/kyle.mathews/programs/typography-next/oracles/code-rendering.oracle.test.ts": "b8049ea2d6b6be54803dd68ae5300e0e5082a2181ec0e3df68e234f092adbb25",
-    "/Users/kyle.mathews/programs/typography-next/oracles/code-orders.ts": "9b9601eb497074183f6d28b95ec1e6c106e375d9266ad31fd6acaf4cee000962",
-    "/Users/kyle.mathews/programs/typography-next/oracles/code-ratio-grouping-gaps.vitest.config.ts": "fb63adc09bc03741614bb7529b9732ef1d7ecd8f952aec2b63732cbd5a6873de",
-    "/Users/kyle.mathews/programs/typography-next/oracles/mutants/code-ratio-grouping/faults.json": "15c8f89a1ab6daa17811dc629be81ada0b8c6ae329ac6510b63995053b75d42d",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/ordered-ratio-adoption/candidate-stylesheet-groups.ts": "3ea8c96e7232f7d9d4ba5ce98db573e914c59f4662417c17f6234a299fecd3e0"
+    "src/typography/stylesheet-groups.ts": "c99d2a9382d71664a3811460cb6d2f934b2909fb4a4a527f4f9572c10128808f",
+    "src/typography/stylesheet.ts": "2b093c7f70c7de8bbfcc24817fb4e5093d1336c2f3d4c8443c112e2b7369d3b8",
+    "src/typography/code-styles.ts": "989d58a25f0fb2dcdb88560d769f4639a5c4ac393db05e67dab8d32d78e5d24a",
+    "src/typography/font-normalization.ts": "a982ff23fd91bfe87156d5911c3d9983ed4bcd868f210ffce9e12860c6da9ef7",
+    "oracles/code-rendering.oracle.test.ts": "b8049ea2d6b6be54803dd68ae5300e0e5082a2181ec0e3df68e234f092adbb25",
+    "oracles/code-orders.ts": "9b9601eb497074183f6d28b95ec1e6c106e375d9266ad31fd6acaf4cee000962",
+    "oracles/code-ratio-grouping-gaps.vitest.config.ts": "fb63adc09bc03741614bb7529b9732ef1d7ecd8f952aec2b63732cbd5a6873de",
+    "oracles/mutants/code-ratio-grouping/faults.json": "15c8f89a1ab6daa17811dc629be81ada0b8c6ae329ac6510b63995053b75d42d",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/ordered-ratio-adoption/candidate-stylesheet-groups.ts": "3ea8c96e7232f7d9d4ba5ce98db573e914c59f4662417c17f6234a299fecd3e0"
   },
   "reviewedFaults": [
     {

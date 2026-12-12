@@ -1,6 +1,6 @@
 # Independent second review: native-input premise repair
 
-Reviewed 2026-11-22 against the final working tree of `/Users/kyle.mathews/programs/typography-next`. This is an independent child-agent review of the oracle/fixture/driver changes, not a production implementation review. I read the installed `oracles-review` skill, checklist v1, glossary and design-grammar card, the before/current source, design note, adopted reference-sizing documentation, final commands and bounded reports. I made no repository edits and ran no browser or test campaigns during this review.
+Reviewed 2026-11-22 against the final working tree of `.`. This is an independent child-agent review of the oracle/fixture/driver changes, not a production implementation review. I read the installed `oracles-review` skill, checklist v1, glossary and design-grammar card, the before/current source, design note, adopted reference-sizing documentation, final commands and bounded reports. I made no repository edits and ran no browser or test campaigns during this review.
 
 ## Verdict
 

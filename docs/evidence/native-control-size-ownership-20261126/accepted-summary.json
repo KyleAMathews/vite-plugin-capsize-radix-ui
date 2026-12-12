@@ -249,7 +249,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 1.189,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/root-types.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/root-types.log"
       },
       {
         "label": "targeted-lint",
@@ -270,7 +270,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 0.884,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/targeted-lint.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/targeted-lint.log"
       },
       {
         "label": "package-build",
@@ -281,7 +281,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 3.139,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/package-build.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/package-build.log"
       },
       {
         "label": "demo-types",
@@ -292,7 +292,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 1.83,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/demo-types.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/demo-types.log"
       },
       {
         "label": "demo-build",
@@ -303,7 +303,7 @@
         ],
         "exitCode": 0,
         "elapsedSeconds": 2.357,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/demo-build.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/demo-build.log"
       },
       {
         "label": "canonical-native94",
@@ -317,11 +317,11 @@
           "oracles/native-control-size-ownership.oracle.test.mjs",
           "--reporter=json",
           "--outputFile",
-          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/canonical-native94.json"
+          "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/canonical-native94.json"
         ],
         "exitCode": 0,
         "elapsedSeconds": 31.689,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/canonical-native94.log",
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/canonical-native94.log",
         "passedTests": 94
       },
       {
@@ -335,11 +335,11 @@
           "oracles/adapter-package.vitest.config.ts",
           "--reporter=json",
           "--outputFile",
-          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/package35.json"
+          "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/package35.json"
         ],
         "exitCode": 0,
         "elapsedSeconds": 0.8,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/package35.log",
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/package35.log",
         "passedTests": 35
       },
       {
@@ -348,11 +348,11 @@
           "node",
           "scripts/measure-typography-css.mjs",
           "--out",
-          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-size"
+          "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-size"
         ],
         "exitCode": 0,
         "elapsedSeconds": 4.259,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/fixed-eight-css.log"
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/fixed-eight-css.log"
       },
       {
         "label": "compatibility-floor",
@@ -360,11 +360,11 @@
           "node",
           "scripts/check-css-compat.mjs",
           "--out",
-          "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-compatibility"
+          "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/css-compatibility"
         ],
         "exitCode": 1,
         "elapsedSeconds": 1.485,
-        "log": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/compatibility-floor.log",
+        "log": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/native-final-canonical-adoption-20261126/compatibility-floor.log",
         "knownCompatibilityStatus": {
           "sheets": 23,
           "findings": 1206

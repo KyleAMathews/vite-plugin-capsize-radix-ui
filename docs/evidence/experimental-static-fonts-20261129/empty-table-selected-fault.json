@@ -4,7 +4,7 @@
   "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 1 authored mutants, seed (none), pool threads; a partial run (--only or --sample)"
  },
  "options": {
-  "pkg": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/asset",
+  "pkg": "~/Documents/Codex/2026-11-20/lo/work/night-20261128/asset",
   "envPrefix": "ORACLE",
   "daemon": false,
   "ordinary": false,
@@ -12,7 +12,7 @@
   "sources": [
    "src/typography/static-font-asset.ts"
   ],
-  "out": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/asset/empty-table-repair/gaps-authored",
+  "out": "~/Documents/Codex/2026-11-20/lo/work/night-20261128/asset/empty-table-repair/gaps-authored",
   "only": [
    "authored:prior-empty-span-counts-as-occupied"
   ],
@@ -21,7 +21,7 @@
   "firstLimit": 2000,
   "mutantLimit": 30000,
   "pool": "threads",
-  "mutants": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/asset/oracles/mutants/static-font-empty-table",
+  "mutants": "~/Documents/Codex/2026-11-20/lo/work/night-20261128/asset/oracles/mutants/static-font-empty-table",
   "config": "oracles/static-font-asset-structure.vitest.config.ts"
  },
  "provisional": false,

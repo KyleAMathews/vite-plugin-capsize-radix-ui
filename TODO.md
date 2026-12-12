@@ -158,7 +158,7 @@ is required for this queue. Preserve the frozen human study and current sizing.
   includes development-calibrated and common-slope comparisons. Public study:
   https://gisthost.github.io/?70955e194292678350230841c7e37948
   Post-study DOM prose/code specimen is bundled. Source/design/reporting records:
-  /Users/kyle.mathews/Documents/Codex/2026-11-20/lo/outputs/font-size-validation/
+  ~/Documents/Codex/2026-11-20/lo/outputs/font-size-validation/
 - **Study freeze:** preserve both previous studies and the new validation's
   design, assets, sessions, geometry weights and scoring until results arrive.
   Human-data analysis precedes any production law/adoption proposal. Primary

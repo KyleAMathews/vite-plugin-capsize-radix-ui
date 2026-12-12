@@ -13,7 +13,7 @@
     "--label",
     "typography-linux-owner=84f702d5-65bb-468a-be80-b6bcdd742730",
     "--cidfile",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/linux-shadcn/firefox-diagnostic.cid",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/linux-shadcn/firefox-diagnostic.cid",
     "--network",
     "none",
     "--read-only",

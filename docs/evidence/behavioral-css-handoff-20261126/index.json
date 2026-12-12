@@ -153,10 +153,10 @@
     "provenance/native-companion.json": "provenance/native-companion.json"
   },
   "provenanceRoots": {
-    "current": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-successor-receiving-20261126",
-    "portable": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/portable-behavioral-promotion-20261126",
-    "old85fd": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/final42-source-candidate-20261126",
-    "canonical": "/Users/kyle.mathews/programs/typography-next"
+    "current": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/canonical-successor-receiving-20261126",
+    "portable": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/portable-behavioral-promotion-20261126",
+    "old85fd": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/surface-gate-migration/lifecycle-route/final42-source-candidate-20261126",
+    "canonical": "."
   },
   "verificationScope": "Portable stdlib verification checks packaged bytes, records/count consistency, exact271 identities, source/overlay bindings and declared omissions. It does not replay browsers or excluded font-bearing receipts."
 }

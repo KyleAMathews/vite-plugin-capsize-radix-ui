@@ -3,12 +3,12 @@
   "commentOnlyClarification": true,
   "results": [
     {
-      "path": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/ordered-ratio-adoption/candidate-stylesheet-groups.ts",
+      "path": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/ordered-ratio-adoption/candidate-stylesheet-groups.ts",
       "sourceSha256": "3ea8c96e7232f7d9d4ba5ce98db573e914c59f4662417c17f6234a299fecd3e0",
       "compiledSha256": "77b4fc972b73560a7a8e62d781b142c0526e3ffc2259cd1755a5bd830a3fade8"
     },
     {
-      "path": "/Users/kyle.mathews/programs/typography-next/src/typography/stylesheet-groups.ts",
+      "path": "src/typography/stylesheet-groups.ts",
       "sourceSha256": "108c4405bf7970dbb275b1f6630e94a683f3be78d5f38bf2e89efafb3f62d5f1",
       "compiledSha256": "77b4fc972b73560a7a8e62d781b142c0526e3ffc2259cd1755a5bd830a3fade8"
     }

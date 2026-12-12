@@ -144,7 +144,7 @@ Stock executable:
 `25c76eab2a47c589ef8baaf83539a3f958004490be0d424ffe5bad2617b24109`.
 
 Pinned executable:
-`/Users/kyle.mathews/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox`,
+`~/Library/Caches/ms-playwright/firefox-1538/firefox/Nightly.app/Contents/MacOS/firefox`,
 SHA256 `65ecab21ee6aa479836eb27aec213e15295f07ca21b5aa995d45bcaff4d09d7d`.
 
 A nonexistent exact path with BiDi fails with the missing requested path and

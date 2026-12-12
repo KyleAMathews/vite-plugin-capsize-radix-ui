@@ -17,7 +17,7 @@ The adopted score is `(actualX/U)^(5/8) × (meanVisibleWidth/U)^(3/8)`, compared
 - Build and demo type checks, focused ESLint, package build and demo build pass. The rebuilt live Journal smoke swaps to Work Sans and Libre Baskerville across Radix/MUI/Base UI/shadcn with no page errors and ready code evidence. Work Sans 16 reference pixels resolves to 16.7939748 physical pixels; authored line height remains 19.359375 pixels. The official skill validator lacked PyYAML; installed js-yaml validated the unchanged skill frontmatter.
 - All 63 frozen follow-up/third-study files match their starting hashes. No study coefficient, asset, design, URL or export changed.
 
-Two independent reviewers checked the arithmetic/provenance and consumer paths; findings led to the CJS entry repair, source-relative code relationships and receiving fixes. A final independent reviewer confirmed the overflow correction with the original witness and eight nearby size/unit combinations. Raw logs, RED traces and frozen hashes remain at `/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/apparent-size-20261123/`.
+Two independent reviewers checked the arithmetic/provenance and consumer paths; findings led to the CJS entry repair, source-relative code relationships and receiving fixes. A final independent reviewer confirmed the overflow correction with the original witness and eight nearby size/unit combinations. Raw logs, RED traces and frozen hashes remain at `~/Documents/Codex/2026-11-20/lo/work/apparent-size-20261123/`.
 
 ## Limits
 

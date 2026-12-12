@@ -46,5 +46,5 @@
     "Control paint compares outer-frame stress at extended profiles/DPR1. Native editor internal paint remains unverified because reference/candidate retain its inner viewport; no universal glyph guarantee.",
     "Source cap and physical-em probes compare each selected face at the independently predicted apparent size; line height uses deterministic Inter-reference geometry."
   ],
-  "rawReport": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/overnight-20261124/demo-base-ui-final.json"
+  "rawReport": "~/Documents/Codex/2026-11-20/lo/work/overnight-20261124/demo-base-ui-final.json"
 }

@@ -13,7 +13,7 @@
     "--label",
     "typography-linux-owner=fc20d4a9-c403-43e1-8901-090ac9748e76",
     "--cidfile",
-    "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/linux-shadcn/chromium-diagnostic.cid",
+    "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/linux-shadcn/chromium-diagnostic.cid",
     "--network",
     "none",
     "--read-only",

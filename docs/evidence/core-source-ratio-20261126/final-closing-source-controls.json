@@ -26,37 +26,37 @@
   "dependencies": [
     {
       "name": "react",
-      "path": "/Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/react@18.3.1/node_modules/react/index.js",
+      "path": "node_modules/.pnpm/react@18.3.1/node_modules/react/index.js",
       "sha256": "a216c390bf956cbb906c66d29fdb2e2ad6999464a5ca83e476533a6f25ad0ef3"
     },
     {
       "name": "react-dom",
-      "path": "/Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/index.js",
+      "path": "node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/index.js",
       "sha256": "f26fcb81b5d1dc32c6edea34645c75b60d259916293d3208c8be48ac33e882e4"
     },
     {
       "name": "@mui/material",
-      "path": "/Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/@mui+material@9.5.0_@emotion+react@11.14.0_@types+react@18.3.27_react@18.3.1__@emotion+_672f6aeda2e2c39441fedd923a1ce0d3/node_modules/@mui/material/index.js",
+      "path": "node_modules/.pnpm/@mui+material@9.5.0_@emotion+react@11.14.0_@types+react@18.3.27_react@18.3.1__@emotion+_672f6aeda2e2c39441fedd923a1ce0d3/node_modules/@mui/material/index.js",
       "sha256": "3ef26e6ff602e27a6a3a8bd34a95cc3f9b1f903ab5ba90aa7bb3cf41217deafd"
     },
     {
       "name": "@radix-ui/themes",
-      "path": "/Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/@radix-ui+themes@3.2.1_@types+react-dom@18.3.7_@types+react@18.3.27__@types+react@18.3._8d28f45dd8cd49bee03b5e9dacdd000d/node_modules/@radix-ui/themes/dist/cjs/index.js",
+      "path": "node_modules/.pnpm/@radix-ui+themes@3.2.1_@types+react-dom@18.3.7_@types+react@18.3.27__@types+react@18.3._8d28f45dd8cd49bee03b5e9dacdd000d/node_modules/@radix-ui/themes/dist/cjs/index.js",
       "sha256": "d0ac2a95687f02600c16e77b899041c67a0660b052cf1eb960604b75e488d572"
     },
     {
       "name": "@emotion/react",
-      "path": "/Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/@emotion+react@11.14.0_@types+react@18.3.27_react@18.3.1/node_modules/@emotion/react/dist/emotion-react.cjs.js",
+      "path": "node_modules/.pnpm/@emotion+react@11.14.0_@types+react@18.3.27_react@18.3.1/node_modules/@emotion/react/dist/emotion-react.cjs.js",
       "sha256": "5a4381a083c2d84a9ade939a06b3af7ca0ed6c84978ba21e56d98c62860d87fb"
     },
     {
       "name": "@emotion/styled",
-      "path": "/Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/@emotion+styled@11.14.1_@emotion+react@11.14.0_@types+react@18.3.27_react@18.3.1__@types+react@18.3.27_react@18.3.1/node_modules/@emotion/styled/dist/emotion-styled.cjs.js",
+      "path": "node_modules/.pnpm/@emotion+styled@11.14.1_@emotion+react@11.14.0_@types+react@18.3.27_react@18.3.1__@types+react@18.3.27_react@18.3.1/node_modules/@emotion/styled/dist/emotion-styled.cjs.js",
       "sha256": "e5b809f8b9970a824305424927b883ba5d5c726c35e116f48fd159543dd1e1ed"
     },
     {
       "name": "playwright",
-      "path": "/Users/kyle.mathews/programs/typography-next/node_modules/.pnpm/playwright@1.62.1/node_modules/playwright/index.js",
+      "path": "node_modules/.pnpm/playwright@1.62.1/node_modules/playwright/index.js",
       "sha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44"
     }
   ],

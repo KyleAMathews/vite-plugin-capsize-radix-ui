@@ -41,7 +41,7 @@ Rerun one mutant with `--only <id>`.
           "font-size": ` $ { t . fontSize } px `,
           "line-height": ` $ { t . bodyLineHeight } px `,
         } ``; rerun: `--only typography/typography.ts:M252`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/code-rendering.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
+  - Make `oracles/code-rendering.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
 
 ## First law to reject, by law
 

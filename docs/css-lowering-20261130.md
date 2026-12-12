@@ -356,7 +356,7 @@ most 0.1) is a viewport-fraction score, not pixels. Measure swaps with
 ## Third sizing study (item 4)
 
 No human result export exists under
-`/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/outputs/font-size-validation/`
+`~/Documents/Codex/2026-11-20/lo/outputs/font-size-validation/`
 or the matching `work/` directory. Only the frozen design, assets and
 `scoring.mjs` are there. Analysis waits for sessions. Nothing was changed.
 

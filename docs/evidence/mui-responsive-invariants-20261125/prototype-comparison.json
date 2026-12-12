@@ -56,7 +56,7 @@
     "measure-candidate.mjs": "f2d18b65737f21fb1265dcef63710eda2217caf4491e5ba93fd3529c0935fae4"
   },
   "unchangedCurrentMui": "b11727b150444f335f4e34548ab1b3f5d1ae530afa71263511795cb7c66480d7",
-  "beforeReport": "/Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/implementation-20261125/css-normalization-groups/final-size/results.json",
+  "beforeReport": "~/Documents/Codex/2026-11-20/lo/work/implementation-20261125/css-normalization-groups/final-size/results.json",
   "projection": {
     "path": "src/typography/mui.ts",
     "actualSource": "candidate-mui.ts",

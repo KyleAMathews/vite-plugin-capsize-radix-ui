@@ -3,7 +3,7 @@
   "faces": [
     {
       "family": "inter",
-      "source": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/inter-400-normal.woff2",
+      "source": "prototype/dist/assets/inter-400-normal.woff2",
       "sourceSha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
       "correction": 1,
       "files": {
@@ -27,7 +27,7 @@
     },
     {
       "family": "josefin-sans",
-      "source": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/josefin-sans-400-normal.woff2",
+      "source": "prototype/dist/assets/josefin-sans-400-normal.woff2",
       "sourceSha256": "242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
       "correction": 1.2302956800506293,
       "files": {
@@ -53,7 +53,7 @@
     },
     {
       "family": "source-serif-4",
-      "source": "/Users/kyle.mathews/programs/typography-next/prototype/dist/assets/source-serif-4-400-normal.woff2",
+      "source": "prototype/dist/assets/source-serif-4-400-normal.woff2",
       "sourceSha256": "02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
       "correction": 1.0299998749791521,
       "files": {

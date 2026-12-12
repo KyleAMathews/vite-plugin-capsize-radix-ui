@@ -35,7 +35,7 @@ Rerun one mutant with `--only <id>`.
 
 - **blocked**, line 58: `` compile(`@import "tailwindcss/index.css";`, { loadStylesh... `` → ` undefined `
   - Key: `` demo/tailwind-preview.ts#load:value-undefined:const compiler = await compile ( `@import "tailwindcss/index.css";` , { loadStylesheet : async ( id , base ) => { const file = id . startsWith ( `.` ) ? path . resolve ( base , id ) : require . resolve ( id ) return { path : file , base : path . dirname ( file ) , content : fs . readFileSync ( file , `utf8` ) , } } , } ) ``; rerun: `--only demo/tailwind-preview.ts:M40`
-  - Make `/Users/kyle.mathews/programs/typography-next/oracles/demo-receiving.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
+  - Make `oracles/demo-receiving.oracle.test.ts` pass with no mutant active, then check again: this mutant waits for it.
 
 ## First law to reject, by law
 

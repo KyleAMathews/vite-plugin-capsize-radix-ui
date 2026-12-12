@@ -72,12 +72,12 @@
     }
   ],
   "hashes": {
-    "/Users/kyle.mathews/programs/typography-next/src/typography/font-normalization.ts": "5c12cc5706c90fa4a31fa3cf2812be5b6fd91e213b4548b11b640b6446079a61",
-    "/Users/kyle.mathews/programs/typography-next/src/typography/text-style.ts": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe",
-    "/Users/kyle.mathews/programs/typography-next/oracles/font-rendering-inputs.ts": "63b61f7f4e72d290d5346ccfa6f75fc171d6e251dc4df3a39f09b87176e7ed8c",
-    "/Users/kyle.mathews/programs/typography-next/oracles/code-font-inputs.ts": "9eb4baaf676cb985cffff1ba50d941750262b7efd1badb2cdc8f2c6475674ad7",
-    "/Users/kyle.mathews/programs/typography-next/oracles/normalization-premise.oracle.test.ts": "8fa340324bb82b942dd180847de5005b35ba341311f69e9f9c0fe2708cd9a2d2",
-    "/Users/kyle.mathews/programs/typography-next/oracles/mutants/font-rendering/original.json": "e2a6c1209ef8075de7514614b24729653e87f8aa7587b552b4724768bb2e4afb"
+    "src/typography/font-normalization.ts": "5c12cc5706c90fa4a31fa3cf2812be5b6fd91e213b4548b11b640b6446079a61",
+    "src/typography/text-style.ts": "bea0515413d11ab60126fd78c169260f75f09381dd0ce6197223fe44a71efdbe",
+    "oracles/font-rendering-inputs.ts": "63b61f7f4e72d290d5346ccfa6f75fc171d6e251dc4df3a39f09b87176e7ed8c",
+    "oracles/code-font-inputs.ts": "9eb4baaf676cb985cffff1ba50d941750262b7efd1badb2cdc8f2c6475674ad7",
+    "oracles/normalization-premise.oracle.test.ts": "8fa340324bb82b942dd180847de5005b35ba341311f69e9f9c0fe2708cd9a2d2",
+    "oracles/mutants/font-rendering/original.json": "e2a6c1209ef8075de7514614b24729653e87f8aa7587b552b4724768bb2e4afb"
   },
   "premise": {
     "total": 127,

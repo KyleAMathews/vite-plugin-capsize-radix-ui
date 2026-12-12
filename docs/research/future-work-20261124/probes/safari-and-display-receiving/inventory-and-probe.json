@@ -17,7 +17,7 @@
     "browserVersion": "26.5",
     "title": "WebKit"
   },
-  "webkitExecutable": "/Users/kyle.mathews/Library/Caches/ms-playwright/webkit-2336/pw_run.sh",
+  "webkitExecutable": "~/Library/Caches/ms-playwright/webkit-2336/pw_run.sh",
   "webkitLauncherSHA256": "a85baad3d8c07173ac387a59b41500c382b21ed692afe0964d29aac247ccc63b",
   "simulatorProbe": {
     "command": "xcrun --find simctl",

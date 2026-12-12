@@ -17,7 +17,7 @@
             "assertions": 626,
             "files": [
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/code-rendering.oracle.test.ts",
+                "file": "oracles/code-rendering.oracle.test.ts",
                 "assertions": 626
               }
             ],
@@ -29,7 +29,7 @@
             "assertions": 626,
             "files": [
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/code-rendering.oracle.test.ts",
+                "file": "oracles/code-rendering.oracle.test.ts",
                 "assertions": 626
               }
             ],
@@ -45,11 +45,11 @@
             "assertions": 1185,
             "files": [
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/integration.oracle.test.ts",
+                "file": "oracles/integration.oracle.test.ts",
                 "assertions": 1085
               },
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts",
+                "file": "oracles/responsive-edges.oracle.test.ts",
                 "assertions": 100
               }
             ],
@@ -61,11 +61,11 @@
             "assertions": 1185,
             "files": [
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/integration.oracle.test.ts",
+                "file": "oracles/integration.oracle.test.ts",
                 "assertions": 1085
               },
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/responsive-edges.oracle.test.ts",
+                "file": "oracles/responsive-edges.oracle.test.ts",
                 "assertions": 100
               }
             ],
@@ -81,7 +81,7 @@
             "assertions": 38,
             "files": [
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/responsive-code.oracle.test.ts",
+                "file": "oracles/responsive-code.oracle.test.ts",
                 "assertions": 38
               }
             ],
@@ -93,7 +93,7 @@
             "assertions": 38,
             "files": [
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/responsive-code.oracle.test.ts",
+                "file": "oracles/responsive-code.oracle.test.ts",
                 "assertions": 38
               }
             ],
@@ -109,11 +109,11 @@
             "assertions": 293,
             "files": [
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/recipe-receiving.oracle.test.tsx",
+                "file": "oracles/recipe-receiving.oracle.test.tsx",
                 "assertions": 275
               },
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/source-token-consumers.oracle.test.ts",
+                "file": "oracles/source-token-consumers.oracle.test.ts",
                 "assertions": 18
               }
             ],
@@ -125,11 +125,11 @@
             "assertions": 293,
             "files": [
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/recipe-receiving.oracle.test.tsx",
+                "file": "oracles/recipe-receiving.oracle.test.tsx",
                 "assertions": 275
               },
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/source-token-consumers.oracle.test.ts",
+                "file": "oracles/source-token-consumers.oracle.test.ts",
                 "assertions": 18
               }
             ],
@@ -145,11 +145,11 @@
             "assertions": 267,
             "files": [
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/typography-surface.oracle.test.ts",
+                "file": "oracles/typography-surface.oracle.test.ts",
                 "assertions": 83
               },
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/typography.oracle.test.ts",
+                "file": "oracles/typography.oracle.test.ts",
                 "assertions": 184
               }
             ],
@@ -161,11 +161,11 @@
             "assertions": 267,
             "files": [
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/typography-surface.oracle.test.ts",
+                "file": "oracles/typography-surface.oracle.test.ts",
                 "assertions": 83
               },
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/typography.oracle.test.ts",
+                "file": "oracles/typography.oracle.test.ts",
                 "assertions": 184
               }
             ],
@@ -181,7 +181,7 @@
             "assertions": 60,
             "files": [
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/responsive.oracle.test.ts",
+                "file": "oracles/responsive.oracle.test.ts",
                 "assertions": 60
               }
             ],
@@ -193,7 +193,7 @@
             "assertions": 60,
             "files": [
               {
-                "file": "/Users/kyle.mathews/programs/typography-next/oracles/responsive.oracle.test.ts",
+                "file": "oracles/responsive.oracle.test.ts",
                 "assertions": 60
               }
             ],
@@ -211,7 +211,7 @@
       "assertions": 35,
       "files": [
         {
-          "file": "/Users/kyle.mathews/programs/typography-next/oracles/adapter-package.oracle.test.ts",
+          "file": "oracles/adapter-package.oracle.test.ts",
           "assertions": 35
         }
       ],

@@ -29,17 +29,17 @@ Rerun one mutant with `--only <id>`.
 - **not-judged**, line 14: `` Error(`Unsupported receiving engine: ${requested}`) `` → ` undefined `
   - Key: `` oracles/browser-launch.ts#receivingBrowserChoice:value-undefined:throw Error ( `Unsupported receiving engine: ${ requested } `) ``; rerun: `--only oracles/browser-launch.ts:M6`
   - Make a law in `receiving-browser-identity > {"requested":undefined,"environment":"invalid","file":"","channel":"","foreign":false}` reject the changed value.
-  - Owners: /Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/acquisition/evidence/automatic-before-package/oracles/browser-launch.oracle.test.ts
+  - Owners: ~/Documents/Codex/2026-11-20/lo/work/night-20261128/acquisition/evidence/automatic-before-package/oracles/browser-launch.oracle.test.ts
   - Changed observations in: receiving-browser-identity > {"requested":undefined,"environment":"invalid","file":"","channel":"","foreign":false}; receiving-browser-identity > {"requested":undefined,"environment":"invalid","file":"","channel":"","foreign":true}; receiving-browser-identity > {"requested":undefined,"environment":"invalid","file":"","channel":"chrome","foreign":false}
 - **not-judged**, line 23: `` Error(`Unsupported receiving product ${channel} for ${eng... `` → ` undefined `
   - Key: `` oracles/browser-launch.ts#receivingBrowserChoice:value-undefined:throw Error ( `Unsupported receiving product ${ channel } for $ { engine } `) ``; rerun: `--only oracles/browser-launch.ts:M16`
   - Make a law in `receiving-browser-identity > {"requested":undefined,"environment":undefined,"file":"","channel":"unknown","foreign":false}` reject the changed value.
-  - Owners: /Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/acquisition/evidence/automatic-before-package/oracles/browser-launch.oracle.test.ts
+  - Owners: ~/Documents/Codex/2026-11-20/lo/work/night-20261128/acquisition/evidence/automatic-before-package/oracles/browser-launch.oracle.test.ts
   - Changed observations in: receiving-browser-identity > {"requested":undefined,"environment":undefined,"file":"","channel":"unknown","foreign":false}; receiving-browser-identity > {"requested":undefined,"environment":undefined,"file":"","channel":"unknown","foreign":true}; receiving-browser-identity > {"requested":undefined,"environment":undefined,"file":"/test/browser","channel":"unknown","foreign":false}
 - **not-judged**, line 25: `` Error(`Choose a receiving executable or product channel, ... `` → ` undefined `
   - Key: `` oracles/browser-launch.ts#receivingBrowserChoice:value-undefined:throw Error ( `Choose a receiving executable or product channel, not both` ) ``; rerun: `--only oracles/browser-launch.ts:M20`
   - Make a law in `receiving-browser-identity > {"requested":undefined,"environment":undefined,"file":"/test/browser","channel":"chrome","foreign":false}` reject the changed value.
-  - Owners: /Users/kyle.mathews/Documents/Codex/2026-11-20/lo/work/night-20261128/acquisition/evidence/automatic-before-package/oracles/browser-launch.oracle.test.ts
+  - Owners: ~/Documents/Codex/2026-11-20/lo/work/night-20261128/acquisition/evidence/automatic-before-package/oracles/browser-launch.oracle.test.ts
   - Changed observations in: receiving-browser-identity > {"requested":undefined,"environment":undefined,"file":"/test/browser","channel":"chrome","foreign":false}; receiving-browser-identity > {"requested":undefined,"environment":undefined,"file":"/test/browser","channel":"chrome","foreign":true}; receiving-browser-identity > {"requested":undefined,"environment":undefined,"file":"/test/browser","channel":"msedge","foreign":false}
 
 ## First law to reject, by law
