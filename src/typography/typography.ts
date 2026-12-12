@@ -60,6 +60,11 @@ import {
 } from "./code-styles"
 import { createTextStyle, type VerticalProfile } from "./text-style"
 import { createReferenceLayout } from "./reference-layout"
+import {
+  blockFlowEnabled,
+  blockFlowManaged,
+  blockFlowRules,
+} from "./block-flow"
 import { resolveThemeMeasures } from "./theme-measures"
 import { createProseStyles } from "./prose-styles"
 import { selectContext, type TypographyConfig } from "./theme-context"
@@ -1404,6 +1409,48 @@ export class Typography {
     rules[`:where(${scope} .type-prose) > :last-child`] = {
       "margin-block-end": `var(--type-after-offset, 0px)`,
     }
+    if (blockFlowEnabled()) {
+      // PROTOTYPE (flow-flex): block flow with one-sided margins; see block-flow.ts.
+      const gap = this.rhythm(o.blockMarginBottom)
+      const prose = `${scope} .type-prose`
+      const managedSel = `${prose} > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)`
+      rules[managedSel] = { ...rules[managedSel], ...blockFlowManaged(gap) }
+      for (let i = 1; i <= 6; i++)
+        rules[`${prose} > h${i}`] = blockFlowManaged(gap)
+      rules[`${prose} > :first-child`] = {
+        "margin-block-start": `var(--type-before-offset, 0px)`,
+      }
+      const base = Object.keys(rules).find((k) =>
+        k.startsWith(`${prose} :where(h1, h2, h3, h4, h5, h6, hgroup`)
+      )
+      if (base)
+        rules[base] = {
+          ...rules[base],
+          "margin-block-end": `calc(${gap} + var(--type-next-before, 0px))`,
+        }
+      const roleOf = (t: TypographyToken, heading: boolean) => ({
+        fontSize: t.fontSize,
+        lineHeight:
+          (heading ? t.headingLineHeight! : t.bodyLineHeight!) / t.fontSize,
+      })
+      const roles = [
+        {
+          next: `:where(p, ul, ol, blockquote):not(.rt-Text):not(.MuiTypography-root)`,
+          ...roleOf(body, false),
+        },
+        ...[6, 5, 4, 3, 2, 1].map((index, i) => ({
+          next: `h${i + 1}:not(.rt-Heading):not(.MuiTypography-root)`,
+          ...roleOf(tokens[index], true),
+        })),
+      ]
+      const {
+        display: _d,
+        "flex-direction": _f,
+        ...rootRest
+      } = rules[prose] ?? {}
+      Object.assign(rules, blockFlowRules(scope, roles, o.profile))
+      rules[prose] = { ...rootRest, ...rules[prose] }
+    }
     if (adapter === `radix` || adapter === `base-ui`)
       Object.assign(root, radixSpacing(body.fontSize, density))
     if (adapter === `radix`) {
@@ -1564,6 +1611,17 @@ export class Typography {
     if (adapter === `radix`)
       Object.assign(rules, radixButtonSourceRules(this, scope))
     Object.assign(rules, paragraphStyles(this, scope))
+    if (blockFlowEnabled())
+      // PROTOTYPE (flow-flex): a paragraph's end also carries the next block's before-offset.
+      for (const key of Object.keys(rules))
+        if (/\.type-prose > p[^ ]*:has\(\+ p\)$/.test(key)) {
+          const end = rules[key][`margin-block-end`]
+          if (end?.startsWith(`calc(`))
+            rules[key] = {
+              ...rules[key],
+              "margin-block-end": `${end.slice(0, -1)} + var(--type-next-before, 0px))`,
+            }
+        }
     return rules
   }
 
