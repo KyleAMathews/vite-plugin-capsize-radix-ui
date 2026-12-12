@@ -46,8 +46,11 @@ ligature and tabular-number properties replace legacy prefixed feature flags.
 
 The current scale steps, explicit line-height rules and Inter normalization
 remain the new engine's contract. This does not add global normalize.css,
-forced page scrollbars, legacy plugins/override callbacks, old rhythm snapping
-or the old integer font-size parsing. Demo-specific quote colors, inline-code
+forced page scrollbars, old rhythm snapping or the old integer font-size
+parsing. typography.js's `plugins`, `overrideStyles` and
+`overrideThemeStyles` are supported (decision by Kyle Mathews, 2026-12-12;
+see `src/typography/theme-overrides.ts` and docs/gatsby-migration.md), with
+the theme's own `rhythm` and `scale`. Demo-specific quote colors, inline-code
 backgrounds and article metadata spacing stay in the demo stylesheet.
 
 ## Oracle design and verification

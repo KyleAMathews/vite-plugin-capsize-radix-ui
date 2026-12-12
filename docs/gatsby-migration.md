@@ -15,15 +15,23 @@ one that blog needed.
    (`baseFontSize`, `baseLineHeight`, `headerFontFamily`, `bodyFontFamily`,
    `headerWeight`, `bodyWeight`, `boldWeight`, `bodyColor`, `headerColor`,
    `blockMarginBottom`). Differences:
-   - typography.js's default body color was `hsla(0,0%,0%,0.8)` (headings
-     inherited it); the engine's default is `inherit`. Set `bodyColor` to keep
-     it.
-   - `typography-plugin-code` is built in: set `codeFontFamily` (its stack
-     was `SFMono-Regular, Consolas, Roboto Mono, Droid Sans Mono, Liberation
-Mono, Menlo, Courier, monospace`). The engine sizes inline code to 92% of
-     the surrounding lowercase, so `code { font-size: 85% }` rules no longer
-     apply. Its inline chip (a 4% gray background, `0.2em` vertical padding) is not
-     part of the engine: add it in site CSS.
+   - With no `bodyColor`, the plain-CSS stylesheet uses typography.js's
+     default, `hsla(0,0%,0%,0.8)` (headings inherit it). Component-library
+     adapters (Radix, MUI, Mantine, shadcn, Base UI) keep their host's text
+     color. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12.
+   - `plugins`, `overrideStyles` and `overrideThemeStyles` work as in
+     typography.js: each is called with `({ rhythm, scale }, options, styles)`
+     in typography.js's order, and its rules come after the theme's, inside
+     its scope, outranking the theme's own rules. `plugins: [new CodePlugin()]`
+     from `typography-plugin-code` works unchanged: its chip, `pre` box and
+     no-break spaces apply. A plugin's `font-size`, `line-height`, margins and
+     `font-family` on text elements the engine sizes are left out, with one
+     console warning naming them; for the code plugin that is its font stack,
+     so set `codeFontFamily` to it (`SFMono-Regular, Consolas, Roboto Mono,
+Droid Sans Mono, Liberation Mono, Menlo, Courier, monospace`). Your own
+     `overrideThemeStyles` rules are kept as written, including such
+     properties: `pre { lineHeight: 1.22 }` applies, but the engine still
+     sizes inline code to 92% of the surrounding lowercase.
    - Measure the site's font files once (`typography-next-measure-fonts`) and
      pass them as `{ fonts }`. Without them the faces are not sized and the
      page gets no local fallback faces or font-loading snippet.
@@ -38,11 +46,13 @@ Mono, Menlo, Courier, monospace`). The engine sizes inline code to 92% of
    works as before. `scale(step)` returns `fontSize` and `lineHeight` plus the
    engine's custom properties for inline code; spreading it into a style
    object carries those along, which is harmless.
-4. **`overrideThemeStyles` has no equivalent.** Move those rules into site
-   CSS, for example emotion's `<Global styles={…}>` in the layout, using
-   `rhythm` as before. The engine's own rules are scoped (`@scope`) and win
-   over a plain element or single-class selector where both set the same
-   property.
+4. **`rhythm` inside the hooks is the engine's.** The `rhythm` and `scale`
+   handed to `overrideThemeStyles` and plugins are the theme's own:
+   `rhythm(1)` is one body size there too, not typography.js's one line.
+   Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: callbacks get
+   the library's rhythm(). A rule such as `paddingLeft: rhythm(5 / 8)` keeps
+   its typography.js width only when multiplied by the old leading, as in
+   step 3.
 5. **Mark the prose.** typography.js styled every element globally; the
    engine styles headings, paragraphs and lists inside an element with the
    `type-prose` class (inside the `.typography` root the plugin puts on
