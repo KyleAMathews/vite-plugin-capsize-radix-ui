@@ -72,7 +72,8 @@ import type { UtilityArea } from "./utility-integration-fixture"
 /**
  * A raw CSS override's input line: the library writes no line box, so each
  * engine's native rule applies. Firefox never lets an input's line box go
- * below the face's normal and reports that (ReflowInput::CalcLineHeight; the
+ * below the face's normal and reports that (ReflowInput::CalcLineHeight, mozilla-firefox/firefox@9a2dc53c369c
+ * layout/generic/ReflowInput.cpp#L2707-L2731; the
  * input-line-height premise); Chromium and WebKit report the authored value.
  */
 function rawInputLine(

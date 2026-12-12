@@ -30,7 +30,8 @@
  *   (typo) or ceiled (hhea, GRID_FIT_METRICS), in FreeType's fixed point; the
  *   em and line height rounded.
  * - Firefox everywhere: normal is 1.2em when internal and external leading
- *   are both zero (ReflowInput's GetNormalLineHeight), and the baseline
+ *   are both zero (ReflowInput's GetNormalLineHeight, mozilla-firefox/firefox@9a2dc53c369c
+ *   layout/generic/ReflowInput.cpp#L2616-L2626), and the baseline
  *   centers the whole A and D, on its 1/60px layout unit.
  * The engines can disagree by up to about 0.9px on where the same text sits
  * in the same box, and Firefox's normal can differ from Chromium's by 1-2px.

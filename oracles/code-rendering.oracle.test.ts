@@ -352,7 +352,9 @@ function phases(h: H) {
   ]
 }
 // Firefox 157's Q10 font-size rounding is independent browser behavior:
-// mozilla-firefox/firefox@46118787421a, specified/font.rs#L1031-L1044.
+// mozilla-firefox/firefox@46118787421a, specified/font.rs#L1031-L1044. Firefox
+// 159 snaps sizes below 1024px to app units instead (mozilla-firefox/firefox@
+// 9a2dc53c369c, servo/components/style/values/specified/font.rs#L1002-L1005).
 // Propagate its half-ULP, half-appUnit and f32 error at each actual semantic
 // assignment, rather than allowing a blanket percentage of the final size.
 const fontRoundError = (maximum: number) =>

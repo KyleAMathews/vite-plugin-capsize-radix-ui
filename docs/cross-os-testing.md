@@ -133,7 +133,10 @@ Firefox glyph advances (macOS, measured 2026-12-12 with Firefox 159): with
 the stored size, rounded to the nearest app unit, exactly (36 of 36 runs: 9
 fonts, 4 sizes, `docs/evidence/firefox-glyph-advances-20261212/`). HarfBuzz
 shapes on every platform; `gfxMacFont` does not provide its own glyph widths,
-and `gfxHarfBuzzShaper` rounds each advance to the nearest app unit. An earlier
+and `gfxHarfBuzzShaper` rounds each advance to the nearest app unit unless the
+font asks for device-pixel rounding, which `gfxMacFont::ShouldRoundXOffset` does
+only off Quartz surfaces (mozilla-firefox/firefox@9a2dc53c369c, Firefox 159.0:
+`gfx/thebes/gfxHarfBuzzShaper.cpp#L1693-L1702`, `gfx/thebes/gfxMacFont.cpp#L604-L607`). An earlier
 1–5 app-unit gap on proportional fonts was kerning left on: the 7 fonts with
 kern pairs differ with kerning on, monospace and kern-free fonts don't. Oracles
 that judge Firefox advances turn kerning off and allow half an app unit per

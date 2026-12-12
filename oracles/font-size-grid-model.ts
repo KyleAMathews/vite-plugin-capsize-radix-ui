@@ -62,7 +62,8 @@ export const computedSize = (px: number, engine: string) =>
  * and then stores the product with Au::from_f32_px, also float32. At an exact
  * app-unit midpoint the float32 product can land on either side:
  * 1466/60 × 0.75 is 1099.5 app units exactly, and Firefox stores 1099
- * (servo values/specified/font.rs quantize_font_size, measured 2026-12-07).
+ * (servo values/specified/font.rs quantize_font_size, measured 2026-12-07;
+ * mozilla-firefox/firefox@9a2dc53c369c servo/components/style/values/specified/font.rs#L1002-L1005).
  * Chrome and WebKit keep the exact product.
  */
 export const computedProduct = (

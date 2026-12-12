@@ -154,8 +154,9 @@ export const models: Record<string, Model> = {
   "linux/firefox": (f, size, line) => geckoFreeType(f, size, line),
 }
 /**
- * Gecko on Windows, gfxDWriteFont::ComputeMetrics (read 2026-12-07,
- * gecko-dev master) over DirectWrite's font metrics: the typo metrics when
+ * Gecko on Windows, gfxDWriteFont::ComputeMetrics (mozilla-firefox/firefox@9a2dc53c369c, Firefox 159.0, Playwright 1.65.2's base:
+ * gfx/thebes/gfxDWriteFonts.cpp#L319-L424; later main renames it
+ * InitMetricsFromPlatform and adds a Skrifa path) over DirectWrite's font metrics: the typo metrics when
  * USE_TYPO_METRICS is set, else usWinAscent/usWinDescent with a line gap of
  * whatever the hhea line spacing exceeds them by. Ascent and descent are
  * rounded, emHeight is the exact size, internal leading is
@@ -184,8 +185,9 @@ function geckoDirectWrite(f: Face, size: number, line: number | null) {
   return { height, baseline: a + (height - a - d) / 2 }
 }
 /**
- * Gecko on Linux, from gfxFT2FontBase::InitMetrics and FreeType (read
- * 2026-12-07, gecko-dev master). The size reaches FreeType as 26.6 fixed point,
+ * Gecko on Linux, from gfxFT2FontBase::InitMetrics and InitExtraMetrics and
+ * FreeType (mozilla-firefox/firefox@9a2dc53c369c, Firefox 159.0, Playwright 1.65.2's base: gfx/thebes/gfxFT2FontBase.cpp#L58-L61, #L415-L433,
+ * #L572-L584). The size reaches FreeType as 26.6 fixed point,
  * round(size x 64); FreeType's y_scale is FT_DivFix(that, unitsPerEm), 16.16
  * fixed point, so the em is not exactly the CSS size.
  * - With OS/2 USE_TYPO_METRICS set, ascent and descent are the typo metrics
@@ -194,7 +196,8 @@ function geckoDirectWrite(f: Face, size: number, line: number | null) {
  * - The line height is the typo ascent + descent + gap (whenever typo metrics
  *   exist), at least ascent + descent, rounded; emHeight is rounded.
  * - internal = round(ascent + descent - emHeight); external = line height -
- *   internal - emHeight. ReflowInput's GetNormalLineHeight gives normal as
+ *   internal - emHeight. ReflowInput's GetNormalLineHeight
+ *   (layout/generic/ReflowInput.cpp#L2616-L2626) gives normal as
  *   their sum, or 1.2 x emHeight when both are zero.
  */
 function geckoFreeType(f: Face, size: number, line: number | null) {
@@ -224,6 +227,9 @@ function geckoFreeType(f: Face, size: number, line: number | null) {
 }
 /**
  * Gecko: ascent and descent are made whole (ceil on macOS, round on Windows);
+ * on macOS gfxFont::InitMetricsFromSfntTables takes HarfBuzz's ascender,
+ * descender and line gap and CalculateDerivedMetrics ceils them
+ * (mozilla-firefox/firefox@9a2dc53c369c, Firefox 159.0, Playwright 1.65.2's base: gfx/thebes/gfxFont.cpp#L4284-L4295, #L4409-L4413);
  * a font whose ascent, descent and line gap leave no leading (sum at most the
  * font size) gets 1.2em for normal; the baseline centers the whole metrics.
  */

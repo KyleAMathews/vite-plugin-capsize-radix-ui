@@ -19,7 +19,7 @@ export interface SourceTextAnchor {
  * The source-shaping table a run's width follows. Under nonzero tracking Blink
  * suppresses liga, clig and calt (trackedAdvances). Gecko suppresses only the
  * optional ligatures and keeps calt (gfxFont.cpp disableOptionalLigatures,
- * mozilla-firefox/firefox main 98c13f22). WebKit 26.5 keeps calt as well:
+ * mozilla-firefox/firefox@9a2dc53c369c gfx/thebes/gfxFont.cpp#L672-L677, Firefox 159.0). WebKit 26.5 keeps calt as well:
  * Work Sans "Ågypqj" at 11.5px with .02875em tracking is 39.106px wide, its
  * untracked width plus six spacings, and only font-variant-ligatures: none
  * widens it (measured 2026-12-11). Kerning follows font-kerning in each.
