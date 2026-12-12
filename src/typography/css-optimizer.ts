@@ -751,6 +751,22 @@ function dedupe(items: Item[]): Item[] {
 const pxValue = /^-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?px$/i
 const roundsEqual = (a: number, b: number) =>
   Math.round(a * 1000) === Math.round(b * 1000)
+/**
+ * Gecko stores a computed length in app units of 1/60px from a float32
+ * (Au::from_f32_px: `(px * 60).round()`, half away from zero), and evaluates
+ * `calc(<number> * <length>)` as a float32 product. A factored value then
+ * lands in a different app unit from its literal when the exact value sits on
+ * a half unit: `calc(1.6666667 * 20.925px)` is 34.874996px in float32, 2092
+ * app units, while `34.875px` is 2092.5, so 2093. One app unit per line adds
+ * up over a block's lines (css-lowering split equivalence, Firefox 159).
+ */
+const geckoAppUnits = (px: number) => {
+  const units = Math.fround(Math.fround(px) * 60)
+  return Math.sign(units) * Math.round(Math.abs(units))
+}
+const geckoProductMatches = (base: number, factor: number, literal: number) =>
+  geckoAppUnits(Math.fround(Math.fround(base) * Math.fround(factor))) ===
+  geckoAppUnits(literal)
 
 /**
  * Responsive snapshots re-declare most values at each breakpoint, many of
@@ -846,6 +862,10 @@ function relativeLowering(items: Item[], lengths: Set<string>): Item[] {
         else if (roundsEqual(x, y)) factor = 1
         else factor = x / y
         if (factor !== undefined && !roundsEqual(y * factor, x))
+          factor = undefined
+        // The factored form must also resolve to the literal's app unit in
+        // Gecko, which computes the product in float32 (geckoAppUnits).
+        if (factor !== undefined && !geckoProductMatches(y, factor, x))
           factor = undefined
       }
       if (factor === undefined) {
