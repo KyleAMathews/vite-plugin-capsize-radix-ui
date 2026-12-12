@@ -105,7 +105,26 @@ interface FaceRule {
   style: string
   url: string
   format?: string
+  /** The rule's unicode-range as [start, end] code points; absent covers everything. */
+  ranges?: [number, number][]
 }
+
+/** `U+0000-00FF, U+0131, U+04??` as code point ranges. */
+const unicodeRanges = (value: string): [number, number][] =>
+  value
+    .split(`,`)
+    .map((part) => /u\+([0-9a-f?]+)(?:-([0-9a-f]+))?/i.exec(part.trim()))
+    .filter((m): m is RegExpExecArray => !!m)
+    .map((m) => {
+      const start = m[1].replace(/\?/g, `0`),
+        end = m[2] ?? m[1].replace(/\?/g, `f`)
+      return [parseInt(start, 16), parseInt(end, 16)]
+    })
+
+/** Whether a rule's file has the Basic Latin letters A and a, which most first screens set. */
+const coversBasicLatin = (rule: FaceRule) =>
+  !rule.ranges ||
+  [0x41, 0x61].every((c) => rule.ranges!.some(([a, b]) => a <= c && c <= b))
 
 const unquote = (s: string) => s.trim().replace(/^["']|["']$/g, ``)
 
@@ -127,12 +146,14 @@ function faceRules(css: string): FaceRule[] {
     const w = (get(`font-weight`) ?? `400`)
       .split(/\s+/)
       .map((x) => weightOf(x, 400))
+    const range = get(`unicode-range`)
     rules.push({
       family: unquote(family),
       weights: [w[0], w[1] ?? w[0]],
       style: (get(`font-style`) ?? `normal`).split(/\s+/)[0],
       url: source[2],
       format: source[3],
+      ...(range ? { ranges: unicodeRanges(range) } : {}),
     })
   }
   return rules
@@ -180,13 +201,16 @@ export function fontPreloadLinks(
       continue
     }
     const names = new Set(face.names.map((n) => n.toLowerCase()))
-    const rule = rules.find(
+    const matching = rules.filter(
       (r) =>
         names.has(r.family.toLowerCase()) &&
         r.style === face.style &&
         r.weights[0] <= face.weight &&
         face.weight <= r.weights[1]
     )
+    // Font services publish one file per script (unicode-range subsets), in
+    // any order: the first screen needs the one with the Basic Latin letters.
+    const rule = matching.find(coversBasicLatin) ?? matching[0]
     if (!rule) continue
     const url = options.resolveUrl ? options.resolveUrl(rule.url) : rule.url
     if (!links.has(url)) links.set(url, fontType(rule.url, rule.format))

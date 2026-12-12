@@ -250,6 +250,7 @@ interface PreloadHistory {
     | `weights`
     | `href`
     | `variable`
+    | `subsets`
     | `no source`
     | `build`
     | `opt out`
@@ -269,7 +270,7 @@ oracleProperty({
     `src/typography/vite.ts#typographyHead`,
   ],
   law: {
-    statement: `fontPreloadLinks(theme) preloads, once per file, the body family at the body weight and the heading family at the heading weight, upright, from the @font-face rules of its css (any name the family renders under, weight ranges included) or its href resolver, or the weights given; nothing without a source. A Vite build with typographyHead preloads the built files first in <head>, after <meta charset>, once; preload: false leaves them out and keeps the snippet.`,
+    statement: `fontPreloadLinks(theme) preloads, once per file, the body family at the body weight and the heading family at the heading weight, upright, from the @font-face rules of its css (any name the family renders under, weight ranges included; among unicode-range subsets, the one covering Basic Latin letters, else the first) or its href resolver, or the weights given; nothing without a source. A Vite build with typographyHead preloads the built files first in <head>, after <meta charset>, once; preload: false leaves them out and keeps the snippet.`,
     authority,
     limits: `font/woff2 files; the stub theme (Inter 400 body, 700 headings); a Vite build with one stylesheet.`,
   },
@@ -279,6 +280,7 @@ oracleProperty({
       { name: `chosen weights`, kind: `weights` },
       { name: `an href resolver`, kind: `href` },
       { name: `a variable weight range`, kind: `variable` },
+      { name: `unicode-range subsets, Cyrillic first`, kind: `subsets` },
       { name: `no URL source`, kind: `no source` },
       { name: `a Vite build`, kind: `build` },
       { name: `a Vite build with preload: false`, kind: `opt out` },
@@ -300,16 +302,23 @@ oracleProperty({
             ? { hrefs: [`/cdn/Inter-400.woff2`, `/cdn/Inter-700.woff2`] }
             : h.kind === `variable`
               ? { hrefs: [`/f/inter-var.woff2`] }
-              : h.kind === `no source`
-                ? { links: `` }
-                : h.kind === `build`
-                  ? {
-                      links: 2,
-                      builtFiles: true,
-                      beforeStylesheet: true,
-                      afterCharset: true,
-                    }
-                  : { links: 0, snippets: 1 },
+              : h.kind === `subsets`
+                ? {
+                    hrefs: [
+                      `/f/inter-latin-400.woff2`,
+                      `/f/inter-latin-700.woff2`,
+                    ],
+                  }
+                : h.kind === `no source`
+                  ? { links: `` }
+                  : h.kind === `build`
+                    ? {
+                        links: 2,
+                        builtFiles: true,
+                        beforeStylesheet: true,
+                        afterCharset: true,
+                      }
+                    : { links: 0, snippets: 1 },
   }),
   driver: async (h, observe) => {
     if (h.kind === `default`) {
@@ -339,7 +348,27 @@ oracleProperty({
           })
         ),
       })
-    else if (h.kind === `no source`)
+    else if (h.kind === `subsets`) {
+      // As font services publish them: one file per script, each with its
+      // unicode-range, the Cyrillic subset before the Latin one.
+      const face = (subset: string, range: string, w: number) =>
+        `@font-face{font-family:Inter;font-style:normal;font-weight:${w};src:url(/f/inter-${subset}-${w}.woff2) format("woff2");unicode-range:${range}}`
+      const subsets = [400, 700]
+        .map(
+          (w) =>
+            face(
+              `cyrillic`,
+              `U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116`,
+              w
+            ) +
+            face(`latin-ext`, `U+0100-02BA,U+02BD-02C5,U+1E00-1E9F`, w) +
+            face(`latin`, `U+0000-00FF,U+0131,U+0152-0153,U+2000-206F`, w)
+        )
+        .join(``)
+      observe(`observed`, {
+        hrefs: hrefsOf(fontPreloadLinks(theme, { css: subsets })),
+      })
+    } else if (h.kind === `no source`)
       observe(`observed`, { links: fontPreloadLinks(theme) })
     else if (h.kind === `build`) {
       const html = await builtPage()
@@ -367,6 +396,15 @@ oracleProperty({
   check: relations(`preload the first paint's faces`),
   calibrations: [
     {
+      name: `the Cyrillic subset preloaded`,
+      law: `preload the first paint's faces`,
+      history: { enumerated: 4 },
+      corrupt: corrupted(`hrefs`, [
+        `/f/inter-cyrillic-400.woff2`,
+        `/f/inter-cyrillic-700.woff2`,
+      ]),
+    },
+    {
       name: `an italic face preloaded too`,
       law: `preload the first paint's faces`,
       history: { enumerated: 0 },
@@ -379,7 +417,7 @@ oracleProperty({
     {
       name: `the build's links after the stylesheet`,
       law: `preload the first paint's faces`,
-      history: { enumerated: 5 },
+      history: { enumerated: 6 },
       corrupt: corrupted(`beforeStylesheet`, false),
     },
   ],
