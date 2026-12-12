@@ -173,7 +173,7 @@ export function themeStyleRules(
  * The class-level specificity (the middle number) of a selector, counting
  * classes, attributes and pseudo-classes; `:where()` counts nothing and other
  * functional pseudo-classes count their whole argument (an over-count, which
- * only raises the boost). Used to rank hook rules above the theme's rules.
+ * only raises a boost).
  */
 export function classSpecificity(selector: string) {
   let text = selector,
@@ -185,25 +185,126 @@ export function classSpecificity(selector: string) {
   return (text.match(/\.[\w-]|\[|:(?!:)(?!where\b)[\w-]+/g) ?? []).length
 }
 
-/**
- * Each comma part inside the scope, its scope repeated `boost` extra times so
- * that it outranks the theme's rules: html, body and :root are the root.
- */
-export function scopedSelector(selector: string, scope = `:scope`, boost = 0) {
-  const root =
-    scope +
-    (scope === `:scope` ? `:scope` : `:is(${scope})`).repeat(Math.max(0, boost))
-  return selector
-    .split(`,`)
-    .map((part) => part.trim())
-    .filter(Boolean)
-    .map((part) =>
-      /^(html|body|:root)$/i.test(part)
-        ? root
-        : /^(html|body|:root)(?=[\s>+~:.[#])/i.test(part)
-          ? part.replace(/^(html|body|:root)/i, root)
-          : `${root} ${part}`
+/** Top-level splits, ignoring separators inside parentheses and brackets. */
+function splitTop(text: string, separator: RegExp) {
+  const parts: string[] = []
+  let depth = 0,
+    start = 0
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]!
+    if (c === `(` || c === `[`) depth++
+    else if (c === `)` || c === `]`) depth--
+    else if (depth === 0 && separator.test(c)) {
+      parts.push(text.slice(start, i))
+      start = i + 1
+    }
+  }
+  parts.push(text.slice(start))
+  return parts.map((p) => p.trim()).filter(Boolean)
+}
+
+/** What the last compound of one selector can match. */
+interface Subject {
+  /** `root` for html/body/:root/:scope alone; element names; or neither. */
+  root: boolean
+  elements: Set<string>
+  classes: Set<string>
+}
+function subject(part: string): Subject {
+  const compounds = splitTop(part, /[\s>+~]/),
+    last = compounds[compounds.length - 1] ?? ``
+  if (/^(html|body|:root|:scope)$/i.test(last))
+    return { root: true, elements: new Set(), classes: new Set() }
+  const elements = new Set(
+    [...last.matchAll(/(?:^|[(,\s])([a-z][a-z0-9]*)/gi)].map((m) =>
+      m[1]!.toLowerCase()
     )
+  )
+  const classes = new Set(
+    [...last.matchAll(/\.([\w-]+)|\[([\w-]+)/g)].map((m) => m[1] ?? m[2]!)
+  )
+  return { root: false, elements, classes }
+}
+/** A property's cascade family: margins, paddings, borders, fonts, … */
+const family = (property: string) =>
+  property.match(/^(margin|padding|border|inset|background|font|text)/)?.[1] ??
+  property
+
+/** One theme selector part: its specificity, subject and property families. */
+export interface RankedRule {
+  specificity: number
+  subject: Subject
+  families: Set<string>
+}
+/** The theme's rules, for ranking hook rules above the ones they compete with. */
+export function themeRank(
+  rules: Record<string, unknown>
+): readonly RankedRule[] {
+  const ranked: RankedRule[] = []
+  for (const [selector, body] of Object.entries(rules)) {
+    if (selector.startsWith(`@`) || !isObject(body)) continue
+    const families = new Set(Object.keys(body).map(family))
+    for (const part of splitTop(selector, /,/))
+      ranked.push({
+        specificity: classSpecificity(part),
+        subject: subject(part),
+        families,
+      })
+  }
+  return ranked
+}
+/** Whether a theme rule's subject can be a hook rule's subject. */
+function competes(theme: Subject, hook: Subject) {
+  if (theme.root || hook.root) return theme.root && hook.root
+  const hookAny = hook.elements.size === 0
+  if (theme.elements.size)
+    return hookAny || [...theme.elements].some((e) => hook.elements.has(e))
+  // A theme compound with no element: a class (or attribute) one competes only
+  // with hook rules naming that class; a pseudo-class-only one with every rule.
+  if (theme.classes.size)
+    return [...theme.classes].some((c) => hook.classes.has(c))
+  return true
+}
+
+/**
+ * Each comma part inside the scope (html, body and :root are the root). Inside
+ * `@scope` a part stays bare, so it ranks like typography.js's global rules
+ * against a site's own CSS; where a theme rule competes for the same element
+ * and property family, `:scope` is repeated until the part outranks it, as
+ * typography.js's overrides, merged into the theme's own selectors, did. For
+ * toJSON() (any other `scope`) the scope prefixes every part.
+ */
+export function scopedSelector(
+  selector: string,
+  scope = `:scope`,
+  rank: readonly RankedRule[] = [],
+  properties: readonly string[] = []
+) {
+  const families = new Set(properties.map((p) => family(kebab(p))))
+  return splitTop(selector, /,/)
+    .map((part) => {
+      const own = subject(part)
+      let need = 0
+      for (const rule of rank)
+        if (
+          competes(rule.subject, own) &&
+          [...rule.families].some((f) => families.has(f))
+        )
+          need = Math.max(need, rule.specificity)
+      const repeats = need ? Math.max(0, need + 1 - classSpecificity(part)) : 0
+      if (scope === `:scope`) {
+        const root = repeats ? `:scope`.repeat(repeats) : `:scope`
+        if (/^(html|body|:root)$/i.test(part)) return root
+        if (/^(html|body|:root)(?=[\s>+~:.[#])/i.test(part))
+          return part.replace(/^(html|body|:root)/i, root)
+        return repeats ? `${root} ${part}` : part
+      }
+      const root = scope + `:is(${scope})`.repeat(Math.max(0, repeats - 1))
+      if (/^(html|body|:root)$/i.test(part)) return root
+      if (/^(html|body|:root)(?=[\s>+~:.[#])/i.test(part))
+        return part.replace(/^(html|body|:root)/i, root)
+      return `${root} ${part}`
+    })
     .join(`, `)
 }
 
@@ -217,7 +318,7 @@ const declarations = (body: Record<string, unknown>) =>
 export function themeStyleEntries(
   rules: ThemeStyleObject,
   scope = `:scope`,
-  boost = 0
+  rank: readonly RankedRule[] = []
 ): Record<
   string,
   Record<string, string> | Record<string, Record<string, string>>
@@ -237,11 +338,12 @@ export function themeStyleEntries(
     if (selector.startsWith(`@`)) {
       const inner: Record<string, Record<string, string>> = {}
       for (const [s, b] of Object.entries(body))
-        if (isObject(b)) inner[scopedSelector(s, scope, boost)] = flat(b)
+        if (isObject(b))
+          inner[scopedSelector(s, scope, rank, Object.keys(b))] = flat(b)
       out[selector] = inner
       continue
     }
-    const key = scopedSelector(selector, scope, boost)
+    const key = scopedSelector(selector, scope, rank, Object.keys(body))
     out[key] = { ...(out[key] as Record<string, string>), ...flat(body) }
     for (const [nested, value] of Object.entries(body))
       if (isObject(value) && nested.startsWith(`@`))
@@ -257,17 +359,17 @@ export function themeStyleEntries(
 export function themeStyleCSS(
   rules: ThemeStyleObject,
   scope = `:scope`,
-  boost = 0
+  rank: readonly RankedRule[] = []
 ) {
   const blocks: string[] = []
   for (const [selector, body] of Object.entries(rules)) {
     if (!isObject(body)) continue
     if (selector.startsWith(`@`)) {
-      const inner = themeStyleCSS(body as ThemeStyleObject, scope, boost)
+      const inner = themeStyleCSS(body as ThemeStyleObject, scope, rank)
       if (inner) blocks.push(`${selector} {\n${inner}\n}`)
       continue
     }
-    const scoped = scopedSelector(selector, scope, boost),
+    const scoped = scopedSelector(selector, scope, rank, Object.keys(body)),
       own = declarations(body)
     if (own) blocks.push(`${scoped} {\n${own}\n}`)
     for (const [nested, value] of Object.entries(body))

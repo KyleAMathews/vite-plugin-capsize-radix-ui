@@ -25,10 +25,11 @@ import {
   themeStyleHooks,
 } from "./internal-symbols"
 import {
-  classSpecificity,
+  themeRank,
   themeStyleCSS,
   themeStyleEntries,
   themeStyleRules,
+  type RankedRule,
   type ThemeStyleHooks,
   type ThemeStyleObject,
 } from "./theme-overrides"
@@ -1197,8 +1198,8 @@ export class Typography {
 
   /** The typography.js hooks' merged rules, computed once per theme. */
   private hookRules?: ThemeStyleObject
-  /** Extra scope repeats that rank hook rules above the theme's (toJSON sets it). */
-  private hookBoost = 0;
+  /** The theme rules hook rules are ranked against (toJSON sets it). */
+  private hookRank: readonly RankedRule[] = [];
   /**
    * Package-private: the hooks' rules for `scope`, as toJSON() entries (keys
    * that would repeat a theme selector gain `:where(*)`, which matches the
@@ -1211,12 +1212,10 @@ export class Typography {
     const o = this.options
     if (!o.plugins?.length && !o.overrideStyles && !o.overrideThemeStyles)
       return { entries: {}, keys: new Set(), css: `` }
-    // Hook rules outrank every theme rule: their scope repeats once more than
-    // the most specific theme selector's class count (typography.js merged
-    // overrides into the theme's own selectors, so they always won).
-    for (const key of Object.keys(theme))
-      if (!key.startsWith(`@`))
-        this.hookBoost = Math.max(this.hookBoost, classSpecificity(key))
+    // Hook rules outrank the theme rules they compete with, as typography.js's
+    // overrides, merged into the theme's own selectors, always won; the
+    // ranking comes from toJSON()'s theme rules (toString() reads it there).
+    if (Object.keys(theme).length) this.hookRank = themeRank(theme)
     this.hookRules ??= themeStyleRules(
       o,
       { rhythm: this.rhythm, scale: this.scale },
@@ -1229,7 +1228,7 @@ export class Typography {
         console.warn(message)
       }
     )
-    const raw = themeStyleEntries(this.hookRules, scope, this.hookBoost),
+    const raw = themeStyleEntries(this.hookRules, scope, this.hookRank),
       entries: Record<string, unknown> = {}
     for (const [key, value] of Object.entries(raw)) {
       const unique =
@@ -1246,7 +1245,7 @@ export class Typography {
       keys: new Set(Object.keys(entries)),
       css: scopeStyles(
         scope,
-        themeStyleCSS(this.hookRules, `:scope`, this.hookBoost)
+        themeStyleCSS(this.hookRules, `:scope`, this.hookRank)
       ),
     }
   }

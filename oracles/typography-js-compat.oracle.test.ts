@@ -50,6 +50,7 @@ const states = [
 
 const linkColor = `rgb(58, 105, 168)` // #3A69A8, the blog's link color
 const authoredColor = `rgb(20, 30, 40)`
+const siteColor = `rgb(1, 2, 3)`
 
 /** The blog's own overrideThemeStyles, in miniature. */
 const overrideThemeStyles: ThemeStyleFunction = ({ rhythm }) => ({
@@ -79,7 +80,7 @@ function theme(h: History, warnings: string[] = []) {
 }
 
 const markup = `<div class="typography" id="root"><div class="type-prose">
-<p id="p">Body text with <a id="a" href="#">a link</a> and <code id="code">inline code</code>.</p>
+<p id="p">Body text with <a id="a" href="#">a link</a>, <a id="site" class="site-link" href="#">a site-styled link</a> and <code id="code">inline code</code>.</p>
 <h3 id="h3">A third-level heading</h3>
 <blockquote id="bq"><p>A quoted paragraph.</p></blockquote>
 <pre id="pre"><code id="precode">const x = 1</code></pre>
@@ -93,7 +94,13 @@ async function render(css: string) {
   browser ??= await launchReceivingBrowser()
   const page: Page = await browser.newPage()
   try {
-    await page.setContent(standardsDocument(`<style>${css}</style>${markup}`))
+    // The site's own class rule comes first: it still outranks a hook's
+    // element rule, as it outranked typography.js's global rules.
+    await page.setContent(
+      standardsDocument(
+        `<style>.site-link { color: ${siteColor} }</style><style>${css}</style>${markup}`
+      )
+    )
     return await page.evaluate(() => {
       const cs = (id: string, pseudo?: string) =>
         getComputedStyle(document.getElementById(id)!, pseudo)
@@ -101,6 +108,7 @@ async function render(css: string) {
         rootColor: cs(`root`).color,
         pColor: cs(`p`).color,
         aColor: cs(`a`).color,
+        siteColor: cs(`site`).color,
         bqPaddingLeft: cs(`bq`).paddingLeft,
         bqMarginLeft: cs(`bq`).marginLeft,
         h3Weight: cs(`h3`).fontWeight,
@@ -145,7 +153,7 @@ oracleProperty({
     `src/typography/typography.ts#Typography`,
   ],
   law: {
-    statement: `For every theme, typography.js's plugins, overrideStyles and overrideThemeStyles are called with the theme's rhythm and scale, and their rules are emitted after the theme's rules inside the theme's scope in toString() and toJSON(), and win on the elements they select (the blog's link color, blockquote padding of rhythm(5/8) and zero margin, normal h3 weight and a 1.22 pre line height); typography-plugin-code's rules apply (3px radius and gray-percentage's gray(96), hsla(0,0%,0%,0.04), as the background of inline code, a scrolling pre padded by rhythm(blockMarginBottom), no-break spaces around inline code but not inside pre) while its font-family and line-heights on code and pre are left out with a warning naming them, so code and pre keep the engine's values; and with no bodyColor the plain-CSS stylesheet's text is hsla(0,0%,0%,0.8), an authored bodyColor winning.`,
+    statement: `For every theme, typography.js's plugins, overrideStyles and overrideThemeStyles are called with the theme's rhythm and scale, and their rules are emitted after the theme's rules inside the theme's scope in toString() and toJSON(), and win over the theme's rules on the elements they select, while a site's own class rules still outrank them as they outranked typography.js's global rules (the blog's link color, blockquote padding of rhythm(5/8) and zero margin, normal h3 weight and a 1.22 pre line height); typography-plugin-code's rules apply (3px radius and gray-percentage's gray(96), hsla(0,0%,0%,0.04), as the background of inline code, a scrolling pre padded by rhythm(blockMarginBottom), no-break spaces around inline code but not inside pre) while its font-family and line-heights on code and pre are left out with a warning naming them, so code and pre keep the engine's values; and with no bodyColor the plain-CSS stylesheet's text is hsla(0,0%,0%,0.8), an authored bodyColor winning.`,
     authority,
     limits: `One theme family (no measured fonts: the deterministic Inter reference), base 14–22px, leading 1.3–1.6, block margin 0.75–1.25 (and 0.85); the blog's override rules and typography-plugin-code 1.0.0-alpha.0; the plain-CSS stylesheet (toString with the default scope); one browser per run. Component-library adapters, other plugins, responsive variants and nested scopes are not covered.`,
   },
@@ -262,6 +270,12 @@ oracleProperty({
           `hook rules after the theme`
         )
     }
+    if (h.override && r.siteColor !== siteColor)
+      return violation(
+        `received`,
+        `a hook's a { color } outranks the site's own .site-link rule (${r.siteColor})`,
+        `site styles keep their rank`
+      )
     if (h.override) {
       const wrong = [
         r.aColor !== linkColor && `link color ${r.aColor}`,
@@ -342,6 +356,19 @@ oracleProperty({
           return {
             ...t,
             value: { ...o, css: o.css.slice(0, o.css.lastIndexOf(`@scope`)) },
+          }
+        }),
+    },
+    {
+      name: `a hook rule over the site's class`,
+      law: `site styles keep their rank`,
+      history: { constructed: `override rules` },
+      corrupt: (trace) =>
+        trace.map((t) => {
+          const o = t.value as Observed
+          return {
+            ...t,
+            value: { ...o, received: { ...o.received, siteColor: linkColor } },
           }
         }),
     },
