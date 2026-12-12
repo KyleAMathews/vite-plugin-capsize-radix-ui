@@ -33,7 +33,15 @@ const { PNG } = require(`pngjs`) as {
     }
   }
 }
-type PaintedInput = InputGeometry & { paint: ReturnType<typeof paint> }
+type PaintedInput = InputGeometry & {
+  paint: ReturnType<typeof paint>
+  /**
+   * A WebKit placeholder compared one device row lower, with no further
+   * shift: WebKit can paint a placeholder one row above the same text as a
+   * value (recorded engine limit, decision by Kyle Mathews, 2026-12-12).
+   */
+  raised?: { engine: `webkit`; paint: ReturnType<typeof paint> }
+}
 type Fixture = Window[`nativeInputFixture`]
 type Editing = {
   key: string | null
@@ -202,7 +210,8 @@ function paint(
   rowTop: number,
   rowHeight: number,
   ink: InputGeometry[`paintRect`],
-  lines: InputGeometry[`metricLines`] = null
+  lines: InputGeometry[`metricLines`] = null,
+  raise = 0
 ) {
   // Rows judged: all, or (unmodified fonts) only those inside the font's
   // ascent and descent lines, where the browser's input editor cannot clip.
@@ -214,9 +223,15 @@ function paint(
     ink,
     lines,
     dpr: Number(process.env.ORACLE_DPR || 1),
+    ...(raise ? { raise, shifts: [{ dx: 0, dy: 0 }] } : {}),
   })
 }
-async function snapshots(p: Page, h: InputPlan, metricBand = false) {
+async function snapshots(
+  p: Page,
+  h: InputPlan,
+  metricBand = false,
+  placeholder = false
+): Promise<PaintedInput[]> {
   await p.evaluate((h) => window.nativeInputFixture.reference(h), h)
   const geometry = await p.evaluate(() => window.nativeInputFixture.geometry())
   const buffer = await p.screenshot({ fullPage: true })
@@ -268,15 +283,25 @@ async function snapshots(p: Page, h: InputPlan, metricBand = false) {
       })
     )
   }
+  const lines = (g: InputGeometry) => (metricBand ? g.metricLines : null)
   return geometry.map((g) => ({
     ...g,
-    paint: paint(
-      buffer,
-      g.rowTop,
-      g.rowHeight,
-      g.paintRect,
-      metricBand ? g.metricLines : null
-    ),
+    paint: paint(buffer, g.rowTop, g.rowHeight, g.paintRect, lines(g)),
+    ...(placeholder && process.env.ORACLE_BROWSER === `webkit`
+      ? {
+          raised: {
+            engine: `webkit` as const,
+            paint: paint(
+              buffer,
+              g.rowTop,
+              g.rowHeight,
+              g.paintRect,
+              lines(g),
+              1
+            ),
+          },
+        }
+      : {}),
   }))
 }
 export function renderNativeInputs(
@@ -527,7 +552,7 @@ export async function renderNativeInputs(
         await p.evaluate(() => window.nativeInputFixture.sample(`H`))
         const caps = await snapshots(p, current, unmodified)
         await p.evaluate(() => window.nativeInputFixture.sample(`Ågypqj`, true))
-        const placeholder = await snapshots(p, current, unmodified)
+        const placeholder = await snapshots(p, current, unmodified, true)
         const editing: Editing[] = []
         for (const key of before.map((g) => g.key)) {
           const input = p.locator(`[data-key="${key}"] input`)

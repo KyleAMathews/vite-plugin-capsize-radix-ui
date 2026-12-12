@@ -66,6 +66,11 @@ export interface PaintBox {
  * that best overlaps the reference's ink points. Counts, mass and the spatial
  * match use that shift; reported tops and bottoms are the unshifted ones, so a
  * position check on them still sees the real offset.
+ *
+ * `raise` reads the actual lane that many device rows higher, as if it were
+ * painted that much lower; `shifts` replaces the searched alignments. The
+ * WebKit placeholder allowance compares a placeholder raised by one row with
+ * no further shift.
  */
 export function compareLanes(
   p: Raster,
@@ -75,12 +80,16 @@ export function compareLanes(
     ink,
     lines = null,
     dpr,
+    raise = 0,
+    shifts = deviceShifts,
   }: {
     rowTop: number
     rowHeight: number
     ink: PaintBox | null
     lines?: { ascent: number; descent: number } | null
     dpr: number
+    raise?: number
+    shifts?: readonly { dx: number; dy: number }[]
   }
 ) {
   const rowPixels = Math.round(rowHeight * dpr),
@@ -92,10 +101,12 @@ export function compareLanes(
   const origin = Math.round(rowTop * dpr)
   // Byte index of lane pixel (x, y), or -1 outside the row's own pixels: a
   // shifted read never borrows ink from a neighbouring sample row.
-  const at = (lane: number, x: number, y: number) =>
+  const read = (lane: number, x: number, y: number) =>
     y < 0 || y >= rowPixels
       ? -1
       : ((origin + y) * p.width + Math.round((12 + lane * 300) * dpr) + x) * 4
+  const at = (lane: number, x: number, y: number) =>
+    read(lane, x, lane === 0 ? y - raise : y)
   const alphaAt = (i: number) =>
     i < 0 ? 0 : 765 - p.data[i] - p.data[i + 1] - p.data[i + 2]
   const dark = (i: number) =>
@@ -130,8 +141,8 @@ export function compareLanes(
   }
   const reference = scan(1),
     unshifted = scan(0)
-  let best = { shift: deviceShifts[0], actual: unshifted, overlap: -1 }
-  for (const shift of deviceShifts) {
+  let best = { shift: shifts[0], actual: unshifted, overlap: -1 }
+  for (const shift of shifts) {
     const actual =
       shift.dx || shift.dy ? scan(0, shift.dx, shift.dy) : unshifted
     let overlap = 0
@@ -209,14 +220,15 @@ export function compareLanes(
 /** The native-input paint law's verdict on one comparison (`compareLanes`). */
 export const paintComplete = (
   k: ReturnType<typeof compareLanes> | null | undefined,
-  dpr: number
+  dpr: number,
+  rows = 1
 ): boolean =>
   !(
     !k ||
     k.referenceCount === 0 ||
     k.actualCount === 0 ||
-    !withinDeviceRows(k.actualTop, k.referenceTop, dpr) ||
-    !withinDeviceRows(k.actualBottom, k.referenceBottom, dpr) ||
+    !withinDeviceRows(k.actualTop, k.referenceTop, dpr, rows) ||
+    !withinDeviceRows(k.actualBottom, k.referenceBottom, dpr, rows) ||
     k.missing > k.referenceCount * 0.02 ||
     k.extra > k.actualCount * 0.02 ||
     k.actualCount < k.referenceCount * 0.97

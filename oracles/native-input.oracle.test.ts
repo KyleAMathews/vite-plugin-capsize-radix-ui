@@ -218,10 +218,10 @@ for (const law of [`placement`, `paint`, `native behavior`] as const)
         law === `placement`
           ? `For every library-sized loaded native input, reference lowercase size and reference baseline placement survive font swaps and repeated synchronization; literal raw CSS stays physical, and automatic lifecycle correction matches fresh synchronization.`
           : law === `paint`
-            ? `For every tested supported text sample and placeholder, the input retains the unclipped reference ink within device-pixel raster rounding; for an unmodified hosted font, ink beyond the font's ascent and descent lines is the browser editor's clip and is not owed (prepared, self-hosted fonts owe all of it).`
+            ? `For every tested supported text sample and placeholder, the input retains the unclipped reference ink within device-pixel raster rounding; for an unmodified hosted font, ink beyond the font's ascent and descent lines is the browser editor's clip and is not owed (prepared, self-hosted fonts owe all of it). A WebKit placeholder may paint one device row above the same text as a value; it then owes the reference exactly at that one-row offset.`
             : `For every native input size and explicit font size, native frame relationships, horizontal insets and text editing survive normalization.`,
-      authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: raw CSS sizes are physical and arbitrary component overrides owe no normalized reference geometry. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-22: consistent visible control geometry across fonts/browsers, protection, native sizes, explicit overrides and editing.`,
-      limits: `Horizontal native text inputs; 39 loaded demo families, three host sizes, 12..22px base (+.5px on update), numeric .8..1.9 leading, three profiles. DPR 1 by default; ORACLE_DPR selects another, and the Windows DPR lane covers 1.25 and 1.5. Paint lanes are aligned by up to one device row before counts and mass are compared (columns by the ink matcher's one-pixel neighbourhood), and ink tops and bottoms must be within one device row unaligned (decision by Kyle Mathews, 2026-12-08). Engine by ORACLE_BROWSER. No all-glyph/fallback, mobile/IME/autofill or caret-paint guarantee. Exact-face lowercase/provenance covers loaded role phases; responsive/late raw-CSS branches compare automatic versus fresh synchronization (responsive also checks physical size/family).`,
+      authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: Chromium's ink cover adds 0.5 CSS px above and below the ink band, because Chromium clips input text at the line-box edge rounded to whole CSS px; WebKit's placeholder painting one device row above the same text as a value is a recorded engine limit, and the paint check allows that one row for WebKit placeholders only. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: raw CSS sizes are physical and arbitrary component overrides owe no normalized reference geometry. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-22: consistent visible control geometry across fonts/browsers, protection, native sizes, explicit overrides and editing.`,
+      limits: `Horizontal native text inputs; 39 loaded demo families, three host sizes, 12..22px base (+.5px on update), numeric .8..1.9 leading, three profiles. DPR 1 by default; ORACLE_DPR selects another, and the Windows DPR lane covers 1.25 and 1.5. Paint lanes are aligned by up to one device row before counts and mass are compared (columns by the ink matcher's one-pixel neighbourhood), and ink tops and bottoms must be within one device row unaligned (decision by Kyle Mathews, 2026-12-08). WebKit placeholders only: a sample also passes when, read one device row lower with no further shift, its tops and bottoms equal the reference's (a recorded engine limit: on a plain page WebKit painted a placeholder one row above the same text as a value at 24 of 64 sub-pixel positions, DPR 1, Raleway 700 18.5px; decision by Kyle Mathews, 2026-12-12); two rows fail. Engine by ORACLE_BROWSER. No all-glyph/fallback, mobile/IME/autofill or caret-paint guarantee. Exact-face lowercase/provenance covers loaded role phases; responsive/late raw-CSS branches compare automatic versus fresh synchronization (responsive also checks physical size/family).`,
     },
     histories,
     model,
@@ -307,7 +307,12 @@ for (const law of [`placement`, `paint`, `native behavior`] as const)
             if (law === `paint`) {
               const k = a.paint,
                 dpr = Number(process.env.ORACLE_DPR || 1)
-              if (!paintComplete(k, dpr))
+              // A WebKit placeholder may sit one device row above the value's
+              // text: compared one row lower, it owes the reference exactly.
+              const raised =
+                a.raised?.engine === `webkit` &&
+                paintComplete(a.raised.paint, dpr, 0)
+              if (!paintComplete(k, dpr) && !raised)
                 return fail(
                   `${m.key} incomplete reference paint ${JSON.stringify(k)}`
                 )
@@ -486,6 +491,32 @@ for (const law of [`placement`, `paint`, `native behavior`] as const)
                 trace.map((item) => {
                   const o = structuredClone(item.value) as InputOutcome
                   for (const p of o.phases) p.editing[0].end = 1
+                  return { ...item, value: o }
+                }),
+            },
+          ]
+        : []),
+      ...(law === `paint`
+        ? [
+            {
+              name: `a WebKit placeholder two device rows above the reference`,
+              law,
+              history: { constructed: `input font inter` },
+              corrupt: (trace: readonly Observation[]) =>
+                trace.map((item) => {
+                  const o = structuredClone(item.value) as InputOutcome
+                  const dpr = Number(process.env.ORACLE_DPR || 1)
+                  for (const p of o.phases)
+                    for (const a of p.placeholder) {
+                      // Two rows up: one row off even after the allowance.
+                      const up = (k: typeof a.paint, rows: number) => ({
+                        ...k,
+                        actualTop: k.referenceTop - rows / dpr,
+                        actualBottom: k.referenceBottom - rows / dpr,
+                      })
+                      a.raised = { engine: `webkit`, paint: up(a.paint, 1) }
+                      a.paint = up(a.paint, 2)
+                    }
                   return { ...item, value: o }
                 }),
             },
