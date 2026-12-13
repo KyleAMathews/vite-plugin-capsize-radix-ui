@@ -93,16 +93,24 @@ export async function renderComposition(
                 ? `<p>${lines}</p><ul><li><p>${lines}</p><p>${lines}</p><ul><li>${lines}</li><li>${lines}</li></ul></li><li>${lines}</li></ul><blockquote><p>${lines}</p><p>${lines}</p></blockquote><p>${lines}</p>`
                 : `<p>${lines}</p><p>${lines}</p>`
         document.querySelector(`#mount`)!.innerHTML =
-          `<style>${css}</style><div id="managed"><article class="${h.shape === `flow` ? `type-flow` : `type-prose`}">${content}</article>${
+          `<style>${css}</style><div id="managed">${
+            // Each managed article is its own .typography scope root (the CSS is
+            // compiled for .managed-root), so its edges are the flow root's;
+            // .type-flow sits inside a root (decision 2026-12-13: flow at any
+            // depth; the scope root is the flow root).
+            h.shape === `flow`
+              ? `<div class="managed-root"><article class="type-flow">${content}</article></div>`
+              : `<article class="managed-root">${content}</article>`
+          }${
             // Layout-agnostic flow (decision 2026-12-13): the same prose in a
             // flex column (no gap) and a grid, inside the same scope, must
             // place text identically.
             h.shape === `flow`
               ? ``
-              : `<div id="managed-flex"><article class="type-prose" style="display:flex;flex-direction:column">${content}</article></div><div id="managed-grid"><article class="type-prose" style="display:grid">${content}</article></div>`
+              : `<div id="managed-flex"><article class="managed-root" style="display:flex;flex-direction:column">${content}</article></div><div id="managed-grid"><article class="managed-root" style="display:grid">${content}</article></div><div id="managed-nested"><article class="managed-root"><main><article>${content}</article></main></article></div>`
           }</div><article id="control">${content}</article>`
         const style = document.createElement(`style`)
-        style.textContent = `:is(#managed,#managed-flex,#managed-grid) article,#control{white-space:nowrap;width:480px;padding:${h.inset}px;margin:0;border:0} #managed .type-flow{gap:${h.size * h.spacing}px} #managed,#managed-flex,#managed-grid{font-family:"${h.font}"} #control{font:400 ${h.size}px/${h.size * h.leading}px Inter;${h.shape === `flow` ? `display:flex;flex-direction:column` : `display:block`}} #control :where(p,h1,ul,ol,blockquote){padding:0;margin:0 0 ${h.size * h.spacing}px} #control :where(ul,ol){margin-left:${1.5 * h.size}px;list-style-position:outside} #control h1{font-size:${h.size * h.ratio}px;line-height:${h.size * h.ratio * 1.1}px;font-weight:400} #control li{margin:0 0 ${(h.size * h.spacing) / 2}px;padding:0} #control li>p{margin-bottom:${(h.size * h.spacing) / 2}px} #control li>:is(ul,ol){margin-block:${(h.size * h.spacing) / 2}px} #control :where(blockquote,li)>:last-child,#control li:last-child${h.shape === `flow` ? `,#control>:last-child` : ``}{margin-bottom:0} #control blockquote{margin-inline:${1.5 * h.size}px} #control li::marker{line-height:0}`
+        style.textContent = `:is(#managed,#managed-flex,#managed-grid,#managed-nested) > article,#managed .type-flow,#control{white-space:nowrap;width:480px;padding:${h.inset}px;margin:0;border:0} #managed .type-flow{gap:${h.size * h.spacing}px} #managed,#managed-flex,#managed-grid,#managed-nested{font-family:"${h.font}"} #control{font:400 ${h.size}px/${h.size * h.leading}px Inter;${h.shape === `flow` ? `display:flex;flex-direction:column` : `display:block`}} #control :where(p,h1,ul,ol,blockquote){padding:0;margin:0 0 ${h.size * h.spacing}px} #control :where(ul,ol){margin-left:${1.5 * h.size}px;list-style-position:outside} #control h1{font-size:${h.size * h.ratio}px;line-height:${h.size * h.ratio * 1.1}px;font-weight:400} #control li{margin:0 0 ${(h.size * h.spacing) / 2}px;padding:0} #control li>p{margin-bottom:${(h.size * h.spacing) / 2}px} #control li>:is(ul,ol){margin-block:${(h.size * h.spacing) / 2}px} #control :where(blockquote,li)>:last-child,#control li:last-child${h.shape === `flow` ? `,#control>:last-child` : ``}{margin-bottom:0} #control blockquote{margin-inline:${1.5 * h.size}px} #control li::marker{line-height:0}`
         document.querySelector(`#mount`)!.append(style)
         // Settle a face first used after the wait (oracles/settle.ts#settleInPage).
         for (let wait = 0; ; wait++) {
@@ -181,6 +189,9 @@ export async function renderComposition(
           containers: {
             flex: variant(`managed-flex`),
             grid: variant(`managed-grid`),
+            // Flow at any depth (decision 2026-12-13): unpadded wrappers pass
+            // their edges through, so nesting places text as the root does.
+            nested: variant(`managed-nested`),
           },
         }
       },

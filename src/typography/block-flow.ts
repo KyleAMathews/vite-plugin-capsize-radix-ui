@@ -47,7 +47,7 @@ export function flowOffsets(
 
 /** The role keyed rules: what each role lends its previous and next sibling. */
 export function flowRoleRules(
-  prose: string,
+  parent: string,
   roles: readonly FlowRole[],
   profile: { above: number; below: number; bleed: number }
 ): StyleRules {
@@ -55,27 +55,46 @@ export function flowRoleRules(
   for (const role of roles) {
     const { before, after } = flowOffsets(role, profile)
     if (before > 0)
-      rules[`${prose} > :has(+ ${role.selector})`] = {
+      rules[`${parent} > :has(+ ${role.selector})`] = {
         "--type-next-before": `${before}px`,
       }
     if (after < 0)
-      rules[`${prose} > ${role.selector} + *`] = {
+      rules[`${parent} > ${role.selector} + *`] = {
         "--type-prev-after": `${after}px`,
       }
   }
   return rules
 }
 
+/**
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-13: flow spacing
+ * applies at any depth inside `.typography`, as typography.js's element styles
+ * did; list, quote, dd and table internals keep their own nested rules; each
+ * parent's first and last children take their own whole offsets, and edges
+ * pass through unpadded parents as plain CSS does.
+ *
+ * A flow parent is the scope root, or any element in it that is not a nested
+ * internal (or inside one) and not a native stack with its own spacing.
+ */
+const internals = `ul, ol, dl, li, blockquote, dd, dt, table, thead, tbody, tfoot, tr, td, th, figure, figcaption, .type-flow, .rt-Flex, .rt-Grid, .MuiStack-root`
+export const flowParents = (scope: string) =>
+  `${scope}, ${scope} :not(${internals}, :is(${internals}) *)`
+/** Zero-weight prefix for a flow parent's direct children. */
+export const flowParent = (scope: string) => `:where(${flowParents(scope)})`
+
 export function flowRootRules(scope: string): StyleRules {
-  const prose = `${scope} .type-prose`
+  const parent = flowParent(scope)
   return {
     // Children inherit no neighbour term unless a role rule lends one.
-    [prose]: { "--type-next-before": `0px`, "--type-prev-after": `0px` },
-    // Keeps the first child's start margin inside the root without making the
-    // root a formatting context, so its end edge stays open.
-    [`${prose}::before`]: { content: `""`, display: `table` },
+    [`:where(${scope}, ${scope} *)`]: {
+      "--type-next-before": `0px`,
+      "--type-prev-after": `0px`,
+    },
+    // Keeps the first child's start margin inside the scope root without
+    // making it a formatting context, so its end edge stays open.
+    [`${scope}::before`]: { content: `""`, display: `table` },
     // A nested first or last child's margin cannot cross a container's edge.
-    [`${prose} > :where(blockquote, ul, ol, dl, figure, details, fieldset)`]: {
+    [`${parent} > :where(blockquote, ul, ol, dl, figure, details, fieldset)`]: {
       display: `flow-root`,
     },
   }

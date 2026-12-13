@@ -49,6 +49,13 @@
  * quote insets use 1.5 body sizes, tables 1 inline and .75 vertically.
  * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23.
  *
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-13: flow spacing
+ * applies at any depth inside .typography, as typography.js's element styles
+ * did; list, quote, dd and table internals keep their own nested rules; the
+ * laws judge each parent's first and last children, and edges pass through
+ * unpadded parents as plain CSS does. Each history also renders nested in an
+ * unpadded <main><article>, which must place text as the root does.
+ *
  * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the flow root is
  * not a flex column — display: flow-root at its start edge with one-sided
  * margins; its end edge is open, so the last child keeps its normal bottom
@@ -471,7 +478,7 @@ oracleProperty({
       )
       observe(`layout`, {
         ok: true,
-        ...(await renderComposition(t.toString({ scope: `#managed` }), h)),
+        ...(await renderComposition(t.toString({ scope: `.managed-root` }), h)),
       })
     } catch (error) {
       observe(`layout`, { ok: false, error: String(error) })
@@ -688,6 +695,31 @@ oracleProperty({
               ...o,
               managed: shift(o.managed),
               control: shift(o.control),
+            },
+          }
+        }),
+    },
+    {
+      // A nested <main><article> pair under direct-child-only rules keeps its
+      // protected padding without the pair offsets, so its later baselines
+      // sit lower than the root's (decision 2026-12-13: flow at any depth).
+      name: `nested pair gets direct-child-only rules`,
+      law: `reference composition`,
+      history: { constructed: `Inter16/20 spacing regression` },
+      corrupt: (trace) =>
+        trace.map((e) => {
+          const o = e.value as LayoutObservation
+          if (!o?.containers?.nested) return e
+          return {
+            ...e,
+            value: {
+              ...o,
+              containers: {
+                ...o.containers,
+                nested: o.containers.nested.map((y: number, i: number) =>
+                  i >= 2 ? y + 2 : y
+                ),
+              },
             },
           }
         }),

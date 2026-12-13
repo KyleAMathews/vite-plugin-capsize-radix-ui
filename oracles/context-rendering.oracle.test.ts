@@ -188,7 +188,7 @@ async function driver(
         },
       },
     }).context(h.context)
-    css = t.toString({ scope: `#managed` })
+    css = t.toString({ scope: `.managed-root` })
     size = Number.parseFloat(t.options.baseFontSize)
     leading = t.tokens[2].bodyLineHeight! / size
     gap = t.resolve(

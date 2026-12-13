@@ -1,6 +1,7 @@
 /**
  * The public stylesheet preserves typography.js's prose spacing relationships
- * inside .type-prose. This oracle owns the facade and its prose compiler at
+ * inside the .typography scope (decision by Kyle Mathews, 2026-12-12: the
+ * subtree class is .typography, no global mode). This oracle owns the facade and its prose compiler at
  * toJSON(), including Markdown list paragraphs and the table border allowance.
  *
  * ```ts
@@ -215,7 +216,8 @@ oracleProperty({
     const fail = (message: string) =>
       violation(`stylesheet`, message, `prose relationships`)
     if (!o?.ok) return fail(`valid prose generation failed`)
-    const prose = `${h.scope} .type-prose`
+    // The scope root is the flow root; its own rule weighs nothing.
+    const prose = `:where(${h.scope})`
     for (const [key, value] of Object.entries({
       "overflow-wrap": `break-word`,
       "font-kerning": `normal`,
@@ -225,7 +227,7 @@ oracleProperty({
         return fail(`prose root ${key} differs`)
     // Element rules weigh only their own selector: the flow prefix is in
     // :where() (2026-12-12), so their keys carry it that way.
-    const flow = `:where(${prose})`
+    const flow = `:where(${h.scope})`
     const paragraph =
       o.json[`${flow} p:where(:not(.rt-Text):not(.MuiTypography-root))`]
     if (!paragraph) return fail(`missing semantic paragraph receiving packet`)
@@ -250,7 +252,7 @@ oracleProperty({
         if (o.json[`${flow} ${suffix}`]?.[key] !== paragraph?.[key])
           return fail(`${suffix} loses paragraph geometry ${key}`)
     for (const [suffix, declarations] of Object.entries(expected)) {
-      const selector = `:where(${h.scope} .type-prose) ${suffix}`,
+      const selector = `:where(${h.scope}) ${suffix}`,
         style = o.json[selector]
       if (!style) return fail(`missing ${selector}`)
       for (const [key, value] of Object.entries(declarations)) {
@@ -285,8 +287,8 @@ oracleProperty({
               ...o,
               json: {
                 ...o.json,
-                [`:where(#article .type-prose) li:last-child`]: {},
-                [`:where(.typography .type-prose) li:last-child`]: {},
+                [`:where(#article) li:last-child`]: {},
+                [`:where(.typography) li:last-child`]: {},
               },
             },
           }

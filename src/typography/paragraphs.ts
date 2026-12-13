@@ -1,6 +1,6 @@
 import type { Quantity } from "./quantities"
 import type { Typography, Stylesheet } from "./typography"
-import { flowEnd } from "./block-flow"
+import { flowEnd, flowParent } from "./block-flow"
 
 /** Structural block spacing stays separate from paragraph separation. */
 export type ParagraphSeparation =
@@ -24,9 +24,10 @@ export function paragraphTokens(theme: Typography): Record<string, string> {
 
 /** Only the implicit end gap of an immediately preceding paragraph is spent. */
 export function paragraphStyles(theme: Typography, scope: string): Stylesheet {
-  const prose = `${scope} .type-prose`,
-    // Plain-element rules weigh only their own selector (see prose-styles.ts).
-    flow = `:where(${prose})`
+  // Plain-element rules weigh only their own selector (see prose-styles.ts);
+  // pair rules apply to a flow parent's children at any depth (block-flow.ts).
+  const flow = `:where(${scope})`,
+    parent = flowParent(scope)
   const rules: Stylesheet = {
     [`${flow} p`]: { "text-indent": `0px` },
     [`${flow} p + p`]: { "text-indent": `var(--type-paragraph-indent)` },
@@ -37,22 +38,22 @@ export function paragraphStyles(theme: Typography, scope: string): Stylesheet {
       : theme.rhythm(theme.options.blockMarginBottom)
   Object.assign(rules, {
     [`${flow} p:has(+ p)`]: { "--type-prose-gap": gap },
-    [`${flow} > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]: {
+    [`${parent} > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]: {
       "margin-block-end": flowEnd(
         `${gap} + max(0px, var(--type-after-offset, 0px))`
       ),
     },
-    [`${prose} > p.rt-Text:has(+ p)`]: {
+    [`${parent} > p.rt-Text:has(+ p)`]: {
       "margin-block-end": flowEnd(
         `var(--margin-bottom, ${gap}) + max(0px, var(--type-after-offset, 0px))`
       ),
     },
-    [`${prose} > p.MuiTypography-root:has(+ p)`]: {
+    [`${parent} > p.MuiTypography-root:has(+ p)`]: {
       "margin-block-end": flowEnd(
         `var(--type-margin-end, ${gap}) + max(0px, var(--type-after-offset, 0px))`
       ),
     },
-    [`${prose} li > p:is(.rt-Text,.MuiTypography-root):has(+ p)`]: {
+    [`${flow} li > p:is(.rt-Text,.MuiTypography-root):has(+ p)`]: {
       "margin-block-end": `var(--type-margin-end, var(--margin-bottom, ${theme.options.paragraphSeparation.mode === `indent` ? `0px` : theme.rhythm(theme.options.blockMarginBottom / 2)}))`,
     },
     [`${flow} :where(blockquote, dd) > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]:

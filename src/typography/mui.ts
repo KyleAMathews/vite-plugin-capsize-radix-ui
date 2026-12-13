@@ -18,6 +18,7 @@ import {
   flowEnd,
   flowFirst,
   flowLast,
+  flowParent,
   flowStart,
   ownAfterPos,
   ownBeforeNeg,
@@ -191,21 +192,22 @@ function createMuiScalarThemeOptions(
         },
       // Managed block flow (block-flow.ts): the carry keeps sibling pairs
       // additive; the first child's start and the last child's end carry none.
-      ".type-prose > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)": {
-        // sx mt is the author's own top margin (plain CSS); mb is its end space.
-        marginBlockStart: flowStart(
-          `var(--type-margin-start, 0px) + ${ownBeforeNeg}`
-        ),
-        marginBlockEnd: flowEnd(
-          `var(--type-margin-end, var(--type-prose-gap, ${typography.rhythm(o.blockMarginBottom)})) + ${ownAfterPos}`
-        ),
-        [`&${flowFirst}`]: {
-          marginBlockStart: `calc(var(--type-margin-start, 0px) + var(--type-before-offset))`,
+      [`${flowParent(`.${className}`)} > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)`]:
+        {
+          // sx mt is the author's own top margin (plain CSS); mb is its end space.
+          marginBlockStart: flowStart(
+            `var(--type-margin-start, 0px) + ${ownBeforeNeg}`
+          ),
+          marginBlockEnd: flowEnd(
+            `var(--type-margin-end, var(--type-prose-gap, ${typography.rhythm(o.blockMarginBottom)})) + ${ownAfterPos}`
+          ),
+          [`&${flowFirst}`]: {
+            marginBlockStart: `calc(var(--type-margin-start, 0px) + var(--type-before-offset))`,
+          },
+          [`&${flowLast}`]: {
+            marginBlockEnd: `calc(var(--type-margin-end, ${typography.rhythm(o.blockMarginBottom)}) + var(--type-after-offset))`,
+          },
         },
-        [`&${flowLast}`]: {
-          marginBlockEnd: `calc(var(--type-margin-end, ${typography.rhythm(o.blockMarginBottom)}) + var(--type-after-offset))`,
-        },
-      },
       "&.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)": {
         ...cssObject(
           createReferenceLayout({

@@ -66,6 +66,7 @@ import {
   flowEnd,
   flowFirst,
   flowLast,
+  flowParent,
   flowRoleRules,
   flowRootRules,
   flowStart,
@@ -1388,7 +1389,7 @@ export class Typography {
     }
     for (const [i, index] of [6, 5, 4, 3, 2, 1].entries())
       rules[
-        `:where(${scope} .type-prose) h${i + 1}:where(:not(.rt-Heading):not(.MuiTypography-root))`
+        `:where(${scope}) h${i + 1}:where(:not(.rt-Heading):not(.MuiTypography-root))`
       ] = {
         ...block(tokens[index], true),
         color: o.headerColor,
@@ -1401,14 +1402,24 @@ export class Typography {
         ...block(tokens[index], true),
         color: o.headerColor,
       }
+    // .type-flow's own margins outrank the prose element rules, which now reach
+    // every element in the scope (decision 2026-12-13): same zero weight, so
+    // it comes after them.
+    {
+      const key = `:where(${scope} .type-flow) > :where(p, h1, h2, h3, h4, h5, h6)`
+      const typeFlow = rules[key]
+      delete rules[key]
+      rules[key] = typeFlow
+    }
     // Managed flow in block layout (block-flow.ts): per-pair keyed offsets,
     // positive on the previous block's end and negative on the next block's
     // start; the first child's start and the last child's end take their own
     // whole offset, and the end edge stays open as in typography.js.
     {
       const gap = this.rhythm(o.blockMarginBottom)
-      // Plain-element rules weigh only their own selector (prose-styles.ts).
-      const flow = `:where(${scope} .type-prose)`
+      // Pair rules apply to a flow parent's children at any depth; plain-element
+      // rules weigh only their own selector (block-flow.ts, prose-styles.ts).
+      const flow = flowParent(scope)
       const end = `var(--type-margin-end, ${gap})`
       rules[
         `${flow} > :where(${flowBlocks}):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))`
@@ -1430,10 +1441,10 @@ export class Typography {
         managed
       // Match the heading selector specificity while keeping this rule last.
       for (let i = 1; i <= 6; i++) rules[`${flow} > h${i}`] = managed
-      rules[`${flow} > ${flowFirst}`] = {
+      rules[`${flow} > :where(${flowBlocks}, hr)${flowFirst}`] = {
         "margin-block-start": `var(--type-before-offset, 0px)`,
       }
-      rules[`${flow} > ${flowLast}`] = {
+      rules[`${flow} > :where(${flowBlocks})${flowLast}`] = {
         "margin-block-end": `calc(${end} + var(--type-after-offset, 0px))`,
       }
       rules[`${flow} > hr${flowLast}`] = {
@@ -1469,7 +1480,7 @@ export class Typography {
       roles.push(...(options[flowExtraRoles] ?? []))
       for (const [selector, declarations] of Object.entries({
         ...flowRootRules(scope),
-        ...flowRoleRules(`${scope} .type-prose`, roles, o.profile),
+        ...flowRoleRules(flowParent(scope), roles, o.profile),
       }))
         rules[selector] = { ...rules[selector], ...declarations }
     }
@@ -1549,16 +1560,16 @@ export class Typography {
         radixFlowEnd = `var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)}) + ${ownAfterPos}`,
         radixFirst = `var(--margin-top, 0px) + var(--type-before-offset, 0px)`,
         radixLast = `var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)}) + var(--type-after-offset, 0px)`
-      rules[`${scope} .type-prose > :is(p.rt-Text, div.rt-Text, .rt-Heading)`] =
+      rules[`${flowParent(scope)} > :is(p.rt-Text, div.rt-Text, .rt-Heading)`] =
         {
           "margin-block-start": flowStart(radixFlowStart),
           "margin-block-end": flowEnd(radixFlowEnd),
         }
       rules[
-        `${scope} .type-prose > :is(p.rt-Text, div.rt-Text, .rt-Heading)${flowFirst}`
+        `${flowParent(scope)} > :is(p.rt-Text, div.rt-Text, .rt-Heading)${flowFirst}`
       ] = { "margin-block-start": `calc(${radixFirst})` }
       rules[
-        `${scope} .type-prose > :is(p.rt-Text, div.rt-Text, .rt-Heading)${flowLast}`
+        `${flowParent(scope)} > :is(p.rt-Text, div.rt-Text, .rt-Heading)${flowLast}`
       ] = { "margin-block-end": `calc(${radixLast})` }
       rules[
         `${scope} :where(.rt-TextFieldRoot, .rt-BaseButton, .rt-SelectTrigger)`

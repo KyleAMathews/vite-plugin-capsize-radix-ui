@@ -19,16 +19,17 @@ export function createProseStyles({
   codeFamily: string
   boldWeight: string
 }): StyleRules {
-  const prose = `${scope} .type-prose`,
-    // Element rules carry only their own specificity, as typography.js's bare
-    // element rules did, so a site's class rule (0,1,0) outranks them; every
-    // flow rule loses the same prefix, so their order among themselves holds.
-    // Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12.
-    flow = `:where(${prose})`,
+  // The scope root is the flow root (decision by Kyle Mathews, 2026-12-12: the
+  // subtree class is .typography; no global mode). Element rules carry only
+  // their own specificity, as typography.js's bare element rules did, so a
+  // site's class rule (0,1,0) outranks them; every flow rule loses the same
+  // prefix, so their order among themselves holds. Decision by Kyle Mathews
+  // (GitHub KyleAMathews), 2026-12-12.
+  const flow = `:where(${scope})`,
     gap = rhythm * blockMarginBottom,
     half = `${gap / 2}px`
   return {
-    [prose]: {
+    [flow]: {
       "overflow-wrap": `break-word`,
       "font-kerning": `normal`,
       "font-variant-ligatures": `common-ligatures contextual`,
