@@ -27,11 +27,11 @@ export const hostTextColor = Symbol.for(
   `typography.js.internal.host-text-color.v1`
 )
 /**
- * Package-private: the largest native margin token magnitude an adapter's
- * host can place in managed prose, in px (block-flow.ts carry bound).
+ * Package-private: an adapter's own text roles (selector and token) for the
+ * managed flow's per-pair keyed offsets (block-flow.ts).
  */
-export const flowNativeMargin = Symbol.for(
-  `typography.js.internal.flow-native-margin.v1`
+export const flowExtraRoles = Symbol.for(
+  `typography.js.internal.flow-extra-roles.v1`
 )
 /** Keys of the hook entries in the last toJSON() for a scope (scope → keys). */
 export const themeStyleHookKeys = Symbol.for(

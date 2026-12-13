@@ -110,6 +110,7 @@ function model(h: ProsePlan, trace: readonly Observation[]) {
             return {
               size,
               line,
+              cap,
               first: (line + cap) / 2,
               start: input?.start ?? 0,
               end: input?.end ?? gap,
@@ -121,7 +122,25 @@ function model(h: ProsePlan, trace: readonly Observation[]) {
             }
           })
         let origin = 0
-        const baselines = nodes.flatMap((n) => {
+        const baselines = nodes.flatMap((n, j) => {
+          // Prose is block flow: a pair's two margins collapse as in plain CSS
+          // when they share a sign. The engine's offsets never do (positive
+          // parts on the previous end, negative on the next start); an
+          // author's top margin is plain CSS (decision by Kyle Mathews,
+          // 2026-12-13).
+          if (p.context === `prose` && j > 0) {
+            const prev = nodes[j - 1],
+              after = (prev.line - prev.cap) / 2 - prev.below,
+              before = n.first - n.above,
+              end = prev.end + Math.max(0, after) + Math.max(0, before),
+              start = n.start + Math.min(0, after) + Math.min(0, before)
+            origin -=
+              end > 0 && start > 0
+                ? Math.min(end, start)
+                : end < 0 && start < 0
+                  ? Math.max(end, start)
+                  : 0
+          }
           const first = origin + n.start + n.first
           origin += n.start + 2 * n.line + n.end
           return [first, first + n.line]
@@ -192,7 +211,7 @@ oracleProperty({
   ],
   law: {
     statement: `Explicit native spacing replaces each contextual default while reference geometry and protected bounds remain at every checkpoint.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-22: explicit native margins override engine defaults, including zero; terminal cleanup removes only implicit gaps and profile correction stays separate.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-22: explicit native margins override engine defaults, including zero; terminal cleanup removes only implicit gaps and profile correction stays separate. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-13: flow spacing uses per-pair keyed offsets with opposite signs (positive on the previous block's end, negative on the next block's start), so collapsing block flow and non-collapsing flex/grid give the same sum; author space is end-only (--type-margin-end, or a raw margin-bottom that drops only that pair's offsets); top margins are the author's own and follow plain CSS (collapse in block flow, add in flex/grid); .type-flow stays the opt-in for author gap.`,
     limits: `Bounded finite token/numeric/length margin requests and native responsive schedules in two-line blocks, loaded Inter/Work Sans/Bodoni; auto, percentage margins, CSS-wide values, arbitrary nested sx selectors and external overrides excluded. .2px/block DOM rounding, .1px protection.`,
   },
   histories: {
