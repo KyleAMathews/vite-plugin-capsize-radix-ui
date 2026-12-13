@@ -176,6 +176,8 @@ export function proseProps(
   }
 }
 export type ProseBox = {
+  /** The same prose as a flex column and as a grid (prose context only). */
+  containers?: Record<`flex` | `grid`, number[] | null>
   height: number
   baselines: number[]
   bounds: { above: number; below: number }[]

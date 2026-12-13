@@ -380,6 +380,27 @@ oracleProperty({
           return fail(
             `${host} phase${i} height ${actual.height} != ${m.height}`
           )
+        // Layout-agnostic flow (decision by Kyle Mathews, 2026-12-13): without
+        // an author top margin or a negative author end margin (plain CSS:
+        // either collapses with the neighbour's same-signed margin in block
+        // flow and adds in flex/grid), a flex column and a grid place text
+        // where block flow does, within one layout unit.
+        if (
+          p.context === `prose` &&
+          actual.requests.every(
+            (r, j) => (j === 0 || !r.start) && !((r.end ?? 0) < 0)
+          )
+        )
+          for (const [kind, ys] of Object.entries(actual.containers ?? {})) {
+            if (!ys) continue
+            if (ys.length !== actual.baselines.length)
+              return fail(`${host} phase${i} ${kind} baseline count differs`)
+            for (let j = 0; j < ys.length; j++)
+              if (Math.abs(ys[j] - actual.baselines[j]) > 1 / 60 + 1e-6)
+                return fail(
+                  `${host} phase${i} ${kind} baseline${j} ${ys[j]} vs block flow ${actual.baselines[j]}`
+                )
+          }
         for (let j = 0; j < m.baselines.length; j++)
           if (!near(actual.baselines[j], m.baselines[j]))
             return fail(
@@ -430,6 +451,37 @@ oracleProperty({
     return pass
   },
   calibrations: [
+    {
+      // One same-signed pair: block flow collapses it, a flex column adds it.
+      name: `same-signed pair collapses in block flow`,
+      law: `native spacing priority`,
+      history: { constructed: `native zero` },
+      corrupt: (trace) =>
+        trace.map((e) => {
+          const o = e.value as ProseResult
+          if (!o?.phases) return e
+          return {
+            ...e,
+            value: {
+              ...o,
+              phases: o.phases.map((p) => ({
+                ...p,
+                radix: p.radix?.containers?.flex
+                  ? {
+                      ...p.radix,
+                      containers: {
+                        ...p.radix.containers,
+                        flex: p.radix.containers.flex.map((y, j) =>
+                          j >= 2 ? y + 1.5 : y
+                        ),
+                      },
+                    }
+                  : p.radix,
+              })),
+            },
+          }
+        }),
+    },
     {
       name: `add default to explicit zero`,
       law: `native spacing priority`,

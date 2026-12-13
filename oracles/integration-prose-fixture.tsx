@@ -154,6 +154,25 @@ export function mount(input: {
         </Text>
       )
     }
+  // Layout-agnostic flow (decision by Kyle Mathews, 2026-12-13): the same prose
+  // as a flex column (no gap) and as a grid.
+  const variants = (host: `radix` | `mui`) =>
+    h.context !== `prose`
+      ? null
+      : ([`flex`, `grid`] as const).map((kind) => (
+          <div
+            key={kind}
+            className="type-prose"
+            data-variant={`${host}-${kind}`}
+            style={
+              kind === `flex`
+                ? { display: `flex`, flexDirection: `column` }
+                : { display: `grid` }
+            }
+          >
+            {nodes(host, false)}
+          </div>
+        ))
   const rawRadixStyle = {
     position: `absolute`,
     left: `-100000px`,
@@ -172,13 +191,19 @@ export function mount(input: {
           {input.css}
           {`
       :where([data-raw-radix] .rt-Text,[data-raw-radix] .rt-Heading){--margin-top:initial;--margin-bottom:initial}
-      [data-managed] > [data-node]{white-space:nowrap}
+      [data-managed] > [data-node],[data-variant] > [data-node]{white-space:nowrap}
       [data-raw-mui]{position:absolute;white-space:nowrap}
     `}
         </style>
-        <R.Theme {...input.radix}>{container(`radix`)}</R.Theme>
+        <R.Theme {...input.radix}>
+          {container(`radix`)}
+          {variants(`radix`)}
+        </R.Theme>
         <ThemeProvider theme={createTheme(restoreMuiCallback(input.mui))}>
-          <div className="managed-mui">{container(`mui`)}</div>
+          <div className="managed-mui">
+            {container(`mui`)}
+            {variants(`mui`)}
+          </div>
         </ThemeProvider>
         <R.Theme>
           <div data-raw-radix style={rawRadixStyle}>
@@ -241,7 +266,21 @@ export function mount(input: {
         lastChild
           ? parseFloat(getComputedStyle(lastChild).marginBottom)
           : 0
+    const containers = Object.fromEntries(
+      ([`flex`, `grid`] as const).map((kind) => {
+        const v = document.querySelector(`[data-variant="${host}-${kind}"]`)
+        if (!v) return [kind, null]
+        const top = v.getBoundingClientRect().top
+        return [
+          kind,
+          [...v.querySelectorAll(`[data-baseline]`)].map(
+            (m) => m.getBoundingClientRect().top - top
+          ),
+        ]
+      })
+    ) as Record<`flex` | `grid`, number[] | null>
     return {
+      containers,
       height: p.height + trailing,
       baselines,
       requests,

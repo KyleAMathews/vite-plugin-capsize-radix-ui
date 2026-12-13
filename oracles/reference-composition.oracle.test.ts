@@ -531,6 +531,19 @@ oracleProperty({
       return fail(
         `reference flow height ${o.managed.height} vs ${o.control.height}`
       )
+    // Layout-agnostic flow (decision by Kyle Mathews, 2026-12-13): the same
+    // prose as a flex column (no gap) and as a grid places every baseline
+    // where block flow does, within one layout unit.
+    for (const [name, baselines] of Object.entries(o.containers ?? {})) {
+      if (baselines === null) continue
+      if (baselines.length !== o.managed.baselines.length)
+        return fail(`${name} container baseline count differs`)
+      for (let i = 0; i < baselines.length; i++)
+        if (Math.abs(baselines[i] - o.managed.baselines[i]) > 1 / 60 + 1e-6)
+          return fail(
+            `${name} container baseline ${i}: ${baselines[i]} vs block flow ${o.managed.baselines[i]}`
+          )
+    }
     const sizeAt = (i: number) =>
       h.shape === `heading` && i === 0 ? h.size * h.ratio : h.size
     const leadingAt = (i: number) =>
@@ -675,6 +688,30 @@ oracleProperty({
               ...o,
               managed: shift(o.managed),
               control: shift(o.control),
+            },
+          }
+        }),
+    },
+    {
+      // One same-signed pair: block flow collapses it, flex adds it, so the
+      // block-flow baselines after it sit higher than the flex column's.
+      name: `same-signed pair collapses in block flow`,
+      law: `reference composition`,
+      history: { constructed: `Inter16/20 spacing regression` },
+      corrupt: (trace) =>
+        trace.map((e) => {
+          const o = e.value as LayoutObservation
+          if (!o?.containers?.flex) return e
+          return {
+            ...e,
+            value: {
+              ...o,
+              containers: {
+                ...o.containers,
+                flex: o.containers.flex.map((y: number, i: number) =>
+                  i >= 2 ? y + 1.5 : y
+                ),
+              },
             },
           }
         }),
