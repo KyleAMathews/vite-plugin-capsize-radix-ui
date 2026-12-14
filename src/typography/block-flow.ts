@@ -81,11 +81,13 @@ export function flowRoleRules(
  * pass through unpadded parents as plain CSS does.
  *
  * A flow parent is the scope root, or any element in it that is not a nested
- * internal (or inside one) and not a native stack with its own spacing.
+ * internal (or inside one within the scope) and not a native stack with its
+ * own spacing. A scope root placed inside a list or table outside it (a menu
+ * item, a cell) still starts its own flow.
  */
 const internals = `ul, ol, dl, li, blockquote, dd, dt, table, thead, tbody, tfoot, tr, td, th, figure, figcaption, .type-flow, .rt-Flex, .rt-Grid, .MuiStack-root`
 export const flowParents = (scope: string) =>
-  `${scope}, ${scope} :not(${internals}, :is(${internals}) *)`
+  `${scope}, ${scope} :not(${internals}, ${scope} :is(${internals}) *)`
 /** Zero-weight prefix for a flow parent's direct children. */
 export const flowParent = (scope: string) => `:where(${flowParents(scope)})`
 

@@ -1,5 +1,5 @@
 diff --git a/src/typography/block-flow.ts b/src/typography/block-flow.ts
-index 0c9256c..5b0aa6f 100644
+index 0c9256c..18ab702 100644
 --- a/src/typography/block-flow.ts
 +++ b/src/typography/block-flow.ts
 @@ -47,7 +47,7 @@ export function flowOffsets(
@@ -11,7 +11,7 @@ index 0c9256c..5b0aa6f 100644
    roles: readonly FlowRole[],
    profile: { above: number; below: number; bleed: number }
  ): StyleRules {
-@@ -55,27 +55,53 @@ export function flowRoleRules(
+@@ -55,27 +55,55 @@ export function flowRoleRules(
    for (const role of roles) {
      const { before, after } = flowOffsets(role, profile)
      if (before > 0)
@@ -44,11 +44,13 @@ index 0c9256c..5b0aa6f 100644
 + * pass through unpadded parents as plain CSS does.
 + *
 + * A flow parent is the scope root, or any element in it that is not a nested
-+ * internal (or inside one) and not a native stack with its own spacing.
++ * internal (or inside one within the scope) and not a native stack with its
++ * own spacing. A scope root placed inside a list or table outside it (a menu
++ * item, a cell) still starts its own flow.
 + */
 +const internals = `ul, ol, dl, li, blockquote, dd, dt, table, thead, tbody, tfoot, tr, td, th, figure, figcaption, .type-flow, .rt-Flex, .rt-Grid, .MuiStack-root`
 +export const flowParents = (scope: string) =>
-+  `${scope}, ${scope} :not(${internals}, :is(${internals}) *)`
++  `${scope}, ${scope} :not(${internals}, ${scope} :is(${internals}) *)`
 +/** Zero-weight prefix for a flow parent's direct children. */
 +export const flowParent = (scope: string) => `:where(${flowParents(scope)})`
 +
@@ -74,7 +76,7 @@ index 0c9256c..5b0aa6f 100644
        display: `flow-root`,
      },
    }
-@@ -84,6 +110,13 @@ export function flowRootRules(scope: string): StyleRules {
+@@ -84,6 +112,13 @@ export function flowRootRules(scope: string): StyleRules {
  /** Elements the prose base rule spaces; inline replaced ones excluded. */
  export const flowBlocks = `h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, address`
  
