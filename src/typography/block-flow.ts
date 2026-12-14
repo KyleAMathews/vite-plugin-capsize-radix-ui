@@ -103,11 +103,40 @@ export function flowRootRules(scope: string): StyleRules {
     // making it a formatting context, so its end edge stays open.
     [`${scope}::before`]: { content: `""`, display: `table` },
     // A nested first or last child's margin cannot cross a container's edge.
-    [`${parent} > :where(blockquote, ul, ol, dl, figure, details, fieldset)`]: {
-      display: `flow-root`,
-    },
+    [`${parent} > :where(blockquote, ul, ol, dl, figure, details, fieldset)${notWidgetList}`]:
+      {
+        display: `flow-root`,
+      },
   }
 }
+
+/**
+ * Lists a component owns. Decision by Kyle Mathews (GitHub KyleAMathews),
+ * 2026-12-14: prose layout (list indent, markers, list-item margins, the
+ * list's outer trim) is for content lists, not widgets. These components
+ * follow the theme through their adapter (MUI's List takes its variants), or
+ * by inheritance when there is no adapter (an unstyled ARIA widget), as
+ * `.rt-Text`, `.rt-Heading` and `.MuiTypography-root` text does beside them.
+ */
+export const ownedLists = [
+  `.MuiList-root`,
+  ...[
+    `menu`,
+    `menubar`,
+    `listbox`,
+    `tree`,
+    `tablist`,
+    `radiogroup`,
+    `grid`,
+    `toolbar`,
+  ].map((role) => `[role="${role}"]`),
+]
+/** A list a component owns. */
+export const widgetList = `:is(ul, ol):is(${ownedLists.join(`, `)})`
+/** Zero-weight: not a widget list. */
+export const notWidgetList = `:where(:not(${widgetList}))`
+/** Zero-weight: not an item of a widget list. */
+export const notWidgetItem = `:where(:not(${widgetList} > *))`
 
 /** Elements the prose base rule spaces; inline replaced ones excluded. */
 export const flowBlocks = `h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, address`
@@ -117,7 +146,7 @@ export const flowBlocks = `h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, fi
  * block's keyed negative term): the spaced blocks, hr, and the Radix and MUI
  * text roles.
  */
-export const flowConsumers = `:is(${flowBlocks}, hr):not(.rt-Text, .rt-Heading, .MuiTypography-root), p.rt-Text, div.rt-Text, .rt-Heading, .MuiTypography-root:is(p, h1, h2, h3, h4, h5, h6, div)`
+export const flowConsumers = `:is(${flowBlocks}, hr):not(.rt-Text, .rt-Heading, .MuiTypography-root, ${widgetList}), p.rt-Text, div.rt-Text, .rt-Heading, .MuiTypography-root:is(p, h1, h2, h3, h4, h5, h6, div)`
 
 const unrendered = `script, style, template, link, meta, [hidden]`
 /** The last rendered root child: no rendered sibling follows it. */

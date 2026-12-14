@@ -1,5 +1,5 @@
 diff --git a/src/typography/block-flow.ts b/src/typography/block-flow.ts
-index 0c9256c..18ab702 100644
+index 0c9256c..ca42598 100644
 --- a/src/typography/block-flow.ts
 +++ b/src/typography/block-flow.ts
 @@ -47,7 +47,7 @@ export function flowOffsets(
@@ -11,7 +11,7 @@ index 0c9256c..18ab702 100644
    roles: readonly FlowRole[],
    profile: { above: number; below: number; bleed: number }
  ): StyleRules {
-@@ -55,27 +55,55 @@ export function flowRoleRules(
+@@ -55,35 +55,99 @@ export function flowRoleRules(
    for (const role of roles) {
      const { before, after } = flowOffsets(role, profile)
      if (before > 0)
@@ -63,20 +63,52 @@ index 0c9256c..18ab702 100644
 -    // Keeps the first child's start margin inside the root without making the
 -    // root a formatting context, so its end edge stays open.
 -    [`${prose}::before`]: { content: `""`, display: `table` },
+-    // A nested first or last child's margin cannot cross a container's edge.
+-    [`${prose} > :where(blockquote, ul, ol, dl, figure, details, fieldset)`]: {
+-      display: `flow-root`,
 +    [`:where(${scope}, ${scope} *)`]: {
 +      "--type-next-before": `0px`,
 +      "--type-prev-after": `0px`,
-+    },
+     },
 +    // Keeps the first child's start margin inside the scope root without
 +    // making it a formatting context, so its end edge stays open.
 +    [`${scope}::before`]: { content: `""`, display: `table` },
-     // A nested first or last child's margin cannot cross a container's edge.
--    [`${prose} > :where(blockquote, ul, ol, dl, figure, details, fieldset)`]: {
-+    [`${parent} > :where(blockquote, ul, ol, dl, figure, details, fieldset)`]: {
-       display: `flow-root`,
-     },
++    // A nested first or last child's margin cannot cross a container's edge.
++    [`${parent} > :where(blockquote, ul, ol, dl, figure, details, fieldset)${notWidgetList}`]:
++      {
++        display: `flow-root`,
++      },
    }
-@@ -84,6 +112,13 @@ export function flowRootRules(scope: string): StyleRules {
+ }
+ 
++/**
++ * Lists a component owns. Decision by Kyle Mathews (GitHub KyleAMathews),
++ * 2026-12-14: prose layout (list indent, markers, list-item margins, the
++ * list's outer trim) is for content lists, not widgets. These components
++ * follow the theme through their adapter (MUI's List takes its variants), or
++ * by inheritance when there is no adapter (an unstyled ARIA widget), as
++ * `.rt-Text`, `.rt-Heading` and `.MuiTypography-root` text does beside them.
++ */
++export const ownedLists = [
++  `.MuiList-root`,
++  ...[
++    `menu`,
++    `menubar`,
++    `listbox`,
++    `tree`,
++    `tablist`,
++    `radiogroup`,
++    `grid`,
++    `toolbar`,
++  ].map((role) => `[role="${role}"]`),
++]
++/** A list a component owns. */
++export const widgetList = `:is(ul, ol):is(${ownedLists.join(`, `)})`
++/** Zero-weight: not a widget list. */
++export const notWidgetList = `:where(:not(${widgetList}))`
++/** Zero-weight: not an item of a widget list. */
++export const notWidgetItem = `:where(:not(${widgetList} > *))`
++
  /** Elements the prose base rule spaces; inline replaced ones excluded. */
  export const flowBlocks = `h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, address`
  
@@ -85,7 +117,7 @@ index 0c9256c..18ab702 100644
 + * block's keyed negative term): the spaced blocks, hr, and the Radix and MUI
 + * text roles.
 + */
-+export const flowConsumers = `:is(${flowBlocks}, hr):not(.rt-Text, .rt-Heading, .MuiTypography-root), p.rt-Text, div.rt-Text, .rt-Heading, .MuiTypography-root:is(p, h1, h2, h3, h4, h5, h6, div)`
++export const flowConsumers = `:is(${flowBlocks}, hr):not(.rt-Text, .rt-Heading, .MuiTypography-root, ${widgetList}), p.rt-Text, div.rt-Text, .rt-Heading, .MuiTypography-root:is(p, h1, h2, h3, h4, h5, h6, div)`
 +
  const unrendered = `script, style, template, link, meta, [hidden]`
  /** The last rendered root child: no rendered sibling follows it. */
@@ -165,10 +197,15 @@ index 892c15c..dc86581 100644
      },
      [`${flow} :where(blockquote, dd) > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]:
 diff --git a/src/typography/prose-styles.ts b/src/typography/prose-styles.ts
-index 08f54a4..0b310ea 100644
+index 08f54a4..849a719 100644
 --- a/src/typography/prose-styles.ts
 +++ b/src/typography/prose-styles.ts
-@@ -19,16 +19,17 @@ export function createProseStyles({
+@@ -1,3 +1,4 @@
++import { notWidgetItem, notWidgetList } from "./block-flow"
+ import { activeFontSize, nativeFontSizeTokens } from "./font-normalization"
+ import type { Stylesheet } from "./typography"
+ 
+@@ -19,21 +20,22 @@ export function createProseStyles({
    codeFamily: string
    boldWeight: string
  }): Stylesheet {
@@ -193,11 +230,62 @@ index 08f54a4..0b310ea 100644
        "overflow-wrap": `break-word`,
        "font-kerning": `normal`,
        "font-variant-ligatures": `common-ligatures contextual`,
+     },
+-    [`${flow} :where(h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, iframe, img, hr, address):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))`]:
++    [`${flow} :where(h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, iframe, img, hr, address):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${notWidgetList}`]:
+       {
+         "margin-inline": `0`,
+         "margin-block-start": `0`,
+@@ -43,19 +45,19 @@ export function createProseStyles({
+     [`${flow} p:where(:not(.rt-Text):not(.MuiTypography-root))`]: bodyStyle,
+     // Trim and reserve the outside of the entire list, once. Applying the
+     // profile to each li would enlarge every gap between list items.
+-    [`${flow} :where(ul, ol)`]: {
++    [`${flow} :where(ul, ol)${notWidgetList}`]: {
+       ...bodyStyle,
+       "margin-inline-start": `${1.5 * rhythm}px`,
+       "list-style-position": `outside`,
+       "list-style-image": `none`,
+     },
+-    [`${flow} li`]: {
++    [`${flow} li${notWidgetItem}`]: {
+       "margin-block-start": `0`,
+       "margin-block-end": half,
+       padding: `0`,
+     },
+-    [`${flow} :where(li + li)`]: { "margin-block-start": `0` },
+-    [`${flow} li > :where(ul, ol)`]: {
++    [`${flow} :where(li + li)${notWidgetItem}`]: { "margin-block-start": `0` },
++    [`${flow} li${notWidgetItem} > :where(ul, ol)`]: {
+       "margin-block-start": half,
+       "margin-block-end": half,
+       "padding-block": `0`,
+@@ -78,13 +80,14 @@ export function createProseStyles({
+       },
+     // Keep the edge metadata on descendants: the container's trim propagates
+     // to its first/last line, without trimming every interior paragraph.
+-    [`${flow} li > p`]: { "margin-block-end": half },
+-    [`${flow} :where(blockquote, li, dd, figure) :last-child`]: {
+-      "margin-block-end": `0`,
+-    },
+-    [`${flow} li:last-child`]: { "margin-block-end": `0` },
++    [`${flow} li${notWidgetItem} > p`]: { "margin-block-end": half },
++    [`${flow} :where(blockquote, li${notWidgetItem}, dd, figure) :last-child`]:
++      {
++        "margin-block-end": `0`,
++      },
++    [`${flow} li${notWidgetItem}:last-child`]: { "margin-block-end": `0` },
+     // Firefox can give the marker a taller adjusted-font strut than the text.
+-    [`${flow} li::marker`]: { "line-height": `0` },
++    [`${flow} li${notWidgetItem}::marker`]: { "line-height": `0` },
+     [`${flow} :where(strong, b, dt, th)`]: { "font-weight": boldWeight },
+     [`${flow} :where(dt, th)`]: {
+       "--type-font-is-bold": `1`,
 diff --git a/src/typography/typography.ts b/src/typography/typography.ts
-index ad406cc..2a79481 100644
+index ad406cc..0318290 100644
 --- a/src/typography/typography.ts
 +++ b/src/typography/typography.ts
-@@ -51,6 +51,7 @@ import {
+@@ -51,9 +51,11 @@ import {
    flowExtraRoles,
    flowFirst,
    flowLast,
@@ -205,7 +293,11 @@ index ad406cc..2a79481 100644
    flowRoleRules,
    flowRootRules,
    flowStart,
-@@ -1058,7 +1059,7 @@ export class Typography {
++  notWidgetList,
+   ownAfterPos,
+   ownBeforeNeg,
+   type FlowRole,
+@@ -1058,7 +1060,7 @@ export class Typography {
      const rules: Stylesheet = {
        [scope]: root,
        [`${scope} .type-flow`]: { display: `flex`, "flex-direction": `column` },
@@ -214,7 +306,7 @@ index ad406cc..2a79481 100644
          "margin-block-start": `var(--type-before-offset, 0px)`,
          "margin-block-end": `var(--type-after-offset, 0px)`,
          "flex-shrink": `0`,
-@@ -1078,7 +1079,7 @@ export class Typography {
+@@ -1078,7 +1080,7 @@ export class Typography {
      }
      for (const [i, index] of [6, 5, 4, 3, 2, 1].entries())
        rules[
@@ -223,7 +315,7 @@ index ad406cc..2a79481 100644
        ] = {
          ...block(tokens[index], true),
          color: o.headerColor,
-@@ -1091,14 +1092,25 @@ export class Typography {
+@@ -1091,17 +1093,28 @@ export class Typography {
          ...block(tokens[index], true),
          color: o.headerColor,
        }
@@ -250,21 +342,44 @@ index ad406cc..2a79481 100644
 +      const flow = flowParent(scope)
        const end = `var(--type-margin-end, ${gap})`
        rules[
-         `${flow} > :where(${flowBlocks}):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))`
-@@ -1120,10 +1132,10 @@ export class Typography {
-         managed
+-        `${flow} > :where(${flowBlocks}):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))`
++        `${flow} > :where(${flowBlocks}):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${notWidgetList}`
+       ] = {
+         "margin-block-start": flowStart(`0px`),
+         "margin-block-end": flowEnd(end),
+@@ -1116,14 +1129,16 @@ export class Typography {
+         "margin-block-start": flowStart(ownBeforeNeg),
+         "margin-block-end": flowEnd(`${end} + ${ownAfterPos}`),
+       }
+-      rules[`${flow} > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)`] =
+-        managed
++      rules[
++        `${flow} > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)${notWidgetList}`
++      ] = managed
        // Match the heading selector specificity while keeping this rule last.
        for (let i = 1; i <= 6; i++) rules[`${flow} > h${i}`] = managed
 -      rules[`${flow} > ${flowFirst}`] = {
-+      rules[`${flow} > :where(${flowBlocks}, hr)${flowFirst}`] = {
-         "margin-block-start": `var(--type-before-offset, 0px)`,
-       }
+-        "margin-block-start": `var(--type-before-offset, 0px)`,
+-      }
 -      rules[`${flow} > ${flowLast}`] = {
-+      rules[`${flow} > :where(${flowBlocks})${flowLast}`] = {
++      rules[`${flow} > :where(${flowBlocks}, hr)${notWidgetList}${flowFirst}`] =
++        {
++          "margin-block-start": `var(--type-before-offset, 0px)`,
++        }
++      rules[`${flow} > :where(${flowBlocks})${notWidgetList}${flowLast}`] = {
          "margin-block-end": `calc(${end} + var(--type-after-offset, 0px))`,
        }
        rules[`${flow} > hr${flowLast}`] = {
-@@ -1159,7 +1171,7 @@ export class Typography {
+@@ -1140,7 +1155,7 @@ export class Typography {
+         lineHeight: heading ? t.headingLineHeight! : t.bodyLineHeight!,
+       })
+       const roles: FlowRole[] = [
+-        role(body, false, `:is(p, ul, ol, blockquote)${plain}`),
++        role(body, false, `:is(p, ul, ol, blockquote)${plain}${notWidgetList}`),
+         ...[6, 5, 4, 3, 2, 1].map((index, i) =>
+           role(tokens[index], true, `h${i + 1}${plain}`)
+         ),
+@@ -1159,7 +1174,7 @@ export class Typography {
        roles.push(...(options[flowExtraRoles] ?? []))
        for (const [selector, declarations] of Object.entries({
          ...flowRootRules(scope),
@@ -273,7 +388,7 @@ index ad406cc..2a79481 100644
        }))
          rules[selector] = { ...rules[selector], ...declarations }
      }
-@@ -1236,16 +1248,16 @@ export class Typography {
+@@ -1236,16 +1251,16 @@ export class Typography {
          radixFlowEnd = `var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)}) + ${ownAfterPos}`,
          radixFirst = `var(--margin-top, 0px) + var(--type-before-offset, 0px)`,
          radixLast = `var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)}) + var(--type-after-offset, 0px)`

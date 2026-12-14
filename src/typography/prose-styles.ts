@@ -1,3 +1,4 @@
+import { notWidgetItem, notWidgetList } from "./block-flow"
 import { activeFontSize, nativeFontSizeTokens } from "./font-normalization"
 import type { StyleRules } from "./typography"
 
@@ -34,7 +35,7 @@ export function createProseStyles({
       "font-kerning": `normal`,
       "font-variant-ligatures": `common-ligatures contextual`,
     },
-    [`${flow} :where(h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, iframe, img, hr, address):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))`]:
+    [`${flow} :where(h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, iframe, img, hr, address):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${notWidgetList}`]:
       {
         "margin-inline": `0`,
         "margin-block-start": `0`,
@@ -44,19 +45,19 @@ export function createProseStyles({
     [`${flow} p:where(:not(.rt-Text):not(.MuiTypography-root))`]: bodyStyle,
     // Trim and reserve the outside of the entire list, once. Applying the
     // profile to each li would enlarge every gap between list items.
-    [`${flow} :where(ul, ol)`]: {
+    [`${flow} :where(ul, ol)${notWidgetList}`]: {
       ...bodyStyle,
       "margin-inline-start": `${1.5 * rhythm}px`,
       "list-style-position": `outside`,
       "list-style-image": `none`,
     },
-    [`${flow} li`]: {
+    [`${flow} li${notWidgetItem}`]: {
       "margin-block-start": `0`,
       "margin-block-end": half,
       padding: `0`,
     },
-    [`${flow} :where(li + li)`]: { "margin-block-start": `0` },
-    [`${flow} li > :where(ul, ol)`]: {
+    [`${flow} :where(li + li)${notWidgetItem}`]: { "margin-block-start": `0` },
+    [`${flow} li${notWidgetItem} > :where(ul, ol)`]: {
       "margin-block-start": half,
       "margin-block-end": half,
       "padding-block": `0`,
@@ -79,13 +80,14 @@ export function createProseStyles({
       },
     // Keep the edge metadata on descendants: the container's trim propagates
     // to its first/last line, without trimming every interior paragraph.
-    [`${flow} li > p`]: { "margin-block-end": half },
-    [`${flow} :where(blockquote, li, dd, figure) :last-child`]: {
-      "margin-block-end": `0`,
-    },
-    [`${flow} li:last-child`]: { "margin-block-end": `0` },
+    [`${flow} li${notWidgetItem} > p`]: { "margin-block-end": half },
+    [`${flow} :where(blockquote, li${notWidgetItem}, dd, figure) :last-child`]:
+      {
+        "margin-block-end": `0`,
+      },
+    [`${flow} li${notWidgetItem}:last-child`]: { "margin-block-end": `0` },
     // Firefox can give the marker a taller adjusted-font strut than the text.
-    [`${flow} li::marker`]: { "line-height": `0` },
+    [`${flow} li${notWidgetItem}::marker`]: { "line-height": `0` },
     [`${flow} :where(strong, b, dt, th)`]: { "font-weight": boldWeight },
     [`${flow} :where(dt, th)`]: {
       "--type-font-is-bold": `1`,

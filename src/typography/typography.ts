@@ -70,6 +70,7 @@ import {
   flowRoleRules,
   flowRootRules,
   flowStart,
+  notWidgetList,
   ownAfterPos,
   ownBeforeNeg,
   type FlowRole,
@@ -1423,7 +1424,7 @@ export class Typography {
       const flow = flowParent(scope)
       const end = `var(--type-margin-end, ${gap})`
       rules[
-        `${flow} > :where(${flowBlocks}):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))`
+        `${flow} > :where(${flowBlocks}):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${notWidgetList}`
       ] = {
         "margin-block-start": flowStart(`0px`),
         "margin-block-end": flowEnd(end),
@@ -1438,14 +1439,16 @@ export class Typography {
         "margin-block-start": flowStart(ownBeforeNeg),
         "margin-block-end": flowEnd(`${end} + ${ownAfterPos}`),
       }
-      rules[`${flow} > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)`] =
-        managed
+      rules[
+        `${flow} > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)${notWidgetList}`
+      ] = managed
       // Match the heading selector specificity while keeping this rule last.
       for (let i = 1; i <= 6; i++) rules[`${flow} > h${i}`] = managed
-      rules[`${flow} > :where(${flowBlocks}, hr)${flowFirst}`] = {
-        "margin-block-start": `var(--type-before-offset, 0px)`,
-      }
-      rules[`${flow} > :where(${flowBlocks})${flowLast}`] = {
+      rules[`${flow} > :where(${flowBlocks}, hr)${notWidgetList}${flowFirst}`] =
+        {
+          "margin-block-start": `var(--type-before-offset, 0px)`,
+        }
+      rules[`${flow} > :where(${flowBlocks})${notWidgetList}${flowLast}`] = {
         "margin-block-end": `calc(${end} + var(--type-after-offset, 0px))`,
       }
       rules[`${flow} > hr${flowLast}`] = {
@@ -1462,7 +1465,7 @@ export class Typography {
         lineHeight: heading ? t.headingLineHeight! : t.bodyLineHeight!,
       })
       const roles: FlowRole[] = [
-        role(body, false, `:is(p, ul, ol, blockquote)${plain}`),
+        role(body, false, `:is(p, ul, ol, blockquote)${plain}${notWidgetList}`),
         ...[6, 5, 4, 3, 2, 1].map((index, i) =>
           role(tokens[index], true, `h${i + 1}${plain}`)
         ),
