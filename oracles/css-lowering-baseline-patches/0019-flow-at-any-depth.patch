@@ -1,5 +1,5 @@
 diff --git a/src/typography/block-flow.ts b/src/typography/block-flow.ts
-index 0c9256c..ca42598 100644
+index 0c9256c..7cb006a 100644
 --- a/src/typography/block-flow.ts
 +++ b/src/typography/block-flow.ts
 @@ -47,7 +47,7 @@ export function flowOffsets(
@@ -11,7 +11,7 @@ index 0c9256c..ca42598 100644
    roles: readonly FlowRole[],
    profile: { above: number; below: number; bleed: number }
  ): StyleRules {
-@@ -55,35 +55,99 @@ export function flowRoleRules(
+@@ -55,40 +55,106 @@ export function flowRoleRules(
    for (const role of roles) {
      const { before, after } = flowOffsets(role, profile)
      if (before > 0)
@@ -120,8 +120,17 @@ index 0c9256c..ca42598 100644
 +export const flowConsumers = `:is(${flowBlocks}, hr):not(.rt-Text, .rt-Heading, .MuiTypography-root, ${widgetList}), p.rt-Text, div.rt-Text, .rt-Heading, .MuiTypography-root:is(p, h1, h2, h3, h4, h5, h6, div)`
 +
  const unrendered = `script, style, template, link, meta, [hidden]`
++// Both weigh nothing (the `[hidden]` inside would add a class's weight), so
++// a component's or a site's own margin rule still wins over the flow's.
  /** The last rendered root child: no rendered sibling follows it. */
- export const flowLast = `:not(:has(~ :not(${unrendered})))`
+-export const flowLast = `:not(:has(~ :not(${unrendered})))`
++export const flowLast = `:where(:not(:has(~ :not(${unrendered}))))`
+ /** The first rendered root child: no rendered sibling precedes it. */
+-export const flowFirst = `:not(:not(${unrendered}) ~ *)`
++export const flowFirst = `:where(:not(:not(${unrendered}) ~ *))`
+ 
+ /** A start margin: its own (negative) term plus the previous block's. */
+ export const flowStart = (own: string) =>
 diff --git a/src/typography/mui.ts b/src/typography/mui.ts
 index ef708ec..c5def60 100644
 --- a/src/typography/mui.ts
@@ -282,7 +291,7 @@ index 08f54a4..849a719 100644
      [`${flow} :where(dt, th)`]: {
        "--type-font-is-bold": `1`,
 diff --git a/src/typography/typography.ts b/src/typography/typography.ts
-index ad406cc..0318290 100644
+index ad406cc..39d6277 100644
 --- a/src/typography/typography.ts
 +++ b/src/typography/typography.ts
 @@ -51,9 +51,11 @@ import {
@@ -347,7 +356,7 @@ index ad406cc..0318290 100644
        ] = {
          "margin-block-start": flowStart(`0px`),
          "margin-block-end": flowEnd(end),
-@@ -1116,14 +1129,16 @@ export class Typography {
+@@ -1116,16 +1129,30 @@ export class Typography {
          "margin-block-start": flowStart(ownBeforeNeg),
          "margin-block-end": flowEnd(`${end} + ${ownAfterPos}`),
        }
@@ -369,8 +378,22 @@ index ad406cc..0318290 100644
 +      rules[`${flow} > :where(${flowBlocks})${notWidgetList}${flowLast}`] = {
          "margin-block-end": `calc(${end} + var(--type-after-offset, 0px))`,
        }
++      // Headings weigh their element in the pair rules; so do their edges.
++      for (let i = 1; i <= 6; i++) {
++        rules[`${flow} > h${i}${flowFirst}`] = {
++          "margin-block-start": `var(--type-before-offset, 0px)`,
++        }
++        rules[`${flow} > h${i}${flowLast}`] = {
++          "margin-block-end": `calc(${end} + var(--type-after-offset, 0px))`,
++        }
++      }
++      rules[`${flow} > hr${flowFirst}`] = {
++        "margin-block-start": `var(--type-before-offset, 0px)`,
++      }
        rules[`${flow} > hr${flowLast}`] = {
-@@ -1140,7 +1155,7 @@ export class Typography {
+         "margin-block-end": `var(--type-margin-end, ${parseFloat(gap) - 1}px)`,
+       }
+@@ -1140,7 +1167,7 @@ export class Typography {
          lineHeight: heading ? t.headingLineHeight! : t.bodyLineHeight!,
        })
        const roles: FlowRole[] = [
@@ -379,7 +402,7 @@ index ad406cc..0318290 100644
          ...[6, 5, 4, 3, 2, 1].map((index, i) =>
            role(tokens[index], true, `h${i + 1}${plain}`)
          ),
-@@ -1159,7 +1174,7 @@ export class Typography {
+@@ -1159,7 +1186,7 @@ export class Typography {
        roles.push(...(options[flowExtraRoles] ?? []))
        for (const [selector, declarations] of Object.entries({
          ...flowRootRules(scope),
@@ -388,7 +411,7 @@ index ad406cc..0318290 100644
        }))
          rules[selector] = { ...rules[selector], ...declarations }
      }
-@@ -1236,16 +1251,16 @@ export class Typography {
+@@ -1236,16 +1263,16 @@ export class Typography {
          radixFlowEnd = `var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)}) + ${ownAfterPos}`,
          radixFirst = `var(--margin-top, 0px) + var(--type-before-offset, 0px)`,
          radixLast = `var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)}) + var(--type-after-offset, 0px)`

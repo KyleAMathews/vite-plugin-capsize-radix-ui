@@ -50,32 +50,50 @@ const arbitrary = fc.record({
 })
 type History = typeof arbitrary extends fc.Arbitrary<infer T> ? T : never
 
+// Content lists only: widget lists (MUI's List and the ARIA widget roles) and
+// their items take no prose list layout. Decision by Kyle Mathews (GitHub
+// KyleAMathews), 2026-12-14: prose layout is for content lists, not widgets.
+const widget = `:is(ul, ol):is(${[
+    `.MuiList-root`,
+    ...[
+      `menu`,
+      `menubar`,
+      `listbox`,
+      `tree`,
+      `tablist`,
+      `radiogroup`,
+      `grid`,
+      `toolbar`,
+    ].map((r) => `[role="${r}"]`),
+  ].join(`, `)})`,
+  list = `:where(:not(${widget}))`,
+  widgetItem = `:where(:not(${widget} > *))`
 // Values are numeric CSS pixels, or literal CSS keywords, from the original
 // createStyles contract. Keep rhythm and block spacing as separate inputs.
 function model(h: History) {
   const rhythm = h.size,
     gap = rhythm * h.spacing
   return {
-    ":where(h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, iframe, img, hr, address):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))":
+    [`:where(h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, iframe, img, hr, address):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${list}`]:
       {
         "margin-inline": `0`,
         "margin-block-start": `0`,
         "margin-block-end": gap,
         padding: `0`,
       },
-    ":where(ul, ol)": {
+    [`:where(ul, ol)${list}`]: {
       "margin-inline-start": 1.5 * rhythm,
       "list-style-position": `outside`,
       "list-style-image": `none`,
       "text-box": `trim-both ex alphabetic`,
     },
-    li: {
+    [`li${widgetItem}`]: {
       "margin-block-start": `0`,
       "margin-block-end": gap / 2,
       padding: `0`,
     },
-    ":where(li + li)": { "margin-block-start": `0` },
-    "li > :where(ul, ol)": {
+    [`:where(li + li)${widgetItem}`]: { "margin-block-start": `0` },
+    [`li${widgetItem} > :where(ul, ol)`]: {
       "margin-block-start": gap / 2,
       "margin-block-end": gap / 2,
       "padding-block": `0`,
@@ -87,12 +105,12 @@ function model(h: History) {
       "text-box-trim": `none`,
       "text-box-edge": `ex alphabetic`,
     },
-    "li > p": { "margin-block-end": gap / 2 },
-    ":where(blockquote, li, dd, figure) :last-child": {
+    [`li${widgetItem} > p`]: { "margin-block-end": gap / 2 },
+    [`:where(blockquote, li${widgetItem}, dd, figure) :last-child`]: {
       "margin-block-end": `0`,
     },
-    "li:last-child": { "margin-block-end": `0` },
-    "li::marker": { "line-height": `0` },
+    [`li${widgetItem}:last-child`]: { "margin-block-end": `0` },
+    [`li${widgetItem}::marker`]: { "line-height": `0` },
     ":where(strong, b, dt, th)": { "font-weight": String(h.bold) },
     blockquote: {
       "margin-inline": 1.5 * rhythm,
@@ -238,7 +256,7 @@ oracleProperty({
       !Number.isFinite(Number.parseFloat(paragraph[`line-height`]))
     )
       return fail(`authored prose line height changed`)
-    for (const suffix of [`:where(ul, ol)`, `blockquote`])
+    for (const suffix of [`:where(ul, ol)${list}`, `blockquote`])
       for (const key of [
         `font-size`,
         `font-size-adjust`,
@@ -287,8 +305,8 @@ oracleProperty({
               ...o,
               json: {
                 ...o.json,
-                [`:where(#article) li:last-child`]: {},
-                [`:where(.typography) li:last-child`]: {},
+                [`:where(#article) li${widgetItem}:last-child`]: {},
+                [`:where(.typography) li${widgetItem}:last-child`]: {},
               },
             },
           }

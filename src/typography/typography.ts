@@ -1451,6 +1451,18 @@ export class Typography {
       rules[`${flow} > :where(${flowBlocks})${notWidgetList}${flowLast}`] = {
         "margin-block-end": `calc(${end} + var(--type-after-offset, 0px))`,
       }
+      // Headings weigh their element in the pair rules; so do their edges.
+      for (let i = 1; i <= 6; i++) {
+        rules[`${flow} > h${i}${flowFirst}`] = {
+          "margin-block-start": `var(--type-before-offset, 0px)`,
+        }
+        rules[`${flow} > h${i}${flowLast}`] = {
+          "margin-block-end": `calc(${end} + var(--type-after-offset, 0px))`,
+        }
+      }
+      rules[`${flow} > hr${flowFirst}`] = {
+        "margin-block-start": `var(--type-before-offset, 0px)`,
+      }
       rules[`${flow} > hr${flowLast}`] = {
         "margin-block-end": `var(--type-margin-end, ${parseFloat(gap) - 1}px)`,
       }
