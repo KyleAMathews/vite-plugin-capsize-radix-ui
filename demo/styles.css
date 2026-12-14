@@ -868,10 +868,10 @@ svg {
 .journal-meta .rt-Badge {
   letter-spacing: 1px;
 }
-.journal-view .type-prose > h1 {
+.journal-view .demo-prose > h1 {
   letter-spacing: -1px;
 }
-.journal-view .type-prose > .article-deck {
+.journal-view .demo-prose > .article-deck {
   color: var(--demo-text-muted);
 }
 .article-byline {
@@ -941,23 +941,23 @@ svg {
   color: #7b896c;
 }
 /* The rule uses the existing prose inset; it adds no padding to the text. */
-.app-preview .type-prose blockquote {
+.app-preview .demo-prose blockquote {
   position: relative;
   color: #5c704e;
 }
-.app-preview .type-prose blockquote::before {
+.app-preview .demo-prose blockquote::before {
   content: "";
   position: absolute;
   inset-block: 0;
   inset-inline-start: calc(var(--type-space-3) * -1);
   border-inline-start: 2px solid var(--accent-8);
 }
-.type-prose a {
+.demo-prose a {
   color: color-mix(in srgb, var(--accent-11) 75%, var(--accent-12));
   text-decoration-color: var(--accent-7);
   text-underline-offset: 3px;
 }
-.type-prose :not(pre) > code {
+.demo-prose :not(pre) > code {
   background: #eeeee5;
   padding: 0.05em 0.3em;
   border-radius: 3px;
@@ -1046,7 +1046,7 @@ svg {
 }
 
 .test-clipping .rt-Heading,
-.test-clipping .type-prose p,
+.test-clipping .demo-prose p,
 .test-clipping .type-control-label {
   overflow: hidden;
 }

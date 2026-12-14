@@ -152,7 +152,7 @@ const atomOf = (
 })
 const node = (atom: Atom, ...children: Node[]): Node => ({ atom, children })
 const prose = node(
-  atomOf(`div`, { extras: [`type-prose`] }),
+  atomOf(`div`),
   node(atomOf(`h2`)),
   node(atomOf(`p`)),
   node(atomOf(`p`), node(atomOf(`code`))),

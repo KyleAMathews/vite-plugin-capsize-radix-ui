@@ -828,7 +828,7 @@ async function auditApp(
               document.querySelector(`.journal-view blockquote`)!
             )
           const fixture = document.createElement(`article`)
-          fixture.className = `type-prose`
+          fixture.className = ``
           fixture.innerHTML =
             `<div style="font-size:${h.size * 2}px;line-height:${h.size * 3}px"><table><thead><tr><th>Heading <code>x</code></th></tr></thead><tbody><tr><td>Body</td></tr></tbody></table></div><dl><dt>Term <code>x</code></dt><dd>Definition</dd></dl><p><abbr>CSS</abbr></p>` +
             [0, 1, 3]

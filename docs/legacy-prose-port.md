@@ -1,7 +1,7 @@
 # typography.js prose behavior
 
 The new compiler now includes the content defaults from typography.js's
-`packages/typography/src/utils/createStyles.js`, scoped beneath `.type-prose`.
+`packages/typography/src/utils/createStyles.js`, scoped beneath `.typography` at any depth.
 Source: [typography.js v0.16.24, commit 497b7128](https://github.com/KyleAMathews/typography.js/blob/497b7128fa4d00b2a9db3a473b8096d11f3fa85f/packages/typography/src/utils/createStyles.js).
 
 The spacing unit is the normalized body font size, independent of measured

@@ -72,14 +72,15 @@ inherit }` and normalize's `body { margin: 0 }`. `baseReset: false`
    the library's rhythm(). A rule such as `paddingLeft: rhythm(5 / 8)` keeps
    its typography.js width only when multiplied by the old leading, as in
    step 3.
-5. **Mark the prose.** typography.js styled every element globally; the
-   engine styles headings, paragraphs and lists inside an element with the
-   `type-prose` class (inside the `.typography` root the plugin puts on
-   `<html>`). Outside it, a heading keeps the browser's size and inherits the
-   body's line height, so multi-line titles overlap. Put `type-prose` on a
-   plain wrapper around the page's content and on the element that holds the
-   Markdown HTML, never on an element with its own layout styles: the theme
-   sets `display: flex` and resets margins there.
+5. **Prose needs no class.** typography.js styled every element globally; the
+   engine styles headings, paragraphs and lists at any depth inside the
+   `.typography` root the plugin puts on `<html>`, in normal block flow. Each
+   element's last child keeps its bottom margin, which collapses with what
+   follows, as in typography.js. Lists, quotes, definition lists and tables
+   keep their own nested spacing. To change the space after an element, set
+   `--type-margin-end` on it (for example `style={{ "--type-margin-end":
+rhythm(2) }}`); a plain `marginBottom` also works, but it drops the engine's
+   compensation for that pair.
 6. **Expect the faces to change size slightly.** The engine sizes each face to
    the reference lowercase height, so a face with a small x-height (Cooper
    Hewitt) comes out about 5% larger than its nominal size, the same way in

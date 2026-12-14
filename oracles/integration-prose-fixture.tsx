@@ -162,7 +162,6 @@ export function mount(input: {
       : ([`flex`, `grid`] as const).map((kind) => (
           <div
             key={kind}
-            className="type-prose"
             data-variant={`${host}-${kind}`}
             style={
               kind === `flex`
@@ -220,6 +219,21 @@ export function mount(input: {
     const parent = document.querySelector(`[data-managed="${host}"]`)!,
       p = parent.getBoundingClientRect(),
       els = [...parent.children] as HTMLElement[],
+      ps = getComputedStyle(parent),
+      // The flow's edges pass through an unpadded block parent as in plain
+      // CSS: its first child's start margin and last child's end margin
+      // collapse out of it and are part of the flow's extent (decisions by
+      // Kyle Mathews, 2026-12-12: the end edge is open; 2026-12-13: flow at
+      // any depth, the scope root alone contains its start edge).
+      open = (side: `Top` | `Bottom`) =>
+        ps.display === `block` &&
+        parseFloat(ps[`padding${side}`]) < 1 / 64 &&
+        parseFloat(ps[`border${side}Width`]) < 1 / 64,
+      firstChild = parent.firstElementChild,
+      opening =
+        open(`Top`) && firstChild
+          ? parseFloat(getComputedStyle(firstChild).marginTop)
+          : 0,
       raw = [
         ...document.querySelectorAll(`[data-raw-${host}] [data-node]`),
       ] as HTMLElement[],
@@ -240,7 +254,7 @@ export function mount(input: {
       }),
       baselines = els.flatMap((el) =>
         [...el.querySelectorAll(`[data-baseline]`)].map(
-          (m) => m.getBoundingClientRect().top - p.top
+          (m) => m.getBoundingClientRect().top - p.top + opening
         )
       ),
       trimFloors = els.map((_, i) => {
@@ -254,16 +268,9 @@ export function mount(input: {
         el.remove()
         return n
       })
-    // An open end edge lets the last child's end margin collapse out of the
-    // flow root; it is part of the flow's extent (decision by Kyle Mathews,
-    // 2026-12-12: the flow root's end edge is open, as in typography.js).
-    const ps = getComputedStyle(parent),
-      lastChild = parent.lastElementChild,
+    const lastChild = parent.lastElementChild,
       trailing =
-        ps.display === `block` &&
-        parseFloat(ps.paddingBottom) < 1 / 64 &&
-        parseFloat(ps.borderBottomWidth) < 1 / 64 &&
-        lastChild
+        open(`Bottom`) && lastChild
           ? parseFloat(getComputedStyle(lastChild).marginBottom)
           : 0
     const containers = Object.fromEntries(
@@ -281,7 +288,7 @@ export function mount(input: {
     ) as Record<`flex` | `grid`, number[] | null>
     return {
       containers,
-      height: p.height + trailing,
+      height: p.height + opening + trailing,
       baselines,
       requests,
       trimFloors,

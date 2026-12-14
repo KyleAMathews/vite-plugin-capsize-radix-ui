@@ -131,7 +131,7 @@ export function Scope({
       <style>{packet.css}</style>
       {content}
       {nested && (
-        <div className="type-prose">
+        <div>
           <Scope host={host} packet={nested} id="nested" />
         </div>
       )}

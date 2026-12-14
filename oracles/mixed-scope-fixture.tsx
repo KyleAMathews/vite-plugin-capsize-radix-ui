@@ -71,7 +71,7 @@ export function Roles({ packet }: { packet: ScopePacket }) {
     </span>
   )
   return (
-    <div className="type-prose" data-scope-roles>
+    <div data-scope-roles>
       {host === `radix` ? (
         <>
           <R.Text as="p" size="3" data-role="body">
@@ -329,7 +329,7 @@ async function mount({
           Marked paragraph root
         </p>
         <Scope packet={outer} id="outer">
-          <div className="type-prose">
+          <div>
             <p {...inner.rootProps} id="nested-boundary">
               Marked paragraph root
             </p>
@@ -341,7 +341,7 @@ async function mount({
           </div>
         </Scope>
         <Scope packet={neighbor} id="neighbor">
-          <div className="type-prose" id="portal-target" />
+          <div id="portal-target" />
         </Scope>
       </>
     )

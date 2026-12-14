@@ -38,7 +38,7 @@ export function App() {
   return (
     <Theme {...integration.rootProps}>
       <style>{integration.css}</style>
-      <article className="type-prose">
+      <article>
         <h1>A theme in your app</h1>
         <p>Text follows the same relationships.</p>
       </article>

@@ -182,7 +182,7 @@ async function measurements(page) {
         p = document.createElement(`p`),
         first = document.createElement(`span`),
         last = document.createElement(`span`)
-      host.className = `type-prose`
+      host.className = `demo-prose`
       host.style.cssText = `position:fixed;left:-12000px;top:0;width:max-content;visibility:hidden;`
       p.style.whiteSpace = `pre`
       for (const marker of [first, last])
@@ -486,7 +486,7 @@ async function referenceAndInjection(page) {
     const host = document.createElement(`div`)
     host.id = `generic-test`
     host.className = `radix-themes`
-    host.innerHTML = `<h1 id="receiving-heading" class="rt-Heading rt-r-size-3">Heading</h1><span id="receiving-bold-text" class="rt-Text rt-r-weight-bold">Bold interface text</span><strong id="receiving-strong" class="rt-Strong">Bold</strong><div class="type-prose"><code id="thin-letters">iiii</code><br/><code id="wide-letters">WWWW</code></div>`
+    host.innerHTML = `<h1 id="receiving-heading" class="rt-Heading rt-r-size-3">Heading</h1><span id="receiving-bold-text" class="rt-Text rt-r-weight-bold">Bold interface text</span><strong id="receiving-strong" class="rt-Strong">Bold</strong><div class="demo-prose"><code id="thin-letters">iiii</code><br/><code id="wide-letters">WWWW</code></div>`
     host.style.cssText = `position:fixed;left:-10000px;top:0;width:max-content;`
     document.body.append(host)
     try {
@@ -572,7 +572,7 @@ async function interactions(page, name) {
   )
   await page.getByRole(`tab`, { name: `Journal`, exact: true }).click()
   assert.equal(
-    await page.locator(`.journal-view article.type-prose h1`).count(),
+    await page.locator(`.journal-view article.demo-prose h1`).count(),
     1
   )
   report.interactions.push({

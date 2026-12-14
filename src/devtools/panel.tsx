@@ -429,7 +429,8 @@ export function TypographyDevtools<P extends TypographyPreset>({
             />
             <p className="control-hint">
               Indents apply only to continuing paragraphs. Headings and other
-              blocks keep their spacing.
+              blocks keep their spacing. To change the space after one element,
+              set --type-margin-end on it.
             </p>
           </ControlField>
           {settings.paragraphSeparation?.mode === `indent` && (

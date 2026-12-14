@@ -190,9 +190,11 @@ function createMuiScalarThemeOptions(
           marginBlockEnd: `calc(var(--type-margin-end, 0px) + var(--type-after-offset))`,
           flexShrink: 0,
         },
-      // Managed block flow (block-flow.ts): the carry keeps sibling pairs
-      // additive; the first child's start and the last child's end carry none.
-      [`${flowParent(`.${className}`)} > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)`]:
+      // Managed block flow (block-flow.ts): keyed pair offsets; the first
+      // child's start and the last child's end take their whole offsets. The
+      // leading `*` keeps Emotion from reading a selector that starts with a
+      // pseudo-class as one on `&`.
+      [`*${flowParent(`.${className}`)} > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)`]:
         {
           // sx mt is the author's own top margin (plain CSS); mb is its end space.
           marginBlockStart: flowStart(

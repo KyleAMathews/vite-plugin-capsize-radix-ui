@@ -1166,7 +1166,15 @@ function unscope(items: Item[]): Item[] {
           ? {
               ...child,
               selectors: child.selectors.flatMap((s) =>
-                legacySelector(s, root, limit, rootGuard, contentGuard)
+                scopeAlternatives(s).flatMap((alternative) =>
+                  legacySelector(
+                    alternative,
+                    root,
+                    limit,
+                    rootGuard,
+                    contentGuard
+                  )
+                )
               ),
             }
           : child.children && !scopePrelude.test(child.prelude)
@@ -1208,14 +1216,20 @@ function legacySelector(
   const build = (inner: boolean) => {
     const out = parts.map((p, i) => {
       const compound = replaceScope(p.compound, root, limit)
+      // A compound followed by a sibling combinator shares its parent with a
+      // guarded compound; @scope matches it even when it is a scoping limit
+      // (a foreign or nested root), so it takes no guard of its own.
+      const sibling = /^\s*[+~]/.test(parts[i + 1]?.combinator ?? ``)
       const guard = roots[i]
         ? i === subject
           ? rootGuard
           : ``
-        : contentGuard +
-          (i === subject && chained && !inner
-            ? `:where(:not(${root} ${limit} *))`
-            : ``)
+        : sibling
+          ? ``
+          : contentGuard +
+            (i === subject && chained && !inner
+              ? `:where(:not(${root} ${limit} *))`
+              : ``)
       return p.combinator + insertBeforePseudo(compound, guard)
     })
     const nested = inner ? ` :where(${limit})` : ``
@@ -1233,6 +1247,86 @@ function legacySelector(
     return out.join(``)
   }
   return chained ? [build(false), build(true)] : [build(false)]
+}
+
+/**
+ * A top-level `:where(:scope, …)` compound is either the root or something
+ * else; each alternative becomes its own selector so the root one keeps the
+ * root's handling (a nested same-theme root is its own scope's `:scope`).
+ * `:where` weighs nothing, so the split keeps every specificity.
+ */
+function scopeAlternatives(selector: string): string[] {
+  const parts = compounds(selector.trim())
+  for (const [n, part] of parts.entries()) {
+    const c = part.compound
+    for (let i = 0, depth = 0; i < c.length; i++) {
+      const ch = c[i]
+      if (ch === `\\`) i = escapeEnd(c, i)
+      else if (ch === `"` || ch === `'`) {
+        for (i++; i < c.length && c[i] !== ch; i++) if (c[i] === `\\`) i++
+      } else if (depth === 0 && c.startsWith(`:where(`, i)) {
+        const open = i + `:where(`.length,
+          close = closingParen(c, open)
+        const items = splitTopLevel(c.slice(open, close))
+        if (items.length > 1 && items.some((x) => x === `:scope`)) {
+          const rest = items.filter((x) => x !== `:scope`)
+          const join = (inner: string) =>
+            parts
+              .map((p, k) =>
+                k === n
+                  ? p.combinator + c.slice(0, open) + inner + c.slice(close)
+                  : p.combinator + p.compound
+              )
+              .join(``)
+          return [
+            ...scopeAlternatives(join(`:scope`)),
+            ...scopeAlternatives(join(rest.join(`, `))),
+          ]
+        }
+        i = close
+      } else if (ch === `(` || ch === `[`) depth++
+      else if (ch === `)` || ch === `]`) depth--
+    }
+  }
+  return [selector]
+}
+
+/** Index of the `)` closing the group that starts at `from`. */
+function closingParen(text: string, from: number) {
+  let depth = 0
+  for (let i = from; i < text.length; i++) {
+    const c = text[i]
+    if (c === `\\`) i = escapeEnd(text, i)
+    else if (c === `"` || c === `'`) {
+      for (i++; i < text.length && text[i] !== c; i++) if (text[i] === `\\`) i++
+    } else if (c === `(` || c === `[`) depth++
+    else if (c === `)` || c === `]`) {
+      if (depth === 0) return i
+      depth--
+    }
+  }
+  return text.length
+}
+
+/** Comma-separated items at the top level of `text`, trimmed. */
+function splitTopLevel(text: string) {
+  const items: string[] = []
+  let depth = 0,
+    start = 0
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if (c === `\\`) i = escapeEnd(text, i)
+    else if (c === `"` || c === `'`) {
+      for (i++; i < text.length && text[i] !== c; i++) if (text[i] === `\\`) i++
+    } else if (c === `(` || c === `[`) depth++
+    else if (c === `)` || c === `]`) depth--
+    else if (c === `,` && depth === 0) {
+      items.push(text.slice(start, i).trim())
+      start = i + 1
+    }
+  }
+  items.push(text.slice(start).trim())
+  return items
 }
 
 /** Top-level compounds, each with the combinator text before it. */

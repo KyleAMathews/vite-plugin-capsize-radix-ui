@@ -134,7 +134,7 @@ function PlainPreview({ theme }: { theme: Typography }) {
     <>
       <style>{theme.toString()}</style>
       <article className="typography preview-card">
-        <div className="type-prose">
+        <div className="demo-prose">
           <h2>Quarterly notes</h2>
           <p>
             The same foundation, in plain HTML. Headings, paragraphs and{` `}

@@ -570,7 +570,7 @@ async function receive(p: H): Promise<Reading> {
           },
           h(
             `div`,
-            { className: `type-prose` },
+            {},
             h(
               `blockquote`,
               { ...props(`tree`) },

@@ -173,7 +173,7 @@ function prepare(h: ScalarInlineHistory) {
   )
   if (!roles.ok) return { outcome: roles.result }
   const markup =
-    `<main class="${packet.rootProps.className}" data-typography-scope=""><section class="type-prose">` +
+    `<main class="${packet.rootProps.className}" data-typography-scope=""><section>` +
     scalarInlineRoles
       .map((role) => {
         const tag = role === `body` ? `p` : `h1`

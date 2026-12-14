@@ -56,7 +56,7 @@ export function Landing({
       <header className="hero">
         <p className="kicker">Typography for the web, in any font</p>
         <div className={landingScope}>
-          <div className="type-prose hero-specimen">
+          <div className="demo-prose hero-specimen">
             <h1>{active?.title ?? `Your pairing`}</h1>
             <p>
               Pick any two fonts. Headings, text, inputs and buttons line up,
@@ -132,7 +132,7 @@ export function Landing({
             <figcaption>With this library</figcaption>
             <div className={landingScope}>
               <div
-                className="type-prose swap"
+                className="demo-prose swap"
                 style={themed}
                 data-shift="theme"
               >
@@ -177,7 +177,7 @@ export function Landing({
           <figure className="panel">
             <figcaption>With this library</figcaption>
             <div className={landingScope}>
-              <div className="type-prose flow theme-flow">
+              <div className="demo-prose flow theme-flow">
                 <h3>Notes from the field</h3>
                 <p>Short paragraphs, set on a quiet grid.</p>
                 <p>Each one starts where you expect it.</p>

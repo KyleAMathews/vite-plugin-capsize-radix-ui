@@ -109,7 +109,6 @@ const tailwind = [
   `text-9xl`,
 ] as const
 export const extras = [
-  `type-prose`,
   `type-flow`,
   `type-control`,
   `type-control-frame`,

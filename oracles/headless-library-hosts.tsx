@@ -197,8 +197,8 @@ export function LibraryWidgets({
 }
 
 // The library's own modal/dialog, portalled, carrying portalProps. As in any
-// app, its title and body sit in a .type-prose container, where headings take
-// the heading role (outside prose or flow, an h1 keeps the browser's styles).
+// app, its title and body sit in the scope, where headings take the heading
+// role and prose spacing at any depth.
 // Headless UI
 // always portals to its own root under <body>, so it cannot portal into a
 // neighboring scope (portalInside); the oracle records that as a limit.
@@ -227,7 +227,7 @@ export function LibraryDialog({
           style={style}
           aria-label="Library dialog"
         >
-          <div className="type-prose">
+          <div>
             <Aria.Heading slot="title" level={1}>
               {title}
             </Aria.Heading>
@@ -241,7 +241,7 @@ export function LibraryDialog({
     return (
       <HUI.Dialog open onClose={() => {}}>
         <HUI.DialogPanel {...portalProps} id="portal" style={style}>
-          <div className="type-prose">
+          <div>
             <HUI.DialogTitle as="h1">{title}</HUI.DialogTitle>
             <HUI.DialogDescription>{body}</HUI.DialogDescription>
           </div>
@@ -254,7 +254,7 @@ export function LibraryDialog({
       <ArkPortal container={container ? ref : undefined}>
         <ArkDialog.Positioner>
           <ArkDialog.Content {...portalProps} id="portal" style={style}>
-            <div className="type-prose">
+            <div>
               <ArkDialog.Title asChild>
                 <h1>{title}</h1>
               </ArkDialog.Title>

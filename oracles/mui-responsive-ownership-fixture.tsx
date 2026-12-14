@@ -258,7 +258,7 @@ async function mount(
                 Request
               </MuiTypography>
               {h.mounted && (
-                <section className="type-prose">
+                <section>
                   <p data-role="semantic-body">Body</p>
                   <h1 data-role="semantic-header">Heading</h1>
                 </section>

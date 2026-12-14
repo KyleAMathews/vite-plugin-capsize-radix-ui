@@ -155,7 +155,7 @@ export function Scene({
   return (
     <ThemeProvider theme={theme}>
       <div {...packet.rootProps}>
-        <section className="type-prose">
+        <section>
           <NativeTypography
             component={h.tag}
             variant="body1"

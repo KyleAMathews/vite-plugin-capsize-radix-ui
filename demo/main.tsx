@@ -1325,7 +1325,7 @@ function Journal() {
           6 MIN READ
         </Text>
       </div>
-      <article className="type-prose">
+      <article className="demo-prose">
         <h1>
           Make room for
           <br />
@@ -1430,7 +1430,7 @@ function Specimen({ theme }: { theme: Typography }) {
           </div>
         ))}
       </div>
-      <div className="specimen-prose type-prose">
+      <div className="specimen-prose demo-prose">
         <h2>The details make the difference.</h2>
         <p data-testid="specimen-body">
           ÁÉÍÓÚ ÅÄÖ Çgjpqy — a little texture, a little personality.

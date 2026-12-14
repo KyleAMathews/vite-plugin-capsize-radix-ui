@@ -1369,7 +1369,7 @@ export class Typography {
     const rules: StyleRules = {
       [scope]: root,
       [`${scope} .type-flow`]: { display: `flex`, "flex-direction": `column` },
-      [`:where(${scope} .type-flow) > :where(p, h1, h2, h3, h4, h5, h6)`]: {
+      [`:where(${scope} .type-flow) > :is(p, h1, h2, h3, h4, h5, h6)`]: {
         "margin-block-start": `var(--type-before-offset, 0px)`,
         "margin-block-end": `var(--type-after-offset, 0px)`,
         "flex-shrink": `0`,
@@ -1403,10 +1403,11 @@ export class Typography {
         color: o.headerColor,
       }
     // .type-flow's own margins outrank the prose element rules, which now reach
-    // every element in the scope (decision 2026-12-13): same zero weight, so
-    // it comes after them.
+    // every element in the scope (decision 2026-12-13): it weighs its element's
+    // own selector, as the heading rules do (a site's class rule still wins),
+    // and comes after them.
     {
-      const key = `:where(${scope} .type-flow) > :where(p, h1, h2, h3, h4, h5, h6)`
+      const key = `:where(${scope} .type-flow) > :is(p, h1, h2, h3, h4, h5, h6)`
       const typeFlow = rules[key]
       delete rules[key]
       rules[key] = typeFlow

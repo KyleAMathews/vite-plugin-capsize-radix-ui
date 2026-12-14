@@ -1,7 +1,7 @@
 /**
  * Mantine integration. Real Mantine (v8) components render inside the
  * library's Mantine scope (createMantineThemeOptions) beside the library's own
- * prose roles (`p`, `h1`–`h6` and inline `code` in `.type-prose`), which are
+ * prose roles (`p`, `h1`–`h6` and inline `code` in the scope), which are
  * the references:
  *
  * - roles: Mantine Text takes the body role (the scope's `p`), each Text size

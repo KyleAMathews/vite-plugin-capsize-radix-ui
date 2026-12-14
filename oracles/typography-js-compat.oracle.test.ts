@@ -96,7 +96,7 @@ function theme(h: History, warnings: string[] = []) {
   }
 }
 
-const markup = `<div class="typography" id="root"><div class="type-prose">
+const markup = `<div class="typography" id="root"><div>
 <p id="p">Body text with <a id="a" href="#">a link</a>, <a id="site" class="site-link" href="#">a site-styled link</a> and <code id="code">inline code</code>.</p>
 <h3 id="h3">A third-level heading</h3>
 <h3 id="sh3" class="site-h3">A site-styled heading</h3>

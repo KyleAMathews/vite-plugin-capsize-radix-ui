@@ -48,7 +48,7 @@ export function DecorationSamples({ h }: { h: DemoPlan }) {
         <H.Heading id="explicit-heading" {...props} style={style}>
           Explicit heading
         </H.Heading>
-        <div className="type-prose" id="wrapper-prose">
+        <div id="wrapper-prose">
           <H.Heading>Heading</H.Heading>
           <H.Text as="p">First paragraph</H.Text>
           <H.Text as="p">Second paragraph</H.Text>
@@ -59,7 +59,7 @@ export function DecorationSamples({ h }: { h: DemoPlan }) {
             Authored paragraph
           </H.Text>
         </div>
-        <div className="type-prose" id="raw-prose">
+        <div id="raw-prose">
           <h2>Heading</h2>
           <p>First paragraph</p>
           <p>Second paragraph</p>

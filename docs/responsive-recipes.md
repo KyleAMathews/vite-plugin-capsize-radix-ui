@@ -91,7 +91,7 @@ paragraphSeparation: { mode: "indent", indent: bodySize(1.5) }
 ```
 
 Indent mode indents the first line only when a paragraph immediately follows
-another paragraph in `.type-prose`. It removes that boundary's implicit gap.
+another paragraph in the same flow parent inside `.typography`. It removes that boundary's implicit gap.
 Opening paragraphs and paragraphs after headings, lists or quotes remain flush;
 structural block gaps remain. Explicit native Radix/MUI margins, including zero,
 still take priority on their authored edge. Profile compensation remains intact.
@@ -118,8 +118,8 @@ Every core/adapter stylesheet emits:
 | `--type-paragraph-indent` | Reference indent; zero in gap mode                      |
 | `--type-block-gap`        | Structural block spacing, independent of paragraph mode |
 
-Managed `.type-prose` already applies these relationships. Do not add a second
-stack gap to it. App CSS can use the public tokens for its own composition.
+Prose inside `.typography` already applies these relationships. Do not add a
+stack gap to its parents. App CSS can use the public tokens for its own composition.
 
 The DevTools panel exposes paragraph mode, indent amount, query target,
 container name and breakpoint body size/scale ratio. Hosts forward the optional

@@ -190,14 +190,14 @@ function prepare(h: IsolatedSourceHistory) {
   const markup =
     h.producer === `shadcn`
       ? packet.root +
-        `<section class="type-prose">` +
+        `<section>` +
         sample(`body-bare`) +
         sample(`heading-bare`) +
         `<dl>${sample(`dt-bare`)}</dl>` +
         `<table><thead><tr>${sample(`th-bare`)}</tr></thead></table>` +
         `</section></main>`
       : packet.root +
-        `<section class="type-prose">` +
+        `<section>` +
         sample(`body-bare`) +
         sample(`body-alias`) +
         sample(`heading-alias`) +

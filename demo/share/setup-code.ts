@@ -159,8 +159,8 @@ export function App() {
       <style>{theme.toString()}</style>
       {/* Everything inside .typography gets the theme. */}
       <main className="typography">
-        {/* Semantic headings and paragraphs inside .type-prose. */}
-        <article className="type-prose">
+        {/* Headings and paragraphs at any depth get prose spacing. */}
+        <article>
           <h1>A different voice.</h1>
           <p>The same foundation.</p>
         </article>

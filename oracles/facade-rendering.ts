@@ -94,7 +94,7 @@ function fixture(radix: boolean, count: number) {
       (_, i) =>
         `<div data-target="helper-` + i + `">` + lines(`helper-` + i) + `</div>`
     ).join(``) +
-    `<article class="type-prose"><p data-target="body">` +
+    `<article><p data-target="body">` +
     lines(`body`) +
     `</p><p data-target="next">` +
     lines(`next`) +

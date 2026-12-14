@@ -224,7 +224,7 @@ export function Scope({
       <style>{packet.css}</style>
       <Roles host={host} packet={packet} h={h} />
       {nested && (
-        <div className="type-prose">
+        <div>
           <Scope
             host={host}
             packet={nested}
@@ -380,7 +380,7 @@ async function mount({
     `data-typography-scope`,
     h.portalInside
   )
-  document.body.className = h.portalInside ? `type-prose` : ``
+  document.body.className = ``
   if (h.outerLast) {
     const main = document.getElementById(`main`)!
     main.append(main.querySelector(`:scope >style`)!)

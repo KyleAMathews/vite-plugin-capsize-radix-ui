@@ -6,7 +6,7 @@ const { rhythm, scale } = typography
 export default function Index() {
   return (
     <main>
-      <article className="type-prose" id="prose">
+      <article id="prose">
         <h1>A rhythm of your own</h1>
         <p>
           Ordinary text with <strong>emphasis</strong>, <em>italics</em> and

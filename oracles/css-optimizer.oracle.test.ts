@@ -68,7 +68,7 @@ const classes = [
   `rt-Text`,
   `rt-Heading`,
   `rt-Code`,
-  `type-prose`,
+  `typography`,
   `type-flow`,
   `MuiTypography-root`,
   `font-medium`,

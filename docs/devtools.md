@@ -105,7 +105,10 @@ registered client-style receiving remain separate work.
 App layouts can consume the [shared spacing and prose tokens](spacing-tokens.md).
 Recreate the adapter output from the edited configuration so tokens and text
 geometry update together. `density` affects layout spacing; prose gap follows
-normalized body font size and `blockMarginBottom`.
+normalized body font size and `blockMarginBottom`. The panel's paragraph hint
+points to `--type-margin-end`, the variable that changes the space after one
+element while the engine keeps its offsets exact (see
+[author spacing](spacing-tokens.md#author-spacing)).
 
 ## Responsive and paragraph controls
 

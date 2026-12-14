@@ -341,7 +341,7 @@ function compile(h: H) {
     )
   const content = (
     <>
-      <article className="type-prose">
+      <article>
         {p(`first`, true)}
         {p(`second`)}
         {heading}

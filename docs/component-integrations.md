@@ -154,7 +154,7 @@ if (mui.status === "ready") {
 }
 ```
 
-The returned CSS covers ordinary HTML and `.type-prose` content; native MUI
+The returned CSS covers ordinary HTML and prose at any depth in the scope; native MUI
 components receive their geometry through ThemeProvider. Spread `mui.portalProps`
 on Dialog and Menu (their root slot), and on other portalled wrappers that
 contain typography. Dialog and Menu retain the active body color and label
@@ -427,9 +427,9 @@ With the Base UI packet:
   inherit the body role with no props.
 - `frameProps` on the field that wraps the input (React Aria `TextField`,
   Headless UI `Field`, Ark `Field.Root`) and `inputProps` on the input.
-- Headings take the heading role inside `.type-prose` or as children of
-  `.type-flow`, as everywhere else. Put a dialog's title and body in one: a bare
-  `<h2>` from a dialog title keeps the browser's own heading styles.
+- Headings take the heading role anywhere inside the scope, as everywhere
+  else. A dialog that portals out of the scope needs `portalProps` on its
+  root, or its `<h2>` keeps the browser's own heading styles.
 
 With the shadcn adapter, build your Tailwind components on the library with
 shadcn's classes and its `data-slot` hooks: `data-slot="button"` on buttons,

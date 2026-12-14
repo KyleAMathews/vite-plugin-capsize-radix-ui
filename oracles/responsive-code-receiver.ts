@@ -198,11 +198,7 @@ function prepare(h: History) {
       e(
         M.ThemeProvider,
         { theme },
-        e(
-          `main`,
-          packet.rootProps,
-          e(`article`, { className: `type-prose` }, ...content())
-        )
+        e(`main`, packet.rootProps, e(`article`, {}, ...content()))
       )
     )
   let html: string

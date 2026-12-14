@@ -13,7 +13,7 @@ assigning a raw reference-size token to `font-size` is not equivalent.
 | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | Workspace cards, headings, tables, actions, footer       | Generated spacing tokens and normalized component text roles                                         |
 | Project name and description                             | `.type-flow` with a token gap; both lines retain profile compensation                                |
-| Journal paragraphs, headings, lists and quotes           | Generated `.type-prose` defaults                                                                     |
+| Journal paragraphs, headings, lists and quotes           | Generated prose defaults in `.typography`                                                            |
 | Quote rule                                               | Decoration positioned in the existing prose inset; no additional text padding                        |
 | Inline code                                              | Automatic 92% actual lowercase matching from the surrounding source face                             |
 | Preformatted code                                        | Independent code-block size/leading; horizontal scrolling                                            |

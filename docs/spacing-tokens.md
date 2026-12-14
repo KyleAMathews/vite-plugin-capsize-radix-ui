@@ -65,13 +65,32 @@ List-item gap also supplies the engine's default nested-list separation.
 These values describe the authored reference geometry: a deeper profile or a
 different normalized font does not increase them.
 
-Use `.type-prose` for the complete paragraph, heading, nested-list and terminal
-block defaults. It already supplies the prose gap and profile compensation.
-Adding a stack `gap` to `.type-prose` would add extra spacing. Custom composition
-can combine `--type-block-gap` with `--type-before-offset` and
-`--type-after-offset`, as the generated rules do. Preserve those corrections
-when overriding managed margins. Ordinary unnormalized content can use the
+Prose at any depth inside `.typography` gets the complete paragraph, heading,
+nested-list and terminal block defaults in normal block flow. Those margins
+already include the prose gap and profile compensation, so adding a stack `gap`
+to a parent would add extra spacing. Ordinary unnormalized content can use the
 block-gap value directly in its own margin rules.
+
+### Author spacing
+
+Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-13: author space is
+end-only.
+
+- Set `--type-margin-end` on an element to change the space after it. The
+  engine adds its profile offsets for that pair, so the gap from one text box
+  to the next is exactly the value you set.
+- A raw `margin-bottom` from your CSS also applies, because the flow rules have
+  zero specificity. It replaces the positive offsets for that pair: the
+  previous element's after-offset and the next element's before-offset. The
+  space then comes out smaller than the same value as `--type-margin-end` by
+  those two offsets, which for the built-in profiles is less than half of each
+  element's line height plus half the next element's cap height.
+- Top margins are your own and follow plain CSS: they collapse with the
+  previous margin in block flow and add to it in flex or grid.
+- `.type-flow` is the opt-in flex column for a `gap` you set yourself.
+
+The same rules hold in a block parent, a flex column without gap, or a grid,
+because each pair's offsets have opposite signs on its two sides.
 
 Changing line height alone preserves these spacing values. With body size16px,
 `theme.rhythm()` returns `"16px"` and `theme.rhythm(.5)` returns `"8px"`, even

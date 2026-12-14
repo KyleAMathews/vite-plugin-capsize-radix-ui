@@ -37,7 +37,7 @@ the same pattern for the next library, such as Chakra UI or Ant Design.
   - Apply the library's global baseline (for example `box-sizing`) to its own section only, so it doesn't change the other hosts on the page.
   - Every host must produce a sample.
 - **A new `oracles/<library>-integration.oracle.test.ts`**, modeled on the Mantine one.
-  - It renders real components beside the library's own prose roles (`p`, `h1`–`h6` and inline `code` inside `.type-prose`), which are the references.
+  - It renders real components beside the library's own prose roles (`p`, `h1`–`h6` and inline `code` inside the `.typography` scope), which are the references.
   - Its laws:
     - **roles:** body, sizes and headings;
     - **control frames:** the library's own heights, whatever the input line box;

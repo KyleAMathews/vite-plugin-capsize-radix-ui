@@ -238,7 +238,7 @@ width rather than wrapping at spaces.
     <span className="type-control-label">Ågyp · Save</span>
   </Button>
   <TextField.Root defaultValue="Zürich" />
-  <article className="type-prose">
+  <article>
     <h1>A rhythm of your own</h1>
     <p>
       Ordinary inline <strong>emphasis</strong> stays in the flow.
@@ -248,8 +248,8 @@ width rather than wrapping at spaces.
 ```
 
 Load generated CSS after Radix CSS. Keep the theme scope on the component
-ancestor. Portal content also needs that scope. `.type-prose` receives semantic
-headings, paragraph geometry, code families and rhythm spacing. Inline emphasis
+ancestor. Portal content also needs that scope. Semantic headings, paragraph
+geometry, code families and rhythm spacing apply at any depth in the scope. Inline emphasis
 and links retain normal inline layout. Flex buttons need the protected label
 wrapper; inputs retain native padding and receive a profile-based minimum
 control height. Arbitrary CSS overrides of these measures are outside this
@@ -341,15 +341,17 @@ outside the colored frame, with a potential contrast issue. Native frame/profile
 placement is separate from universal ink containment. No paint threshold was
 loosened and the stress failure remains open.
 
-The generated `.type-prose` rules carry typography.js’s block, nested-list,
+The generated prose rules carry typography.js’s block, nested-list,
 inline and table spacing defaults into both CSS adapters. See
 [the prose port notes](legacy-prose-port.md) for the inherited relationships
 and their adaptations to normalized text boxes.
 
 Managed composition uses an Inter reference frame for layout and retains the
-larger protected text box for clipping safety. `.type-prose` applies this to
-paragraphs, headings, lists and quotes; nested lists/quotes reserve their
-outside only once. `.type-flow` provides a flex column for ordinary paragraphs
+larger protected text box for clipping safety. Block flow at any depth in
+`.typography` applies this to paragraphs, headings, lists and quotes through
+per-pair offsets; nested lists/quotes reserve their outside only once. Set
+`--type-margin-end` on an element to change the space after it (see
+[author spacing](spacing-tokens.md#author-spacing)). `.type-flow` provides a flex column for ordinary paragraphs
 and headings; author its `gap` and container padding normally. The Radix and
 MUI adapters apply the same accounting to supported native text in their
 native stacks (and Radix Grid). Native spacing steps keep their own ratios.

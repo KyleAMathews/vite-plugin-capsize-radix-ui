@@ -58,10 +58,17 @@ export function flowRoleRules(
       rules[`${parent} > :has(+ ${role.selector})`] = {
         "--type-next-before": `${before}px`,
       }
-    if (after < 0)
+    if (after < 0) {
       rules[`${parent} > ${role.selector} + *`] = {
         "--type-prev-after": `${after}px`,
       }
+      // A next sibling that takes no flow start margin (a plain div, a
+      // component) cannot carry the negative part, so this block keeps it on
+      // its own end; the pair's sum is unchanged.
+      rules[`${parent} > ${role.selector}:has(+ :not(${flowConsumers}))`] = {
+        "--type-next-before": `${after}px`,
+      }
+    }
   }
   return rules
 }
@@ -102,6 +109,13 @@ export function flowRootRules(scope: string): StyleRules {
 
 /** Elements the prose base rule spaces; inline replaced ones excluded. */
 export const flowBlocks = `h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, address`
+
+/**
+ * The elements that take a flow start margin (and so read the previous
+ * block's keyed negative term): the spaced blocks, hr, and the Radix and MUI
+ * text roles.
+ */
+export const flowConsumers = `:is(${flowBlocks}, hr):not(.rt-Text, .rt-Heading, .MuiTypography-root), p.rt-Text, div.rt-Text, .rt-Heading, .MuiTypography-root:is(p, h1, h2, h3, h4, h5, h6, div)`
 
 const unrendered = `script, style, template, link, meta, [hidden]`
 /** The last rendered root child: no rendered sibling follows it. */

@@ -40,5 +40,7 @@ heading line heights. These prose values are independent of density.
 
 See [the shared token contract](spacing-tokens.md) for the complete tables,
 context/DevTools handoff, native framework scale differences and the profile
-corrections required by custom prose composition. Use `.type-prose` for the
-engine's complete prose defaults; adding a stack gap would double its spacing.
+corrections required by custom prose composition. Prose at any depth inside
+`.typography` gets the engine's complete defaults; adding a stack gap would
+double its spacing. Set `--type-margin-end` on an element to change the space
+after it.

@@ -250,7 +250,7 @@ async function main() {
           .getByRole(`textbox`, { name: `Search projects`, exact: true })
           .fill(``)
         await page.getByRole(`tab`, { name: `Journal`, exact: true }).click()
-        await page.locator(`.journal-view .type-prose h1`).waitFor()
+        await page.locator(`.journal-view .demo-prose h1`).waitFor()
         assert.equal(
           await page
             .getByRole(`tab`, { name: `Journal`, exact: true })

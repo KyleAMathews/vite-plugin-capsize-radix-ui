@@ -42,7 +42,7 @@ function render(scene: CodeScene) {
           <style>{css}</style>
           <div className="semantic">
             {scrollBox(<pre data-overflow="semantic">{longLines}</pre>)}
-            <article className="type-prose">
+            <article>
               <p data-lines="plain">
                 {marker}Before x<br />
                 {marker}After x
@@ -446,7 +446,7 @@ function render(scene: CodeScene) {
             </p>
 
             {nativeCodeOrders.map(({ id, steps }) => (
-              <p key={id} className="type-prose">
+              <p key={id}>
                 {steps.reduceRight<React.ReactNode>((node, step) => {
                   if (step === `native`)
                     return <R.Text weight={nativeWeightName}>{node}</R.Text>
@@ -455,7 +455,7 @@ function render(scene: CodeScene) {
                 }, sample(id))}
               </p>
             ))}
-            <R.Text className="type-prose" weight={nativeWeightName}>
+            <R.Text weight={nativeWeightName}>
               {reduce(<R.Code>{sample(`radix-reduced-weight`)}</R.Code>)}
             </R.Text>
 

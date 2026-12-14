@@ -77,7 +77,7 @@ export function mount(plan: MantinePlan) {
         <style>{mantine.css}</style>
         <section {...mantine.rootProps} style={{ width: 640, margin: 12 }}>
           {/* The library's own semantic elements (its prose roles): the references. */}
-          <div className="type-prose">
+          <div>
             <p data-ref="p">
               Hxy <code data-ref="code">code()</code>
             </p>

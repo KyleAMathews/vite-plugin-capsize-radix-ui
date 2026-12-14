@@ -32,7 +32,7 @@ export function modifySource(source: string, control: string) {
       returned,
       control === `alias-comment`
         ? `return "/* allowed alias serialization */ " + this.toString(options)`
-        : `return this.toString(options) + " " + (options?.scope ?? ".typography") + " .type-prose h6{line-height:999px!important}"`
+        : `return this.toString(options) + " " + (options?.scope ?? ".typography") + " h6{line-height:999px!important}"`
     )
   }
   const product = /^throw-(construct|inject)-(A-return|A|B)$/.exec(control)

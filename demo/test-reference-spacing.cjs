@@ -44,7 +44,7 @@ async function main() {
         root.id = `reference-spacing-fixture`
         root.style.cssText = `position:absolute;left:-10000px;top:0;width:600px`
         const marker = `<span data-baseline style="display:inline;font-size:0;line-height:0;font-size-adjust:none;vertical-align:baseline"></span>`
-        root.innerHTML = `<article class="type-prose" style="padding:24px;white-space:nowrap"><p>${marker}Agypqj Åë<br>${marker}Second line</p><p>${marker}Next paragraph<br>${marker}Last line</p></article>`
+        root.innerHTML = `<article class="demo-prose" style="padding:24px;white-space:nowrap"><p>${marker}Agypqj Åë<br>${marker}Second line</p><p>${marker}Next paragraph<br>${marker}Last line</p></article>`
         document.head.append(style)
         document.body.append(root)
         const rows = []
