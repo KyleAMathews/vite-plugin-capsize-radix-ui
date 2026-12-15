@@ -1,5 +1,5 @@
 diff --git a/src/typography/block-flow.ts b/src/typography/block-flow.ts
-index 0c9256c..7cb006a 100644
+index 0c9256c..b87ee80 100644
 --- a/src/typography/block-flow.ts
 +++ b/src/typography/block-flow.ts
 @@ -47,7 +47,7 @@ export function flowOffsets(
@@ -11,7 +11,7 @@ index 0c9256c..7cb006a 100644
    roles: readonly FlowRole[],
    profile: { above: number; below: number; bleed: number }
  ): StyleRules {
-@@ -55,40 +55,106 @@ export function flowRoleRules(
+@@ -55,40 +55,111 @@ export function flowRoleRules(
    for (const role of roles) {
      const { before, after } = flowOffsets(role, profile)
      if (before > 0)
@@ -120,11 +120,17 @@ index 0c9256c..7cb006a 100644
 +export const flowConsumers = `:is(${flowBlocks}, hr):not(.rt-Text, .rt-Heading, .MuiTypography-root, ${widgetList}), p.rt-Text, div.rt-Text, .rt-Heading, .MuiTypography-root:is(p, h1, h2, h3, h4, h5, h6, div)`
 +
  const unrendered = `script, style, template, link, meta, [hidden]`
+-/** The last rendered root child: no rendered sibling follows it. */
+-export const flowLast = `:not(:has(~ :not(${unrendered})))`
 +// Both weigh nothing (the `[hidden]` inside would add a class's weight), so
 +// a component's or a site's own margin rule still wins over the flow's.
- /** The last rendered root child: no rendered sibling follows it. */
--export const flowLast = `:not(:has(~ :not(${unrendered})))`
-+export const flowLast = `:where(:not(:has(~ :not(${unrendered}))))`
++/**
++ * The last rendered root child: no rendered sibling follows it. Spelled with
++ * `of S` rather than `:not(:has(~ …))`: Firefox re-evaluates a subsequent-
++ * sibling :has() on every sibling change, which made style updates several
++ * times slower.
++ */
++export const flowLast = `:where(:nth-last-child(1 of :not(${unrendered})))`
  /** The first rendered root child: no rendered sibling precedes it. */
 -export const flowFirst = `:not(:not(${unrendered}) ~ *)`
 +export const flowFirst = `:where(:not(:not(${unrendered}) ~ *))`

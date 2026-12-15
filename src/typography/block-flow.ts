@@ -151,8 +151,13 @@ export const flowConsumers = `:is(${flowBlocks}, hr):not(.rt-Text, .rt-Heading, 
 const unrendered = `script, style, template, link, meta, [hidden]`
 // Both weigh nothing (the `[hidden]` inside would add a class's weight), so
 // a component's or a site's own margin rule still wins over the flow's.
-/** The last rendered root child: no rendered sibling follows it. */
-export const flowLast = `:where(:not(:has(~ :not(${unrendered}))))`
+/**
+ * The last rendered root child: no rendered sibling follows it. Spelled with
+ * `of S` rather than `:not(:has(~ …))`: Firefox re-evaluates a subsequent-
+ * sibling :has() on every sibling change, which made style updates several
+ * times slower.
+ */
+export const flowLast = `:where(:nth-last-child(1 of :not(${unrendered})))`
 /** The first rendered root child: no rendered sibling precedes it. */
 export const flowFirst = `:where(:not(:not(${unrendered}) ~ *))`
 
