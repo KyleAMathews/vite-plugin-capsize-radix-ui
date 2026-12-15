@@ -1,4 +1,5 @@
 import { snappedPx } from "./font-size-grid"
+import { createTextStyle } from "./text-style"
 import { optimizeStylesheet, splitStylesheet } from "./css-optimizer"
 import { scopeStyles } from "./scope-styles"
 import { unnestedRules } from "./stylesheet-shape"
@@ -103,10 +104,38 @@ function createShadcnScalarThemeOptions(
   // Tailwind prefixes such as 2xl need an escaped leading CSS identifier digit.
   const utilityRules = (prefix = ``) => {
     const requests = Object.entries(nativeText).map(([name, ratio]) => ({
+      name,
+      className: `${prefix.replace(/^[0-9]/, (digit) => `\\3${digit} `)}text-${name}`,
       selector: `:scope :where(.${prefix.replace(/^[0-9]/, (digit) => `\\3${digit} `)}text-${name})`,
       size: base * ratio,
       ratio,
     }))
+    // Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-15: the adapter
+    // maps utilities. Tailwind's utilities sit in a cascade layer, which any
+    // unlayered element rule beats, so on an element the theme styles the
+    // utility's step is restated unlayered with the class's weight: the
+    // author's utility wins and the text keeps the theme's size, line height
+    // and trim for that step.
+    const styled = requests.map(({ name, className, size }) => {
+      const line = typography.resolveLineHeight(
+        size,
+        typography.options.baseLineHeight
+      )!
+      const trim = createTextStyle({
+        fontSize: size,
+        lineHeight: line / size,
+        profile: typography.options.profile,
+      })
+      return `:scope .${className}:where(p, h1, h2, h3, h4, h5, h6, ul, ol, li, blockquote) {\n${declarations(
+        {
+          "font-size": `var(--text-${name})`,
+          "line-height": `var(--tw-leading, var(--text-${name}--line-height))`,
+          "text-box": trim[`text-box`]!,
+          "padding-block-start": trim[`padding-block-start`]!,
+          "padding-block-end": trim[`padding-block-end`]!,
+        }
+      )}\n}`
+    })
     const inputs = requests.map(
       ({ selector, ratio }) =>
         `${selector}:where(input[data-slot="input"]) {\n  line-height: ${inputLine(ratio)};\n}`
@@ -130,6 +159,7 @@ function createShadcnScalarThemeOptions(
           })}\n}`
       ),
       ...inputs,
+      ...styled,
     ].join(`\n`)
   }
   const utilityCSS = [
