@@ -113,9 +113,10 @@ function createShadcnScalarThemeOptions(
     // Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-15: the adapter
     // maps utilities. Tailwind's utilities sit in a cascade layer, which any
     // unlayered element rule beats, so on an element the theme styles the
-    // utility's step is restated unlayered with the class's weight: the
-    // author's utility wins and the text keeps the theme's size, line height
-    // and trim for that step.
+    // utility's step is restated unlayered with the class's weight (0,1,0):
+    // the author's utility wins over the element rules and the text keeps the
+    // theme's size, line height and trim for that step. The adapter's own
+    // slot roles (the dialog title, below) still win by order.
     const styled = requests.map(({ name, className, size }) => {
       const line = typography.resolveLineHeight(
         size,
@@ -126,7 +127,7 @@ function createShadcnScalarThemeOptions(
         lineHeight: line / size,
         profile: typography.options.profile,
       })
-      return `:scope .${className}:where(p, h1, h2, h3, h4, h5, h6, ul, ol, li, blockquote) {\n${declarations(
+      return `:scope :where(.${className}:is(p, h1, h2, h3, h4, h5, h6, ul, ol, li, blockquote)) {\n${declarations(
         {
           "font-size": `var(--text-${name})`,
           "line-height": `var(--tw-leading, var(--text-${name}--line-height))`,
