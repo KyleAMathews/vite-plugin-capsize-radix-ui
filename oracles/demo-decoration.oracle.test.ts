@@ -5,7 +5,7 @@
  * server wrapper markup are observed after each settled font/settings update.
  *
  * ```tsx
- * <Text as="p"/> // → no implicit browser paragraph margins outside managed prose
+ * <Text as="p"/> // → flow spacing in a scope; no browser margins outside any
  * <Text as="p" mt="3" style={{marginBottom:11}}/> // → authored top and bottom margins
  * <Badge><Dot/><Label/></Badge> // → centered4pxdot with one spacing-step gap
  * ```
@@ -13,9 +13,13 @@
  * margin:0 would hide the symptom but override managed prose correction. The
  * ordinary wrapper reset must yield to explicit props and contextual composition.
  *
- * For every supported ordinary Text/Heading, implicit block margins are zero;
- * explicit margins retain their authored values and managed prose matches raw
- * semantic prose at the same settings. For every status Badge, the dot and label
+ * For every supported ordinary Text/Heading inside a scope, the implicit
+ * block margins are the flow spacing the same element gets without the
+ * wrapper's own reset; outside any scope they are zero. Explicit margins
+ * retain their authored values and managed prose matches raw semantic prose
+ * at the same settings. Decision by Kyle Mathews (GitHub KyleAMathews),
+ * 2026-12-15: ordinary component text inside `.typography` takes flow
+ * spacing, as Radix Text paragraphs do (2026-12-13: flow at any depth). For every status Badge, the dot and label
  * centers match its frame and their horizontal separation is.25bodyrhythm,
  * unless explicit styles override those defaults.
  * Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: repair the BaseUI
@@ -97,9 +101,9 @@ for (const law of [`component margins`, `badge composition`] as const)
     law: {
       statement:
         law === `component margins`
-          ? `For every ordinary wrapper, implicit margins are zero, explicit spacing wins and managed prose preserves semantic reference spacing.`
+          ? `For every ordinary wrapper, implicit margins are the flow spacing inside a scope and zero outside any, explicit spacing wins and managed prose preserves semantic reference spacing.`
           : `For every status Badge without authored alignment/gap, dot and label are centered with one quarter rhythm separation; explicit style overrides those defaults.`,
-      authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: repair screenshot status badge and unintended demo spacing; existing authored margin/prose laws.`,
+      authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: repair screenshot status badge and unintended demo spacing; existing authored margin/prose laws. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-15: ordinary component text inside .typography takes flow spacing, as Radix Text paragraphs do; outside any scope the wrappers keep no browser margins.`,
       limits: `Actual demo client/SSR wrappers;4fonts,finite sizes/leading/profiles. No full CSS/native-input paint claim.`,
     },
     histories: {
@@ -179,7 +183,12 @@ for (const law of [`component margins`, `badge composition`] as const)
         const top = (rhythm * Number(h.marginStep)) / 4
         return {
           top,
-          bottom: h.marginBottomOverride ? 11 : h.marginKind === `my` ? top : 0,
+          // Unauthored bottom: the flow spacing (decision 2026-12-15).
+          bottom: h.marginBottomOverride
+            ? 11
+            : h.marginKind === `my`
+              ? top
+              : null,
           gap: h.badgeMode === `gap` || h.badgeMode === `both` ? 9 : rhythm / 4,
           align:
             h.badgeMode === `align` || h.badgeMode === `both`
@@ -250,18 +259,28 @@ for (const law of [`component margins`, `badge composition`] as const)
           if (law === `component margins`) {
             if (
               !marginRows(d.defaultMargins, 4) ||
-              d.defaultMargins.some(
-                (a) => a.length !== 4 || a.some((v) => !near(v, 0, 0.02))
+              !marginRows(d.flowMargins, 4) ||
+              d.defaultMargins.some((a, j) =>
+                a.some((v, k) => !near(v, d.flowMargins[j][k], 0.02))
               )
             )
               return fail(
-                `implicit ${receiving} component margins: ${JSON.stringify(d.defaultMargins)}`
+                `implicit ${receiving} component margins: ${JSON.stringify(d.defaultMargins)} vs flow ${JSON.stringify(d.flowMargins)}`
+              )
+            if (
+              !marginRows(d.outsideMargins, 2) ||
+              d.outsideMargins.some((a) => a.some((v) => !near(v, 0, 0.02)))
+            )
+              return fail(
+                `${receiving} component margins outside any scope: ${JSON.stringify(d.outsideMargins)}`
               )
             if (
               !marginRows(d.explicitMargins, 2) ||
+              !marginRows(d.explicitFlowMargins, 2) ||
               d.explicitMargins.some(
-                (a) =>
-                  !near(a[0], m[i].top, 0.02) || !near(a[2], m[i].bottom, 0.02)
+                (a, j) =>
+                  !near(a[0], m[i].top, 0.02) ||
+                  !near(a[2], m[i].bottom ?? d.explicitFlowMargins[j][2], 0.02)
               )
             )
               return fail(`authored margin lost`)
@@ -318,6 +337,8 @@ for (const law of [`component margins`, `badge composition`] as const)
               `zero prose height`,
               `negative prose height`,
               `browser paragraph margins`,
+              `wrapper reset inside the scope`,
+              `browser margins outside any scope`,
             ]
           : [
               `zero badge height`,
@@ -368,6 +389,15 @@ for (const law of [`component margins`, `badge composition`] as const)
                 break
               case `browser paragraph margins`:
                 d.defaultMargins[0][0] = 16
+                break
+              // The old reset: no flow spacing for component text in a scope.
+              case `wrapper reset inside the scope`:
+                d.defaultMargins = d.defaultMargins.map((row) =>
+                  row.map(() => 0)
+                )
+                break
+              case `browser margins outside any scope`:
+                d.outsideMargins[0][0] = 16
                 break
               case `dot pressed against label`:
                 d.label.right += d.dot.right - d.label.left

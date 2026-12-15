@@ -1,5 +1,5 @@
 import React from "react"
-import { DecorationSamples } from "./demo-decoration-fixture"
+import { DecorationSamples, OutsideSamples } from "./demo-decoration-fixture"
 import { renderToStaticMarkup } from "react-dom/server"
 import * as H from "../demo/headless-components"
 import { Badge } from "../demo/shadcn/badge"
@@ -103,6 +103,7 @@ export function renderDemoMarkup(h: DemoPlan) {
             )}
           </H.HeadlessPreviewProvider>
         </div>
+        <OutsideSamples h={h} theme={theme} />
       </>
     )
   })

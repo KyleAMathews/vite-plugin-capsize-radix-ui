@@ -1,5 +1,5 @@
 import React from "react"
-import { DecorationSamples } from "./demo-decoration-fixture"
+import { DecorationSamples, OutsideSamples } from "./demo-decoration-fixture"
 import { sampleDecoration } from "./demo-decoration-sample"
 import { createRoot } from "react-dom/client"
 import { flushSync } from "react-dom"
@@ -129,6 +129,7 @@ async function mount({ h, anchors }: { h: DemoPlan; anchors: Anchor[] }) {
               )}
             </H.HeadlessPreviewProvider>
           </div>
+          <OutsideSamples h={h} theme={theme} />
         </>
       )
     )

@@ -1,5 +1,28 @@
 import * as H from "../demo/headless-components"
 import type { DemoPlan } from "./demo-receiving-fixture"
+import type { Typography } from "../src/typography"
+
+// The same wrappers outside any typography scope.
+export function OutsideSamples({
+  h,
+  theme,
+}: {
+  h: DemoPlan
+  theme: Typography
+}) {
+  return (
+    <div id="outside-samples">
+      <H.HeadlessPreviewProvider host={h.host} theme={theme}>
+        <H.Text id="outside-paragraph" as="p" size="3">
+          Outside paragraph
+        </H.Text>
+        <H.Heading id="outside-heading" size="3">
+          Outside heading
+        </H.Heading>
+      </H.HeadlessPreviewProvider>
+    </div>
+  )
+}
 
 // Real client and SSR requests share context. The raw semantic sibling supplies
 // the independent managed-prose relation, including authored margin priority.

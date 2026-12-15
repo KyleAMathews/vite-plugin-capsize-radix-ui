@@ -28,6 +28,32 @@ export function sampleDecoration() {
       `default-root-paragraph`,
       `default-root-heading`,
     ].map((id) => margins(document.getElementById(id)!)),
+    // The same element without the wrapper's own reset: the flow spacing a
+    // plain element gets in that place.
+    flowMargins: [
+      `default-paragraph`,
+      `default-heading`,
+      `default-root-paragraph`,
+      `default-root-heading`,
+    ].map((id) => {
+      const el = document.getElementById(id)!
+      el.classList.remove(`demo-headless-text`)
+      const m = margins(el)
+      el.classList.add(`demo-headless-text`)
+      return m
+    }),
+    explicitFlowMargins: [`explicit-paragraph`, `explicit-heading`].map(
+      (id) => {
+        const el = document.getElementById(id)!
+        el.classList.remove(`demo-headless-text`)
+        const m = margins(el)
+        el.classList.add(`demo-headless-text`)
+        return m
+      }
+    ),
+    outsideMargins: [`outside-paragraph`, `outside-heading`].map((id) =>
+      margins(document.getElementById(id)!)
+    ),
     explicitMargins: [`explicit-paragraph`, `explicit-heading`].map((id) =>
       margins(document.getElementById(id)!)
     ),
