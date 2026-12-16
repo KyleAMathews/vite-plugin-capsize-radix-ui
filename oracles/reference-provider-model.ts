@@ -11,9 +11,21 @@ export function referenceLineHeight(
   return supplied[String(size)] ?? Number.NaN
 }
 
-/** Required core quarter-step roles; exact API keys, not interpolated values. */
+/**
+ * Required reference sizes, in request order: the nine core quarter-step
+ * tokens, then typography.js's h1–h6 steps (5/5, 3/5, 2/5, 0, -1/5, -1.5/5),
+ * which the default headings use. Each size is requested once. Exact API
+ * keys, not interpolated values. Decision by Kyle Mathews (GitHub
+ * KyleAMathews), 2026-12-12: the default scale is typography.js's; Radix's
+ * token steps apply only with the Radix adapter.
+ */
 export function coreReferenceSizes(base: number, ratio: number) {
-  return [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2].map(
-    (step) => base * ratio ** step
-  )
+  return [
+    ...new Set(
+      [
+        ...[-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2],
+        ...[5 / 5, 3 / 5, 2 / 5, 0 / 5, -1 / 5, -1.5 / 5],
+      ].map((step) => base * ratio ** step)
+    ),
+  ]
 }

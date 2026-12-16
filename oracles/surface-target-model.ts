@@ -53,10 +53,15 @@ export function plan(h: History) {
     color: heading ? headingColor : bodyColor,
   })
   const targets = [role(`plain`, `plain`, `root`, false, 0)]
+  // h6 is typography.js's scale(-1.5/5), or Radix's token step -1/4 with the
+  // Radix adapter. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12:
+  // the default scale is typography.js's; Radix's token steps apply only with
+  // the Radix adapter.
+  const h6 = m.adapter === `radix` ? -0.25 : -1.5 / 5
   for (const context of [`flow`, `prose`]) {
     targets.push(
       role(context + `-body`, `bare-body`, context, false, 0),
-      role(context + `-h6`, `bare-h6`, context, true, -0.25)
+      role(context + `-h6`, `bare-h6`, context, true, h6)
     )
     if (m.adapter === `radix`)
       for (let n = 1; n <= 9; n++)

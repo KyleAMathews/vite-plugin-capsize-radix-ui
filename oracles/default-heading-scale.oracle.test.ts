@@ -1,12 +1,12 @@
 /**
  * This oracle owns the heading scale each stylesheet adapter emits for
- * h1–h6 inside managed prose.
+ * h1–h6 in the typography scope.
  *
  * ```ts
  * new Typography({ baseFontSize: `16px` }).toJSON()
- * // → `.typography .type-prose h2:where(…)` at reference size 16 × 2^(3/5)
+ * // → `:where(.typography) h2:where(…)` at reference size 16 × 2^(3/5)
  * new Typography({ baseFontSize: `16px` }).toJSON({ adapter: `radix` })
- * // → `.typography .type-prose h2:where(…)` at reference size 16 × 2^(3/4)
+ * // → `:where(.typography) h2:where(…)` at reference size 16 × 2^(3/4)
  * ```
  *
  * The default theme (the css adapter, and Base UI, which has no scale of its
@@ -98,7 +98,7 @@ function driver(h: History, observe: (c: string, v: unknown) => void) {
     >
     const headings: Heading[] = [1, 2, 3, 4, 5, 6].map((n) => {
       const key = Object.keys(json).find((k) =>
-        new RegExp(`\\.type-prose h${n}:where\\(`).test(k)
+        new RegExp(`^:where\\(\\.typography\\) h${n}:where\\(`).test(k)
       )
       const rule = key ? json[key] : undefined
       if (!rule) return null
@@ -158,9 +158,9 @@ oracleProperty({
   id: `default-heading-scale`,
   owns: [`src/typography/typography.ts#Typography.toJSON`],
   law: {
-    statement: `For every theme, the css and Base UI adapters size prose h1–h6 at typography.js's scale steps (5/5, 3/5, 2/5, 0, −1/5, −1.5/5 of baseFontSize × scaleRatio^s) and the Radix adapter at Radix's token steps (1, 3/4, 1/2, 1/4, 0, −1/4), each with headerLineHeight times its reference size (with a normal heading leading, the supplied reference's normal line height at that size, which the theme requests), within 1/30px.`,
+    statement: `For every theme, the css and Base UI adapters size h1–h6 in the typography scope at typography.js's scale steps (5/5, 3/5, 2/5, 0, −1/5, −1.5/5 of baseFontSize × scaleRatio^s) and the Radix adapter at Radix's token steps (1, 3/4, 1/2, 1/4, 0, −1/4), each with headerLineHeight times its reference size (with a normal heading leading, the supplied reference's normal line height at that size, which the theme requests), within 1/30px.`,
     authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the default scale is typography.js's (headings and scale() as typography.js computes them); Radix's token steps apply only with the Radix adapter; each adapter follows its host's scale. typography.js 0.16.24: createStyles.js "Set header sizes" (h1 = scale(5/5) … h6 = scale(-1.5/5), lineHeight = options.headerLineHeight); index.js scale() = modularscale(value, scaleRatio) × baseFontSize.`,
-    limits: `Bases 9–72px, ratios 1–3, header leading .9–1.6 or normal from a synthetic snapshot; css, base-ui and radix adapters; toJSON's managed prose heading rules. Physical (normalized) sizes, MUI/shadcn/Mantine host scales, responsive variants, scale()'s returned line height and rendering are not judged.`,
+    limits: `Bases 9–72px, ratios 1–3, header leading .9–1.6 or normal from a synthetic snapshot; css, base-ui and radix adapters; toJSON's scoped heading rules. Physical (normalized) sizes, MUI/shadcn/Mantine host scales, responsive variants, scale()'s returned line height and rendering are not judged.`,
   },
   histories: {
     fixed: [] as { name: string; history: History }[],

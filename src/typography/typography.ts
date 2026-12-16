@@ -1508,9 +1508,8 @@ export class Typography {
       })
       const roles: FlowRole[] = [
         role(body, false, `:is(p, ul, ol, blockquote)${plain}${notWidgetList}`),
-        ...[6, 5, 4, 3, 2, 1].map((index, i) =>
-          role(tokens[index], true, `h${i + 1}${plain}`)
-        ),
+        // The flow's heading roles are the heading rules' own tokens.
+        ...headingTokens.map((t, i) => role(t, true, `h${i + 1}${plain}`)),
       ]
       if (adapter === `radix`) {
         // Omitted Text size inherits the surrounding (body) role.

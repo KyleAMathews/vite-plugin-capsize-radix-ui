@@ -185,6 +185,12 @@ function settings(root: Raw, local?: Raw) {
     coverage: { sets: [`basic-latin`], samples: [] },
   }
 }
+// A theme requests its nine token sizes, then typography.js's h1–h6 sizes
+// (5/5, 3/5, 2/5, 0, -1/5, -1.5/5), which the default headings use; complete
+// evidence answers all of them. Decision by Kyle Mathews (GitHub
+// KyleAMathews), 2026-12-12: the default scale is typography.js's.
+const tokenSteps = [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2]
+const themeSteps = [...tokenSteps, 5 / 5, 3 / 5, 2 / 5, 0 / 5, -1 / 5, -1.5 / 5]
 function normal(size: number) {
   return Math.round((size * 1.23 + 0.17) * 64) / 64
 }
@@ -194,10 +200,7 @@ function suppliedNormal(h: History) {
   for (const local of [undefined, h.local, h.sibling]) {
     const o = settings(h.root, local),
       b = Number.parseFloat(o.baseFontSize)
-    const steps =
-      h.evidence === `body-only`
-        ? [0]
-        : [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2]
+    const steps = h.evidence === `body-only` ? [0] : themeSteps
     if (h.evidence !== `missing`)
       for (const step of steps)
         table[String(b * o.scaleRatio ** step)] = normal(
@@ -225,11 +228,7 @@ function prediction(h: History, local?: Raw) {
     options.baseLineHeight === `normal` || options.headerLineHeight === `normal`
   const missingSizes = needsNormal
     ? [
-        ...new Set(
-          [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2].map(
-            (step) => size * options.scaleRatio ** step
-          )
-        ),
+        ...new Set(themeSteps.map((step) => size * options.scaleRatio ** step)),
       ].filter((n) => table[String(n)] === undefined)
     : []
   return {
@@ -681,7 +680,7 @@ function near(a: unknown, b: number | null) {
         Number.isFinite(a) &&
         Math.abs(a - b) <= 1e-10 * Math.max(1, Math.abs(b))
 }
-const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: approved context/quantity slice, explicit spacing dependencies, inherited context overrides and profile-independent placement.`
+const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: approved context/quantity slice, explicit spacing dependencies, inherited context overrides and profile-independent placement. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the default scale is typography.js's (headings and scale() as typography.js computes them); Radix's token steps apply only with the Radix adapter; each adapter follows its host's scale.`
 const limits = `Finite bounded settings described above; controlled exact normal evidence; one-level contexts; no responsive, semantic composition, invalid-number or browser-paint claim.`
 const keys = [`root`, `local`, `sibling`] as const
 const properties = [
@@ -754,7 +753,7 @@ const properties = [
   {
     id: `context-css-handoff`,
     law: `context CSS handoff`,
-    statement: `For every selected context, scoped CSS carries its resolved body size, line height and font families when normal evidence is ready, and incomplete evidence remains visible; every @font-face rule a context emits agrees with every other context's rule for the same family, weight, style and source.`,
+    statement: `For every selected context, scoped CSS carries its resolved body size, line height and font families when normal evidence is ready, and incomplete evidence remains visible, listing the missing token sizes and then typography.js's h1–h6 sizes; every @font-face rule a context emits agrees with every other context's rule for the same family, weight, style and source.`,
     check: (_h: History, o: Outcome, m: Model) => {
       const registrations = keys
         .map((key) => o[key])
@@ -813,19 +812,19 @@ const properties = [
           JSON.stringify(defaultBodyFamily)
             ? systemFamilyValue
             : e.options.bodyFontFamily
-            .map((name) =>
-              [
-                `serif`,
-                `sans-serif`,
-                `monospace`,
-                `system-ui`,
-                `ui-serif`,
-                `ui-monospace`,
-              ].includes(name)
-                ? name
-                : JSON.stringify(name)
-            )
-            .join(`, `))
+                .map((name) =>
+                  [
+                    `serif`,
+                    `sans-serif`,
+                    `monospace`,
+                    `system-ui`,
+                    `ui-serif`,
+                    `ui-monospace`,
+                  ].includes(name)
+                    ? name
+                    : JSON.stringify(name)
+                )
+                .join(`, `))
         )
           return `selected font did not reach scoped CSS`
         if (
@@ -872,6 +871,32 @@ for (const p of properties)
     calibrations: [
       ...(p.id === `context-css-handoff`
         ? [
+            {
+              name: `missing evidence omits the heading sizes`,
+              law: p.law,
+              history: { constructed: `missing normal body` },
+              corrupt: (trace: readonly Observation[]) =>
+                trace.map((item) => {
+                  const o = item.value as Outcome
+                  if (!o?.ok) return item
+                  const copy = { ...o } as Record<string, unknown>
+                  for (const key of keys) {
+                    const snapshot = o[key]
+                    if (snapshot)
+                      copy[key] = {
+                        ...snapshot,
+                        status: {
+                          ...snapshot.status,
+                          missingSizes: snapshot.status.missingSizes.slice(
+                            0,
+                            tokenSteps.length
+                          ),
+                        },
+                      }
+                  }
+                  return { ...item, value: copy }
+                }),
+            },
             {
               name: `conflicting face`,
               law: p.law,

@@ -562,8 +562,8 @@ oracleProperty({
   id: `base-ui-return-wiring`,
   owns: [`src/typography/base-ui.ts#createBaseUIThemeOptions`],
   law: {
-    statement: `For every ready Base UI output, root and portal props mark the requested scope, opt-in control props name exact classes targeted by its CSS, and unresolved normal returns requested sizes in order.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: omitted normal uses deterministic bundled Inter metrics without browser measurement; supplied custom snapshots use exact keys and incomplete custom normal stays unverified. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21/22: scoped Base UI support, reusable opt-in control props and visible structured missing evidence.`,
+    statement: `For every ready Base UI output, root and portal props mark the requested scope, opt-in control props name exact classes targeted by its CSS, and unresolved normal returns requested sizes in order: the nine token sizes, then typography.js's h1–h6 sizes.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: omitted normal uses deterministic bundled Inter metrics without browser measurement; supplied custom snapshots use exact keys and incomplete custom normal stays unverified. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21/22: scoped Base UI support, reusable opt-in control props and visible structured missing evidence. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the default scale is typography.js's (headings and scale() as typography.js computes them); Radix's token steps apply only with the Radix adapter; each adapter follows its host's scale.`,
     limits: `Return-value and emitted-selector wiring only. Does not certify native input paint, arbitrary extra scale requests, browser geometry or control layout.`,
   },
   histories,
@@ -647,6 +647,26 @@ oracleProperty({
       : violation(`compiled`, `missing update`, `return wiring`)
   },
   calibrations: [
+    {
+      name: `missing evidence omits the heading sizes`,
+      law: `return wiring`,
+      history: { constructed: `missing normal` },
+      corrupt: (trace: readonly Observation[]) =>
+        trace.map((item) => {
+          const o = item.value as Result & { base: { missingSizes: number[] } }
+          return {
+            ...item,
+            value: {
+              ...o,
+              requestedSizes: o.requestedSizes?.slice(0, 9),
+              base: {
+                ...o.base,
+                missingSizes: o.base.missingSizes.slice(0, 9),
+              },
+            },
+          }
+        }),
+    },
     {
       name: `missing key loses exact identity`,
       law: `return wiring`,

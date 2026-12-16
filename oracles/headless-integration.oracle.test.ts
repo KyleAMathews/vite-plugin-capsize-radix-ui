@@ -64,6 +64,7 @@ import {
   isLibraryHost,
   libraryWidgets,
 } from "./headless-library-names"
+import { coreReferenceSizes } from "./reference-provider-model"
 
 // Each axis has a distinct observable: size/ratio/leading affect role boxes;
 // fonts affect family selection, profile affects only exterior reserves, scope
@@ -238,9 +239,9 @@ function model(h: HeadlessPlan) {
       nestedSize: 14 + (h.childUpdate ? phase / 2 : 0),
       bodyFamily: phase && h.swapFonts ? h.heading : h.body,
       headingFamily: phase && h.swapFonts ? h.body : h.heading,
-      missingSizes: [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2].map(
-        (step) => size * Math.exp(step * Math.log(h.ratio))
-      ),
+      // The nine token sizes, then typography.js's h1–h6 sizes. Decision by
+      // Kyle Mathews (GitHub KyleAMathews), 2026-12-12.
+      missingSizes: coreReferenceSizes(size, h.ratio),
     }
   })
 }
@@ -298,7 +299,7 @@ for (const host of [`semantic`, `base-ui`, ...libraryHosts] as const)
           return o.phases.every(
             (p, i) =>
               p.status === `unverified` &&
-              p.missingSizes?.length === 9 &&
+              p.missingSizes?.length === m[i].missingSizes.length &&
               p.missingSizes.every(
                 (v, j) => Math.abs(v - m[i].missingSizes[j]) < 1e-7
               )

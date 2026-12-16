@@ -47,6 +47,7 @@ import { createRadixThemeOptions } from "../src/typography/radix"
 import { createBaseUIThemeOptions } from "../src/typography/base-ui"
 import { createMuiThemeOptions } from "../src/typography/mui"
 import { createShadcnThemeOptions } from "../src/typography/shadcn"
+import { coreReferenceSizes } from "./reference-provider-model"
 
 const authority = `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-24: cumulative viewport/named-container SSR recipes recompute roles, leading and spacing together. Existing selected-context defaults and exact source/provenance identity remain in force. ResponsiveRecipe documents stable author order at equal minima and context-local schedule replacement.`
 const arbitrary = fc.record({
@@ -491,14 +492,14 @@ oracleProperty({
 
 // Independent optional provider inputs include native utility sizes too, so a
 // base-only table isolates missing responsive evidence rather than base gaps.
-const steps = [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2]
+// A theme requests its nine token sizes, then typography.js's h1–h6 sizes.
+const requested = (size: number) => coreReferenceSizes(size, 2)
 const nativeRatios = [
   0.75, 0.875, 1, 1.125, 1.25, 1.5, 1.875, 2.25, 3, 3.75, 4.5, 6, 8,
 ]
 const readinessCases = ([`normal`, `numeric`] as const).flatMap((leading) =>
   ([`none`, `base`, `full`] as const).map((evidence) => ({ leading, evidence }))
 )
-const requested = (size: number) => steps.map((step) => size * 2 ** step)
 const providerSizes = (kind: `base` | `full`) => [
   ...new Set(
     (kind === `base` ? [16] : [16, 18]).flatMap((size) => [
@@ -517,8 +518,8 @@ oracleProperty({
     `src/typography/base-ui.ts#createBaseUIThemeOptions`,
   ],
   law: {
-    statement: `For every tested optional reference table, missing exact normal-leading sizes from any responsive snapshot keep the theme and adapters unverified with missing evidence visible; deterministic or complete evidence remains ready.`,
-    authority: `${authority} Existing exact-reference law: missing supplied Inter-normal evidence is unverified.`,
+    statement: `For every tested optional reference table, missing exact normal-leading sizes from any responsive snapshot keep the theme and adapters unverified with missing evidence visible (the nine token sizes, then typography.js's h1–h6 sizes); deterministic or complete evidence remains ready.`,
+    authority: `${authority} Existing exact-reference law: missing supplied Inter-normal evidence is unverified. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the default scale is typography.js's (headings and scale() as typography.js computes them); Radix's token steps apply only with the Radix adapter; each adapter follows its host's scale.`,
     limits: `Base16/wide18px, ratio2, body normal/numeric1.5, no supplied reference or controlled base/full table; this verifies the reference handoff rather than browser paint.`,
   },
   histories: {
@@ -615,6 +616,36 @@ oracleProperty({
       : pass
   },
   calibrations: [
+    {
+      name: `missing evidence omits the heading sizes`,
+      law: `reference readiness`,
+      history: { enumerated: 1 },
+      corrupt: (trace) =>
+        trace.map((t) => {
+          const v = t.value as {
+            status: { status: string; missingSizes: number[] }
+          }
+          const tokens = new Set(
+            [16, 18].flatMap((size) =>
+              [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2].map(
+                (step) => size * 2 ** step
+              )
+            )
+          )
+          return {
+            ...t,
+            value: {
+              ...v,
+              status: {
+                ...v.status,
+                missingSizes: v.status.missingSizes.filter((n) =>
+                  tokens.has(n)
+                ),
+              },
+            },
+          }
+        }),
+    },
     {
       name: `hide responsive-only reference gap`,
       law: `reference readiness`,

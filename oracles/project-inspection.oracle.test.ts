@@ -44,6 +44,7 @@ import {
   previewTypographyProject,
   type TypographyProject,
 } from "../src/typography/project-inspection"
+import { coreReferenceSizes } from "./reference-provider-model"
 const arbitrary = fc.record({
   halfSize: fc.integer({ min: 24, max: 40 }),
   ratio: fc.constantFrom(1.5, 2),
@@ -106,9 +107,8 @@ function inputs(h: History) {
           ]),
         }),
   }
-  const sizes = [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2].map(
-    (step) => size * h.ratio ** step
-  )
+  // The theme's requested sizes: the nine tokens, then typography.js's h1–h6.
+  const sizes = coreReferenceSizes(size, h.ratio)
   const fonts: CodeFontAnchor[] =
     h.faces === `none`
       ? []

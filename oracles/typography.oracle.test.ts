@@ -22,7 +22,10 @@
  * a CSS style object and all nine tokens follow the documented quarter-step
  * scale. For every role and token, line height retains the explicit ratio or
  * the matching per-size Inter observation; missing normal data stays visible
- * as unverified only for explicitly supplied incomplete snapshots. Without a
+ * as unverified only for explicitly supplied incomplete snapshots. A normal
+ * leading requests the nine token sizes, then the sizes of typography.js's
+ * h1–h6 steps (5/5, 3/5, 2/5, 0, -1/5, -1.5/5), which the default headings use.
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12. Without a
  * snapshot, normal uses pinned Inter metrics and compiles synchronously. For every
  * signed rhythm multiplier, rhythm is that multiplier times normalized body
  * size, including before normal line-height evidence is available. For every ready stylesheet, semantic
@@ -66,6 +69,11 @@ import {
 // These public steps are part of the first facade's documented token map.
 // The model computes scale via exp/log rather than the production resolver.
 const steps = [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2]
+// typography.js's h1–h6 steps (0.16.24 createStyles.js), which the default
+// headings use, so a normal leading requests their sizes after the tokens'.
+// Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12.
+const headingSteps = [5 / 5, 3 / 5, 2 / 5, 0 / 5, -1 / 5, -1.5 / 5]
+const themeSteps = [...steps, ...headingSteps]
 const arbitrary = fc.record({
   omitted: fc.boolean(),
   hasReference: fc.boolean(),
@@ -91,7 +99,7 @@ type History = typeof arbitrary extends fc.Arbitrary<infer T> ? T : never
 function referenceInputs(h: History) {
   const base = h.omitted ? 16 : h.base,
     ratio = h.omitted ? 2 : h.ratio
-  const sizes = [...steps, h.step].map((step) => base * ratio ** step)
+  const sizes = [...themeSteps, h.step].map((step) => base * ratio ** step)
   const heights: Record<string, number> = {}
   for (const n of sizes)
     heights[String(n)] = Math.ceil(n * 1.173 * 2) / 2 + (n < base ? 0.25 : 0.5)
@@ -123,7 +131,7 @@ function model(h: History) {
       ? [
           ...new Set(
             inputs.sizes
-              .slice(0, 9)
+              .slice(0, themeSteps.length)
               .filter((n) => inputs.heights[String(n)] === undefined)
           ),
         ]
@@ -141,7 +149,7 @@ function model(h: History) {
     baseLeading,
     body: sizes.map(body),
     heading: sizes.map(heading),
-    customLeading: body(size(h.step), 9),
+    customLeading: body(size(h.step), themeSteps.length),
     rhythm: base * h.multiplier,
     missingSizes,
   }
@@ -387,8 +395,8 @@ function px(a: unknown, b: number) {
   )
 }
 afterAll(closeFacadeStyles)
-const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: absent custom snapshots use deterministic Inter metrics for SSR; explicit custom snapshots retain exact-size completeness. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: spacing rhythm is normalized body size independent of line height and normal evidence. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: preserve the typography.js-style API and ordinary Inter reference sizing/line height across fonts, with exterior-only profiles. Numeric defaults and exact fractional scales from the adopted 2026-11-20 theme-measure laws are retained.`
-const limits = `Controlled per-size reference table; base9..24, ratio1..2, leading.5..2.5, step-1..2, rhythm-4..4, nine documented tokens. Chromium layout with controlled fallback fonts and a non-interfering calibrated ruler. Exact source-font loading/ink, arbitrary CSS input, responsive variants, mutation after construction and legacy callback hooks are separate.`
+const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: absent custom snapshots use deterministic Inter metrics for SSR; explicit custom snapshots retain exact-size completeness. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: spacing rhythm is normalized body size independent of line height and normal evidence. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: preserve the typography.js-style API and ordinary Inter reference sizing/line height across fonts, with exterior-only profiles. Numeric defaults and exact fractional scales from the adopted 2026-11-20 theme-measure laws are retained. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the default scale is typography.js's (headings and scale() as typography.js computes them); Radix's token steps apply only with the Radix adapter; each adapter follows its host's scale.`
+const limits = `Controlled per-size reference table; base9..24, ratio1..2, leading.5..2.5, step-1..2, rhythm-4..4, nine documented tokens plus typography.js's six heading steps. Chromium layout with controlled fallback fonts and a non-interfering calibrated ruler. Exact source-font loading/ink, arbitrary CSS input, responsive variants, mutation after construction and legacy callback hooks are separate.`
 for (const law of [
   `reference scale`,
   `line height`,
@@ -406,7 +414,7 @@ for (const law of [
     law: {
       statement: {
         "reference scale": `For every theme, scale() returns a CSS style object and each token preserves the exact Inter-reference scale size.`,
-        "line height": `For every role and size, explicit leading or matching Inter normal determines line height; unavailable normal remains visible and cannot emit resolved CSS.`,
+        "line height": `For every role and size, explicit leading or matching Inter normal determines line height; unavailable normal remains visible and cannot emit resolved CSS. A normal leading requests the nine token sizes and then typography.js's h1–h6 sizes.`,
         rhythm: `For every multiplier, rhythm is linear in normalized body size, independent of leading or measurement readiness.`,
         "css handoff": `For every ready theme, semantic and Radix CSS convey the theme's reference scale, fonts, leading and exterior profile while inline prose and native controls keep their padding.`,
       }[law],
@@ -458,7 +466,10 @@ for (const law of [
       )
         return fail(`public result is malformed`)
       if (law === `reference scale`) {
-        if (o.tokens.length !== 9 || !px(o.scale.fontSize, literalSize(m.customSize)))
+        if (
+          o.tokens.length !== 9 ||
+          !px(o.scale.fontSize, literalSize(m.customSize))
+        )
           return fail(`scale helper or token count differs`)
         for (let i = 0; i < 9; i++)
           if (
@@ -755,6 +766,30 @@ for (const law of [
                         ...r.frames,
                         css: { ...r.frames.css, controlPadding: [0, 0, 0, 0] },
                       },
+                    },
+                  }
+                }),
+            },
+          ]
+        : []),
+      ...(law === `line height`
+        ? [
+            {
+              name: `normal leading requests only the nine token sizes`,
+              law,
+              history: { constructed: `normal` },
+              corrupt: (trace: readonly Observation[]) =>
+                trace.map((item) => {
+                  if (item.checkpoint !== `compiled`) return item
+                  const o = item.value as Outcome
+                  return {
+                    ...item,
+                    value: {
+                      ...o,
+                      referenceSizes: o.referenceSizes.filter(
+                        (_, i) =>
+                          i < steps.length || i === o.referenceSizes.length - 1
+                      ),
                     },
                   }
                 }),

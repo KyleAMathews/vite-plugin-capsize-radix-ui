@@ -73,6 +73,7 @@ import { literalSize } from "./font-size-grid-model"
 import { faceFromAnchor, models, normalInEveryEngine } from "./line-box-models"
 import type { UtilityPlan } from "./utility-integration-plan"
 import type { UtilityArea } from "./utility-integration-fixture"
+import { coreReferenceSizes } from "./reference-provider-model"
 
 // Tailwind theme.css4.3.3 default rem sizes, independently of adapter tokens.
 /**
@@ -379,9 +380,9 @@ function model(h: UtilityPlan) {
     const size = h.halfSize / 2 + phase / 2,
       body = size * h.leading,
       unit = (size * (h.explicit ? h.density : 1)) / 4
-    const core = [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2].map(
-      (step) => size * h.ratio ** step
-    )
+    // The nine token sizes, then typography.js's h1–h6 sizes. Decision by
+    // Kyle Mathews (GitHub KyleAMathews), 2026-12-12.
+    const core = coreReferenceSizes(size, h.ratio)
     const measured =
       h.reference === `native` ? new Set(core) : new Set<number>()
     const requests =

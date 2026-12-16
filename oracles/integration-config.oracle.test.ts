@@ -136,6 +136,11 @@ const histories = {
   ],
 }
 const steps = [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2]
+// A theme's normal evidence covers its nine token sizes, then typography.js's
+// h1–h6 sizes, which the default (css) headings use; the request is the
+// theme's, whichever adapter reads it. Decision by Kyle Mathews (GitHub
+// KyleAMathews), 2026-12-12: the default scale is typography.js's.
+const requestSteps = [...steps, 5 / 5, 3 / 5, 2 / 5, 0 / 5, -1 / 5, -1.5 / 5]
 const roles = {
   h1: [6, true],
   h2: [5, true],
@@ -152,9 +157,15 @@ const roles = {
   overline: [0, false],
 } as const
 function model(h: History) {
-  const sizes = steps.map((step) => h.base * Math.exp(step * Math.log(h.ratio)))
+  const size = (step: number) => h.base * Math.exp(step * Math.log(h.ratio))
+  const sizes = steps.map(size)
+  // Equal steps (5/5 and 1, 0/5 and 0) request one size.
+  const requested = requestSteps
+    .filter((step, i) => requestSteps.indexOf(step) === i)
+    .map(size)
   return {
     sizes,
+    requested,
     rhythm: h.base,
     density: h.explicit ? h.density : 1,
     scope: h.explicit ? `integration-scope` : `typography`,
@@ -239,9 +250,9 @@ for (const law of [
       statement: {
         "native roles": `For every ready theme, public native role settings preserve reference sizing, role leading, authored fonts and weights.`,
         "native spacing": `For every ready theme, native spacing scales from body rhythm with density defaulting to one; MUI Stack uses flex gaps.`,
-        "context and readiness": `For every theme, native scopes and portal reference variables preserve the active settings, or expose unavailable normal evidence.`,
+        "context and readiness": `For every theme, native scopes and portal reference variables preserve the active settings, or expose unavailable normal evidence: the nine token sizes, then typography.js's h1–h6 sizes.`,
       }[law],
-      authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: shared role, native spacing, context and readiness laws.`,
+      authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: shared role, native spacing, context and readiness laws. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the default scale is typography.js's (headings and scale() as typography.js computes them); Radix's token steps apply only with the Radix adapter; each adapter follows its host's scale.`,
       limits: `Controlled adapter data boundary, base12..22, ratio1.2..2.5, finite leading.8..1.9, density.5..1.5; actual component receiving is checked by integration.oracle.test.ts.`,
     },
     histories,
@@ -274,8 +285,8 @@ for (const law of [
           if (
             a.status !== `unverified` ||
             !Array.isArray(a.missingSizes) ||
-            a.missingSizes.length !== 9 ||
-            a.missingSizes.some((v, j) => !near(v, m.sizes[j]))
+            a.missingSizes.length !== m.requested.length ||
+            a.missingSizes.some((v, j) => !near(v, m.requested[j]))
           )
             return fail(`missing normal evidence differs`)
         return pass
@@ -370,6 +381,28 @@ for (const law of [
       return pass
     },
     calibrations: [
+      ...(law === `context and readiness`
+        ? [
+            {
+              name: `unavailable evidence omits the heading sizes`,
+              law,
+              history: { constructed: `unavailable normal` },
+              corrupt: (trace: readonly Observation[]) =>
+                trace.map((item) => {
+                  const o = item.value as Outcome
+                  if (!o?.ok) return item
+                  const cut = <T extends { missingSizes: number[] }>(a: T) => ({
+                    ...a,
+                    missingSizes: a.missingSizes.slice(0, steps.length),
+                  })
+                  return {
+                    ...item,
+                    value: { ...o, radix: cut(o.radix), mui: cut(o.mui) },
+                  }
+                }),
+            },
+          ]
+        : []),
       {
         name: `corrupt ${law} handoff`,
         law,
