@@ -28,6 +28,11 @@ reference is inspectable. Legacy callback hooks, Google Fonts fetching,
 arbitrary CSS overrides and complete API compatibility are not claimed.
 The token steps are -.5, -.25, 0, .25, .5, .75, 1, 1.5 and 2. Body is token 3;
 semantic h1 through h6 use steps 1, .75, .5, .25, 0 and -.25.
+Superseded on 2026-12-12: the default (css and Base UI) h1 through h6 use
+typography.js's steps 5/5, 3/5, 2/5, 0, -1/5 and -1.5/5, and the steps above
+apply only with the Radix adapter. Decision by Kyle Mathews (GitHub
+KyleAMathews), 2026-12-12: the default scale is typography.js's; Radix's token
+steps apply only with the Radix adapter; each adapter follows its host's scale.
 
 Browser measurement remains in a separate adapter. It loads the supplied Inter
 font, uses reset ordinary text, and resolves normal separately at each exact
