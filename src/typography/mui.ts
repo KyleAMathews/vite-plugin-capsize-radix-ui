@@ -14,22 +14,13 @@ import {
   codeInlineStyle,
   resizedCodeSourceStyle,
 } from "./code-styles"
-import {
-  flowEnd,
-  flowFirst,
-  flowLast,
-  flowParent,
-  flowStart,
-  ownAfterPos,
-  ownBeforeNeg,
-  type FlowRole,
-} from "./block-flow"
+import { flowParent } from "./block-flow"
 import { createReferenceLayout } from "./reference-layout"
 import { createTextStyle } from "./text-style"
 import type { Typography } from "./typography"
 import { fontNormalizationRules } from "./font-normalization"
 import { integrationSpacingUnit } from "./integration-spacing"
-import { flowExtraRoles, hostTextColor } from "./internal-symbols"
+import { hostTextColor } from "./internal-symbols"
 
 // Native Emotion rules live outside emitted CSS scopes. Exclude every marked
 // descendant root before decorating labels, including foreign host themes.
@@ -98,23 +89,23 @@ function nativeTypographyRequests(value: unknown): NativeTypographyStyle[] {
         case `margin`:
           return [
             {
-              "--type-margin-start": terms[0],
-              "--type-margin-end": terms[2] ?? terms[0],
+              "--type-mui-margin-start": terms[0],
+              "--type-mui-margin-end": terms[2] ?? terms[0],
             },
           ]
         case `marginBlock`:
           return [
             {
-              "--type-margin-start": terms[0],
-              "--type-margin-end": terms[1] ?? terms[0],
+              "--type-mui-margin-start": terms[0],
+              "--type-mui-margin-end": terms[1] ?? terms[0],
             },
           ]
         case `marginTop`:
         case `marginBlockStart`:
-          return [{ "--type-margin-start": terms[0] }]
+          return [{ "--type-mui-margin-start": terms[0] }]
         case `marginBottom`:
         case `marginBlockEnd`:
-          return [{ "--type-margin-end": terms[0] }]
+          return [{ "--type-mui-margin-end": terms[0] }]
         default:
           return []
       }
@@ -148,7 +139,6 @@ function createMuiScalarThemeOptions(
     typography.toJSON({
       density,
       [hostTextColor]: true,
-      [flowExtraRoles]: muiFlowRoles(typography),
     })
   )
   const root = cssObject(stylesheet[`.typography`])
@@ -186,29 +176,18 @@ function createMuiScalarThemeOptions(
         : {}),
       ".MuiStack-root > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div), .type-flow > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)":
         {
-          marginBlockStart: `calc(var(--type-margin-start, 0px) + var(--type-before-offset))`,
-          marginBlockEnd: `calc(var(--type-margin-end, 0px) + var(--type-after-offset))`,
+          marginBlockStart: `calc(var(--type-mui-margin-start, 0px) + var(--type-before-offset))`,
+          marginBlockEnd: `calc(var(--type-mui-margin-end, 0px) + var(--type-after-offset))`,
           flexShrink: 0,
         },
-      // Managed block flow (block-flow.ts): keyed pair offsets; the first
-      // child's start and the last child's end take their whole offsets. The
-      // leading `*` keeps Emotion from reading a selector that starts with a
-      // pseudo-class as one on `&`.
+      // Managed block flow (block-flow.ts): sx margins are the author's
+      // space between line boxes (2026-12-16); mb falls back to the block gap.
+      // The leading `*` keeps Emotion from reading a selector that starts with
+      // a pseudo-class as one on `&`.
       [`*${flowParent(`.${className}`)} > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)`]:
         {
-          // sx mt is the author's own top margin (plain CSS); mb is its end space.
-          marginBlockStart: flowStart(
-            `var(--type-margin-start, 0px) + ${ownBeforeNeg}`
-          ),
-          marginBlockEnd: flowEnd(
-            `var(--type-margin-end, var(--type-prose-gap, ${typography.rhythm(o.blockMarginBottom)})) + ${ownAfterPos}`
-          ),
-          [`&${flowFirst}`]: {
-            marginBlockStart: `calc(var(--type-margin-start, 0px) + var(--type-before-offset))`,
-          },
-          [`&${flowLast}`]: {
-            marginBlockEnd: `calc(var(--type-margin-end, ${typography.rhythm(o.blockMarginBottom)}) + var(--type-after-offset))`,
-          },
+          marginBlockStart: `var(--type-mui-margin-start, 0px)`,
+          marginBlockEnd: `var(--type-mui-margin-end, var(--type-prose-gap, ${typography.rhythm(o.blockMarginBottom)}))`,
         },
       "&.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)": {
         ...cssObject(
@@ -280,8 +259,8 @@ function createMuiScalarThemeOptions(
         styleOverrides: {
           root: ({ ownerState, theme }: NativeTypographyInput) => [
             {
-              "--type-margin-start": `initial`,
-              "--type-margin-end": ownerState.gutterBottom
+              "--type-mui-margin-start": `initial`,
+              "--type-mui-margin-end": ownerState.gutterBottom
                 ? `calc(var(--type-reference-size) * 0.35)`
                 : `initial`,
               "&:is(code,kbd,samp)": cssObject(codeInlineStyle(typography)),
@@ -389,36 +368,8 @@ function createMuiScalarThemeOptions(
       scope: `.${className}`,
       density,
       [hostTextColor]: true,
-      [flowExtraRoles]: muiFlowRoles(typography),
     }),
   }
-}
-
-/** MUI's variants as flow roles, for the managed flow's keyed offsets (block-flow.ts). */
-function muiFlowRoles(typography: Typography): FlowRole[] {
-  const tokens = typography.tokens
-  const variants: [string, number, boolean][] = [
-    [`h1`, 6, true],
-    [`h2`, 5, true],
-    [`h3`, 4, true],
-    [`h4`, 3, true],
-    [`h5`, 2, true],
-    [`h6`, 1, true],
-    [`body1`, 2, false],
-    [`body2`, 1, false],
-    [`subtitle1`, 3, false],
-    [`subtitle2`, 2, false],
-    [`caption`, 0, false],
-    [`button`, 2, false],
-    [`overline`, 0, false],
-  ]
-  return variants.map(([variant, index, heading]) => ({
-    selector: `.MuiTypography-root.MuiTypography-${variant}`,
-    fontSize: tokens[index].fontSize,
-    lineHeight: heading
-      ? tokens[index].headingLineHeight!
-      : tokens[index].bodyLineHeight!,
-  }))
 }
 
 /** Compile native MUI roles and spacing at the same CSS queries as core prose. */

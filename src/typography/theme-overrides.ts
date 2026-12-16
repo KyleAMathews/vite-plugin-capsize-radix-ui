@@ -285,6 +285,63 @@ function competes(theme: Subject, hook: Subject) {
   return true
 }
 
+/** How many `:scope`s a hook part needs to outrank the rules it competes with. */
+function boost(
+  part: string,
+  rank: readonly RankedRule[],
+  families: Set<string>
+) {
+  const own = subject(part)
+  let need = 0
+  for (const rule of rank)
+    if (
+      competes(rule.subject, own) &&
+      [...rule.families].some((f) => families.has(f))
+    )
+      need = Math.max(need, rule.specificity)
+  return need ? Math.max(0, need + 1 - classSpecificity(part)) : 0
+}
+
+/**
+ * typography.js's `li *:last-child` (and its blockquote, dd and figure
+ * counterparts) set no end margin; at (0,1,1) they outranked an override
+ * merged into a classless selector such as `li > p`. Hook parts are boosted
+ * above every theme rule they compete with, so the last-child rule is
+ * restated one `:scope` above the highest boost among classless hook parts
+ * that set a margin, keeping typography.js's order on last children.
+ */
+export function lastChildPin(
+  rules: ThemeStyleObject,
+  scope = `:scope`,
+  rank: readonly RankedRule[] = []
+): { selector: string; body: Record<string, string> } | null {
+  let top = 0
+  const visit = (object: ThemeStyleObject) => {
+    for (const [selector, body] of Object.entries(object)) {
+      if (!isObject(body)) continue
+      if (selector.startsWith(`@`)) continue
+      const margins = Object.keys(body).filter(
+        (p) => !isObject(body[p]) && family(kebab(p)) === `margin`
+      )
+      if (!margins.length) continue
+      for (const part of splitTop(selector, /,/))
+        if (classSpecificity(part) === 0 && !subject(part).root)
+          top = Math.max(top, boost(part, rank, new Set([`margin`])))
+    }
+  }
+  visit(rules)
+  if (!top) return null
+  const repeats = top + 1,
+    root =
+      scope === `:scope`
+        ? `:scope`.repeat(repeats)
+        : scope + `:is(${scope})`.repeat(repeats - 1)
+  return {
+    selector: `${root} :where(blockquote, li, dd, figure) :last-child`,
+    body: { "margin-block-end": `0` },
+  }
+}
+
 /**
  * Each comma part inside the scope (html, body and :root are the root). Inside
  * `@scope` a part stays bare, so it ranks like typography.js's global rules
@@ -302,15 +359,7 @@ export function scopedSelector(
   const families = new Set(properties.map((p) => family(kebab(p))))
   return splitTop(selector, /,/)
     .map((part) => {
-      const own = subject(part)
-      let need = 0
-      for (const rule of rank)
-        if (
-          competes(rule.subject, own) &&
-          [...rule.families].some((f) => families.has(f))
-        )
-          need = Math.max(need, rule.specificity)
-      const repeats = need ? Math.max(0, need + 1 - classSpecificity(part)) : 0
+      const repeats = boost(part, rank, families)
       if (scope === `:scope`) {
         const root = repeats ? `:scope`.repeat(repeats) : `:scope`
         if (/^(html|body|:root)$/i.test(part)) return root

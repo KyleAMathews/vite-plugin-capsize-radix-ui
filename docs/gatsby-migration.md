@@ -85,10 +85,9 @@ inherit }` and normalize's `body { margin: 0 }`. `baseReset: false`
    `.typography` root the plugin puts on `<html>`, in normal block flow. Each
    element's last child keeps its bottom margin, which collapses with what
    follows, as in typography.js. Lists, quotes, definition lists and tables
-   keep their own nested spacing. To change the space after an element, set
-   `--type-margin-end` on it (for example `style={{ "--type-margin-end":
-rhythm(2) }}`); a plain `marginBottom` also works, but it drops the engine's
-   compensation for that pair.
+   keep their own nested spacing. Margins mean what they did in typography.js:
+   `marginBottom: rhythm(2)` on an element is the space between its line box
+   and the next one, and `margin: 0` makes them touch.
 6. **Expect the faces to change size slightly.** The engine sizes each face to
    the reference lowercase height, so a face with a small x-height (Cooper
    Hewitt) comes out about 5% larger than its nominal size, the same way in

@@ -1013,10 +1013,10 @@ for (const law of [`spacing`, `roles`, `composition`, `vanilla`] as const)
         delta:
           (1.37 * (name + description) + cap * (description - name)) / 2 +
           h.size * 0.25 * h.density,
-        deck: (profile: string) =>
-          h.size +
-          (h.size * 1.37 - h.size * cap) / 2 -
-          ((profile === `compact` ? 0.3 : 0.7) * h.size * cap + 2),
+        // The deck is a flow block: its end margin is the block gap, its
+        // offset in its padding (amended 2026-12-16: decision by Kyle
+        // Mathews, GitHub KyleAMathews, flow blocks are reference line boxes).
+        deck: (_profile: string) => h.size,
         quoteInset: 1.5 * h.size,
       }
     },

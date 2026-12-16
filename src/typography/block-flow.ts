@@ -1,78 +1,27 @@
-import inter from "@capsizecss/metrics/inter/regular"
 import type { StyleRules } from "./typography"
 
 /**
  * Managed prose flow in ordinary block layout.
  *
  * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the flow root is
- * not a flex column; its start edge is contained and its end edge is open, so
- * the last child keeps its normal bottom margin as in typography.js;
- * .type-flow (author-written gap) stays flex.
+ * not a flex column; its end edge is open, so the last child keeps its normal
+ * bottom margin as in typography.js; .type-flow (author-written gap) stays
+ * flex.
  *
- * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-13: flow spacing uses
- * per-pair keyed offsets with opposite signs (positive on the previous block's
- * end, negative on the next block's start), so collapsing block flow and
- * non-collapsing flex/grid give the same sum; author space is end-only
- * (--type-margin-end, or a raw margin-bottom that drops only that pair's
- * offsets); top margins are the author's own and follow plain CSS (collapse in
- * block flow, add in flex/grid); .type-flow stays the opt-in for author gap.
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-16: flow blocks are
+ * reference line boxes, with the engine's offsets in their padding. An author
+ * margin, top or bottom, any value including 0, is space between line boxes,
+ * as in typography.js, and collapses or adds as plain CSS does. Flow blocks at
+ * tight leading may let their ink overflow the box; standalone text keeps its
+ * protected box. This supersedes the 2026-12-13 per-pair keyed offsets, the
+ * end-only author-margin rule and the "top margins are plain CSS" rule.
  *
- * A pair's space is gap + after(previous) + before(next). Adjacent block
- * margins collapse unless their signs differ, so the positive parts ride on
- * the previous block's end and the negative parts on the next block's start:
- * each element contributes its own term in its own context, and reads the
- * neighbour's term as a static length keyed by the neighbour's role
- * (`:has(+ role)` forward, `role + *` backward). A raw margin-bottom replaces
- * that end, dropping only this pair's positive offsets.
+ * A text role's padding reads `--type-flow-pad-start/-end` before its
+ * protected extent. Every element in the scope resets them; a flow parent's
+ * direct children set them to the role's reference line-box halves (less the
+ * trimmed 1ex above), so the border box is the reference line box and the
+ * default margins are just 0 at the start and the block gap at the end.
  */
-export interface FlowRole {
-  /** The role's element selector (compound, no combinators). */
-  selector: string
-  fontSize: number
-  /** Line height in px. */
-  lineHeight: number
-}
-
-/** A role's static reference offsets (createReferenceLayout's, built-in profiles' above exceeds 1ex). */
-export function flowOffsets(
-  role: Pick<FlowRole, `fontSize` | `lineHeight`>,
-  profile: { above: number; below: number; bleed: number }
-) {
-  const cap = (role.fontSize * inter.capHeight) / inter.unitsPerEm
-  return {
-    before: (role.lineHeight + cap) / 2 - (cap * profile.above + profile.bleed),
-    after: (role.lineHeight - cap) / 2 - (cap * profile.below + profile.bleed),
-  }
-}
-
-/** The role keyed rules: what each role lends its previous and next sibling. */
-export function flowRoleRules(
-  parent: string,
-  roles: readonly FlowRole[],
-  profile: { above: number; below: number; bleed: number }
-): StyleRules {
-  const rules: StyleRules = {}
-  for (const role of roles) {
-    const { before, after } = flowOffsets(role, profile)
-    if (before > 0)
-      rules[`${parent} > :has(+ ${role.selector})`] = {
-        "--type-next-before": `${before}px`,
-      }
-    if (after < 0) {
-      rules[`${parent} > ${role.selector} + *`] = {
-        "--type-prev-after": `${after}px`,
-      }
-      // A next sibling that takes no flow start margin (a plain div, a
-      // component) cannot carry the negative part, so this block keeps it on
-      // its own end; the pair's sum is unchanged.
-      rules[`${parent} > ${role.selector}:has(+ :not(${flowConsumers}))`] = {
-        "--type-next-before": `${after}px`,
-      }
-    }
-  }
-  return rules
-}
-
 /**
  * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-13: flow spacing
  * applies at any depth inside `.typography`, as typography.js's element styles
@@ -94,14 +43,23 @@ export const flowParent = (scope: string) => `:where(${flowParents(scope)})`
 export function flowRootRules(scope: string): StyleRules {
   const parent = flowParent(scope)
   return {
-    // Children inherit no neighbour term unless a role rule lends one.
+    // No element inherits a flow child's line-box padding.
     [`:where(${scope}, ${scope} *)`]: {
-      "--type-next-before": `0px`,
-      "--type-prev-after": `0px`,
+      "--type-flow-pad-start": `initial`,
+      "--type-flow-pad-end": `initial`,
     },
-    // Keeps the first child's start margin inside the scope root without
-    // making it a formatting context, so its end edge stays open.
-    [`${scope}::before`]: { content: `""`, display: `table` },
+    // A flow child's box is its reference line box (2026-12-16).
+    [`${parent} > *`]: {
+      "--type-flow-pad-start": `max(0px, calc(var(--type-line-start) - 1ex))`,
+      "--type-flow-pad-end": `max(0px, var(--type-line-end))`,
+    },
+    // A paragraph without text has no text box: an empty one, or one whose
+    // only child is media (gatsby-remark-images wraps an image in a span and
+    // a link). Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-16.
+    [`:where(${scope}) p:where(${textlessParagraph})`]: {
+      "--type-flow-pad-start": `0px`,
+      "--type-flow-pad-end": `0px`,
+    },
     // A nested first or last child's margin cannot cross a container's edge.
     [`${parent} > :where(blockquote, ul, ol, dl, figure, details, fieldset)${notWidgetList}`]:
       {
@@ -109,6 +67,13 @@ export function flowRootRules(scope: string): StyleRules {
       },
   }
 }
+
+const media = `img, picture, video, iframe`
+/**
+ * Paragraphs with no text: empty, or holding only one media element or one
+ * span or link around media (:has() cannot nest, so that is a descendant).
+ */
+export const textlessParagraph = `:empty, :has(> :only-child:is(${media})), :has(> :only-child:is(span, a) :is(${media}))`
 
 /**
  * Lists a component owns. Decision by Kyle Mathews (GitHub KyleAMathews),
@@ -140,34 +105,3 @@ export const notWidgetItem = `:where(:not(${widgetList} > *))`
 
 /** Elements the prose base rule spaces; inline replaced ones excluded. */
 export const flowBlocks = `h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, address`
-
-/**
- * The elements that take a flow start margin (and so read the previous
- * block's keyed negative term): the spaced blocks, hr, and the Radix and MUI
- * text roles.
- */
-export const flowConsumers = `:is(${flowBlocks}, hr):not(.rt-Text, .rt-Heading, .MuiTypography-root, ${widgetList}), p.rt-Text, div.rt-Text, .rt-Heading, .MuiTypography-root:is(p, h1, h2, h3, h4, h5, h6, div)`
-
-const unrendered = `script, style, template, link, meta, [hidden]`
-// Both weigh nothing (the `[hidden]` inside would add a class's weight), so
-// a component's or a site's own margin rule still wins over the flow's.
-/**
- * The last rendered root child: no rendered sibling follows it. Spelled with
- * `of S` rather than `:not(:has(~ …))`: Firefox re-evaluates a subsequent-
- * sibling :has() on every sibling change, which made style updates several
- * times slower.
- */
-export const flowLast = `:where(:nth-last-child(1 of :not(${unrendered})))`
-/** The first rendered root child: no rendered sibling precedes it. */
-export const flowFirst = `:where(:not(:not(${unrendered}) ~ *))`
-
-/** A start margin: its own (negative) term plus the previous block's. */
-export const flowStart = (own: string) =>
-  `calc(${own} + var(--type-prev-after, 0px))`
-/** An end margin: its own (positive) term plus the next block's. */
-export const flowEnd = (own: string) =>
-  `calc(${own} + var(--type-next-before, 0px))`
-/** This element's before-offset, negative part. */
-export const ownBeforeNeg = `min(0px, var(--type-before-offset, 0px))`
-/** This element's after-offset, positive part. */
-export const ownAfterPos = `max(0px, var(--type-after-offset, 0px))`

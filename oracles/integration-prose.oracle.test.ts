@@ -114,26 +114,31 @@ function model(h: ProsePlan, trace: readonly Observation[]) {
               first: (line + cap) / 2,
               start: input?.start ?? 0,
               end: input?.end ?? gap,
+              // In prose a flow block's box is its reference line box
+              // (amended 2026-12-16: decision by Kyle Mathews, GitHub
+              // KyleAMathews, flow blocks are reference line boxes); a stack
+              // keeps the protected box.
               above: Math.max(
                 raw?.trimFloors[j] ?? Number.NaN,
-                p.above * cap + p.bleed
+                p.context === `prose`
+                  ? (line + cap) / 2
+                  : p.above * cap + p.bleed
               ),
-              below: p.below * cap + p.bleed,
+              below:
+                p.context === `prose`
+                  ? Math.max(0, (line - cap) / 2)
+                  : p.below * cap + p.bleed,
             }
           })
         let origin = 0
         const baselines = nodes.flatMap((n, j) => {
-          // Prose is block flow: a pair's two margins collapse as in plain CSS
-          // when they share a sign. The engine's offsets never do (positive
-          // parts on the previous end, negative on the next start); an
-          // author's top margin is plain CSS (decision by Kyle Mathews,
-          // 2026-12-13).
+          // Prose is block flow of reference line boxes: a pair's two margins
+          // collapse as in plain CSS (decision by Kyle Mathews, GitHub
+          // KyleAMathews, 2026-12-16: an author margin is space between line
+          // boxes; this replaces the 2026-12-13 keyed offsets).
           if (p.context === `prose` && j > 0) {
-            const prev = nodes[j - 1],
-              after = (prev.line - prev.cap) / 2 - prev.below,
-              before = n.first - n.above,
-              end = prev.end + Math.max(0, after) + Math.max(0, before),
-              start = n.start + Math.min(0, after) + Math.min(0, before)
+            const end = nodes[j - 1].end,
+              start = n.start
             origin -=
               end > 0 && start > 0
                 ? Math.min(end, start)
@@ -211,7 +216,7 @@ oracleProperty({
   ],
   law: {
     statement: `Explicit native spacing replaces each contextual default while reference geometry and protected bounds remain at every checkpoint.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-22: explicit native margins override engine defaults, including zero; terminal cleanup removes only implicit gaps and profile correction stays separate. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-13: flow spacing uses per-pair keyed offsets with opposite signs (positive on the previous block's end, negative on the next block's start), so collapsing block flow and non-collapsing flex/grid give the same sum; author space is end-only (--type-margin-end, or a raw margin-bottom that drops only that pair's offsets); top margins are the author's own and follow plain CSS (collapse in block flow, add in flex/grid); .type-flow stays the opt-in for author gap. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-13: flow spacing applies at any depth inside .typography; list, quote, dd and table internals keep their own nested rules; each parent's first and last children are judged, and edges pass through unpadded parents as plain CSS does.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-22: explicit native margins override engine defaults, including zero; terminal cleanup removes only implicit gaps and profile correction stays separate. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-16 (superseding the 2026-12-13 keyed offsets and end-only author space): flow blocks are reference line boxes with the engine's offsets in their padding; an author margin, top or bottom, any value including 0, is space between line boxes, collapsed in block flow and summed in flex/grid; a stack (.type-flow, native stacks) keeps the protected box. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-13: flow spacing applies at any depth inside .typography; list, quote, dd and table internals keep their own nested rules; each parent's first and last children are judged, and edges pass through unpadded parents as plain CSS does.`,
     limits: `Bounded finite token/numeric/length margin requests and native responsive schedules in two-line blocks, loaded Inter/Work Sans/Bodoni; auto, percentage margins, CSS-wide values, arbitrary nested sx selectors and external overrides excluded. .2px/block DOM rounding, .1px protection.`,
   },
   histories: {

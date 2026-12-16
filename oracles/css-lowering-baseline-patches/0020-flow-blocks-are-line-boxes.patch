@@ -1,0 +1,596 @@
+diff --git a/src/typography/block-flow.ts b/src/typography/block-flow.ts
+index b87ee80..8c7ff78 100644
+--- a/src/typography/block-flow.ts
++++ b/src/typography/block-flow.ts
+@@ -1,78 +1,27 @@
+-import inter from "@capsizecss/metrics/inter/regular"
+ import type { Stylesheet as StyleRules } from "./typography"
+ 
+ /**
+  * Managed prose flow in ordinary block layout.
+  *
+  * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the flow root is
+- * not a flex column; its start edge is contained and its end edge is open, so
+- * the last child keeps its normal bottom margin as in typography.js;
+- * .type-flow (author-written gap) stays flex.
++ * not a flex column; its end edge is open, so the last child keeps its normal
++ * bottom margin as in typography.js; .type-flow (author-written gap) stays
++ * flex.
+  *
+- * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-13: flow spacing uses
+- * per-pair keyed offsets with opposite signs (positive on the previous block's
+- * end, negative on the next block's start), so collapsing block flow and
+- * non-collapsing flex/grid give the same sum; author space is end-only
+- * (--type-margin-end, or a raw margin-bottom that drops only that pair's
+- * offsets); top margins are the author's own and follow plain CSS (collapse in
+- * block flow, add in flex/grid); .type-flow stays the opt-in for author gap.
++ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-16: flow blocks are
++ * reference line boxes, with the engine's offsets in their padding. An author
++ * margin, top or bottom, any value including 0, is space between line boxes,
++ * as in typography.js, and collapses or adds as plain CSS does. Flow blocks at
++ * tight leading may let their ink overflow the box; standalone text keeps its
++ * protected box. This supersedes the 2026-12-13 per-pair keyed offsets, the
++ * end-only author-margin rule and the "top margins are plain CSS" rule.
+  *
+- * A pair's space is gap + after(previous) + before(next). Adjacent block
+- * margins collapse unless their signs differ, so the positive parts ride on
+- * the previous block's end and the negative parts on the next block's start:
+- * each element contributes its own term in its own context, and reads the
+- * neighbour's term as a static length keyed by the neighbour's role
+- * (`:has(+ role)` forward, `role + *` backward). A raw margin-bottom replaces
+- * that end, dropping only this pair's positive offsets.
++ * A text role's padding reads `--type-flow-pad-start/-end` before its
++ * protected extent. Every element in the scope resets them; a flow parent's
++ * direct children set them to the role's reference line-box halves (less the
++ * trimmed 1ex above), so the border box is the reference line box and the
++ * default margins are just 0 at the start and the block gap at the end.
+  */
+-export interface FlowRole {
+-  /** The role's element selector (compound, no combinators). */
+-  selector: string
+-  fontSize: number
+-  /** Line height in px. */
+-  lineHeight: number
+-}
+-
+-/** A role's static reference offsets (createReferenceLayout's, built-in profiles' above exceeds 1ex). */
+-export function flowOffsets(
+-  role: Pick<FlowRole, `fontSize` | `lineHeight`>,
+-  profile: { above: number; below: number; bleed: number }
+-) {
+-  const cap = (role.fontSize * inter.capHeight) / inter.unitsPerEm
+-  return {
+-    before: (role.lineHeight + cap) / 2 - (cap * profile.above + profile.bleed),
+-    after: (role.lineHeight - cap) / 2 - (cap * profile.below + profile.bleed),
+-  }
+-}
+-
+-/** The role keyed rules: what each role lends its previous and next sibling. */
+-export function flowRoleRules(
+-  parent: string,
+-  roles: readonly FlowRole[],
+-  profile: { above: number; below: number; bleed: number }
+-): StyleRules {
+-  const rules: StyleRules = {}
+-  for (const role of roles) {
+-    const { before, after } = flowOffsets(role, profile)
+-    if (before > 0)
+-      rules[`${parent} > :has(+ ${role.selector})`] = {
+-        "--type-next-before": `${before}px`,
+-      }
+-    if (after < 0) {
+-      rules[`${parent} > ${role.selector} + *`] = {
+-        "--type-prev-after": `${after}px`,
+-      }
+-      // A next sibling that takes no flow start margin (a plain div, a
+-      // component) cannot carry the negative part, so this block keeps it on
+-      // its own end; the pair's sum is unchanged.
+-      rules[`${parent} > ${role.selector}:has(+ :not(${flowConsumers}))`] = {
+-        "--type-next-before": `${after}px`,
+-      }
+-    }
+-  }
+-  return rules
+-}
+-
+ /**
+  * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-13: flow spacing
+  * applies at any depth inside `.typography`, as typography.js's element styles
+@@ -94,14 +43,23 @@ export const flowParent = (scope: string) => `:where(${flowParents(scope)})`
+ export function flowRootRules(scope: string): StyleRules {
+   const parent = flowParent(scope)
+   return {
+-    // Children inherit no neighbour term unless a role rule lends one.
++    // No element inherits a flow child's line-box padding.
+     [`:where(${scope}, ${scope} *)`]: {
+-      "--type-next-before": `0px`,
+-      "--type-prev-after": `0px`,
++      "--type-flow-pad-start": `initial`,
++      "--type-flow-pad-end": `initial`,
++    },
++    // A flow child's box is its reference line box (2026-12-16).
++    [`${parent} > *`]: {
++      "--type-flow-pad-start": `max(0px, calc(var(--type-line-start) - 1ex))`,
++      "--type-flow-pad-end": `max(0px, var(--type-line-end))`,
++    },
++    // A paragraph without text has no text box: an empty one, or one whose
++    // only child is media (gatsby-remark-images wraps an image in a span and
++    // a link). Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-16.
++    [`:where(${scope}) p:where(${textlessParagraph})`]: {
++      "--type-flow-pad-start": `0px`,
++      "--type-flow-pad-end": `0px`,
+     },
+-    // Keeps the first child's start margin inside the scope root without
+-    // making it a formatting context, so its end edge stays open.
+-    [`${scope}::before`]: { content: `""`, display: `table` },
+     // A nested first or last child's margin cannot cross a container's edge.
+     [`${parent} > :where(blockquote, ul, ol, dl, figure, details, fieldset)${notWidgetList}`]:
+       {
+@@ -110,6 +68,13 @@ export function flowRootRules(scope: string): StyleRules {
+   }
+ }
+ 
++const media = `img, picture, video, iframe`
++/**
++ * Paragraphs with no text: empty, or holding only one media element or one
++ * span or link around media (:has() cannot nest, so that is a descendant).
++ */
++export const textlessParagraph = `:empty, :has(> :only-child:is(${media})), :has(> :only-child:is(span, a) :is(${media}))`
++
+ /**
+  * Lists a component owns. Decision by Kyle Mathews (GitHub KyleAMathews),
+  * 2026-12-14: prose layout (list indent, markers, list-item margins, the
+@@ -140,39 +105,3 @@ export const notWidgetItem = `:where(:not(${widgetList} > *))`
+ 
+ /** Elements the prose base rule spaces; inline replaced ones excluded. */
+ export const flowBlocks = `h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, address`
+-
+-/**
+- * The elements that take a flow start margin (and so read the previous
+- * block's keyed negative term): the spaced blocks, hr, and the Radix and MUI
+- * text roles.
+- */
+-export const flowConsumers = `:is(${flowBlocks}, hr):not(.rt-Text, .rt-Heading, .MuiTypography-root, ${widgetList}), p.rt-Text, div.rt-Text, .rt-Heading, .MuiTypography-root:is(p, h1, h2, h3, h4, h5, h6, div)`
+-
+-const unrendered = `script, style, template, link, meta, [hidden]`
+-// Both weigh nothing (the `[hidden]` inside would add a class's weight), so
+-// a component's or a site's own margin rule still wins over the flow's.
+-/**
+- * The last rendered root child: no rendered sibling follows it. Spelled with
+- * `of S` rather than `:not(:has(~ …))`: Firefox re-evaluates a subsequent-
+- * sibling :has() on every sibling change, which made style updates several
+- * times slower.
+- */
+-export const flowLast = `:where(:nth-last-child(1 of :not(${unrendered})))`
+-/** The first rendered root child: no rendered sibling precedes it. */
+-export const flowFirst = `:where(:not(:not(${unrendered}) ~ *))`
+-
+-/** A start margin: its own (negative) term plus the previous block's. */
+-export const flowStart = (own: string) =>
+-  `calc(${own} + var(--type-prev-after, 0px))`
+-/** An end margin: its own (positive) term plus the next block's. */
+-export const flowEnd = (own: string) =>
+-  `calc(${own} + var(--type-next-before, 0px))`
+-/** This element's before-offset, negative part. */
+-export const ownBeforeNeg = `min(0px, var(--type-before-offset, 0px))`
+-/** This element's after-offset, positive part. */
+-export const ownAfterPos = `max(0px, var(--type-after-offset, 0px))`
+-
+-/** Package-private: an adapter's own text roles for the flow's keyed offsets. */
+-export const flowExtraRoles = Symbol.for(
+-  `typography.js.internal.flow-extra-roles.v1`
+-)
+diff --git a/src/typography/mui.ts b/src/typography/mui.ts
+index c5def60..b8a5d27 100644
+--- a/src/typography/mui.ts
++++ b/src/typography/mui.ts
+@@ -1,14 +1,4 @@
+-import {
+-  flowEnd,
+-  flowExtraRoles,
+-  flowFirst,
+-  flowLast,
+-  flowParent,
+-  flowStart,
+-  ownAfterPos,
+-  ownBeforeNeg,
+-  type FlowRole,
+-} from "./block-flow"
++import { flowParent } from "./block-flow"
+ import { snapFontSize } from "./font-size-grid"
+ import { createMuiRolePruner } from "./mui-role-invariants"
+ import {
+@@ -96,23 +86,23 @@ function nativeTypographyRequests(value: unknown): NativeTypographyStyle[] {
+         case `margin`:
+           return [
+             {
+-              "--type-margin-start": terms[0],
+-              "--type-margin-end": terms[2] ?? terms[0],
++              "--type-mui-margin-start": terms[0],
++              "--type-mui-margin-end": terms[2] ?? terms[0],
+             },
+           ]
+         case `marginBlock`:
+           return [
+             {
+-              "--type-margin-start": terms[0],
+-              "--type-margin-end": terms[1] ?? terms[0],
++              "--type-mui-margin-start": terms[0],
++              "--type-mui-margin-end": terms[1] ?? terms[0],
+             },
+           ]
+         case `marginTop`:
+         case `marginBlockStart`:
+-          return [{ "--type-margin-start": terms[0] }]
++          return [{ "--type-mui-margin-start": terms[0] }]
+         case `marginBottom`:
+         case `marginBlockEnd`:
+-          return [{ "--type-margin-end": terms[0] }]
++          return [{ "--type-mui-margin-end": terms[0] }]
+         default:
+           return []
+       }
+@@ -144,7 +134,6 @@ function createMuiScalarThemeOptions(
+   const inputBox = typography.inputLineBoxCSS(3)
+   const stylesheet = typography.toJSON({
+     density,
+-    [flowExtraRoles]: muiFlowRoles(typography),
+   })
+   const root = cssObject(stylesheet[`.typography`])
+   const role = (index: number, heading = false) => {
+@@ -181,25 +170,16 @@ function createMuiScalarThemeOptions(
+         : {}),
+       ".MuiStack-root > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div), .type-flow > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)":
+         {
+-          marginBlockStart: `calc(var(--type-margin-start, 0px) + var(--type-before-offset))`,
+-          marginBlockEnd: `calc(var(--type-margin-end, 0px) + var(--type-after-offset))`,
++          marginBlockStart: `calc(var(--type-mui-margin-start, 0px) + var(--type-before-offset))`,
++          marginBlockEnd: `calc(var(--type-mui-margin-end, 0px) + var(--type-after-offset))`,
+           flexShrink: 0,
+         },
+-      [`*${flowParent(`.${className}`)} > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)`]: {
+-        // sx mt is the author's own top margin (plain CSS); mb is its end space.
+-        marginBlockStart: flowStart(
+-          `var(--type-margin-start, 0px) + ${ownBeforeNeg}`
+-        ),
+-        marginBlockEnd: flowEnd(
+-          `var(--type-margin-end, var(--type-prose-gap, ${typography.rhythm(o.blockMarginBottom)})) + ${ownAfterPos}`
+-        ),
+-        [`&${flowFirst}`]: {
+-          marginBlockStart: `calc(var(--type-margin-start, 0px) + var(--type-before-offset))`,
+-        },
+-        [`&${flowLast}`]: {
+-          marginBlockEnd: `calc(var(--type-margin-end, ${typography.rhythm(o.blockMarginBottom)}) + var(--type-after-offset))`,
++      [`*${flowParent(`.${className}`)} > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)`]:
++        {
++          // sx margins are the author's space between line boxes (2026-12-16).
++          marginBlockStart: `var(--type-mui-margin-start, 0px)`,
++          marginBlockEnd: `var(--type-mui-margin-end, var(--type-prose-gap, ${typography.rhythm(o.blockMarginBottom)}))`,
+         },
+-      },
+       "&.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)": {
+         ...cssObject(
+           createReferenceLayout({
+@@ -270,8 +250,8 @@ function createMuiScalarThemeOptions(
+         styleOverrides: {
+           root: ({ ownerState, theme }: NativeTypographyInput) => [
+             {
+-              "--type-margin-start": `initial`,
+-              "--type-margin-end": ownerState.gutterBottom
++              "--type-mui-margin-start": `initial`,
++              "--type-mui-margin-end": ownerState.gutterBottom
+                 ? `calc(var(--type-reference-size) * 0.35)`
+                 : `initial`,
+               "&:is(code,kbd,samp)": cssObject(codeInlineStyle(typography)),
+@@ -378,8 +358,7 @@ function createMuiScalarThemeOptions(
+     css: typography.toString({
+       scope: `.${className}`,
+       density,
+-      [flowExtraRoles]: muiFlowRoles(typography),
+-    }),
++      }),
+   }
+ }
+ 
+@@ -469,29 +448,3 @@ export function createMuiThemeOptions(
+   return result
+ }
+ 
+-/** MUI's variants as flow roles, for the managed flow's keyed offsets (block-flow.ts). */
+-function muiFlowRoles(typography: Typography): FlowRole[] {
+-  const tokens = typography.tokens
+-  const variants: [string, number, boolean][] = [
+-    [`h1`, 6, true],
+-    [`h2`, 5, true],
+-    [`h3`, 4, true],
+-    [`h4`, 3, true],
+-    [`h5`, 2, true],
+-    [`h6`, 1, true],
+-    [`body1`, 2, false],
+-    [`body2`, 1, false],
+-    [`subtitle1`, 3, false],
+-    [`subtitle2`, 2, false],
+-    [`caption`, 0, false],
+-    [`button`, 2, false],
+-    [`overline`, 0, false],
+-  ]
+-  return variants.map(([variant, index, heading]) => ({
+-    selector: `.MuiTypography-root.MuiTypography-${variant}`,
+-    fontSize: tokens[index].fontSize,
+-    lineHeight: heading
+-      ? tokens[index].headingLineHeight!
+-      : tokens[index].bodyLineHeight!,
+-  }))
+-}
+diff --git a/src/typography/paragraphs.ts b/src/typography/paragraphs.ts
+index dc86581..59723c1 100644
+--- a/src/typography/paragraphs.ts
++++ b/src/typography/paragraphs.ts
+@@ -1,6 +1,6 @@
+ import type { Quantity } from "./quantities"
+ import type { Typography, Stylesheet } from "./typography"
+-import { flowEnd, flowParent } from "./block-flow"
++import { flowParent } from "./block-flow"
+ 
+ /** Structural block spacing stays separate from paragraph separation. */
+ export type ParagraphSeparation =
+@@ -39,22 +39,16 @@ export function paragraphStyles(theme: Typography, scope: string): Stylesheet {
+   Object.assign(rules, {
+     [`${flow} p:has(+ p)`]: { "--type-prose-gap": gap },
+     [`${parent} > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]: {
+-      "margin-block-end": flowEnd(
+-        `${gap} + max(0px, var(--type-after-offset, 0px))`
+-      ),
++      "margin-block-end": gap,
+     },
+     [`${parent} > p.rt-Text:has(+ p)`]: {
+-      "margin-block-end": flowEnd(
+-        `var(--margin-bottom, ${gap}) + max(0px, var(--type-after-offset, 0px))`
+-      ),
++      "margin-block-end": `var(--margin-bottom, ${gap})`,
+     },
+     [`${parent} > p.MuiTypography-root:has(+ p)`]: {
+-      "margin-block-end": flowEnd(
+-        `var(--type-margin-end, ${gap}) + max(0px, var(--type-after-offset, 0px))`
+-      ),
++      "margin-block-end": `var(--type-mui-margin-end, ${gap})`,
+     },
+     [`${flow} li > p:is(.rt-Text,.MuiTypography-root):has(+ p)`]: {
+-      "margin-block-end": `var(--type-margin-end, var(--margin-bottom, ${theme.options.paragraphSeparation.mode === `indent` ? `0px` : theme.rhythm(theme.options.blockMarginBottom / 2)}))`,
++      "margin-block-end": `var(--type-mui-margin-end, var(--margin-bottom, ${theme.options.paragraphSeparation.mode === `indent` ? `0px` : theme.rhythm(theme.options.blockMarginBottom / 2)}))`,
+     },
+     [`${flow} :where(blockquote, dd) > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]:
+       { "margin-block-end": gap },
+diff --git a/src/typography/reference-layout.ts b/src/typography/reference-layout.ts
+index 98a8e36..c55c74f 100644
+--- a/src/typography/reference-layout.ts
++++ b/src/typography/reference-layout.ts
+@@ -21,6 +21,10 @@ export function createReferenceLayout(
+   return {
+     "--type-before-offset": `calc(${box.start}px - max(1ex, ${box.above}px))`,
+     "--type-after-offset": `${box.end - box.below}px`,
++    // The reference line box's halves about the first and last baselines: a
++    // flow block's padding (block-flow.ts).
++    "--type-line-start": `${box.start}px`,
++    "--type-line-end": `${box.end}px`,
+   }
+ }
+ 
+diff --git a/src/typography/shadcn.ts b/src/typography/shadcn.ts
+index 34f7b7f..5c21425 100644
+--- a/src/typography/shadcn.ts
++++ b/src/typography/shadcn.ts
+@@ -1,5 +1,6 @@
+ import { snappedPx } from "./font-size-grid"
+ import { createTextStyle } from "./text-style"
++import { createReferenceLayout } from "./reference-layout"
+ import { scopeStyles } from "./scope-styles"
+ import type { Typography } from "./typography"
+ import { baseUIThemePacket } from "./base-ui-packet"
+@@ -120,6 +121,11 @@ function createShadcnScalarThemeOptions(
+         size,
+         typography.options.baseLineHeight
+       )!
++      const layout = createReferenceLayout({
++        fontSize: size,
++        lineHeight: line / size,
++        profile: typography.options.profile,
++      })
+       const trim = createTextStyle({
+         fontSize: size,
+         lineHeight: line / size,
+@@ -132,6 +138,9 @@ function createShadcnScalarThemeOptions(
+           "text-box": trim[`text-box`]!,
+           "padding-block-start": trim[`padding-block-start`]!,
+           "padding-block-end": trim[`padding-block-end`]!,
++          // As a flow block, the step's own reference line box (block-flow.ts).
++          "--type-line-start": layout[`--type-line-start`]!,
++          "--type-line-end": layout[`--type-line-end`]!,
+         }
+       )}\n}`
+     })
+diff --git a/src/typography/text-style.ts b/src/typography/text-style.ts
+index b51b5e3..bceba36 100644
+--- a/src/typography/text-style.ts
++++ b/src/typography/text-style.ts
+@@ -35,7 +35,8 @@ export function createTextStyle({
+     "font-size-adjust": `none`,
+     "line-height": `${fontSize * lineHeight}px`,
+     "text-box": `trim-both ex alphabetic`,
+-    "padding-block-start": `calc(${profile.above * cap + profile.bleed}px - 1ex)`,
+-    "padding-block-end": `${profile.below * cap + profile.bleed}px`,
++    // A flow block reads its line-box padding first (block-flow.ts).
++    "padding-block-start": `var(--type-flow-pad-start, calc(${profile.above * cap + profile.bleed}px - 1ex))`,
++    "padding-block-end": `var(--type-flow-pad-end, ${profile.below * cap + profile.bleed}px)`,
+   }
+ }
+diff --git a/src/typography/typography.ts b/src/typography/typography.ts
+index 39d6277..d8e545d 100644
+--- a/src/typography/typography.ts
++++ b/src/typography/typography.ts
+@@ -47,18 +47,9 @@ import { createTextStyle, type VerticalProfile } from "./text-style"
+ import { createReferenceLayout } from "./reference-layout"
+ import {
+   flowBlocks,
+-  flowEnd,
+-  flowExtraRoles,
+-  flowFirst,
+-  flowLast,
+   flowParent,
+-  flowRoleRules,
+   flowRootRules,
+-  flowStart,
+   notWidgetList,
+-  ownAfterPos,
+-  ownBeforeNeg,
+-  type FlowRole,
+ } from "./block-flow"
+ import { resolveThemeMeasures } from "./theme-measures"
+ import { createProseStyles } from "./prose-styles"
+@@ -117,7 +108,6 @@ export interface StylesheetOptions {
+   /** Scale layout spacing; 1 maps native 16px to the normalized body size. */
+   density?: number
+   /** Package-private: an adapter's own roles for the flow's keyed offsets. */
+-  [flowExtraRoles]?: readonly FlowRole[]
+ }
+ export interface TypographyToken {
+   step: number
+@@ -1112,82 +1102,26 @@ export class Typography {
+       // Pair rules apply to a flow parent's children at any depth; plain-element
+       // rules weigh only their own selector (block-flow.ts, prose-styles.ts).
+       const flow = flowParent(scope)
+-      const end = `var(--type-margin-end, ${gap})`
++      // Flow blocks are reference line boxes (block-flow.ts): the default
++      // margins are 0 at the start and the block gap at the end, and an
++      // author's margin is plain CSS between line boxes (decision by Kyle
++      // Mathews, GitHub KyleAMathews, 2026-12-16).
++      const spaced = { "margin-block-start": `0px`, "margin-block-end": gap }
+       rules[
+         `${flow} > :where(${flowBlocks}):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${notWidgetList}`
+-      ] = {
+-        "margin-block-start": flowStart(`0px`),
+-        "margin-block-end": flowEnd(end),
+-      }
++      ] = spaced
+       rules[`${flow} > hr`] = {
+-        "margin-block-start": flowStart(`0px`),
+-        "margin-block-end": flowEnd(
+-          `var(--type-margin-end, ${parseFloat(gap) - 1}px)`
+-        ),
+-      }
+-      const managed = {
+-        "margin-block-start": flowStart(ownBeforeNeg),
+-        "margin-block-end": flowEnd(`${end} + ${ownAfterPos}`),
+-      }
+-      rules[
+-        `${flow} > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)${notWidgetList}`
+-      ] = managed
+-      // Match the heading selector specificity while keeping this rule last.
+-      for (let i = 1; i <= 6; i++) rules[`${flow} > h${i}`] = managed
+-      rules[`${flow} > :where(${flowBlocks}, hr)${notWidgetList}${flowFirst}`] =
+-        {
+-          "margin-block-start": `var(--type-before-offset, 0px)`,
+-        }
+-      rules[`${flow} > :where(${flowBlocks})${notWidgetList}${flowLast}`] = {
+-        "margin-block-end": `calc(${end} + var(--type-after-offset, 0px))`,
+-      }
+-      // Headings weigh their element in the pair rules; so do their edges.
+-      for (let i = 1; i <= 6; i++) {
+-        rules[`${flow} > h${i}${flowFirst}`] = {
+-          "margin-block-start": `var(--type-before-offset, 0px)`,
+-        }
+-        rules[`${flow} > h${i}${flowLast}`] = {
+-          "margin-block-end": `calc(${end} + var(--type-after-offset, 0px))`,
+-        }
++        "margin-block-start": `0px`,
++        "margin-block-end": `${parseFloat(gap) - 1}px`,
+       }
+-      rules[`${flow} > hr${flowFirst}`] = {
+-        "margin-block-start": `var(--type-before-offset, 0px)`,
+-      }
+-      rules[`${flow} > hr${flowLast}`] = {
+-        "margin-block-end": `var(--type-margin-end, ${parseFloat(gap) - 1}px)`,
+-      }
+-      const plain = `:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root)`
+-      const role = (
+-        t: TypographyToken,
+-        heading: boolean,
+-        selector: string
+-      ) => ({
+-        selector,
+-        fontSize: t.fontSize,
+-        lineHeight: heading ? t.headingLineHeight! : t.bodyLineHeight!,
+-      })
+-      const roles: FlowRole[] = [
+-        role(body, false, `:is(p, ul, ol, blockquote)${plain}${notWidgetList}`),
+-        ...[6, 5, 4, 3, 2, 1].map((index, i) =>
+-          role(tokens[index], true, `h${i + 1}${plain}`)
+-        ),
+-      ]
+-      if (adapter === `radix`) {
+-        // Omitted Text size inherits the surrounding (body) role.
+-        roles.push(
+-          role(body, false, `:is(p, div).rt-Text:not([class*="rt-r-size-"])`)
+-        )
+-        for (const [i, t] of tokens.entries())
+-          roles.push(
+-            role(t, false, `:is(p, div).rt-Text.rt-r-size-${i + 1}`),
+-            role(t, true, `.rt-Heading.rt-r-size-${i + 1}`)
+-          )
+-      }
+-      roles.push(...(options[flowExtraRoles] ?? []))
+-      for (const [selector, declarations] of Object.entries({
+-        ...flowRootRules(scope),
+-        ...flowRoleRules(flowParent(scope), roles, o.profile),
+-      }))
++      // Match the heading role rules' specificity while keeping this rule last.
++      for (let i = 1; i <= 6; i++)
++        rules[
++          `${flow} > h${i}:where(:not(.rt-Heading):not(.MuiTypography-root))`
++        ] = spaced
++      for (const [selector, declarations] of Object.entries(
++        flowRootRules(scope)
++      ))
+         rules[selector] = { ...rules[selector], ...declarations }
+     }
+     if (adapter === `radix` || adapter === `base-ui`)
+@@ -1220,8 +1154,10 @@ export class Typography {
+       const inheritedCap = `calc(${inter.capHeight / inter.unitsPerEm} * ${referenceEm})`
+       rules[`${scope} :where(p.rt-Text, div.rt-Text)`] = {
+         "text-box": `trim-both ex alphabetic`,
+-        "padding-block-start": `calc(var(--type-profile-above) * ${inheritedCap} + var(--type-profile-bleed) - 1ex)`,
+-        "padding-block-end": `calc(var(--type-profile-below) * ${inheritedCap} + var(--type-profile-bleed))`,
++        "padding-block-start": `var(--type-flow-pad-start, calc(var(--type-profile-above) * ${inheritedCap} + var(--type-profile-bleed) - 1ex))`,
++        "padding-block-end": `var(--type-flow-pad-end, calc(var(--type-profile-below) * ${inheritedCap} + var(--type-profile-bleed)))`,
++        "--type-line-start": `calc((1lh + ${inheritedCap}) / 2)`,
++        "--type-line-end": `calc((1lh - ${inheritedCap}) / 2)`,
+         "--type-before-offset": `calc((1lh + ${inheritedCap}) / 2 - max(1ex, var(--type-profile-above) * ${inheritedCap} + var(--type-profile-bleed)))`,
+         "--type-after-offset": `calc((1lh - ${inheritedCap}) / 2 - var(--type-profile-below) * ${inheritedCap} - var(--type-profile-bleed))`,
+       }
+@@ -1258,22 +1194,13 @@ export class Typography {
+         "margin-block-end": `calc(var(--margin-bottom, 0px) + var(--type-after-offset, 0px))`,
+         "flex-shrink": `0`,
+       }
+-      // Radix mt is the author's own top margin (plain CSS); mb is its end space.
+-      const radixFlowStart = `var(--margin-top, 0px) + ${ownBeforeNeg}`,
+-        radixFlowEnd = `var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)}) + ${ownAfterPos}`,
+-        radixFirst = `var(--margin-top, 0px) + var(--type-before-offset, 0px)`,
+-        radixLast = `var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)}) + var(--type-after-offset, 0px)`
++      // Managed block flow (block-flow.ts): Radix mt and mb are the author's
++      // space between line boxes; mb falls back to the block gap.
+       rules[`${flowParent(scope)} > :is(p.rt-Text, div.rt-Text, .rt-Heading)`] =
+         {
+-          "margin-block-start": flowStart(radixFlowStart),
+-          "margin-block-end": flowEnd(radixFlowEnd),
++          "margin-block-start": `var(--margin-top, 0px)`,
++          "margin-block-end": `var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)})`,
+         }
+-      rules[
+-        `${flowParent(scope)} > :is(p.rt-Text, div.rt-Text, .rt-Heading)${flowFirst}`
+-      ] = { "margin-block-start": `calc(${radixFirst})` }
+-      rules[
+-        `${flowParent(scope)} > :is(p.rt-Text, div.rt-Text, .rt-Heading)${flowLast}`
+-      ] = { "margin-block-end": `calc(${radixLast})` }
+       rules[
+         `${scope} :where(.rt-TextFieldRoot, .rt-BaseButton, .rt-SelectTrigger)`
+       ] = {

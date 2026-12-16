@@ -26,13 +26,6 @@ export const themeStyleHooks = Symbol.for(
 export const hostTextColor = Symbol.for(
   `typography.js.internal.host-text-color.v1`
 )
-/**
- * Package-private: an adapter's own text roles (selector and token) for the
- * managed flow's per-pair keyed offsets (block-flow.ts).
- */
-export const flowExtraRoles = Symbol.for(
-  `typography.js.internal.flow-extra-roles.v1`
-)
 /** Keys of the hook entries in the last toJSON() for a scope (scope → keys). */
 export const themeStyleHookKeys = Symbol.for(
   `typography.js.internal.theme-style-hook-keys.v1`

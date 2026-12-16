@@ -1,5 +1,6 @@
 import { snappedPx } from "./font-size-grid"
 import { createTextStyle } from "./text-style"
+import { createReferenceLayout } from "./reference-layout"
 import { optimizeStylesheet, splitStylesheet } from "./css-optimizer"
 import { scopeStyles } from "./scope-styles"
 import { unnestedRules } from "./stylesheet-shape"
@@ -122,6 +123,11 @@ function createShadcnScalarThemeOptions(
         size,
         typography.options.baseLineHeight
       )!
+      const layout = createReferenceLayout({
+        fontSize: size,
+        lineHeight: line / size,
+        profile: typography.options.profile,
+      })
       const trim = createTextStyle({
         fontSize: size,
         lineHeight: line / size,
@@ -134,6 +140,9 @@ function createShadcnScalarThemeOptions(
           "text-box": trim[`text-box`]!,
           "padding-block-start": trim[`padding-block-start`]!,
           "padding-block-end": trim[`padding-block-end`]!,
+          // As a flow block, the step's own reference line box (block-flow.ts).
+          "--type-line-start": layout[`--type-line-start`]!,
+          "--type-line-end": layout[`--type-line-end`]!,
         }
       )}\n}`
     })

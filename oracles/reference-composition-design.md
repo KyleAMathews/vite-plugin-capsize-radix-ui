@@ -54,6 +54,13 @@ provide noncollapsing parents; ordinary HTML gets .type-flow/.type-prose.
 (Superseded 2026-12-13: ordinary HTML at any depth in `.typography` gets block
 flow with per-pair keyed offsets; `.type-flow` is the opt-in flex column for
 author gap. See reference-composition.oracle.test.ts.)
+(Superseded 2026-12-16, decision by Kyle Mathews, GitHub KyleAMathews: in
+ordinary block flow, option 3 applies to flow blocks only. Each flow block is
+its reference line box, with the offsets moved from its margins into its
+padding, so an author's margin is the space between line boxes as in
+typography.js, and its ink may overflow at tight leading. Stacks (.type-flow,
+native Radix/MUI stacks) and standalone text keep option 1's protected boxes
+and the standalone clipping guarantee. See author-margins.oracle.test.ts.)
 
 Comparison: the new rule rejects profile-dependent baseline displacement that
 the old declaration law accepted. It accepts negative remaining whitespace

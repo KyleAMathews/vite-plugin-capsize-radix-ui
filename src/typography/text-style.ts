@@ -35,7 +35,8 @@ export function createTextStyle({
     "font-size-adjust": `none`,
     "line-height": `${fontSize * lineHeight}px`,
     "text-box": `trim-both ex alphabetic`,
-    "padding-block-start": `calc(${profile.above * cap + profile.bleed}px - 1ex)`,
-    "padding-block-end": `${profile.below * cap + profile.bleed}px`,
+    // A flow block reads its line-box padding first (block-flow.ts).
+    "padding-block-start": `var(--type-flow-pad-start, calc(${profile.above * cap + profile.bleed}px - 1ex))`,
+    "padding-block-end": `var(--type-flow-pad-end, ${profile.below * cap + profile.bleed}px)`,
   }
 }

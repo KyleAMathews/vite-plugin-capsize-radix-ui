@@ -61,13 +61,10 @@ MUI/Tailwind retain their own native step relationships.
 Use `--type-block-gap`, `--type-list-item-gap`, `--type-list-indent` and
 `--type-blockquote-inset` when composing the relationships the engine already
 owns. Density scales layout tokens; prose tokens follow normalized body size and
-`blockMarginBottom`. Prose inside `.typography` is block flow at any depth, and
-its margins already include separation and profile compensation. To change the
-space after one element, set `--type-margin-end` on it; the engine keeps its
-offsets exact. A raw `margin-bottom` also applies, but it drops the engine's
-positive offsets for that pair, so its space comes out smaller by up to about
-half of each element's line height.
-Top margins are the author's own and follow plain CSS. Use `.type-flow` when
+`blockMarginBottom`. Prose inside `.typography` is block flow at any depth; each
+flow block's box is its reference line box, so an author's margin (top or
+bottom, any value) is the space between line boxes, as in typography.js, and
+follows plain CSS. Use `.type-flow` when
 you want a flex column whose `gap` you set yourself. Select the intended
 context before compiling, then replace its emitted CSS on DevTools updates;
 font/profile changes should not become an accidental spacing adjustment.

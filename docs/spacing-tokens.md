@@ -73,24 +73,24 @@ block-gap value directly in its own margin rules.
 
 ### Author spacing
 
-Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-13: author space is
-end-only.
+Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-16: an author margin
+means what it did in typography.js, the space between the blocks' line boxes.
 
-- Set `--type-margin-end` on an element to change the space after it. The
-  engine adds its profile offsets for that pair, so the gap from one text box
-  to the next is exactly the value you set.
-- A raw `margin-bottom` from your CSS also applies, because the flow rules have
-  zero specificity. It replaces the positive offsets for that pair: the
-  previous element's after-offset and the next element's before-offset. The
-  space then comes out smaller than the same value as `--type-margin-end` by
-  those two offsets, which for the built-in profiles is less than half of each
-  element's line height plus half the next element's cap height.
-- Top margins are your own and follow plain CSS: they collapse with the
-  previous margin in block flow and add to it in flex or grid.
-- `.type-flow` is the opt-in flex column for a `gap` you set yourself.
-
-The same rules hold in a block parent, a flex column without gap, or a grid,
-because each pair's offsets have opposite signs on its two sides.
+- A flow block's box is its reference line box: the engine puts its profile
+  offsets in the block's padding, not its margins. Set `margin-top` or
+  `margin-bottom` on any flow element, to any value including 0, and that is
+  the space between its line box and the next one. `margin: 0` makes line
+  boxes touch; `margin-bottom: 6px` leaves 6px.
+- Margins follow plain CSS: they collapse in block flow and add in flex or
+  grid. With no author margin, a flow block has 0 at its start and the block
+  gap at its end.
+- At tight leading a flow block's ink can overflow its box, as it did in
+  typography.js. Standalone text (buttons, labels, text in a stack) keeps its
+  protected box.
+- Paragraphs without text (`<p></p>`, or a paragraph holding only an image,
+  as gatsby-remark-images makes) have no text padding.
+- `.type-flow` is the opt-in flex column for a `gap` you set yourself; its
+  children keep the protected box.
 
 Changing line height alone preserves these spacing values. With body size16px,
 `theme.rhythm()` returns `"16px"` and `theme.rhythm(.5)` returns `"8px"`, even

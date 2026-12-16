@@ -905,9 +905,23 @@ for (const law of [`frame`, `composition`, `source`] as const)
         )
       for (const row of r.rows) {
         const heading = row.shape === `heading`,
-          above = heading ? e.headingAbove : e.above,
-          below = heading ? e.headingBelow : e.below,
-          line = heading ? e.headingLine : e.line
+          line = heading ? e.headingLine : e.line,
+          // Each host's tree quote is a block-flow child: its box is the
+          // reference line box (amended 2026-12-16: decision by Kyle
+          // Mathews, GitHub KyleAMathews, flow blocks are reference line
+          // boxes); stacked rows keep the protected box.
+          flowBlock = row.shape === `tree`,
+          refCap = (_p.size * 1490) / 2048,
+          above = flowBlock
+            ? (line + refCap) / 2
+            : heading
+              ? e.headingAbove
+              : e.above,
+          below = flowBlock
+            ? Math.max(0, (line - refCap) / 2)
+            : heading
+              ? e.headingBelow
+              : e.below
         if (
           law === `frame` &&
           (!near(row.baseline[0], above) ||

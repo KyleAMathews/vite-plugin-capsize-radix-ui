@@ -20,7 +20,6 @@ import { responsivePatches, responsiveQuery } from "./responsive"
 import {
   declarationMap,
   hostTextColor,
-  flowExtraRoles,
   headingRoleProperties,
   headingRoleTokens,
   scalarStylesheet,
@@ -30,6 +29,7 @@ import {
 import {
   themeRank,
   themeStyleCSS,
+  lastChildPin,
   themeStyleEntries,
   themeStyleRules,
   type RankedRule,
@@ -65,17 +65,9 @@ import { createTextStyle, type VerticalProfile } from "./text-style"
 import { createReferenceLayout } from "./reference-layout"
 import {
   flowBlocks,
-  flowEnd,
-  flowFirst,
-  flowLast,
   flowParent,
-  flowRoleRules,
   flowRootRules,
-  flowStart,
   notWidgetList,
-  ownAfterPos,
-  ownBeforeNeg,
-  type FlowRole,
 } from "./block-flow"
 import { resolveThemeMeasures } from "./theme-measures"
 import { createProseStyles } from "./prose-styles"
@@ -193,7 +185,6 @@ export interface StylesheetOptions {
   /** Package-private: emit the h1–h6 sizes as root custom properties. */
   [headingRoleProperties]?: boolean
   /** Package-private: an adapter's own roles for the flow's keyed offsets. */
-  [flowExtraRoles]?: readonly FlowRole[]
 }
 export interface TypographyToken {
   step: number
@@ -1328,12 +1319,19 @@ export class Typography {
           : key
       entries[unique] = value
     }
+    // typography.js's last-child rules still win on last children (theme-overrides.ts).
+    const pin = lastChildPin(this.hookRules, scope, this.hookRank),
+      scopedPin = lastChildPin(this.hookRules, `:scope`, this.hookRank)
+    if (pin) entries[pin.selector] = pin.body
     return {
       entries: entries as Stylesheet,
       keys: new Set(Object.keys(entries)),
       css: scopeStyles(
         scope,
-        themeStyleCSS(this.hookRules, `:scope`, this.hookRank)
+        themeStyleCSS(this.hookRules, `:scope`, this.hookRank) +
+          (scopedPin
+            ? `\n${scopedPin.selector} {\n  margin-block-end: 0;\n}`
+            : ``)
       ),
     }
   }
@@ -1466,81 +1464,26 @@ export class Typography {
       // Pair rules apply to a flow parent's children at any depth; plain-element
       // rules weigh only their own selector (block-flow.ts, prose-styles.ts).
       const flow = flowParent(scope)
-      const end = `var(--type-margin-end, ${gap})`
+      // Flow blocks are reference line boxes (block-flow.ts): the default
+      // margins are 0 at the start and the block gap at the end, and an
+      // author's margin is plain CSS between line boxes (decision by Kyle
+      // Mathews, GitHub KyleAMathews, 2026-12-16).
+      const spaced = { "margin-block-start": `0px`, "margin-block-end": gap }
       rules[
         `${flow} > :where(${flowBlocks}):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${notWidgetList}`
-      ] = {
-        "margin-block-start": flowStart(`0px`),
-        "margin-block-end": flowEnd(end),
-      }
+      ] = spaced
       rules[`${flow} > hr`] = {
-        "margin-block-start": flowStart(`0px`),
-        "margin-block-end": flowEnd(
-          `var(--type-margin-end, ${parseFloat(gap) - 1}px)`
-        ),
+        "margin-block-start": `0px`,
+        "margin-block-end": `${parseFloat(gap) - 1}px`,
       }
-      const managed = {
-        "margin-block-start": flowStart(ownBeforeNeg),
-        "margin-block-end": flowEnd(`${end} + ${ownAfterPos}`),
-      }
-      rules[
-        `${flow} > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote)${notWidgetList}`
-      ] = managed
-      // Match the heading selector specificity while keeping this rule last.
-      for (let i = 1; i <= 6; i++) rules[`${flow} > h${i}`] = managed
-      rules[`${flow} > :where(${flowBlocks}, hr)${notWidgetList}${flowFirst}`] =
-        {
-          "margin-block-start": `var(--type-before-offset, 0px)`,
-        }
-      rules[`${flow} > :where(${flowBlocks})${notWidgetList}${flowLast}`] = {
-        "margin-block-end": `calc(${end} + var(--type-after-offset, 0px))`,
-      }
-      // Headings weigh their element in the pair rules; so do their edges.
-      for (let i = 1; i <= 6; i++) {
-        rules[`${flow} > h${i}${flowFirst}`] = {
-          "margin-block-start": `var(--type-before-offset, 0px)`,
-        }
-        rules[`${flow} > h${i}${flowLast}`] = {
-          "margin-block-end": `calc(${end} + var(--type-after-offset, 0px))`,
-        }
-      }
-      rules[`${flow} > hr${flowFirst}`] = {
-        "margin-block-start": `var(--type-before-offset, 0px)`,
-      }
-      rules[`${flow} > hr${flowLast}`] = {
-        "margin-block-end": `var(--type-margin-end, ${parseFloat(gap) - 1}px)`,
-      }
-      const plain = `:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root)`
-      const role = (
-        t: TypographyToken,
-        heading: boolean,
-        selector: string
-      ) => ({
-        selector,
-        fontSize: t.fontSize,
-        lineHeight: heading ? t.headingLineHeight! : t.bodyLineHeight!,
-      })
-      const roles: FlowRole[] = [
-        role(body, false, `:is(p, ul, ol, blockquote)${plain}${notWidgetList}`),
-        // The flow's heading roles are the heading rules' own tokens.
-        ...headingTokens.map((t, i) => role(t, true, `h${i + 1}${plain}`)),
-      ]
-      if (adapter === `radix`) {
-        // Omitted Text size inherits the surrounding (body) role.
-        roles.push(
-          role(body, false, `:is(p, div).rt-Text:not([class*="rt-r-size-"])`)
-        )
-        for (const [i, t] of tokens.entries())
-          roles.push(
-            role(t, false, `:is(p, div).rt-Text.rt-r-size-${i + 1}`),
-            role(t, true, `.rt-Heading.rt-r-size-${i + 1}`)
-          )
-      }
-      roles.push(...(options[flowExtraRoles] ?? []))
-      for (const [selector, declarations] of Object.entries({
-        ...flowRootRules(scope),
-        ...flowRoleRules(flowParent(scope), roles, o.profile),
-      }))
+      // Match the heading role rules' specificity while keeping this rule last.
+      for (let i = 1; i <= 6; i++)
+        rules[
+          `${flow} > h${i}:where(:not(.rt-Heading):not(.MuiTypography-root))`
+        ] = spaced
+      for (const [selector, declarations] of Object.entries(
+        flowRootRules(scope)
+      ))
         rules[selector] = { ...rules[selector], ...declarations }
     }
     if (adapter === `radix` || adapter === `base-ui`)
@@ -1573,8 +1516,10 @@ export class Typography {
       const inheritedCap = `calc(${inter.capHeight / inter.unitsPerEm} * ${referenceEm})`
       rules[`${scope} :where(p.rt-Text, div.rt-Text)`] = {
         "text-box": `trim-both ex alphabetic`,
-        "padding-block-start": `calc(var(--type-profile-above) * ${inheritedCap} + var(--type-profile-bleed) - 1ex)`,
-        "padding-block-end": `calc(var(--type-profile-below) * ${inheritedCap} + var(--type-profile-bleed))`,
+        "padding-block-start": `var(--type-flow-pad-start, calc(var(--type-profile-above) * ${inheritedCap} + var(--type-profile-bleed) - 1ex))`,
+        "padding-block-end": `var(--type-flow-pad-end, calc(var(--type-profile-below) * ${inheritedCap} + var(--type-profile-bleed)))`,
+        "--type-line-start": `calc((1lh + ${inheritedCap}) / 2)`,
+        "--type-line-end": `calc((1lh - ${inheritedCap}) / 2)`,
         "--type-before-offset": `calc((1lh + ${inheritedCap}) / 2 - max(1ex, var(--type-profile-above) * ${inheritedCap} + var(--type-profile-bleed)))`,
         "--type-after-offset": `calc((1lh - ${inheritedCap}) / 2 - var(--type-profile-below) * ${inheritedCap} - var(--type-profile-bleed))`,
       }
@@ -1613,23 +1558,13 @@ export class Typography {
       }
       // Native margin presence stays distinct from zero at each breakpoint.
       // A terminal child discards only the implicit prose gap.
-      // Managed block flow (block-flow.ts): the same carry as plain blocks.
-      // Radix mt is the author's own top margin (plain CSS); mb is its end space.
-      const radixFlowStart = `var(--margin-top, 0px) + ${ownBeforeNeg}`,
-        radixFlowEnd = `var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)}) + ${ownAfterPos}`,
-        radixFirst = `var(--margin-top, 0px) + var(--type-before-offset, 0px)`,
-        radixLast = `var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)}) + var(--type-after-offset, 0px)`
+      // Managed block flow (block-flow.ts): Radix mt and mb are the author's
+      // space between line boxes; mb falls back to the block gap.
       rules[`${flowParent(scope)} > :is(p.rt-Text, div.rt-Text, .rt-Heading)`] =
         {
-          "margin-block-start": flowStart(radixFlowStart),
-          "margin-block-end": flowEnd(radixFlowEnd),
+          "margin-block-start": `var(--margin-top, 0px)`,
+          "margin-block-end": `var(--margin-bottom, ${this.rhythm(o.blockMarginBottom)})`,
         }
-      rules[
-        `${flowParent(scope)} > :is(p.rt-Text, div.rt-Text, .rt-Heading)${flowFirst}`
-      ] = { "margin-block-start": `calc(${radixFirst})` }
-      rules[
-        `${flowParent(scope)} > :is(p.rt-Text, div.rt-Text, .rt-Heading)${flowLast}`
-      ] = { "margin-block-end": `calc(${radixLast})` }
       rules[
         `${scope} :where(.rt-TextFieldRoot, .rt-BaseButton, .rt-SelectTrigger)`
       ] = {

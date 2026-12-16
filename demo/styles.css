@@ -1045,8 +1045,10 @@ svg {
   stroke: var(--accent-11);
 }
 
+/* Flow paragraphs are reference line boxes whose ink may overflow at tight
+   leading (decision by Kyle Mathews, 2026-12-16), so prose isn't clipped
+   here; standalone text and controls keep their protected boxes. */
 .test-clipping .rt-Heading,
-.test-clipping .demo-prose p,
 .test-clipping .type-control-label {
   overflow: hidden;
 }

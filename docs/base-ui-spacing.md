@@ -42,5 +42,5 @@ See [the shared token contract](spacing-tokens.md) for the complete tables,
 context/DevTools handoff, native framework scale differences and the profile
 corrections required by custom prose composition. Prose at any depth inside
 `.typography` gets the engine's complete defaults; adding a stack gap would
-double its spacing. Set `--type-margin-end` on an element to change the space
-after it.
+double its spacing. An author's margin on an element is the space between its
+line box and the next one, as in typography.js.

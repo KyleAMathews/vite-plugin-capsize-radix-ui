@@ -347,11 +347,12 @@ inline and table spacing defaults into both CSS adapters. See
 and their adaptations to normalized text boxes.
 
 Managed composition uses an Inter reference frame for layout and retains the
-larger protected text box for clipping safety. Block flow at any depth in
-`.typography` applies this to paragraphs, headings, lists and quotes through
-per-pair offsets; nested lists/quotes reserve their outside only once. Set
-`--type-margin-end` on an element to change the space after it (see
-[author spacing](spacing-tokens.md#author-spacing)). `.type-flow` provides a flex column for ordinary paragraphs
+larger protected text box for clipping safety outside block flow. In block
+flow at any depth in `.typography`, paragraphs, headings, lists and quotes are
+reference line boxes (the offsets are in their padding), so an author's margin
+is the space between line boxes, as in typography.js (see
+[author spacing](spacing-tokens.md#author-spacing)); nested lists/quotes
+reserve their outside only once. `.type-flow` provides a flex column for ordinary paragraphs
 and headings; author its `gap` and container padding normally. The Radix and
 MUI adapters apply the same accounting to supported native text in their
 native stacks (and Radix Grid). Native spacing steps keep their own ratios.

@@ -632,20 +632,39 @@ for (const law of [
               )
               if (d) return renderFail(d)
             }
-          const body = frame.targets.find((target) => target.name === `body`)!
+          // The exterior profile is a stack's text box (.type-flow); a flow
+          // paragraph's box is its reference line box (amended 2026-12-16:
+          // decision by Kyle Mathews, GitHub KyleAMathews, flow blocks are
+          // reference line boxes; standalone text keeps its protected box).
+          const stacked = frame.targets.find(
+              (target) => target.name === `flow`
+            )!,
+            body = frame.targets.find((target) => target.name === `body`)!
           const cap = m.base * m.capRatio
           const above =
             (h.omitted ? 1.5 : h.above) * cap + (h.omitted ? 2 : h.bleed)
           const below =
             (h.omitted ? 0.45 : h.below) * cap + (h.omitted ? 2 : h.bleed)
           if (
-            Math.abs(frame.baselines[`body-first`] - body.box[1] - above) >
+            Math.abs(frame.baselines[`flow-first`] - stacked.box[1] - above) >
               0.05 ||
             Math.abs(
-              body.box[1] + body.box[3] - frame.baselines[`body-last`] - below
+              stacked.box[1] +
+                stacked.box[3] -
+                frame.baselines[`flow-last`] -
+                below
             ) > 0.05
           )
             return renderFail(route + ` exterior profile differs`)
+          // The line box's halves clamp at the trimmed ex and at 0 when the
+          // leading is shorter than the cap height.
+          const top = frame.baselines[`body-first`] - body.box[1],
+            bottom = body.box[1] + body.box[3] - frame.baselines[`body-last`]
+          if (
+            top < (m.body[2] + cap) / 2 - 0.05 ||
+            Math.abs(bottom - Math.max(0, (m.body[2] - cap) / 2)) > 0.05
+          )
+            return renderFail(route + ` flow paragraph line box differs`)
           if (
             frame.controlPadding.some(
               (value, i) => Math.abs(value - [5, 7, 5, 7][i]) > 0.05

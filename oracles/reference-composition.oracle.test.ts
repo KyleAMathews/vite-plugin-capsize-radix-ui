@@ -580,18 +580,39 @@ oracleProperty({
       )
         return fail(`adjacent reference spacing differs`)
     }
+    // A flow block's box is its reference line box (amended 2026-12-16:
+    // decision by Kyle Mathews, GitHub KyleAMathews, flow blocks are
+    // reference line boxes with the offsets in their padding; standalone
+    // text keeps its protected box, which the geometry laws own).
     for (const [i, b] of o.managed.blocks.entries()) {
-      const size = h.shape === `heading` && i === 0 ? h.size * h.ratio : h.size
+      const size = sizeAt(i),
+        line = leadingAt(i)
+      // .type-flow is a stack: its text keeps the protected box.
+      if (h.shape === `flow`) {
+        if (
+          Math.abs(
+            b.above -
+              Math.max(m.above * size * m.capRatio + m.bleed, b.trimUnit) -
+              lead(i)
+          ) > 0.06
+        )
+          return fail(`missing first-baseline protection`)
+        if (Math.abs(b.below - (m.below * size * m.capRatio + m.bleed)) > 0.06)
+          return fail(`missing last-baseline protection`)
+        continue
+      }
       if (
         Math.abs(
           b.above -
-            Math.max(m.above * size * m.capRatio + m.bleed, b.trimUnit) -
+            Math.max((line + size * m.capRatio) / 2, b.trimUnit) -
             lead(i)
         ) > 0.06
       )
-        return fail(`missing first-baseline protection`)
-      if (Math.abs(b.below - (m.below * size * m.capRatio + m.bleed)) > 0.06)
-        return fail(`missing last-baseline protection`)
+        return fail(`first-baseline line box differs`)
+      if (
+        Math.abs(b.below - Math.max(0, (line - size * m.capRatio) / 2)) > 0.06
+      )
+        return fail(`last-baseline line box differs`)
     }
     return pass
   },

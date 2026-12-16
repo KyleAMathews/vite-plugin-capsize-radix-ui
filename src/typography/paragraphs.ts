@@ -1,6 +1,6 @@
 import type { Quantity } from "./quantities"
 import type { Typography, Stylesheet } from "./typography"
-import { flowEnd, flowParent } from "./block-flow"
+import { flowParent } from "./block-flow"
 
 /** Structural block spacing stays separate from paragraph separation. */
 export type ParagraphSeparation =
@@ -39,22 +39,16 @@ export function paragraphStyles(theme: Typography, scope: string): Stylesheet {
   Object.assign(rules, {
     [`${flow} p:has(+ p)`]: { "--type-prose-gap": gap },
     [`${parent} > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]: {
-      "margin-block-end": flowEnd(
-        `${gap} + max(0px, var(--type-after-offset, 0px))`
-      ),
+      "margin-block-end": gap,
     },
     [`${parent} > p.rt-Text:has(+ p)`]: {
-      "margin-block-end": flowEnd(
-        `var(--margin-bottom, ${gap}) + max(0px, var(--type-after-offset, 0px))`
-      ),
+      "margin-block-end": `var(--margin-bottom, ${gap})`,
     },
     [`${parent} > p.MuiTypography-root:has(+ p)`]: {
-      "margin-block-end": flowEnd(
-        `var(--type-margin-end, ${gap}) + max(0px, var(--type-after-offset, 0px))`
-      ),
+      "margin-block-end": `var(--type-mui-margin-end, ${gap})`,
     },
     [`${flow} li > p:is(.rt-Text,.MuiTypography-root):has(+ p)`]: {
-      "margin-block-end": `var(--type-margin-end, var(--margin-bottom, ${theme.options.paragraphSeparation.mode === `indent` ? `0px` : theme.rhythm(theme.options.blockMarginBottom / 2)}))`,
+      "margin-block-end": `var(--type-mui-margin-end, var(--margin-bottom, ${theme.options.paragraphSeparation.mode === `indent` ? `0px` : theme.rhythm(theme.options.blockMarginBottom / 2)}))`,
     },
     [`${flow} :where(blockquote, dd) > p:where(:not(.rt-Text):not(.MuiTypography-root)):has(+ p)`]:
       { "margin-block-end": gap },

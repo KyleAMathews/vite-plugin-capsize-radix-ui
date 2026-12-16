@@ -21,6 +21,10 @@ export function createReferenceLayout(
   return {
     "--type-before-offset": `calc(${box.start}px - max(1ex, ${box.above}px))`,
     "--type-after-offset": `${box.end - box.below}px`,
+    // The reference line box's halves about the first and last baselines: a
+    // flow block's padding (block-flow.ts).
+    "--type-line-start": `${box.start}px`,
+    "--type-line-end": `${box.end}px`,
   }
 }
 
