@@ -25,6 +25,7 @@ import {
 import { scopeStyles } from "../src/typography/scope-styles"
 import { serializeStylesheetRules } from "../src/typography/stylesheet-groups"
 import { codeSourceStyle } from "../src/typography/code-styles"
+import { headingRoleTokens } from "../src/typography/internal-symbols"
 import { createBaseUIThemeOptions } from "../src/typography/base-ui"
 import { createShadcnThemeOptions } from "../src/typography/shadcn"
 
@@ -122,9 +123,18 @@ function textStyle(
   preview: PreviewValue,
   heading = false
 ): React.CSSProperties {
-  const index = typeof p.size === `string` ? p.size : heading ? `6` : `3`
   const { theme } = preview
-  const token = theme.tokens[Number(index) - 1]
+  // A Heading without a size is the library's heading for its element (the
+  // host has no scale of its own); a Radix size picks that token step.
+  // Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the default
+  // scale is typography.js's; Radix's token steps apply only with Radix.
+  const level = /^h([1-6])$/.exec(String(p.as ?? `h2`))?.[1]
+  const token =
+    typeof p.size === `string`
+      ? theme.tokens[Number(p.size) - 1]
+      : heading && level
+        ? theme[headingRoleTokens]()[Number(level) - 1]
+        : theme.tokens[heading ? 5 : 2]
   const leading = (heading ? token.headingLineHeight : token.bodyLineHeight)!
   const text = {
     fontSize: token.fontSize,

@@ -37,3 +37,19 @@ export const flowExtraRoles = Symbol.for(
 export const themeStyleHookKeys = Symbol.for(
   `typography.js.internal.theme-style-hook-keys.v1`
 )
+/**
+ * Package-private StylesheetOptions key: also emit the h1–h6 sizes as root
+ * custom properties (`--type-hN-size`, `--type-hN-line-height`), for a host
+ * whose own heading slots follow the library's hN. Responsive variants carry
+ * their own values.
+ */
+export const headingRoleProperties = Symbol.for(
+  `typography.js.internal.heading-role-properties.v1`
+)
+/**
+ * Package-private method key: the h1–h6 tokens an adapter's heading rules use
+ * (typography.js's heading steps, Radix's token steps with the Radix adapter).
+ */
+export const headingRoleTokens = Symbol.for(
+  `typography.js.internal.heading-role-tokens.v1`
+)

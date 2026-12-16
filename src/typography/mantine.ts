@@ -8,7 +8,7 @@ import {
 import { integrationSpacingUnit } from "./integration-spacing"
 import { portableFontFamily } from "./portable-block"
 import type { Typography } from "./typography"
-import { hostTextColor } from "./internal-symbols"
+import { headingRoleProperties, hostTextColor } from "./internal-symbols"
 
 /** Mantine's size names, and the library scale step each one takes. */
 const sizes = [
@@ -18,8 +18,6 @@ const sizes = [
   [`lg`, 4],
   [`xl`, 5],
 ] as const
-/** Title order N takes the library's hN step (the core's semantic mapping). */
-const headingSteps = [7, 6, 5, 4, 3, 2] as const
 /** Mantine's button weight (its `--button-fw` default). */
 const mantineButtonWeight = 600
 /** Mantine's default spacing scale, native px. */
@@ -76,11 +74,14 @@ function mantineStyles(
     root[`--mantine-font-size-${name}`] = `var(--type-size-${step})`
     root[`--mantine-line-height-${name}`] = `var(--type-line-height-${step})`
   }
-  for (const [i, step] of headingSteps.entries()) {
-    root[`--mantine-h${i + 1}-font-size`] = `var(--type-size-${step})`
-    root[`--mantine-h${i + 1}-line-height`] =
-      `var(--type-heading-line-height-${step})`
-    root[`--mantine-h${i + 1}-font-weight`] = String(o.headerWeight)
+  // Title order N takes the library's hN in this scope (typography.js's
+  // heading steps). Decision by Kyle Mathews (GitHub KyleAMathews),
+  // 2026-12-12: the default scale is typography.js's; Radix's token steps
+  // apply only with the Radix adapter.
+  for (let n = 1; n <= 6; n++) {
+    root[`--mantine-h${n}-font-size`] = `var(--type-h${n}-size)`
+    root[`--mantine-h${n}-line-height`] = `var(--type-h${n}-line-height)`
+    root[`--mantine-h${n}-font-weight`] = String(o.headerWeight)
   }
   for (const [name, px] of Object.entries(spacing))
     root[`--mantine-spacing-${name}`] = `${px * unit}px`
@@ -215,11 +216,12 @@ export function createMantineThemeOptions(
       missingSizes: typography.referenceStatus.missingSizes,
     }
   const scope = `.${className}`
-  const css = `${typography.toString({ scope, density, [hostTextColor]: true })}\n\n${mantineStyles(
-    typography,
+  const css = `${typography.toString({
     scope,
-    density
-  )}`
+    density,
+    [hostTextColor]: true,
+    [headingRoleProperties]: true,
+  })}\n\n${mantineStyles(typography, scope, density)}`
   return {
     status: `ready` as const,
     /** For MantineProvider's `theme`: the families, for components outside the scope. */

@@ -21,6 +21,8 @@ import {
   declarationMap,
   hostTextColor,
   flowExtraRoles,
+  headingRoleProperties,
+  headingRoleTokens,
   scalarStylesheet,
   themeStyleHookKeys,
   themeStyleHooks,
@@ -188,6 +190,8 @@ export interface StylesheetOptions {
   density?: number
   /** Package-private: the adapter's host owns the text color. */
   [hostTextColor]?: boolean
+  /** Package-private: emit the h1–h6 sizes as root custom properties. */
+  [headingRoleProperties]?: boolean
   /** Package-private: an adapter's own roles for the flow's keyed offsets. */
   [flowExtraRoles]?: readonly FlowRole[]
 }
@@ -1173,6 +1177,11 @@ export class Typography {
     ).map((step) => this.stepToken(step))
   }
 
+  /** Package-private: the h1–h6 tokens the adapter's heading rules use. */
+  [headingRoleTokens](adapter = `css`): TypographyToken[] {
+    return this.headingTokens(adapter)
+  }
+
   /** Optional browser-snapshot sizes; ordinary compilation needs no measurement. */
   getReferenceSizes(extraSteps: readonly number[] = []): number[] {
     const own =
@@ -1376,6 +1385,12 @@ export class Typography {
       root[`--type-line-height-${i + 1}`] = `${t.bodyLineHeight}px`
       root[`--type-heading-line-height-${i + 1}`] = `${t.headingLineHeight}px`
     }
+    const headingTokens = this.headingTokens(adapter)
+    if (options[headingRoleProperties])
+      for (const [i, t] of headingTokens.entries()) {
+        root[`--type-h${i + 1}-size`] = snappedPx(t.fontSize)
+        root[`--type-h${i + 1}-line-height`] = `${t.headingLineHeight}px`
+      }
     const block = (token: TypographyToken, heading = false) => ({
       ...codeSourceStyle(this, token.fontSize, heading),
       ...createTextStyle({
@@ -1417,7 +1432,6 @@ export class Typography {
       }),
       [`${scope} .type-control-label`]: createControlLabelStyle(),
     }
-    const headingTokens = this.headingTokens(adapter)
     for (const [i, token] of headingTokens.entries())
       rules[
         `:where(${scope}) h${i + 1}:where(:not(.rt-Heading):not(.MuiTypography-root))`
