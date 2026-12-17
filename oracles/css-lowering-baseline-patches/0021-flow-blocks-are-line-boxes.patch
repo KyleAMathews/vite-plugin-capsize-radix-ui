@@ -425,7 +425,7 @@ index b51b5e3..bceba36 100644
    }
  }
 diff --git a/src/typography/typography.ts b/src/typography/typography.ts
-index 39d6277..d8e545d 100644
+index c447f04..cba11cd 100644
 --- a/src/typography/typography.ts
 +++ b/src/typography/typography.ts
 @@ -47,18 +47,9 @@ import { createTextStyle, type VerticalProfile } from "./text-style"
@@ -455,7 +455,7 @@ index 39d6277..d8e545d 100644
  }
  export interface TypographyToken {
    step: number
-@@ -1112,82 +1102,26 @@ export class Typography {
+@@ -1142,81 +1132,26 @@ export class Typography {
        // Pair rules apply to a flow parent's children at any depth; plain-element
        // rules weigh only their own selector (block-flow.ts, prose-styles.ts).
        const flow = flowParent(scope)
@@ -523,9 +523,8 @@ index 39d6277..d8e545d 100644
 -      })
 -      const roles: FlowRole[] = [
 -        role(body, false, `:is(p, ul, ol, blockquote)${plain}${notWidgetList}`),
--        ...[6, 5, 4, 3, 2, 1].map((index, i) =>
--          role(tokens[index], true, `h${i + 1}${plain}`)
--        ),
+-        // The flow's heading roles are the heading rules' own tokens.
+-        ...headingTokens.map((t, i) => role(t, true, `h${i + 1}${plain}`)),
 -      ]
 -      if (adapter === `radix`) {
 -        // Omitted Text size inherits the surrounding (body) role.
@@ -554,7 +553,7 @@ index 39d6277..d8e545d 100644
          rules[selector] = { ...rules[selector], ...declarations }
      }
      if (adapter === `radix` || adapter === `base-ui`)
-@@ -1220,8 +1154,10 @@ export class Typography {
+@@ -1249,8 +1184,10 @@ export class Typography {
        const inheritedCap = `calc(${inter.capHeight / inter.unitsPerEm} * ${referenceEm})`
        rules[`${scope} :where(p.rt-Text, div.rt-Text)`] = {
          "text-box": `trim-both ex alphabetic`,
@@ -567,7 +566,7 @@ index 39d6277..d8e545d 100644
          "--type-before-offset": `calc((1lh + ${inheritedCap}) / 2 - max(1ex, var(--type-profile-above) * ${inheritedCap} + var(--type-profile-bleed)))`,
          "--type-after-offset": `calc((1lh - ${inheritedCap}) / 2 - var(--type-profile-below) * ${inheritedCap} - var(--type-profile-bleed))`,
        }
-@@ -1258,22 +1194,13 @@ export class Typography {
+@@ -1287,22 +1224,13 @@ export class Typography {
          "margin-block-end": `calc(var(--margin-bottom, 0px) + var(--type-after-offset, 0px))`,
          "flex-shrink": `0`,
        }
