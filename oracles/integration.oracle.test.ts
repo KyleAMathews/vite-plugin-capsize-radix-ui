@@ -782,10 +782,20 @@ for (const law of laws)
                   [`caption`, `button`, `overline`].includes(name)
                 )
                   continue
+                // A role in ordinary block flow is a reference line box; in a
+                // stack it keeps the protected box (amended 2026-12-16:
+                // decision by Kyle Mathews, GitHub KyleAMathews, flow blocks
+                // are reference line boxes, standalone text keeps its box).
                 const cap = (size * 1490) / 2048,
                   rawCap = p.caps?.[heading ? `heading` : `body`]?.[index],
-                  above = Math.max(rawCap, h.above * cap + h.bleed),
-                  below = h.below * cap + h.bleed
+                  flow = (a as { flow?: boolean } | undefined)?.flow,
+                  above = Math.max(
+                    rawCap,
+                    flow ? (leading + cap) / 2 : h.above * cap + h.bleed
+                  ),
+                  below = flow
+                    ? Math.max(0, (leading - cap) / 2)
+                    : h.below * cap + h.bleed
                 if (
                   !a ||
                   !near(a.above ?? Number.NaN, above) ||
@@ -1029,10 +1039,19 @@ for (const law of laws)
               return fail(`${host} code family differs`)
           } else if (law === `exterior profiles`) {
             if (h.portal) {
+              // A portal heading in block flow is a reference line box
+              // (amended 2026-12-16), else it keeps the protected box.
               const a = actual.portal?.heading,
                 cap = (m.size * 1490) / 2048,
-                above = Math.max(p.caps.heading[6], h.above * cap + h.bleed),
-                below = h.below * cap + h.bleed
+                line = m.size * h.heading,
+                flow = (a as { flow?: boolean } | undefined)?.flow,
+                above = Math.max(
+                  p.caps.heading[6],
+                  flow ? (line + cap) / 2 : h.above * cap + h.bleed
+                ),
+                below = flow
+                  ? Math.max(0, (line - cap) / 2)
+                  : h.below * cap + h.bleed
               if (
                 !a ||
                 !near(a.above ?? Number.NaN, above) ||
@@ -1043,12 +1062,29 @@ for (const law of laws)
                   `${host} portal protection differs: ${JSON.stringify(a)} expected ${above}/${below}`
                 )
             }
+            // A flow block's box is its reference line box (amended
+            // 2026-12-16): two lines of it, the halves clamped at the trimmed
+            // cap and at 0.
+            const flowHeight = (size: number, line: number, floor: number) =>
+              Math.max(floor, (line + (size * 1490) / 2048) / 2) +
+              Math.max(0, (line - (size * 1490) / 2048) / 2) +
+              line
+            const bodyWant = (actual.body as { flow?: boolean }).flow
+                ? flowHeight(m.base, m.bodyLineHeight, p.caps?.body[2] ?? 0)
+                : m.bodyHeight,
+              headingWant = (actual.heading as { flow?: boolean }).flow
+                ? flowHeight(
+                    m.size,
+                    m.size * h.heading,
+                    p.caps?.heading[6] ?? 0
+                  )
+                : m.headingHeight
             if (
-              !near(actual.body.height, m.bodyHeight) ||
-              !near(actual.heading.height, m.headingHeight)
+              !near(actual.body.height, bodyWant) ||
+              !near(actual.heading.height, headingWant)
             )
               return fail(
-                `${host} exterior height ${actual.body.height}/${actual.heading.height}; expected ${m.bodyHeight}/${m.headingHeight}`
+                `${host} exterior height ${actual.body.height}/${actual.heading.height}; expected ${bodyWant}/${headingWant}`
               )
             if (
               host === `mui` &&

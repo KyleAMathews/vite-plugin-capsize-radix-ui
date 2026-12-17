@@ -20,6 +20,29 @@ import {
 } from "./integration-hosts"
 import { RegisteredIntegrationFixture } from "./integration-native-fixtures"
 
+// Whether a block sits in ordinary block flow inside its scope: no ancestor up
+// to the scope is a list, quote, definition, table or figure part, or a stack.
+// From the DOM, not the stylesheet (decision by Kyle Mathews, GitHub
+// KyleAMathews, 2026-12-16: flow blocks are reference line boxes).
+function inBlockFlow(el: Element, scope: Element) {
+  if (getComputedStyle(el).display.startsWith(`inline`)) return false
+  for (
+    let a = el.parentElement;
+    a && a !== scope.parentElement;
+    a = a.parentElement
+  ) {
+    if (
+      a.matches(
+        `ul, ol, dl, li, blockquote, dd, dt, table, thead, tbody, tfoot, tr, td, th, figure, figcaption, .type-flow, .rt-Flex, .rt-Grid, .MuiStack-root`
+      )
+    )
+      return false
+    if (getComputedStyle(a).display.match(/flex|grid/)) return false
+    if (a === scope) break
+  }
+  return true
+}
+
 type OutlineInput = {
   family: string
   weight: number
@@ -163,10 +186,12 @@ function geometry(id: string) {
               metrics.actualBoundingBoxDescent) /
             scale
     }
+    const scopeRoot = el.closest(`section[id], [data-typography-scope]`)
     return {
       above,
       below,
       lowercase,
+      flow: scopeRoot ? inBlockFlow(el, scopeRoot) : false,
       family: s.fontFamily,
       size: fontSize,
       weight: s.fontWeight,
