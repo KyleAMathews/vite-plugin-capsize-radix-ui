@@ -38,6 +38,12 @@ import "@mantine/core/styles/Input.css"
 import { Button as ShadcnButton } from "../demo/shadcn/button"
 import { Input as ShadcnInput } from "../demo/shadcn/input"
 import { Button as BaseUIButton } from "@base-ui/react/button"
+import {
+  Button as AntdButton,
+  ConfigProvider,
+  Input as AntdInput,
+  Typography as AntdTypography,
+} from "antd"
 import { Input as BaseUIInput } from "@base-ui/react/input"
 
 export interface ParityPacket {
@@ -47,6 +53,8 @@ export interface ParityPacket {
   mui?: Record<string, unknown>
   /** MantineProvider's `theme`. */
   mantine?: Record<string, unknown>
+  /** antd's ConfigProvider `theme`. */
+  theme?: Record<string, unknown>
   controlProps?: Record<string, unknown>
   frameProps?: Record<string, unknown>
   inputProps?: Record<string, unknown>
@@ -62,6 +70,7 @@ export interface ParityPlan {
   mantine: ParityPacket
   shadcn: ParityPacket
   baseui: ParityPacket
+  antd: ParityPacket
 }
 export interface Box {
   family: string
@@ -244,6 +253,41 @@ function MantineSection({ packet }: { packet: ParityPacket }) {
   )
 }
 
+function AntdSection({ packet }: { packet: ParityPacket }) {
+  // antd's natural mapping: Typography.Paragraph the body, Title level n the
+  // hN rank, Text's code the inline code, and Button and Input at their middle
+  // size. antd has no small text role, so it has no small entry.
+  return (
+    <ConfigProvider theme={packet.theme as never}>
+      <div {...packet.rootProps}>
+        {css(packet)}
+        <AntdTypography.Paragraph data-parity="antd:body">
+          {Mark}Hgyp
+        </AntdTypography.Paragraph>
+        {([1, 2, 3, 4, 5] as const).map((level) => (
+          <AntdTypography.Title
+            key={level}
+            level={level}
+            data-parity={`antd:h${level}`}
+          >
+            {Mark}Hgyp
+          </AntdTypography.Title>
+        ))}
+        <AntdTypography.Text data-parity="antd:text">
+          {Mark}Hgyp{` `}
+          <code data-parity="antd:code">code()</code>
+        </AntdTypography.Text>
+        <AntdButton size="middle">
+          <span className="type-control-label" data-parity="antd:button">
+            Hgyp
+          </span>
+        </AntdButton>
+        <AntdInput size="middle" defaultValue="Hgyp" data-parity="antd:input" />
+      </div>
+    </ConfigProvider>
+  )
+}
+
 function ShadcnSection({ packet }: { packet: ParityPacket }) {
   // shadcn/ui's natural mapping: the plain semantic elements carry the core's
   // roles, the Button its own text-sm utility, the Input its text-base
@@ -309,6 +353,7 @@ export function mount(plan: ParityPlan) {
         <MuiSection packet={plan.mui} />
         <MantineSection packet={plan.mantine} />
         <ShadcnSection packet={plan.shadcn} />
+        <AntdSection packet={plan.antd} />
         <BaseUISection packet={plan.baseui} />
       </CacheProvider>
     )

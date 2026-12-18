@@ -96,6 +96,7 @@ import { createMuiThemeOptions } from "../src/typography/mui"
 import { createMantineThemeOptions } from "../src/typography/mantine"
 import { createShadcnThemeOptions } from "../src/typography/shadcn"
 import { createBaseUIThemeOptions } from "../src/typography/base-ui"
+import { createAntdThemeOptions } from "../src/typography/antd"
 import { prepareMuiCallback } from "./mui-callback-preflight"
 
 let browser: Browser | undefined
@@ -147,6 +148,7 @@ const exampleLibraries = [
   `clsx`,
   `tailwind-merge`,
   `lucide-react`,
+  `antd`,
 ]
 
 let bundle: string | undefined
@@ -282,7 +284,10 @@ function compile(h: History) {
   const baseui = createBaseUIThemeOptions(theme, {
     className: scope(`baseui`),
   })
-  const statuses = [radix, mui, mantine, shadcn, baseui].map((p) => p.status)
+  const antd = createAntdThemeOptions(theme, { className: scope(`antd`) })
+  const statuses = [radix, mui, mantine, shadcn, baseui, antd].map(
+    (p) => p.status
+  )
   const status = statuses.every((s) => s === `ready`) ? `ready` : `unverified`
   return {
     status,
@@ -319,6 +324,11 @@ function compile(h: History) {
         css: shadcn.status === `ready` ? shadcn.css : ``,
         rootProps:
           shadcn.status === `ready` ? shadcn.rootProps : packet(`shadcn`),
+      },
+      antd: {
+        css: antd.status === `ready` ? antd.css : ``,
+        rootProps: antd.status === `ready` ? antd.rootProps : packet(`antd`),
+        theme: antd.status === `ready` ? antd.theme : undefined,
       },
       baseui: {
         css: baseui.status === `ready` ? baseui.css : ``,
@@ -395,6 +405,7 @@ const mapping: Record<
     mantine: { step: `0`, cite: `Text (md)` },
     shadcn: { step: `0`, cite: `p` },
     baseui: { step: `0`, cite: `p` },
+    antd: { step: `0`, cite: `Typography.Paragraph` },
   },
   small: {
     radix: { step: `-0.25`, cite: `Text size 2` },
@@ -433,6 +444,15 @@ const mapping: Record<
           step: [1, 0.6, 0.4, 0, -0.2, -0.3][n - 1],
           cite: `h${n}`,
         },
+        // antd has no level 6 Title (levels 1–5).
+        ...(n <= 5
+          ? {
+              antd: {
+                step: [1, 0.6, 0.4, 0, -0.2][n - 1],
+                cite: `Title level ${n}`,
+              },
+            }
+          : {}),
       },
     ])
   ),
@@ -443,6 +463,7 @@ const mapping: Record<
     mantine: { step: `body`, cite: `Code in Text (md)` },
     shadcn: { step: `body`, cite: `inline code in p` },
     baseui: { step: `body`, cite: `inline code in p` },
+    antd: { step: `body`, cite: `Text's inline code` },
   },
   button: {
     radix: { step: `0`, cite: `Button size 3` },
@@ -450,6 +471,7 @@ const mapping: Record<
     mantine: { step: `-0.25`, cite: `Button (its sm size)` },
     shadcn: { step: `tailwind-sm`, cite: `Button's text-sm utility` },
     baseui: { step: `0`, cite: `Button (font: inherit)` },
+    antd: { step: `0`, cite: `Button (its middle size)` },
   },
   input: {
     radix: { step: `0`, cite: `TextField size 3` },
@@ -457,6 +479,7 @@ const mapping: Record<
     mantine: { step: `-0.25`, cite: `TextInput (its sm size)` },
     shadcn: { step: `0`, cite: `Input's text-base utility` },
     baseui: { step: `0`, cite: `Input (font: inherit)` },
+    antd: { step: `0`, cite: `Input (its middle size)` },
   },
 }
 
@@ -485,6 +508,7 @@ const near = (a: number, b: number) => Math.abs(a - b) <= unit
 oracleProperty({
   id: `adapter-parity`,
   owns: [
+    `src/typography/antd.ts`,
     `src/typography/radix.ts`,
     `src/typography/mui.ts`,
     `src/typography/mantine.ts`,
