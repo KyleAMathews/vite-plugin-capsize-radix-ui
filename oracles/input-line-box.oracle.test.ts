@@ -1,6 +1,6 @@
 /**
  * Native single-line text input line box. Every supported host (bare Base UI
- * input, Radix TextField, MUI TextField, shadcn input, Mantine TextInput) renders the library's
+ * input, Radix TextField, MUI TextField, shadcn input, Mantine TextInput, Chakra Input) renders the library's
  * own CSS at the body size. The editor's line box must be the larger of the
  * theme's line height for the input's step and the face's own normal line box
  * in every engine, so no engine raises it (Firefox and WebKit floor an input's
@@ -111,13 +111,24 @@ const hostEditorHeight = (host: string, base: number) =>
       : // antd's default (middle) editor: its 32px frame less its 1px border and 4px padding.
         host === `antd`
         ? 32 - 2 - 8
-        : Infinity
+        : // Chakra's default (md) editor: its 40px frame less a 1px border.
+          host === `chakra`
+          ? 40 - 2
+          : Infinity
 /** Ink counts as clipped below 97% of the unclipped mass or a row short (protected-input paint). */
 const inkKept = (ink: { input: Ink; reference: Ink }) =>
   ink.input.mass >= ink.reference.mass * 0.97 &&
   ink.input.rows >= ink.reference.rows - 1
 /** Hosts whose editor box the library sizes; shadcn's frame is the host's. */
-const framed = [`bare`, `bare-small`, `radix`, `mui`, `mantine`, `antd`]
+const framed = [
+  `bare`,
+  `bare-small`,
+  `radix`,
+  `mui`,
+  `mantine`,
+  `antd`,
+  `chakra`,
+]
 /** The face whose normal bounds the line box: the prepared bytes, else the original. */
 const modelFace = (h: History, m: Pick<Measured, `preparedBytes`>) =>
   h.source === `prepared`
@@ -201,6 +212,7 @@ async function bundled() {
       `@mantine/core`,
       `@mantine/hooks`,
       `antd`,
+      `@chakra-ui/react`,
     ].map((n) => [n, packageDir(native, n)])
   )
   const built = await build({
@@ -476,9 +488,9 @@ oracleProperty({
     `src/typography/native-inputs.ts#normalizeControlInputs`,
   ],
   law: {
-    statement: `For every supported host (bare input, Radix TextField, MUI TextField, shadcn input, Mantine TextInput, antd Input), a native single-line text input's editor line box is the larger of the theme's line height for its step (--type-line-height-n where --font-size-n is the input's font size) and the input face's normal line box in every engine (a prepared input face's own written metrics), raised until its top and bottom, in the placement of every engine that clips an input's text at its line box (Chromium and WebKit), are at or beyond the face's ascent and descent lines (in Chromium, half a CSS px beyond them, since it clips at the line box's edges rounded to whole CSS px), within one layout unit (${unit}px); library-framed hosts (bare, Radix, MUI, Mantine, antd) size the editor: the Base UI editor's content box is the line box, and a fixed-height host keeps its content box with the line box centered in it (MUI's input content box is its editor height, 1.4375 × its reference size; Radix's input border box fills its root's content box; Mantine's input content box is its editor height, its frame less its border; antd's is its frame less its border and padding), and paint the input's text ink unclipped (a hosted face's between its ascent and descent lines, a prepared face's all of it), and their editor baseline sits where a library-free input with the same font and insets, that line-height and a content box that tall puts it, measured from the content-box center (shadcn's frame and the editor's place in it are the host's); an input whose raw CSS font is smaller than its step keeps the step's line box; a face without vertical metrics is reported unverified and keeps the engine's own line box; in Chromium, Firefox and WebKit.`,
+    statement: `For every supported host (bare input, Radix TextField, MUI TextField, shadcn input, Mantine TextInput, antd Input, Chakra Input), a native single-line text input's editor line box is the larger of the theme's line height for its step (--type-line-height-n where --font-size-n is the input's font size) and the input face's normal line box in every engine (a prepared input face's own written metrics), raised until its top and bottom, in the placement of every engine that clips an input's text at its line box (Chromium and WebKit), are at or beyond the face's ascent and descent lines (in Chromium, half a CSS px beyond them, since it clips at the line box's edges rounded to whole CSS px), within one layout unit (${unit}px); library-framed hosts (bare, Radix, MUI, Mantine, antd, Chakra) size the editor: the Base UI editor's content box is the line box, and a fixed-height host keeps its content box with the line box centered in it (MUI's input content box is its editor height, 1.4375 × its reference size; Radix's input border box fills its root's content box; Mantine's input content box is its editor height, its frame less its border; Chakra's likewise; antd's is its frame less its border and padding), and paint the input's text ink unclipped (a hosted face's between its ascent and descent lines, a prepared face's all of it), and their editor baseline sits where a library-free input with the same font and insets, that line-height and a content box that tall puts it, measured from the content-box center (shadcn's frame and the editor's place in it are the host's); an input whose raw CSS font is smaller than its step keeps the step's line box; a face without vertical metrics is reported unverified and keeps the engine's own line box; in Chromium, Firefox and WebKit.`,
     authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-07: input line box is max(theme line height, the face's full ink height), consistent across engines. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-09: a host input with a fixed editor height keeps its frame; a taller line box extends into the host's padding. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host (MUI's editor height, Radix's root content) keeps its content box; the line box is centered in it. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the input line box is max(theme, the face's normal, the smallest box whose top in each engine's placement is at or above the face's ascent line); the earlier padding-for-content trade is withdrawn because content boxes do not clip. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: Chromium's ink cover adds 0.5 CSS px above and below the ink band, because Chromium clips input text at the line-box edge rounded to whole CSS px; WebKit's placeholder painting one device row above the same text as a value is a recorded engine limit, and the paint check allows that one row for WebKit placeholders only. Measured 2026-12-12 on a plain page: Chromium and WebKit clip an input's text at its line box whatever its content box (an Epilogue 18.5px Å loses 2-3 device rows above a 22.2px line box with a 31.6, 22.2 or 15px content box, none above a 27px one), and Firefox does not. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: cover Mantine. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: cover Mantine, Chakra UI v3, Ant Design, and prove the unstyled ones.`,
-    limits: `Four bundled faces at weight 400 hosted at leading 0.8, 1.25 and 1.6 (Epilogue, whose rounded ascent falls short, among them); Inter and Bodoni Moda prepared (every real face of the family) and Inter without vertical metrics at 1.25; body base 16px, hosts at the body step (Radix size 2 at its own step), DPR 1, the configured browser on its OS. Normal line boxes come from the measured engine models (line-box-models.ts: macOS, Windows and Linux Chromium and Firefox, macOS WebKit). The baseline is judged relative to the content-box center, so frame placement (owned by native-input) is excluded. Mantine at its default size (sm) only. Other Radix, MUI and Mantine sizes, Radix responsive sizes, shadcn text utilities, other fonts and weights are not covered. A bare input whose raw CSS font is 0.75 of its step keeps the step's line box.`,
+    limits: `Four bundled faces at weight 400 hosted at leading 0.8, 1.25 and 1.6 (Epilogue, whose rounded ascent falls short, among them); Inter and Bodoni Moda prepared (every real face of the family) and Inter without vertical metrics at 1.25; body base 16px, hosts at the body step (Radix size 2 at its own step), DPR 1, the configured browser on its OS. Normal line boxes come from the measured engine models (line-box-models.ts: macOS, Windows and Linux Chromium and Firefox, macOS WebKit). The baseline is judged relative to the content-box center, so frame placement (owned by native-input) is excluded. Mantine at its default size (sm) and Chakra at its default size (md) only; Chakra's baseline CSS applies to its own section only. Other Radix, MUI and Mantine sizes, Radix responsive sizes, shadcn text utilities, other fonts and weights are not covered. A bare input whose raw CSS font is 0.75 of its step keeps the step's line box.`,
   },
   histories: {
     enumerated: [
@@ -567,9 +579,13 @@ oracleProperty({
       // its editor height; Radix: the input's border box at the root's
       // content); the Base UI editor's content box is the line box.
       // Mantine: its editor's content box at its editor height (a taller
-      // line box spills past it; content boxes do not clip).
+      // line box spills past it; content boxes do not clip). Chakra: the same,
+      // at its own editor height.
       const [box, content] =
-        s.host === `mui` || s.host === `mantine` || s.host === `antd`
+        s.host === `mui` ||
+        s.host === `mantine` ||
+        s.host === `antd` ||
+        s.host === `chakra`
           ? [s.content, hostEditorHeight(s.host, 16)]
           : s.host === `radix`
             ? [s.frame, s.hostContent]

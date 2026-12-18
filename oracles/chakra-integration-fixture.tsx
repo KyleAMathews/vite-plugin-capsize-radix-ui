@@ -82,7 +82,7 @@ export async function mount(plan: ChakraPlan) {
   // the scope only, through its own `preflight.scope`.
   const system = createSystem(
     defaultConfig,
-    { preflight: { scope: `.scope-chakra` }, globalCss: {} },
+    { preflight: { scope: `.scope-chakra` } },
     chakra.system
   )
   flushSync(() =>

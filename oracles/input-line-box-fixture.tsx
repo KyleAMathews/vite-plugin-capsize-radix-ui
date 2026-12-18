@@ -18,6 +18,13 @@ import { createMantineThemeOptions } from "../src/typography/mantine"
 import { createAntdThemeOptions } from "../src/typography/antd"
 import { ConfigProvider, Input as AntdInput } from "antd"
 import { MantineProvider, TextInput } from "@mantine/core"
+import { createChakraThemeOptions } from "../src/typography/chakra"
+import {
+  ChakraProvider,
+  Input as ChakraInput,
+  createSystem,
+  defaultConfig,
+} from "@chakra-ui/react"
 // Mantine's variables, global helpers and component CSS. Its baseline (the
 // global box-sizing and font resets) is applied to the Mantine section only,
 // below, so it cannot reach the other hosts on this page.
@@ -172,6 +179,7 @@ const hostNames = [
   `shadcn`,
   `mantine`,
   `antd`,
+  `chakra`,
 ] as const
 
 export function mount(plan: LineBoxPlan) {
@@ -209,7 +217,10 @@ export function mount(plan: LineBoxPlan) {
     className: `scope-mantine`,
   })
   const antd = createAntdThemeOptions(theme(), { className: `scope-antd` })
-  const ready = { bare, radix, mui, shadcn, mantine, antd }
+  const chakra = createChakraThemeOptions(theme(), {
+    className: `scope-chakra`,
+  })
+  const ready = { bare, radix, mui, shadcn, mantine, antd, chakra }
   const missing = Object.entries(ready)
     .filter(([, v]) => v.status !== `ready`)
     .map(([k]) => k)
@@ -303,7 +314,9 @@ export function mount(plan: LineBoxPlan) {
             />
           </section>
         </MantineProvider>
-        <ConfigProvider theme={antd.status === `ready` ? (antd.theme as never) : undefined}>
+        <ConfigProvider
+          theme={antd.status === `ready` ? (antd.theme as never) : undefined}
+        >
           <style>{antd.status === `ready` ? antd.css : ``}</style>
           <section
             {...(antd.status === `ready` ? antd.rootProps : {})}
@@ -316,6 +329,38 @@ export function mount(plan: LineBoxPlan) {
             />
           </section>
         </ConfigProvider>
+        {chakra.status === `ready` && (
+          // Chakra's own baseline (its CSS reset) is scoped to this section
+          // through its `preflight.scope`; its page-wide global styles (the
+          // font features, the html text color and line height) are
+          // neutralized, so none of it reaches the other hosts on this page.
+          <ChakraProvider
+            value={createSystem(
+              defaultConfig,
+              {
+                preflight: { scope: `.scope-chakra` },
+                globalCss: {
+                  "*": { fontFeatureSettings: `normal` },
+                  html: {
+                    lineHeight: `normal`,
+                    color: `inherit`,
+                    bg: `transparent`,
+                  },
+                },
+              },
+              chakra.system
+            )}
+          >
+            <style>{chakra.css}</style>
+            <section {...chakra.rootProps} style={{ width: 280, margin: 12 }}>
+              <ChakraInput
+                defaultValue="Hgyp"
+                style={{ width: 240 }}
+                data-host="chakra"
+              />
+            </section>
+          </ChakraProvider>
+        )}
       </React.Fragment>
     )
   )

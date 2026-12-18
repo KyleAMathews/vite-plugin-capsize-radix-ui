@@ -45,7 +45,6 @@ import type { Box } from "./chakra-integration-fixture"
 import { settle } from "./settle"
 import { Typography } from "../src/typography/typography"
 import { physicalFontSize } from "../src/typography/font-normalization"
-import { headingRoleProperties } from "../src/typography/internal-symbols"
 
 let browser: Browser | undefined
 let page: Page | undefined
@@ -198,20 +197,32 @@ const buttonWeight = 500
 const inputWeight = 400
 /**
  * The scale of the face a browser renders at `weight` for this family: CSS
- * font matching among the loaded faces (above 500: up, then down), then that
- * face's physical-em ratio.
+ * font matching among the loaded faces (for 400 to 500: the weights from the
+ * desired one up to 500, then below it, then above 500; above 500: up, then
+ * down), then that face's physical-em ratio.
  */
 function renderedFaceRatio(family: string, weight: number) {
   const faces = (
     codeAnchors as { family: string; weight: number; style: string }[]
   ).filter((a) => a.family === family && a.style === `normal`)
-  const up = faces
-    .filter((f) => f.weight >= weight)
-    .sort((a, b) => a.weight - b.weight)
-  const down = faces
-    .filter((f) => f.weight < weight)
-    .sort((a, b) => b.weight - a.weight)
-  const chosen = [...up, ...down][0]
+  const ascending = (list: typeof faces) =>
+    [...list].sort((a, b) => a.weight - b.weight)
+  const descending = (list: typeof faces) =>
+    [...list].sort((a, b) => b.weight - a.weight)
+  const order =
+    weight >= 400 && weight <= 500
+      ? [
+          ...ascending(
+            faces.filter((f) => f.weight >= weight && f.weight <= 500)
+          ),
+          ...descending(faces.filter((f) => f.weight < weight)),
+          ...ascending(faces.filter((f) => f.weight > 500)),
+        ]
+      : [
+          ...ascending(faces.filter((f) => f.weight >= weight)),
+          ...descending(faces.filter((f) => f.weight < weight)),
+        ]
+  const chosen = order[0]
   return chosen ? physicalFontSize(1, chosen as never) : 1
 }
 
@@ -289,16 +300,10 @@ function check(
     return undefined
   }
 
-  // The heading face's scale: the library's h1 at its own size.
-  const h1Size = Number.parseFloat(
-    /--type-h1-size:\s*([\d.]+)px/.exec(
-      theme.toString({
-        scope: `.chakra`,
-        [headingRoleProperties]: true,
-      } as never)
-    )![1]
-  )
-  const headingScale = b[`ref:h1`].fontSize / h1Size
+  // The faces' scales from the model, not from a measured reference: a
+  // measured size is rounded by the engine, and a high step multiplies it.
+  const bodyScale = renderedFaceRatio(h.family, 400)
+  const headingScale = renderedFaceRatio(h.family, 700)
 
   if (!only || only === laws.roles) {
     const r = laws.roles
@@ -316,8 +321,7 @@ function check(
     // scaled by the step's reference size, at the step's line height.
     for (const [i, size] of sizes.entries()) {
       const token = tokens[i]
-      const expected =
-        (b[`ref:p`].fontSize * token.fontSize) / tokens[2].fontSize
+      const expected = bodyScale * token.fontSize
       const t = b[`text-${size}`]
       if (!near(t.fontSize, expected))
         return violation(

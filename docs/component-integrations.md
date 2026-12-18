@@ -261,7 +261,9 @@ if (antd.status === "ready") {
       <style>{antd.css}</style>
       <div {...antd.rootProps}>
         <Typography.Title level={2}>Settings</Typography.Title>
-        <Typography.Paragraph>Your app keeps its own character.</Typography.Paragraph>
+        <Typography.Paragraph>
+          Your app keeps its own character.
+        </Typography.Paragraph>
         <Input placeholder="Project name" />
       </div>
       <Modal open rootClassName={antd.portalProps.rootClassName}>
@@ -305,6 +307,82 @@ labels, emphasis, portals and spacing), the antd column of
 antd components, Typography's ellipsis and copyable props, custom (non-token)
 sizes, responsive breakpoints in antd's own tokens beyond the shared ones, and
 colour schemes.
+
+## Chakra UI (initial adapter)
+
+Chakra UI (v3) compiles its theme tokens to CSS variables
+(`--chakra-font-sizes-md` and so on). The adapter imports neither React nor
+Chakra. Inside its scope it binds those variables to the theme's tokens: font
+sizes (`2xs`–`9xl`, onto the theme's steps), the families (`body`, `heading`,
+`mono`), the font weights and the named line heights. It binds Heading, Code,
+Button and Input to the face normalization. Chakra keeps two places where it
+writes a literal instead of a token: a text style's line height, and its
+Input and Heading size recipes. The adapter returns a system config for those,
+so Text, Heading, Button and Input sizes and line heights follow the theme.
+
+```tsx
+import {
+  ChakraProvider,
+  Heading,
+  Input,
+  Text,
+  createSystem,
+  defaultConfig,
+} from "@chakra-ui/react"
+import { createChakraThemeOptions } from "vite-plugin-capsize-radix/typography/chakra"
+
+const chakra = createChakraThemeOptions(typography, { className: "app-type" })
+if (chakra.status === "ready") {
+  const system = createSystem(defaultConfig, chakra.system)
+  return (
+    <ChakraProvider value={system}>
+      <style>{chakra.css}</style>
+      <div {...chakra.rootProps}>
+        <Heading size="xl">Settings</Heading>
+        <Text textStyle="sm">Your app keeps its own character.</Text>
+        <Input placeholder="Project name" />
+      </div>
+    </ChakraProvider>
+  )
+}
+```
+
+- **Roles.** Text is the body role. Its `textStyle` sizes `xs`–`5xl` are the
+  theme's steps 1–9, and `2xs` takes step 1 and `6xl`–`9xl` step 9. A
+  Heading `size` is the same step at the heading face and the step's heading
+  line height (the default size, `xl`, is step 5). Code is the library's
+  inline code. Chakra's size names run past the theme's nine steps, so this
+  mapping is not yet a recorded decision.
+- **Sizes go through text styles.** Chakra couples a size to a line height only
+  through `textStyle` and its component recipes (Heading, Button, Input). A
+  bare `fontSize` or `lineHeight` style prop resolves to the bound token, but
+  it is not face-normalized and keeps the surrounding line height.
+- **Controls keep Chakra's frames.** Button and Input keep Chakra's heights
+  (its `h` 8–12 for `xs`–`xl`). The Input's editor is the input line box, per
+  size, centered in Chakra's editor; a taller line box spills past the
+  editor's content box, which does not clip (decisions by Kyle Mathews,
+  2026-12-11 and 2026-12-12). Buttons keep Chakra's medium (500) weight, sized
+  from the face the browser renders at 500, as Mantine's buttons are at 600.
+- **Emphasis** inside Text keeps the Text's size, as everywhere else.
+- **Selectors.** The rules use Chakra's stable class names (`chakra-heading`,
+  `chakra-code`, `chakra-button`, `chakra-input`), each with the scope class,
+  never its hashed `css-*` classes. Chakra's recipes sit in `@layer recipes`,
+  which any unlayered rule outranks. The core's `p` and `h1`–`h6` role rules
+  are unlayered too, so the Heading rule keeps Chakra's own size and line
+  height with `revert-layer`.
+- **Chakra's baseline.** Chakra's CSS reset is global by default. To keep it
+  inside the scope, pass `preflight: { scope: ".app-type" }` to `createSystem`,
+  and neutralize `globalCss` entries that touch `html` or `*` if the page has
+  other content.
+- **Portals.** Spread `chakra.portalProps` on each popup's `Positioner`
+  (Dialog, Popover and Menu), as with the other adapters.
+
+Verification: `oracles/chakra-integration.oracle.test.ts` (roles, frames,
+button labels, emphasis and portals) and the Chakra host of
+`oracles/input-line-box.oracle.test.ts`, in Chromium, Firefox and WebKit. Not
+yet covered: other components (Badge, Link, List and the rest), `fontSize`
+props without a text style, responsive breakpoints, spacing tokens and color
+modes.
 
 ## Base UI (initial headless adapter)
 
