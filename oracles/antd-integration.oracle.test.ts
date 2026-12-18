@@ -43,6 +43,7 @@ import { codeAnchors, codeFontSources } from "./code-font-inputs"
 import type { Box } from "./antd-integration-fixture"
 import { settle } from "./settle"
 import { Typography } from "../src/typography/typography"
+import { integrationSpacingUnit } from "../src/typography/integration-spacing"
 import { physicalFontSize } from "../src/typography/font-normalization"
 
 let browser: Browser | undefined
@@ -202,6 +203,7 @@ const laws = {
   controls: `antd control frames`,
   emphasis: `antd emphasis`,
   portals: `antd portal roles`,
+  spacing: `antd spacing scale`,
 } as const
 
 /** Every element the fixture renders; a missing one fails, it is not skipped. */
@@ -223,6 +225,7 @@ const required = [
   `modal-text`,
   `popover-text`,
   `dropdown-text`,
+  `divider`,
 ]
 
 function check(
@@ -345,6 +348,24 @@ function check(
     if (failure) return failure
   }
 
+  if (!only || only === laws.spacing) {
+    // antd's Divider takes its margin from its large margin token, which is
+    // bound to the theme's rhythm unit (the spacing scale at density 1).
+    const r = laws.spacing
+    const expected =
+      24 * integrationSpacingUnit(Number.parseFloat(themeOf(h).rhythm()), 1)
+    for (const key of [`marginTop`, `marginBottom`] as const) {
+      const actual = b.divider[key]
+      if (!near(actual, expected))
+        return violation(
+          `measured`,
+          `${where}: Divider ${key} ${actual}px, the theme's large spacing is ${expected.toFixed(3)}px`,
+          r,
+          { actual, expected }
+        )
+    }
+  }
+
   if (!only || only === laws.portals) {
     const r = laws.portals
     const failure =
@@ -384,8 +405,8 @@ oracleProperty({
   id: `antd-integration`,
   owns: [`src/typography/antd.ts#createAntdThemeOptions`],
   law: {
-    statement: `For every ready theme, real antd components (v5, cssVar mode) in the library's antd scope keep the theme's roles: Paragraph and Text are the body role, Title levels 1–5 the library's matching headings, Text's code the library's inline code; Button and Input keep antd's frames (24, 32, 40px for small, middle, large) whatever the input line box, and the Button label keeps antd's 400 weight at its size's step, sized from the face that renders at 400; strong and em inside Text keep its font size and family; and a Modal, Popover and Dropdown in the scope's portals keep the same roles; within one layout unit (${unit}px), in Chromium, Firefox and WebKit.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: cover the component libraries. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: buttons keep their library's weight, sized from the face that renders at it. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic keep the font designer's sizing. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host keeps its content box. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the input line box covers the face's ink in every clipping engine, and a taller line box spills into the padding.`,
+    statement: `For every ready theme, real antd components (v5, cssVar mode) in the library's antd scope keep the theme's roles: Paragraph and Text are the body role, Title levels 1–5 the library's matching headings, Text's code the library's inline code; Button and Input keep antd's frames (24, 32, 40px for small, middle, large) whatever the input line box, and the Button label keeps antd's 400 weight at its size's step, sized from the face that renders at 400; strong and em inside Text keep its font size and family; a Modal, Popover and Dropdown in the scope's portals keep the same roles; and a Divider keeps the theme's large spacing unit (antd's large margin, bound to the rhythm); within one layout unit (${unit}px), in Chromium, Firefox and WebKit.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: cover the component libraries. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18: bind the library's spacing scale to the theme's rhythm. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: buttons keep their library's weight, sized from the face that renders at it. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic keep the font designer's sizing. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host keeps its content box. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the input line box covers the face's ink in every clipping engine, and a taller line box spills into the padding.`,
     limits: `antd 5.29.3 at its default algorithm, base 16px, three bundled faces at weight 400 and leading 0.8, 1.25 and 1.6, DPR 1, the configured browser on its OS. Text sizes other than the body (SM, LG, XL), Typography's other props (ellipsis, copyable, editable), Badge, Select, Tooltip, Menu items, colour schemes, custom (non-token) sizes and responsive breakpoints are not covered.`,
   },
   histories: {
@@ -452,6 +473,15 @@ oracleProperty({
       corrupt: corrupt(`strong`, (box) => ({
         ...box,
         fontSize: box.fontSize * 1.05,
+      })),
+    },
+    {
+      name: `a Divider margin one px too large`,
+      law: laws.spacing,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`divider`, (box) => ({
+        ...box,
+        marginTop: box.marginTop + 1,
       })),
     },
     {

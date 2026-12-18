@@ -7,6 +7,7 @@ import { flushSync } from "react-dom"
 import {
   Button,
   ConfigProvider,
+  Divider,
   Dropdown,
   Input,
   Modal,
@@ -28,6 +29,8 @@ export interface Box {
   family: string
   weight: string
   height: number
+  marginTop: number
+  marginBottom: number
 }
 export const sizes = [`sm`, `md`, `lg`] as const
 const antdSize = { sm: `small`, md: `middle`, lg: `large` } as const
@@ -97,6 +100,7 @@ export function mount(plan: AntdPlan) {
             {` `}
             <em data-m="em">italic</em>
           </Typography.Text>
+          <Divider data-m="divider" />
           {sizes.map((size) => (
             <Button key={size} size={antdSize[size]} data-m={`button-${size}`}>
               Hxy
@@ -150,6 +154,8 @@ function box(el: Element | null): Box | null {
     family: s.fontFamily,
     weight: s.fontWeight,
     height: el.getBoundingClientRect().height,
+    marginTop: parseFloat(s.marginTop),
+    marginBottom: parseFloat(s.marginBottom),
   }
 }
 
