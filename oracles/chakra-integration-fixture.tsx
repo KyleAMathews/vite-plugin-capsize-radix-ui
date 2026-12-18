@@ -6,16 +6,19 @@ import React from "react"
 import { createRoot } from "react-dom/client"
 import { flushSync } from "react-dom"
 import {
+  Badge,
   Box,
   Button,
   ChakraProvider,
   Code,
   Dialog,
+  Field,
   Heading,
   Input,
   Menu,
   Popover,
   Portal,
+  Tag,
   Text,
   createSystem,
   defaultConfig,
@@ -37,6 +40,8 @@ export interface Box {
   weight: string
   height: number
   padding: number
+  paddingTop: number
+  paddingBottom: number
 }
 /** Chakra's own size names, from the theme's step below step 1 to beyond step 9. */
 export const sizes = [
@@ -59,6 +64,22 @@ export const sizes = [
 export const spaces = [`0.5`, `1`, `4`, `8`, `16`, `96`] as const
 /** Chakra's control sizes. */
 export const controlSizes = [`xs`, `sm`, `md`, `lg`, `xl`] as const
+
+/** Chakra components whose recipes use text styles, not blocks of text. */
+function Consumers({ out }: { out?: boolean }) {
+  const name = (n: string) => `${n}${out ? `-out` : ``}`
+  return (
+    <div>
+      <Badge data-m={name(`badge`)}>Hxy</Badge>
+      <Tag.Root data-m={name(`tag-root`)}>
+        <Tag.Label data-m={name(`tag-label`)}>Hxy</Tag.Label>
+      </Tag.Root>
+      <Field.Root>
+        <Field.Label data-m={name(`field-label`)}>Hxy</Field.Label>
+      </Field.Root>
+    </div>
+  )
+}
 
 let root: ReturnType<typeof createRoot> | undefined
 let status: string | undefined
@@ -152,6 +173,7 @@ export async function mount(plan: ChakraPlan) {
               Hxy
             </Box>
           ))}
+          <Consumers />
           {controlSizes.map((size) => (
             <Button key={size} size={size} data-m={`button-${size}`}>
               Hxy
@@ -229,6 +251,10 @@ export async function mount(plan: ChakraPlan) {
             </Portal>
           </Menu.Root>
         </section>
+        {/* The same components outside the scope: Chakra's own. */}
+        <section style={{ width: 640, margin: 12 }}>
+          <Consumers out />
+        </section>
       </ChakraProvider>
     )
   )
@@ -249,6 +275,8 @@ function box(el: Element | null): Box | null {
     weight: s.fontWeight,
     height: el.getBoundingClientRect().height,
     padding: parseFloat(s.paddingLeft),
+    paddingTop: parseFloat(s.paddingTop),
+    paddingBottom: parseFloat(s.paddingBottom),
   }
 }
 
