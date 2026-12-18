@@ -17,6 +17,7 @@ import { Landing, landingCss, radixPanelCss } from "./landing"
 import { StackSection } from "./stack"
 import { choiceStore, themeFor, useChoice } from "./app"
 import type { ShareFonts } from "./fonts"
+import { preloadFaces } from "./preload"
 
 const shareFonts = fonts as ShareFonts
 
@@ -105,3 +106,4 @@ function measureShifts() {
 
 hydrateRoot(document.getElementById(`landing`)!, <LandingRoot />)
 createRoot(document.getElementById(`stack-root`)!).render(<StackRoot />)
+preloadFaces(shareFonts)
