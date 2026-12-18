@@ -22,6 +22,7 @@ import {
   hostTextColor,
   headingRoleProperties,
   headingRoleTokens,
+  scaleStepToken,
   scalarStylesheet,
   themeStyleHookKeys,
   themeStyleHooks,
@@ -1166,6 +1167,11 @@ export class Typography {
     return (
       adapter === `radix` ? radixHeadingSteps : typographyJsHeadingSteps
     ).map((step) => this.stepToken(step))
+  }
+
+  /** Package-private: the token at a scale step (any step, not only the nine). */
+  [scaleStepToken](step: number): TypographyToken {
+    return this.stepToken(step)
   }
 
   /** Package-private: the h1–h6 tokens the adapter's heading rules use. */

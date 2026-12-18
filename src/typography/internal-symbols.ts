@@ -46,3 +46,10 @@ export const headingRoleProperties = Symbol.for(
 export const headingRoleTokens = Symbol.for(
   `typography.js.internal.heading-role-tokens.v1`
 )
+/**
+ * Package-private method key: the token at any scale step, for an adapter
+ * whose library names more sizes than the nine-step scale has.
+ */
+export const scaleStepToken = Symbol.for(
+  `typography.js.internal.scale-step-token.v1`
+)

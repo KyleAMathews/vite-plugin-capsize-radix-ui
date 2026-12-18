@@ -313,8 +313,8 @@ colour schemes.
 Chakra UI (v3) compiles its theme tokens to CSS variables
 (`--chakra-font-sizes-md` and so on). The adapter imports neither React nor
 Chakra. Inside its scope it binds those variables to the theme's tokens: font
-sizes (`2xs`–`9xl`, onto the theme's steps), the families (`body`, `heading`,
-`mono`), the font weights and the named line heights. It binds Heading, Code,
+sizes (`2xs`–`9xl`), the families (`body`, `heading`, `mono`), the named line
+heights and the spacing tokens. Chakra's font weight tokens stay Chakra's. It binds Heading, Code,
 Button and Input to the face normalization. Chakra keeps two places where it
 writes a literal instead of a token: a text style's line height, and its
 Input and Heading size recipes. The adapter returns a system config for those,
@@ -348,11 +348,19 @@ if (chakra.status === "ready") {
 ```
 
 - **Roles.** Text is the body role. Its `textStyle` sizes `xs`–`5xl` are the
-  theme's steps 1–9, and `2xs` takes step 1 and `6xl`–`9xl` step 9. A
+  theme's steps 1–9. `2xs` is one scale step below step 1, and `6xl`–`9xl`
+  continue beyond step 9 at that step's spacing, from the theme's own
+  `scale()`; no size is clamped (decision by Kyle Mathews, 2026-12-18). A
   Heading `size` is the same step at the heading face and the step's heading
   line height (the default size, `xl`, is step 5). Code is the library's
-  inline code. Chakra's size names run past the theme's nine steps, so this
-  mapping is not yet a recorded decision.
+  inline code.
+- **Weights.** Chakra's `fontWeights` tokens keep Chakra's values. Its Heading
+  recipe takes the theme's heading weight on any element (decision by Kyle
+  Mathews, 2026-12-18).
+- **Spacing.** Chakra's spacing tokens (`0.5`–`96`) are native px (token N is
+  4N px), scaled by the theme's rhythm and the density, as the Mantine and
+  Radix adapters scale theirs (decision by Kyle Mathews, 2026-12-18). Chakra's
+  size tokens, which hold the control frames, stay Chakra's.
 - **Sizes go through text styles.** Chakra couples a size to a line height only
   through `textStyle` and its component recipes (Heading, Button, Input). A
   bare `fontSize` or `lineHeight` style prop resolves to the bound token, but
@@ -380,8 +388,8 @@ if (chakra.status === "ready") {
 Verification: `oracles/chakra-integration.oracle.test.ts` (roles, frames,
 button labels, emphasis and portals) and the Chakra host of
 `oracles/input-line-box.oracle.test.ts`, in Chromium, Firefox and WebKit. Not
-yet covered: other components (Badge, Link, List and the rest), `fontSize`
-props without a text style, responsive breakpoints, spacing tokens and color
+yet covered, and documented gaps: other components (Badge, Link, List and the
+rest), `fontSize` props without a text style, responsive breakpoints and color
 modes.
 
 ## Base UI (initial headless adapter)

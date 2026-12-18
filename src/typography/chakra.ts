@@ -1,32 +1,95 @@
 import { splitStylesheet } from "./css-optimizer"
 import { codeInlineStyle } from "./code-styles"
 import { nativeFontSizeTokens, sourceWeightContext } from "./font-normalization"
+import { integrationSpacingUnit } from "./integration-spacing"
 import { portableFontFamily } from "./portable-block"
 import type { Typography } from "./typography"
-import { headingRoleProperties, hostTextColor } from "./internal-symbols"
+import {
+  headingRoleProperties,
+  hostTextColor,
+  scaleStepToken,
+} from "./internal-symbols"
 
 /**
- * Chakra's font size names, the library scale step each one takes, and
+ * Chakra's font size names, the theme's scale step each one takes, and
  * Chakra's own line height for it (a text style's literal), which applies
- * outside the scope. Chakra names its sizes up to `9xl`; the theme has nine
- * steps, so `2xs` takes step 1 and `6xl`–`9xl` take step 9.
+ * outside the scope. `xs`–`5xl` are the theme's nine tokens (steps 1–9). The
+ * theme has no token for `2xs` and `6xl`–`9xl`: they come from its own
+ * `scale()`, one step below step 1 and beyond step 9 at that step's spacing,
+ * so every size stays distinct and follows the theme (decision by Kyle Mathews
+ * (GitHub KyleAMathews), 2026-12-18).
  */
 const sizes = [
-  [`2xs`, 1, `0.75rem`],
-  [`xs`, 1, `1rem`],
-  [`sm`, 2, `1.25rem`],
-  [`md`, 3, `1.5rem`],
-  [`lg`, 4, `1.75rem`],
-  [`xl`, 5, `1.875rem`],
-  [`2xl`, 6, `2rem`],
-  [`3xl`, 7, `2.375rem`],
-  [`4xl`, 8, `2.75rem`],
-  [`5xl`, 9, `3.75rem`],
-  [`6xl`, 9, `4.5rem`],
-  [`7xl`, 9, `5.75rem`],
-  [`8xl`, 9, undefined],
-  [`9xl`, 9, undefined],
+  [`2xs`, -0.75, `0.75rem`],
+  [`xs`, -0.5, `1rem`],
+  [`sm`, -0.25, `1.25rem`],
+  [`md`, 0, `1.5rem`],
+  [`lg`, 0.25, `1.75rem`],
+  [`xl`, 0.5, `1.875rem`],
+  [`2xl`, 0.75, `2rem`],
+  [`3xl`, 1, `2.375rem`],
+  [`4xl`, 1.5, `2.75rem`],
+  [`5xl`, 2, `3.75rem`],
+  [`6xl`, 2.5, `4.5rem`],
+  [`7xl`, 3, `5.75rem`],
+  [`8xl`, 3.5, undefined],
+  [`9xl`, 4, undefined],
 ] as const
+/** Chakra's spacing tokens, in native rem: token N is N * 4 px. */
+const spacingTokens = [
+  `0.5`,
+  `1`,
+  `1.5`,
+  `2`,
+  `2.5`,
+  `3`,
+  `3.5`,
+  `4`,
+  `4.5`,
+  `5`,
+  `6`,
+  `7`,
+  `8`,
+  `9`,
+  `10`,
+  `11`,
+  `12`,
+  `14`,
+  `16`,
+  `20`,
+  `24`,
+  `28`,
+  `32`,
+  `36`,
+  `40`,
+  `44`,
+  `48`,
+  `52`,
+  `56`,
+  `60`,
+  `64`,
+  `72`,
+  `80`,
+  `96`,
+] as const
+/** The theme's nine tokens, by scale step. */
+const tokenSteps = [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2]
+/** The size, body line height and heading line height of a scale step. */
+function stepValues(typography: Typography, step: number) {
+  const index = tokenSteps.indexOf(step)
+  if (index >= 0)
+    return {
+      size: `var(--type-size-${index + 1})`,
+      body: `var(--type-line-height-${index + 1})`,
+      heading: `var(--type-heading-line-height-${index + 1})`,
+    }
+  const token = typography[scaleStepToken](step)
+  return {
+    size: typography.scale(step)[`--type-reference-size`]!,
+    body: `${token.bodyLineHeight}px`,
+    heading: `${token.headingLineHeight}px`,
+  }
+}
 /** Chakra's Input size to the text style its recipe uses, and so its step. */
 const inputSteps = {
   "2xs": 1,
@@ -61,17 +124,21 @@ function chakraSystem(typography: Typography) {
   const textStyles: Record<string, unknown> = {}
   const headingSizes: Record<string, unknown> = {}
   for (const [name, step, literal] of sizes) {
-    if (name === `2xs`) continue
+    const values = stepValues(typography, step)
+    const fallback = (value: string) =>
+      value.startsWith(`var(`) && literal
+        ? `${value.slice(0, -1)}, ${literal})`
+        : value
     textStyles[name] = {
       value: {
         fontSize: normalizedSize,
-        lineHeight: `var(--type-line-height-${step}${literal ? `, ${literal}` : ``})`,
+        lineHeight: fallback(values.body),
         "--type-reference-size": `var(--chakra-font-sizes-${name})`,
       },
     }
     headingSizes[name] = {
       textStyle: name,
-      lineHeight: `var(--type-heading-line-height-${step}${literal ? `, ${literal}` : ``})`,
+      lineHeight: fallback(values.heading),
     }
   }
   const inputSizes: Record<string, unknown> = {}
@@ -83,7 +150,12 @@ function chakraSystem(typography: Typography) {
     theme: {
       textStyles,
       recipes: {
-        heading: { variants: { size: headingSizes } },
+        // The Heading recipe takes the theme's heading weight (Chakra's own
+        // weight tokens stay Chakra's; decision 2026-12-18).
+        heading: {
+          base: { fontWeight: String(typography.options.headerWeight) },
+          variants: { size: headingSizes },
+        },
         input: { variants: { size: inputSizes } },
       },
     },
@@ -96,18 +168,29 @@ function chakraSystem(typography: Typography) {
  * the face normalization. Chakra's size props keep working: they resolve to
  * Chakra's own token variables, which point at the theme here.
  */
-function chakraStyles(typography: Typography, scope: string): string {
-  const o = typography.options
+function chakraStyles(
+  typography: Typography,
+  scope: string,
+  density: number
+): string {
   const root: Record<string, string> = {
     "--chakra-fonts-body": portableFontFamily(typography, `body`),
     "--chakra-fonts-heading": portableFontFamily(typography, `heading`),
     "--chakra-fonts-mono": typography.codeFamily,
-    "--chakra-font-weights-normal": String(o.bodyWeight),
-    // Chakra's Heading takes its semibold: the theme's heading weight.
-    "--chakra-font-weights-semibold": String(o.headerWeight),
   }
   for (const [name, step] of sizes)
-    root[`--chakra-font-sizes-${name}`] = `var(--type-size-${step})`
+    root[`--chakra-font-sizes-${name}`] = stepValues(typography, step).size
+  // Chakra's spacing tokens are native px (token N is 4N px), scaled to the
+  // theme's rhythm and density as the Mantine and Radix adapters scale theirs
+  // (decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18). Chakra's
+  // size tokens, its control frames, stay Chakra's.
+  const unit = integrationSpacingUnit(
+    Number.parseFloat(typography.rhythm()),
+    density
+  )
+  for (const token of spacingTokens)
+    root[`--chakra-spacing-${token.replace(`.`, `\\.`)}`] =
+      `${Number.parseFloat(token) * 4 * unit}px`
   // Chakra's named line heights are ratios: the body and heading leadings.
   const body = typography.tokens[2]
   if (body.bodyLineHeight)
@@ -228,7 +311,7 @@ export function createChakraThemeOptions(
     density,
     [hostTextColor]: true,
     [headingRoleProperties]: true,
-  })}\n\n${chakraStyles(typography, scope)}`
+  })}\n\n${chakraStyles(typography, scope, density)}`
   return {
     status: `ready` as const,
     /** For `createSystem(defaultConfig, system)`: text styles and recipes. */
