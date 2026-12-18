@@ -129,7 +129,35 @@ function antdStyles(
         "--ant-typography-title-margin-bottom": `var(--type-block-gap)`,
       })
     )
-  // Paragraph (a div) and the paragraphs inside text take the prose gap.
+  // Paragraph is a div, which the core's prose rules do not reach. It takes
+  // the body paragraph's block declarations (its line box, text-box trim and
+  // profile padding), read from the core's own declaration map, so its first
+  // baseline and box match a prose paragraph's.
+  const prose = typography.toJSON({
+    scope,
+    density,
+    [hostTextColor]: true,
+    [headingRoleProperties]: true,
+  }) as Record<string, Record<string, string>>
+  const bodyParagraph =
+    prose[
+      `:where(${scope}) p:where(:not(.rt-Text):not(.MuiTypography-root))`
+    ] ?? {}
+  // Its flow offsets (the line-start and line-end halves and the before and
+  // after offsets) are the custom properties the flow padding reads.
+  const block = Object.fromEntries(
+    Object.entries(bodyParagraph).filter(
+      ([name]) =>
+        [
+          `line-height`,
+          `text-box`,
+          `padding-block-start`,
+          `padding-block-end`,
+        ].includes(name) || /^--type-(line|before|after)-/.test(name)
+    )
+  )
+  rules.push(rule(`${scope} div.ant-typography`, block))
+  // Paragraph and the paragraphs inside text take the prose gap.
   rules.push(
     rule(`${scope} :is(div, p).ant-typography, ${scope} .ant-typography p`, {
       "margin-block-end": `var(--type-paragraph-gap)`,
