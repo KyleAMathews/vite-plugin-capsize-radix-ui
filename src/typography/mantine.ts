@@ -7,6 +7,8 @@ import {
 } from "./font-normalization"
 import { integrationSpacingUnit } from "./integration-spacing"
 import { portableFontFamily } from "./portable-block"
+import { createReferenceLayout } from "./reference-layout"
+import { createTextStyle } from "./text-style"
 import type { Typography } from "./typography"
 import { headingRoleProperties, hostTextColor } from "./internal-symbols"
 
@@ -95,6 +97,39 @@ function mantineStyles(
       "line-height": `var(--text-lh, var(--mantine-line-height-md))`,
     })
   )
+  // Mantine's own Text.css zeroes margin and padding at its class weight,
+  // which would drop the block role's exterior reserve (decision by Kyle
+  // Mathews, GitHub KyleAMathews, 2026-12-16: flow blocks are reference line
+  // boxes; standalone text keeps its protected box). Each size's rule
+  // restates the role's trim packet at the adapter's class weight, and the
+  // flow pad reads the context's --type-flow-pad-start first, as every flow
+  // block's does.
+  for (const [name, step] of sizes) {
+    const token = typography.tokens[step - 1]
+    const leading = token.bodyLineHeight! / token.fontSize
+    const trim = createTextStyle({
+      fontSize: token.fontSize,
+      lineHeight: leading,
+      profile: o.profile,
+    })
+    const layout = createReferenceLayout({
+      fontSize: token.fontSize,
+      lineHeight: leading,
+      profile: o.profile,
+    })
+    const wrapper =
+      name === `md`
+        ? `:is([data-size="md"], :not([data-size]))`
+        : `[data-size="${name}"]`
+    rules.push(
+      rule(`${scope} .mantine-Text-root${wrapper}`, {
+        "--type-line-start": layout[`--type-line-start`]!,
+        "--type-line-end": layout[`--type-line-end`]!,
+        "padding-block-start": trim[`padding-block-start`]!,
+        "padding-block-end": trim[`padding-block-end`]!,
+      })
+    )
+  }
   rules.push(
     rule(`${scope} .mantine-Title-root`, {
       ...faceContext(typography, `var(--title-fz)`, true),

@@ -1,0 +1,12 @@
+{
+  "extends": "../demo/tsconfig.json",
+  "include": [
+    "adapter-parity*.ts",
+    "adapter-parity*.tsx",
+    "mui-callback-packets.ts",
+    "../src/typography"
+  ],
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  }
+}
