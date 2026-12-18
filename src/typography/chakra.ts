@@ -122,7 +122,7 @@ const rule = (selector: string, style: Record<string, string>) =>
  * heights and the face normalization. Every value falls back to Chakra's own
  * outside the scope.
  */
-function chakraSystem(typography: Typography) {
+function chakraSystem(typography: Typography, scope: string) {
   const textStyles: Record<string, unknown> = {}
   const headingSizes: Record<string, unknown> = {}
   for (const [name, step, literal] of sizes) {
@@ -144,11 +144,16 @@ function chakraSystem(typography: Typography) {
       }
       const trim = createTextStyle(options)
       const layout = createReferenceLayout(options)
+      // Only a flow block in the scope takes it: Text as p or div, Heading
+      // as h1–h6 or div. A Badge, Tag, Field label, control or inline code
+      // that uses the same text style keeps Chakra's own box.
       return {
-        "--type-line-start": layout[`--type-line-start`]!,
-        "--type-line-end": layout[`--type-line-end`]!,
-        "padding-block-start": trim[`padding-block-start`]!,
-        "padding-block-end": trim[`padding-block-end`]!,
+        [`${scope} &:is(p, div, h1, h2, h3, h4, h5, h6)`]: {
+          "--type-line-start": layout[`--type-line-start`]!,
+          "--type-line-end": layout[`--type-line-end`]!,
+          "padding-block-start": trim[`padding-block-start`]!,
+          "padding-block-end": trim[`padding-block-end`]!,
+        },
       }
     }
     textStyles[name] = {
@@ -245,19 +250,9 @@ function chakraStyles(
       "padding-block-end": `revert-layer`,
     })
   )
-  // A text style carries the block role's exterior reserve (padding), which
-  // is for blocks of text: Chakra's inline code and controls, whose recipes
-  // use the same text styles, keep Chakra's own (no) block padding.
-  const noReserve = {
-    "padding-block-start": `0px`,
-    "padding-block-end": `0px`,
-    "--type-line-start": `inherit`,
-    "--type-line-end": `inherit`,
-  }
   rules.push(
     rule(`${scope} .chakra-code`, {
       ...codeInlineStyle(typography),
-      ...noReserve,
     })
   )
 
@@ -275,7 +270,9 @@ function chakraStyles(
   })
   // Chakra's buttons keep its medium (500) weight, sized from the face the
   // browser renders at 500 (that face, or the nearest by CSS font matching),
-  // as Mantine's buttons are at theirs.
+  // as Mantine's buttons are at theirs (decision by Kyle Mathews (GitHub
+  // KyleAMathews), 2026-12-11: buttons keep their library's weight, sized
+  // from that face).
   const buttonRatio = String(typography.faceRatio(chakraButtonWeight))
   const buttonItalicRatio = String(
     typography.faceRatio(chakraButtonWeight, `body`, `italic`)
@@ -283,7 +280,6 @@ function chakraStyles(
   rules.push(
     rule(`${scope} .chakra-button`, {
       ...control(`button`),
-      ...noReserve,
       "--type-font-normal-ratio": buttonRatio,
       "--type-font-italic-ratio": buttonItalicRatio,
       "--type-font-bold-ratio": buttonRatio,
@@ -305,7 +301,6 @@ function chakraStyles(
   rules.push(
     rule(editor, {
       ...control(`input`),
-      ...noReserve,
       "line-height": `var(--type-input-line-box, normal)`,
       height: `auto`,
       "min-height": `var(--input-height)`,
@@ -360,7 +355,7 @@ export function createChakraThemeOptions(
   return {
     status: `ready` as const,
     /** For `createSystem(defaultConfig, system)`: text styles and recipes. */
-    system: chakraSystem(typography),
+    system: chakraSystem(typography, scope),
     rootProps: { className, "data-typography-scope": `` },
     portalProps: { className, "data-typography-scope": `` },
     css,

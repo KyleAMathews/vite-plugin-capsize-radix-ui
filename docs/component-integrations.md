@@ -372,6 +372,10 @@ if (chakra.status === "ready") {
   2026-12-11 and 2026-12-12). Buttons keep Chakra's medium (500) weight, sized
   from the face the browser renders at 500, as Mantine's buttons are at 600.
 - **Emphasis** inside Text keeps the Text's size, as everywhere else.
+- **Text styles on other components.** A text style carries the block role's
+  exterior reserve only on a flow block in the scope (Text as `p` or `div`,
+  Heading as `h1`–`h6` or `div`). Badge, Tag, Field label, Button, Input and
+  inline Code keep Chakra's own box; their text follows the theme.
 - **Selectors.** The rules use Chakra's stable class names (`chakra-heading`,
   `chakra-code`, `chakra-button`, `chakra-input`), each with the scope class,
   never its hashed `css-*` classes. Chakra's recipes sit in `@layer recipes`,
@@ -388,7 +392,7 @@ if (chakra.status === "ready") {
 Verification: `oracles/chakra-integration.oracle.test.ts` (roles, frames,
 button labels, emphasis and portals) and the Chakra host of
 `oracles/input-line-box.oracle.test.ts`, in Chromium, Firefox and WebKit. Not
-yet covered, and documented gaps: other components (Badge, Link, List and the
+yet covered, and documented gaps: other components (Link, List and the
 rest), `fontSize` props without a text style, responsive breakpoints and color
 modes.
 
