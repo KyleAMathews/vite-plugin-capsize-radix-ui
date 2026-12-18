@@ -68,6 +68,7 @@
     "react-aria-components": "1.23.0",
     "react-dom": "^18.2.0",
     "react-icons": "^5.0.1",
+    "antd": "5.29.3",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "tailwind-merge": "3.5.0",
