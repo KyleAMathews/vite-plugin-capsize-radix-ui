@@ -58,18 +58,31 @@ const engine = receivingBrowserChoice().engine
 const unit = 0.02
 const families = [`inter`, `source-serif-4`, `bodoni-moda`]
 const leadings = [0.8, 1.25, 1.6]
-/** Chakra's size names, in the order of the theme's steps 1..9. */
+/**
+ * Chakra's size names and the theme's scale step each takes: xs..5xl are
+ * steps 1..9 (scale steps -0.5..2), 2xs is one step below step 1, and
+ * 6xl..9xl continue beyond step 9 at its spacing (decisions by Kyle Mathews
+ * (GitHub KyleAMathews), 2026-12-18).
+ */
 const sizes = [
-  `xs`,
-  `sm`,
-  `md`,
-  `lg`,
-  `xl`,
-  `2xl`,
-  `3xl`,
-  `4xl`,
-  `5xl`,
+  [`2xs`, -0.75],
+  [`xs`, -0.5],
+  [`sm`, -0.25],
+  [`md`, 0],
+  [`lg`, 0.25],
+  [`xl`, 0.5],
+  [`2xl`, 0.75],
+  [`3xl`, 1],
+  [`4xl`, 1.5],
+  [`5xl`, 2],
+  [`6xl`, 2.5],
+  [`7xl`, 3],
+  [`8xl`, 3.5],
+  [`9xl`, 4],
 ] as const
+/** Chakra's spacing tokens the fixture renders: native rem, as px. */
+const spaces = [`0.5`, `1`, `4`, `8`, `16`, `96`] as const
+const nativeSpace = (token: string) => Number.parseFloat(token) * 4
 /** Chakra's control sizes. */
 const controlSizes = [`xs`, `sm`, `md`, `lg`, `xl`] as const
 /** Chakra's own control frames, px (Button and Input heights: its h 8..12). */
@@ -80,6 +93,7 @@ const controlStep = { xs: 1, sm: 2, md: 2, lg: 3, xl: 3 }
 interface History {
   family: string
   leading: number
+  density: number
 }
 interface Measured {
   status: string | undefined
@@ -167,6 +181,7 @@ async function measure(h: History): Promise<Measured> {
     family: h.family,
     base: 16,
     leading: h.leading,
+    density: h.density,
     anchors: codeAnchors,
   })
   await page.evaluate(() => document.fonts.ready)
@@ -234,6 +249,8 @@ const laws = {
   controls: `chakra control frames`,
   emphasis: `chakra emphasis`,
   portals: `chakra portals`,
+  weights: `chakra weights`,
+  spacing: `chakra spacing`,
 } as const
 
 /** Every element the fixture renders; a missing one fails, it is not skipped. */
@@ -242,9 +259,13 @@ const required = [
   `ref:code`,
   ...[1, 2, 3, 4, 5, 6].map((n) => `ref:h${n}`),
   `text`,
-  ...sizes.map((s) => `text-${s}`),
+  ...sizes.map(([s]) => `text-${s}`),
   `heading`,
-  ...sizes.map((s) => `heading-${s}`),
+  ...sizes.map(([s]) => `heading-${s}`),
+  `weight-semibold`,
+  `weight-normal`,
+  `heading-div`,
+  ...spaces.map((s) => `space-${s}`),
   `code`,
   `strong`,
   `em`,
@@ -277,9 +298,10 @@ function check(
   for (const name of required)
     if (!m.boxes[name]) return violation(`measured`, `no ${name} element`, law)
   const b = m.boxes as Record<string, Box>
-  const where = `${h.family} @ ${h.leading} (${engine})`
+  const where = `${h.family} @ ${h.leading} density ${h.density} (${engine})`
   const theme = themeOf(h)
   const tokens = theme.tokens
+  const stepSize = (step: number) => tokens[step - 1].fontSize
   const same = (
     name: string,
     ref: string,
@@ -319,23 +341,27 @@ function check(
     if (failure) return failure
     // Each Text size is its step at the body face: the body's physical size
     // scaled by the step's reference size, at the step's line height.
-    for (const [i, size] of sizes.entries()) {
-      const token = tokens[i]
-      const expected = bodyScale * token.fontSize
+    for (const [size, step] of sizes) {
+      const reference = Number.parseFloat(
+        theme.scale(step)[`--type-reference-size`]!
+      )
+      const bodyLine = Number.parseFloat(theme.scale(step).lineHeight!)
+      const headingLine = reference * h.leading
+      const expected = bodyScale * reference
       const t = b[`text-${size}`]
       if (!near(t.fontSize, expected))
         return violation(
           `measured`,
-          `${where}: Text ${size} font-size ${t.fontSize}px, expected step ${i + 1} ${expected.toFixed(3)}px`,
+          `${where}: Text ${size} font-size ${t.fontSize}px, expected step ${step} ${expected.toFixed(3)}px`,
           r,
           { actual: t.fontSize, expected }
         )
-      if (!near(t.lineHeight, token.bodyLineHeight!))
+      if (!near(t.lineHeight, bodyLine))
         return violation(
           `measured`,
-          `${where}: Text ${size} line-height ${t.lineHeight}px, expected ${token.bodyLineHeight}px`,
+          `${where}: Text ${size} line-height ${t.lineHeight}px, expected ${bodyLine}px`,
           r,
-          { actual: t.lineHeight, expected: token.bodyLineHeight }
+          { actual: t.lineHeight, expected: bodyLine }
         )
       if (t.family !== b[`ref:p`].family)
         return violation(
@@ -346,20 +372,20 @@ function check(
       // Each Heading size is the same step at the heading face, at the
       // step's heading line height, in the library's heading family and weight.
       const heading = b[`heading-${size}`]
-      const headingExpected = headingScale * token.fontSize
+      const headingExpected = headingScale * reference
       if (!near(heading.fontSize, headingExpected))
         return violation(
           `measured`,
-          `${where}: Heading ${size} font-size ${heading.fontSize}px, expected step ${i + 1} ${headingExpected.toFixed(3)}px`,
+          `${where}: Heading ${size} font-size ${heading.fontSize}px, expected step ${step} ${headingExpected.toFixed(3)}px`,
           r,
           { actual: heading.fontSize, expected: headingExpected }
         )
-      if (!near(heading.lineHeight, token.headingLineHeight!))
+      if (!near(heading.lineHeight, headingLine))
         return violation(
           `measured`,
-          `${where}: Heading ${size} line-height ${heading.lineHeight}px, expected ${token.headingLineHeight}px`,
+          `${where}: Heading ${size} line-height ${heading.lineHeight}px, expected ${headingLine}px`,
           r,
-          { actual: heading.lineHeight, expected: token.headingLineHeight }
+          { actual: heading.lineHeight, expected: headingLine }
         )
       if (
         heading.family !== b[`ref:h2`].family ||
@@ -382,7 +408,7 @@ function check(
     for (const size of controlSizes) {
       const step = controlStep[size]
       const button = b[`button-${size}`]
-      const label = tokens[step - 1].fontSize * buttonRatio
+      const label = stepSize(step) * buttonRatio
       if (button.weight !== String(buttonWeight))
         return violation(
           `measured`,
@@ -406,7 +432,7 @@ function check(
       // The input frame is Chakra's whatever the line box (decision
       // 2026-12-12: a taller line box spills into the padding).
       const input = b[`input-${size}`]
-      const text = tokens[step - 1].fontSize * inputRatio
+      const text = stepSize(step) * inputRatio
       if (!near(input.fontSize, text))
         return violation(
           `measured`,
@@ -432,6 +458,43 @@ function check(
       same(`strong-lg`, `text-emphasis-lg`, [`fontSize`, `family`], r) ??
       same(`em-lg`, `text-emphasis-lg`, [`fontSize`, `family`], r)
     if (failure) return failure
+  }
+
+  if (!only || only === laws.weights) {
+    const r = laws.weights
+    // Chakra's weight tokens stay Chakra's; its Heading recipe takes the
+    // theme's heading weight, whatever element renders it.
+    for (const [name, weight] of [
+      [`weight-semibold`, `600`],
+      [`weight-normal`, `400`],
+    ] as const)
+      if (b[name].weight !== weight)
+        return violation(
+          `measured`,
+          `${where}: ${name} weight ${b[name].weight}, Chakra's token is ${weight}`,
+          r,
+          { actual: b[name].weight, expected: weight }
+        )
+    const failure = same(`heading-div`, `ref:h2`, [`weight`], r)
+    if (failure) return failure
+  }
+
+  if (!only || only === laws.spacing) {
+    const r = laws.spacing
+    // Chakra's spacing token N is N * 4 native px; the theme's rhythm scales
+    // a native 16px to one body rhythm, times the density.
+    const unit = (Number.parseFloat(theme.rhythm()) * h.density) / 16
+    for (const space of spaces) {
+      const expected = nativeSpace(space) * unit
+      const actual = b[`space-${space}`].padding
+      if (!near(actual, expected))
+        return violation(
+          `measured`,
+          `${where}: p=${space} padding ${actual}px, expected ${expected.toFixed(3)}px`,
+          r,
+          { actual, expected }
+        )
+    }
   }
 
   if (!only || only === laws.portals) {
@@ -489,19 +552,26 @@ oracleProperty({
   id: `chakra-integration`,
   owns: [`src/typography/chakra.ts#createChakraThemeOptions`],
   law: {
-    statement: `For every ready theme, real Chakra components in the library's Chakra scope keep the theme's roles: Text is the body role, each Text textStyle xs..5xl the theme's steps 1..9 at the body face's normalization and the step's line height, each Heading size the same step at the heading face and the step's heading line height in the library's heading family and weight (the default Heading is size xl), and Code the library's inline code; Button and Input keep Chakra's frames (32, 36, 40, 44, 48px for xs..xl) whatever the input line box, the Button label keeps Chakra's 500 weight and the Input text its 400, each at the step its size selects and sized from the face that renders at that weight; strong and em inside Text keep its font size and family, at the default size and at textStyle lg; Text, Heading and Button inside a Dialog, Popover and Menu that carry the portal props take the same font size, line height, family, weight and frame as the same component in the scope; within one layout unit (${unit}px), in Chromium, Firefox and WebKit.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-14: the point of this library is that you setup your typography settings somewhere and then everything follows it. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-15: we control everything so switching fonts is as easy as switching colors. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-17: each integration reaches the same styles through the library's own mechanisms. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic keep the font designer's sizing. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host keeps its content box. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the input line box covers the face's ink in every clipping engine, and a taller line box spills into the padding (the padding-for-content trade is withdrawn: content boxes do not clip).`,
-    limits: `Chakra UI 3.38.0 at its default theme, base 16px, three bundled faces at weight 400 and leading 0.8, 1.25 and 1.6, DPR 1, the configured browser on its OS. Chakra's baseline CSS is applied inside the scope only (its own preflight scope). Chakra's size names take the theme's steps in order (xs..5xl: steps 1..9; 2xs takes step 1 and 6xl..9xl step 9). Other components (Badge, Link, List and the rest), the fontSize and lineHeight style props set without a textStyle, responsive breakpoints, spacing tokens and color modes are not covered.`,
+    statement: `For every ready theme, real Chakra components in the library's Chakra scope keep the theme's roles: Text is the body role, each Text textStyle xs..5xl the theme's steps 1..9, 2xs one scale step below step 1 and 6xl..9xl beyond step 9 (the theme's own scale(), never clamped), at the body face's normalization and the step's line height, each Heading size the same step at the heading face and the step's heading line height in the library's heading family and weight (the default Heading is size xl), and Code the library's inline code; Button and Input keep Chakra's frames (32, 36, 40, 44, 48px for xs..xl) whatever the input line box, the Button label keeps Chakra's 500 weight and the Input text its 400, each at the step its size selects and sized from the face that renders at that weight; strong and em inside Text keep its font size and family, at the default size and at textStyle lg; Text, Heading and Button inside a Dialog, Popover and Menu that carry the portal props take the same font size, line height, family, weight and frame as the same component in the scope; Chakra's semibold and normal weight tokens keep Chakra's values (600, 400) while its Heading recipe takes the theme's heading weight on any element; Chakra's spacing tokens are native px (token N is 4N px) scaled by the theme's rhythm over 16 and the density, on padding; within one layout unit (${unit}px), in Chromium, Firefox and WebKit.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: the libraries to cover are Mantine, Chakra UI v3, Ant Design, and prove the unstyled ones. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18: Chakra's xs..5xl are steps 1..9, and 2xs and 6xl..9xl come from the theme's own scale() one step below step 1 and beyond step 9, never clamped. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18: Chakra's fontWeights tokens stay Chakra's, and its Heading recipe takes the theme's heading weight. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18: Chakra's spacing tokens bind to the theme's rhythm, as the Mantine and Radix adapters do. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-14: the point of this library is that you setup your typography settings somewhere and then everything follows it. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-15: we control everything so switching fonts is as easy as switching colors. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-17: each integration reaches the same styles through the library's own mechanisms. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic keep the font designer's sizing. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host keeps its content box. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the input line box covers the face's ink in every clipping engine, and a taller line box spills into the padding (the padding-for-content trade is withdrawn: content boxes do not clip).`,
+    limits: `Chakra UI 3.38.0 at its default theme, base 16px, three bundled faces at weight 400 and leading 0.8, 1.25 and 1.6, DPR 1, the configured browser on its OS. Chakra's baseline CSS is applied inside the scope only (its own preflight scope). Densities 0.5, 1, 1.5 and 2 (spacing only). Other components (Badge, Link, List and the rest), the fontSize and lineHeight style props set without a textStyle, responsive breakpoints, sizes tokens (frames stay Chakra's) and color modes are not covered.`,
   },
   histories: {
-    enumerated: families.flatMap((family) =>
-      leadings.map((leading) => ({ family, leading }))
-    ),
+    enumerated: families
+      .flatMap((family) =>
+        leadings.map((leading) => ({ family, leading, density: 1 }))
+      )
+      .concat([
+        { family: `inter`, leading: 1.25, density: 2 },
+        { family: `source-serif-4`, leading: 1.6, density: 0.5 },
+        { family: `bodoni-moda`, leading: 0.8, density: 1.5 },
+      ]),
     states: [`measured`],
   },
   reached: () => [`measured`],
   model: () => ({ engine }),
-  label: (h: History) => `${h.family} @ ${h.leading}`,
+  label: (h: History) =>
+    `${h.family} @ ${h.leading}${h.density === 1 ? `` : ` density ${h.density}`}`,
   driver: async (h, observe) => observe(`measured`, await measure(h)),
   check: (h, trace) => check(h, trace),
   calibrations: [
@@ -602,6 +672,57 @@ oracleProperty({
       corrupt: corrupt(`dialog-button-md`, (box) => ({
         ...box,
         height: box.height + 1,
+      })),
+    },
+    {
+      name: `a semibold token bound to another weight`,
+      law: laws.weights,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`weight-semibold`, (box) => ({ ...box, weight: `700` })),
+    },
+    {
+      name: `a Heading recipe at another weight`,
+      law: laws.weights,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`heading-div`, (box) => ({
+        ...box,
+        weight: box.weight === `400` ? `700` : `400`,
+      })),
+    },
+    {
+      name: `a spacing token one px wide`,
+      law: laws.spacing,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`space-4`, (box) => ({
+        ...box,
+        padding: box.padding + 1,
+      })),
+    },
+    {
+      name: `a spacing token at native px under density`,
+      law: laws.spacing,
+      history: { enumerated: 10 },
+      corrupt: corrupt(`space-8`, (box) => ({
+        ...box,
+        padding: 32,
+      })),
+    },
+    {
+      name: `a Text size past step 9 clamped`,
+      law: laws.roles,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`text-9xl`, (box) => ({
+        ...box,
+        fontSize: box.fontSize / 2,
+      })),
+    },
+    {
+      name: `a Heading size below step 1 clamped`,
+      law: laws.roles,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`heading-2xs`, (box) => ({
+        ...box,
+        fontSize: box.fontSize * 1.19,
       })),
     },
   ],
