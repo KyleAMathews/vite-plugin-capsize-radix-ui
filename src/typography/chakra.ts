@@ -3,6 +3,8 @@ import { codeInlineStyle } from "./code-styles"
 import { nativeFontSizeTokens, sourceWeightContext } from "./font-normalization"
 import { integrationSpacingUnit } from "./integration-spacing"
 import { portableFontFamily } from "./portable-block"
+import { createReferenceLayout } from "./reference-layout"
+import { createTextStyle } from "./text-style"
 import type { Typography } from "./typography"
 import {
   headingRoleProperties,
@@ -129,8 +131,29 @@ function chakraSystem(typography: Typography) {
       value.startsWith(`var(`) && literal
         ? `${value.slice(0, -1)}, ${literal})`
         : value
+    // The block role's exterior reserve at this step: Chakra's reset zeroes
+    // padding, which would drop the role's trim packet (decision by Kyle
+    // Mathews, GitHub KyleAMathews, 2026-12-16: flow blocks are reference
+    // line boxes; standalone text keeps its protected box).
+    const token = typography[scaleStepToken](step)
+    const reserve = (lineHeight: number | null) => {
+      const options = {
+        fontSize: token.fontSize,
+        lineHeight: lineHeight! / token.fontSize,
+        profile: typography.options.profile,
+      }
+      const trim = createTextStyle(options)
+      const layout = createReferenceLayout(options)
+      return {
+        "--type-line-start": layout[`--type-line-start`]!,
+        "--type-line-end": layout[`--type-line-end`]!,
+        "padding-block-start": trim[`padding-block-start`]!,
+        "padding-block-end": trim[`padding-block-end`]!,
+      }
+    }
     textStyles[name] = {
       value: {
+        ...reserve(token.bodyLineHeight),
         fontSize: normalizedSize,
         lineHeight: fallback(values.body),
         "--type-reference-size": `var(--chakra-font-sizes-${name})`,
@@ -138,6 +161,7 @@ function chakraSystem(typography: Typography) {
     }
     headingSizes[name] = {
       textStyle: name,
+      ...reserve(token.headingLineHeight),
       lineHeight: fallback(values.heading),
     }
   }
@@ -214,9 +238,28 @@ function chakraStyles(
       "--type-reference-size": `revert-layer`,
       "font-size": `revert-layer`,
       "line-height": `revert-layer`,
+      // The size's own exterior reserve, not the hN role's at another step.
+      "--type-line-start": `revert-layer`,
+      "--type-line-end": `revert-layer`,
+      "padding-block-start": `revert-layer`,
+      "padding-block-end": `revert-layer`,
     })
   )
-  rules.push(rule(`${scope} .chakra-code`, codeInlineStyle(typography)))
+  // A text style carries the block role's exterior reserve (padding), which
+  // is for blocks of text: Chakra's inline code and controls, whose recipes
+  // use the same text styles, keep Chakra's own (no) block padding.
+  const noReserve = {
+    "padding-block-start": `0px`,
+    "padding-block-end": `0px`,
+    "--type-line-start": `inherit`,
+    "--type-line-end": `inherit`,
+  }
+  rules.push(
+    rule(`${scope} .chakra-code`, {
+      ...codeInlineStyle(typography),
+      ...noReserve,
+    })
+  )
 
   // Controls: buttons take the button face and editors the input face, as
   // every adapter's controls do. Frames (heights, paddings) stay Chakra's.
@@ -240,6 +283,7 @@ function chakraStyles(
   rules.push(
     rule(`${scope} .chakra-button`, {
       ...control(`button`),
+      ...noReserve,
       "--type-font-normal-ratio": buttonRatio,
       "--type-font-italic-ratio": buttonItalicRatio,
       "--type-font-bold-ratio": buttonRatio,
@@ -261,6 +305,7 @@ function chakraStyles(
   rules.push(
     rule(editor, {
       ...control(`input`),
+      ...noReserve,
       "line-height": `var(--type-input-line-box, normal)`,
       height: `auto`,
       "min-height": `var(--input-height)`,

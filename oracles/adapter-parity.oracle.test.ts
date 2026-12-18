@@ -7,9 +7,9 @@
  * general each integration should get to the same styles using the library's
  * own mechanisms right?"
  *
- * The document holds six sections: the plain css core (`.typography` with
+ * The document holds seven sections: the plain css core (`.typography` with
  * `p`, `h1`-`h6` and inline `code`) and real components from Radix Themes,
- * MUI, Mantine, shadcn/Tailwind and Base UI, each inside its own scope with
+ * MUI, Mantine, Chakra UI, shadcn/Tailwind and Base UI, each inside its own scope with
  * its adapter's CSS. The mapping below is the law's expectation: for every
  * role, the libraries whose natural mapping binds it to the same core
  * reference size render the same typography. Libraries bound to different
@@ -21,19 +21,19 @@
  * Mapping (role → library → component and the core reference size its
  * binding selects; the cited file is where the binding lives):
  *
- * | role   | core                    | Radix Themes            | MUI                | Mantine                     | shadcn/Tailwind            | Base UI                  |
- * | ------ | ----------------------- | ----------------------- | ------------------ | --------------------------- | -------------------------- | ------------------------ |
- * | body   | `p` — 0                 | `Text` size 3 — 0       | `body1` — 0        | `Text` (md) — 0             | `p` — 0                    | `p` — 0                  |
- * | small  | —                       | `Text` size 2 — -0.25   | `body2` — -0.25    | `Text` size sm — -0.25      | —                          | —                        |
- * | h1     | `h1` — 1                | `Heading` size 7 — 1    | variant `h1` — 1   | `Title` order 1 — 1         | `h1` — 1                   | `h1` — 1                 |
- * | h2     | `h2` — 0.6              | `Heading` size 6 — 0.75 | variant `h2` — 0.75| `Title` order 2 — 0.6       | `h2` — 0.6                 | `h2` — 0.6               |
- * | h3     | `h3` — 0.4              | `Heading` size 5 — 0.5  | variant `h3` — 0.5 | `Title` order 3 — 0.4       | `h3` — 0.4                 | `h3` — 0.4               |
- * | h4     | `h4` — 0                | `Heading` size 4 — 0.25 | variant `h4` — 0.25| `Title` order 4 — 0         | `h4` — 0                   | `h4` — 0                 |
- * | h5     | `h5` — -0.2             | `Heading` size 3 — 0    | variant `h5` — 0   | `Title` order 5 — -0.2      | `h5` — -0.2                | `h5` — -0.2              |
- * | h6     | `h6` — -0.3             | `Heading` size 2 — -0.25| variant `h6` — -0.25| `Title` order 6 — -0.3     | `h6` — -0.3                | `h6` — -0.3              |
- * | code   | inline `code` — body    | `Code` size 3 — body    | inline `code` — body | `Code` in `Text` — body   | inline `code` — body       | inline `code` — body     |
- * | button | —                       | `Button` size 3 — 0     | `Button` — 0       | `Button` (sm) — -0.25       | `Button` — Tailwind's sm   | `Button` — 0             |
- * | input  | —                       | `TextField` size 3 — 0  | `TextField` — 0    | `TextInput` (sm) — -0.25    | `Input` text-base — 0      | `Input` — 0              |
+ * | role   | core                    | Radix Themes            | MUI                | Mantine                     | Chakra UI                   | shadcn/Tailwind            | Base UI                  |
+ * | ------ | ----------------------- | ----------------------- | ------------------ | --------------------------- | --------------------------- | -------------------------- | ------------------------ |
+ * | body   | `p` — 0                 | `Text` size 3 — 0       | `body1` — 0        | `Text` (md) — 0             | `Text` md — 0               | `p` — 0                    | `p` — 0                  |
+ * | small  | —                       | `Text` size 2 — -0.25   | `body2` — -0.25    | `Text` size sm — -0.25      | `Text` sm — -0.25           | —                          | —                        |
+ * | h1     | `h1` — 1                | `Heading` size 7 — 1    | variant `h1` — 1   | `Title` order 1 — 1         | `Heading` 3xl — 1           | `h1` — 1                   | `h1` — 1                 |
+ * | h2     | `h2` — 0.6              | `Heading` size 6 — 0.75 | variant `h2` — 0.75| `Title` order 2 — 0.6       | `Heading` 2xl — 0.75        | `h2` — 0.6                 | `h2` — 0.6               |
+ * | h3     | `h3` — 0.4              | `Heading` size 5 — 0.5  | variant `h3` — 0.5 | `Title` order 3 — 0.4       | `Heading` xl — 0.5          | `h3` — 0.4                 | `h3` — 0.4               |
+ * | h4     | `h4` — 0                | `Heading` size 4 — 0.25 | variant `h4` — 0.25| `Title` order 4 — 0         | `Heading` lg — 0.25         | `h4` — 0                   | `h4` — 0                 |
+ * | h5     | `h5` — -0.2             | `Heading` size 3 — 0    | variant `h5` — 0   | `Title` order 5 — -0.2      | `Heading` md — 0            | `h5` — -0.2                | `h5` — -0.2              |
+ * | h6     | `h6` — -0.3             | `Heading` size 2 — -0.25| variant `h6` — -0.25| `Title` order 6 — -0.3     | `Heading` sm — -0.25        | `h6` — -0.3                | `h6` — -0.3              |
+ * | code   | inline `code` — body    | `Code` size 3 — body    | inline `code` — body | `Code` in `Text` — body   | `Code` in `Text` — body     | inline `code` — body       | inline `code` — body     |
+ * | button | —                       | `Button` size 3 — 0     | `Button` — 0       | `Button` (sm) — -0.25       | `Button` (md) — -0.25       | `Button` — Tailwind's sm   | `Button` — 0             |
+ * | input  | —                       | `TextField` size 3 — 0  | `TextField` — 0    | `TextInput` (sm) — -0.25    | `Input` (md) — -0.25        | `Input` text-base — 0      | `Input` — 0              |
  *
  * Binding citations. Core: `src/typography/typography.ts` — the prose roles
  * (`p` at the body token, `hN` at typography.js's heading steps 5/5..-1.5/5)
@@ -46,7 +46,14 @@
  * `src/typography/mantine.ts` — `--mantine-font-size-<name>`:
  * `var(--type-size-<step>)` for xs..xl (steps 1..5), `Title` order n takes
  * `--type-hN-size` (the library's own hN), `Button` keeps its sm size
- * (`--button-fz` default `--mantine-font-size-sm`). shadcn/Tailwind:
+ * (`--button-fz` default `--mantine-font-size-sm`). Chakra:
+ * `src/typography/chakra.ts` — a Chakra Text has no stable class, so a Text
+ * takes its `textStyle` (the system config's text styles bind md to scale
+ * step 0 and sm to -0.25, each with the face normalization and the step's
+ * line height); `Heading` size 3xl..sm are the scale steps 1..-0.25 (the
+ * same grid as Radix and MUI), Code is the library's inline code, and the
+ * default (md) Button and Input recipes use text style sm (step -0.25).
+ * shadcn/Tailwind:
  * `src/typography/shadcn.ts` — the semantic elements take the core's roles,
  * the utilities keep Tailwind's own ratios (`nativeText`), the Button label
  * carries Tailwind's `text-sm`. Base UI: `src/typography/base-ui.ts` +
@@ -61,7 +68,7 @@
  * own line box is suppressed inside prose), button text's family and the
  * reference em its binding resolves to (each host's own control weight —
  * Radix Themes and shadcn the medium face, MUI and Base UI the body face,
- * Mantine its 600 — rescales the computed size to the same apparent size, so
+ * Mantine its 600, Chakra its medium 500 — rescales the computed size to the same apparent size, so
  * the computed sizes are the libraries' own and are not forced together;
  * decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: Mantine's
  * buttons keep their 600 weight, sized from the face that renders at it),
@@ -94,6 +101,7 @@ import { Typography } from "../src/typography/typography"
 import { createRadixThemeOptions } from "../src/typography/radix"
 import { createMuiThemeOptions } from "../src/typography/mui"
 import { createMantineThemeOptions } from "../src/typography/mantine"
+import { createChakraThemeOptions } from "../src/typography/chakra"
 import { createShadcnThemeOptions } from "../src/typography/shadcn"
 import { createBaseUIThemeOptions } from "../src/typography/base-ui"
 import { createAntdThemeOptions } from "../src/typography/antd"
@@ -141,6 +149,7 @@ const examplePackage = fileURLToPath(
 const exampleLibraries = [
   `@mantine/core`,
   `@mantine/hooks`,
+  `@chakra-ui/react`,
   `@base-ui/react`,
   `@mui/material`,
   `radix-ui`,
@@ -280,12 +289,15 @@ function compile(h: History) {
   const mantine = createMantineThemeOptions(theme, {
     className: scope(`mantine`),
   })
+  const chakra = createChakraThemeOptions(theme, {
+    className: scope(`chakra`),
+  })
   const shadcn = createShadcnThemeOptions(theme, { className: scope(`shadcn`) })
   const baseui = createBaseUIThemeOptions(theme, {
     className: scope(`baseui`),
   })
   const antd = createAntdThemeOptions(theme, { className: scope(`antd`) })
-  const statuses = [radix, mui, mantine, shadcn, baseui, antd].map(
+  const statuses = [radix, mui, mantine, chakra, shadcn, baseui, antd].map(
     (p) => p.status
   )
   const status = statuses.every((s) => s === `ready`) ? `ready` : `unverified`
@@ -319,6 +331,12 @@ function compile(h: History) {
         rootProps:
           mantine.status === `ready` ? mantine.rootProps : packet(`mantine`),
         mantine: mantine.status === `ready` ? mantine.theme : undefined,
+      },
+      chakra: {
+        css: chakra.status === `ready` ? chakra.css : ``,
+        rootProps:
+          chakra.status === `ready` ? chakra.rootProps : packet(`chakra`),
+        chakra: chakra.status === `ready` ? chakra.system : undefined,
       },
       shadcn: {
         css: shadcn.status === `ready` ? shadcn.css : ``,
@@ -403,6 +421,7 @@ const mapping: Record<
     radix: { step: `0`, cite: `Text size 3 (its default)` },
     mui: { step: `0`, cite: `body1` },
     mantine: { step: `0`, cite: `Text (md)` },
+    chakra: { step: `0`, cite: `Text textStyle md (its step 3, scale 0)` },
     shadcn: { step: `0`, cite: `p` },
     baseui: { step: `0`, cite: `p` },
     antd: { step: `0`, cite: `Typography.Paragraph` },
@@ -411,6 +430,10 @@ const mapping: Record<
     radix: { step: `-0.25`, cite: `Text size 2` },
     mui: { step: `-0.25`, cite: `body2` },
     mantine: { step: `-0.25`, cite: `Text size sm` },
+    chakra: {
+      step: `-0.25`,
+      cite: `Text textStyle sm (its step 2, scale -0.25)`,
+    },
   },
   // Headings: the core's semantic hN take typography.js's heading steps
   // (5/5, 3/5, 2/5, 0, -1/5, -1.5/5); Radix and MUI bind the hN ranks to
@@ -435,6 +458,10 @@ const mapping: Record<
         mantine: {
           step: [1, 0.6, 0.4, 0, -0.2, -0.3][n - 1],
           cite: `Title order ${n}`,
+        },
+        chakra: {
+          step: [1, 0.75, 0.5, 0.25, 0, -0.25][n - 1],
+          cite: `Heading as h${n}, size ${[`3xl`, `2xl`, `xl`, `lg`, `md`, `sm`][n - 1]} (scale step ${[1, 0.75, 0.5, 0.25, 0, -0.25][n - 1]})`,
         },
         shadcn: {
           step: [1, 0.6, 0.4, 0, -0.2, -0.3][n - 1],
@@ -461,6 +488,7 @@ const mapping: Record<
     radix: { step: `body`, cite: `Code size 3 in Text size 3` },
     mui: { step: `body`, cite: `inline code in body1` },
     mantine: { step: `body`, cite: `Code in Text (md)` },
+    chakra: { step: `body`, cite: `Code in Text textStyle md` },
     shadcn: { step: `body`, cite: `inline code in p` },
     baseui: { step: `body`, cite: `inline code in p` },
     antd: { step: `body`, cite: `Text's inline code` },
@@ -469,6 +497,7 @@ const mapping: Record<
     radix: { step: `0`, cite: `Button size 3` },
     mui: { step: `0`, cite: `Button (its medium size)` },
     mantine: { step: `-0.25`, cite: `Button (its sm size)` },
+    chakra: { step: `-0.25`, cite: `Button (its md size, textStyle sm)` },
     shadcn: { step: `tailwind-sm`, cite: `Button's text-sm utility` },
     baseui: { step: `0`, cite: `Button (font: inherit)` },
     antd: { step: `0`, cite: `Button (its middle size)` },
@@ -477,6 +506,7 @@ const mapping: Record<
     radix: { step: `0`, cite: `TextField size 3` },
     mui: { step: `0`, cite: `TextField` },
     mantine: { step: `-0.25`, cite: `TextInput (its sm size)` },
+    chakra: { step: `-0.25`, cite: `Input (its md size, textStyle sm)` },
     shadcn: { step: `0`, cite: `Input's text-base utility` },
     baseui: { step: `0`, cite: `Input (font: inherit)` },
     antd: { step: `0`, cite: `Input (its middle size)` },
@@ -512,12 +542,13 @@ oracleProperty({
     `src/typography/radix.ts`,
     `src/typography/mui.ts`,
     `src/typography/mantine.ts`,
+    `src/typography/chakra.ts`,
     `src/typography/shadcn.ts`,
     `src/typography/base-ui.ts`,
   ],
   law: {
     statement: `For every ready theme, the adapters whose natural mapping binds a role to the same core reference size render that role with the same font family, computed font size, line height, first baseline offset and box height (the quantities the role's mapping owns: inline code family and size, button text family and size, input text family, size and line height), within one layout unit (${unit}px), in one document, in Chromium, Firefox and WebKit. Libraries bound to different reference sizes are never forced together.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18: the parity law — one theme, matched roles, every adapter. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-14: typography settings are set up once and everything follows them. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-17: each integration reaches the same styles through the library's own mechanisms. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the default scale is typography.js's; Radix's token steps apply only with the Radix adapter; each adapter follows its host's scale. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-22: native controls keep their frames.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: the libraries to cover are Mantine, Chakra UI v3, Ant Design, and prove the unstyled ones. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18: the parity law — one theme, matched roles, every adapter. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-14: typography settings are set up once and everything follows them. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-17: each integration reaches the same styles through the library's own mechanisms. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the default scale is typography.js's; Radix's token steps apply only with the Radix adapter; each adapter follows its host's scale. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-22: native controls keep their frames.`,
     limits: `Base 16px, three bundled faces at weight 400 (a control's or heading's own heavier face is not loaded, so every role renders the regular face's normalization), three leadings, DPR 1, Tailwind's md breakpoint below the fixture's 720px viewport, the configured browser on its OS. Radix's token steps and Tailwind's utility sizes are their libraries' own scales: the law compares only the table's shared steps. Control frames, the button label's line box and the input's frame stay the library's.`,
   },
   histories: {
@@ -713,6 +744,56 @@ oracleProperty({
                       size:
                         ((t.value as Measured).boxes[`mantine:code`] as Box)
                           .size * 1.05,
+                    },
+                  },
+                },
+              }
+            : t
+        ),
+    },
+    {
+      name: `Chakra's heading one px off its grid step`,
+      law: `adapter parity`,
+      history: { enumerated: 4 },
+      corrupt: (trace) =>
+        trace.map((t) =>
+          t.checkpoint === `measured`
+            ? {
+                ...t,
+                value: {
+                  ...(t.value as Measured),
+                  boxes: {
+                    ...(t.value as Measured).boxes,
+                    "chakra:h2": {
+                      ...((t.value as Measured).boxes[`chakra:h2`] as Box),
+                      size:
+                        ((t.value as Measured).boxes[`chakra:h2`] as Box).size +
+                        1,
+                    },
+                  },
+                },
+              }
+            : t
+        ),
+    },
+    {
+      name: `Chakra's input text on another line height`,
+      law: `adapter parity`,
+      history: { enumerated: 4 },
+      corrupt: (trace) =>
+        trace.map((t) =>
+          t.checkpoint === `measured`
+            ? {
+                ...t,
+                value: {
+                  ...(t.value as Measured),
+                  boxes: {
+                    ...(t.value as Measured).boxes,
+                    "chakra:input": {
+                      ...((t.value as Measured).boxes[`chakra:input`] as Box),
+                      lineHeight:
+                        ((t.value as Measured).boxes[`chakra:input`] as Box)
+                          .lineHeight + 1,
                     },
                   },
                 },

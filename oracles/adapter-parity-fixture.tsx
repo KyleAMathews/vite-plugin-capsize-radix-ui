@@ -35,6 +35,16 @@ import "@mantine/core/styles/Code.css"
 import "@mantine/core/styles/UnstyledButton.css"
 import "@mantine/core/styles/Button.css"
 import "@mantine/core/styles/Input.css"
+import {
+  Button as ChakraButton,
+  ChakraProvider,
+  Code as ChakraCode,
+  Heading as ChakraHeading,
+  Input as ChakraInput,
+  Text as ChakraText,
+  createSystem,
+  defaultConfig,
+} from "@chakra-ui/react"
 import { Button as ShadcnButton } from "../demo/shadcn/button"
 import { Input as ShadcnInput } from "../demo/shadcn/input"
 import { Button as BaseUIButton } from "@base-ui/react/button"
@@ -55,6 +65,8 @@ export interface ParityPacket {
   mantine?: Record<string, unknown>
   /** antd's ConfigProvider `theme`. */
   theme?: Record<string, unknown>
+  /** The adapter's system config, for Chakra's `createSystem`. */
+  chakra?: Record<string, unknown>
   controlProps?: Record<string, unknown>
   frameProps?: Record<string, unknown>
   inputProps?: Record<string, unknown>
@@ -68,6 +80,7 @@ export interface ParityPlan {
   radix: ParityPacket
   mui: ParityPacket
   mantine: ParityPacket
+  chakra: ParityPacket
   shadcn: ParityPacket
   baseui: ParityPacket
   antd: ParityPacket
@@ -288,6 +301,67 @@ function AntdSection({ packet }: { packet: ParityPacket }) {
   )
 }
 
+function ChakraSection({ packet }: { packet: ParityPacket }) {
+  const label = (
+    <span className="type-control-label" data-parity="chakra:button">
+      Hgyp
+    </span>
+  )
+  // Chakra's natural mapping: its Text has no stable class, so a Text takes
+  // its text style (md the body, sm the small text); Heading size 3xl..sm the
+  // h1..h6 ranks (steps 1..-0.25), Button and Input their default (md) size,
+  // whose recipes take text style sm.
+  return (
+    <ChakraProvider
+      value={createSystem(
+        defaultConfig,
+        {
+          // Chakra's baseline is scoped to its section; its page-wide global
+          // styles are neutralized so none reaches the other sections.
+          preflight: { scope: `.parity-chakra` },
+          globalCss: {
+            "*": { fontFeatureSettings: `normal` },
+            html: { lineHeight: `normal`, color: `inherit`, bg: `transparent` },
+          },
+        },
+        packet.chakra as never
+      )}
+    >
+      <div {...packet.rootProps}>
+        {css(packet)}
+        <ChakraText textStyle="md" data-parity="chakra:body">
+          {Mark}Hgyp{` `}
+          <ChakraCode data-parity="chakra:code">code()</ChakraCode>
+        </ChakraText>
+        <ChakraText textStyle="sm" data-parity="chakra:small">
+          {Mark}Hgyp
+        </ChakraText>
+        {(
+          [
+            [1, `3xl`],
+            [2, `2xl`],
+            [3, `xl`],
+            [4, `lg`],
+            [5, `md`],
+            [6, `sm`],
+          ] as const
+        ).map(([n, size]) => (
+          <ChakraHeading
+            key={n}
+            as={`h${n}`}
+            size={size}
+            data-parity={`chakra:h${n}`}
+          >
+            {Mark}Hgyp
+          </ChakraHeading>
+        ))}
+        <ChakraButton>{label}</ChakraButton>
+        <ChakraInput defaultValue="Hgyp" data-parity="chakra:input" />
+      </div>
+    </ChakraProvider>
+  )
+}
+
 function ShadcnSection({ packet }: { packet: ParityPacket }) {
   // shadcn/ui's natural mapping: the plain semantic elements carry the core's
   // roles, the Button its own text-sm utility, the Input its text-base
@@ -352,6 +426,7 @@ export function mount(plan: ParityPlan) {
         <RadixSection packet={plan.radix} />
         <MuiSection packet={plan.mui} />
         <MantineSection packet={plan.mantine} />
+        <ChakraSection packet={plan.chakra} />
         <ShadcnSection packet={plan.shadcn} />
         <AntdSection packet={plan.antd} />
         <BaseUISection packet={plan.baseui} />
