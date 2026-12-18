@@ -15,6 +15,8 @@ import { createMuiThemeOptions } from "../src/typography/mui"
 import { createShadcnThemeOptions } from "../src/typography/shadcn"
 import { createBaseUIThemeOptions } from "../src/typography/base-ui"
 import { createMantineThemeOptions } from "../src/typography/mantine"
+import { createAntdThemeOptions } from "../src/typography/antd"
+import { ConfigProvider, Input as AntdInput } from "antd"
 import { MantineProvider, TextInput } from "@mantine/core"
 // Mantine's variables, global helpers and component CSS. Its baseline (the
 // global box-sizing and font resets) is applied to the Mantine section only,
@@ -169,6 +171,7 @@ const hostNames = [
   `mui`,
   `shadcn`,
   `mantine`,
+  `antd`,
 ] as const
 
 export function mount(plan: LineBoxPlan) {
@@ -205,7 +208,8 @@ export function mount(plan: LineBoxPlan) {
   const mantine = createMantineThemeOptions(theme(), {
     className: `scope-mantine`,
   })
-  const ready = { bare, radix, mui, shadcn, mantine }
+  const antd = createAntdThemeOptions(theme(), { className: `scope-antd` })
+  const ready = { bare, radix, mui, shadcn, mantine, antd }
   const missing = Object.entries(ready)
     .filter(([, v]) => v.status !== `ready`)
     .map(([k]) => k)
@@ -299,6 +303,19 @@ export function mount(plan: LineBoxPlan) {
             />
           </section>
         </MantineProvider>
+        <ConfigProvider theme={antd.status === `ready` ? (antd.theme as never) : undefined}>
+          <style>{antd.status === `ready` ? antd.css : ``}</style>
+          <section
+            {...(antd.status === `ready` ? antd.rootProps : {})}
+            style={{ width: 280, margin: 12 }}
+          >
+            <AntdInput
+              defaultValue="Hgyp"
+              style={{ width: 240 }}
+              data-host="antd"
+            />
+          </section>
+        </ConfigProvider>
       </React.Fragment>
     )
   )

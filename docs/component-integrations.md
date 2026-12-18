@@ -241,6 +241,66 @@ Chromium, Firefox and WebKit. Not yet covered: Badge, Anchor and other
 components, custom (non-token) sizes, responsive breakpoints in Mantine's
 variables beyond the shared tokens, portals and color schemes.
 
+## Ant Design (antd v5)
+
+antd v5 themes through its design tokens and CSS variables. The adapter
+imports neither React nor antd. It returns a `ConfigProvider` theme, which
+switches antd to CSS-variable mode with a key class on each of its elements,
+plus scoped CSS that binds antd's variables to the theme's tokens inside the
+scope. Text, Title, Paragraph, code, Button and Input take the face
+normalization, and antd's size and `level` props keep selecting their sizes.
+
+```tsx
+import { ConfigProvider, Button, Input, Modal, Typography } from "antd"
+import { createAntdThemeOptions } from "vite-plugin-capsize-radix/typography/antd"
+
+const antd = createAntdThemeOptions(typography, { className: "app-type" })
+if (antd.status === "ready") {
+  return (
+    <ConfigProvider theme={antd.theme}>
+      <style>{antd.css}</style>
+      <div {...antd.rootProps}>
+        <Typography.Title level={2}>Settings</Typography.Title>
+        <Typography.Paragraph>Your app keeps its own character.</Typography.Paragraph>
+        <Input placeholder="Project name" />
+      </div>
+      <Modal open rootClassName={antd.portalProps.rootClassName}>
+        <Typography.Text>Saved.</Typography.Text>
+      </Modal>
+    </ConfigProvider>
+  )
+}
+```
+
+- **Tokens and variables.** `antd.theme` is the ConfigProvider theme: its
+  `cssVar.key` is the class antd puts on every element, and its `token` holds
+  the theme's reference sizes and line-height ratios, so antd's own derivations
+  agree with the theme. Inside the scope the CSS binds antd's variables (font
+  family and size, `sm`, `lg` and `xl` sizes, headings 1–5, line heights,
+  the strong weight and margins) to `var(--type-*)`, so responsive breakpoints
+  carry through.
+- **Roles.** Text and Paragraph are the body role, Title levels 1–5 are the
+  library's `hN` (in the heading family and weight), and `Typography.Text code`
+  is the library's inline code. Title margins are the heading block gap.
+- **Controls keep antd's frames.** Button and Input heights are antd's (24, 32,
+  40px for small, middle, large). A Button label keeps antd's 400 weight, sized
+  from the face the browser renders at 400. An Input's vertical padding is
+  pinned to antd's own default for each size (1, 4 and 7px), because antd
+  derives it in JS from its line-height token; the editor's line box is the
+  input line box, and a taller one spills past the content box.
+- **Portals.** Spread `antd.portalProps.rootClassName` on each popup's root prop
+  (`rootClassName` on Modal, Popover and Dropdown). Their text takes the same
+  roles.
+- **Load order.** The adapter's rules are scoped and carry the key class, so
+  they win over antd's rules whether antd's styles load before or after them.
+
+Verification: `oracles/antd-integration.oracle.test.ts` (roles, frames, button
+labels, emphasis and portals) and the antd host of
+`oracles/input-line-box.oracle.test.ts`. Not yet covered: Select, Table and other
+antd components, Typography's ellipsis and copyable props, custom (non-token)
+sizes, responsive breakpoints in antd's own tokens beyond the shared ones, and
+colour schemes.
+
 ## Base UI (initial headless adapter)
 
 Base UI supplies native behavior without a visual typography or spacing scale.
