@@ -34,6 +34,7 @@ export type ElementName =
   | `code`
   | `strong`
   | `pre`
+  | `preRoot`
   | `h1`
   | `outside`
   | `outsideH1`
@@ -112,13 +113,19 @@ function body(withContainer: boolean, plan: ContainerPlan) {
             : inner
         }</div>`
       : inner
-  return wrap(
-    [
-      `<p data-el="p">${marker}Agypqj <code data-el="code">Agypqj</code> <strong data-el="strong">Agypqj</strong></p>`,
-      `<ul data-el="ul"><li data-el="li">${marker}Agypqj<ul data-el="nested"><li data-el="nestedLi">${marker}Agypqj</li></ul></li><li>${marker}Agypqj</li></ul>`,
-      `<pre data-el="pre">${marker}Agypqj</pre>`,
-      `<h1 data-el="h1">${marker}Agypqj</h1>`,
-    ].join(``)
+  // A pre directly in the container and one beside it: typography.js sized
+  // code absolutely (adjustFontSizeTo("85%") of the base size), so block code
+  // follows a container override only through a surrounding prose role.
+  const rootPre = `<pre data-el="preRoot">${marker}Agypqj</pre>`
+  return (
+    wrap(
+      [
+        `<p data-el="p">${marker}Agypqj <code data-el="code">Agypqj</code> <strong data-el="strong">Agypqj</strong></p>`,
+        `<ul data-el="ul"><li data-el="li">${marker}Agypqj<ul data-el="nested"><li data-el="nestedLi">${marker}Agypqj</li></ul></li><li>${marker}Agypqj</li></ul>`,
+        `<pre data-el="pre">${marker}Agypqj</pre>`,
+        `<h1 data-el="h1">${marker}Agypqj</h1>`,
+      ].join(``)
+    ) + rootPre
   )
 }
 const outside = `<p data-el="outside">${marker}Agypqj</p><h1 data-el="outsideH1">${marker}Agypqj</h1>`
@@ -142,8 +149,8 @@ export async function renderContainerSize(
                 const elements: Record<string, unknown> = {}
                 for (const el of root.querySelectorAll(`[data-el]`)) {
                   const r = el.getBoundingClientRect(),
-                    marks = [...el.querySelectorAll(`[data-mark]`)].map((m) =>
-                      m.getBoundingClientRect().top
+                    marks = [...el.querySelectorAll(`[data-mark]`)].map(
+                      (m) => m.getBoundingClientRect().top
                     ),
                     es = getComputedStyle(el)
                   elements[el.getAttribute(`data-el`)!] = {
@@ -171,10 +178,17 @@ export async function renderContainerSize(
                 host.innerHTML = `<style>${doc.css}</style>${doc.html}`
                 document.body.append(host)
                 const root = host.querySelector(`[data-typography-scope]`)!
+                const elements = readRoot(root)
+                // The uncontained siblings are inside the scope root, beside
+                // the container.
+                for (const name of [`outside`, `outsideH1`]) {
+                  const el = root.querySelector(`[data-el="${name}"]`)
+                  if (el) elements[name] = readRoot(el.parentElement!)[name]
+                }
                 const pEl = root.querySelector(`[data-el="p"]`),
                   ulEl = root.querySelector(`[data-el="ul"]`)
                 readings[id] = {
-                  elements: readRoot(root),
+                  elements,
                   gap:
                     pEl && ulEl
                       ? ulEl.getBoundingClientRect().top -
@@ -187,7 +201,7 @@ export async function renderContainerSize(
             {
               scenario: {
                 css: scenarioCSS,
-                html: `<div class="cs" data-typography-scope style="width:600px">${body(true, plan)}</div>${outside}`,
+                html: `<div class="cs" data-typography-scope style="width:600px">${body(true, plan)}${outside}</div>`,
               },
               reference: {
                 css: referenceCSS,

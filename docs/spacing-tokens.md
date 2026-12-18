@@ -71,6 +71,33 @@ already include the prose gap and profile compensation, so adding a stack `gap`
 to a parent would add extra spacing. Ordinary unnormalized content can use the
 block-gap value directly in its own margin rules.
 
+### Container overrides
+
+Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: prose sizing is
+relative to the inherited size, so a container's font-size override such as
+`.toc { font-size: 85% }` reaches lists, paragraphs and code inside it, with no
+compounding through nesting — the engine scales relative to the inherited size
+once per role, as typography.js did.
+
+- Body-role blocks (`p`, `ul`, `ol`, `li`, `dl`, `dd`, `blockquote` and their
+  inline content) pin no absolute font-size or line-height: they inherit the
+  size and the scope root's unitless leading, so a container override scales
+  them, with paragraph geometry (text box, reference line-box halves, rhythm
+  margins) kept relative to the new size.
+- Inline and block code keep their automatic role at the surrounding size;
+  emphasis renders at the surrounding em. The reference resolves at the nearest
+  prose role boundary through registered `<length>` properties, so nesting
+  never re-applies a ratio: a list inside a list inside the container is the
+  size of the outer list.
+- Headings and tables keep their px, as typography.js's absolute sizes did;
+  so do the `--type-space-*` layout tokens and explicit native size requests.
+- A container outside the scope root does not reach the prose: the scope root
+  pins the theme's normalized body size, as typography.js's `body` rule did.
+
+The laws are `oracles/container-size.oracle.test.ts` (declaration handoff) and
+`oracles/container-size-receiving.oracle.test.ts` (rendered geometry at the
+inherited size, over Inter and Work Sans).
+
 ### Author spacing
 
 Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-16: an author margin

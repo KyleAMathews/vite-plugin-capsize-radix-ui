@@ -24,12 +24,40 @@ const activeSize = `calc(var(--type-code-normal-size) * (1 - var(--type-code-is-
 // Registered lengths compute relative units at the source boundary. Untyped
 // custom properties would re-evaluate em when nested code changes font size.
 function codeLengthRegistrations(): StyleRules {
-  return Object.fromEntries(
-    variants.map((name) => [
-      `@property --type-code-${name}-size`,
-      { syntax: `"<length>"`, inherits: `true`, "initial-value": `0px` },
-    ])
-  )
+  return {
+    ...referenceSizeRegistration(),
+    ...Object.fromEntries(
+      variants.map((name) => [
+        `@property --type-code-${name}-size`,
+        { syntax: `"<length>"`, inherits: `true`, "initial-value": `0px` },
+      ])
+    ),
+  }
+}
+/**
+ * The inherited reference size as a registered length (decision by Kyle
+ * Mathews, GitHub KyleAMathews, 2026-12-12): a prose role declares the role's
+ * reference em, so it resolves once at that role's boundary against the size
+ * the container gave it, and inherits resolved — emphasis and code never
+ * re-apply a ratio through nesting, and a container's font-size override
+ * reaches them. Block code reads the same reference through
+ * `--type-prose-reference`, a separate registration so a host's own
+ * `--type-reference-size` on the block element itself cannot stand in for the
+ * surrounding prose's.
+ */
+export function referenceSizeRegistration(): StyleRules {
+  return {
+    [`@property --type-reference-size`]: {
+      syntax: `"<length>"`,
+      inherits: `true`,
+      "initial-value": `0px`,
+    },
+    [`@property --type-prose-reference`]: {
+      syntax: `"<length>"`,
+      inherits: `true`,
+      "initial-value": `0px`,
+    },
+  }
 }
 const activeRatio = activeSize.replace(
   /--type-code-(normal|bold|italic|bold-italic)-size/g,
@@ -61,7 +89,14 @@ export function sourceCodeSubRatios(): Record<string, string> {
 export function codeSourceStyle(
   theme: Pick<Typography, `options` | `resolveLineHeight` | `codeRole`>,
   size: number,
-  heading = false
+  heading = false,
+  /**
+   * Relative sizing (decision 2026-12-12): the role's reference em, as
+   * relativeReference gives it; the registered code sizes resolve at this
+   * boundary (so repeated code nesting still matches once) and scale with a
+   * container's font-size override.
+   */
+  relative?: { em: string; factor: number }
 ): Record<string, string> {
   const leading = theme.resolveLineHeight(
     size,
@@ -72,8 +107,16 @@ export function codeSourceStyle(
     "--type-native-control-code-request": snappedPx(size),
     "--type-code-is-bold": `0`,
     "--type-code-source-line-height":
-      leading === null ? `normal` : `${leading}px`,
+      leading === null
+        ? `normal`
+        : relative
+          ? `calc(${leading / size} * ${relative.em})`
+          : `${leading}px`,
   }
+  if (relative)
+    for (const name of variants)
+      result[`--type-code-${name}-size`] =
+        `calc(${relative.factor} * 1em * var(--type-sub-code-${name}-ratio))`
   for (const name of variants) {
     const weight =
       name.startsWith(`bold`) || name.startsWith(`button-bold`)
@@ -95,7 +138,7 @@ export function codeSourceStyle(
       ...(baseWeight ? { baseWeight } : {}),
     })
     const physical = r.physicalFontSize ?? r.fontSize ?? size
-    result[`--type-code-${name}-size`] = snappedPx(physical)
+    if (!relative) result[`--type-code-${name}-size`] = snappedPx(physical)
     const originalRatio = physical / size
     const unit =
       r.status === `ready`
@@ -162,6 +205,7 @@ export function createCodeStyles(theme: Typography, scope: string): StyleRules {
     inline = codeInlineStyle(theme),
     blockSize = Number.parseFloat(theme.options.codeBlockFontSize),
     blockRole = theme.codeRole({ fontSize: blockSize, codeBlock: true }),
+    blockPhysical = blockRole.physicalFontSize ?? blockSize,
     blockLeading =
       theme.options.codeBlockLineHeight === `body`
         ? theme.tokens[2].bodyLineHeight!
@@ -204,9 +248,16 @@ export function createCodeStyles(theme: Typography, scope: string): StyleRules {
       "font-family": theme.codeFamily,
       "font-weight": String(theme.options.bodyWeight),
       "font-style": `normal`,
-      "font-size": snappedPx(blockRole.physicalFontSize ?? blockSize),
+      // The block's authored size keeps its ratio to the body's reference
+      // (the registered prose reference, resolved at the surrounding role's
+      // boundary), so a container's override reaches it through that boundary
+      // and a host's own size declarations on the block cannot stand in.
+      "font-size": `calc(${(blockSize / Number.parseFloat(theme.options.baseFontSize)) * (blockPhysical / blockSize)} * var(--type-prose-reference))`,
       "font-size-adjust": `none`,
-      "line-height": blockLeading === null ? `normal` : `${blockLeading}px`,
+      "line-height":
+        blockLeading === null
+          ? `normal`
+          : String(blockLeading / (blockSize * (blockPhysical / blockSize))),
       "overflow-x": `auto`,
     },
     [`${scope} pre :is(strong,b,em,i,.rt-Strong,.rt-Em,.rt-Text,.rt-Heading,.MuiTypography-root), ${scope} pre ${code}, ${scope} pre ${code} *, ${scope} pre ${code} :is(strong,b,em,i,.rt-Strong,.rt-Em)`]:

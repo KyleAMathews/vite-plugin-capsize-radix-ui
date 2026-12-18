@@ -364,6 +364,16 @@ Negative remaining margins are intentional and legal in managed flow.
 Standalone `createTextStyle` continues to return the full protected box.
 Unmanaged ordinary block flow does not get these noncollapsing guarantees.
 
+Prose sizing is relative to the inherited size (decision by Kyle Mathews,
+GitHub KyleAMathews, 2026-12-12): a container's font-size override such as
+`.toc { font-size: 85% }` reaches lists, paragraphs and code inside it, with no
+compounding through nesting. Body-role blocks inherit their size and the
+scope root's unitless leading; the rhythm margins and reserves are em of the
+inherited size over the reference em; code and emphasis resolve at the nearest
+prose role boundary through registered lengths, so nesting re-applies no
+ratio. Headings and tables keep typography.js's absolute px. See
+[container overrides](spacing-tokens.md#container-overrides).
+
 `blockMarginBottom` remains a multiplier of body rhythm. To start with16px
 paragraph separation at16/20, use `blockMarginBottom: 1`. If size or leading
 changes responsively, derive that multiplier from the intended size/leading

@@ -34,6 +34,7 @@ import fc from "fast-check"
 import inter from "@capsizecss/metrics/inter/regular"
 import { oracleProperty, pass, violation } from "@tanstack/oracles"
 import { Typography } from "../src/typography/typography"
+import { snapFontSize } from "../src/typography/font-size-grid"
 import { codeAnchors } from "./code-font-inputs"
 
 const arbitrary = fc.record({
@@ -66,52 +67,56 @@ const widget = `:is(ul, ol):is(${[
 // The relative forms the engine emits (decision 2026-12-12). The reference em
 // divides the element's physical em by its face's normalization scale, as the
 // control label's packet does, because the authored rhythm is in
-// reference-size units.
-const referenceEm = `calc(1em / var(--type-font-scale, 1))`,
-  capRatio = `${inter.capHeight / inter.unitsPerEm}`,
-  capRef = `calc(${capRatio} * ${referenceEm})`
+// reference-size units; it also carries the authored-over-rendered factor, so
+// the em geometry keeps the theme's authored values over the root's snapped
+// rendered size.
+function referenceEmOf(size: number) {
+  return `calc(${size / snapFontSize(size)} * 1em / var(--type-font-scale, 1))`
+}
 /** The role's reference line for a leading setting, as a ratio of its size. */
 function leadingRatio(size: number, leading: number | `normal`) {
   const line =
     leading === `normal`
-      ? size * ((inter.ascent - inter.descent + inter.lineGap) / inter.unitsPerEm)
+      ? size *
+        ((inter.ascent - inter.descent + inter.lineGap) / inter.unitsPerEm)
       : size * leading
   return line / size
 }
-const codeVariants = [
-  `normal`,
-  `bold`,
-  `italic`,
-  `bold-italic`,
-  `regular`,
-  `regular-italic`,
-  `light`,
-  `light-italic`,
-  `medium`,
-  `medium-italic`,
-  `button`,
-  `button-italic`,
-  `button-bold`,
-  `button-bold-italic`,
-] as const
 
 /** The expected paragraph geometry at the inherited size. */
 function model(h: History) {
-  const ref = referenceEm
+  const ref = referenceEmOf(h.size),
+    capRatio = `${inter.capHeight / inter.unitsPerEm}`,
+    capRef = `calc(${capRatio} * ${ref})`,
+    factor = `${h.size / snapFontSize(h.size)}`,
+    // The scope root's leading ratio runs over its rendered (snapped) size,
+    // and the element's used line is that ratio over the inherited em
+    // (decision 2026-12-17).
+    lineRatio = plain(
+      (h.size * leadingRatio(h.size, h.normal ? `normal` : h.leading)) /
+        snapFontSize(h.size)
+    ),
+    line = `calc(${lineRatio} * 1em)`
   return {
     paragraph: {
       "font-size": undefined,
-      "line-height": undefined,
-      "--type-reference-size": `1em`,
+      // The role's line is the root's leading ratio over the inherited em:
+      // it scales with the container and lays out as one resolved length.
+      "line-height": line,
+      "--type-reference-size": ref,
+      // Block code reads the surrounding role's reference through this
+      // separate registered length, so a host's own --type-reference-size on
+      // the block element itself cannot stand in for the prose's.
+      "--type-prose-reference": ref,
       "text-box": `trim-both ex alphabetic`,
       "padding-block-start": `var(--type-flow-pad-start, calc(var(--type-profile-above) * ${capRef} + var(--type-profile-bleed) - 1ex))`,
       "padding-block-end": `var(--type-flow-pad-end, calc(var(--type-profile-below) * ${capRef} + var(--type-profile-bleed)))`,
-      "--type-line-start": `calc((1lh + ${capRef}) / 2)`,
-      "--type-line-end": `calc((1lh - ${capRef}) / 2)`,
-      "--type-before-offset": `calc((1lh + ${capRef}) / 2 - max(1ex, var(--type-profile-above) * ${capRef} + var(--type-profile-bleed)))`,
-      "--type-after-offset": `calc((1lh - ${capRef}) / 2 - var(--type-profile-below) * ${capRef} - var(--type-profile-bleed))`,
-      "--type-code-normal-size": `calc(1em * var(--type-sub-code-normal-ratio))`,
-      "--type-code-bold-size": `calc(1em * var(--type-sub-code-bold-ratio))`,
+      "--type-line-start": `calc((${line} + ${capRef}) / 2)`,
+      "--type-line-end": `calc((${line} - ${capRef}) / 2)`,
+      "--type-before-offset": `calc((${line} + ${capRef}) / 2 - max(1ex, var(--type-profile-above) * ${capRef} + var(--type-profile-bleed)))`,
+      "--type-after-offset": `calc((${line} - ${capRef}) / 2 - var(--type-profile-below) * ${capRef} - var(--type-profile-bleed))`,
+      "--type-code-normal-size": `calc(${factor} * 1em * var(--type-sub-code-normal-ratio))`,
+      "--type-code-bold-size": `calc(${factor} * 1em * var(--type-sub-code-bold-ratio))`,
       "--type-code-source-line-height": `calc(${leadingRatio(
         h.size,
         h.normal ? `normal` : h.leading
@@ -122,8 +127,13 @@ function model(h: History) {
     listIndent: `calc(1.5 * ${ref})`,
     halfGap: `calc(${h.spacing / 2} * ${ref})`,
     hrGap: `calc(${h.spacing} * ${ref} - 1px)`,
-    pxBlockGap: `${h.size * h.spacing}px`,
+    /** Headings keep their px shorthand (decision 2026-12-12). */
+    headingMargin: `0 ${h.size * h.spacing}px`,
   }
+}
+/** The engine's 12-significant-digit plain number, as rootLeading writes it. */
+function plain(n: number) {
+  return String(Number(n.toPrecision(12)))
 }
 type Model = ReturnType<typeof model>
 
@@ -137,7 +147,7 @@ oracleProperty<History, Model>({
     `src/typography/code-styles.ts`,
   ],
   law: {
-    statement: `For every ready finite theme, the prose element rules pin no absolute font-size or line-height on body-role blocks: paragraphs, lists and blockquotes declare the registered inherited reference size, em-based reference line-box halves and reserves, and registered em code sizes; the list and blockquote rules repeat the paragraph's geometry with em rhythm margins, nested lists repeat no ratio; headings and tables keep their px and the scope root keeps its px base.`,
+    statement: `For every ready finite theme, the prose element rules pin no absolute font-size on body-role blocks: paragraphs, lists and blockquotes declare the registered inherited reference size, the leading as em of the inherited size, em-based reference line-box halves and reserves, and registered em code sizes; the list and blockquote rules repeat the paragraph's geometry with em rhythm margins, nested lists repeat no ratio; headings and tables keep their px and the scope root keeps its px base.`,
     authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: prose sizing becomes relative to the inherited size so a container's font-size override reaches lists, paragraphs and code inside it, with no compounding through nesting; the prose law is restated as "keeps paragraph geometry at the inherited size". The registered-length mechanism follows the flow report: px tokens become em ratios against a registered inherited size.`,
     limits: `Declaration handoff for finite sizes 12–22, leading 1.1–1.8 and block multipliers {0.5, 0.8, 1, 1.5}, css and radix adapters. Rendered geometry at the inherited size, browser calc rounding, controls and adapter-native size requests are other laws or recorded scopes.`,
   },
@@ -195,15 +205,24 @@ oracleProperty<History, Model>({
         lineHeights: Object.fromEntries(
           new Typography(options)
             .getReferenceSizes()
-            .map((size) => [String(size), size * (h.normal ? (inter.ascent - inter.descent + inter.lineGap) / inter.unitsPerEm : h.leading)])
+            .map((size) => [
+              String(size),
+              size *
+                (h.normal
+                  ? (inter.ascent - inter.descent + inter.lineGap) /
+                    inter.unitsPerEm
+                  : h.leading),
+            ])
         ),
       }
       observe(`stylesheet`, {
         ok: true,
-        json: new Typography(options, { reference, fonts: codeAnchors }).toJSON({
-          scope: h.scope,
-          adapter: h.adapter,
-        }),
+        json: new Typography(options, { reference, fonts: codeAnchors }).toJSON(
+          {
+            scope: h.scope,
+            adapter: h.adapter,
+          }
+        ),
       })
     } catch (error) {
       observe(`stylesheet`, { ok: false, error })
@@ -218,7 +237,8 @@ oracleProperty<History, Model>({
     if (!o?.ok) return fail(`valid generation failed`)
     const json = o.json,
       flow = `:where(${h.scope})`
-    const paragraph = json[`${flow} p:where(:not(.rt-Text):not(.MuiTypography-root))`]
+    const paragraph =
+      json[`${flow} p:where(:not(.rt-Text):not(.MuiTypography-root))`]
     if (!paragraph) return fail(`missing paragraph rule`)
     for (const [key, value] of Object.entries(m.paragraph))
       if (paragraph[key] !== value)
@@ -228,6 +248,8 @@ oracleProperty<History, Model>({
     // The restated prose law: the list and blockquote rules keep the
     // paragraph's geometry at the inherited size, with em rhythm spacing.
     const geometry = [
+      `line-height`,
+      `--type-prose-reference`,
       `text-box`,
       `padding-block-start`,
       `padding-block-end`,
@@ -245,8 +267,10 @@ oracleProperty<History, Model>({
     ] as const) {
       const rule = json[`${flow} ${suffix}`]
       if (!rule) return fail(`missing ${suffix}`)
-      if (rule[`font-size`] !== undefined || rule[`line-height`] !== undefined)
-        return fail(`${suffix} pins an absolute size; the container cannot reach it`)
+      if (rule[`font-size`] !== undefined)
+        return fail(
+          `${suffix} pins an absolute size; the container cannot reach it`
+        )
       for (const key of geometry)
         if (rule[key] !== paragraph[key])
           return fail(`${suffix} loses paragraph geometry ${key}`)
@@ -255,9 +279,10 @@ oracleProperty<History, Model>({
           return fail(`${suffix} ${key} is ${rule[key]}, expected ${value}`)
     }
     // Em rhythm margins; no compounding: the nested list repeats no ratio.
-    const bodyRule = json[
-      `${flow} :where(ul, ol, dl, dd, p, figure, pre, blockquote, address):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${list}`
-    ]
+    const bodyRule =
+      json[
+        `${flow} :where(ul, ol, dl, dd, p, figure, pre, blockquote, address):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${list}`
+      ]
     if (!bodyRule) return fail(`missing body block margin rule`)
     if (bodyRule[`margin-block-end`] !== m.blockGap)
       return fail(`body block gap is ${bodyRule[`margin-block-end`]}`)
@@ -275,18 +300,35 @@ oracleProperty<History, Model>({
       return fail(`hr end margin is ${hr?.[`margin-block-end`]}`)
     // Headings and tables keep typography.js's absolute px; the root keeps
     // its px base (the approved enumeration names lists, paragraphs, code).
-    const heading = json[`${flow} h1:where(:not(.rt-Heading):not(.MuiTypography-root))`]
-    if (!heading?.[`font-size`]?.endsWith(`px`))
-      return fail(`heading font-size is not a px literal`)
-    if (heading[`margin-block-end`] !== m.pxBlockGap)
-      return fail(`heading end margin is ${heading[`margin-block-end`]}`)
+    const heading =
+      json[`${flow} h1:where(:not(.rt-Heading):not(.MuiTypography-root))`]
+    if (
+      !heading?.[`font-size`] ||
+      heading[`font-size`].includes(`1em`) ||
+      !heading[`--type-reference-size`]?.endsWith(`px`)
+    )
+      return fail(
+        `heading font-size is ${heading?.[`font-size`]} over reference ${heading?.[`--type-reference-size`]}`
+      )
+    if (heading[`margin-block`] !== m.headingMargin)
+      return fail(`heading end margin is ${heading[`margin-block`]}`)
     const table = json[`${flow} table`]
-    if (!table?.[`font-size`]?.endsWith(`px`))
-      return fail(`table font-size is not a px literal`)
+    if (
+      !table?.[`font-size`] ||
+      table[`font-size`].includes(`1em`) ||
+      !table[`--type-reference-size`]?.endsWith(`px`)
+    )
+      return fail(
+        `table font-size is ${table?.[`font-size`]} over reference ${table?.[`--type-reference-size`]}`
+      )
     if (!paragraphIsRegistered(json))
       return fail(`the inherited reference size is not a registered length`)
-    const root = json[flow]
-    if (!root?.[`font-size`]?.endsWith(`px`))
+    const root = json[h.scope]
+    if (
+      !root?.[`font-size`] ||
+      root[`font-size`].includes(`1em`) ||
+      !root[`--type-reference-size`]?.endsWith(`px`)
+    )
       return fail(`the scope root's px base is gone`)
     return pass
   },

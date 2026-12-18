@@ -293,6 +293,11 @@ oracleProperty({
         ),
     },
     {
+      // Restated by decision by Kyle Mathews (GitHub KyleAMathews),
+      // 2026-12-12: with measured faces, prose and code sizes are relative
+      // calc products, so this fixture may hold no literal-sized element;
+      // the corruption plants one computing off its literal, which the check
+      // must report.
       name: `a literal element computing off its literal`,
       law: `font-size grid`,
       history: { enumerated: 0 },
@@ -301,11 +306,12 @@ oracleProperty({
           if (t.checkpoint !== `compared`) return t
           const value = t.value as Compared
           const elements = { ...value.elements }
-          const id = Object.keys(elements).find(
-            (k) => elements[k].literals.length > 0
-          )!
+          const id =
+            Object.keys(elements).find(
+              (k) => elements[k].literals.length > 0
+            ) ?? Object.keys(elements)[0]!
           elements[id] = {
-            ...elements[id],
+            literals: [16],
             computed: elements[id].computed + 1 / 64,
           }
           return { ...t, value: { ...value, elements } }

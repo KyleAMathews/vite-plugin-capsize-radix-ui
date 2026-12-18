@@ -45,6 +45,7 @@ import {
   createControlLabelStyle,
   controlMinimumHeight,
   referenceEm,
+  relativeReference,
 } from "./control-layout"
 import type { FontCoverage } from "./font-coverage"
 import { resolveCodeRole, type CodeFontAnchor } from "./code-roles"
@@ -71,7 +72,7 @@ import {
   notWidgetList,
 } from "./block-flow"
 import { resolveThemeMeasures } from "./theme-measures"
-import { createProseStyles } from "./prose-styles"
+import { createProseStyles, relativeBlocks } from "./prose-styles"
 import { selectContext, type TypographyConfig } from "./theme-context"
 import { resolveQuantity, type Quantity } from "./quantities"
 import { radixSpacing, typographySpacing } from "./integration-spacing"
@@ -589,7 +590,14 @@ export class Typography {
 
   fontStyle(
     heading = false,
-    size = this.measures.baseFontSize
+    size = this.measures.baseFontSize,
+    /**
+     * Relative sizing (decision by Kyle Mathews, GitHub KyleAMathews,
+     * 2026-12-12): the element takes its size by inheritance, so a container's
+     * font-size override reaches it, and the registered reference resolves at
+     * this boundary as the role's reference em (relativeReference).
+     */
+    relative?: string
   ): Record<string, string> {
     const o = this.options
     const numeric = (w: number | `normal` | `bold`) =>
@@ -620,12 +628,17 @@ export class Typography {
           ? JSON.stringify(binding.family)
           : `initial`
       })(),
-      "--type-reference-size": snappedPx(size),
+      "--type-reference-size": relative ?? snappedPx(size),
+      ...(relative ? { "--type-prose-reference": relative } : {}),
       "--type-block-family":
         this[blockFontFamilies]()?.[heading ? `heading` : `body`] ??
         this.fontFamily(heading ? `heading` : `body`),
       "--type-ordinary-family": this.fontFamily(heading ? `heading` : `body`),
-      "font-size": this.fonts.length ? activeFontSize : snappedPx(size),
+      ...(relative
+        ? {}
+        : {
+            "font-size": this.fonts.length ? activeFontSize : snappedPx(size),
+          }),
     }
   }
 
@@ -1371,6 +1384,13 @@ export class Typography {
       "line-height": `${body.bodyLineHeight}px`,
       "font-weight": String(o.bodyWeight),
     }
+    // Relative prose sizing (decision by Kyle Mathews, GitHub KyleAMathews,
+    // 2026-12-12): the paragraph, list and quote roles take their size by
+    // inheritance, so a container's font-size override reaches them. The
+    // reference em carries the authored-over-rendered factor, so the em
+    // rhythm and reserves keep the theme's authored geometry.
+    const relativeRef = relativeReference(body.fontSize)
+    const rootLeadingValue = rootLeading(bodyFontStyle, body.bodyLineHeight!)
     const root: Record<string, string> = {
       ...bodyFontStyle,
       // Text without its own role scales its line with its own size, as
@@ -1379,7 +1399,7 @@ export class Typography {
       // 2026-12-16. The ratio is over the body's rendered size, so text that
       // inherits it at body size gets exactly the body role's line (decision
       // 2026-12-17).
-      "line-height": rootLeading(bodyFontStyle, body.bodyLineHeight!),
+      "line-height": rootLeadingValue,
       color:
         this.authoredOptions.bodyColor ??
         (adapter === `css` && !options[hostTextColor]
@@ -1387,6 +1407,9 @@ export class Typography {
           : o.bodyColor),
       ...typographySpacing(body.fontSize, o.blockMarginBottom, density),
       ...paragraphTokens(this),
+      // The prose reference for block code: the body's reference em at the
+      // root, re-declared at the prose role boundaries (decision 2026-12-12).
+      "--type-prose-reference": relativeRef.em,
       "--type-profile-above": String(o.profile.above),
       "--type-profile-below": String(o.profile.below),
       "--type-profile-bleed": `${o.profile.bleed}px`,
@@ -1402,26 +1425,42 @@ export class Typography {
         root[`--type-h${i + 1}-size`] = snappedPx(t.fontSize)
         root[`--type-h${i + 1}-line-height`] = `${t.headingLineHeight}px`
       }
-    const block = (token: TypographyToken, heading = false) => ({
-      ...codeSourceStyle(this, token.fontSize, heading),
+    const block = (
+      token: TypographyToken,
+      heading = false,
+      relative?: string
+    ) => ({
+      ...codeSourceStyle(
+        this,
+        token.fontSize,
+        heading,
+        relative ? relativeRef : undefined
+      ),
       ...createFlowTextStyle({
         fontSize: token.fontSize,
         lineHeight:
           (heading ? token.headingLineHeight! : token.bodyLineHeight!) /
           token.fontSize,
         profile: o.profile,
+        relative,
+        leading: relative ? rootLeadingValue : undefined,
       }),
-      ...this.fontStyle(heading, token.fontSize),
+      ...this.fontStyle(heading, token.fontSize, relative),
       ...createReferenceLayout({
         fontSize: token.fontSize,
         lineHeight:
           (heading ? token.headingLineHeight! : token.bodyLineHeight!) /
           token.fontSize,
         profile: o.profile,
+        relative,
+        // The element's used line is the scope root's leading ratio over the
+        // inherited size (decision 2026-12-17).
+        leading: relative ? rootLeadingValue : undefined,
       }),
       "font-family": this.fontFamily(heading ? `heading` : `body`),
       "font-weight": String(heading ? o.headerWeight : o.bodyWeight),
     })
+    const bodyBlock = block(body, false, relativeRef.em)
     const rules: StyleRules = {
       [scope]: root,
       [`${scope} .type-flow`]: { display: `flex`, "flex-direction": `column` },
@@ -1431,12 +1470,13 @@ export class Typography {
         "flex-shrink": `0`,
       },
       [`:where(${scope} .type-flow) > :where(p:not(.rt-Text):not(.MuiTypography-root))`]:
-        block(body),
+        bodyBlock,
       ...createProseStyles({
         scope,
         rhythm: this.measures.rhythm(),
         blockMarginBottom: o.blockMarginBottom,
-        bodyStyle: block(body),
+        referenceEm: relativeRef.em,
+        bodyStyle: bodyBlock,
         bodyFontStyle,
         codeFamily: this.codeFamily,
         boldWeight: String(o.boldWeight),
@@ -1474,6 +1514,10 @@ export class Typography {
     // whole offset, and the end edge stays open as in typography.js.
     {
       const gap = this.rhythm(o.blockMarginBottom)
+      // Relative prose sizing (decision by Kyle Mathews, GitHub KyleAMathews,
+      // 2026-12-12): a body-role block's gap follows the inherited size; the
+      // authored rhythm is in reference-size units over the face's scale.
+      const gapEm = `calc(${o.blockMarginBottom} * ${relativeRef.em})`
       // Pair rules apply to a flow parent's children at any depth; plain-element
       // rules weigh only their own selector (block-flow.ts, prose-styles.ts).
       const flow = flowParent(scope)
@@ -1482,12 +1526,19 @@ export class Typography {
       // author's margin is plain CSS between line boxes (decision by Kyle
       // Mathews, GitHub KyleAMathews, 2026-12-16).
       const spaced = { "margin-block-start": `0px`, "margin-block-end": gap }
+      const spacedEm = {
+        "margin-block-start": `0px`,
+        "margin-block-end": gapEm,
+      }
       rules[
-        `${flow} > :where(${flowBlocks}):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${notWidgetList}`
+        `${flow} > :where(${relativeBlocks}):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${notWidgetList}`
+      ] = spacedEm
+      rules[
+        `${flow} > :where(${flowBlocks}):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root)):where(:not(${relativeBlocks}))${notWidgetList}`
       ] = spaced
       rules[`${flow} > hr`] = {
         "margin-block-start": `0px`,
-        "margin-block-end": `${parseFloat(gap) - 1}px`,
+        "margin-block-end": `calc(${o.blockMarginBottom} * ${relativeRef.em} - 1px)`,
       }
       // Match the heading role rules' specificity while keeping this rule last.
       for (let i = 1; i <= 6; i++)

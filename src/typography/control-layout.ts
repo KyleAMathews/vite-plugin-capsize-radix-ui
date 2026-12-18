@@ -1,10 +1,33 @@
 import inter from "@capsizecss/metrics/inter/regular"
+import { snapFontSize } from "./font-size-grid"
 
 // Native controls resolve their own font size and line height. Keep this
 // packet relative to that role, including small/large host variants.
 // Font size is a physical em; divide out its selected-face correction to recover
 // the authored reference em. Arbitrary raw CSS overrides do not owe this geometry.
 export const referenceEm = `calc(1em / var(--type-font-scale, 1))`
+
+/**
+ * The prose path's reference em (decision by Kyle Mathews, GitHub
+ * KyleAMathews, 2026-12-12): the authored reference size over the rendered em,
+ * so the em rhythm and reserves reproduce the theme's authored geometry at the
+ * inherited size. The scope root's rendered size is its snapped literal (the
+ * 2026-12-07 grid), so the expression carries the authored-over-rendered
+ * factor; it scales linearly with a container's font-size override.
+ */
+export function relativeReference(base: number): {
+  /** The reference em as a CSS length expression over the inherited size. */
+  em: string
+  /** The authored-over-rendered factor, for em products off the same base. */
+  factor: number
+} {
+  const snapped = snapFontSize(base)
+  const factor = base / snapped
+  return {
+    em: `calc(${factor} * 1em / var(--type-font-scale, 1))`,
+    factor,
+  }
+}
 export function createControlLabelStyle() {
   const cap = `calc(${inter.capHeight / inter.unitsPerEm} * ${referenceEm})`
   const above = `calc(var(--type-profile-above) * ${cap} + var(--type-profile-bleed))`

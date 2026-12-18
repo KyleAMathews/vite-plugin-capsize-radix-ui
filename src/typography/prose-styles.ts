@@ -2,11 +2,17 @@ import { notWidgetItem, notWidgetList } from "./block-flow"
 import { activeFontSize, nativeFontSizeTokens } from "./font-normalization"
 import type { StyleRules } from "./typography"
 
+/** Body-role flow blocks whose spacing follows the inherited size. */
+export const relativeBlocks = `ul, ol, dl, dd, p, figure, pre, blockquote, address`
+/** Flow blocks that keep typography.js's absolute px (headings, tables). */
+export const pxBlocks = `h1, h2, h3, h4, h5, h6, hgroup, table, fieldset, form, noscript, iframe, img`
+
 /** typography.js prose defaults, scoped and expressed in the resolved rhythm. */
 export function createProseStyles({
   scope,
   rhythm,
   blockMarginBottom,
+  referenceEm,
   bodyStyle,
   bodyFontStyle,
   codeFamily,
@@ -15,6 +21,8 @@ export function createProseStyles({
   scope: string
   rhythm: number
   blockMarginBottom: number
+  /** The body role's reference em (relativeReference), for the em rhythm. */
+  referenceEm: string
   bodyStyle: Record<string, string>
   bodyFontStyle: Record<string, string>
   codeFamily: string
@@ -27,19 +35,35 @@ export function createProseStyles({
   // prefix, so their order among themselves holds. Decision by Kyle Mathews
   // (GitHub KyleAMathews), 2026-12-12.
   const flow = `:where(${scope})`,
-    gap = rhythm * blockMarginBottom,
-    half = `${gap / 2}px`
+    gap = rhythm * blockMarginBottom
+  // Relative prose sizing (decision by Kyle Mathews, GitHub KyleAMathews,
+  // 2026-12-12): a container's font-size override reaches lists, paragraphs
+  // and code, with no compounding through nesting. The authored rhythm is in
+  // reference-size units, so the em margins divide the element's em by its
+  // face's normalization scale, as the control label's packet does.
+  const gapEm = `calc(${blockMarginBottom} * ${referenceEm})`,
+    halfEm = `calc(${blockMarginBottom / 2} * ${referenceEm})`,
+    indentEm = `calc(1.5 * ${referenceEm})`
   return {
     [flow]: {
       "overflow-wrap": `break-word`,
       "font-kerning": `normal`,
       "font-variant-ligatures": `common-ligatures contextual`,
     },
-    [`${flow} :where(h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, iframe, img, hr, address):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${notWidgetList}`]:
+    // Headings and tables keep their px (the decision names lists, paragraphs
+    // and code); body-role blocks follow the inherited size.
+    [`${flow} :where(${pxBlocks}):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${notWidgetList}`]:
       {
         "margin-inline": `0`,
         "margin-block-start": `0`,
         "margin-block-end": `${gap}px`,
+        padding: `0`,
+      },
+    [`${flow} :where(${relativeBlocks}):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${notWidgetList}`]:
+      {
+        "margin-inline": `0`,
+        "margin-block-start": `0`,
+        "margin-block-end": gapEm,
         padding: `0`,
       },
     [`${flow} p:where(:not(.rt-Text):not(.MuiTypography-root))`]: bodyStyle,
@@ -47,26 +71,32 @@ export function createProseStyles({
     // profile to each li would enlarge every gap between list items.
     [`${flow} :where(ul, ol)${notWidgetList}`]: {
       ...bodyStyle,
-      "margin-inline-start": `${1.5 * rhythm}px`,
+      "margin-inline-start": indentEm,
       "list-style-position": `outside`,
       "list-style-image": `none`,
     },
+    // A description list owns no text box (as before), but its terms'
+    // normalization resolves at the list, so it follows the container too.
+    [`${flow} :where(dl)${notWidgetList}`]: {
+      "--type-reference-size": referenceEm,
+      "--type-prose-reference": referenceEm,
+    },
     [`${flow} li${notWidgetItem}`]: {
       "margin-block-start": `0`,
-      "margin-block-end": half,
+      "margin-block-end": halfEm,
       padding: `0`,
     },
     [`${flow} :where(li + li)${notWidgetItem}`]: { "margin-block-start": `0` },
     [`${flow} li${notWidgetItem} > :where(ul, ol)`]: {
-      "margin-block-start": half,
-      "margin-block-end": half,
+      "margin-block-start": halfEm,
+      "margin-block-end": halfEm,
       "padding-block": `0`,
       "text-box-trim": `none`,
       "text-box-edge": `ex alphabetic`,
     },
     [`${flow} blockquote`]: {
       ...bodyStyle,
-      "margin-inline": `${1.5 * rhythm}px`,
+      "margin-inline": indentEm,
     },
     [`${flow} :where(li, blockquote, dd) p`]: {
       "padding-block": `0`,
@@ -80,7 +110,7 @@ export function createProseStyles({
       },
     // Keep the edge metadata on descendants: the container's trim propagates
     // to its first/last line, without trimming every interior paragraph.
-    [`${flow} li${notWidgetItem} > p`]: { "margin-block-end": half },
+    [`${flow} li${notWidgetItem} > p`]: { "margin-block-end": halfEm },
     [`${flow} :where(blockquote, li${notWidgetItem}, dd, figure) :last-child`]:
       {
         "margin-block-end": `0`,
@@ -105,7 +135,7 @@ export function createProseStyles({
       border: `0`,
       height: `1px`,
       background: `rgba(0, 0, 0, 0.2)`,
-      "margin-block-end": `${gap - 1}px`,
+      "margin-block-end": `calc(${blockMarginBottom} * ${referenceEm} - 1px)`,
     },
     [`${flow} table`]: {
       ...bodyFontStyle,

@@ -15,8 +15,25 @@ function referenceInsets(text: TextStyleOptions) {
 
 /** Additive margins for noncollapsing managed flow; retain protected padding. */
 export function createReferenceLayout(
-  text: TextStyleOptions
+  text: TextStyleOptions & { relative?: string; leading?: string }
 ): Record<string, string> {
+  // Relative sizing (decision by Kyle Mathews, GitHub KyleAMathews,
+  // 2026-12-12): the reference line box's halves over the inherited size —
+  // the role's unitless leading times the em (the element's own used line is
+  // the root's leading ratio times its font size; `1lh` reads that imprecisely
+  // in Chromium when the leading is an inherited number) — and the role's
+  // reference cap over the reference em. A container's font-size override
+  // scales them.
+  if (text.relative) {
+    const capRef = `calc(${inter.capHeight / inter.unitsPerEm} * ${text.relative})`
+    const line = `calc(${text.leading ?? 1} * 1em)`
+    return {
+      "--type-before-offset": `calc((${line} + ${capRef}) / 2 - max(1ex, var(--type-profile-above) * ${capRef} + var(--type-profile-bleed)))`,
+      "--type-after-offset": `calc((${line} - ${capRef}) / 2 - var(--type-profile-below) * ${capRef} - var(--type-profile-bleed))`,
+      "--type-line-start": `calc((${line} + ${capRef}) / 2)`,
+      "--type-line-end": `calc((${line} - ${capRef}) / 2)`,
+    }
+  }
   const box = referenceInsets(text)
   return {
     "--type-before-offset": `calc(${box.start}px - max(1ex, ${box.above}px))`,

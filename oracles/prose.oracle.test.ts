@@ -33,10 +33,19 @@
  * General spacing uses normalized body size independently of leading; list and
  * quote insets use 1.5 body sizes, tables 1 inline and .75 vertically.
  * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23.
+ *
+ * Restated by decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12
+ * (relative prose sizing): the body-role block rules carry the rhythm as em of
+ * the inherited size over the face's normalization scale, so a container's
+ * font-size override reaches lists, paragraphs and code with no compounding;
+ * the paragraph rule pins no font-size or line-height (the scope root's
+ * unitless leading rules them), and headings and tables keep their px. The
+ * rendered geometry at the inherited size is the container-size laws'.
  */
 import fc from "fast-check"
 import { oracleProperty, pass, violation } from "@tanstack/oracles"
 import { Typography } from "../src/typography/typography"
+import { snapFontSize } from "../src/typography/font-size-grid"
 import { literalSize } from "./font-size-grid-model"
 
 const arbitrary = fc.record({
@@ -68,34 +77,51 @@ const widget = `:is(ul, ol):is(${[
   ].join(`, `)})`,
   list = `:where(:not(${widget}))`,
   widgetItem = `:where(:not(${widget} > *))`
-// Values are numeric CSS pixels, or literal CSS keywords, from the original
-// createStyles contract. Keep rhythm and block spacing as separate inputs.
+// Values are numeric CSS pixels, literal CSS keywords, or the relative em
+// forms (decision 2026-12-12), from the original createStyles contract. Keep
+// rhythm and block spacing as separate inputs.
 function model(h: History) {
   const rhythm = h.size,
     gap = rhythm * h.spacing
+  // The reference em carries the authored-over-rendered factor (the root's
+  // rendered size is its snapped literal), so the em rhythm keeps the theme's
+  // authored geometry (decision 2026-12-12).
+  const ref = `calc(${h.size / snapFontSize(h.size)} * 1em / var(--type-font-scale, 1))`,
+    gapEm = `calc(${h.spacing} * ${ref})`,
+    halfEm = `calc(${h.spacing / 2} * ${ref})`,
+    indentEm = `calc(1.5 * ${ref})`
   return {
-    [`:where(h1, h2, h3, h4, h5, h6, hgroup, ul, ol, dl, dd, p, figure, pre, table, fieldset, blockquote, form, noscript, iframe, img, hr, address):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${list}`]:
+    // Headings and tables keep their px (the 2026-12-12 decision names lists,
+    // paragraphs and code).
+    [`:where(h1, h2, h3, h4, h5, h6, hgroup, table, fieldset, form, noscript, iframe, img):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${list}`]:
       {
         "margin-inline": `0`,
         "margin-block-start": `0`,
         "margin-block-end": gap,
         padding: `0`,
       },
+    [`:where(ul, ol, dl, dd, p, figure, pre, blockquote, address):where(:not(.rt-Text):not(.rt-Heading):not(.MuiTypography-root))${list}`]:
+      {
+        "margin-inline": `0`,
+        "margin-block-start": `0`,
+        "margin-block-end": gapEm,
+        padding: `0`,
+      },
     [`:where(ul, ol)${list}`]: {
-      "margin-inline-start": 1.5 * rhythm,
+      "margin-inline-start": indentEm,
       "list-style-position": `outside`,
       "list-style-image": `none`,
       "text-box": `trim-both ex alphabetic`,
     },
     [`li${widgetItem}`]: {
       "margin-block-start": `0`,
-      "margin-block-end": gap / 2,
+      "margin-block-end": halfEm,
       padding: `0`,
     },
     [`:where(li + li)${widgetItem}`]: { "margin-block-start": `0` },
     [`li${widgetItem} > :where(ul, ol)`]: {
-      "margin-block-start": gap / 2,
-      "margin-block-end": gap / 2,
+      "margin-block-start": halfEm,
+      "margin-block-end": halfEm,
       "padding-block": `0`,
       "text-box-trim": `none`,
       "text-box-edge": `ex alphabetic`,
@@ -105,7 +131,7 @@ function model(h: History) {
       "text-box-trim": `none`,
       "text-box-edge": `ex alphabetic`,
     },
-    [`li${widgetItem} > p`]: { "margin-block-end": gap / 2 },
+    [`li${widgetItem} > p`]: { "margin-block-end": halfEm },
     [`:where(blockquote, li${widgetItem}, dd, figure) :last-child`]: {
       "margin-block-end": `0`,
     },
@@ -113,7 +139,7 @@ function model(h: History) {
     [`li${widgetItem}::marker`]: { "line-height": `0` },
     ":where(strong, b, dt, th)": { "font-weight": String(h.bold) },
     blockquote: {
-      "margin-inline": 1.5 * rhythm,
+      "margin-inline": indentEm,
       "text-box": `trim-both ex alphabetic`,
     },
     img: { "max-width": `100%`, height: `auto` },
@@ -121,7 +147,7 @@ function model(h: History) {
       border: `0`,
       height: `1px`,
       background: `rgba(0, 0, 0, 0.2)`,
-      "margin-block-end": gap - 1,
+      "margin-block-end": `calc(${h.spacing} * ${ref} - 1px)`,
     },
     table: {
       "border-collapse": `collapse`,
@@ -158,8 +184,8 @@ oracleProperty({
   id: `typography-prose-relationships`,
   owns: [`src/typography/typography.ts`, `src/typography/prose-styles.ts`],
   law: {
-    statement: `For every ready finite theme, scoped prose preserves the adopted typography.js block, nested-list, final-child, inline and table spacing relationships without changing the requested line height.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: copy the tested typography.js generated prose CSS details. Source: https://github.com/KyleAMathews/typography.js/blob/master/packages/typography/src/utils/createStyles.js. Automatic inline matching supersedes fixed code percentages by decision on 2026-11-21.`,
+    statement: `For every ready finite theme, scoped prose preserves the adopted typography.js block, nested-list, final-child, inline and table spacing relationships without changing the requested line height; body-role blocks carry the rhythm relative to the inherited size, so a container's font-size override reaches lists, paragraphs and code with no compounding, and headings and tables keep their px.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: copy the tested typography.js generated prose CSS details. Source: https://github.com/KyleAMathews/typography.js/blob/master/packages/typography/src/utils/createStyles.js. Automatic inline matching supersedes fixed code percentages by decision on 2026-11-21. Restated by decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the px rhythm becomes em of the inherited size over the face's normalization scale; the prose law reads "keeps paragraph geometry at the inherited size".`,
     limits: `Declaration handoff for finite sizes 10–24, leading 1–2 and block multipliers 0–2. Browser flow, margin collapse, text-box propagation, heading scale compatibility and glyph paint require separate observations. No global normalize.css reset or legacy override hooks.`,
   },
   histories: {
@@ -249,13 +275,23 @@ oracleProperty({
     const paragraph =
       o.json[`${flow} p:where(:not(.rt-Text):not(.MuiTypography-root))`]
     if (!paragraph) return fail(`missing semantic paragraph receiving packet`)
+    // Restated (decision 2026-12-12): the paragraph pins no font-size; its
+    // line is the root's leading ratio over the inherited em, so it scales
+    // with a container.
+    const expectedLine = `calc(${String(Number(((h.size * h.leading) / snapFontSize(h.size)).toPrecision(12)))} * 1em)`
+    if (paragraph[`line-height`] !== expectedLine)
+      return fail(`the paragraph line is ${paragraph[`line-height`]}`)
+    const root = o.json[h.scope]
+    // The ratio runs over the root's rendered (snapped) size; the driver's
+    // reference table carries the authored leading in every state.
+    const expectedRatio =
+      (h.size * h.leading) / Number.parseFloat(root?.[`font-size`] ?? `NaN`)
     if (
-      Math.abs(
-        Number.parseFloat(paragraph[`line-height`]) - h.size * h.leading
-      ) > 1e-8 ||
-      !Number.isFinite(Number.parseFloat(paragraph[`line-height`]))
+      root?.[`line-height`] === undefined ||
+      Math.abs(Number.parseFloat(root[`line-height`]) - expectedRatio) > 1e-9 ||
+      /px$/.test(root[`line-height`])
     )
-      return fail(`authored prose line height changed`)
+      return fail(`the scope root's unitless leading is not the theme's ratio`)
     for (const suffix of [`:where(ul, ol)${list}`, `blockquote`])
       for (const key of [
         `font-size`,
