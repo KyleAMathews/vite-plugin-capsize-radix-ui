@@ -106,6 +106,14 @@
       "import": "./dist/typography/antd.mjs",
       "require": "./dist/typography/antd.js"
     },
+    "./typography/chakra": {
+      "types": {
+        "import": "./dist/typography/chakra.d.mts",
+        "require": "./dist/typography/chakra.d.ts"
+      },
+      "import": "./dist/typography/chakra.mjs",
+      "require": "./dist/typography/chakra.js"
+    },
     "./typography/radix": {
       "types": {
         "import": "./dist/typography/radix.d.mts",
@@ -234,6 +242,7 @@
       "typography/mui": "src/typography/mui.ts",
       "typography/mantine": "src/typography/mantine.ts",
       "typography/antd": "src/typography/antd.ts",
+      "typography/chakra": "src/typography/chakra.ts",
       "typography/radix": "src/typography/radix.ts",
       "typography/base-ui": "src/typography/base-ui.ts",
       "typography/shadcn": "src/typography/shadcn.ts",
