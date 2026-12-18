@@ -1367,6 +1367,13 @@ export class Typography {
     }
     const root: Record<string, string> = {
       ...bodyFontStyle,
+      // Text without its own role scales its line with its own size, as
+      // typography.js's unitless leading did; every role sets its own exact
+      // line-height. Decision by Kyle Mathews (GitHub KyleAMathews),
+      // 2026-12-16. The ratio is over the body's rendered size, so text that
+      // inherits it at body size gets exactly the body role's line (decision
+      // 2026-12-17).
+      "line-height": rootLeading(bodyFontStyle, body.bodyLineHeight!),
       color:
         this.authoredOptions.bodyColor ??
         (adapter === `css` && !options[hostTextColor]
@@ -1570,6 +1577,11 @@ export class Typography {
       ] = {
         "min-height": controlMinimumHeight(8),
       }
+      // The field root sits at its input face's size, so it would scale the
+      // root's ratio; it keeps the body line (decision 2026-12-17).
+      rules[`${scope} :where(.rt-TextFieldRoot)`] = {
+        "line-height": `${body.bodyLineHeight}px`,
+      }
       rules[`${scope} :where(.rt-TextFieldInput)`] = {
         "font-size-adjust": root[`font-size-adjust`],
       }
@@ -1725,3 +1737,44 @@ export class Typography {
 }
 
 export default Typography
+
+/**
+ * The scope root's unitless line height: the body line over the root's rendered
+ * font size. A literal size gives a plain number; a size scaled by the face's
+ * normalization gives the number over the scale, which is a plain number when
+ * the scale's ratio is a literal and a number-typed calc() over the variable
+ * otherwise (numbers inherit as computed, so descendants scale it by their
+ * own size).
+ */
+function rootLeading(style: Record<string, string>, line: number) {
+  const size = style[`font-size`] ?? ``,
+    plain = (n: number) => String(Number(n.toPrecision(12)))
+  if (/^-?[\d.]+px$/.test(size)) return plain(line / parseFloat(size))
+  const reference = parseFloat(style[`--type-reference-size`] ?? size)
+  if (size.includes(`var(--type-font-scale)`) && Number.isFinite(reference)) {
+    // The root's own scale (activeRatio in font-normalization.ts) when every
+    // term it reads is a literal; otherwise the calc() over the variable.
+    const literal = (name: string, fallback?: number) => {
+      const v = style[name]
+      return v !== undefined && /^-?[\d.]+$/.test(v) ? Number(v) : fallback
+    }
+    const bold = literal(`--type-font-is-bold`, 0)!,
+      italic = literal(`--type-font-is-italic`, 0)!,
+      terms = [
+        [`--type-font-normal-ratio`, (1 - bold) * (1 - italic)],
+        [`--type-font-bold-ratio`, bold * (1 - italic)],
+        [`--type-font-italic-ratio`, (1 - bold) * italic],
+        [`--type-font-bold-italic-ratio`, bold * italic],
+      ] as const
+    let scale = 0
+    for (const [name, weight] of terms) {
+      if (!weight) continue
+      const ratio = literal(name)
+      if (ratio === undefined)
+        return `calc(${plain(line / reference)} / var(--type-font-scale, 1))`
+      scale += ratio * weight
+    }
+    return plain(line / (reference * scale))
+  }
+  return `${line}px`
+}

@@ -425,7 +425,7 @@ index b51b5e3..bceba36 100644
    }
  }
 diff --git a/src/typography/typography.ts b/src/typography/typography.ts
-index c447f04..cba11cd 100644
+index c447f04..885e31b 100644
 --- a/src/typography/typography.ts
 +++ b/src/typography/typography.ts
 @@ -47,18 +47,9 @@ import { createTextStyle, type VerticalProfile } from "./text-style"
@@ -455,7 +455,21 @@ index c447f04..cba11cd 100644
  }
  export interface TypographyToken {
    step: number
-@@ -1142,81 +1132,26 @@ export class Typography {
+@@ -1054,6 +1044,13 @@ export class Typography {
+     }
+     const root: Record<string, string> = {
+       ...bodyFontStyle,
++      // Text without its own role scales its line with its own size, as
++      // typography.js's unitless leading did; every role sets its own exact
++      // line-height. Decision by Kyle Mathews (GitHub KyleAMathews),
++      // 2026-12-16. The ratio is over the body's rendered size, so text that
++      // inherits it at body size gets exactly the body role's line (decision
++      // 2026-12-17).
++      "line-height": rootLeading(bodyFontStyle, body.bodyLineHeight!),
+       color: o.bodyColor,
+       ...typographySpacing(body.fontSize, o.blockMarginBottom, density),
+       ...paragraphTokens(this),
+@@ -1142,81 +1139,26 @@ export class Typography {
        // Pair rules apply to a flow parent's children at any depth; plain-element
        // rules weigh only their own selector (block-flow.ts, prose-styles.ts).
        const flow = flowParent(scope)
@@ -493,7 +507,9 @@ index c447f04..cba11cd 100644
 -        }
 -      rules[`${flow} > :where(${flowBlocks})${notWidgetList}${flowLast}`] = {
 -        "margin-block-end": `calc(${end} + var(--type-after-offset, 0px))`,
--      }
++        "margin-block-start": `0px`,
++        "margin-block-end": `${parseFloat(gap) - 1}px`,
+       }
 -      // Headings weigh their element in the pair rules; so do their edges.
 -      for (let i = 1; i <= 6; i++) {
 -        rules[`${flow} > h${i}${flowFirst}`] = {
@@ -502,9 +518,7 @@ index c447f04..cba11cd 100644
 -        rules[`${flow} > h${i}${flowLast}`] = {
 -          "margin-block-end": `calc(${end} + var(--type-after-offset, 0px))`,
 -        }
-+        "margin-block-start": `0px`,
-+        "margin-block-end": `${parseFloat(gap) - 1}px`,
-       }
+-      }
 -      rules[`${flow} > hr${flowFirst}`] = {
 -        "margin-block-start": `var(--type-before-offset, 0px)`,
 -      }
@@ -553,7 +567,7 @@ index c447f04..cba11cd 100644
          rules[selector] = { ...rules[selector], ...declarations }
      }
      if (adapter === `radix` || adapter === `base-ui`)
-@@ -1249,8 +1184,10 @@ export class Typography {
+@@ -1249,8 +1191,10 @@ export class Typography {
        const inheritedCap = `calc(${inter.capHeight / inter.unitsPerEm} * ${referenceEm})`
        rules[`${scope} :where(p.rt-Text, div.rt-Text)`] = {
          "text-box": `trim-both ex alphabetic`,
@@ -566,7 +580,7 @@ index c447f04..cba11cd 100644
          "--type-before-offset": `calc((1lh + ${inheritedCap}) / 2 - max(1ex, var(--type-profile-above) * ${inheritedCap} + var(--type-profile-bleed)))`,
          "--type-after-offset": `calc((1lh - ${inheritedCap}) / 2 - var(--type-profile-below) * ${inheritedCap} - var(--type-profile-bleed))`,
        }
-@@ -1287,22 +1224,13 @@ export class Typography {
+@@ -1287,27 +1231,23 @@ export class Typography {
          "margin-block-end": `calc(var(--margin-bottom, 0px) + var(--type-after-offset, 0px))`,
          "flex-shrink": `0`,
        }
@@ -593,3 +607,58 @@ index c447f04..cba11cd 100644
        rules[
          `${scope} :where(.rt-TextFieldRoot, .rt-BaseButton, .rt-SelectTrigger)`
        ] = {
+         "min-height": controlMinimumHeight(8),
+       }
++      // The field root sits at its input face's size, so it would scale the
++      // root's ratio; it keeps the body line (decision 2026-12-17).
++      rules[`${scope} :where(.rt-TextFieldRoot)`] = {
++        "line-height": `${body.bodyLineHeight}px`,
++      }
+       rules[`${scope} :where(.rt-TextFieldInput)`] = {
+         "font-size-adjust": root[`font-size-adjust`],
+       }
+@@ -1449,3 +1389,44 @@ export class Typography {
+ }
+ 
+ export default Typography
++
++/**
++ * The scope root's unitless line height: the body line over the root's rendered
++ * font size. A literal size gives a plain number; a size scaled by the face's
++ * normalization gives the number over the scale, which is a plain number when
++ * the scale's ratio is a literal and a number-typed calc() over the variable
++ * otherwise (numbers inherit as computed, so descendants scale it by their
++ * own size).
++ */
++function rootLeading(style: Record<string, string>, line: number) {
++  const size = style[`font-size`] ?? ``,
++    plain = (n: number) => String(Number(n.toPrecision(12)))
++  if (/^-?[\d.]+px$/.test(size)) return plain(line / parseFloat(size))
++  const reference = parseFloat(style[`--type-reference-size`] ?? size)
++  if (size.includes(`var(--type-font-scale)`) && Number.isFinite(reference)) {
++    // The root's own scale (activeRatio in font-normalization.ts) when every
++    // term it reads is a literal; otherwise the calc() over the variable.
++    const literal = (name: string, fallback?: number) => {
++      const v = style[name]
++      return v !== undefined && /^-?[\d.]+$/.test(v) ? Number(v) : fallback
++    }
++    const bold = literal(`--type-font-is-bold`, 0)!,
++      italic = literal(`--type-font-is-italic`, 0)!,
++      terms = [
++        [`--type-font-normal-ratio`, (1 - bold) * (1 - italic)],
++        [`--type-font-bold-ratio`, bold * (1 - italic)],
++        [`--type-font-italic-ratio`, (1 - bold) * italic],
++        [`--type-font-bold-italic-ratio`, bold * italic],
++      ] as const
++    let scale = 0
++    for (const [name, weight] of terms) {
++      if (!weight) continue
++      const ratio = literal(name)
++      if (ratio === undefined)
++        return `calc(${plain(line / reference)} / var(--type-font-scale, 1))`
++      scale += ratio * weight
++    }
++    return plain(line / (reference * scale))
++  }
++  return `${line}px`
++}

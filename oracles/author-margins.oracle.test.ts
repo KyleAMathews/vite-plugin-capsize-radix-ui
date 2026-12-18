@@ -593,14 +593,20 @@ const leadingPlans = fixed
   .filter((f) => f.media === `gatsby`)
   .map((f, i) => ({
     ...f,
-    theme: { ...f.theme, leading: ([1.25, 1.45, 1.7] as const)[i] },
+    theme: {
+      ...f.theme,
+      leading: ([1.25, 1.45, 1.7] as const)[i],
+      // Work Sans renders larger than its reference size, so the rendered-size
+      // ratio differs from the leading there.
+      ...(i === 1 ? { family: `work-sans` as const } : {}),
+    },
   }))
 oracleProperty<FixedPlan, null>({
   id: `author-margins-root-leading`,
   owns: [`src/typography/typography.ts#Typography.toJSON`],
   law: {
-    statement: `Inside a theme scope, text without a role (a small, a div at another font size) has the theme's line-height ratio times its own font size, and a paragraph keeps its role's line height.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-16: the scope root sets line-height as the theme's unitless ratio, as typography.js did, so text without its own role scales its line with its own font size; paragraphs, headings and every other role keep their exact computed line heights.`,
+    statement: `Inside a theme scope, text without a role (a small, a div at another font size) has the body line height over the body's rendered size, times its own font size; text without a role at body size has exactly the body role's line height; a paragraph keeps its role's line height.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-16: the scope root sets line-height as the theme's unitless ratio, as typography.js did, so text without its own role scales its line with its own font size; paragraphs, headings and every other role keep their exact computed line heights. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-17: the ratio is the body line height over the body's rendered (physical) size, not its reference size, so text that inherits body style at body size gets exactly the body role's line.`,
     limits: `small and a 12px div; three leadings.`,
   },
   histories: {
@@ -613,7 +619,7 @@ oracleProperty<FixedPlan, null>({
     const t = theme(h.theme)
     const r = await renderMargins(
       h,
-      `<small data-item style="display:block">Small</small><div data-item style="font-size:12px">Div</div><p data-item>Para</p>`,
+      `<small data-item style="display:block">Small</small><div data-item style="font-size:12px">Div</div><p data-item>Para</p><div data-item>Body div</div>`,
       t.toString({ scope: `.am` })
     )
     observe(`mounted`, r)
@@ -622,19 +628,26 @@ oracleProperty<FixedPlan, null>({
     const o = get(trace),
       fail = (s: string) => violation(`mounted`, s, leadingLaw)
     if (!o?.ok || !o.reading) return fail(`receiving failed`)
-    const [small, div, para] = o.reading.items,
-      near = (x: number, y: number) => Math.abs(x - y) <= tolerance
+    const [small, div, para, bodyDiv] = o.reading.items,
+      near = (x: number, y: number) => Math.abs(x - y) <= tolerance,
+      // The root's ratio is the body line over the body's rendered size
+      // (the paragraph's computed size): decisions 2026-12-16 and 2026-12-17.
+      ratio = (h.theme.size * h.theme.leading) / para.fontSize
     for (const [name, b] of [
       [`small`, small],
       [`div`, div],
     ] as const)
-      if (!near(b.lineHeight, h.theme.leading * b.fontSize))
+      if (!near(b.lineHeight, ratio * b.fontSize))
         return fail(
-          `${name} line height ${b.lineHeight} at ${b.fontSize}px, expected ${h.theme.leading} × its size`
+          `${name} line height ${b.lineHeight} at ${b.fontSize}px, expected ${ratio} × its size`
         )
     if (!near(para.lineHeight, h.theme.size * h.theme.leading))
       return fail(
         `paragraph line height ${para.lineHeight}, its role's is ${h.theme.size * h.theme.leading}`
+      )
+    if (!near(bodyDiv.lineHeight, para.lineHeight))
+      return fail(
+        `body-size text without a role has line ${bodyDiv.lineHeight}, the body role's is ${para.lineHeight}`
       )
     return pass
   },
@@ -648,6 +661,20 @@ oracleProperty<FixedPlan, null>({
         trace.map((e) => {
           const o = structuredClone(e.value) as Outcome
           o.reading!.items[0].lineHeight = h0(o)
+          return { ...e, value: o }
+        }),
+    },
+    {
+      // The 2026-12-16 ratio over the reference size, not the rendered one.
+      name: `role-less text scales by the reference-size ratio`,
+      law: leadingLaw,
+      history: { enumerated: 1 },
+      corrupt: (trace) =>
+        trace.map((e) => {
+          const o = structuredClone(e.value) as Outcome
+          const t = (e.value as Outcome).reading!.items
+          o.reading!.items[0].lineHeight = 1.45 * t[0].fontSize
+          o.reading!.items[3].lineHeight = 1.45 * t[3].fontSize
           return { ...e, value: o }
         }),
     },

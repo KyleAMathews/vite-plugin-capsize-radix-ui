@@ -25,6 +25,8 @@ export interface Theme {
   ratio: number
   spacing: number
   profile: keyof typeof verticalProfiles
+  /** The body and heading face (Inter unless given). */
+  family?: `inter` | `work-sans`
 }
 export interface MarginPlan {
   theme: Theme
@@ -71,7 +73,7 @@ async function initialize(owner: HistoryOwner) {
       }
       await document.fonts.ready
     },
-    codeFontSources().filter((s) => s.family === `inter`)
+    codeFontSources().filter((s) => [`inter`, `work-sans`].includes(s.family))
   )
   return p
 }
@@ -86,8 +88,8 @@ export function theme(
       headerLineHeight: 1.1,
       scaleRatio: t.ratio,
       blockMarginBottom: t.spacing,
-      bodyFontFamily: [`inter`],
-      headerFontFamily: [`inter`],
+      bodyFontFamily: [t.family ?? `inter`],
+      headerFontFamily: [t.family ?? `inter`],
       headerWeight: 400,
       profile: verticalProfiles[t.profile],
       ...extra,
