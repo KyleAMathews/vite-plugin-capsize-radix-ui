@@ -294,8 +294,13 @@ if (antd.status === "ready") {
 - **Load order.** The adapter's rules are scoped and carry the key class, so
   they win over antd's rules whether antd's styles load before or after them.
 
+- **Spacing.** antd's margin tokens (xxs to xxl) are bound to the theme's
+  rhythm unit, so a Divider's margin is antd's large margin, 24 units at
+  density 1. Its padding tokens size the control frames and stay antd's.
+
 Verification: `oracles/antd-integration.oracle.test.ts` (roles, frames, button
-labels, emphasis and portals) and the antd host of
+labels, emphasis, portals and spacing), the antd column of
+`oracles/adapter-parity.oracle.test.ts`, and the antd host of
 `oracles/input-line-box.oracle.test.ts`. Not yet covered: Select, Table and other
 antd components, Typography's ellipsis and copyable props, custom (non-token)
 sizes, responsive breakpoints in antd's own tokens beyond the shared ones, and
