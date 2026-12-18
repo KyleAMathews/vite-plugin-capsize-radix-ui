@@ -13,6 +13,13 @@ node demo/share/build.mjs out.html
 The workbench demo in `demo/` (`prototype/dist/demo`) is unchanged; its
 oracles still read it.
 
+## Direction (decision by Kyle Mathews, 2026-12-18)
+
+The workbench demo is the better base: its font DevTools panel on the right and
+its realistic app examples. The launch demo should keep those and walk through
+the features the way this page does. No more demo iteration until launch is
+closer.
+
 ## What's on the page
 
 - **Landing, for designers first.** Eight font pairings. Picking one re-themes
