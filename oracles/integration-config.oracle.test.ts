@@ -252,7 +252,7 @@ for (const law of [
         "native spacing": `For every ready theme, native spacing scales from body rhythm with density defaulting to one; MUI Stack uses flex gaps.`,
         "context and readiness": `For every theme, native scopes and portal reference variables preserve the active settings, or expose unavailable normal evidence: the nine token sizes, then typography.js's h1–h6 sizes.`,
       }[law],
-      authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: shared role, native spacing, context and readiness laws. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the default scale is typography.js's (headings and scale() as typography.js computes them); Radix's token steps apply only with the Radix adapter; each adapter follows its host's scale.`,
+      authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: shared role, native spacing, context and readiness laws. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the default scale is typography.js's (headings and scale() as typography.js computes them); Radix's token steps apply only with the Radix adapter; each adapter follows its host's scale. Decisions by Kyle Mathews (GitHub KyleAMathews), 2026-12-16 and 2026-12-17: the scope root's line height is the body line over its rendered size, as a unitless ratio.`,
       limits: `Controlled adapter data boundary, base12..22, ratio1.2..2.5, finite leading.8..1.9, density.5..1.5; actual component receiving is checked by integration.oracle.test.ts.`,
     },
     histories,
@@ -353,7 +353,15 @@ for (const law of [
           if (
             root.fontFamily !== JSON.stringify(h.family) ||
             !px(root.fontSize, literalSize(h.base)) ||
-            !px(root.lineHeight, h.base * h.leading) ||
+            // The portal root is a scope root: its line height is the
+            // unitless ratio over its rendered size (amended: decisions by
+            // Kyle Mathews, GitHub KyleAMathews, 2026-12-16 and 2026-12-17).
+            !/^-?[\d.]+(e-?\d+)?$/.test(String(root.lineHeight)) ||
+            !near(
+              Number(root.lineHeight) *
+                Number.parseFloat(String(root.fontSize)),
+              h.base * h.leading
+            ) ||
             typeof root.fontSizeAdjust !== `string` ||
             root[`--type-font-metric`] !== `ex-height` ||
             root.color !== h.bodyColor ||
