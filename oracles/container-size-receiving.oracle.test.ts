@@ -45,7 +45,7 @@ import {
 } from "./container-size-receiving-driver"
 
 afterAll(closeContainerSize)
-const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: prose sizing becomes relative to the inherited size, so a container's font-size override reaches lists, paragraphs and code inside it, with no compounding through nesting; paragraph geometry is kept relative to the new size; controls follow too; headings and tables keep their px.`
+const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: prose sizing becomes relative to the inherited size, so a container's font-size override reaches lists, paragraphs and code inside it, with no compounding through nesting; paragraph geometry is kept relative to the new size; controls follow too. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18: headings and tables keep their fixed px sizes inside a resized container, and code blocks follow the container too — a pre placed directly in a resized container scales with it, once and without compounding, the same as inline code.`
 const themeArbitrary = fc.record({
   size: fc.constantFrom(16, 18),
   leading: fc.constantFrom(1.25, 1.45),
@@ -133,7 +133,15 @@ const near = (
 const inherited = (h: ContainerPlan) =>
   h.theme.size * h.override ** (h.nested ? 2 : 1)
 const model = (h: ContainerPlan) => inherited(h)
-const names: ElementName[] = [`p`, `ul`, `li`, `nestedLi`, `code`, `strong`]
+const names: ElementName[] = [
+  `p`,
+  `ul`,
+  `li`,
+  `nestedLi`,
+  `code`,
+  `strong`,
+  `pre`,
+]
 /** Block roles carry baseline marks; inline roles compare their font only. */
 const inlineNames: ElementName[] = [`code`, `strong`]
 oracleProperty<ContainerPlan, number>({
@@ -146,7 +154,7 @@ oracleProperty<ContainerPlan, number>({
     `src/typography/code-styles.ts`,
   ],
   law: {
-    statement: `Inside one theme scope, a container's font-size override renders the paragraphs, lists (outer and nested), inline code and emphasis inside it with the font size, line height, line-box geometry and rhythm margins of the same theme compiled at the inherited size; a list inside a list is the size of the outer list; a heading and a block code element directly in the container render at their siblings' sizes.`,
+    statement: `Inside one theme scope, a container's font-size override renders the paragraphs, lists (outer and nested), inline code, emphasis and block code inside it — a pre directly in the container included — with the font size, line height, line-box geometry and rhythm margins of the same theme compiled at the inherited size, once and without compounding; a list inside a list is the size of the outer list; a heading inside the container renders at its sibling's size, and the block code outside the container at the theme's size.`,
     authority,
     limits: `Inter and Work Sans with measured anchors, overrides 85% and 125%, one nesting level, one browser per run; font sizes 1/30px, geometry 0.1px. Container overrides outside the scope root do not reach the prose (the scope root pins the theme's normalized body size, as typography.js's body rule did); adapter-native size requests and the app spacing tokens keep their px.`,
   },
@@ -228,12 +236,10 @@ oracleProperty<ContainerPlan, number>({
       return fail(
         `the paragraph→list gap is ${o.gap.scenario.toFixed(3)} at the inherited size, expected ${o.gap.reference.toFixed(3)}`
       )
-    // Block code keeps typography.js's absolute sizing: a pre directly in the
-    // container is its sibling's size, and follows a container only through a
-    // surrounding prose role (decision 2026-12-12, "as in typography.js").
-    if (!near(s.pre.fontSize, s.preRoot.fontSize, 1 / 60))
+    // The pre outside the container stays at the theme's size.
+    if (!near(s.preRoot.fontSize, r.pre.fontSize, 1 / 60))
       return fail(
-        `the block code in the container is ${s.pre.fontSize?.toFixed(3)} against its sibling's ${s.preRoot.fontSize?.toFixed(3)}`
+        `the block code outside the container is ${s.preRoot.fontSize?.toFixed(3)}, expected the theme's ${r.pre.fontSize?.toFixed(3)}`
       )
     // Headings keep their px: the contained heading is its sibling's size.
     if (!near(s.h1.fontSize, s.outsideH1.fontSize, 1 / 60))
