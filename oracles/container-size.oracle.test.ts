@@ -100,14 +100,11 @@ function model(h: History) {
   return {
     paragraph: {
       "font-size": undefined,
-      // The role's line is the root's leading ratio over the inherited em:
-      // it scales with the container and lays out as one resolved length.
-      "line-height": line,
+      // The role's line is the root's leading ratio over the inherited em,
+      // landed on the layout unit so per-element engine rounding does not
+      // accumulate across nested blocks (decision 2026-12-18).
+      "line-height": `round(nearest, ${line}, 0.015625px)`,
       "--type-reference-size": ref,
-      // Block code reads the surrounding role's reference through this
-      // separate registered length, so a host's own --type-reference-size on
-      // the block element itself cannot stand in for the prose's.
-      "--type-prose-reference": ref,
       "text-box": `trim-both ex alphabetic`,
       "padding-block-start": `var(--type-flow-pad-start, calc(var(--type-profile-above) * ${capRef} + var(--type-profile-bleed) - 1ex))`,
       "padding-block-end": `var(--type-flow-pad-end, calc(var(--type-profile-below) * ${capRef} + var(--type-profile-bleed)))`,
@@ -249,7 +246,6 @@ oracleProperty<History, Model>({
     // paragraph's geometry at the inherited size, with em rhythm spacing.
     const geometry = [
       `line-height`,
-      `--type-prose-reference`,
       `text-box`,
       `padding-block-start`,
       `padding-block-end`,

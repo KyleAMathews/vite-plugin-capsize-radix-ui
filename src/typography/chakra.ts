@@ -1,4 +1,5 @@
 import { splitStylesheet } from "./css-optimizer"
+import { snappedPx } from "./font-size-grid"
 import { codeInlineStyle } from "./code-styles"
 import { nativeFontSizeTokens, sourceWeightContext } from "./font-normalization"
 import { integrationSpacingUnit } from "./integration-spacing"
@@ -313,6 +314,30 @@ function chakraStyles(
         ? { "font-family": `var(--type-input-family, inherit)` }
         : {}),
     })
+  )
+  // Chakra's default text style carries no class: a Text without a textStyle
+  // is a bare p, so neither Chakra's recipes nor the prose boundary's em
+  // reference (which would cycle with a font size that reads it) can size it.
+  // The scope's classless p takes the body role here, from the theme's own
+  // physical px: a literal, because the core's size tokens sit inside `@scope`
+  // and a portalled popup's Positioner carries the scope boundary attribute
+  // (decision by Kyle Mathews, GitHub KyleAMathews, 2026-12-18).
+  const bodyPhysical = typography.scale(0).fontSize
+  rules.push(
+    rule(
+      `${scope} p:where(:not(.rt-Text):not(.MuiTypography-root)):is([class=""], :not([class]))`,
+      {
+        "font-size": bodyPhysical,
+        "line-height": body.bodyLineHeight
+          ? String(body.bodyLineHeight / Number.parseFloat(bodyPhysical))
+          : `revert-layer`,
+        // The reference stays the authored px: emphasis inside reads it over
+        // its own face's scale, exactly as it does inside a scoped p.
+        "--type-reference-size": snappedPx(
+          Number.parseFloat(typography.options.baseFontSize)
+        ),
+      }
+    )
   )
   return rules.join(`\n\n`)
 }

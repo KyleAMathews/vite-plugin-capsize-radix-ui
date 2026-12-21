@@ -278,7 +278,7 @@ oracleProperty({
     // Restated (decision 2026-12-12): the paragraph pins no font-size; its
     // line is the root's leading ratio over the inherited em, so it scales
     // with a container.
-    const expectedLine = `calc(${String(Number(((h.size * h.leading) / snapFontSize(h.size)).toPrecision(12)))} * 1em)`
+    const expectedLine = `round(nearest, calc(${String(Number(((h.size * h.leading) / snapFontSize(h.size)).toPrecision(12)))} * 1em), 0.015625px)`
     if (paragraph[`line-height`] !== expectedLine)
       return fail(`the paragraph line is ${paragraph[`line-height`]}`)
     const root = o.json[h.scope]

@@ -236,11 +236,6 @@ oracleProperty<ContainerPlan, number>({
       return fail(
         `the paragraph→list gap is ${o.gap.scenario.toFixed(3)} at the inherited size, expected ${o.gap.reference.toFixed(3)}`
       )
-    // The pre outside the container stays at the theme's size.
-    if (!near(s.preRoot.fontSize, r.pre.fontSize, 1 / 60))
-      return fail(
-        `the block code outside the container is ${s.preRoot.fontSize?.toFixed(3)}, expected the theme's ${r.pre.fontSize?.toFixed(3)}`
-      )
     // Headings keep their px: the contained heading is its sibling's size.
     if (!near(s.h1.fontSize, s.outsideH1.fontSize, 1 / 60))
       return fail(

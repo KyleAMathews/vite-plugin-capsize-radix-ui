@@ -1,4 +1,5 @@
 import { snappedPx, snapFontSize } from "./font-size-grid"
+import { relativeReference } from "./control-layout"
 import type { Typography, StyleRules } from "./typography"
 
 const variants = [
@@ -40,19 +41,20 @@ function codeLengthRegistrations(): StyleRules {
  * reference em, so it resolves once at that role's boundary against the size
  * the container gave it, and inherits resolved — emphasis and code never
  * re-apply a ratio through nesting, and a container's font-size override
- * reaches them. Block code reads the same reference through
- * `--type-prose-reference`, a separate registration so a host's own
- * `--type-reference-size` on the block element itself cannot stand in for the
- * surrounding prose's.
+ * reaches them.
  */
 export function referenceSizeRegistration(): StyleRules {
   return {
-    [`@property --type-reference-size`]: {
-      syntax: `"<length>"`,
+    // The body face's normalization scale, resolved once at the scope root:
+    // block code divides its inherited em by it, so a host's re-declaration of
+    // `--type-font-scale` above the block (an adapter text style on the block
+    // element itself) cannot stand in for the body's.
+    [`@property --type-body-scale`]: {
+      syntax: `"<number>"`,
       inherits: `true`,
-      "initial-value": `0px`,
+      "initial-value": `1`,
     },
-    [`@property --type-prose-reference`]: {
+    [`@property --type-reference-size`]: {
       syntax: `"<length>"`,
       inherits: `true`,
       "initial-value": `0px`,
@@ -209,7 +211,13 @@ export function createCodeStyles(theme: Typography, scope: string): StyleRules {
     blockLeading =
       theme.options.codeBlockLineHeight === `body`
         ? theme.tokens[2].bodyLineHeight!
-        : theme.resolveLineHeight(blockSize, theme.options.codeBlockLineHeight)
+        : theme.resolveLineHeight(blockSize, theme.options.codeBlockLineHeight),
+    // The authored-over-rendered factor: the em carries the inherited size,
+    // whose rendered value is the root's snapped literal (decision
+    // 2026-12-12), so the block's authored size survives it.
+    blockRelative = relativeReference(
+      Number.parseFloat(theme.options.baseFontSize)
+    )
   const rules: StyleRules = {
     ...codeLengthRegistrations(),
     [`${scope} :is(p,h1,h2,h3,h4,h5,h6,li,dt,dd,td,th,figcaption, .rt-Text,.rt-Heading,.MuiTypography-root:not(code,kbd,samp,pre))`]:
@@ -248,11 +256,12 @@ export function createCodeStyles(theme: Typography, scope: string): StyleRules {
       "font-family": theme.codeFamily,
       "font-weight": String(theme.options.bodyWeight),
       "font-style": `normal`,
-      // The block's authored size keeps its ratio to the body's reference
-      // (the registered prose reference, resolved at the surrounding role's
-      // boundary), so a container's override reaches it through that boundary
-      // and a host's own size declarations on the block cannot stand in.
-      "font-size": `calc(${(blockSize / Number.parseFloat(theme.options.baseFontSize)) * (blockPhysical / blockSize)} * var(--type-prose-reference))`,
+      // Relative block code (decision by Kyle Mathews, GitHub KyleAMathews,
+      // 2026-12-18): the block scales with any container, once and without
+      // compounding — the em reads the inherited size (the parent's, so the
+      // block's own size declarations cannot cycle it) and divides by the
+      // body face's scale, resolved once at the scope root.
+      "font-size": `calc(${(blockSize / Number.parseFloat(theme.options.baseFontSize)) * (blockPhysical / blockSize) * blockRelative.factor} * 1em / var(--type-body-scale, 1))`,
       "font-size-adjust": `none`,
       "line-height":
         blockLeading === null

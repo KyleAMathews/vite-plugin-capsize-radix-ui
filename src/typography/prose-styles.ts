@@ -79,7 +79,6 @@ export function createProseStyles({
     // normalization resolves at the list, so it follows the container too.
     [`${flow} :where(dl)${notWidgetList}`]: {
       "--type-reference-size": referenceEm,
-      "--type-prose-reference": referenceEm,
     },
     [`${flow} li${notWidgetItem}`]: {
       "margin-block-start": `0`,

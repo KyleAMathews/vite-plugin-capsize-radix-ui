@@ -629,7 +629,6 @@ export class Typography {
           : `initial`
       })(),
       "--type-reference-size": relative ?? snappedPx(size),
-      ...(relative ? { "--type-prose-reference": relative } : {}),
       "--type-block-family":
         this[blockFontFamilies]()?.[heading ? `heading` : `body`] ??
         this.fontFamily(heading ? `heading` : `body`),
@@ -1407,9 +1406,10 @@ export class Typography {
           : o.bodyColor),
       ...typographySpacing(body.fontSize, o.blockMarginBottom, density),
       ...paragraphTokens(this),
-      // The prose reference for block code: the body's reference em at the
-      // root, re-declared at the prose role boundaries (decision 2026-12-12).
-      "--type-prose-reference": relativeRef.em,
+      // The body face's scale, resolved once here: block code divides its
+      // inherited em by it, so a host's re-declaration of --type-font-scale
+      // above the block cannot stand in for the body's (decision 2026-12-18).
+      "--type-body-scale": `var(--type-font-scale, 1)`,
       "--type-profile-above": String(o.profile.above),
       "--type-profile-below": String(o.profile.below),
       "--type-profile-bleed": `${o.profile.bleed}px`,

@@ -80,7 +80,11 @@ export function createFlowTextStyle({
     const capRef = `calc(${referenceRatio} * ${relative})`
     return {
       "font-size-adjust": `none`,
-      "line-height": `calc(${leading ?? 1} * 1em)`,
+      // The line lands on the layout unit (1/64px): a relative line computed
+      // per element otherwise accumulates each engine's sub-unit rounding
+      // across nested blocks (decision by Kyle Mathews, GitHub KyleAMathews,
+      // 2026-12-18).
+      "line-height": `round(nearest, calc(${leading ?? 1} * 1em), 0.015625px)`,
       "text-box": `trim-both ex alphabetic`,
       // A flow block reads its line-box padding first (block-flow.ts).
       "padding-block-start": `var(--type-flow-pad-start, calc(var(--type-profile-above) * ${capRef} + var(--type-profile-bleed) - 1ex))`,

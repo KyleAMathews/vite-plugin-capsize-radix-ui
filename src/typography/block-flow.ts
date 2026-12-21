@@ -48,10 +48,13 @@ export function flowRootRules(scope: string): StyleRules {
       "--type-flow-pad-start": `initial`,
       "--type-flow-pad-end": `initial`,
     },
-    // A flow child's box is its reference line box (2026-12-16).
+    // A flow child's box is its reference line box (2026-12-16). The pads
+    // land on the layout unit (1/64px): a relative pad computed per element
+    // otherwise accumulates each engine's sub-unit rounding across nested
+    // blocks (decision by Kyle Mathews, GitHub KyleAMathews, 2026-12-18).
     [`${parent} > *`]: {
-      "--type-flow-pad-start": `max(0px, calc(var(--type-line-start) - 1ex))`,
-      "--type-flow-pad-end": `max(0px, var(--type-line-end))`,
+      "--type-flow-pad-start": `round(nearest, max(0px, calc(var(--type-line-start) - 1ex)), 0.015625px)`,
+      "--type-flow-pad-end": `round(nearest, max(0px, var(--type-line-end)), 0.015625px)`,
     },
     // A paragraph without text has no text box: an empty one, or one whose
     // only child is media (gatsby-remark-images wraps an image in a span and

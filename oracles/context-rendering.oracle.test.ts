@@ -222,8 +222,8 @@ oracleProperty({
   ],
   law: {
     statement: `For every supported explicit-leading context, managed text preserves authored size, line height and quantity-based boundary placement while keeping the selected exterior profile.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: context/quantity implementation plan and adopted reference composition laws. Restated by decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the geometry is authored-exact at the inherited size, with the relative math's accumulated engine rounding modeled in the accumulated allowance.`,
-    limits: `Bounded explicit two-line Inter/Lato/Work Sans specimens in one selected browser per run; .12px local tolerance, 11/64px accumulated allowance for the total height and the last baseline (restated by decision by Kyle Mathews, GitHub KyleAMathews, 2026-12-12: relative prose sizing accumulates per-element engine rounding over the specimen's depth); no wrapping, normal acquisition, native integration or universal paint claim.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: context/quantity implementation plan and adopted reference composition laws.`,
+    limits: `Bounded explicit two-line Inter/Lato/Work Sans specimens in one selected browser per run; .12px local tolerance, 11/64px accumulated total height; no wrapping, normal acquisition, native integration or universal paint claim.`,
   },
   histories,
   model,
@@ -240,20 +240,13 @@ oracleProperty({
         `context failed to render`,
         `context rendering`
       )
-    // The last baseline accumulates three lines and a boundary of relative
-    // math, so it takes the law's accumulated allowance (11/64px), as the
-    // height does; the single-step quantities keep the .12px local one.
-    // Restated by decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12:
-    // relative prose sizing goes through more calc() steps, whose per-element
-    // engine rounding accumulates over the depth of the specimen.
     if (
       r.baselines.length !== 4 ||
       r.blocks.length !== 2 ||
       !Number.isFinite(r.height) ||
       Math.abs(r.height - m.height) > 11 / 64 ||
       !near(r.baselines[0], m.first) ||
-      Math.abs(r.baselines[3] - (m.first + 2 * m.line + m.boundary)) >
-        11 / 64 ||
+      !near(r.baselines[3], m.first + 2 * m.line + m.boundary) ||
       !near(r.baselines[3] - r.baselines[2], m.line) ||
       !near(r.baselines[1] - r.baselines[0], m.line) ||
       !near(r.baselines[2] - r.baselines[1], m.boundary) ||
