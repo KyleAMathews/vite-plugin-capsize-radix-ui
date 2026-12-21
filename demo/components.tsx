@@ -5,7 +5,7 @@ import * as H from "./headless-components"
 import type { Typography } from "../src/typography"
 import { createMuiThemeOptions } from "../src/typography/mui"
 import { codeSourceStyle } from "../src/typography/code-styles"
-import { createTextStyle } from "../src/typography/text-style"
+import { createFlowTextStyle } from "../src/typography/text-style"
 import { createReferenceLayout } from "../src/typography/reference-layout"
 import { space as spaceValue } from "./spacing"
 export type Integration = `radix` | `mui` | `base-ui` | `shadcn`
@@ -106,7 +106,8 @@ function textStyle(
   }
   // Resolve one complete packet at the prop's reference size. Native variant
   // defaults cannot supply its profile margins or inline-code size afterward.
-  const geometry = block ? createTextStyle(text) : undefined
+  // A block in the scope's flow is its reference line box (2026-12-16).
+  const geometry = block ? createFlowTextStyle(text) : undefined
   const css = {
     ...typography.fontStyle(heading, token.fontSize),
     ...codeSourceStyle(typography, token.fontSize, heading),

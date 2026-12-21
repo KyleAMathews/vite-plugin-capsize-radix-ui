@@ -16,7 +16,7 @@ import {
 } from "./code-styles"
 import { flowParent } from "./block-flow"
 import { createReferenceLayout } from "./reference-layout"
-import { createTextStyle } from "./text-style"
+import { createFlowTextStyle, createTextStyle } from "./text-style"
 import type { Typography } from "./typography"
 import { fontNormalizationRules } from "./font-normalization"
 import { integrationSpacingUnit } from "./integration-spacing"
@@ -145,7 +145,7 @@ function createMuiScalarThemeOptions(
   const role = (index: number, heading = false) => {
     const token = tokens[index]
     const block = cssObject(
-      createTextStyle({
+      createFlowTextStyle({
         fontSize: token.fontSize,
         lineHeight:
           (heading ? token.headingLineHeight! : token.bodyLineHeight!) /

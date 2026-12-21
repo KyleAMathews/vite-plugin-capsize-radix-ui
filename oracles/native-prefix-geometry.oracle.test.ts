@@ -62,9 +62,10 @@ const model = (h: History) =>
     const nativeWidth = h.container ? 1200 : width
     return {
       width,
-      samples: [`body`, `heading`].map((role) => {
-        const step =
-          role === `body`
+      samples: [`body`, `heading`, `body-stack`, `heading-stack`].map(
+        (role) => {
+          const stacked = role.endsWith(`-stack`)
+          const step = role.startsWith(`body`)
             ? nativeWidth < 520
               ? 0
               : nativeWidth < 768
@@ -75,23 +76,35 @@ const model = (h: History) =>
               : nativeWidth < 768
                 ? 1.5
                 : 0.25
-        // The font size is a snapped literal; the line box is leading times
-        // the raw calc size.
-        const raw = body * 2 ** step,
-          size = literalSize(raw),
-          leading =
-            role === `body` ? (patched ? 1.8 : 1.6) : patched ? 1.35 : 1.2
-        const line = raw * leading
-        return {
-          role,
-          size,
-          line,
-          height:
-            line +
-            ((h.profile.above + h.profile.below) * size * 1490) / 2048 +
-            2 * h.profile.bleed,
+          // The font size is a snapped literal; the line box is leading times
+          // the raw calc size.
+          const raw = body * 2 ** step,
+            size = literalSize(raw),
+            leading = role.startsWith(`body`)
+              ? patched
+                ? 1.8
+                : 1.6
+              : patched
+                ? 1.35
+                : 1.2
+          const line = raw * leading,
+            cap = (size * 1490) / 2048
+          return {
+            role,
+            size,
+            line,
+            // A block in the scope's block flow is its reference line box
+            // (amended 2026-12-16: decision by Kyle Mathews, GitHub
+            // KyleAMathews, flow blocks are reference line boxes); in a native
+            // stack it keeps the two-line exterior profile.
+            height: stacked
+              ? line +
+                (h.profile.above + h.profile.below) * cap +
+                2 * h.profile.bleed
+              : (line + cap) / 2 + line + Math.max(0, (line - cap) / 2),
+          }
         }
-      }),
+      ),
     }
   })
 let browser: Browser
@@ -115,8 +128,8 @@ oracleProperty<History, ReturnType<typeof model>>({
     `src/typography/stylesheet.ts#renderStylesheetSnapshots`,
   ],
   law: {
-    statement: `For every finite native Inter-reference block, prefixes and cumulative theme minima select the authored line advance and two-line exterior profile at every retained resize and return.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21: translate ordinary Inter reference sizing/leading with exterior-only profiles;2026-11-24: cumulative SSR recipes recompute role/leading/profile relationships. Public nine-step typography scale and CSS line/profile composition.`,
+    statement: `For every finite native Inter-reference block, prefixes and cumulative theme minima select the authored line advance at every retained resize and return, with the two-line exterior profile in a native stack and the reference line box in the scope's block flow.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21: translate ordinary Inter reference sizing/leading with exterior-only profiles;2026-11-24: cumulative SSR recipes recompute role/leading/profile relationships. Public nine-step typography scale and CSS line/profile composition. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-16: flow blocks are reference line boxes; standalone and stacked text keeps its protected box.`,
     limits: `Chromium/macOS, exact Inter400normal, two-line Text/Heading, three profiles, native520/768and theme600px minima; no paint/clipping/other source/OS/older-engine claim.`,
   },
   histories: {
@@ -180,7 +193,7 @@ oracleProperty<History, ReturnType<typeof model>>({
     const page = await browser.newPage()
     try {
       await page.setContent(
-        `<!doctype html><html lang="en"><style>${fontCSS}${nativeCSS}.container{container:article / inline-size}</style><style>${css}</style><div class="container"><div class="target radix-themes" data-is-root-theme="true" data-typography-scope><p data-role="body" class="rt-Text rt-r-size-3 xs:rt-r-size-5 sm:rt-r-size-2">Agypqj<br>Agypqj</p><h2 data-role="heading" class="rt-Heading rt-r-size-6 xs:rt-r-size-8 sm:rt-r-size-4">Agypqj<br>Agypqj</h2></div></div>`
+        `<!doctype html><html lang="en"><style>${fontCSS}${nativeCSS}.container{container:article / inline-size}</style><style>${css}</style><div class="container"><div class="target radix-themes" data-is-root-theme="true" data-typography-scope><p data-role="body" class="rt-Text rt-r-size-3 xs:rt-r-size-5 sm:rt-r-size-2">Agypqj<br>Agypqj</p><h2 data-role="heading" class="rt-Heading rt-r-size-6 xs:rt-r-size-8 sm:rt-r-size-4">Agypqj<br>Agypqj</h2><div class="rt-Flex" style="display:flex;flex-direction:column"><p data-role="body-stack" class="rt-Text rt-r-size-3 xs:rt-r-size-5 sm:rt-r-size-2">Agypqj<br>Agypqj</p><h2 data-role="heading-stack" class="rt-Heading rt-r-size-6 xs:rt-r-size-8 sm:rt-r-size-4">Agypqj<br>Agypqj</h2></div></div></div>`
       )
       await page.evaluate(() => document.fonts.ready)
       if (!(await page.evaluate(() => document.fonts.check(`14px inter`))))
@@ -274,7 +287,8 @@ oracleProperty<History, ReturnType<typeof model>>({
 })
 
 // This property reuses the authored reference model but adds a real inline
-// receiving cut. A p Text carries the exterior profile; its span Text and code
+// receiving cut. A p Text in the scope's block flow is its reference line box
+// (amended 2026-12-16: flow blocks are reference line boxes); its span Text and code
 // children must preserve the same authored baseline advance. No product token
 // or particular inline-code computed line-height representation is observed.
 const React = require(`react`)
@@ -307,6 +321,8 @@ const inlineMarkup = renderToStaticMarkup(
   )
 )
 const inlineHistories = histories.filter((h) => h.index !== 1)
+// The inline hosts are block-flow children of their scope, so their box is
+// the reference line box (amended 2026-12-16).
 const inlineModel = (h: History) =>
   model(h).map((frame) => ({
     width: frame.width,
@@ -328,8 +344,8 @@ oracleProperty<History, ReturnType<typeof inlineModel>>({
     `src/typography/stylesheet.ts#renderStylesheetSnapshots`,
   ],
   law: {
-    statement: `For every finite real native Text history here, inline source and mixed source/code lines retain the authored reference line advance and their enclosing exterior profile through native prefixes, cumulative theme minima and return.`,
-    authority: `docs/typography-engine.md#reference-sizing: explicit numeric line height is reference size times chosen ratio; #automatic-inline-code: inline code preserves enclosing line height. docs/component-integrations.md: explicit body/heading leading stays independent of exterior profiles. docs/responsive-recipes.md: size/line heights resolve cumulatively. Existing Kyle Mathews2026-11-21/24 native reference and responsive-code leading decisions.`,
+    statement: `For every finite real native Text history here, inline source and mixed source/code lines retain the authored reference line advance and their enclosing block-flow p's reference line box through native prefixes, cumulative theme minima and return.`,
+    authority: `docs/typography-engine.md#reference-sizing: explicit numeric line height is reference size times chosen ratio; #automatic-inline-code: inline code preserves enclosing line height. docs/component-integrations.md: explicit body/heading leading stays independent of exterior profiles. docs/responsive-recipes.md: size/line heights resolve cumulatively. Existing Kyle Mathews2026-11-21/24 native reference and responsive-code leading decisions. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-16: flow blocks are reference line boxes.`,
     limits: `Chromium/macOS, exact Inter400normal, real Radix Text p/span and ordinary inline code, compact/extended profiles, initial3/xs5/sm2and native520/768versus theme600minima; no arbitrary CSS overrides, paint/loading, other hosts/OS or older-engine claim.`,
   },
   histories: {

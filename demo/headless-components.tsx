@@ -15,7 +15,7 @@ import { Separator as ShadSeparator } from "./shadcn/separator"
 import * as ShadTabs from "./shadcn/tabs"
 import * as ShadTable from "./shadcn/table"
 import type { Typography } from "../src/typography"
-import { createTextStyle } from "../src/typography/text-style"
+import { createFlowTextStyle } from "../src/typography/text-style"
 import { createReferenceLayout } from "../src/typography/reference-layout"
 import {
   portableBlockQuery,
@@ -144,7 +144,8 @@ function textStyle(
   const block = [`p`, `div`, `h1`, `h2`, `h3`, `h4`, `h5`, `h6`].includes(
     String(p.as ?? (heading ? `h2` : `span`))
   )
-  const geometry = block ? createTextStyle(text) : undefined
+  // A block in the scope's flow is its reference line box (2026-12-16).
+  const geometry = block ? createFlowTextStyle(text) : undefined
   const weight =
     typeof p.weight === `string`
       ? (

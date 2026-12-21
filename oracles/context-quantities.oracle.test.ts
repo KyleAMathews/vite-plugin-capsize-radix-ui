@@ -753,7 +753,7 @@ const properties = [
   {
     id: `context-css-handoff`,
     law: `context CSS handoff`,
-    statement: `For every selected context, scoped CSS carries its resolved body size, line height and font families when normal evidence is ready, and incomplete evidence remains visible, listing the missing token sizes and then typography.js's h1–h6 sizes; every @font-face rule a context emits agrees with every other context's rule for the same family, weight, style and source.`,
+    statement: `For every selected context, scoped CSS carries its resolved body size, line height (as a unitless ratio over the root's rendered size, decisions 2026-12-16 and 2026-12-17) and font families when normal evidence is ready, and incomplete evidence remains visible, listing the missing token sizes and then typography.js's h1–h6 sizes; every @font-face rule a context emits agrees with every other context's rule for the same family, weight, style and source.`,
     check: (_h: History, o: Outcome, m: Model) => {
       const registrations = keys
         .map((key) => o[key])
@@ -799,11 +799,19 @@ const properties = [
             return `missing normal evidence disappeared`
           continue
         }
+        // The root's line height is the unitless ratio of the body line to
+        // the root's rendered size (amended: decisions by Kyle Mathews, GitHub
+        // KyleAMathews, 2026-12-16 and 2026-12-17), so it carries the line as
+        // that ratio times the root's font size.
         const css = snapshot?.rootStyle
         if (
           !css ||
           !near(Number.parseFloat(css[`font-size`]), literalSize(e.size)) ||
-          !near(Number.parseFloat(css[`line-height`]), e.line)
+          !/^-?[\d.]+(e-?\d+)?$/.test(css[`line-height`] ?? ``) ||
+          !near(
+            Number(css[`line-height`]) * Number.parseFloat(css[`font-size`]),
+            e.line
+          )
         )
           return `selected size/leading did not reach scoped CSS`
         if (

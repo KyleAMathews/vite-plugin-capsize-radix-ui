@@ -181,7 +181,7 @@ index b87ee80..8c7ff78 100644
 -  `typography.js.internal.flow-extra-roles.v1`
 -)
 diff --git a/src/typography/mui.ts b/src/typography/mui.ts
-index c5def60..b8a5d27 100644
+index c5def60..c4519c8 100644
 --- a/src/typography/mui.ts
 +++ b/src/typography/mui.ts
 @@ -1,14 +1,4 @@
@@ -200,6 +200,15 @@ index c5def60..b8a5d27 100644
  import { snapFontSize } from "./font-size-grid"
  import { createMuiRolePruner } from "./mui-role-invariants"
  import {
+@@ -24,7 +14,7 @@ import {
+   resizedCodeSourceStyle,
+ } from "./code-styles"
+ import { createReferenceLayout } from "./reference-layout"
+-import { createTextStyle } from "./text-style"
++import { createFlowTextStyle, createTextStyle } from "./text-style"
+ import type { Typography } from "./typography"
+ import { fontNormalizationRules } from "./font-normalization"
+ import { integrationSpacingUnit } from "./integration-spacing"
 @@ -96,23 +86,23 @@ function nativeTypographyRequests(value: unknown): NativeTypographyStyle[] {
          case `margin`:
            return [
@@ -230,7 +239,7 @@ index c5def60..b8a5d27 100644
          default:
            return []
        }
-@@ -144,7 +134,6 @@ function createMuiScalarThemeOptions(
+@@ -144,13 +134,12 @@ function createMuiScalarThemeOptions(
    const inputBox = typography.inputLineBoxCSS(3)
    const stylesheet = typography.toJSON({
      density,
@@ -238,6 +247,13 @@ index c5def60..b8a5d27 100644
    })
    const root = cssObject(stylesheet[`.typography`])
    const role = (index: number, heading = false) => {
+     const token = tokens[index]
+     const block = cssObject(
+-      createTextStyle({
++      createFlowTextStyle({
+         fontSize: token.fontSize,
+         lineHeight:
+           (heading ? token.headingLineHeight! : token.bodyLineHeight!) /
 @@ -181,25 +170,16 @@ function createMuiScalarThemeOptions(
          : {}),
        ".MuiStack-root > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div), .type-flow > &.MuiTypography-root:is(p,h1,h2,h3,h4,h5,h6,div)":
@@ -322,6 +338,28 @@ index c5def60..b8a5d27 100644
 -      : tokens[index].bodyLineHeight!,
 -  }))
 -}
+diff --git a/src/typography/native-control-source.ts b/src/typography/native-control-source.ts
+index 1102e9c..e0b1734 100644
+--- a/src/typography/native-control-source.ts
++++ b/src/typography/native-control-source.ts
+@@ -1,7 +1,7 @@
+ import { snappedPx } from "./font-size-grid"
+ import type { Typography, Stylesheet } from "./typography"
+ import { codeSourceStyle } from "./code-styles"
+-import { createTextStyle } from "./text-style"
++import { createFlowTextStyle } from "./text-style"
+ import { createReferenceLayout } from "./reference-layout"
+ import {
+   activeFontSize,
+@@ -374,7 +374,7 @@ function plainNativeReferenceQueries(
+         lineHeight: leading / token.fontSize,
+         profile: theme.options.profile,
+       }
+-      const layout = createTextStyle(options)
++      const layout = createFlowTextStyle(options)
+       // The existing source context owns normalized physical font sizing.
+       // Only block roles acquire trim/reserves; inline Text keeps its box.
+       delete layout[`font-size`]
 diff --git a/src/typography/paragraphs.ts b/src/typography/paragraphs.ts
 index dc86581..59723c1 100644
 --- a/src/typography/paragraphs.ts
@@ -377,28 +415,31 @@ index 98a8e36..c55c74f 100644
  }
  
 diff --git a/src/typography/shadcn.ts b/src/typography/shadcn.ts
-index 34f7b7f..5c21425 100644
+index 34f7b7f..a7d3fa3 100644
 --- a/src/typography/shadcn.ts
 +++ b/src/typography/shadcn.ts
 @@ -1,5 +1,6 @@
  import { snappedPx } from "./font-size-grid"
- import { createTextStyle } from "./text-style"
+-import { createTextStyle } from "./text-style"
++import { createFlowTextStyle } from "./text-style"
 +import { createReferenceLayout } from "./reference-layout"
  import { scopeStyles } from "./scope-styles"
  import type { Typography } from "./typography"
  import { baseUIThemePacket } from "./base-ui-packet"
-@@ -120,6 +121,11 @@ function createShadcnScalarThemeOptions(
+@@ -120,7 +121,12 @@ function createShadcnScalarThemeOptions(
          size,
          typography.options.baseLineHeight
        )!
+-      const trim = createTextStyle({
 +      const layout = createReferenceLayout({
 +        fontSize: size,
 +        lineHeight: line / size,
 +        profile: typography.options.profile,
 +      })
-       const trim = createTextStyle({
++      const trim = createFlowTextStyle({
          fontSize: size,
          lineHeight: line / size,
+         profile: typography.options.profile,
 @@ -132,6 +138,9 @@ function createShadcnScalarThemeOptions(
            "text-box": trim[`text-box`]!,
            "padding-block-start": trim[`padding-block-start`]!,
@@ -410,25 +451,41 @@ index 34f7b7f..5c21425 100644
        )}\n}`
      })
 diff --git a/src/typography/text-style.ts b/src/typography/text-style.ts
-index b51b5e3..bceba36 100644
+index b51b5e3..6cb7633 100644
 --- a/src/typography/text-style.ts
 +++ b/src/typography/text-style.ts
-@@ -35,7 +35,8 @@ export function createTextStyle({
-     "font-size-adjust": `none`,
-     "line-height": `${fontSize * lineHeight}px`,
-     "text-box": `trim-both ex alphabetic`,
--    "padding-block-start": `calc(${profile.above * cap + profile.bleed}px - 1ex)`,
--    "padding-block-end": `${profile.below * cap + profile.bleed}px`,
-+    // A flow block reads its line-box padding first (block-flow.ts).
-+    "padding-block-start": `var(--type-flow-pad-start, calc(${profile.above * cap + profile.bleed}px - 1ex))`,
-+    "padding-block-end": `var(--type-flow-pad-end, ${profile.below * cap + profile.bleed}px)`,
+@@ -39,3 +39,21 @@ export function createTextStyle({
+     "padding-block-end": `${profile.below * cap + profile.bleed}px`,
    }
  }
++
++/**
++ * A text role's style for the library's own role rules: createTextStyle's,
++ * with its padding reading a flow block's line-box padding first
++ * (block-flow.ts: decision by Kyle Mathews, GitHub KyleAMathews, 2026-12-16,
++ * flow blocks are reference line boxes). createTextStyle itself stays the
++ * standalone protected box.
++ */
++export function createFlowTextStyle(
++  options: TextStyleOptions
++): Record<string, string> {
++  const style = createTextStyle(options)
++  return {
++    ...style,
++    "padding-block-start": `var(--type-flow-pad-start, ${style[`padding-block-start`]})`,
++    "padding-block-end": `var(--type-flow-pad-end, ${style[`padding-block-end`]})`,
++  }
++}
 diff --git a/src/typography/typography.ts b/src/typography/typography.ts
-index c447f04..885e31b 100644
+index c447f04..3813bf2 100644
 --- a/src/typography/typography.ts
 +++ b/src/typography/typography.ts
-@@ -47,18 +47,9 @@ import { createTextStyle, type VerticalProfile } from "./text-style"
+@@ -43,22 +43,13 @@ import {
+   resizedCodeSourceStyle,
+   nativeCodeWeightStyles,
+ } from "./code-styles"
+-import { createTextStyle, type VerticalProfile } from "./text-style"
++import { createFlowTextStyle, type VerticalProfile } from "./text-style"
  import { createReferenceLayout } from "./reference-layout"
  import {
    flowBlocks,
@@ -469,6 +526,15 @@ index c447f04..885e31b 100644
        color: o.bodyColor,
        ...typographySpacing(body.fontSize, o.blockMarginBottom, density),
        ...paragraphTokens(this),
+@@ -1068,7 +1065,7 @@ export class Typography {
+     }
+     const block = (token: TypographyToken, heading = false) => ({
+       ...codeSourceStyle(this, token.fontSize, heading),
+-      ...createTextStyle({
++      ...createFlowTextStyle({
+         fontSize: token.fontSize,
+         lineHeight:
+           (heading ? token.headingLineHeight! : token.bodyLineHeight!) /
 @@ -1142,81 +1139,26 @@ export class Typography {
        // Pair rules apply to a flow parent's children at any depth; plain-element
        // rules weigh only their own selector (block-flow.ts, prose-styles.ts).

@@ -35,8 +35,25 @@ export function createTextStyle({
     "font-size-adjust": `none`,
     "line-height": `${fontSize * lineHeight}px`,
     "text-box": `trim-both ex alphabetic`,
-    // A flow block reads its line-box padding first (block-flow.ts).
-    "padding-block-start": `var(--type-flow-pad-start, calc(${profile.above * cap + profile.bleed}px - 1ex))`,
-    "padding-block-end": `var(--type-flow-pad-end, ${profile.below * cap + profile.bleed}px)`,
+    "padding-block-start": `calc(${profile.above * cap + profile.bleed}px - 1ex)`,
+    "padding-block-end": `${profile.below * cap + profile.bleed}px`,
+  }
+}
+
+/**
+ * A text role's style for the library's own role rules: createTextStyle's,
+ * with its padding reading a flow block's line-box padding first
+ * (block-flow.ts: decision by Kyle Mathews, GitHub KyleAMathews, 2026-12-16,
+ * flow blocks are reference line boxes). createTextStyle itself stays the
+ * standalone protected box.
+ */
+export function createFlowTextStyle(
+  options: TextStyleOptions
+): Record<string, string> {
+  const style = createTextStyle(options)
+  return {
+    ...style,
+    "padding-block-start": `var(--type-flow-pad-start, ${style[`padding-block-start`]})`,
+    "padding-block-end": `var(--type-flow-pad-end, ${style[`padding-block-end`]})`,
   }
 }

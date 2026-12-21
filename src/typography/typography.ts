@@ -62,7 +62,7 @@ import {
   resizedCodeSourceStyle,
   nativeCodeWeightStyles,
 } from "./code-styles"
-import { createTextStyle, type VerticalProfile } from "./text-style"
+import { createFlowTextStyle, type VerticalProfile } from "./text-style"
 import { createReferenceLayout } from "./reference-layout"
 import {
   flowBlocks,
@@ -1404,7 +1404,7 @@ export class Typography {
       }
     const block = (token: TypographyToken, heading = false) => ({
       ...codeSourceStyle(this, token.fontSize, heading),
-      ...createTextStyle({
+      ...createFlowTextStyle({
         fontSize: token.fontSize,
         lineHeight:
           (heading ? token.headingLineHeight! : token.bodyLineHeight!) /

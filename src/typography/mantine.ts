@@ -8,7 +8,7 @@ import {
 import { integrationSpacingUnit } from "./integration-spacing"
 import { portableFontFamily } from "./portable-block"
 import { createReferenceLayout } from "./reference-layout"
-import { createTextStyle } from "./text-style"
+import { createFlowTextStyle } from "./text-style"
 import type { Typography } from "./typography"
 import { headingRoleProperties, hostTextColor } from "./internal-symbols"
 
@@ -107,7 +107,7 @@ function mantineStyles(
   for (const [name, step] of sizes) {
     const token = typography.tokens[step - 1]
     const leading = token.bodyLineHeight! / token.fontSize
-    const trim = createTextStyle({
+    const trim = createFlowTextStyle({
       fontSize: token.fontSize,
       lineHeight: leading,
       profile: o.profile,

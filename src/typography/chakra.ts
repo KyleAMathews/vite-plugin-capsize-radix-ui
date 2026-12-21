@@ -4,7 +4,7 @@ import { nativeFontSizeTokens, sourceWeightContext } from "./font-normalization"
 import { integrationSpacingUnit } from "./integration-spacing"
 import { portableFontFamily } from "./portable-block"
 import { createReferenceLayout } from "./reference-layout"
-import { createTextStyle } from "./text-style"
+import { createFlowTextStyle } from "./text-style"
 import type { Typography } from "./typography"
 import {
   headingRoleProperties,
@@ -142,7 +142,7 @@ function chakraSystem(typography: Typography, scope: string) {
         lineHeight: lineHeight! / token.fontSize,
         profile: typography.options.profile,
       }
-      const trim = createTextStyle(options)
+      const trim = createFlowTextStyle(options)
       const layout = createReferenceLayout(options)
       // Only a flow block in the scope takes it: Text as p or div, Heading
       // as h1–h6 or div. A Badge, Tag, Field label, control or inline code

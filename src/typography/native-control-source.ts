@@ -1,7 +1,7 @@
 import { snappedPx } from "./font-size-grid"
 import type { Typography, StyleRules } from "./typography"
 import { codeSourceStyle } from "./code-styles"
-import { createTextStyle } from "./text-style"
+import { createFlowTextStyle } from "./text-style"
 import { createReferenceLayout } from "./reference-layout"
 import {
   activeFontSize,
@@ -374,7 +374,7 @@ function plainNativeReferenceQueries(
         lineHeight: leading / token.fontSize,
         profile: theme.options.profile,
       }
-      const layout = createTextStyle(options)
+      const layout = createFlowTextStyle(options)
       // The existing source context owns normalized physical font sizing.
       // Only block roles acquire trim/reserves; inline Text keeps its box.
       delete layout[`font-size`]

@@ -549,10 +549,7 @@ async function receive(h: H): Promise<Result> {
             // Native role sizes are the snapped reference literal times the face
             // scale: the browser computes that product raw, so the control takes
             // physical(literal(size)), not literal(physical(size)).
-            expectedBody: physical(
-              literalSize(h.size * 2 ** -0.25),
-              reference
-            ),
+            expectedBody: physical(literalSize(h.size * 2 ** -0.25), reference),
             expectedInput: physical(
               literalSize(
                 h.size *
@@ -608,7 +605,7 @@ for (const law of [`selection`, `geometry`] as const)
         law === `selection`
           ? `The actual App selects the supplied final face with once-only sizing and preserves authored names through CSS/prepared/CSS route changes.`
           : `With identical authored settings, CSS/prepared/CSS route changes preserve reference leading and native control frame heights in each host.`,
-      authority: `Kyle Mathews (GitHub KyleAMathews),2026-11-29 end-to-end prepared-source plan; existing source identity, normalized sizing and shared control geometry laws.`,
+      authority: `Kyle Mathews (GitHub KyleAMathews),2026-11-29 end-to-end prepared-source plan; existing source identity, normalized sizing and shared control geometry laws. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-16: flow blocks are reference line boxes, so the native page heading's endpoints are its line-box halves.`,
       limits: `Twelve real App histories, three families with measured400normal body/editor and700normal headings/four hosts, DPR1; unmeasured500 label size is diagnostic, not verified; no fallback paint, native input baseline or full browser-version certificate.`,
     },
     histories: {
@@ -621,17 +618,24 @@ for (const law of [`selection`, `geometry`] as const)
       size: h.size,
       line: h.size * h.leading,
       family: h.family,
+      // The page heading's Text and Heading are block-flow children of a
+      // plain div, so each box is its reference line box (amended 2026-12-16:
+      // decision by Kyle Mathews, GitHub KyleAMathews, flow blocks are
+      // reference line boxes); the demo's heading leading is 1.1.
       endpoints: Object.fromEntries(
-        [
-          [`body`, h.size * 2 ** -0.25],
-          [`heading`, h.size * 2],
-        ].map(([role, size]) => [
-          role,
-          {
-            above: Number(size) * (1490 / 2048) * 1.5 + 2,
-            below: Number(size) * (1490 / 2048) * 0.45 + 2,
-          },
-        ])
+        (
+          [
+            [`body`, h.size * 2 ** -0.25, h.leading],
+            [`heading`, h.size * 2, 1.1],
+          ] as const
+        ).map(([role, size, leading]) => {
+          const cap = size * (1490 / 2048),
+            line = size * leading
+          return [
+            role,
+            { above: (line + cap) / 2, below: Math.max(0, (line - cap) / 2) },
+          ]
+        })
       ),
     }),
     driver: async (h, observe) => {

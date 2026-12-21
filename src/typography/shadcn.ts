@@ -1,5 +1,5 @@
 import { snappedPx } from "./font-size-grid"
-import { createTextStyle } from "./text-style"
+import { createFlowTextStyle } from "./text-style"
 import { createReferenceLayout } from "./reference-layout"
 import { optimizeStylesheet, splitStylesheet } from "./css-optimizer"
 import { scopeStyles } from "./scope-styles"
@@ -128,7 +128,7 @@ function createShadcnScalarThemeOptions(
         lineHeight: line / size,
         profile: typography.options.profile,
       })
-      const trim = createTextStyle({
+      const trim = createFlowTextStyle({
         fontSize: size,
         lineHeight: line / size,
         profile: typography.options.profile,
