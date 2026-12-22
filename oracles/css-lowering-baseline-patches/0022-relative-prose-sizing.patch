@@ -594,7 +594,7 @@ index a396308..41ab252 100644
  export { normalizeControlInputs, observeControlInputs } from "./native-inputs"
 diff --git a/src-cur/typography/chakra.ts b/src/typography/chakra.ts
 new file mode 100644
-index 0000000..9038319
+index 0000000..8c00aaa
 --- /dev/null
 +++ b/src/typography/chakra.ts
 @@ -0,0 +1,390 @@
@@ -605,7 +605,7 @@ index 0000000..9038319
 +import { integrationSpacingUnit } from "./integration-spacing"
 +import { portableFontFamily } from "./portable-block"
 +import { createReferenceLayout } from "./reference-layout"
-+import { createTextStyle } from "./text-style"
++import { createFlowTextStyle } from "./text-style"
 +import type { Typography } from "./typography"
 +import {
 +  headingRoleProperties,
@@ -743,7 +743,7 @@ index 0000000..9038319
 +        lineHeight: lineHeight! / token.fontSize,
 +        profile: typography.options.profile,
 +      }
-+      const trim = createTextStyle(options)
++      const trim = createFlowTextStyle(options)
 +      const layout = createReferenceLayout(options)
 +      // Only a flow block in the scope takes it: Text as p or div, Heading
 +      // as h1–h6 or div. A Badge, Tag, Field label, control or inline code
@@ -3831,7 +3831,7 @@ index 0000000..95b7b30
 +)
 diff --git a/src-cur/typography/mantine.ts b/src/typography/mantine.ts
 new file mode 100644
-index 0000000..ab5d784
+index 0000000..0c53472
 --- /dev/null
 +++ b/src/typography/mantine.ts
 @@ -0,0 +1,274 @@
@@ -3845,7 +3845,7 @@ index 0000000..ab5d784
 +import { integrationSpacingUnit } from "./integration-spacing"
 +import { portableFontFamily } from "./portable-block"
 +import { createReferenceLayout } from "./reference-layout"
-+import { createTextStyle } from "./text-style"
++import { createFlowTextStyle } from "./text-style"
 +import type { Typography } from "./typography"
 +import { headingRoleProperties, hostTextColor } from "./internal-symbols"
 +
@@ -3944,7 +3944,7 @@ index 0000000..ab5d784
 +  for (const [name, step] of sizes) {
 +    const token = typography.tokens[step - 1]
 +    const leading = token.bodyLineHeight! / token.fontSize
-+    const trim = createTextStyle({
++    const trim = createFlowTextStyle({
 +      fontSize: token.fontSize,
 +      lineHeight: leading,
 +      profile: o.profile,
@@ -4110,7 +4110,7 @@ index 0000000..ab5d784
 +  }
 +}
 diff --git a/src/typography/mui.ts b/src/typography/mui.ts
-index b8a5d27..37a71a3 100644
+index c4519c8..98f46ab 100644
 --- a/src/typography/mui.ts
 +++ b/src/typography/mui.ts
 @@ -1,6 +1,7 @@
@@ -4128,7 +4128,7 @@ index b8a5d27..37a71a3 100644
  } from "./code-styles"
 +import { flowParent } from "./block-flow"
  import { createReferenceLayout } from "./reference-layout"
- import { createTextStyle } from "./text-style"
+ import { createFlowTextStyle, createTextStyle } from "./text-style"
  import type { Typography } from "./typography"
  import { fontNormalizationRules } from "./font-normalization"
  import { integrationSpacingUnit } from "./integration-spacing"
@@ -4632,7 +4632,7 @@ index 323147b..0000000
 -  return result
 -}
 diff --git a/src/typography/native-control-source.ts b/src/typography/native-control-source.ts
-index 1102e9c..10b2c93 100644
+index e0b1734..ee1acd5 100644
 --- a/src/typography/native-control-source.ts
 +++ b/src/typography/native-control-source.ts
 @@ -1,5 +1,5 @@
@@ -4640,7 +4640,7 @@ index 1102e9c..10b2c93 100644
 -import type { Typography, Stylesheet } from "./typography"
 +import type { Typography, StyleRules } from "./typography"
  import { codeSourceStyle } from "./code-styles"
- import { createTextStyle } from "./text-style"
+ import { createFlowTextStyle } from "./text-style"
  import { createReferenceLayout } from "./reference-layout"
 @@ -293,7 +293,7 @@ function inheritedCodeCaptures(): Record<string, string> {
  function inheritedNativeSourceRules(
@@ -5073,12 +5073,12 @@ index 37b2fbc..6af2425 100644
    const collected = snapshots.map(footprints)
    const invariant = new Set(
 diff --git a/src/typography/shadcn.ts b/src/typography/shadcn.ts
-index 5c21425..e388765 100644
+index a7d3fa3..4868b9a 100644
 --- a/src/typography/shadcn.ts
 +++ b/src/typography/shadcn.ts
 @@ -1,7 +1,9 @@
  import { snappedPx } from "./font-size-grid"
- import { createTextStyle } from "./text-style"
+ import { createFlowTextStyle } from "./text-style"
  import { createReferenceLayout } from "./reference-layout"
 +import { optimizeStylesheet, splitStylesheet } from "./css-optimizer"
  import { scopeStyles } from "./scope-styles"
@@ -5448,10 +5448,10 @@ index b91da95..879f955 100644
      )
    )
 diff --git a/src/typography/text-style.ts b/src/typography/text-style.ts
-index bceba36..23692f6 100644
+index 6cb7633..411867e 100644
 --- a/src/typography/text-style.ts
 +++ b/src/typography/text-style.ts
-@@ -19,6 +19,21 @@ export interface TextStyleOptions {
+@@ -19,6 +19,22 @@ export interface TextStyleOptions {
    profile: VerticalProfile
    /** Exact measured face; omission retains unverified reference sizing. */
    font?: FontScaleAnchor
@@ -5461,7 +5461,8 @@ index bceba36..23692f6 100644
 +   * font-size override reaches it, and the reserves are em of the inherited
 +   * size. The value is the role's reference em (relativeReference): the cap
 +   * reserve stays in Inter-reference capital units over it, as the control
-+   * label's packet is.
++   * label's packet is. Flow roles only: createTextStyle stays the standalone
++   * protected box.
 +   */
 +  relative?: string
 +  /**
@@ -5473,15 +5474,38 @@ index bceba36..23692f6 100644
  }
  
  /** Normalize scale and reserve exterior ink space without changing leading. */
-@@ -27,9 +42,26 @@ export function createTextStyle({
-   lineHeight,
-   profile,
-   font,
+@@ -41,16 +57,41 @@ export function createTextStyle({
+ }
+ 
+ /**
+- * A text role's style for the library's own role rules: createTextStyle's,
+- * with its padding reading a flow block's line-box padding first
+- * (block-flow.ts: decision by Kyle Mathews, GitHub KyleAMathews, 2026-12-16,
+- * flow blocks are reference line boxes). createTextStyle itself stays the
+- * standalone protected box.
++ * A text role's style for the library's own role rules. With the relative
++ * options (decision by Kyle Mathews, GitHub KyleAMathews, 2026-12-12) the
++ * element takes its size and the scope root's leading by inheritance, so a
++ * container's font-size override reaches it, and the reserves are em of the
++ * inherited size. Otherwise this is createTextStyle's px style, with its
++ * padding reading a flow block's line-box padding first (block-flow.ts:
++ * decision by Kyle Mathews, GitHub KyleAMathews, 2026-12-16, flow blocks are
++ * reference line boxes). createTextStyle itself stays the standalone
++ * protected box.
+  */
+-export function createFlowTextStyle(
+-  options: TextStyleOptions
+-): Record<string, string> {
+-  const style = createTextStyle(options)
++export function createFlowTextStyle({
++  fontSize,
++  lineHeight,
++  profile,
++  font,
 +  relative,
 +  leading,
- }: TextStyleOptions): Record<string, string> {
-   const referenceRatio = inter.capHeight / inter.unitsPerEm
-   const cap = fontSize * referenceRatio
++}: TextStyleOptions): Record<string, string> {
++  const referenceRatio = inter.capHeight / inter.unitsPerEm
 +  if (relative) {
 +    const capRef = `calc(${referenceRatio} * ${relative})`
 +    return {
@@ -5497,9 +5521,10 @@ index bceba36..23692f6 100644
 +      "padding-block-end": `var(--type-flow-pad-end, calc(var(--type-profile-below) * ${capRef} + var(--type-profile-bleed)))`,
 +    }
 +  }
++  const style = createTextStyle({ fontSize, lineHeight, profile, font })
    return {
-     "font-size": snappedPx(physicalFontSize(fontSize, font)),
-     "font-size-adjust": `none`,
+     ...style,
+     "padding-block-start": `var(--type-flow-pad-start, ${style[`padding-block-start`]})`,
 diff --git a/src-cur/typography/theme-overrides.ts b/src/typography/theme-overrides.ts
 new file mode 100644
 index 0000000..099b6ec
@@ -5982,7 +6007,7 @@ index 0000000..099b6ec
 +  return blocks.join(`\n`)
 +}
 diff --git a/src/typography/typography.ts b/src/typography/typography.ts
-index 885e31b..b9486be 100644
+index 3813bf2..81bca90 100644
 --- a/src/typography/typography.ts
 +++ b/src/typography/typography.ts
 @@ -18,14 +18,34 @@ import {
@@ -6505,7 +6530,7 @@ index 885e31b..b9486be 100644
 +        heading,
 +        relative ? relativeRef : undefined
 +      ),
-       ...createTextStyle({
+       ...createFlowTextStyle({
          fontSize: token.fontSize,
          lineHeight:
            (heading ? token.headingLineHeight! : token.bodyLineHeight!) /
