@@ -16,6 +16,10 @@
  * reference and missing-reference behavior. The model supplies independent
  * provider snapshots and predicts acquisition and CSS; it never measures the
  * replacement font. Synthetic snapshots test handoff, not browser acquisition.
+ * Amended by decisions by Kyle Mathews (GitHub KyleAMathews), 2026-12-12 and
+ * 2026-12-18: the compiled pre line is a unitless ratio over the block's em, so
+ * it scales with a resized container; evaluated at the root size it is the
+ * authored block leading.
  */
 import fc from "fast-check"
 import { oracleProperty, pass, violation } from "@tanstack/oracles"
@@ -152,10 +156,18 @@ oracleProperty({
       return fail(`block reference requests incomplete or duplicated`)
     if (o.status.status !== (m.ready ? `ready` : `unverified`))
       return fail(`missing block reference hidden`)
+    // Restated by decisions by Kyle Mathews (GitHub KyleAMathews), 2026-12-12
+    // and 2026-12-18: the block's compiled line is a unitless ratio over the
+    // block's em, so it scales with a resized container; evaluated at the root
+    // size it is the authored block leading, at the same 1e-9 bound.
+    const declared = (o.pre?.[`line-height`] ?? ``).trim()
+    const ratio = Number.parseFloat(declared)
     if (
       m.ready &&
       (!o.pre ||
-        Math.abs(Number.parseFloat(o.pre[`line-height`]) - m.line) > 1e-9)
+        !Number.isFinite(ratio) ||
+        /px$/i.test(declared) ||
+        Math.abs(ratio * m.block - m.line) > 1e-9)
     )
       return fail(`block leading differs from selected source`)
     return pass
@@ -170,6 +182,24 @@ oracleProperty({
           ...t,
           value: { ...(t.value as object), sizes: [] },
         })),
+    },
+    {
+      name: `a px block leading emitted again`,
+      law: `block reference`,
+      history: { constructed: `mode numeric` },
+      corrupt: (trace) =>
+        trace.map((t) => {
+          const o = t.value as { pre?: Record<string, string> } | undefined
+          const declared = o?.pre?.[`line-height`]
+          if (!o || !declared) return t
+          return {
+            ...t,
+            value: {
+              ...o,
+              pre: { ...o.pre, [`line-height`]: `${declared.trim()}px` },
+            },
+          }
+        }),
     },
   ],
 })

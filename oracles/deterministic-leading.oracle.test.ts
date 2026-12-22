@@ -75,6 +75,9 @@ const model = (h: H) => {
     code: h.codeNormal
       ? base * 0.85 * (2478 / 2048)
       : base * ([`body`, `both`].includes(h.normal) ? 2478 / 2048 : h.leading),
+    // The block's em at the root size and the ratio the compiled declaration
+    // carries over it (2026-12-12 and 2026-12-18 decisions).
+    block: base * 0.85,
   }
 }
 interface O {
@@ -147,7 +150,7 @@ oracleProperty({
   ],
   law: {
     statement: `For every valid theme without a supplied browser snapshot, line heights compile synchronously from explicit ratios or the pinned Inter normal metrics, all adapters return ready CSS, and no selected font or browser measurement changes the reference geometry.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: line height is deterministic and useful for SSR; do not wait on body measurements or require runtime JavaScript. Inter Regular reference metrics: ascent1984/descent494/gap0/units2048.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: line height is deterministic and useful for SSR; do not wait on body measurements or require runtime JavaScript. Inter Regular reference metrics: ascent1984/descent494/gap0/units2048. Amended by decisions by Kyle Mathews (GitHub KyleAMathews), 2026-12-12 and 2026-12-18: the block's compiled line is the unitless ratio over the block's em, so it scales with a resized container; evaluated at the root size it is the authored block leading.`,
     limits: `Node SSR compilation, finite base10..32 plus context2, ratio1..2.5, leading.8..2 and heading.8..1.6, normal/numeric. Explicit custom snapshots retain their exact-size contract. No browser-native normal rounding or glyph-paint claim.`,
   },
   histories,
@@ -223,10 +226,16 @@ oracleProperty({
         )
           return fail(`${key} at step${i} differs`)
       }
+    // Restated by decisions by Kyle Mathews (GitHub KyleAMathews), 2026-12-12
+    // and 2026-12-18: the block's compiled line is a unitless ratio over the
+    // block's em, so it scales with a resized container; evaluated at the root
+    // size it is the authored block leading, at the same 1e-9 bound.
+    const declared = (o.codeLine ?? ``).trim()
+    const ratio = Number.parseFloat(declared)
     if (
-      Math.abs(Number.parseFloat(o.codeLine ?? ``) - m.code) >
-        1e-9 * Math.max(1, m.code) ||
-      !Number.isFinite(Number.parseFloat(o.codeLine ?? ``))
+      !Number.isFinite(ratio) ||
+      /px$/i.test(declared) ||
+      Math.abs(ratio * m.block - m.code) > 1e-9 * Math.max(1, m.code)
     )
       return fail(`code-block line height differs`)
     for (const a of o.adapters)
@@ -257,6 +266,18 @@ oracleProperty({
             css: ``,
           },
         })),
+    },
+    {
+      name: `a px block leading emitted again`,
+      law: `deterministic leading`,
+      history: { constructed: `both` },
+      corrupt: (trace: readonly Observation[]) =>
+        trace.map((item) => {
+          const o = item.value as O
+          const declared = o.codeLine
+          if (!declared) return item
+          return { ...item, value: { ...o, codeLine: `${declared.trim()}px` } }
+        }),
     },
   ],
 })
