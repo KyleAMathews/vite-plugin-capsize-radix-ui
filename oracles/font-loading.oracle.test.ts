@@ -43,7 +43,6 @@ import {
   type LoadingObservation,
 } from "./font-loading-driver"
 import {
-  better,
   cost,
   verticalExcess,
   noWorse,
@@ -830,9 +829,9 @@ oracleProperty({
   id: `font-loading-no-better-neighbor`,
   owns: [`src/typography/typography.ts#Typography`],
   law: {
-    statement: `For every demo family and every local fallback face the platform renders with, moving any of its size-adjust, ascent, descent or line-gap overrides one step (0.5 percentage points) up or down never lowers the whole-load cost (vertical first, then width, then rewrap).`,
-    authority,
-    limits: `${limits} One step each way per descriptor; a local optimum, not a global one. A theme that emits no fallback faces has no neighbors here; the vertical-optimum law covers it. Known rounding exception (decision by Kyle Mathews, 2026-12-04): Space Mono in Linux Chromium (Liberation Mono), where the exact x-height match lands three 1/64px units off the vertical plateau at the fixture's sizes and a +0.5pp neighbor ties vertically and wins on width (7.56% vs 8.01%); moving off the match costs vertical movement on macOS (a +-0.1pp width search failed vertical-optimum for every family), so the library keeps the exact match and this history is not judged there. ${windowsSyntheticLimits}`,
+    statement: `For every demo family and every local fallback face the platform renders with, moving any of its size-adjust, ascent, descent or line-gap overrides one step (0.5 percentage points) up or down never lowers the whole-load vertical movement beyond the vertical tolerance; a neighbor that ties vertically does not beat the library's exact x-height match on width or rewrap.`,
+    authority: `${authority} Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-21: when a neighbor ties the library's choice vertically (within the vertical tolerance), the exact x-height match passes; width breaks no vertical tie. This generalizes the 2026-12-04 Space Mono note (a +0.5pp neighbor that tied vertically and won on width; the library keeps the exact match).`,
+    limits: `${limits} One step each way per descriptor; a local optimum, not a global one. A theme that emits no fallback faces has no neighbors here; the vertical-optimum law covers it. Width and rewrap judge no vertical tie (2026-12-21); the 2026-12-04 Space Mono case in Linux Chromium (a vertical tie won on width, 7.56% vs 8.01%) is one such tie and is now judged like every other history. ${windowsSyntheticLimits}`,
   },
   histories: { enumerated, states: [`neighbors`] },
   reached: () => [`neighbors`],
@@ -874,13 +873,6 @@ oracleProperty({
     const ours = total(states(trace))
     if (!ours)
       return violation(`loading`, `no loading states`, `no better neighbor`)
-    // The recorded rounding exception (see limits).
-    if (
-      h.family === `Space Mono` &&
-      process.platform === `linux` &&
-      receivingBrowserChoice().engine === `chromium`
-    )
-      return pass
     if (windowsSyntheticBold(h)) return pass
     const names = [
       ...new Set(
@@ -888,8 +880,10 @@ oracleProperty({
       ),
     ]
     for (const name of names) {
+      // Only less vertical movement beats the exact x-height match
+      // (decision 2026-12-21).
       const theirs = total(states(trace, name))
-      if (theirs && better(theirs, ours))
+      if (theirs && theirs.vertical < ours.vertical - tolerance.vertical)
         return violation(
           name,
           `${label(h)}: ${name} ${show(theirs)} beats ${show(ours)}`,
@@ -904,19 +898,21 @@ oracleProperty({
   },
   calibrations: [
     {
-      name: `a neighbor moves less`,
+      // The library's choice moves 1px more vertically than every real
+      // neighbor: a vertically better neighbor still fails it.
+      name: `a vertically better neighbor`,
       law: `no better neighbor`,
       history: { enumerated: 0 },
-      corrupt: (trace) => [
-        ...trace,
-        ...trace
-          .filter((t) => t.checkpoint === `loading`)
-          .map((t, i, all) => ({
-            ...t,
-            checkpoint: `neighbor:calibration`,
-            value: i === 0 ? all.at(-1)!.value : t.value,
-          })),
-      ],
+      corrupt: (trace) => {
+        let first = true
+        return trace.map((t) => {
+          if (t.checkpoint !== `loading` || !first) return t
+          first = false
+          const o = structuredClone(t.value) as LoadingObservation
+          for (const b of o.snapshot.blocks) b.top += 1
+          return { ...t, value: o }
+        })
+      },
     },
   ],
   // Every nudge is a whole delivered load (the web faces held 1.5s), about
