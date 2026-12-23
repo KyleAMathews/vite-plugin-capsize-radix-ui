@@ -164,6 +164,7 @@ function createShadcnScalarThemeOptions(
         ({ selector, size }) =>
           `${selector} {\n${declarations({
             "--type-reference-size": snappedPx(size),
+            "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
             "--type-utility-code-reference": snappedPx(size),
             "--type-code-source-line-height": `${typography.resolveLineHeight(size, typography.options.baseLineHeight)!}px`,
           })}\n}`

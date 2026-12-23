@@ -629,6 +629,13 @@ export class Typography {
           : `initial`
       })(),
       "--type-reference-size": relative ?? snappedPx(size),
+      // The role's rendered em, resolved here and inherited resolved
+      // (font-normalization.ts's emphasis reads it): a relative role takes
+      // its size by inheritance, so its rendered em is the inherited one;
+      // a role that declares its size reads its own.
+      "--type-flow-em": relative
+        ? `1em`
+        : `calc(var(--type-reference-size) * var(--type-font-scale))`,
       "--type-block-family":
         this[blockFontFamilies]()?.[heading ? `heading` : `body`] ??
         this.fontFamily(heading ? `heading` : `body`),
@@ -1243,6 +1250,7 @@ export class Typography {
     return {
       ...codeSourceStyle(this, fontSize),
       "--type-reference-size": snappedPx(fontSize),
+      "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
       fontSize: snappedPx(
         physicalFontSize(
           fontSize,
@@ -1594,6 +1602,7 @@ export class Typography {
         rules[`${scope} :where(.rt-Text.rt-r-size-${i + 1})`] = {
           ...resizedCodeSourceStyle(t.fontSize, t.bodyLineHeight!),
           "--type-reference-size": snappedPx(t.fontSize),
+          "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
           "font-size": this.fonts.length
             ? activeFontSize
             : snappedPx(t.fontSize),

@@ -59,6 +59,17 @@ export function referenceSizeRegistration(): StyleRules {
       inherits: `true`,
       "initial-value": `0px`,
     },
+    // The role's rendered em, resolved once at each role boundary (1em there)
+    // and inherited resolved: emphasis and strong render at the size their
+    // surrounding text renders at, so an inline box never extends its line
+    // box by the authored-over-rendered factor's sub-pixel remainder — which
+    // Chromium's line-box rounding turns into a whole pixel (the
+    // code-inline-leading law's random seed 1510834149).
+    [`@property --type-flow-em`]: {
+      syntax: `"<length>"`,
+      inherits: `true`,
+      "initial-value": `0px`,
+    },
   }
 }
 const activeRatio = activeSize.replace(

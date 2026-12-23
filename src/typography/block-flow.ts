@@ -49,12 +49,17 @@ export function flowRootRules(scope: string): StyleRules {
       "--type-flow-pad-end": `initial`,
     },
     // A flow child's box is its reference line box (2026-12-16). The pads
-    // land on the layout unit (1/64px): a relative pad computed per element
-    // otherwise accumulates each engine's sub-unit rounding across nested
-    // blocks (decision by Kyle Mathews, GitHub KyleAMathews, 2026-12-18).
+    // stay raw: they read the current font's x height and the role's line
+    // halves, and rounding them would amplify sub-pixel differences between
+    // compared states into whole layout units — the fallback face's residual
+    // (the font-loading law's exact x-height match) and a container's snapped
+    // render against a theme compiled at the inherited size (the
+    // container-size-receiving law). The element's own line lands on the
+    // layout unit (text-style.ts's line-height), which is what the engine's
+    // per-line rounding accumulates.
     [`${parent} > *`]: {
-      "--type-flow-pad-start": `round(nearest, max(0px, calc(var(--type-line-start) - 1ex)), 0.015625px)`,
-      "--type-flow-pad-end": `round(nearest, max(0px, var(--type-line-end)), 0.015625px)`,
+      "--type-flow-pad-start": `max(0px, calc(var(--type-line-start) - 1ex))`,
+      "--type-flow-pad-end": `max(0px, var(--type-line-end))`,
     },
     // A paragraph without text has no text box: an empty one, or one whose
     // only child is media (gatsby-remark-images wraps an image in a span and

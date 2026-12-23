@@ -174,6 +174,7 @@ function mantineStyles(
       "font-weight": String(mantineButtonWeight),
       "font-family": `var(--mantine-font-family)`,
       "--type-reference-size": `var(--button-fz, var(--mantine-font-size-sm))`,
+      "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
       "font-size": activeFontSize,
     })
   )
@@ -182,6 +183,7 @@ function mantineStyles(
     rule(editor, {
       ...control(`input`),
       "--type-reference-size": `var(--_input-fz, var(--input-fz, var(--mantine-font-size-md)))`,
+      "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
       "font-size": activeFontSize,
       // Without the face's vertical metrics the line box is unverified: the
       // editor keeps the engine's own (the size rules below replace it).

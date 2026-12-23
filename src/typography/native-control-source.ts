@@ -298,6 +298,7 @@ function inheritedNativeSourceRules(
     ...buttonSource(theme, theme.tokens[2].fontSize, `inherited`),
     ...inheritedCodeCaptures(),
     "--type-reference-size": `inherit`,
+    "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
     "--type-native-control-code-request": `inherit`,
     "--type-font-is-bold": `inherit`,
     "--type-code-is-bold": `inherit`,
@@ -363,6 +364,7 @@ function plainNativeReferenceQueries(
     const size = `.${prefix}rt-r-size-${index + 1}`
     rules[selector(size)] = {
       "--type-reference-size": snappedPx(token.fontSize),
+      "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
       "--type-native-control-code-request": snappedPx(token.fontSize),
     }
     for (const isHeading of [false, true]) {

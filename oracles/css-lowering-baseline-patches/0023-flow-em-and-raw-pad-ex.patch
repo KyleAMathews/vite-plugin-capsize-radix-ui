@@ -1,0 +1,211 @@
+diff --git a/src/typography/antd.ts b/src/typography/antd.ts
+index f5c490e..d427bc7 100644
+--- a/src/typography/antd.ts
++++ b/src/typography/antd.ts
+@@ -198,11 +198,13 @@ function antdStyles(
+   rules.push(
+     rule(`${button}.ant-btn-sm`, {
+       "--type-reference-size": `var(--type-size-2)`,
++      "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
+     })
+   )
+   rules.push(
+     rule(`${button}.ant-btn-lg`, {
+       "--type-reference-size": `var(--type-size-4)`,
++      "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
+     })
+   )
+ 
+@@ -264,6 +266,7 @@ function antdStyles(
+         `${editor}${selector.startsWith(`.`) ? selector : `:is(${selector})`}`,
+         {
+           "--type-reference-size": reference,
++          "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
+           "padding-block": padding,
+           ...(box
+             ? {
+diff --git a/src/typography/block-flow.ts b/src/typography/block-flow.ts
+index 94980a4..b3e3b3e 100644
+--- a/src/typography/block-flow.ts
++++ b/src/typography/block-flow.ts
+@@ -49,12 +49,17 @@ export function flowRootRules(scope: string): StyleRules {
+       "--type-flow-pad-end": `initial`,
+     },
+     // A flow child's box is its reference line box (2026-12-16). The pads
+-    // land on the layout unit (1/64px): a relative pad computed per element
+-    // otherwise accumulates each engine's sub-unit rounding across nested
+-    // blocks (decision by Kyle Mathews, GitHub KyleAMathews, 2026-12-18).
++    // stay raw: they read the current font's x height and the role's line
++    // halves, and rounding them would amplify sub-pixel differences between
++    // compared states into whole layout units — the fallback face's residual
++    // (the font-loading law's exact x-height match) and a container's snapped
++    // render against a theme compiled at the inherited size (the
++    // container-size-receiving law). The element's own line lands on the
++    // layout unit (text-style.ts's line-height), which is what the engine's
++    // per-line rounding accumulates.
+     [`${parent} > *`]: {
+-      "--type-flow-pad-start": `round(nearest, max(0px, calc(var(--type-line-start) - 1ex)), 0.015625px)`,
+-      "--type-flow-pad-end": `round(nearest, max(0px, var(--type-line-end)), 0.015625px)`,
++      "--type-flow-pad-start": `max(0px, calc(var(--type-line-start) - 1ex))`,
++      "--type-flow-pad-end": `max(0px, var(--type-line-end))`,
+     },
+     // A paragraph without text has no text box: an empty one, or one whose
+     // only child is media (gatsby-remark-images wraps an image in a span and
+diff --git a/src/typography/chakra.ts b/src/typography/chakra.ts
+index 8c00aaa..98a252a 100644
+--- a/src/typography/chakra.ts
++++ b/src/typography/chakra.ts
+@@ -163,6 +163,7 @@ function chakraSystem(typography: Typography, scope: string) {
+         fontSize: normalizedSize,
+         lineHeight: fallback(values.body),
+         "--type-reference-size": `var(--chakra-font-sizes-${name})`,
++        "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale, 1))`,
+       },
+     }
+     headingSizes[name] = {
+diff --git a/src/typography/code-styles.ts b/src/typography/code-styles.ts
+index a0486f8..418afb3 100644
+--- a/src/typography/code-styles.ts
++++ b/src/typography/code-styles.ts
+@@ -59,6 +59,17 @@ export function referenceSizeRegistration(): StyleRules {
+       inherits: `true`,
+       "initial-value": `0px`,
+     },
++    // The role's rendered em, resolved once at each role boundary (1em there)
++    // and inherited resolved: emphasis and strong render at the size their
++    // surrounding text renders at, so an inline box never extends its line
++    // box by the authored-over-rendered factor's sub-pixel remainder — which
++    // Chromium's line-box rounding turns into a whole pixel (the
++    // code-inline-leading law's random seed 1510834149).
++    [`@property --type-flow-em`]: {
++      syntax: `"<length>"`,
++      inherits: `true`,
++      "initial-value": `0px`,
++    },
+   }
+ }
+ const activeRatio = activeSize.replace(
+diff --git a/src/typography/font-normalization.ts b/src/typography/font-normalization.ts
+index 53f17e6..31622c1 100644
+--- a/src/typography/font-normalization.ts
++++ b/src/typography/font-normalization.ts
+@@ -237,7 +237,12 @@ export function fontNormalizationRules(
+     [[strong, italic, ...weights.map(weightSelector)].join(`,\n`)]: {
+       ...nativeFontSizeTokens(),
+       "font-size-adjust": adjust,
+-      "font-size": activeFontSize,
++      // The surrounding role's rendered em (--type-flow-em, resolved at the
++      // role boundary): the authored-over-rendered factor in a relative
++      // role's reference is geometry, not text size, and rendering emphasis
++      // 0.008px larger than its surrounding text puts Chromium's line-box
++      // rounding a whole pixel out (the code-inline-leading law).
++      "font-size": `var(--type-flow-em)`,
+     },
+     [strong]: { "--type-font-is-bold": `1` },
+     [italic]: { "--type-font-is-italic": `1` },
+diff --git a/src/typography/mantine.ts b/src/typography/mantine.ts
+index 0c53472..50841ab 100644
+--- a/src/typography/mantine.ts
++++ b/src/typography/mantine.ts
+@@ -174,6 +174,7 @@ function mantineStyles(
+       "font-weight": String(mantineButtonWeight),
+       "font-family": `var(--mantine-font-family)`,
+       "--type-reference-size": `var(--button-fz, var(--mantine-font-size-sm))`,
++      "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
+       "font-size": activeFontSize,
+     })
+   )
+@@ -182,6 +183,7 @@ function mantineStyles(
+     rule(editor, {
+       ...control(`input`),
+       "--type-reference-size": `var(--_input-fz, var(--input-fz, var(--mantine-font-size-md)))`,
++      "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
+       "font-size": activeFontSize,
+       // Without the face's vertical metrics the line box is unverified: the
+       // editor keeps the engine's own (the size rules below replace it).
+diff --git a/src/typography/native-control-source.ts b/src/typography/native-control-source.ts
+index ee1acd5..04170ad 100644
+--- a/src/typography/native-control-source.ts
++++ b/src/typography/native-control-source.ts
+@@ -298,6 +298,7 @@ function inheritedNativeSourceRules(
+     ...buttonSource(theme, theme.tokens[2].fontSize, `inherited`),
+     ...inheritedCodeCaptures(),
+     "--type-reference-size": `inherit`,
++    "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
+     "--type-native-control-code-request": `inherit`,
+     "--type-font-is-bold": `inherit`,
+     "--type-code-is-bold": `inherit`,
+@@ -363,6 +364,7 @@ function plainNativeReferenceQueries(
+     const size = `.${prefix}rt-r-size-${index + 1}`
+     rules[selector(size)] = {
+       "--type-reference-size": snappedPx(token.fontSize),
++      "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
+       "--type-native-control-code-request": snappedPx(token.fontSize),
+     }
+     for (const isHeading of [false, true]) {
+diff --git a/src/typography/prose-styles.ts b/src/typography/prose-styles.ts
+index ea86562..a84fbe4 100644
+--- a/src/typography/prose-styles.ts
++++ b/src/typography/prose-styles.ts
+@@ -79,6 +79,7 @@ export function createProseStyles({
+     // normalization resolves at the list, so it follows the container too.
+     [`${flow} :where(dl)${notWidgetList}`]: {
+       "--type-reference-size": referenceEm,
++      "--type-flow-em": `1em`,
+     },
+     [`${flow} li${notWidgetItem}`]: {
+       "margin-block-start": `0`,
+@@ -121,6 +122,7 @@ export function createProseStyles({
+     [`${flow} :where(dt, th)`]: {
+       "--type-font-is-bold": `1`,
+       "--type-code-is-bold": `1`,
++      "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
+       "font-size": activeFontSize,
+       "font-size-adjust":
+         (bodyFontStyle[`font-size-adjust`] ?? `none`) !== `none`
+diff --git a/src/typography/shadcn.ts b/src/typography/shadcn.ts
+index 4868b9a..6aafca7 100644
+--- a/src/typography/shadcn.ts
++++ b/src/typography/shadcn.ts
+@@ -164,6 +164,7 @@ function createShadcnScalarThemeOptions(
+         ({ selector, size }) =>
+           `${selector} {\n${declarations({
+             "--type-reference-size": snappedPx(size),
++            "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
+             "--type-utility-code-reference": snappedPx(size),
+             "--type-code-source-line-height": `${typography.resolveLineHeight(size, typography.options.baseLineHeight)!}px`,
+           })}\n}`
+diff --git a/src/typography/typography.ts b/src/typography/typography.ts
+index 81bca90..74815ed 100644
+--- a/src/typography/typography.ts
++++ b/src/typography/typography.ts
+@@ -629,6 +629,13 @@ export class Typography {
+           : `initial`
+       })(),
+       "--type-reference-size": relative ?? snappedPx(size),
++      // The role's rendered em, resolved here and inherited resolved
++      // (font-normalization.ts's emphasis reads it): a relative role takes
++      // its size by inheritance, so its rendered em is the inherited one;
++      // a role that declares its size reads its own.
++      "--type-flow-em": relative
++        ? `1em`
++        : `calc(var(--type-reference-size) * var(--type-font-scale))`,
+       "--type-block-family":
+         this[blockFontFamilies]()?.[heading ? `heading` : `body`] ??
+         this.fontFamily(heading ? `heading` : `body`),
+@@ -1243,6 +1250,7 @@ export class Typography {
+     return {
+       ...codeSourceStyle(this, fontSize),
+       "--type-reference-size": snappedPx(fontSize),
++      "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
+       fontSize: snappedPx(
+         physicalFontSize(
+           fontSize,
+@@ -1594,6 +1602,7 @@ export class Typography {
+         rules[`${scope} :where(.rt-Text.rt-r-size-${i + 1})`] = {
+           ...resizedCodeSourceStyle(t.fontSize, t.bodyLineHeight!),
+           "--type-reference-size": snappedPx(t.fontSize),
++          "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
+           "font-size": this.fonts.length
+             ? activeFontSize
+             : snappedPx(t.fontSize),

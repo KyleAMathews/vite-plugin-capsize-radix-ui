@@ -163,6 +163,7 @@ function chakraSystem(typography: Typography, scope: string) {
         fontSize: normalizedSize,
         lineHeight: fallback(values.body),
         "--type-reference-size": `var(--chakra-font-sizes-${name})`,
+        "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale, 1))`,
       },
     }
     headingSizes[name] = {

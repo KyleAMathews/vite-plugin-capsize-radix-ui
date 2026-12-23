@@ -198,11 +198,13 @@ function antdStyles(
   rules.push(
     rule(`${button}.ant-btn-sm`, {
       "--type-reference-size": `var(--type-size-2)`,
+      "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
     })
   )
   rules.push(
     rule(`${button}.ant-btn-lg`, {
       "--type-reference-size": `var(--type-size-4)`,
+      "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
     })
   )
 
@@ -264,6 +266,7 @@ function antdStyles(
         `${editor}${selector.startsWith(`.`) ? selector : `:is(${selector})`}`,
         {
           "--type-reference-size": reference,
+          "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
           "padding-block": padding,
           ...(box
             ? {

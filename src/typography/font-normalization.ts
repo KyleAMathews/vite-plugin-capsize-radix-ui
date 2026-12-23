@@ -237,7 +237,12 @@ export function fontNormalizationRules(
     [[strong, italic, ...weights.map(weightSelector)].join(`,\n`)]: {
       ...nativeFontSizeTokens(),
       "font-size-adjust": adjust,
-      "font-size": activeFontSize,
+      // The surrounding role's rendered em (--type-flow-em, resolved at the
+      // role boundary): the authored-over-rendered factor in a relative
+      // role's reference is geometry, not text size, and rendering emphasis
+      // 0.008px larger than its surrounding text puts Chromium's line-box
+      // rounding a whole pixel out (the code-inline-leading law).
+      "font-size": `var(--type-flow-em)`,
     },
     [strong]: { "--type-font-is-bold": `1` },
     [italic]: { "--type-font-is-italic": `1` },

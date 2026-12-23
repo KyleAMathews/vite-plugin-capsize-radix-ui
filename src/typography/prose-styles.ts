@@ -79,6 +79,7 @@ export function createProseStyles({
     // normalization resolves at the list, so it follows the container too.
     [`${flow} :where(dl)${notWidgetList}`]: {
       "--type-reference-size": referenceEm,
+      "--type-flow-em": `1em`,
     },
     [`${flow} li${notWidgetItem}`]: {
       "margin-block-start": `0`,
@@ -121,6 +122,7 @@ export function createProseStyles({
     [`${flow} :where(dt, th)`]: {
       "--type-font-is-bold": `1`,
       "--type-code-is-bold": `1`,
+      "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale))`,
       "font-size": activeFontSize,
       "font-size-adjust":
         (bodyFontStyle[`font-size-adjust`] ?? `none`) !== `none`
