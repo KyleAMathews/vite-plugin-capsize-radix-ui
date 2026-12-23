@@ -60,6 +60,7 @@ import inter from "@capsizecss/metrics/inter/regular"
 import { Typography } from "../src/typography/typography"
 import { literalSize } from "./font-size-grid-model"
 import { afterAll } from "vitest"
+import { receivingBrowserChoice } from "./browser-launch"
 import {
   renderFacadeStyles,
   closeFacadeStyles,
@@ -68,6 +69,25 @@ import {
 
 // These public steps are part of the first facade's documented token map.
 // The model computes scale via exp/log rather than the production resolver.
+
+// The plain root div inherits the root's unitless line height (the body line
+// over the root's rendered size); the helper div has the body line in px. A
+// number line height and the same computed px lay out up to a few layout units
+// apart per line: measured over 615 size/line pairs (probes/ratio-hist.mjs,
+// ratio-hist1.mjs), at most 2 units in Chromium, 3 in WebKit and 1 in Firefox.
+// Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-23: the check allows
+// each engine's measured maximum per line (refining the 2026-12-17 ratio
+// decision). Both frames hold two lines (facade-rendering.ts, lines()).
+const inheritedLines = 2
+const inheritedLineUnits = {
+  chromium: [2, 1 / 64],
+  webkit: [3, 1 / 64],
+  firefox: [1, 1 / 60],
+} as const
+function inheritedLineAllowance(extraUnits = 0) {
+  const [units, unit] = inheritedLineUnits[receivingBrowserChoice().engine]
+  return inheritedLines * (units + extraUnits) * unit + 1e-6
+}
 const steps = [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.5, 2]
 // typography.js's h1–h6 steps (0.16.24 createStyles.js), which the default
 // headings use, so a normal leading requests their sizes after the tokens'.
@@ -618,7 +638,7 @@ for (const law of [
           )
           if (
             rootRunDifference ||
-            Math.abs(plain.box[3] - helper.box[3]) > 0.05
+            Math.abs(plain.box[3] - helper.box[3]) > inheritedLineAllowance()
           )
             return renderFail(
               rootRunDifference ?? route + ` default/helper line frame differs`
@@ -767,6 +787,48 @@ for (const law of [
         : []),
       ...(law === `css handoff`
         ? [
+            {
+              // One layout unit per line past the engine's allowance.
+              name: `inherited line one unit past the allowance`,
+              law,
+              history: { constructed: `mixed` },
+              corrupt: (trace: readonly Observation[]) =>
+                trace.map((item) => {
+                  if (item.checkpoint !== `rendered`) return item
+                  const r = item.value as {
+                    frames: Record<`api` | `css` | `alias`, FacadeFrame>
+                  }
+                  const frames = Object.fromEntries(
+                    Object.entries(r.frames).map(([route, frame]) => {
+                      const helper = frame.targets.find(
+                        (t) => t.name === `helper-2`
+                      )!
+                      return [
+                        route,
+                        {
+                          ...frame,
+                          targets: frame.targets.map((t) =>
+                            t.name === `plain`
+                              ? {
+                                  ...t,
+                                  box: [
+                                    t.box[0],
+                                    t.box[1],
+                                    t.box[2],
+                                    helper.box[3] +
+                                      inheritedLineAllowance(1) +
+                                      1e-6,
+                                  ],
+                                }
+                              : t
+                          ),
+                        },
+                      ]
+                    })
+                  )
+                  return { ...item, value: { ...r, frames } }
+                }),
+            },
             {
               name: `different route geometry`,
               law,
