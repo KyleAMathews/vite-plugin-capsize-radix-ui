@@ -205,6 +205,11 @@ export async function mount(plan: ChakraPlan) {
             <List.Item data-m="plain-first">First</List.Item>
             <List.Item data-m="plain-last">Last</List.Item>
           </List.Root>
+          <List.Root variant="plain" role="menu">
+            <List.Item role="menuitem" data-m="widget-item">
+              Widget
+            </List.Item>
+          </List.Root>
           <ol data-m="ordered-ref">
             <li>
               First
@@ -352,6 +357,11 @@ export async function mount(plan: ChakraPlan) {
         {/* The same components outside the scope: Chakra's own. */}
         <section style={{ width: 640, margin: 12 }}>
           <Consumers out />
+          <List.Root variant="plain" role="menu">
+            <List.Item role="menuitem" data-m="widget-item-out">
+              Widget
+            </List.Item>
+          </List.Root>
         </section>
       </ChakraProvider>
     )

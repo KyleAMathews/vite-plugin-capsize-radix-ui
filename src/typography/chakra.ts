@@ -1,4 +1,5 @@
 import { splitStylesheet } from "./css-optimizer"
+import { notWidgetItem } from "./block-flow"
 import { snappedPx } from "./font-size-grid"
 import { codeInlineStyle } from "./code-styles"
 import { nativeFontSizeTokens, sourceWeightContext } from "./font-normalization"
@@ -181,7 +182,7 @@ function chakraSystem(typography: Typography, scope: string) {
             variant: {
               plain: {
                 item: {
-                  [`${scope} &`]: {
+                  [`${scope} &${notWidgetItem}`]: {
                     display: `list-item`,
                     listStyleType: `none`,
                   },
