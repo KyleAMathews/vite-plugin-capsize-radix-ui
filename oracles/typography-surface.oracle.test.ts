@@ -88,7 +88,8 @@ oracleProperty({
         trace.map((o) => {
           if (o.checkpoint !== `surface`) return o
           const frame = o.value as PublicFrame
-          if (!(`actual` in frame) || frame.phase !== `A`) return o
+          if (!(`actual` in frame) || !frame.actual || frame.phase !== `A`)
+            return o
           return {
             ...o,
             value: {
