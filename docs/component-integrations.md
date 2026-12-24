@@ -369,8 +369,10 @@ if (chakra.status === "ready") {
   inline code.
 - **Links and lists.** Link inherits the surrounding text and its color inside
   the scope, including when nested in a sized Text. `List.Root` and `List.Item`
-  use the core prose list indent, item spacing and outer trim, including nested
-  and ordered content lists. Chakra's list widgets are not prose lists.
+  use the core prose list indent, item spacing and outer trim, including nested,
+  ordered and plain content lists. In the plain variant, items use the prose
+  list-item display instead of Chakra's inline-flex, so Chakra's flex-based
+  item alignment does not apply. Chakra's list widgets are not prose lists.
 - **Responsive.** Chakra's responsive `textStyle`, Heading `size` and spacing
   props select their own breakpoints while the core's viewport or named-container
   breakpoints update the Chakra tokens, line heights and flow-block reserves.

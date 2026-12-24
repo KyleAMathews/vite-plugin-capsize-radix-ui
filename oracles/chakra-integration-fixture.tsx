@@ -54,6 +54,7 @@ export interface Box {
   display: string
   color: string
   textBoxTrim: string
+  top: number
 }
 /** Chakra's own size names, from the theme's step below step 1 to beyond step 9. */
 export const sizes = [
@@ -194,6 +195,10 @@ export async function mount(plan: ChakraPlan) {
           <List.Root data-m="list">
             <List.Item data-m="list-first">First</List.Item>
             <List.Item data-m="list-last">Last</List.Item>
+          </List.Root>
+          <List.Root variant="plain" data-m="plain-list">
+            <List.Item data-m="plain-first">First</List.Item>
+            <List.Item data-m="plain-last">Last</List.Item>
           </List.Root>
           <ol data-m="ordered-ref">
             <li>
@@ -371,6 +376,7 @@ function box(el: Element | null): Box | null {
     display: s.display,
     color: s.color,
     textBoxTrim: s.getPropertyValue(`text-box-trim`),
+    top: el.getBoundingClientRect().top,
   }
 }
 

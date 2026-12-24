@@ -1,0 +1,23 @@
+diff --git a/src/typography/chakra.ts b/src/typography/chakra.ts
+index 22648e4..73a0ec9 100644
+--- a/src/typography/chakra.ts
++++ b/src/typography/chakra.ts
+@@ -172,6 +172,18 @@ function chakraSystem(typography: Typography, scope: string) {
+   return {
+     theme: {
+       textStyles,
++      // Prose lists trim their first and last lines as a whole. Chakra's
++      // plain inline-flex items both sit side by side in a flow root and stop
++      // that trim from reaching their lines, so use the prose item role.
++      slotRecipes: {
++        list: {
++          variants: {
++            variant: {
++              plain: { item: { [`${scope} &`]: { display: `list-item` } } },
++            },
++          },
++        },
++      },
+       recipes: {
+         link: {
+           base: { [`${scope} &`]: { color: `inherit` } },

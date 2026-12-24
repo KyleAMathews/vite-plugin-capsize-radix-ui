@@ -172,6 +172,18 @@ function chakraSystem(typography: Typography, scope: string) {
   return {
     theme: {
       textStyles,
+      // Prose lists trim their first and last lines as a whole. Chakra's
+      // plain inline-flex items both sit side by side in a flow root and stop
+      // that trim from reaching their lines, so use the prose item role.
+      slotRecipes: {
+        list: {
+          variants: {
+            variant: {
+              plain: { item: { [`${scope} &`]: { display: `list-item` } } },
+            },
+          },
+        },
+      },
       recipes: {
         link: {
           base: { [`${scope} &`]: { color: `inherit` } },
