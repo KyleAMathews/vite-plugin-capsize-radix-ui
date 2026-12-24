@@ -70,7 +70,12 @@ import {
 } from "./utility-integration-driver"
 import { codeAnchors } from "./code-font-inputs"
 import { literalSize } from "./font-size-grid-model"
-import { faceFromAnchor, models, normalInEveryEngine } from "./line-box-models"
+import {
+  faceFromAnchor,
+  inkCoverInEveryEngine,
+  models,
+  normalInEveryEngine,
+} from "./line-box-models"
 import type { UtilityPlan } from "./utility-integration-plan"
 import type { UtilityArea } from "./utility-integration-fixture"
 import { coreReferenceSizes } from "./reference-provider-model"
@@ -100,7 +105,12 @@ function rawInputLine(
   )
 }
 
-/** The input line box model: max(theme, the face's normal in every engine). */
+/**
+ * The input line box model: max(theme, the face's normal in every engine),
+ * then the smallest box whose ink stays inside ascent and descent in every
+ * clipping engine (Chromium with its 0.5px of room). Decisions by Kyle Mathews
+ * (GitHub KyleAMathews), 2026-12-07 and 2026-12-12.
+ */
 function inputLineBox(
   size: number,
   leading: number,
@@ -110,12 +120,12 @@ function inputLineBox(
   const anchor = codeAnchors.find(
     (a) => a.family === family && a.weight === weight && a.style === `normal`
   )!
-  return Math.max(
-    size * leading,
-    normalInEveryEngine(
-      faceFromAnchor(anchor),
-      appearancePhysical(literalSize(size), anchor)
-    )
+  const f = faceFromAnchor(anchor)
+  const physical = appearancePhysical(literalSize(size), anchor)
+  return inkCoverInEveryEngine(
+    f,
+    physical,
+    Math.max(size * leading, normalInEveryEngine(f, physical))
   )
 }
 const nativeText: Record<string, number> = {
@@ -231,6 +241,7 @@ const histories = {
     `missing-medium`,
     `bold-body`,
     `light-heading`,
+    `ink-cover-input`,
   ],
   constructed: [
     {
@@ -298,6 +309,18 @@ const histories = {
       name: `bold body keeps native input weight`,
       enters: [`bold-body`],
       build: (h: UtilityPlan) => ({ ...witness(h), bodyWeight: 700 as const }),
+    },
+    {
+      name: `input line covers its ink`,
+      enters: [`ink-cover-input`],
+      build: (h: UtilityPlan) => ({
+        ...witness(h),
+        halfSize: 32,
+        body: `inter`,
+        bodyWeight: 400 as const,
+        leading: 1.1,
+        reference: `numeric` as const,
+      }),
     },
     {
       name: `light heading role`,
@@ -448,7 +471,7 @@ for (const host of [`semantic`, `shadcn`, ...libraryHosts] as const)
           "control placement": `For every library-sized protected button label, the reference cap stays centered in its frame; raw CSS overrides retain their physical sizing and frame/editing behavior without a normalized-placement guarantee.`,
           "scope readiness": `For every marked scope, nested roots/portals retain their own theme in either stylesheet order; missing evidence and unresolved editable-input geometry remain visible.`,
         }[law],
-        authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21/22: shared integration roles, native scale relationships, rhythm, profile/control placement and scope laws, including shadcn. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: raw CSS font-size remains physical; normalized sizing comes from the library; arbitrary component CSS overrides do not owe normalized placement.`,
+        authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: general spacing rhythm is normalized body font size, independent of line height; list/quote insets use 1.5 rhythms and table padding uses 1 rhythm inline and .75 vertically. Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-21/22: shared integration roles, native scale relationships, rhythm, profile/control placement and scope laws, including shadcn. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-07 and 2026-12-12: a native input's line box is max(theme, the face's normal in every engine), then covers its ink in every clipping engine (Chromium with 0.5px of room). Decision by Kyle Mathews (GitHub KyleAMathews),2026-11-23: raw CSS font-size remains physical; normalized sizing comes from the library; arbitrary component CSS overrides do not owe normalized placement.`,
         limits: `Chromium/macOS, pinned new-york-v4/Tailwind4.3.3 and finite grammar. Complete-normal rendering, other registry styles, arbitrary utility overrides, native input baseline/paint and cross-OS unverified. Library hosts: React Aria Components 1.23, Headless UI 2.2, Ark UI 5.40, each with a non-modal popup (React Aria: a plain element in a non-modal Popover; Headless UI: a PopoverPanel).`,
       },
       histories,
@@ -479,6 +502,13 @@ for (const host of [`semantic`, `shadcn`, ...libraryHosts] as const)
           : []),
         ...(h.headingWeight === 400 && h.reference === `numeric`
           ? [`light-heading`]
+          : []),
+        ...(h.halfSize === 32 &&
+        h.leading === 1.1 &&
+        h.body === `inter` &&
+        h.bodyWeight === 400 &&
+        h.reference === `numeric`
+          ? [`ink-cover-input`]
           : []),
         ...(h.reference === `numeric` && h.body !== h.heading ? [`mixed`] : []),
         ...(h.halfSize % 2 && h.reference === `numeric` ? [`fractional`] : []),
@@ -682,7 +712,8 @@ for (const host of [`semantic`, `shadcn`, ...libraryHosts] as const)
                   // line height and the face's normal in every engine
                   // (decision by Kyle Mathews, 2026-12-07: input line box is
                   // max(theme line height, the face's full ink height),
-                  // consistent across engines). Raw overrides keep 1.2.
+                  // consistent across engines), then its ink cover
+                  // (decision by Kyle Mathews, 2026-12-12). Raw overrides keep 1.2.
                   line: h.overrides
                     ? rawInputLine(
                         e.inputSize,
@@ -886,6 +917,21 @@ for (const host of [`semantic`, `shadcn`, ...libraryHosts] as const)
       calibrations: [
         ...(law === `role fidelity`
           ? [
+              {
+                // Without the ink cover the input is max(theme, normal):
+                // Inter 14px at leading 1.1 is 18px, one px short of the 19px
+                // Chromium needs to keep its ink inside the line box.
+                name: `input line drops its ink cover`,
+                law,
+                history: { constructed: `input line covers its ink` },
+                corrupt: (trace: readonly Observation[]) =>
+                  trace.map((item) => {
+                    const o = structuredClone(item.value) as UtilityOutcome
+                    const phase = o.phases[0].result
+                    if (phase?.status === `ready`) phase.root.input.line = 18
+                    return { ...item, value: o }
+                  }),
+              },
               {
                 name: `supported prose shaping stays measured`,
                 law,
