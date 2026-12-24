@@ -103,6 +103,14 @@ export function createProseStyles({
       "text-box-trim": `none`,
       "text-box-edge": `ex alphabetic`,
     },
+    // Native Radix/MUI paragraphs carry a protected role box. Inside a list
+    // item they are list text, so this context must beat the host role without
+    // changing li > ul/ol's own half-gap margins.
+    [`${scope} li > p:is(.rt-Text, .MuiTypography-root)`]: {
+      "padding-block": `0`,
+      "text-box-trim": `none`,
+      "text-box-edge": `ex alphabetic`,
+    },
     [`${flow} :where(ul, ol, blockquote) :where(ul, ol), ${flow} :where(ul, ol, blockquote) blockquote`]:
       {
         "padding-block": `0`,
