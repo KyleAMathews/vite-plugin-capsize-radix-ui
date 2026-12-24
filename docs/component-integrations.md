@@ -330,6 +330,8 @@ Button and Input to the face normalization. Chakra keeps two places where it
 writes a literal instead of a token: a text style's line height, and its
 Input and Heading size recipes. The adapter returns a system config for those,
 so Text, Heading, Button and Input sizes and line heights follow the theme.
+Link inherits the surrounding text color inside the scope; its typography
+inherits from the surrounding text. Content lists use the core prose list roles.
 
 ```tsx
 import {
@@ -365,6 +367,15 @@ if (chakra.status === "ready") {
   Heading `size` is the same step at the heading face and the step's heading
   line height (the default size, `xl`, is step 5). Code is the library's
   inline code.
+- **Links and lists.** Link inherits the surrounding text and its color inside
+  the scope, including when nested in a sized Text. `List.Root` and `List.Item`
+  use the core prose list indent, item spacing and outer trim, including nested
+  and ordered content lists. Chakra's list widgets are not prose lists.
+- **Responsive.** Chakra's responsive `textStyle`, Heading `size` and spacing
+  props select their own breakpoints while the core's viewport or named-container
+  breakpoints update the Chakra tokens, line heights and flow-block reserves.
+  A portalled scope using a named container needs that container as an ancestor
+  in its portalled location too.
 - **Weights.** Chakra's `fontWeights` tokens keep Chakra's values. Its Heading
   recipe takes the theme's heading weight on any element (decision by Kyle
   Mathews, 2026-12-18).
@@ -374,8 +385,13 @@ if (chakra.status === "ready") {
   size tokens, which hold the control frames, stay Chakra's.
 - **Sizes go through text styles.** Chakra couples a size to a line height only
   through `textStyle` and its component recipes (Heading, Button, Input). A
-  bare `fontSize` or `lineHeight` style prop resolves to the bound token, but
-  it is not face-normalized and keeps the surrounding line height.
+  bare `fontSize` prop resolves to a bound size token but does not apply the
+  face normalization or select the step's line height. Use `textStyle` (also
+  for responsive values) when both are needed. A bare `lineHeight` prop uses
+  Chakra's named line-height tokens; an explicitly supplied line height is not
+  automatically coupled to `fontSize`. Chakra compiles these props into generated
+  classes, and Text has no stable class that identifies it separately from other
+  elements. The adapter does not guess selectors or pin fixed values.
 - **Controls keep Chakra's frames.** Button and Input keep Chakra's heights
   (its `h` 8–12 for `xs`–`xl`). The Input's editor is the input line box, per
   size, centered in Chakra's editor; a taller line box spills past the
@@ -400,12 +416,11 @@ if (chakra.status === "ready") {
 - **Portals.** Spread `chakra.portalProps` on each popup's `Positioner`
   (Dialog, Popover and Menu), as with the other adapters.
 
-Verification: `oracles/chakra-integration.oracle.test.ts` (roles, frames,
-button labels, emphasis and portals) and the Chakra host of
+Verification: `oracles/chakra-integration.oracle.test.ts` (roles, Link, List,
+responsive text styles and theme breakpoints, frames, button labels, emphasis and portals) and the Chakra host of
 `oracles/input-line-box.oracle.test.ts`, in Chromium, Firefox and WebKit. Not
-yet covered, and documented gaps: other components (Link, List and the
-rest), `fontSize` props without a text style, responsive breakpoints and color
-modes.
+yet covered, and documented gaps: other components, bare `fontSize` and
+`lineHeight` props, responsive props beyond the tested cases, and color modes.
 
 ## Base UI (initial headless adapter)
 

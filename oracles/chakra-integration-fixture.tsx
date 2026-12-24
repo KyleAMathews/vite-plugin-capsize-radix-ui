@@ -15,6 +15,8 @@ import {
   Field,
   Heading,
   Input,
+  Link,
+  List,
   Menu,
   Popover,
   Portal,
@@ -32,6 +34,10 @@ export interface ChakraPlan {
   leading: number
   density: number
   anchors: unknown[]
+  responsive?: boolean
+  scalarBreakpoint?: boolean
+  container?: boolean
+  width?: number
 }
 export interface Box {
   fontSize: number
@@ -42,6 +48,12 @@ export interface Box {
   padding: number
   paddingTop: number
   paddingBottom: number
+  marginStart: number
+  marginEnd: number
+  marginBottom: number
+  display: string
+  color: string
+  textBoxTrim: string
 }
 /** Chakra's own size names, from the theme's step below step 1 to beyond step 9. */
 export const sizes = [
@@ -87,9 +99,28 @@ let status: string | undefined
 export async function mount(plan: ChakraPlan) {
   const theme = new Typography(
     {
-      baseFontSize: `${plan.base}px` as const,
-      baseLineHeight: plan.leading,
-      headerLineHeight: plan.leading,
+      baseFontSize: `${plan.scalarBreakpoint ? 20 : plan.base}px` as const,
+      baseLineHeight: plan.scalarBreakpoint ? 1.6 : plan.leading,
+      headerLineHeight: plan.scalarBreakpoint ? 1.35 : plan.leading,
+      ...(plan.scalarBreakpoint ? { scaleRatio: 1.5 } : {}),
+      ...(plan.responsive
+        ? {
+            responsive: {
+              ...(plan.container ? { container: `article` } : {}),
+              breakpoints: [
+                {
+                  minWidth: 700,
+                  options: {
+                    baseFontSize: `20px` as const,
+                    baseLineHeight: 1.6,
+                    headerLineHeight: 1.35,
+                    scaleRatio: 1.5,
+                  },
+                },
+              ],
+            },
+          }
+        : {}),
       bodyFontFamily: [plan.family],
       headerFontFamily: [plan.family],
       codeFontFamily: [plan.family],
@@ -107,6 +138,11 @@ export async function mount(plan: ChakraPlan) {
   root?.unmount()
   container.replaceChildren()
   const host = document.createElement(`div`)
+  if (plan.container) {
+    host.style.containerName = `article`
+    host.style.containerType = `inline-size`
+    host.style.width = `${plan.width}px`
+  }
   container.append(host)
   root = createRoot(host)
   if (chakra.status !== `ready`) return
@@ -136,6 +172,58 @@ export async function mount(plan: ChakraPlan) {
             )}
           </div>
           <Text data-m="text">Hxy</Text>
+          <Text textStyle="lg" color="red.700" data-m="link-parent">
+            Hxy{" "}
+            <Link href="#test" data-m="link">
+              link
+            </Link>
+            <Link href="#test" variant="underline" data-m="link-underline">
+              underline
+            </Link>
+            <Link href="#test" color="blue.600" data-m="link-colored">
+              colored
+            </Link>
+            <Box as="span" color="blue.600" data-m="link-colored-ref">
+              colored
+            </Box>
+          </Text>
+          <ul data-m="list-ref">
+            <li data-m="list-ref-first">First</li>
+            <li data-m="list-ref-last">Last</li>
+          </ul>
+          <List.Root data-m="list">
+            <List.Item data-m="list-first">First</List.Item>
+            <List.Item data-m="list-last">Last</List.Item>
+          </List.Root>
+          <ol data-m="ordered-ref">
+            <li>
+              First
+              <ul data-m="nested-ref">
+                <li data-m="nested-ref-first">Nested</li>
+                <li data-m="nested-ref-last">Last</li>
+              </ul>
+            </li>
+            <li>Last</li>
+          </ol>
+          <List.Root as="ol" data-m="ordered">
+            <List.Item>
+              First
+              <List.Root data-m="nested">
+                <List.Item data-m="nested-first">Nested</List.Item>
+                <List.Item data-m="nested-last">Last</List.Item>
+              </List.Root>
+            </List.Item>
+            <List.Item>Last</List.Item>
+          </List.Root>
+          <Heading size={{ base: `sm`, md: `lg` }} data-m="responsive-heading">
+            Hxy
+          </Heading>
+          <Box p={{ base: `4`, md: `8` }} data-m="responsive-space">
+            Hxy
+          </Box>
+          <Text textStyle={{ base: `sm`, md: `lg` }} data-m="responsive-text">
+            Hxy
+          </Text>
           {sizes.map((size) => (
             <Text key={size} textStyle={size} data-m={`text-${size}`}>
               Hxy
@@ -277,6 +365,12 @@ function box(el: Element | null): Box | null {
     padding: parseFloat(s.paddingLeft),
     paddingTop: parseFloat(s.paddingTop),
     paddingBottom: parseFloat(s.paddingBottom),
+    marginStart: parseFloat(s.marginInlineStart),
+    marginEnd: parseFloat(s.marginInlineEnd),
+    marginBottom: parseFloat(s.marginBottom),
+    display: s.display,
+    color: s.color,
+    textBoxTrim: s.getPropertyValue(`text-box-trim`),
   }
 }
 

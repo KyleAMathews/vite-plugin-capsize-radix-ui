@@ -5,7 +5,7 @@ import { nativeFontSizeTokens, sourceWeightContext } from "./font-normalization"
 import { integrationSpacingUnit } from "./integration-spacing"
 import { portableFontFamily } from "./portable-block"
 import { createReferenceLayout } from "./reference-layout"
-import { createFlowTextStyle } from "./text-style"
+import { createTextStyle } from "./text-style"
 import type { Typography } from "./typography"
 import {
   headingRoleProperties,
@@ -132,59 +132,56 @@ function chakraSystem(typography: Typography, scope: string) {
       value.startsWith(`var(`) && literal
         ? `${value.slice(0, -1)}, ${literal})`
         : value
-    // The block role's exterior reserve at this step: Chakra's reset zeroes
-    // padding, which would drop the role's trim packet (decision by Kyle
-    // Mathews, GitHub KyleAMathews, 2026-12-16: flow blocks are reference
-    // line boxes; standalone text keeps its protected box).
-    const token = typography[scaleStepToken](step)
-    const reserve = (lineHeight: number | null) => {
-      const options = {
-        fontSize: token.fontSize,
-        lineHeight: lineHeight! / token.fontSize,
-        profile: typography.options.profile,
-      }
-      const trim = createFlowTextStyle(options)
-      const layout = createReferenceLayout(options)
-      // Only a flow block in the scope takes it: Text as p or div, Heading
-      // as h1–h6 or div. A Badge, Tag, Field label, control or inline code
-      // that uses the same text style keeps Chakra's own box.
+    // Only flow blocks take the exterior reserve; labels, badges and controls
+    // keep Chakra's padding. The values follow the scope's responsive theme,
+    // while 1ex and the flow padding resolve on the receiving element.
+    const reserve = (kind: `body` | `heading`) => {
+      const prefix = `--type-chakra-${name}-${kind}`
       return {
         [`${scope} &:is(p, div, h1, h2, h3, h4, h5, h6)`]: {
-          "--type-line-start": layout[`--type-line-start`]!,
-          "--type-line-end": layout[`--type-line-end`]!,
-          "padding-block-start": trim[`padding-block-start`]!,
-          "padding-block-end": trim[`padding-block-end`]!,
+          "--type-line-start": `var(${prefix}-start)`,
+          "--type-line-end": `var(${prefix}-end)`,
+          "padding-block-start": `var(--type-flow-pad-start, var(${prefix}-pad-start))`,
+          "padding-block-end": `var(--type-flow-pad-end, var(${prefix}-pad-end))`,
         },
       }
     }
     textStyles[name] = {
       value: {
-        ...reserve(token.bodyLineHeight),
+        ...reserve(`body`),
         fontSize: normalizedSize,
-        lineHeight: fallback(values.body),
+        lineHeight: `var(--type-chakra-${name}-body-line, ${fallback(values.body)})`,
         "--type-reference-size": `var(--chakra-font-sizes-${name})`,
         "--type-flow-em": `calc(var(--type-reference-size) * var(--type-font-scale, 1))`,
       },
     }
     headingSizes[name] = {
       textStyle: name,
-      ...reserve(token.headingLineHeight),
-      lineHeight: fallback(values.heading),
+      ...reserve(`heading`),
+      lineHeight: `var(--type-chakra-${name}-heading-line, ${fallback(values.heading)})`,
     }
   }
   const inputSizes: Record<string, unknown> = {}
   for (const [name, step] of Object.entries(inputSteps)) {
     const box = typography.inputLineBoxCSS(step)
-    if (box) inputSizes[name] = { "--type-input-line-box": box }
+    if (box)
+      inputSizes[name] = {
+        "--type-input-line-box": `var(--type-chakra-input-${name}, ${box})`,
+      }
   }
   return {
     theme: {
       textStyles,
       recipes: {
+        link: {
+          base: { [`${scope} &`]: { color: `inherit` } },
+        },
         // The Heading recipe takes the theme's heading weight (Chakra's own
         // weight tokens stay Chakra's; decision 2026-12-18).
         heading: {
-          base: { fontWeight: String(typography.options.headerWeight) },
+          base: {
+            fontWeight: `var(--type-chakra-heading-weight, ${typography.options.headerWeight})`,
+          },
           variants: { size: headingSizes },
         },
         input: { variants: { size: inputSizes } },
@@ -209,8 +206,33 @@ function chakraStyles(
     "--chakra-fonts-heading": portableFontFamily(typography, `heading`),
     "--chakra-fonts-mono": typography.codeFamily,
   }
-  for (const [name, step] of sizes)
-    root[`--chakra-font-sizes-${name}`] = stepValues(typography, step).size
+  root[`--type-chakra-heading-weight`] = String(typography.options.headerWeight)
+  for (const [name, step] of sizes) {
+    const values = stepValues(typography, step)
+    const token = typography[scaleStepToken](step)
+    root[`--chakra-font-sizes-${name}`] = values.size
+    for (const kind of [`body`, `heading`] as const) {
+      const lineHeight =
+        kind === `body` ? token.bodyLineHeight : token.headingLineHeight
+      const options = {
+        fontSize: token.fontSize,
+        lineHeight: lineHeight! / token.fontSize,
+        profile: typography.options.profile,
+      }
+      const layout = createReferenceLayout(options)
+      const trim = createTextStyle(options)
+      const prefix = `--type-chakra-${name}-${kind}`
+      root[`${prefix}-line`] = values[kind]
+      root[`${prefix}-start`] = layout[`--type-line-start`]!
+      root[`${prefix}-end`] = layout[`--type-line-end`]!
+      root[`${prefix}-pad-start`] = trim[`padding-block-start`]!
+      root[`${prefix}-pad-end`] = trim[`padding-block-end`]!
+    }
+  }
+  for (const [name, step] of Object.entries(inputSteps)) {
+    const box = typography.inputLineBoxCSS(step)
+    if (box) root[`--type-chakra-input-${name}`] = box
+  }
   // Chakra's spacing tokens are native px (token N is 4N px), scaled to the
   // theme's rhythm and density as the Mantine and Radix adapters scale theirs
   // (decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18). Chakra's
@@ -377,7 +399,12 @@ export function createChakraThemeOptions(
     density,
     [hostTextColor]: true,
     [headingRoleProperties]: true,
-  })}\n\n${chakraStyles(typography, scope, density)}`
+  })}\n\n${chakraStyles(typography, scope, density)}${typography.responsiveVariants
+    .map(
+      ({ query, theme }) =>
+        `\n\n${query} {\n${chakraStyles(theme, scope, density)}\n}`
+    )
+    .join(``)}`
   return {
     status: `ready` as const,
     /** For `createSystem(defaultConfig, system)`: text styles and recipes. */

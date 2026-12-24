@@ -105,6 +105,10 @@ interface History {
   family: string
   leading: number
   density: number
+  width?: number
+  responsive?: boolean
+  scalarBreakpoint?: boolean
+  container?: boolean
 }
 interface Measured {
   status: string | undefined
@@ -167,6 +171,7 @@ async function measure(h: History): Promise<Measured> {
   await bundled()
   browser ??= await launchReceivingBrowser()
   page ??= await browser.newPage({ viewport: { width: 760, height: 1600 } })
+  await page.setViewportSize({ width: h.width ?? 760, height: 1600 })
   await page.setContent(
     `<!doctype html><html lang="en"><body style="margin:0;background:white"><div id="root"></div></body></html>`
   )
@@ -194,6 +199,10 @@ async function measure(h: History): Promise<Measured> {
     leading: h.leading,
     density: h.density,
     anchors: codeAnchors,
+    responsive: h.responsive,
+    scalarBreakpoint: h.scalarBreakpoint,
+    container: h.container,
+    width: h.width,
   })
   await page.evaluate(() => document.fonts.ready)
   await settle(page)
@@ -263,6 +272,9 @@ const laws = {
   weights: `chakra weights`,
   spacing: `chakra spacing`,
   consumers: `chakra text styles`,
+  link: `chakra link inheritance`,
+  list: `chakra prose list`,
+  responsive: `chakra responsive text style`,
 } as const
 
 /** Every element the fixture renders; a missing one fails, it is not skipped. */
@@ -271,6 +283,28 @@ const required = [
   `ref:code`,
   ...[1, 2, 3, 4, 5, 6].map((n) => `ref:h${n}`),
   `text`,
+  `link-parent`,
+  `link`,
+  `link-underline`,
+  `link-colored`,
+  `link-colored-ref`,
+  `list-ref`,
+  `list-ref-first`,
+  `list-ref-last`,
+  `list`,
+  `list-first`,
+  `list-last`,
+  `ordered`,
+  `ordered-ref`,
+  `nested`,
+  `nested-ref`,
+  `nested-first`,
+  `nested-last`,
+  `nested-ref-first`,
+  `nested-ref-last`,
+  `responsive-text`,
+  `responsive-heading`,
+  `responsive-space`,
   ...sizes.map(([s]) => `text-${s}`),
   `heading`,
   ...sizes.map(([s]) => `heading-${s}`),
@@ -562,6 +596,86 @@ function check(
     }
   }
 
+  // Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-14:
+  // everything follows the theme; 2026-12-17: use the library's mechanisms.
+  if (!only || only === laws.link) {
+    const failure =
+      same(
+        `link`,
+        `link-parent`,
+        [`fontSize`, `lineHeight`, `family`, `color`],
+        laws.link
+      ) ??
+      same(
+        `link-underline`,
+        `link-parent`,
+        [`fontSize`, `lineHeight`, `family`, `color`],
+        laws.link
+      ) ??
+      same(`link-colored`, `link-colored-ref`, [`color`], laws.link)
+    if (failure) return failure
+  }
+  if (!only || only === laws.list) {
+    const r = laws.list
+    const failure =
+      same(
+        `list`,
+        `list-ref`,
+        [
+          `fontSize`,
+          `lineHeight`,
+          `family`,
+          `marginStart`,
+          `marginEnd`,
+          `marginBottom`,
+          `paddingTop`,
+          `paddingBottom`,
+          `display`,
+          `textBoxTrim`,
+        ],
+        r
+      ) ??
+      same(
+        `ordered`,
+        `ordered-ref`,
+        [
+          `marginStart`,
+          `marginBottom`,
+          `paddingTop`,
+          `paddingBottom`,
+          `textBoxTrim`,
+        ],
+        r
+      ) ??
+      same(
+        `nested`,
+        `nested-ref`,
+        [
+          `marginStart`,
+          `marginBottom`,
+          `paddingTop`,
+          `paddingBottom`,
+          `textBoxTrim`,
+        ],
+        r
+      ) ??
+      same(`nested-first`, `nested-ref-first`, [`marginBottom`], r) ??
+      same(`nested-last`, `nested-ref-last`, [`marginBottom`], r) ??
+      same(`list-first`, `list-ref-first`, [`marginBottom`, `display`], r) ??
+      same(`list-last`, `list-ref-last`, [`marginBottom`, `display`], r)
+    if (failure) return failure
+  }
+  if (!only || only === laws.responsive) {
+    // Chakra's md begins at 48rem.
+    const failure = same(
+      `responsive-text`,
+      (h.width ?? 760) >= 768 ? `text-lg` : `text-sm`,
+      [`fontSize`, `lineHeight`, `family`, `paddingTop`, `paddingBottom`],
+      laws.responsive
+    )
+    if (failure) return failure
+  }
+
   if (!only || only === laws.portals) {
     const r = laws.portals
     // Portalled content with the portal props takes the roles it takes in
@@ -617,9 +731,9 @@ oracleProperty({
   id: `chakra-integration`,
   owns: [`src/typography/chakra.ts#createChakraThemeOptions`],
   law: {
-    statement: `For every ready theme, real Chakra components in the library's Chakra scope keep the theme's roles: Text is the body role, each Text textStyle xs..5xl the theme's steps 1..9, 2xs one scale step below step 1 and 6xl..9xl beyond step 9 (the theme's own scale(), never clamped), at the body face's normalization and the step's line height, each Heading size the same step at the heading face and the step's heading line height in the library's heading family and weight (the default Heading is size xl), and Code the library's inline code; Button and Input keep Chakra's frames (32, 36, 40, 44, 48px for xs..xl) whatever the input line box, the Button label keeps Chakra's 500 weight and the Input text its 400, each at the step its size selects and sized from the face that renders at that weight; strong and em inside Text keep its font size and family, at the default size and at textStyle lg; Text, Heading and Button inside a Dialog, Popover and Menu that carry the portal props take the same font size, line height, family, weight and frame as the same component in the scope; Chakra's semibold and normal weight tokens keep Chakra's values (600, 400) while its Heading recipe takes the theme's heading weight on any element; Chakra's spacing tokens are native px (token N is 4N px) scaled by the theme's rhythm over 16 and the density, on padding; Badge, Tag and Field label, whose recipes use text styles, keep Chakra's own block padding (that of the same component outside the scope) while their font size and line height are the theme's at their text style's step and their family the body's; within one layout unit (${unit}px), in Chromium, Firefox and WebKit.`,
+    statement: `Link inherits its surrounding text and color, and Chakra lists match prose lists in indent, item spacing and trim, including nested and ordered lists; responsive text styles take their selected step. For every ready theme, real Chakra components in the library's Chakra scope keep the theme's roles: Text is the body role, each Text textStyle xs..5xl the theme's steps 1..9, 2xs one scale step below step 1 and 6xl..9xl beyond step 9 (the theme's own scale(), never clamped), at the body face's normalization and the step's line height, each Heading size the same step at the heading face and the step's heading line height in the library's heading family and weight (the default Heading is size xl), and Code the library's inline code; Button and Input keep Chakra's frames (32, 36, 40, 44, 48px for xs..xl) whatever the input line box, the Button label keeps Chakra's 500 weight and the Input text its 400, each at the step its size selects and sized from the face that renders at that weight; strong and em inside Text keep its font size and family, at the default size and at textStyle lg; Text, Heading and Button inside a Dialog, Popover and Menu that carry the portal props take the same font size, line height, family, weight and frame as the same component in the scope; Chakra's semibold and normal weight tokens keep Chakra's values (600, 400) while its Heading recipe takes the theme's heading weight on any element; Chakra's spacing tokens are native px (token N is 4N px) scaled by the theme's rhythm over 16 and the density, on padding; Badge, Tag and Field label, whose recipes use text styles, keep Chakra's own block padding (that of the same component outside the scope) while their font size and line height are the theme's at their text style's step and their family the body's; within one layout unit (${unit}px), in Chromium, Firefox and WebKit.`,
     authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: the libraries to cover are Mantine, Chakra UI v3, Ant Design, and prove the unstyled ones. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: buttons keep their library's weight, sized from that face (Chakra's medium 500, as Mantine's 600). Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18: Chakra's xs..5xl are steps 1..9, and 2xs and 6xl..9xl come from the theme's own scale() one step below step 1 and beyond step 9, never clamped. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18: Chakra's fontWeights tokens stay Chakra's, and its Heading recipe takes the theme's heading weight. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18: Chakra's spacing tokens bind to the theme's rhythm, as the Mantine and Radix adapters do. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-16: flow blocks are reference line boxes; standalone text keeps its protected box (the reserve belongs to blocks of text, not to components that only use a text style). Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-14: the point of this library is that you setup your typography settings somewhere and then everything follows it. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-15: we control everything so switching fonts is as easy as switching colors. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-17: each integration reaches the same styles through the library's own mechanisms. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic keep the font designer's sizing. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host keeps its content box. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the input line box covers the face's ink in every clipping engine, and a taller line box spills into the padding (the padding-for-content trade is withdrawn: content boxes do not clip).`,
-    limits: `Chakra UI 3.38.0 at its default theme, base 16px, three bundled faces at weight 400 and leading 0.8, 1.25 and 1.6, DPR 1, the configured browser on its OS. Chakra's baseline CSS is applied inside the scope only (its own preflight scope). Densities 0.5, 1, 1.5 and 2 (spacing only). Other components (Link, List and the rest), the fontSize and lineHeight style props set without a textStyle, responsive breakpoints, sizes tokens (frames stay Chakra's) and color modes are not covered.`,
+    limits: `Chakra UI 3.38.0 at its default theme, base 16px, three bundled faces at weight 400 and leading 0.8, 1.25 and 1.6, DPR 1, the configured browser on its OS. Chakra's baseline CSS is applied inside the scope only (its own preflight scope). Densities 0.5, 1, 1.5 and 2 (spacing only). Other components, bare fontSize and lineHeight style props, responsive props other than the covered examples, sizes tokens (frames stay Chakra's) and color modes are not covered.`,
   },
   histories: {
     enumerated: families
@@ -640,6 +754,54 @@ oracleProperty({
   driver: async (h, observe) => observe(`measured`, await measure(h)),
   check: (h, trace) => check(h, trace),
   calibrations: [
+    {
+      name: `a Link in another color`,
+      law: laws.link,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`link`, (box) => ({ ...box, color: `rgb(0, 0, 0)` })),
+    },
+    {
+      name: `an authored Link color ignored`,
+      law: laws.link,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`link-colored`, (box) => ({
+        ...box,
+        color: `rgb(0, 0, 0)`,
+      })),
+    },
+    {
+      name: `a List without its prose trim`,
+      law: laws.list,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`list`, (box) => ({ ...box, textBoxTrim: `invalid` })),
+    },
+    {
+      name: `a List without its prose indent`,
+      law: laws.list,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`list`, (box) => ({
+        ...box,
+        marginStart: box.marginStart + 1,
+      })),
+    },
+    {
+      name: `a List item without its prose spacing`,
+      law: laws.list,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`list-first`, (box) => ({
+        ...box,
+        marginBottom: box.marginBottom + 1,
+      })),
+    },
+    {
+      name: `a responsive Text at another step`,
+      law: laws.responsive,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`responsive-text`, (box) => ({
+        ...box,
+        fontSize: box.fontSize + 1,
+      })),
+    },
     {
       name: `a Heading one px too large`,
       law: laws.roles,
@@ -828,4 +990,182 @@ oracleProperty({
     },
   ],
   timeout: 240000,
+})
+
+interface ResponsiveMeasured {
+  responsive: Measured
+  scalar: Measured
+}
+const corruptResponsive =
+  (name: string) =>
+  (trace: readonly { checkpoint: string; value: unknown }[]) =>
+    trace.map((t) => {
+      if (t.checkpoint !== `measured`) return t
+      const value = t.value as ResponsiveMeasured
+      const box = value.responsive.boxes[name]!
+      return {
+        ...t,
+        value: {
+          ...value,
+          responsive: {
+            ...value.responsive,
+            boxes: {
+              ...value.responsive.boxes,
+              [name]: { ...box, fontSize: box.fontSize + 1 },
+            },
+          },
+        },
+      }
+    })
+
+/** Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-14: everything
+ * follows the theme. Decision 2026-12-17: use the library's mechanisms. */
+oracleProperty({
+  id: `chakra-responsive-theme`,
+  owns: [`src/typography/chakra.ts#createChakraThemeOptions`],
+  law: {
+    statement: `A responsive theme's Chakra text styles, Heading sizes, input line boxes and spacing tokens match the same scalar theme at either side of the core breakpoint. Chakra's own responsive textStyle, Heading size and padding props select the matching step at its breakpoint.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-14: everything follows the theme. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-17: use the library's mechanisms.`,
+    limits: `Chakra 3.38.0, viewport and named-container core breakpoints at 700px; widths 600, 700, 767, 768 and 800px; Chakra md at 768px; Inter and Source Serif, density 1.`,
+  },
+  histories: {
+    enumerated: [`inter`, `source-serif-4`].flatMap((family) =>
+      [600, 700, 767, 768, 800].flatMap((width) =>
+        [false, true].map((container) => ({
+          family,
+          width,
+          container,
+          leading: 1.25,
+          density: 1,
+        }))
+      )
+    ),
+    states: [`measured`],
+  },
+  reached: () => [`measured`],
+  model: () => ({ engine }),
+  label: (h) =>
+    `${h.family} at ${h.width}px ${h.container ? `container` : `viewport`}`,
+  driver: async (h, observe) => {
+    const responsive = await measure({ ...h, responsive: true })
+    const scalar = await measure({ ...h, scalarBreakpoint: h.width >= 700 })
+    observe(`measured`, { responsive, scalar })
+  },
+  check: (h, trace) => {
+    const m = trace.find((t) => t.checkpoint === `measured`)?.value as
+      | ResponsiveMeasured
+      | undefined
+    if (!m || m.responsive.status !== `ready` || m.scalar.status !== `ready`)
+      return violation(
+        `measured`,
+        `missing ready responsive or scalar theme`,
+        `chakra responsive theme`
+      )
+    for (const name of [
+      `text`,
+      `text-xs`,
+      `text-lg`,
+      `text-6xl`,
+      `heading-md`,
+      `heading-6xl`,
+      `input-md`,
+      `space-4`,
+      `badge`,
+    ]) {
+      const a = m.responsive.boxes[name],
+        b = m.scalar.boxes[name]
+      if (!a || !b)
+        return violation(
+          `measured`,
+          `missing ${name}`,
+          `chakra responsive theme`
+        )
+      for (const key of [
+        `fontSize`,
+        `lineHeight`,
+        `family`,
+        `weight`,
+        `padding`,
+        `paddingTop`,
+        `paddingBottom`,
+      ] as const) {
+        if (
+          typeof a[key] === `number`
+            ? !near(a[key] as number, b[key] as number)
+            : a[key] !== b[key]
+        )
+          return violation(
+            `measured`,
+            `${h.family} at ${h.width}px: ${name} ${key} ${a[key]}, scalar ${b[key]}`,
+            `chakra responsive theme`,
+            { actual: a[key], expected: b[key] }
+          )
+      }
+    }
+    const own = m.responsive.boxes[`responsive-text`],
+      expected = m.responsive.boxes[h.width >= 768 ? `text-lg` : `text-sm`]
+    if (!own || !expected)
+      return violation(
+        `measured`,
+        `missing responsive Text`,
+        `chakra responsive prop`
+      )
+    for (const key of [
+      `fontSize`,
+      `lineHeight`,
+      `paddingTop`,
+      `paddingBottom`,
+    ] as const)
+      if (!near(own[key], expected[key]))
+        return violation(
+          `measured`,
+          `${h.width}px: responsive Text ${key} ${own[key]}, expected ${expected[key]}`,
+          `chakra responsive prop`
+        )
+    const heading = m.responsive.boxes[`responsive-heading`]
+    const headingExpected =
+      m.responsive.boxes[h.width >= 768 ? `heading-lg` : `heading-sm`]
+    const space = m.responsive.boxes[`responsive-space`]
+    const spaceExpected =
+      m.responsive.boxes[h.width >= 768 ? `space-8` : `space-4`]
+    if (!heading || !headingExpected || !space || !spaceExpected)
+      return violation(
+        `measured`,
+        `missing responsive Heading or space`,
+        `chakra responsive prop`
+      )
+    for (const key of [
+      `fontSize`,
+      `lineHeight`,
+      `paddingTop`,
+      `paddingBottom`,
+    ] as const)
+      if (!near(heading[key], headingExpected[key]))
+        return violation(
+          `measured`,
+          `responsive Heading ${key} ${heading[key]}, expected ${headingExpected[key]}`,
+          `chakra responsive prop`
+        )
+    if (!near(space.padding, spaceExpected.padding))
+      return violation(
+        `measured`,
+        `responsive padding ${space.padding}, expected ${spaceExpected.padding}`,
+        `chakra responsive prop`
+      )
+    return pass
+  },
+  calibrations: [
+    {
+      name: `a responsive token stuck at another size`,
+      law: `chakra responsive theme`,
+      history: { enumerated: 0 },
+      corrupt: corruptResponsive(`text-lg`),
+    },
+    {
+      name: `a responsive prop selecting another size`,
+      law: `chakra responsive prop`,
+      history: { enumerated: 0 },
+      corrupt: corruptResponsive(`responsive-text`),
+    },
+  ],
 })
