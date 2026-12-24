@@ -84,6 +84,7 @@ interface Measured {
   boxes: Record<string, Box | null>
   layouts: Record<string, WidgetLayout | null>
   copies: number
+  combinedEllipsis: { text: boolean; paragraph: boolean; title: boolean }
 }
 
 const packageDir = (native: NodeRequire, name: string) => {
@@ -167,16 +168,26 @@ async function measure(h: History): Promise<Measured> {
   })
   await page.evaluate(() => document.fonts.ready)
   await settle(page)
+  await page
+    .waitForFunction(
+      () => {
+        const state = window.antdIntegration.combinedEllipsis()
+        return state.text && state.paragraph && state.title
+      },
+      undefined,
+      { timeout: 2000 }
+    )
+    .catch(() => undefined)
   const boxes = await page.evaluate(() => window.antdIntegration.measure())
   const layouts = await page.evaluate(() => window.antdIntegration.layouts())
   await page.evaluate(() => {
     for (const el of document.querySelectorAll(
-      `[data-m="copyable"] .ant-typography-copy, [data-m="copyable-text"] .ant-typography-copy`
+      `[data-m="copyable"] .ant-typography-copy, [data-m="copyable-text"] .ant-typography-copy, [data-m="combined-text"] .ant-typography-copy, [data-m="combined-paragraph"] .ant-typography-copy, [data-m="combined-title"] .ant-typography-copy`
     ))
       (el as HTMLElement).click()
   })
   await page
-    .waitForFunction(() => window.antdIntegration.copies() === 2, undefined, {
+    .waitForFunction(() => window.antdIntegration.copies() === 5, undefined, {
       timeout: 1000,
     })
     .catch(() => undefined)
@@ -185,6 +196,9 @@ async function measure(h: History): Promise<Measured> {
     boxes,
     layouts,
     copies: await page.evaluate(() => window.antdIntegration.copies()),
+    combinedEllipsis: await page.evaluate(() =>
+      window.antdIntegration.combinedEllipsis()
+    ),
   }
   return measured
 }
@@ -262,6 +276,12 @@ const required = [
   `copyable-text`,
   `copy-button`,
   `copy-text-button`,
+  `combined-text`,
+  `combined-paragraph`,
+  `combined-text-button`,
+  `combined-paragraph-button`,
+  `combined-title`,
+  `combined-title-button`,
   ...sizes.flatMap((s) => [
     `select-${s}`,
     `select-label-${s}`,
@@ -546,7 +566,20 @@ function check(
         r
       ) ??
       same(`copyable-text`, `text`, [`fontSize`, `lineHeight`, `family`], r) ??
-      same(`copyable`, `paragraph`, [`fontSize`, `lineHeight`, `family`], r)
+      same(`copyable`, `paragraph`, [`fontSize`, `lineHeight`, `family`], r) ??
+      same(`combined-text`, `text`, [`fontSize`, `lineHeight`, `family`], r) ??
+      same(
+        `combined-paragraph`,
+        `paragraph`,
+        [`fontSize`, `lineHeight`, `family`],
+        r
+      ) ??
+      same(
+        `combined-title`,
+        `ref:h2`,
+        [`fontSize`, `lineHeight`, `family`, `weight`],
+        r
+      )
     if (failure) return failure
     if (
       b.ellipsis.overflow !== `hidden` ||
@@ -568,10 +601,20 @@ function check(
         `${where}: paragraph ellipsis lost its two-line clamp`,
         r
       )
-    if (m.copies !== 2)
+    if (
+      !m.combinedEllipsis.text ||
+      !m.combinedEllipsis.paragraph ||
+      !m.combinedEllipsis.title
+    )
       return violation(
         `measured`,
-        `${where}: copy actions fired ${m.copies} times, expected 2`,
+        `${where}: combined ellipsis/copyable did not truncate every component`,
+        r
+      )
+    if (m.copies !== 5)
+      return violation(
+        `measured`,
+        `${where}: copy actions fired ${m.copies} times, expected 5`,
         r
       )
   }
@@ -615,9 +658,9 @@ oracleProperty({
   id: `antd-integration`,
   owns: [`src/typography/antd.ts#createAntdThemeOptions`],
   law: {
-    statement: `For every ready theme, real antd components (v5, cssVar mode) in the library's antd scope keep the theme's roles: Paragraph and Text are the body role, Title levels 1–5 the library's matching headings, Text's code the library's inline code; Button and Input keep antd's frames (24, 32, 40px for small, middle, large) whatever the input line box, and the Button label keeps antd's 400 weight at its size's step, sized from the face that renders at 400; strong and em inside Text keep its font size and family; a Modal, Popover and Dropdown in the scope's portals keep the same roles; and a Divider keeps the theme's large spacing unit (antd's large margin, bound to the rhythm). Select keeps antd's frames and its own size mapping, and its portalled options take the body role without prose list layout. Table cells and pagination text take the body role, without prose flow inside cells or changes to pagination frames. Text and Paragraph with ellipsis or copyable keep the body role, native truncation and copy actions; within one layout unit (${unit}px), in Chromium, Firefox and WebKit.`,
+    statement: `For every ready theme, real antd components (v5, cssVar mode) in the library's antd scope keep the theme's roles: Paragraph and Text are the body role, Title levels 1–5 the library's matching headings, Text's code the library's inline code; Button and Input keep antd's frames (24, 32, 40px for small, middle, large) whatever the input line box, and the Button label keeps antd's 400 weight at its size's step, sized from the face that renders at 400; strong and em inside Text keep its font size and family; a Modal, Popover and Dropdown in the scope's portals keep the same roles; and a Divider keeps the theme's large spacing unit (antd's large margin, bound to the rhythm). Select keeps antd's frames and its own size mapping, and its portalled options take the body role without prose list layout. Table cells and pagination text take the body role, without prose flow inside cells or changes to pagination frames. Text and Paragraph with ellipsis or copyable keep the body role, and a Title with both keeps its heading role; truncation and copy actions remain functional where enabled; within one layout unit (${unit}px), in Chromium, Firefox and WebKit.`,
     authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: cover the component libraries. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-14: everything follows the theme, but widget lists do not take prose layout. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-17: integrations use the component library's own mechanisms. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18: bind the library's spacing scale to the theme's rhythm. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: buttons keep their library's weight, sized from the face that renders at it. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic keep the font designer's sizing. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host keeps its content box. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the input line box covers the face's ink in every clipping engine, and a taller line box spills into the padding.`,
-    limits: `antd 5.29.3 at its default algorithm, base 16px, three bundled faces at weight 400 and leading 0.8, 1.25 and 1.6, DPR 1, the configured browser on its OS. Select single mode, Table default size and standard pagination, single-line Text ellipsis, two-line Paragraph ellipsis and Text/Paragraph copyable are covered. Other Select modes, Table configurations, ellipsis/copyable combinations, editable, Text sizes other than the body (SM, LG, XL), Badge, Tooltip, Menu items, colour schemes, custom (non-token) sizes and responsive breakpoints are not covered.`,
+    limits: `antd 5.29.3 at its default algorithm, base 16px, three bundled faces at weight 400 and leading 0.8, 1.25 and 1.6, DPR 1, the configured browser on its OS. Select single mode, Table default size and standard pagination, single-line Text ellipsis, two-line Paragraph ellipsis, Text/Paragraph copyable, alone and together, and Title level 2 with both are covered. Other Select modes, Table configurations, other ellipsis options, editable, Text sizes other than the body (SM, LG, XL), Badge, Tooltip, Menu items, colour schemes, custom (non-token) sizes and responsive breakpoints are not covered.`,
   },
   histories: {
     enumerated: families.flatMap((family) =>
@@ -760,6 +803,27 @@ oracleProperty({
         ...box,
         fontSize: box.fontSize + 1,
       })),
+    },
+    {
+      name: `combined ellipsis and copyable does not truncate`,
+      law: laws.typographyProps,
+      history: { enumerated: 4 },
+      corrupt: (trace) =>
+        trace.map((t) =>
+          t.checkpoint === `measured`
+            ? {
+                ...t,
+                value: {
+                  ...(t.value as Measured),
+                  combinedEllipsis: {
+                    text: false,
+                    paragraph: true,
+                    title: true,
+                  },
+                },
+              }
+            : t
+        ),
     },
     {
       name: `copy action does not fire`,

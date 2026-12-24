@@ -62,9 +62,11 @@ const antdSize = { sm: `small`, md: `middle`, lg: `large` } as const
 let root: ReturnType<typeof createRoot> | undefined
 let status: string | undefined
 let copies = 0
+let combinedEllipsis = { text: false, paragraph: false, title: false }
 
 export function mount(plan: AntdPlan) {
   copies = 0
+  combinedEllipsis = { text: false, paragraph: false, title: false }
   const theme = new TypographyCore(
     {
       baseFontSize: `${plan.base}px` as const,
@@ -152,6 +154,44 @@ export function mount(plan: AntdPlan) {
           >
             A long paragraph that wraps and truncates after two lines of text
           </Typography.Paragraph>
+          <Typography.Text
+            ellipsis={{
+              onEllipsis: (value) => {
+                combinedEllipsis.text = value
+              },
+            }}
+            copyable={{ onCopy: () => copies++ }}
+            data-m="combined-text"
+            style={{ width: 120 }}
+          >
+            A long copyable label that must be truncated
+          </Typography.Text>
+          <Typography.Paragraph
+            ellipsis={{
+              rows: 2,
+              onEllipsis: (value) => {
+                combinedEllipsis.paragraph = value
+              },
+            }}
+            copyable={{ onCopy: () => copies++ }}
+            data-m="combined-paragraph"
+            style={{ width: 120 }}
+          >
+            A long copyable paragraph that wraps and truncates after two lines
+          </Typography.Paragraph>
+          <Typography.Title
+            level={2}
+            ellipsis={{
+              onEllipsis: (value) => {
+                combinedEllipsis.title = value
+              },
+            }}
+            copyable={{ onCopy: () => copies++ }}
+            data-m="combined-title"
+            style={{ width: 150 }}
+          >
+            A long copyable heading that must be truncated
+          </Typography.Title>
           <div data-m="select-host">
             {sizes.map((size) => (
               <Select
@@ -306,6 +346,9 @@ export function measure(): Record<string, Box | null> {
     "table-page-frame": `[data-m="table"] .ant-pagination-item`,
     "copy-button": `[data-m="copyable"] .ant-typography-copy`,
     "copy-text-button": `[data-m="copyable-text"] .ant-typography-copy`,
+    "combined-text-button": `[data-m="combined-text"] .ant-typography-copy`,
+    "combined-paragraph-button": `[data-m="combined-paragraph"] .ant-typography-copy`,
+    "combined-title-button": `[data-m="combined-title"] .ant-typography-copy`,
   }
   for (const [name, selector] of Object.entries(selectors))
     out[name] = box(document.querySelector(selector))
@@ -356,6 +399,11 @@ declare global {
       layouts: typeof layouts
       status: () => string | undefined
       copies: () => number
+      combinedEllipsis: () => {
+        text: boolean
+        paragraph: boolean
+        title: boolean
+      }
     }
   }
 }
@@ -365,4 +413,5 @@ window.antdIntegration = {
   layouts,
   status: () => status,
   copies: () => copies,
+  combinedEllipsis: () => combinedEllipsis,
 }

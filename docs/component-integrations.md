@@ -311,10 +311,11 @@ if (antd.status === "ready") {
 
 Verification: `oracles/antd-integration.oracle.test.ts` (roles, frames, button
 labels, emphasis, portals, spacing, single Select, default Table with standard
-pagination, Text and Paragraph ellipsis and copyable), the antd column of
+pagination, Text and Paragraph ellipsis and copyable, alone and together, and
+Title level 2 with both), the antd column of
 `oracles/adapter-parity.oracle.test.ts`, and the antd host of
 `oracles/input-line-box.oracle.test.ts`. Not yet covered: other Select modes,
-Table configurations, ellipsis/copyable combinations, editable, other antd
+Table configurations, other ellipsis options, editable, other antd
 components, custom (non-token) sizes, responsive breakpoints in antd's own
 tokens beyond the shared ones, and colour schemes.
 
