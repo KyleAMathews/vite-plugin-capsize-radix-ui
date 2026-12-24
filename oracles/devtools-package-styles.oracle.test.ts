@@ -1,3 +1,5 @@
+// oracle-browsers: chromium
+
 /**
  * Bundled DevTools keep fixed panel and popup typography while leaving the
  * host's styles alone. This owns buildDevtools's emitted stylesheet at mount

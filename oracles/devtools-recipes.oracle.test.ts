@@ -1,3 +1,5 @@
+// oracle-browsers: chromium
+
 import { fileURLToPath } from "node:url"
 /**
  * Recipe controls edit the same authored model the engine accepts. This owns

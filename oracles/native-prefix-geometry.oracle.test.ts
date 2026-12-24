@@ -1,3 +1,5 @@
+// oracle-browsers: chromium
+
 /**
  * Native responsive Text/Heading blocks and inline Text retain authored
  * reference leading through native prefixes and cumulative theme minima.

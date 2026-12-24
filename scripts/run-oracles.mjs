@@ -1,6 +1,6 @@
 // Run the reference oracle suite as duration-balanced parallel shards.
 //
-//   node scripts/run-oracles.mjs [--shards 4] [--chunk 90] [--plan] [--quick] [files...]
+//   node scripts/run-oracles.mjs [--shards 4] [--chunk 90] [--plan] [--list-files] [--quick] [files...]
 //   node scripts/run-oracles.mjs --select selection.json [--measured-out run.json] [--no-record] [--shards 2]
 //     (--select: file -> null, a test-name regex, or {properties, tests}; see below)
 //   node scripts/run-oracles.mjs --hosts a.ssh,b.ssh --per-host 3 --remote-dir ~/work/repo
@@ -182,6 +182,14 @@ const remoteDir = option(`--remote-dir`, `~/work/typography-next`)
 const env = option(`--env`, ``).split(`,`).filter(Boolean)
 const shellQuote = (s) => `'${s.replace(/'/g, `'\\''`)}'`
 const envPairs = env.map((e) => e.split(/=(.*)/s).slice(0, 2))
+// The lane's inherited browser is a receiving premise too, including on a
+// remote host whose environment is otherwise independent of this process.
+if (
+  !envPairs.some(([key]) => key === `ORACLE_BROWSER`) &&
+  process.env.ORACLE_BROWSER
+)
+  envPairs.push([`ORACLE_BROWSER`, process.env.ORACLE_BROWSER])
+const browser = Object.fromEntries(envPairs).ORACLE_BROWSER ?? `chromium`
 // --pool: slices of --per-host shards, one pool job each.
 const pool = Number(option(`--pool`, 0))
 const poolCores = Number(option(`--pool-cores`, 5))
@@ -233,6 +241,7 @@ const chunk = Number(option(`--chunk`, 90))
 const shardTimeout = Number(option(`--shard-timeout`, 0))
 const timedOut = []
 const planOnly = flag(`--plan`)
+const listFiles = flag(`--list-files`)
 const quick = flag(`--quick`)
 // Other engines or premises: plan from the recorded durations, record none.
 const noRecord = flag(`--no-record`)
@@ -278,6 +287,23 @@ let files = selection
         ...included(`oracles`, /\.oracle\.test\.(ts|tsx|mjs)$/),
         ...included(`tests`, /\.test\.ts$/),
       ].sort()
+// Whole-file receiving restrictions belong to the oracles, not to the
+// scheduler. Files without a declaration remain eligible in every lane.
+// --env is also what the shard receives and takes precedence over the parent.
+files = files.filter((file) => {
+  const text = fs.readFileSync(file, `utf8`)
+  const declaration = /^\/\/ oracle-browsers: ([\w, -]+)\s*$/m.exec(text)
+  return !declaration || declaration[1].split(/[,\s]+/).includes(browser)
+})
+if (listFiles) {
+  if (files.length) console.log(files.join(`\n`))
+  process.exit(0)
+}
+if (!files.length) {
+  console.log(`0 files selected for ${browser}`)
+  if (measuredOut) fs.writeFileSync(measuredOut, `{}`)
+  process.exit(0)
+}
 
 // Units: one per property id (the first name segment) of each file.
 // Listing imports every file (about 90s), so it is cached by file contents.
@@ -717,7 +743,7 @@ await Promise.all(
       ])
       await run(`ssh`, [
         host,
-        `cd ${remoteDir} && ${env.map((e) => e.replace(/=(.*)/s, (_, v) => `=${shellQuote(v)}`)).join(` `)} PATH=$HOME/.local/bin:$PATH node scripts/run-oracles.mjs --shard /tmp/oracle-shard-${process.pid}-${i}.json`,
+        `cd ${remoteDir} && ${envPairs.map(([k, v]) => `${k}=${shellQuote(v)}`).join(` `)} PATH=$HOME/.local/bin:$PATH node scripts/run-oracles.mjs --shard /tmp/oracle-shard-${process.pid}-${i}.json`,
       ])
       await run(`rsync`, [`-az`, `${host}:${shard.out}/`, `${shard.out}/`])
     }

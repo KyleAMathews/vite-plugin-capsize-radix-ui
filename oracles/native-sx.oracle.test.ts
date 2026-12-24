@@ -1,3 +1,5 @@
+// oracle-browsers: chromium
+
 /**
  * Native same-element sx font-size stays physical on MUI Typography roots,
  * checked after each live render and native/recipe viewport update. This owns

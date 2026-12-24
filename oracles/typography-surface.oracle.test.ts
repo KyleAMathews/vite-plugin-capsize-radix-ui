@@ -1,3 +1,5 @@
+// oracle-browsers: chromium
+
 /**
  * The facade's adopted CSS-handoff law owes an updated selected style node and
  * its scoped typography after each injectStyles call. This receiving extension

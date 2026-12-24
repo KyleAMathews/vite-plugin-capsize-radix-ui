@@ -1,3 +1,5 @@
+// oracle-browsers: chromium
+
 /**
  * These oracles own the built App's capability gate, reference comparison and
  * token/prose adoption at its settled ready/error checkpoint. They observe the

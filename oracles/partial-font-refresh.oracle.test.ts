@@ -1,3 +1,5 @@
+// oracle-browsers: chromium
+
 /**
  * This oracle owns automatic native-input correction after the selected
  * face loads, including a still-pending unrelated face. It calls the public

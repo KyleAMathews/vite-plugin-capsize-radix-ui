@@ -1,3 +1,5 @@
+// oracle-browsers: chromium
+
 /**
  * Measured native code keeps its automatic lowercase relationship and authored
  * line height through cumulative viewport and named-container recipes. This

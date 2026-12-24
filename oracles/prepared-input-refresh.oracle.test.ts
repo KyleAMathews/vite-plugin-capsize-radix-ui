@@ -1,3 +1,5 @@
+// oracle-browsers: chromium
+
 /**
  * Prepared native-input faces owe the same selected-face refresh and disposal
  * guarantees as original sources. This receives the original → prepared ordinary

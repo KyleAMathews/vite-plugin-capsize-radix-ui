@@ -1,3 +1,5 @@
+// oracle-browsers: chromium
+
 /**
  * Native responsive source/code rendering follows the active scalar theme when
  * exact font-weight evidence becomes absent or returns. This strengthens the
