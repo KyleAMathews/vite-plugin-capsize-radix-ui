@@ -38,6 +38,11 @@ emits. Density scales both names identically. The selected context also exposes
 `--type-rhythm`, `--type-block-gap`, list/quote spacing, reference sizes and body/
 heading line heights. These prose values are independent of density.
 
+For Select, apply `controlProps` and `labelProps` to its trigger and label, and
+`portalProps` to `Select.Popup`. Options inherit body typography without prose
+list indentation or margins; your app owns the trigger and popup frames and
+option spacing. See the [Select example and certificate](component-integrations.md#base-ui-initial-headless-adapter).
+
 See [the shared token contract](spacing-tokens.md) for the complete tables,
 context/DevTools handoff, native framework scale differences and the profile
 corrections required by custom prose composition. Prose at any depth inside

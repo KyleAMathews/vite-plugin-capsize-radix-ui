@@ -446,7 +446,42 @@ types. Attach `observeControlInputs` to each mounted root and popup, as describe
 below, to synchronize native-editor baselines. The paint limitations below still
 apply; a centered editor is not an all-glyph clipping guarantee.
 
-Spread `base.portalProps` on each portalled `Dialog.Popup` or other supported
+For a Select, use the same control and label props on the trigger and put
+`portalProps` on the popup (not just the positioner):
+
+```tsx
+import { Select } from "@base-ui/react/select"
+
+// Inside the ready root, with base from above:
+<Select.Root defaultValue="one">
+  <Select.Trigger
+    {...base.controlProps}
+    aria-label="Choice"
+    className={`${base.controlProps.className} settings-select-trigger`}
+  >
+    <span {...base.labelProps}><Select.Value /></span>
+  </Select.Trigger>
+  <Select.Portal>
+    <Select.Positioner>
+      <Select.Popup
+        {...base.portalProps}
+        className={`${base.portalProps.className} settings-select-popup`}
+      >
+        <Select.List>
+          <Select.Item value="one"><Select.ItemText>First</Select.ItemText></Select.Item>
+          <Select.Item value="two"><Select.ItemText>Second</Select.ItemText></Select.Item>
+        </Select.List>
+      </Select.Popup>
+    </Select.Positioner>
+  </Select.Portal>
+</Select.Root>
+```
+
+The app supplies trigger flex alignment, dimensions, popup frame, option spacing,
+decoration and icons. Options inherit the theme's body text; listbox and option
+roles do not acquire prose list indentation, markers or item margins.
+
+Spread `base.portalProps` on each portalled `Dialog.Popup` or supported
 receiving popup. Native CSS `@scope` and the returned `data-typography-scope`
 markers prevent outer rules from crossing marked nested roots, including a
 popup mounted inside another theme's prose. Keep the markers when merging props.
@@ -459,13 +494,16 @@ spacing ladder. The adapter keeps authored frame dimensions and chosen font
 scale/leading; it does not silently enlarge a tight frame or hide overflow.
 Reference-space label protection can extend outside a frame that is too small.
 
-The initial receiving certificate covers Base UI1.8 Button/Input/Dialog and
-ordinary semantic HTML against the same four-law oracle. The demo now includes
-Base UI and shadcn beside Radix/MUI. It does not certify Select popups, custom
-render elements, every mobile component layout, other host versions, or mixed
-nesting with unmarked Radix/MUI
-or raw CSS output. Those remain explicit roadmap work. The adapter evidence is
-`docs/evidence/base-ui-20261122/README.md`.
+The initial receiving certificate covers Base UI 1.8 Button/Input/Dialog and
+ordinary semantic HTML against the same four-law oracle. The separate
+`oracles/base-ui-select.oracle.test.ts` covers the Select trigger and portalled
+popup with two options, including the default div slots and ul/li render slots,
+three fonts and profiles, and a portal inside a marked neighboring scope. It
+tests typography and authored frames, not Select interaction or native paint.
+The demo includes Base UI and shadcn beside Radix/MUI. Other custom render
+elements, every mobile component layout, other host versions, mixed nesting with
+unmarked Radix/MUI, and raw CSS output remain uncertified. The initial adapter
+evidence is `docs/evidence/base-ui-20261122/README.md`.
 
 ## Shadcn (initial Tailwind 4 adapter)
 
