@@ -48,17 +48,17 @@ export function flowRootRules(scope: string): StyleRules {
       "--type-flow-pad-start": `initial`,
       "--type-flow-pad-end": `initial`,
     },
-    // A flow child's box is its reference line box (2026-12-16). The pads
-    // stay raw: they read the current font's x height and the role's line
-    // halves, and rounding them would amplify sub-pixel differences between
-    // compared states into whole layout units — the fallback face's residual
-    // (the font-loading law's exact x-height match) and a container's snapped
-    // render against a theme compiled at the inherited size (the
-    // container-size-receiving law). The element's own line lands on the
-    // layout unit (text-style.ts's line-height), which is what the engine's
-    // per-line rounding accumulates.
+    // A flow child's box is its reference line box (2026-12-16). Keep the
+    // line halves and final pads raw: rounding either amplifies a container's
+    // snapped render against a theme compiled at the inherited size (the
+    // container-size-receiving law). Snap only the current font's ex operand
+    // before subtracting it. On Linux Chromium the exact Instrument Serif
+    // fallback and the web face left padding values 0.00031px apart on either
+    // side of a layout-unit boundary; the resulting one-unit difference in
+    // each body box accumulated at the following baseline. The element's own
+    // line also lands on the layout unit (text-style.ts's line-height).
     [`${parent} > *`]: {
-      "--type-flow-pad-start": `max(0px, calc(var(--type-line-start) - 1ex))`,
+      "--type-flow-pad-start": `max(0px, calc(var(--type-line-start) - round(nearest, 1ex, 0.015625px)))`,
       "--type-flow-pad-end": `max(0px, var(--type-line-end))`,
     },
     // A paragraph without text has no text box: an empty one, or one whose
