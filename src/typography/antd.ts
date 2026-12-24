@@ -208,6 +208,81 @@ function antdStyles(
     })
   )
 
+  // Select's small and middle sizes both use fontSize; large uses fontSizeLG.
+  // The selector's own reset redeclares font-size, so let it inherit the
+  // normalized size while leaving its frame and centering to antd.
+  const select = `${scope} .ant-select.ant-select`
+  rules.push(
+    rule(select, {
+      ...control(`button`),
+      "--type-font-normal-ratio": buttonRatio,
+      "--type-font-italic-ratio": buttonItalicRatio,
+      "--type-font-bold-ratio": buttonRatio,
+      "--type-font-bold-italic-ratio": buttonItalicRatio,
+      "--type-reference-size": `var(--type-size-3)`,
+      "font-size": activeFontSize,
+    }),
+    rule(`${select}.ant-select-lg`, {
+      "--type-reference-size": `var(--type-size-4)`,
+      "font-size": activeFontSize,
+    }),
+    rule(`${select} .ant-select-selector`, { "font-size": `inherit` }),
+    rule(`${select} .ant-select-selector .ant-select-selection-search-input`, {
+      "font-size": `inherit`,
+    })
+  )
+  // The popup is a listbox, not a prose list. Only bind its option text;
+  // antd retains the option padding and list layout.
+  rules.push(
+    rule(
+      `${scope}.ant-select-dropdown .ant-select-item-option, ${scope} .ant-select-dropdown .ant-select-item-option`,
+      {
+        ...faceContext(typography, `var(--type-size-3)`),
+        "font-family": portableFontFamily(typography, `body`),
+        "line-height": `var(--type-line-height-3)`,
+      }
+    )
+  )
+
+  // Table's own cell-font-size token is independent of the global font token.
+  // Set the body role on its table and pagination, without changing cell frames.
+  rules.push(
+    rule(
+      `${scope} .ant-table-wrapper .ant-table, ${scope} .ant-table-wrapper .ant-table table, ${scope} .ant-table-wrapper .ant-pagination`,
+      {
+        ...faceContext(typography, `var(--type-size-3)`),
+        "font-family": portableFontFamily(typography, `body`),
+        "line-height": `var(--type-line-height-3)`,
+      }
+    ),
+    rule(
+      `${scope} .ant-table-wrapper .ant-pagination-total-text, ${scope} .ant-table-wrapper .ant-pagination-item a`,
+      {
+        display: `inline-flex`,
+        "align-items": `center`,
+        "line-height": `var(--type-line-height-3)`,
+      }
+    ),
+    // Pagination's li elements are controls, not prose list items.
+    rule(`${scope} .ant-table-wrapper .ant-pagination > li`, {
+      "margin-block": `0`,
+    }),
+    rule(`${scope} .ant-table-wrapper .ant-pagination-item a`, {
+      height: `100%`,
+      width: `100%`,
+      "box-sizing": `border-box`,
+      "justify-content": `center`,
+    }),
+    rule(
+      `${scope} .ant-table-wrapper .ant-table-cell :is(p, div.ant-typography)`,
+      {
+        "margin-block": `0`,
+        "padding-block": `0`,
+        "text-box": `normal`,
+      }
+    )
+  )
+
   // The editor is the input line box. Its face is the input's, and its frame
   // is antd's: the content box stays the frame less its border and padding,
   // and a taller line box spills past it (content boxes do not clip;
@@ -287,11 +362,12 @@ function antdStyles(
  * Scoped CSS for antd (v5, cssVar mode), plus its ConfigProvider theme and
  * props for the app's wrapper and each portalled popup. antd's CSS variables
  * (font sizes, line heights, headings, families, weights, margins) take the
- * theme's values inside the scope, and its Text, Title, Paragraph, code, Button
- * and Input take the face normalization. antd's size props (`size`, `level`)
- * keep selecting their sizes. Frames stay antd's. Spread `rootProps` on a
- * wrapper inside `ConfigProvider theme={antd.theme}`, and pass `portalProps`
- * as `rootClassName` to each popup (Modal, Popover, Dropdown).
+ * theme's values inside the scope, and its Text, Title, Paragraph, code,
+ * Button, Input, Select and Table take the face normalization. antd's size props
+ * (`size`, `level`) keep selecting their sizes. Frames stay antd's. Spread
+ * `rootProps` on a wrapper inside `ConfigProvider theme={antd.theme}`, and pass
+ * `portalProps` as `rootClassName` to each popup (Modal, Popover, Dropdown,
+ * Select).
  * No antd or React runtime is imported. Unverified Inter-normal evidence
  * returns no CSS.
  */

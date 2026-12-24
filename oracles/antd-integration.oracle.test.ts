@@ -14,8 +14,17 @@
  *   that renders at 400;
  * - emphasis keeps the surrounding em: strong and em inside Text have the
  *   Text's font size and family;
+ * - Select keeps antd's sizes and frames; its portalled options use body text
+ *   and keep the native widget-list layout. Table cells and pagination carry
+ *   body text, with no prose flow inside cells and unchanged pagination frames;
+ * - Typography ellipsis and copyable retain their body role and behavior;
  * - portals: a Modal, Popover and Dropdown opened in the scope's portals keep the
  *   same roles as the references, through their portalProps.
+ *
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-14: everything
+ * follows the theme, but widgets do not take prose list layout.
+ * Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-17: integrations
+ * reach the same styles through the library's own mechanisms.
  *
  * ```ts
  * const antd = createAntdThemeOptions(theme, { className: `typography` })
@@ -40,7 +49,7 @@ import {
   receivingBrowserChoice,
 } from "./browser-launch"
 import { codeAnchors, codeFontSources } from "./code-font-inputs"
-import type { Box } from "./antd-integration-fixture"
+import type { Box, WidgetLayout } from "./antd-integration-fixture"
 import { settle } from "./settle"
 import { Typography } from "../src/typography/typography"
 import { integrationSpacingUnit } from "../src/typography/integration-spacing"
@@ -73,6 +82,8 @@ interface History {
 interface Measured {
   status: string | undefined
   boxes: Record<string, Box | null>
+  layouts: Record<string, WidgetLayout | null>
+  copies: number
 }
 
 const packageDir = (native: NodeRequire, name: string) => {
@@ -156,10 +167,26 @@ async function measure(h: History): Promise<Measured> {
   })
   await page.evaluate(() => document.fonts.ready)
   await settle(page)
-  return {
+  const boxes = await page.evaluate(() => window.antdIntegration.measure())
+  const layouts = await page.evaluate(() => window.antdIntegration.layouts())
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll(
+      `[data-m="copyable"] .ant-typography-copy, [data-m="copyable-text"] .ant-typography-copy`
+    ))
+      (el as HTMLElement).click()
+  })
+  await page
+    .waitForFunction(() => window.antdIntegration.copies() === 2, undefined, {
+      timeout: 1000,
+    })
+    .catch(() => undefined)
+  const measured = {
     status: await page.evaluate(() => window.antdIntegration.status()),
-    boxes: await page.evaluate(() => window.antdIntegration.measure()),
+    boxes,
+    layouts,
+    copies: await page.evaluate(() => window.antdIntegration.copies()),
   }
+  return measured
 }
 
 /** The same theme in Node: its tokens are the model's scale. */
@@ -204,6 +231,9 @@ const laws = {
   emphasis: `antd emphasis`,
   portals: `antd portal roles`,
   spacing: `antd spacing scale`,
+  select: `antd Select theme and widget layout`,
+  table: `antd Table body text`,
+  typographyProps: `antd Typography ellipsis and copyable`,
 } as const
 
 /** Every element the fixture renders; a missing one fails, it is not skipped. */
@@ -226,6 +256,26 @@ const required = [
   `popover-text`,
   `dropdown-text`,
   `divider`,
+  `ellipsis`,
+  `ellipsis-paragraph`,
+  `copyable`,
+  `copyable-text`,
+  `copy-button`,
+  `copy-text-button`,
+  ...sizes.flatMap((s) => [
+    `select-${s}`,
+    `select-label-${s}`,
+    `select-search-${s}`,
+  ]),
+  `select-option`,
+  `table-header`,
+  `table-cell`,
+  `table-paragraph`,
+  `table-paragraph-second`,
+  `table-typography`,
+  `table-total`,
+  `table-page`,
+  `table-page-frame`,
 ]
 
 function check(
@@ -366,6 +416,166 @@ function check(
     }
   }
 
+  // Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-14: widget
+  // list text follows the theme; its layout is not prose list layout.
+  // Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-17: adapters
+  // reach those styles through the component library's own mechanisms.
+  if (!only || only === laws.select) {
+    const r = laws.select
+    for (const size of sizes) {
+      const label = b[`select-label-${size}`]
+      // antd/es/select/style/single.js keeps fontSize for small and middle;
+      // large selects fontSizeLG. Its frames still change at all three sizes.
+      const selectStep = size === `lg` ? 4 : 3
+      const expected =
+        tokens[selectStep - 1].fontSize * renderedFaceRatio(h.family, 400)
+      if (!near(label.fontSize, expected) || label.family !== b[`ref:p`].family)
+        return violation(
+          `measured`,
+          `${where}: Select ${size} label ${label.fontSize}px ${label.family}, expected ${expected}px ${b[`ref:p`].family}`,
+          r
+        )
+      const search = b[`select-search-${size}`]
+      if (!near(search.fontSize, expected) || search.family !== label.family)
+        return violation(
+          `measured`,
+          `${where}: Select ${size} search ${search.fontSize}px ${search.family}, expected ${expected}px ${label.family}`,
+          r
+        )
+      if (!near(b[`select-${size}`].height, frames[size]))
+        return violation(
+          `measured`,
+          `${where}: Select ${size} frame ${b[`select-${size}`].height}px, expected ${frames[size]}px`,
+          r
+        )
+    }
+    const failure = same(
+      `select-option`,
+      `ref:p`,
+      [`fontSize`, `lineHeight`, `family`],
+      r
+    )
+    if (failure) return failure
+    for (const [name, ref] of [
+      [`option`, `nativeOption`],
+      [`list`, `nativeList`],
+    ] as const) {
+      const actual = m.layouts[name]
+      const expected = m.layouts[ref]
+      if (!actual || !expected)
+        return violation(
+          `measured`,
+          `${where}: missing Select ${name} or native layout`,
+          r
+        )
+      for (const key of Object.keys(expected) as (keyof WidgetLayout)[]) {
+        const [a, e] = [actual[key], expected[key]]
+        const ok = typeof a === `number` ? near(a, e as number) : a === e
+        if (!ok)
+          return violation(
+            `measured`,
+            `${where}: Select ${name} ${key} ${a}, native ${e}`,
+            r
+          )
+      }
+    }
+  }
+
+  // Table cells and pagination carry body text, without prose flow in cells.
+  if (!only || only === laws.table) {
+    const r = laws.table
+    const failure =
+      same(`table-header`, `ref:p`, [`fontSize`, `lineHeight`, `family`], r) ??
+      same(`table-cell`, `ref:p`, [`fontSize`, `lineHeight`, `family`], r) ??
+      same(
+        `table-paragraph`,
+        `ref:p`,
+        [`fontSize`, `lineHeight`, `family`],
+        r
+      ) ??
+      same(
+        `table-typography`,
+        `ref:p`,
+        [`fontSize`, `lineHeight`, `family`],
+        r
+      ) ??
+      same(`table-total`, `ref:p`, [`fontSize`, `lineHeight`, `family`], r) ??
+      same(`table-page`, `ref:p`, [`fontSize`, `lineHeight`, `family`], r)
+    if (failure) return failure
+    for (const name of [`table-total`, `table-page-frame`]) {
+      if (!near(b[name].height, frames.md))
+        return violation(
+          `measured`,
+          `${where}: ${name} frame ${b[name].height}px, expected ${frames.md}px`,
+          r
+        )
+      if (!near(b[name].marginBottom, 0))
+        return violation(
+          `measured`,
+          `${where}: ${name} has prose list margin ${b[name].marginBottom}px`,
+          r
+        )
+    }
+    for (const name of [
+      `table-paragraph`,
+      `table-paragraph-second`,
+      `table-typography`,
+    ])
+      for (const key of [
+        `marginTop`,
+        `marginBottom`,
+        `paddingTop`,
+        `paddingBottom`,
+      ] as const)
+        if (!near(b[name][key], 0))
+          return violation(
+            `measured`,
+            `${where}: ${name} ${key} ${b[name][key]}px, expected no prose flow`,
+            r
+          )
+  }
+
+  if (!only || only === laws.typographyProps) {
+    const r = laws.typographyProps
+    const failure =
+      same(`ellipsis`, `text`, [`fontSize`, `lineHeight`, `family`], r) ??
+      same(
+        `ellipsis-paragraph`,
+        `paragraph`,
+        [`fontSize`, `lineHeight`, `family`],
+        r
+      ) ??
+      same(`copyable-text`, `text`, [`fontSize`, `lineHeight`, `family`], r) ??
+      same(`copyable`, `paragraph`, [`fontSize`, `lineHeight`, `family`], r)
+    if (failure) return failure
+    if (
+      b.ellipsis.overflow !== `hidden` ||
+      b.ellipsis.textOverflow !== `ellipsis` ||
+      b.ellipsis.scrollWidth <= b.ellipsis.clientWidth
+    )
+      return violation(
+        `measured`,
+        `${where}: ellipsis lost its native truncation`,
+        r
+      )
+    if (
+      b[`ellipsis-paragraph`].lineClamp !== `2` ||
+      b[`ellipsis-paragraph`].scrollHeight <=
+        b[`ellipsis-paragraph`].clientHeight
+    )
+      return violation(
+        `measured`,
+        `${where}: paragraph ellipsis lost its two-line clamp`,
+        r
+      )
+    if (m.copies !== 2)
+      return violation(
+        `measured`,
+        `${where}: copy actions fired ${m.copies} times, expected 2`,
+        r
+      )
+  }
+
   if (!only || only === laws.portals) {
     const r = laws.portals
     const failure =
@@ -405,9 +615,9 @@ oracleProperty({
   id: `antd-integration`,
   owns: [`src/typography/antd.ts#createAntdThemeOptions`],
   law: {
-    statement: `For every ready theme, real antd components (v5, cssVar mode) in the library's antd scope keep the theme's roles: Paragraph and Text are the body role, Title levels 1–5 the library's matching headings, Text's code the library's inline code; Button and Input keep antd's frames (24, 32, 40px for small, middle, large) whatever the input line box, and the Button label keeps antd's 400 weight at its size's step, sized from the face that renders at 400; strong and em inside Text keep its font size and family; a Modal, Popover and Dropdown in the scope's portals keep the same roles; and a Divider keeps the theme's large spacing unit (antd's large margin, bound to the rhythm); within one layout unit (${unit}px), in Chromium, Firefox and WebKit.`,
-    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: cover the component libraries. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18: bind the library's spacing scale to the theme's rhythm. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: buttons keep their library's weight, sized from the face that renders at it. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic keep the font designer's sizing. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host keeps its content box. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the input line box covers the face's ink in every clipping engine, and a taller line box spills into the padding.`,
-    limits: `antd 5.29.3 at its default algorithm, base 16px, three bundled faces at weight 400 and leading 0.8, 1.25 and 1.6, DPR 1, the configured browser on its OS. Text sizes other than the body (SM, LG, XL), Typography's other props (ellipsis, copyable, editable), Badge, Select, Tooltip, Menu items, colour schemes, custom (non-token) sizes and responsive breakpoints are not covered.`,
+    statement: `For every ready theme, real antd components (v5, cssVar mode) in the library's antd scope keep the theme's roles: Paragraph and Text are the body role, Title levels 1–5 the library's matching headings, Text's code the library's inline code; Button and Input keep antd's frames (24, 32, 40px for small, middle, large) whatever the input line box, and the Button label keeps antd's 400 weight at its size's step, sized from the face that renders at 400; strong and em inside Text keep its font size and family; a Modal, Popover and Dropdown in the scope's portals keep the same roles; and a Divider keeps the theme's large spacing unit (antd's large margin, bound to the rhythm). Select keeps antd's frames and its own size mapping, and its portalled options take the body role without prose list layout. Table cells and pagination text take the body role, without prose flow inside cells or changes to pagination frames. Text and Paragraph with ellipsis or copyable keep the body role, native truncation and copy actions; within one layout unit (${unit}px), in Chromium, Firefox and WebKit.`,
+    authority: `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: cover the component libraries. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-14: everything follows the theme, but widget lists do not take prose layout. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-17: integrations use the component library's own mechanisms. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-18: bind the library's spacing scale to the theme's rhythm. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: buttons keep their library's weight, sized from the face that renders at it. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-08: bold and italic keep the font designer's sizing. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-11: a fixed-height host keeps its content box. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the input line box covers the face's ink in every clipping engine, and a taller line box spills into the padding.`,
+    limits: `antd 5.29.3 at its default algorithm, base 16px, three bundled faces at weight 400 and leading 0.8, 1.25 and 1.6, DPR 1, the configured browser on its OS. Select single mode, Table default size and standard pagination, single-line Text ellipsis, two-line Paragraph ellipsis and Text/Paragraph copyable are covered. Other Select modes, Table configurations, ellipsis/copyable combinations, editable, Text sizes other than the body (SM, LG, XL), Badge, Tooltip, Menu items, colour schemes, custom (non-token) sizes and responsive breakpoints are not covered.`,
   },
   histories: {
     enumerated: families.flatMap((family) =>
@@ -421,6 +631,147 @@ oracleProperty({
   driver: async (h, observe) => observe(`measured`, await measure(h)),
   check: (h, trace) => check(h, trace),
   calibrations: [
+    {
+      name: `Select option at the wrong size`,
+      law: laws.select,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`select-option`, (box) => ({
+        ...box,
+        fontSize: box.fontSize + 1,
+      })),
+    },
+    {
+      name: `Select option takes prose padding`,
+      law: laws.select,
+      history: { enumerated: 4 },
+      corrupt: (trace) =>
+        trace.map((t) => {
+          if (t.checkpoint !== `measured`) return t
+          const m = t.value as Measured
+          return {
+            ...t,
+            value: {
+              ...m,
+              layouts: {
+                ...m.layouts,
+                option: {
+                  ...m.layouts.option!,
+                  paddingLeft: m.layouts.option!.paddingLeft + 1,
+                },
+              },
+            },
+          }
+        }),
+    },
+    {
+      name: `Select small uses step 2 instead of body`,
+      law: laws.select,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`select-label-sm`, (box) => ({
+        ...box,
+        fontSize:
+          themeOf({ family: `source-serif-4`, leading: 1.25 }).tokens[1]
+            .fontSize * renderedFaceRatio(`source-serif-4`, 400),
+      })),
+    },
+    {
+      name: `Select search uses the wrong size`,
+      law: laws.select,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`select-search-lg`, (box) => ({
+        ...box,
+        fontSize: box.fontSize + 1,
+      })),
+    },
+    {
+      name: `Select frame changes`,
+      law: laws.select,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`select-md`, (box) => ({
+        ...box,
+        height: box.height + 1,
+      })),
+    },
+    {
+      name: `Table header uses the wrong face size`,
+      law: laws.table,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`table-header`, (box) => ({
+        ...box,
+        fontSize: box.fontSize + 1,
+      })),
+    },
+    {
+      name: `Table cell takes prose margin`,
+      law: laws.table,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`table-paragraph`, (box) => ({
+        ...box,
+        marginBottom: 1,
+      })),
+    },
+    {
+      name: `Table pagination uses the wrong size`,
+      law: laws.table,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`table-page`, (box) => ({
+        ...box,
+        fontSize: box.fontSize + 1,
+      })),
+    },
+    {
+      name: `Table pagination takes a prose list margin`,
+      law: laws.table,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`table-total`, (box) => ({
+        ...box,
+        marginBottom: box.marginBottom + 1,
+      })),
+    },
+    {
+      name: `Table pagination frame changes`,
+      law: laws.table,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`table-total`, (box) => ({
+        ...box,
+        height: box.height + 1,
+      })),
+    },
+    {
+      name: `ellipsis stops truncating`,
+      law: laws.typographyProps,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`ellipsis`, (box) => ({ ...box, textOverflow: `clip` })),
+    },
+    {
+      name: `paragraph loses its two-line clamp`,
+      law: laws.typographyProps,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`ellipsis-paragraph`, (box) => ({
+        ...box,
+        lineClamp: `none`,
+      })),
+    },
+    {
+      name: `copyable text uses the wrong face`,
+      law: laws.typographyProps,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`copyable`, (box) => ({
+        ...box,
+        fontSize: box.fontSize + 1,
+      })),
+    },
+    {
+      name: `copy action does not fire`,
+      law: laws.typographyProps,
+      history: { enumerated: 4 },
+      corrupt: (trace) =>
+        trace.map((t) =>
+          t.checkpoint === `measured`
+            ? { ...t, value: { ...(t.value as Measured), copies: 1 } }
+            : t
+        ),
+    },
     {
       name: `a Title level 2 one px too large`,
       law: laws.roles,

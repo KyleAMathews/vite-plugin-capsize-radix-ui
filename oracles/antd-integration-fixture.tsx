@@ -12,6 +12,8 @@ import {
   Input,
   Modal,
   Popover,
+  Select,
+  Table,
   Typography,
 } from "antd"
 import { Typography as TypographyCore } from "../src/typography/typography"
@@ -31,14 +33,38 @@ export interface Box {
   height: number
   marginTop: number
   marginBottom: number
+  marginLeft: number
+  paddingTop: number
+  paddingBottom: number
+  paddingLeft: number
+  listStyleType: string
+  overflow: string
+  textOverflow: string
+  scrollWidth: number
+  clientWidth: number
+  lineClamp: string
+  scrollHeight: number
+  clientHeight: number
 }
+export type WidgetLayout = Pick<
+  Box,
+  | `marginTop`
+  | `marginBottom`
+  | `marginLeft`
+  | `paddingTop`
+  | `paddingBottom`
+  | `paddingLeft`
+  | `listStyleType`
+>
 export const sizes = [`sm`, `md`, `lg`] as const
 const antdSize = { sm: `small`, md: `middle`, lg: `large` } as const
 
 let root: ReturnType<typeof createRoot> | undefined
 let status: string | undefined
+let copies = 0
 
 export function mount(plan: AntdPlan) {
+  copies = 0
   const theme = new TypographyCore(
     {
       baseFontSize: `${plan.base}px` as const,
@@ -58,13 +84,17 @@ export function mount(plan: AntdPlan) {
   root?.unmount()
   container.replaceChildren()
   const host = document.createElement(`div`)
-  container.append(host)
+  const popupHost = document.createElement(`div`)
+  container.append(host, popupHost)
   root = createRoot(host)
   if (antd.status !== `ready`) return
   const portal = antd.portalProps
   flushSync(() =>
     root!.render(
-      <ConfigProvider theme={antd.theme as never}>
+      <ConfigProvider
+        theme={antd.theme as never}
+        getPopupContainer={() => popupHost}
+      >
         <style>{`.scope-antd *, .scope-antd *::before, .scope-antd *::after { box-sizing: border-box; } .scope-antd :is(input, button) { font: inherit; }`}</style>
         <style>{antd.css}</style>
         <section {...antd.rootProps} style={{ width: 640, margin: 12 }}>
@@ -100,6 +130,70 @@ export function mount(plan: AntdPlan) {
             {` `}
             <em data-m="em">italic</em>
           </Typography.Text>
+          <Typography.Text ellipsis data-m="ellipsis" style={{ width: 80 }}>
+            A long label that must be truncated
+          </Typography.Text>
+          <Typography.Text
+            copyable={{ onCopy: () => copies++ }}
+            data-m="copyable-text"
+          >
+            Copyable inline text
+          </Typography.Text>
+          <Typography.Paragraph
+            copyable={{ onCopy: () => copies++ }}
+            data-m="copyable"
+          >
+            Copyable text
+          </Typography.Paragraph>
+          <Typography.Paragraph
+            ellipsis={{ rows: 2 }}
+            data-m="ellipsis-paragraph"
+            style={{ width: 80 }}
+          >
+            A long paragraph that wraps and truncates after two lines of text
+          </Typography.Paragraph>
+          <div data-m="select-host">
+            {sizes.map((size) => (
+              <Select
+                key={size}
+                size={antdSize[size]}
+                value="first"
+                open={size === `md`}
+                rootClassName={size === `md` ? portal.rootClassName : undefined}
+                options={[
+                  { value: `first`, label: `First option` },
+                  { value: `second`, label: `Second option` },
+                ]}
+              />
+            ))}
+          </div>
+          <div data-m="table">
+            <Table
+              rowKey="key"
+              columns={[
+                {
+                  title: `Heading`,
+                  dataIndex: `text`,
+                  render: (text: string) => (
+                    <>
+                      <p data-m="table-paragraph">{text}</p>
+                      <p data-m="table-paragraph-second">More text</p>
+                      <Typography.Paragraph data-m="table-typography">
+                        Cell text
+                      </Typography.Paragraph>
+                    </>
+                  ),
+                },
+              ]}
+              dataSource={[{ key: `1`, text: `Body` }]}
+              pagination={{
+                pageSize: 1,
+                total: 3,
+                showSizeChanger: false,
+                showTotal: (total) => `Total ${total}`,
+              }}
+            />
+          </div>
           <Divider data-m="divider" />
           {sizes.map((size) => (
             <Button key={size} size={antdSize[size]} data-m={`button-${size}`}>
@@ -115,6 +209,17 @@ export function mount(plan: AntdPlan) {
             />
           ))}
         </section>
+        {/* Same native list outside the scope, for widget layout comparison. */}
+        <Select
+          open
+          value="first"
+          className="native-select"
+          rootClassName="native-popup"
+          options={[
+            { value: `first`, label: `First option` },
+            { value: `second`, label: `Second option` },
+          ]}
+        />
         {/* Portalled content: its root takes the scope through portalProps. */}
         <Modal open closable={false} footer={null} title={null} {...portal}>
           <Typography.Title level={2} data-m="modal-title">
@@ -156,6 +261,18 @@ function box(el: Element | null): Box | null {
     height: el.getBoundingClientRect().height,
     marginTop: parseFloat(s.marginTop),
     marginBottom: parseFloat(s.marginBottom),
+    marginLeft: parseFloat(s.marginLeft),
+    paddingTop: parseFloat(s.paddingTop),
+    paddingBottom: parseFloat(s.paddingBottom),
+    paddingLeft: parseFloat(s.paddingLeft),
+    listStyleType: s.listStyleType,
+    overflow: s.overflow,
+    textOverflow: s.textOverflow,
+    scrollWidth: el.scrollWidth,
+    clientWidth: el.clientWidth,
+    lineClamp: s.getPropertyValue(`-webkit-line-clamp`),
+    scrollHeight: el.scrollHeight,
+    clientHeight: el.clientHeight,
   }
 }
 
@@ -168,7 +285,67 @@ export function measure(): Record<string, Box | null> {
     out[el.getAttribute(`data-m`)!] = box(el)
   // antd's `code` prop wraps the text in a <code> inside the Text.
   out.code = box(document.querySelector(`[data-m="text-code"] code`))
+  for (const [index, size] of sizes.entries()) {
+    const select = document.querySelectorAll(
+      `[data-m="select-host"] .ant-select`
+    )[index]
+    out[`select-${size}`] = box(select)
+    out[`select-label-${size}`] = box(
+      select?.querySelector(`.ant-select-selection-item`) ?? null
+    )
+    out[`select-search-${size}`] = box(
+      select?.querySelector(`.ant-select-selection-search-input`) ?? null
+    )
+  }
+  const selectors: Record<string, string> = {
+    "select-option": `.scope-antd.ant-select-dropdown .ant-select-item-option-content`,
+    "table-header": `[data-m="table"] th`,
+    "table-cell": `[data-m="table"] td`,
+    "table-total": `[data-m="table"] .ant-pagination-total-text`,
+    "table-page": `[data-m="table"] .ant-pagination-item a`,
+    "table-page-frame": `[data-m="table"] .ant-pagination-item`,
+    "copy-button": `[data-m="copyable"] .ant-typography-copy`,
+    "copy-text-button": `[data-m="copyable-text"] .ant-typography-copy`,
+  }
+  for (const [name, selector] of Object.entries(selectors))
+    out[name] = box(document.querySelector(selector))
   return out
+}
+
+export function layouts(): Record<string, WidgetLayout | null> {
+  const selectors: Record<string, string> = {
+    option: `.scope-antd.ant-select-dropdown .ant-select-item-option`,
+    nativeOption: `.native-popup.ant-select-dropdown .ant-select-item-option`,
+    list: `.scope-antd.ant-select-dropdown .rc-virtual-list-holder-inner`,
+    nativeList: `.native-popup.ant-select-dropdown .rc-virtual-list-holder-inner`,
+  }
+  return Object.fromEntries(
+    Object.entries(selectors).map(([name, selector]) => {
+      const measured = box(document.querySelector(selector))
+      if (!measured) return [name, null]
+      const {
+        marginTop,
+        marginBottom,
+        marginLeft,
+        paddingTop,
+        paddingBottom,
+        paddingLeft,
+        listStyleType,
+      } = measured
+      return [
+        name,
+        {
+          marginTop,
+          marginBottom,
+          marginLeft,
+          paddingTop,
+          paddingBottom,
+          paddingLeft,
+          listStyleType,
+        },
+      ]
+    })
+  )
 }
 
 declare global {
@@ -176,8 +353,16 @@ declare global {
     antdIntegration: {
       mount: typeof mount
       measure: typeof measure
+      layouts: typeof layouts
       status: () => string | undefined
+      copies: () => number
     }
   }
 }
-window.antdIntegration = { mount, measure, status: () => status }
+window.antdIntegration = {
+  mount,
+  measure,
+  layouts,
+  status: () => status,
+  copies: () => copies,
+}

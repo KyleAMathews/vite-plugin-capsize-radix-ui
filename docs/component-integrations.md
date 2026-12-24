@@ -247,11 +247,11 @@ antd v5 themes through its design tokens and CSS variables. The adapter
 imports neither React nor antd. It returns a `ConfigProvider` theme, which
 switches antd to CSS-variable mode with a key class on each of its elements,
 plus scoped CSS that binds antd's variables to the theme's tokens inside the
-scope. Text, Title, Paragraph, code, Button and Input take the face
-normalization, and antd's size and `level` props keep selecting their sizes.
+scope. Text, Title, Paragraph, code, Button, Input, Select and Table take the
+face normalization, and antd's size and `level` props keep selecting their sizes.
 
 ```tsx
-import { ConfigProvider, Button, Input, Modal, Typography } from "antd"
+import { ConfigProvider, Button, Input, Modal, Select, Typography } from "antd"
 import { createAntdThemeOptions } from "vite-plugin-capsize-radix/typography/antd"
 
 const antd = createAntdThemeOptions(typography, { className: "app-type" })
@@ -265,6 +265,10 @@ if (antd.status === "ready") {
           Your app keeps its own character.
         </Typography.Paragraph>
         <Input placeholder="Project name" />
+        <Select
+          rootClassName={antd.portalProps.rootClassName}
+          options={[{ value: "first", label: "First option" }]}
+        />
       </div>
       <Modal open rootClassName={antd.portalProps.rootClassName}>
         <Typography.Text>Saved.</Typography.Text>
@@ -290,9 +294,14 @@ if (antd.status === "ready") {
   pinned to antd's own default for each size (1, 4 and 7px), because antd
   derives it in JS from its line-height token; the editor's line box is the
   input line box, and a taller one spills past the content box.
-- **Portals.** Spread `antd.portalProps.rootClassName` on each popup's root prop
-  (`rootClassName` on Modal, Popover and Dropdown). Their text takes the same
-  roles.
+- **Select and Table.** A single Select uses the body size for small and middle
+  and the large size for large, as antd does. Its options take body text without
+  prose list layout; antd keeps the trigger frame and option padding. Table
+  header and body cells and pagination text take body text; paragraphs inside
+  cells do not take prose flow margins. Pagination keeps its frames.
+- **Portals.** Pass `antd.portalProps.rootClassName` as `rootClassName` on Modal,
+  Popover, Dropdown and Select. Select applies it to both trigger and portalled
+  popup. Their text takes the same roles.
 - **Load order.** The adapter's rules are scoped and carry the key class, so
   they win over antd's rules whether antd's styles load before or after them.
 
@@ -301,12 +310,13 @@ if (antd.status === "ready") {
   density 1. Its padding tokens size the control frames and stay antd's.
 
 Verification: `oracles/antd-integration.oracle.test.ts` (roles, frames, button
-labels, emphasis, portals and spacing), the antd column of
+labels, emphasis, portals, spacing, single Select, default Table with standard
+pagination, Text and Paragraph ellipsis and copyable), the antd column of
 `oracles/adapter-parity.oracle.test.ts`, and the antd host of
-`oracles/input-line-box.oracle.test.ts`. Not yet covered: Select, Table and other
-antd components, Typography's ellipsis and copyable props, custom (non-token)
-sizes, responsive breakpoints in antd's own tokens beyond the shared ones, and
-colour schemes.
+`oracles/input-line-box.oracle.test.ts`. Not yet covered: other Select modes,
+Table configurations, ellipsis/copyable combinations, editable, other antd
+components, custom (non-token) sizes, responsive breakpoints in antd's own
+tokens beyond the shared ones, and colour schemes.
 
 ## Chakra UI (initial adapter)
 
