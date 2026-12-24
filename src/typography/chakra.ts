@@ -125,8 +125,12 @@ const rule = (selector: string, style: Record<string, string>) =>
  * outside the scope.
  */
 function chakraSystem(typography: Typography, scope: string) {
-  const textStyles: Record<string, unknown> = {}
-  const headingSizes: Record<string, unknown> = {}
+  const textStyles: Record<string, { value: Record<string, string | object> }> =
+    {}
+  const headingSizes: Record<
+    string,
+    { textStyle: string; lineHeight: string }
+  > = {}
   for (const [name, step, literal] of sizes) {
     const values = stepValues(typography, step)
     const fallback = (value: string) =>
@@ -162,7 +166,7 @@ function chakraSystem(typography: Typography, scope: string) {
       lineHeight: `var(--type-chakra-${name}-heading-line, ${fallback(values.heading)})`,
     }
   }
-  const inputSizes: Record<string, unknown> = {}
+  const inputSizes: Record<string, Record<`--type-input-line-box`, string>> = {}
   for (const [name, step] of Object.entries(inputSteps)) {
     const box = typography.inputLineBoxCSS(step)
     if (box)
@@ -178,6 +182,7 @@ function chakraSystem(typography: Typography, scope: string) {
       // that trim from reaching their lines, so use the prose item role.
       slotRecipes: {
         list: {
+          slots: [`root`, `item`, `indicator`],
           variants: {
             variant: {
               plain: {

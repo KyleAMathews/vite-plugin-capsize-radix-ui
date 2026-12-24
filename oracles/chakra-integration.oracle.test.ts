@@ -33,7 +33,8 @@ import path from "node:path"
 import fs from "node:fs"
 import { createRequire } from "node:module"
 import { build } from "vite"
-import { afterAll } from "vitest"
+import { afterAll, expect, test } from "vitest"
+import ts from "typescript"
 import { oracleProperty, pass, violation } from "@tanstack/oracles"
 import type { Browser, Page } from "playwright"
 import {
@@ -51,6 +52,57 @@ let page: Page | undefined
 afterAll(async () => {
   await page?.close()
   await browser?.close()
+})
+
+// Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-17: the adapter
+// goes through Chakra's own system. Its documented TypeScript handoff must
+// type-check, and an invalid system config calibrates the compiler check.
+test(`Chakra accepts the adapter system config in TypeScript`, () => {
+  const root = path.resolve(`.`)
+  const file = path.join(root, `example`, `__chakra_type_contract__.ts`)
+  const config = ts.readConfigFile(
+    path.join(root, `tsconfig.json`),
+    ts.sys.readFile
+  )
+  if (config.error)
+    throw Error(ts.flattenDiagnosticMessageText(config.error.messageText, `\n`))
+  const options = ts.parseJsonConfigFileContent(
+    config.config,
+    ts.sys,
+    root
+  ).options
+  const diagnostics = (expression: string) => {
+    const source =
+      `import { createSystem, defaultConfig } from "@chakra-ui/react"\n` +
+      `import { createChakraThemeOptions } from "../src/typography/chakra"\n` +
+      `declare const theme: Parameters<typeof createChakraThemeOptions>[0]\n` +
+      `const chakra = createChakraThemeOptions(theme)\n` +
+      `if (chakra.status === "ready") createSystem(defaultConfig, ${expression})\n`
+    const host = ts.createCompilerHost(options)
+    const original = host.getSourceFile.bind(host)
+    host.getSourceFile = (name, ...args) =>
+      name === file
+        ? ts.createSourceFile(
+            name,
+            source,
+            options.target ?? ts.ScriptTarget.ES2020,
+            true
+          )
+        : original(name, ...args)
+    const program = ts.createProgram([file], options, host)
+    return ts
+      .getPreEmitDiagnostics(program)
+      .map(
+        (d) =>
+          `${d.code}: ${ts.flattenDiagnosticMessageText(d.messageText, ` `)}`
+      )
+  }
+  expect(
+    diagnostics(`{ theme: { textStyles: { broken: 42 } } }`).some((d) =>
+      d.startsWith(`2322:`)
+    )
+  ).toBe(true)
+  expect(diagnostics(`chakra.system`)).toEqual([])
 })
 
 const engine = receivingBrowserChoice().engine
