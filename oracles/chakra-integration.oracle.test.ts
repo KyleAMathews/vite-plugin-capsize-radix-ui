@@ -681,6 +681,12 @@ function check(
       same(`plain-first`, `list-ref-first`, [`marginBottom`], r) ??
       same(`plain-last`, `list-ref-last`, [`marginBottom`], r)
     if (failure) return failure
+    if (b[`plain-first`].marker !== `none`)
+      return violation(
+        `measured`,
+        `${where}: plain List exposes a ${b[`plain-first`].marker} marker`,
+        r
+      )
     const plainStep = b[`plain-last`].top - b[`plain-first`].top
     const proseStep = b[`list-ref-last`].top - b[`list-ref-first`].top
     if (!near(plainStep, proseStep))
@@ -794,6 +800,12 @@ oracleProperty({
         ...box,
         color: `rgb(0, 0, 0)`,
       })),
+    },
+    {
+      name: `a marker on a plain List item`,
+      law: laws.list,
+      history: { enumerated: 4 },
+      corrupt: corrupt(`plain-first`, (box) => ({ ...box, marker: `disc` })),
     },
     {
       name: `plain List items without their line advance`,

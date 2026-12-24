@@ -179,7 +179,14 @@ function chakraSystem(typography: Typography, scope: string) {
         list: {
           variants: {
             variant: {
-              plain: { item: { [`${scope} &`]: { display: `list-item` } } },
+              plain: {
+                item: {
+                  [`${scope} &`]: {
+                    display: `list-item`,
+                    listStyleType: `none`,
+                  },
+                },
+              },
             },
           },
         },

@@ -1,0 +1,20 @@
+diff --git a/src/typography/chakra.ts b/src/typography/chakra.ts
+index 73a0ec9..91cbbb5 100644
+--- a/src/typography/chakra.ts
++++ b/src/typography/chakra.ts
+@@ -179,7 +179,14 @@ function chakraSystem(typography: Typography, scope: string) {
+         list: {
+           variants: {
+             variant: {
+-              plain: { item: { [`${scope} &`]: { display: `list-item` } } },
++              plain: {
++                item: {
++                  [`${scope} &`]: {
++                    display: `list-item`,
++                    listStyleType: `none`,
++                  },
++                },
++              },
+             },
+           },
+         },
