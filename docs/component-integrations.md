@@ -390,8 +390,11 @@ if (chakra.status === "ready") {
   for responsive values) when both are needed. A bare `lineHeight` prop uses
   Chakra's named line-height tokens; an explicitly supplied line height is not
   automatically coupled to `fontSize`. Chakra compiles these props into generated
-  classes, and Text has no stable class that identifies it separately from other
-  elements. The adapter does not guess selectors or pin fixed values.
+  classes; by default Text has no stable class of its own. A custom Text recipe
+  could add a class, but CSS still cannot tell which token was supplied. A Chakra
+  `fontSize` utility transform could generate the paired CSS, but adds a JS
+  transform to the system and must preserve explicit line heights and other
+  components' behavior. The adapter does not guess selectors or pin fixed values.
 - **Controls keep Chakra's frames.** Button and Input keep Chakra's heights
   (its `h` 8–12 for `xs`–`xl`). The Input's editor is the input line box, per
   size, centered in Chakra's editor; a taller line box spills past the
