@@ -144,6 +144,9 @@ function model(h: History) {
     rhythm = (n: number) => n * base
   return {
     o,
+    // Public options resolve an omitted color to inherit, while the rendered
+    // plain-CSS default distinguishes omission from authored inherit.
+    authoredBodyColor: i?.bodyColor,
     base,
     size,
     body,
@@ -197,6 +200,9 @@ const histories = {
     `existing`,
     `default-styles`,
     `custom-scope`,
+    `css-default-color`,
+    `css-inherited-color`,
+    `radix-default-color`,
   ],
   constructed: [
     ...fields.map((field) => ({
@@ -225,6 +231,32 @@ const histories = {
       enters: [`css`],
       build: (h: History): History => ({ ...witness(h), adapter: `css` }),
     },
+    {
+      name: `semantic default body color`,
+      enters: [`css-default-color`],
+      build: (h: History): History => ({
+        ...witness(h),
+        adapter: `css`,
+        undefinedField: `bodyColor`,
+      }),
+    },
+    {
+      name: `semantic authored inherit body color`,
+      enters: [`css-inherited-color`],
+      build: (h: History): History => ({
+        ...witness(h),
+        adapter: `css`,
+        bodyColor: `inherit`,
+      }),
+    },
+    {
+      name: `radix default body color`,
+      enters: [`radix-default-color`],
+      build: (h: History): History => ({
+        ...witness(h),
+        undefinedField: `bodyColor`,
+      }),
+    },
     ...([`server`, `fresh`, `existing`] as const).map((document) => ({
       name: `document ${document}`,
       enters: [document],
@@ -238,6 +270,8 @@ const histories = {
   ],
 }
 function reached(h: History) {
+  const adapter = h.defaultStyles ? `css` : h.adapter
+  const omittedColor = [`defaults`, `bodyColor`].includes(h.undefinedField)
   return [
     h.document,
     h.defaultStyles ? `css` : h.adapter,
@@ -248,6 +282,11 @@ function reached(h: History) {
     ...(h.code.includes(`monospace`) ? [`generic`] : []),
     ...(h.defaultStyles ? [`default-styles`] : []),
     ...(!h.defaultStyles && h.scope !== `.typography` ? [`custom-scope`] : []),
+    ...(adapter === `css` && omittedColor ? [`css-default-color`] : []),
+    ...(adapter === `css` && !omittedColor && h.bodyColor === `inherit`
+      ? [`css-inherited-color`]
+      : []),
+    ...(adapter === `radix` && omittedColor ? [`radix-default-color`] : []),
   ]
 }
 

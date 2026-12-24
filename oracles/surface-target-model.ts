@@ -25,7 +25,15 @@ const weight = (n: number | string) =>
   n === `normal` ? 400 : n === `bold` ? 700 : Number(n)
 export function plan(h: History) {
   const m = model(h),
-    bodyColor = m.o.bodyColor === `inherit` ? ancestorColor : m.o.bodyColor,
+    // Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: only the
+    // plain-CSS adapter supplies typography.js's default when the body color
+    // is omitted. Authored inherit and host adapters inherit the host color.
+    bodyColor =
+      m.adapter === `css` && m.authoredBodyColor === undefined
+        ? `hsla(0,0%,0%,0.8)`
+        : m.o.bodyColor === `inherit`
+          ? ancestorColor
+          : m.o.bodyColor,
     headingColor = m.o.headerColor === `inherit` ? bodyColor : m.o.headerColor
   const role = (
     id: string,

@@ -81,6 +81,31 @@ oracleProperty({
   check: checkLifecycle,
   calibrations: [
     {
+      name: `live plain CSS omitted color incorrectly inherits`,
+      history: { constructed: `semantic default body color` },
+      law: `CSS handoff`,
+      corrupt: (trace: readonly Observation[]) =>
+        trace.map((o) => {
+          if (o.checkpoint !== `surface`) return o
+          const frame = o.value as PublicFrame
+          if (!(`actual` in frame) || frame.phase !== `A`) return o
+          return {
+            ...o,
+            value: {
+              ...frame,
+              actual: {
+                ...frame.actual,
+                targets: frame.actual.targets.map((target) =>
+                  target.id === `plain`
+                    ? { ...target, color: `rgb(9, 83, 137)` }
+                    : target
+                ),
+              },
+            },
+          }
+        }),
+    },
+    {
       name: `duplicate live selected node`,
       history: { constructed: `generic stacks` },
       law: `CSS handoff`,

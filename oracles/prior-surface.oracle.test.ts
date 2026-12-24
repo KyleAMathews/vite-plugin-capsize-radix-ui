@@ -436,6 +436,41 @@ oracleProperty({
   },
   calibrations: [
     {
+      name: `plain CSS omitted color incorrectly inherits`,
+      history: { constructed: `semantic default body color` },
+      law: `CSS handoff`,
+      corrupt: (trace: readonly Observation[]) =>
+        trace.map((item) => {
+          if (item.checkpoint !== `surface`) return item
+          const o = item.value as PublicOutcome
+          if (!o.ok || !o.received) return item
+          return {
+            ...item,
+            value: {
+              ...o,
+              received: {
+                ...o.received,
+                frames: Object.fromEntries(
+                  Object.entries(o.received.frames).map(([route, frame]) => [
+                    route,
+                    route === `clean`
+                      ? frame
+                      : {
+                          ...frame,
+                          targets: frame.targets.map((target) =>
+                            target.id === `plain`
+                              ? { ...target, color: `rgb(9, 83, 137)` }
+                              : target
+                          ),
+                        },
+                  ])
+                ),
+              },
+            },
+          }
+        }),
+    },
+    {
       name: `common-mode wrong h6 line distance`,
       history: { constructed: `generic stacks` },
       law: `CSS handoff`,

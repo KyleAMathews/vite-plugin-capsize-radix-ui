@@ -218,8 +218,29 @@ const histories = {
     `deep`,
     `no-reference`,
     `short-leading`,
+    `tight-trim-witness`,
   ],
   constructed: [
+    {
+      name: `tight trim witness`,
+      enters: [`tight-trim-witness`],
+      build: (h: History): History => ({
+        ...witness(h),
+        hasReference: false,
+        base: 9,
+        ratio: 1,
+        bodyNormal: false,
+        headingNormal: false,
+        bodyLeading: 0.5,
+        headingLeading: 0.5,
+        adapter: `css`,
+        family: `Inter`,
+        headingFamily: `Inter`,
+        above: 1,
+        below: 0,
+        bleed: 0,
+      }),
+    },
     {
       name: `short numeric leading`,
       enters: [`short-leading`],
@@ -303,6 +324,24 @@ const histories = {
     },
   ],
 }
+function tightTrimWitness(h: History) {
+  return (
+    !h.omitted &&
+    !h.hasReference &&
+    h.base === 9 &&
+    h.ratio === 1 &&
+    !h.bodyNormal &&
+    !h.headingNormal &&
+    h.bodyLeading === 0.5 &&
+    h.headingLeading === 0.5 &&
+    h.adapter === `css` &&
+    h.family === `Inter` &&
+    h.headingFamily === `Inter` &&
+    h.above === 1 &&
+    h.below === 0 &&
+    h.bleed === 0
+  )
+}
 function reached(h: History) {
   return [
     h.omitted
@@ -328,6 +367,7 @@ function reached(h: History) {
     ...(h.multiplier < 0 ? [`negative-rhythm`] : []),
     ...(h.multiplier === 0 ? [`zero-rhythm`] : []),
     ...(h.above === 2 && h.below === 0.8 && h.bleed === 4 ? [`deep`] : []),
+    ...(tightTrimWitness(h) ? [`tight-trim-witness`] : []),
   ]
 }
 
@@ -415,8 +455,8 @@ function px(a: unknown, b: number) {
   )
 }
 afterAll(closeFacadeStyles)
-const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: absent custom snapshots use deterministic Inter metrics for SSR; explicit custom snapshots retain exact-size completeness. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: spacing rhythm is normalized body size independent of line height and normal evidence. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: preserve the typography.js-style API and ordinary Inter reference sizing/line height across fonts, with exterior-only profiles. Numeric defaults and exact fractional scales from the adopted 2026-11-20 theme-measure laws are retained. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the default scale is typography.js's (headings and scale() as typography.js computes them); Radix's token steps apply only with the Radix adapter; each adapter follows its host's scale.`
-const limits = `Controlled per-size reference table; base9..24, ratio1..2, leading.5..2.5, step-1..2, rhythm-4..4, nine documented tokens plus typography.js's six heading steps. Chromium layout with controlled fallback fonts and a non-interfering calibrated ruler. Exact source-font loading/ink, arbitrary CSS input, responsive variants, mutation after construction and legacy callback hooks are separate.`
+const authority = `Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-24: record WebKit's tight-leading alphabetic trim defect as an engine limit; its witness must fail when the defect disappears. CSS Inline 3: https://drafts.csswg.org/css-inline-3/#text-box-trim . Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: absent custom snapshots use deterministic Inter metrics for SSR; explicit custom snapshots retain exact-size completeness. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-23: spacing rhythm is normalized body size independent of line height and normal evidence. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-11-21: preserve the typography.js-style API and ordinary Inter reference sizing/line height across fonts, with exterior-only profiles. Numeric defaults and exact fractional scales from the adopted 2026-11-20 theme-measure laws are retained. Decision by Kyle Mathews (GitHub KyleAMathews), 2026-12-12: the default scale is typography.js's (headings and scale() as typography.js computes them); Radix's token steps apply only with the Radix adapter; each adapter follows its host's scale.`
+const limits = `Controlled per-size reference table; base9..24, ratio1..2, leading.5..2.5, step-1..2, rhythm-4..4, nine documented tokens plus typography.js's six heading steps. Browser layout with controlled fallback fonts and a non-interfering calibrated ruler. macOS WebKit 26.5: at numeric leading up to 0.7, a last baseline 0.05–0.55px below the requested alphabetic edge is a recorded trim limit (decision 2026-12-24); the 9px/4.5px witness must keep showing it. The same check remains exact outside that symptom and in Chromium and Firefox. Exact source-font loading/ink, arbitrary CSS input, responsive variants, mutation after construction and legacy callback hooks are separate.`
 for (const law of [
   `reference scale`,
   `line height`,
@@ -665,24 +705,47 @@ for (const law of [
             (h.omitted ? 1.5 : h.above) * cap + (h.omitted ? 2 : h.bleed)
           const below =
             (h.omitted ? 0.45 : h.below) * cap + (h.omitted ? 2 : h.bleed)
+          const end =
+            stacked.box[1] +
+            stacked.box[3] -
+            frame.baselines[`flow-last`] -
+            below
+          // WebKit 26.5 on macOS, two lines in a plain CSS flow paragraph:
+          // 9px/4.5px puts the last baseline 0.507px below the alphabetic
+          // edge; 9px/5.4px gives 0.063px. A 0.55px bound includes the former
+          // with layout rounding, without admitting a full-pixel defect.
+          // CSS Inline 3 trims to the alphabetic edge; the witness must fail
+          // when WebKit starts doing so (decision 2026-12-24).
+          const webkitTight =
+            process.platform === `darwin` &&
+            receivingBrowserChoice().engine === `webkit` &&
+            !h.omitted &&
+            !h.bodyNormal &&
+            h.bodyLeading <= 0.7
+          const recordedTrim = webkitTight && end < -0.05 && end >= -0.55
+          if (webkitTight && tightTrimWitness(h) && !recordedTrim)
+            return renderFail(route + ` WebKit trim limit not observed`)
           if (
             Math.abs(frame.baselines[`flow-first`] - stacked.box[1] - above) >
               0.05 ||
-            Math.abs(
-              stacked.box[1] +
-                stacked.box[3] -
-                frame.baselines[`flow-last`] -
-                below
-            ) > 0.05
+            (Math.abs(end) > 0.05 && !recordedTrim)
           )
             return renderFail(route + ` exterior profile differs`)
           // The line box's halves clamp at the trimmed ex and at 0 when the
           // leading is shorter than the cap height.
           const top = frame.baselines[`body-first`] - body.box[1],
-            bottom = body.box[1] + body.box[3] - frame.baselines[`body-last`]
+            bottom = body.box[1] + body.box[3] - frame.baselines[`body-last`],
+            expectedBottom = Math.max(0, (m.body[2] - cap) / 2),
+            // The same WebKit trim defect also affects the ordinary flow
+            // paragraph's last line. Require its deficit to agree with the
+            // independently checked stack's bounded deficit.
+            paragraphTrim =
+              recordedTrim &&
+              expectedBottom === 0 &&
+              Math.abs(bottom - end) <= 0.05
           if (
             top < (m.body[2] + cap) / 2 - 0.05 ||
-            Math.abs(bottom - Math.max(0, (m.body[2] - cap) / 2)) > 0.05
+            (Math.abs(bottom - expectedBottom) > 0.05 && !paragraphTrim)
           )
             return renderFail(route + ` flow paragraph line box differs`)
           if (
@@ -699,6 +762,67 @@ for (const law of [
       return pass
     },
     calibrations: [
+      ...(law === `css handoff` &&
+      receivingBrowserChoice().engine === `webkit` &&
+      process.platform === `darwin`
+        ? [
+            {
+              name: `WebKit trim reaches the alphabetic baseline`,
+              target: `flow`,
+              deficit: 0,
+            },
+            {
+              name: `WebKit trim exceeds the recorded bound`,
+              target: `flow`,
+              deficit: 0.6,
+            },
+            {
+              name: `WebKit flow paragraph has a different trim deficit`,
+              target: `body`,
+              deficit: 0.6,
+            },
+          ].map(({ name, target: selected, deficit }) => ({
+            name,
+            law,
+            history: { constructed: `tight trim witness` },
+            corrupt: (trace: readonly Observation[]) =>
+              trace.map((item) => {
+                if (item.checkpoint !== `rendered`) return item
+                const r = item.value as {
+                  frames: Record<`api` | `css` | `alias`, FacadeFrame>
+                }
+                return {
+                  ...item,
+                  value: {
+                    ...r,
+                    frames: Object.fromEntries(
+                      Object.entries(r.frames).map(([route, frame]) => [
+                        route,
+                        {
+                          ...frame,
+                          targets: frame.targets.map((target) =>
+                            target.name === selected
+                              ? {
+                                  ...target,
+                                  box: [
+                                    target.box[0],
+                                    target.box[1],
+                                    target.box[2],
+                                    frame.baselines[selected + `-last`] -
+                                      target.box[1] -
+                                      deficit,
+                                  ],
+                                }
+                              : target
+                          ),
+                        },
+                      ])
+                    ),
+                  },
+                }
+              }),
+          }))
+        : []),
       ...(law === `css handoff`
         ? [
             {
