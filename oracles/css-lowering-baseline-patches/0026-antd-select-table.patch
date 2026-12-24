@@ -2,7 +2,10 @@ diff --git a/src/typography/antd.ts b/src/typography/antd.ts
 index d427bc7..8e9850f 100644
 --- a/src/typography/antd.ts
 +++ b/src/typography/antd.ts
-@@ -210,0 +211,75 @@ function antdStyles(
+@@ -208,6 +208,81 @@ function antdStyles(
+     })
+   )
+ 
 +  // Select's small and middle sizes both use fontSize; large uses fontSizeLG.
 +  // The selector's own reset redeclares font-size, so let it inherit the
 +  // normalized size while leaving its frame and centering to antd.
@@ -78,7 +81,13 @@ index d427bc7..8e9850f 100644
 +    )
 +  )
 +
-@@ -290,5 +365,6 @@ function antdStyles(
+   // The editor is the input line box. Its face is the input's, and its frame
+   // is antd's: the content box stays the frame less its border and padding,
+   // and a taller line box spills past it (content boxes do not clip;
+@@ -287,11 +362,12 @@ function antdStyles(
+  * Scoped CSS for antd (v5, cssVar mode), plus its ConfigProvider theme and
+  * props for the app's wrapper and each portalled popup. antd's CSS variables
+  * (font sizes, line heights, headings, families, weights, margins) take the
 - * theme's values inside the scope, and its Text, Title, Paragraph, code, Button
 - * and Input take the face normalization. antd's size props (`size`, `level`)
 - * keep selecting their sizes. Frames stay antd's. Spread `rootProps` on a
@@ -90,3 +99,6 @@ index d427bc7..8e9850f 100644
 + * `rootProps` on a wrapper inside `ConfigProvider theme={antd.theme}`, and pass
 + * `portalProps` as `rootClassName` to each popup (Modal, Popover, Dropdown,
 + * Select).
+  * No antd or React runtime is imported. Unverified Inter-normal evidence
+  * returns no CSS.
+  */
