@@ -197,15 +197,17 @@ function witness(h: History): History {
   }
 }
 // Measured 2026-12-24 on macOS WebKit 26.5, geometry-dense-grid.jsonl:
-// 305 two-line samples,
-// sizes 9..24px by .25 and numeric leading .5.. .7 by .05, with the
-// controlled fallback font. At .5 the deficit rises in .5px steps; the
-// first sampled step changes are 10, 16.75 and 23.5px. Use the preceding
-// grid point as each conservative boundary. Every .05 rise in leading
-// removes approximately half that extra line height from the deficit.
-// The model falls short of the grid by at most .031px; .05px covers rounding.
+// 305 two-line samples, sizes 9..24px by .25 and numeric leading .5.. .7
+// by .05, with the controlled fallback font. At .5 the deficit rises in
+// .5px steps. geometry-step-probe.jsonl samples each transition at 1/60px:
+// the first changes are 10, 1000/60 and 1400/60px. A further 45 samples in
+// geometry-transition-leading.jsonl cover each threshold's adjacent sizes
+// at all five leading ratios. Each .05 rise in leading removes approximately
+// half that extra line height from the deficit. The model falls short of
+// the measured grid by at most .031px; .05px covers rounding.
 function webkitTrimBound(size: number, leading: number) {
-  const step = size > 23.25 ? 2 : size > 16.5 ? 1.5 : size > 9.75 ? 1 : 0.5
+  const step =
+    size >= 1400 / 60 ? 2 : size >= 1000 / 60 ? 1.5 : size >= 10 ? 1 : 0.5
   return Math.max(0, step - ((leading - 0.5) * size) / 2) + 0.05
 }
 function trimCase(h: History, base: number, leading: number): History {
@@ -265,6 +267,11 @@ const histories = {
       name: `tight trim witness 15.5px at ${leading} leading`,
       enters: [`numeric`],
       build: (h: History): History => trimCase(h, 15.5, leading),
+    })),
+    ...([599, 999, 1399] as const).map((units) => ({
+      name: `tight trim witness ${units}/60px`,
+      enters: [`short-leading`],
+      build: (h: History): History => trimCase(h, units / 60, 0.5),
     })),
     {
       name: `short numeric leading`,
@@ -799,21 +806,35 @@ for (const law of [
               target: `flow`,
               deficit: 0,
             },
-            ...[9, 15.5, 23.5].map((size) => ({
+            ...[
+              { size: 9, bound: 0.55 },
+              { size: 15.5, bound: 1.05 },
+              { size: 23.5, bound: 2.05 },
+            ].map(({ size, bound }) => ({
               name: `WebKit trim exceeds the recorded bound at ${size}px`,
               constructed:
                 size === 9
                   ? `tight trim witness`
                   : `tight trim witness ${size}px`,
               target: `flow`,
-              // One WebKit layout unit past the independently modeled bound.
-              deficit: webkitTrimBound(size, 0.5) + 1 / 64,
+              // Independent values, one layout unit past the bound.
+              deficit: bound + 1 / 64,
+            })),
+            ...[
+              { units: 599, bound: 0.55 },
+              { units: 999, bound: 1.05 },
+              { units: 1399, bound: 1.55 },
+            ].map(({ units, bound }) => ({
+              name: `WebKit trim exceeds the bound below ${units + 1}/60px`,
+              constructed: `tight trim witness ${units}/60px`,
+              target: `flow`,
+              deficit: bound + 1 / 64,
             })),
             {
               name: `WebKit trim exceeds the reduced 0.6-leading bound`,
               constructed: `tight trim witness 15.5px at 0.6 leading`,
               target: `flow`,
-              deficit: webkitTrimBound(15.5, 0.6) + 1 / 64,
+              deficit: 0.275 + 1 / 64,
             },
             {
               name: `WebKit trim stays exact at 0.7 leading`,
@@ -847,14 +868,15 @@ for (const law of [
                         {
                           ...frame,
                           targets: frame.targets.map((target) =>
-                            target.name === selected
+                            target.name === selected ||
+                            (selected === `flow` && target.name === `body`)
                               ? {
                                   ...target,
                                   box: [
                                     target.box[0],
                                     target.box[1],
                                     target.box[2],
-                                    frame.baselines[selected + `-last`] -
+                                    frame.baselines[target.name + `-last`] -
                                       target.box[1] -
                                       deficit,
                                   ],
