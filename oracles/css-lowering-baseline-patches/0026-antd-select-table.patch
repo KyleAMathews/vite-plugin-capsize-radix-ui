@@ -5,7 +5,8 @@ index d427bc7..8e9850f 100644
 @@ -208,6 +208,81 @@ function antdStyles(
      })
    )
- 
+-
++
 +  // Select's small and middle sizes both use fontSize; large uses fontSizeLG.
 +  // The selector's own reset redeclares font-size, so let it inherit the
 +  // normalized size while leaving its frame and centering to antd.
